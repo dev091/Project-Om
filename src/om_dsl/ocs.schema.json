@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.dev/schemas/ocs-v0.schema.json",
+  "title": "Om Creation Specification (OCS) v0",
+  "type": "object",
+  "required": ["version", "intent", "target", "constraints"],
+  "properties": {
+    "version": {"const": "0.1"},
+    "intent": {"type": "string", "minLength": 1},
+    "target": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "category": {"type": "string"},
+        "required_properties": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "max_energy_j": {"type": ["number", "null"], "minimum": 0},
+        "max_cost_usd": {"type": ["number", "null"], "minimum": 0},
+        "max_duration_s": {"type": ["number", "null"], "minimum": 0},
+        "legal_only": {"type": "boolean", "default": true},
+        "weapons_excluded": {"type": "boolean", "const": true},
+        "human_creation_excluded": {"type": "boolean", "const": true}
+      },
+      "additionalProperties": true
+    },
+    "evidence_requirement": {
+      "type": "string",
+      "enum": ["DEMONSTRATED", "ENGINEERING-FEASIBLE", "FRONTIER", "SPECULATIVE"]
+    },
+    "metadata": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": false
+}
