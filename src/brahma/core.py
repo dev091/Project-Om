@@ -1,90 +1,94 @@
-"""Brahma Engine v0 core interfaces.
+"""Brahma Engine v0 Phase 1 research kernel.
 
-This module is intentionally simulation-first. It represents creation requests,
-scientific evidence states, and candidate pathways without claiming physical
-capabilities that have not been demonstrated.
+Simulation-first, evidence-aware, and fail-closed. This module does not claim
+physical capabilities that have not been demonstrated.
 """
 
-from dataclasses import dataclass, field
-from enum import Enum
-from typing import Any, Dict, List
+from __future__ import annotations
 
-
-class EvidenceState(str, Enum):
-    DEMONSTRATED = "DEMONSTRATED"
-    ENGINEERING_FEASIBLE = "ENGINEERING-FEASIBLE"
-    FRONTIER = "FRONTIER"
-    SPECULATIVE = "SPECULATIVE"
-
-
-@dataclass
-class CreationRequest:
-    intent: str
-    target_name: str
-    required_properties: Dict[str, Any] = field(default_factory=dict)
-    constraints: Dict[str, Any] = field(default_factory=dict)
-
-
-@dataclass
-class CandidatePathway:
-    name: str
-    description: str
-    evidence_state: EvidenceState
-    estimated_energy_j: float | None = None
-    estimated_cost_usd: float | None = None
-    equipment: List[str] = field(default_factory=list)
-    assumptions: List[str] = field(default_factory=list)
-    uncertainties: List[str] = field(default_factory=list)
-
-
-@dataclass
-class BrahmaPlan:
-    request: CreationRequest
-    decomposition: Dict[str, Any]
-    pathways: List[CandidatePathway]
-    missing_knowledge: List[str]
+from .decomposition import build_multiscale_graph
+from .feasibility import classify_blueprint, rank_pathways
+from .provenance import build_provenance_fingerprint
+from .schemas import (
+    BrahmaResearchBlueprint,
+    BrahmaResearchRequest,
+    CandidatePathway,
+    ContradictionRecord,
+    ResearchAssumption,
+    ResearchUncertainty,
+)
 
 
 class BrahmaEngine:
-    """Initial orchestration shell for Brahma v0."""
+    """Phase 1 Brahma research kernel.
 
-    def plan(self, request: CreationRequest) -> BrahmaPlan:
-        decomposition = self.decompose_target(request)
-        pathways = self.enumerate_candidate_pathways(request, decomposition)
-        return BrahmaPlan(
+    The engine converts an intent into a conservative multiscale research
+    blueprint. Domain-specific evidence and pathway generators can be injected
+    later without changing the canonical contract.
+    """
+
+    def __init__(self, code_revision: str = "unknown") -> None:
+        self.code_revision = code_revision
+
+    def plan(self, request: BrahmaResearchRequest) -> BrahmaResearchBlueprint:
+        graph = build_multiscale_graph(request)
+        pathways = rank_pathways(self.enumerate_candidate_pathways(request))
+        assumptions = self.initial_assumptions(request)
+        uncertainties = self.initial_uncertainties(graph)
+        contradictions: list[ContradictionRecord] = []
+        missing = self.identify_missing_knowledge(graph, pathways)
+        fingerprint = build_provenance_fingerprint(
+            request,
+            code_revision=self.code_revision,
+            inputs={"decomposition_nodes": len(graph), "pathway_count": len(pathways)},
+        )
+        return BrahmaResearchBlueprint(
             request=request,
-            decomposition=decomposition,
+            decomposition_graph=graph,
             pathways=pathways,
-            missing_knowledge=self.identify_missing_knowledge(request, decomposition),
+            assumptions=assumptions,
+            uncertainties=uncertainties,
+            contradictions=contradictions,
+            missing_knowledge=missing,
+            evidence_state=classify_blueprint(pathways),
+            provenance_fingerprint=fingerprint,
         )
 
-    def decompose_target(self, request: CreationRequest) -> Dict[str, Any]:
-        return {
-            "target": request.target_name,
-            "system": {},
-            "components": [],
-            "materials": [],
-            "molecules": [],
-            "elements": [],
-            "atomic_or_quantum_models": [],
-            "status": "RESEARCH_REQUIRED",
-        }
-
-    def enumerate_candidate_pathways(
-        self,
-        request: CreationRequest,
-        decomposition: Dict[str, Any],
-    ) -> List[CandidatePathway]:
+    def enumerate_candidate_pathways(self, request: BrahmaResearchRequest) -> list[CandidatePathway]:
+        # Phase 1 deliberately returns no invented pathway. Domain/evidence
+        # adapters will populate this in later Phase 1 increments.
         return []
 
-    def identify_missing_knowledge(
-        self,
-        request: CreationRequest,
-        decomposition: Dict[str, Any],
-    ) -> List[str]:
+    def initial_assumptions(self, request: BrahmaResearchRequest) -> list[ResearchAssumption]:
         return [
-            "Validated target decomposition",
-            "Evidence-backed candidate synthesis/fabrication pathways",
-            "Resource and energy estimates",
-            "Relevant simulation models",
+            ResearchAssumption(
+                statement="Requested target remains within the declared safe/legal scope",
+                rationale=request.allowed_scope,
+                critical=True,
+            )
         ]
+
+    def initial_uncertainties(self, graph) -> list[ResearchUncertainty]:
+        return [
+            ResearchUncertainty(
+                item=node.level,
+                source="unresolved decomposition",
+                impact="blocks pathway confidence",
+            )
+            for node in graph
+            if node.name == "UNRESOLVED"
+        ]
+
+    def identify_missing_knowledge(self, graph, pathways) -> list[str]:
+        missing = [
+            f"Resolve {node.level} decomposition"
+            for node in graph
+            if node.name == "UNRESOLVED"
+        ]
+        if not pathways:
+            missing.append("Evidence-backed candidate synthesis/fabrication pathways")
+        missing.extend([
+            "Resource and energy estimates",
+            "Applicable validated simulation models",
+        ])
+        return missing
