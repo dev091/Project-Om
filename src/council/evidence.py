@@ -16,7 +16,8 @@ from typing import Iterable
 from src.brahma.schemas import ContradictionRecord, ResearchAssumption
 
 
-_IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9_]*:[A-Za-z0-9][A-Za-z0-9._:-]*$")
+_ID_SEGMENT = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"
+_IDENTIFIER = re.compile(rf"^[A-Z][A-Z0-9_]*:{_ID_SEGMENT}(?::{_ID_SEGMENT})*$")
 
 
 def _nonblank(value: str, field_name: str) -> str:
@@ -54,6 +55,27 @@ class EvidenceGrade(str, Enum):
     ENGINEERING_FEASIBLE = "engineering_feasible"
     FRONTIER = "frontier"
     SPECULATIVE = "speculative"
+
+
+# Canonical Phase 1 rubric. Promotion is enforced in ``ClaimLedger.validate``;
+# these strings are audit-facing criteria, not a numeric confidence score.
+GRADE_PROMOTION_CRITERIA = {
+    EvidenceGrade.DEMONSTRATED: (
+        "nonblank falsification criteria; direct observation; at least two "
+        "distinct source records; no open contradiction"
+    ),
+    EvidenceGrade.ENGINEERING_FEASIBLE: (
+        "nonblank falsification criteria; observation plus calculation; at "
+        "least two distinct source records; no open contradiction"
+    ),
+    EvidenceGrade.FRONTIER: (
+        "nonblank falsification criteria; at least one non-speculative "
+        "support; no open contradiction"
+    ),
+    EvidenceGrade.SPECULATIVE: (
+        "no promotion asserted; missing evidence and dissent remain visible"
+    ),
+}
 
 
 class EvidenceModality(str, Enum):
@@ -118,6 +140,7 @@ class ClaimRecord:
     support_ids: tuple[str, ...] = ()
     assumption_ids: tuple[str, ...] = ()
     contradiction_ids: tuple[str, ...] = ()
+    falsification_criteria: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "claim_id", validate_identifier(self.claim_id, "CLM"))
@@ -128,6 +151,10 @@ class ClaimRecord:
         object.__setattr__(
             self, "contradiction_ids", _tuple_of_ids(self.contradiction_ids, "CTR", "contradiction_ids")
         )
+        criteria = self.falsification_criteria.strip()
+        if self.grade is not EvidenceGrade.SPECULATIVE and not criteria:
+            raise ValueError("promoted claim requires nonblank falsification_criteria")
+        object.__setattr__(self, "falsification_criteria", criteria)
 
 
 @dataclass(frozen=True)
@@ -187,8 +214,15 @@ class EvidenceRecord:
             corroborated = self.independently_corrobated
         if not isinstance(corroborated, bool):
             raise ValueError("independently_corroborated must be boolean")
-        if modality is EvidenceModality.SPECULATION and grade is not EvidenceGrade.SPECULATIVE:
-            raise ValueError("speculation cannot promote a claim above speculative")
+        if grade is not EvidenceGrade.SPECULATIVE:
+            raise ValueError(
+                "legacy evidence records are migration-only and cannot promote "
+                "a claim above speculative"
+            )
+        if corroborated:
+            raise ValueError(
+                "legacy evidence records cannot self-declare independent corroboration"
+            )
 
         claim_id = self.claim_id if self.claim_id is not None else _auto_id("CLM", claim)
         source_id = self.source_id if self.source_id is not None else _auto_id("SRC", source)
@@ -210,16 +244,20 @@ class EvidenceRecord:
         object.__setattr__(self, "independently_corroborated", corroborated)
 
 
-@dataclass
+@dataclass(frozen=True)
 class ClaimLedger:
-    records: list[EvidenceRecord] = field(default_factory=list)
-    sources: list[SourceRecord] = field(default_factory=list)
-    claims: list[ClaimRecord] = field(default_factory=list)
-    supports: list[SupportRecord] = field(default_factory=list)
-    assumptions: list[ResearchAssumption] = field(default_factory=list)
-    contradictions: list[ContradictionRecord] = field(default_factory=list)
+    records: tuple[EvidenceRecord, ...] = field(default_factory=tuple)
+    sources: tuple[SourceRecord, ...] = field(default_factory=tuple)
+    claims: tuple[ClaimRecord, ...] = field(default_factory=tuple)
+    supports: tuple[SupportRecord, ...] = field(default_factory=tuple)
+    assumptions: tuple[ResearchAssumption, ...] = field(default_factory=tuple)
+    contradictions: tuple[ContradictionRecord, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
+        for name in (
+            "records", "sources", "claims", "supports", "assumptions", "contradictions"
+        ):
+            object.__setattr__(self, name, tuple(getattr(self, name)))
         self.validate()
 
     @staticmethod
@@ -245,6 +283,11 @@ class ClaimLedger:
                 raise ValueError(f"support {support.support_id} references unknown claim {support.claim_id}")
             if support.source_id not in source_by_id:
                 raise ValueError(f"support {support.support_id} references unknown source {support.source_id}")
+            claim = claim_by_id[support.claim_id]
+            if support.support_id not in claim.support_ids:
+                raise ValueError(
+                    f"support {support.support_id} does not link back from claim {support.claim_id}"
+                )
 
         for claim in self.claims:
             for support_id in claim.support_ids:
@@ -271,9 +314,20 @@ class ClaimLedger:
                 raise ValueError(
                     f"assumption {assumption.assumption_id} must link to at least one claim"
                 )
+            if assumption.critical and (
+                not assumption.rationale.strip() or not assumption.source_ids
+            ):
+                raise ValueError(
+                    f"critical assumption {assumption.assumption_id} requires "
+                    "a rationale and at least one source"
+                )
             for claim_id in assumption.claim_ids:
                 if claim_id not in claim_by_id:
                     raise ValueError(f"assumption {assumption.assumption_id} references unknown claim {claim_id}")
+                if assumption.assumption_id not in claim_by_id[claim_id].assumption_ids:
+                    raise ValueError(
+                        f"assumption {assumption.assumption_id} does not link back from claim {claim_id}"
+                    )
             for source_id in assumption.source_ids:
                 if source_id not in source_by_id:
                     raise ValueError(f"assumption {assumption.assumption_id} references unknown source {source_id}")
@@ -288,16 +342,27 @@ class ClaimLedger:
                     raise ValueError(
                         f"contradiction {contradiction.contradiction_id} references unknown claim {claim_id}"
                     )
+                if contradiction.contradiction_id not in claim_by_id[claim_id].contradiction_ids:
+                    raise ValueError(
+                        f"contradiction {contradiction.contradiction_id} does not link back from claim {claim_id}"
+                    )
             for source_id in contradiction.source_ids:
                 if source_id not in source_by_id:
                     raise ValueError(
                         f"contradiction {contradiction.contradiction_id} references unknown source {source_id}"
                     )
+            for source_id in contradiction.resolution_source_ids:
+                if source_id not in source_by_id:
+                    raise ValueError(
+                        f"contradiction {contradiction.contradiction_id} resolution references "
+                        f"unknown source {source_id}"
+                    )
 
-        substantive_support = {
-            support.claim_id
-            for support in self.supports
-            if support.modality is not EvidenceModality.SPECULATION
+        supports_by_claim = {
+            claim_id: tuple(
+                support for support in self.supports if support.claim_id == claim_id
+            )
+            for claim_id in claim_by_id
         }
         open_contradictions = {
             claim_id
@@ -306,21 +371,68 @@ class ClaimLedger:
             for claim_id in contradiction.claim_ids
         }
         for claim in self.claims:
-            if claim.grade is not EvidenceGrade.SPECULATIVE and claim.claim_id not in substantive_support:
+            supports = supports_by_claim[claim.claim_id]
+            substantive = tuple(
+                support
+                for support in supports
+                if support.modality is not EvidenceModality.SPECULATION
+            )
+            source_locators = tuple(
+                source_by_id[support.source_id].locator.strip()
+                for support in substantive
+            )
+            source_identity_count = len(
+                {locator.rstrip("/") for locator in source_locators if locator}
+            )
+            modalities = {support.modality for support in substantive}
+            if (
+                claim.grade is not EvidenceGrade.SPECULATIVE
+                and substantive
+                and any(not locator for locator in source_locators)
+            ):
+                raise ValueError(
+                    f"promoted claim {claim.claim_id} requires a nonblank locator "
+                    "for every substantive source"
+                )
+            if (
+                any(support.independently_corroborated for support in supports)
+                and source_identity_count < 2
+            ):
+                raise ValueError(
+                    f"claim {claim.claim_id} cannot self-declare independent corroboration "
+                    "from fewer than two distinct sources (by locator)"
+                )
+            if claim.grade is not EvidenceGrade.SPECULATIVE and not substantive:
                 raise ValueError(f"unsupported claim {claim.claim_id} cannot be promoted above speculative")
             if claim.grade is not EvidenceGrade.SPECULATIVE and claim.claim_id in open_contradictions:
                 raise ValueError(f"claim {claim.claim_id} has an open contradiction and cannot be promoted")
+            if claim.grade is EvidenceGrade.DEMONSTRATED:
+                if EvidenceModality.OBSERVATION not in modalities:
+                    raise ValueError(
+                        f"demonstrated claim {claim.claim_id} requires direct observation; "
+                        "model inference cannot become demonstrated"
+                    )
+                if source_identity_count < 2:
+                    raise ValueError(
+                        f"demonstrated claim {claim.claim_id} requires two distinct source locators"
+                    )
+            if claim.grade is EvidenceGrade.ENGINEERING_FEASIBLE:
+                required = {EvidenceModality.OBSERVATION, EvidenceModality.CALCULATION}
+                if not required.issubset(modalities):
+                    raise ValueError(
+                        f"engineering-feasible claim {claim.claim_id} requires observation "
+                        "and calculation support"
+                    )
+                if source_identity_count < 2:
+                    raise ValueError(
+                        f"engineering-feasible claim {claim.claim_id} requires two distinct source locators"
+                    )
 
     def add(self, record: EvidenceRecord) -> None:
-        if not isinstance(record, EvidenceRecord):
-            raise TypeError("record must be an EvidenceRecord")
-        if any(existing.support_id == record.support_id for existing in self.supports):
-            raise ValueError(f"duplicate support_id: {record.support_id}")
-        if any(existing.support_id == record.support_id for existing in self.records):
-            raise ValueError(f"duplicate support_id: {record.support_id}")
-        self.records.append(record)
+        raise TypeError("ClaimLedger is immutable; construct and validate a replacement ledger")
 
     def claims_without_sources(self) -> list[str]:
+        self.validate()
         linked_claims = {support.claim_id for support in self.supports}
         missing = [claim.claim_id for claim in self.claims if claim.claim_id not in linked_claims]
         # Strict records cannot contain blank sources; this clause preserves the
@@ -329,6 +441,7 @@ class ClaimLedger:
         return missing
 
     def unsupported_claims(self) -> list[str]:
+        self.validate()
         substantive = {
             support.claim_id
             for support in self.supports
@@ -337,6 +450,7 @@ class ClaimLedger:
         return [claim.claim_id for claim in self.claims if claim.claim_id not in substantive]
 
     def frontier_or_speculative(self) -> list[EvidenceRecord | ClaimRecord]:
+        self.validate()
         legacy = [
             record
             for record in self.records
@@ -350,12 +464,24 @@ class ClaimLedger:
         return [*legacy, *claims]
 
     def verification_summary(self) -> dict[str, object]:
+        self.validate()
         total = len(self.records) + len(self.claims)
-        corroborated = sum(record.independently_corroborated for record in self.records)
+        source_by_id = {source.source_id: source for source in self.sources}
         corroborated_claims = {
-            support.claim_id for support in self.supports if support.independently_corroborated
+            claim.claim_id
+            for claim in self.claims
+            if len(
+                {
+                    source_by_id[support.source_id].locator.strip().rstrip("/")
+                    for support in self.supports
+                    if support.claim_id == claim.claim_id
+                    and support.modality is not EvidenceModality.SPECULATION
+                    and source_by_id[support.source_id].locator.strip()
+                }
+            )
+            >= 2
         }
-        corroborated += len(corroborated_claims)
+        corroborated = len(corroborated_claims)
         open_contradictions = [
             contradiction.contradiction_id
             for contradiction in self.contradictions
@@ -376,4 +502,7 @@ class ClaimLedger:
                 for contradiction in self.contradictions
                 if contradiction.dissent.strip()
             ],
+            "grade_promotion_criteria": {
+                grade.value: criterion for grade, criterion in GRADE_PROMOTION_CRITERIA.items()
+            },
         }

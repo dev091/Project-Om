@@ -7,7 +7,8 @@ import re
 from typing import Any
 
 
-_IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9_]*:[A-Za-z0-9][A-Za-z0-9._:-]*$")
+_ID_SEGMENT = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"
+_IDENTIFIER = re.compile(rf"^[A-Z][A-Z0-9_]*:{_ID_SEGMENT}(?::{_ID_SEGMENT})*$")
 
 
 def _nonblank(value: str, field_name: str) -> str:
@@ -97,6 +98,8 @@ class ContradictionRecord:
     claim_ids: tuple[str, ...] = ()
     source_ids: tuple[str, ...] = ()
     dissent: str = ""
+    resolution_rationale: str = ""
+    resolution_source_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         claim = _nonblank(self.claim, "claim")
@@ -129,8 +132,24 @@ class ContradictionRecord:
             self, "contradiction_id", _identifier(contradiction_id, "CTR", "contradiction_id")
         )
         object.__setattr__(self, "claim_ids", _linked_ids(claim_ids, "CLM", "claim_ids"))
-        object.__setattr__(self, "source_ids", _linked_ids(self.source_ids, "SRC", "source_ids"))
+        source_ids = _linked_ids(self.source_ids, "SRC", "source_ids")
+        resolution_source_ids = _linked_ids(
+            self.resolution_source_ids, "SRC", "resolution_source_ids"
+        )
+        resolution_rationale = self.resolution_rationale.strip()
+        if status is not ContradictionStatus.OPEN:
+            if not resolution_rationale:
+                raise ValueError(
+                    "resolved/rejected contradiction requires resolution_rationale"
+                )
+            if not resolution_source_ids:
+                raise ValueError(
+                    "resolved/rejected contradiction requires resolution_source_ids"
+                )
+        object.__setattr__(self, "source_ids", source_ids)
         object.__setattr__(self, "dissent", self.dissent.strip())
+        object.__setattr__(self, "resolution_rationale", resolution_rationale)
+        object.__setattr__(self, "resolution_source_ids", resolution_source_ids)
 
 
 @dataclass(frozen=True)
