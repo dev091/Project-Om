@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-10",
+  "source_baseline": "c7ab472dcac4a7c660a4ab54dda3d5307780933d",
+  "local_validation": {
+    "test_command": "python -m unittest discover -s tests -p 'test_*.py'",
+    "test_count": 41,
+    "result": "PASS",
+    "compile_command": "python -m compileall -q src",
+    "compile_result": "PASS",
+    "benchmark_command": "python -m src.simulation.water_reference",
+    "benchmark_result": "analytical_accounting_passed"
+  },
+  "limits": [
+    "CI on the new commit is pending push.",
+    "The stored benchmark is standalone; Brahma integration remains pending.",
+    "These checks do not establish permanent workers or future scheduler success."
+  ]
+}

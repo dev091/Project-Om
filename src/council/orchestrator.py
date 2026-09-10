@@ -72,6 +72,10 @@ class CouncilOrchestrator:
                 **self.skills.status(),
                 "runtime": "council-v0.2",
                 "execution_mode": "research-99-orchestration-ready",
+                "runtime_scope": "planning_and_registry",
+                "model_backend_configured": False,
+                "independent_workers_started_by_api": 0,
+                "research_execution_verified_by_health": False,
                 "quality_target": 99,
                 "research_99_protocol_loaded": bool(self.research_99_protocol.strip()),
             }

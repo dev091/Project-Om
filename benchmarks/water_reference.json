@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "water-reference-1mol-v1",
+  "model": {
+    "id": "standard-state-water-analytical-ledger",
+    "version": "1.0.0",
+    "kind": "analytical_reference_ledger",
+    "decimal_precision": 50
+  },
+  "reference_state": {
+    "temperature_K": "298.15",
+    "pressure_bar": "1",
+    "product_phase": "liquid"
+  },
+  "inputs": {
+    "hydrogen_mol": "1",
+    "oxygen_mol": "0.5",
+    "target_water_mol": "1"
+  },
+  "sources": {
+    "water": {
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "accessed_date": "2026-09-10",
+      "formula": "H2O",
+      "molar_mass_g_per_mol": "18.0153",
+      "formation_enthalpy_kJ_per_mol": "-285.830",
+      "uncertainty": {
+        "reported_plus_minus_kJ_per_mol": "0.040",
+        "coverage": "not_established_from_inspected_record",
+        "reference": "Cox, Wagman, et al., 1984; CODATA Review"
+      }
+    },
+    "hydrogen": {
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "accessed_date": "2026-09-10",
+      "formula": "H2",
+      "molar_mass_g_per_mol": "2.01588"
+    },
+    "oxygen": {
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+      "accessed_date": "2026-09-10",
+      "formula": "O2",
+      "molar_mass_g_per_mol": "31.9988"
+    }
+  },
+  "assumptions": {
+    "feedstock": "existing_H2_and_O2",
+    "gas_reference": "ideal_gas_standard_state",
+    "elemental_formation_enthalpy": "zero_by_reference_state_convention",
+    "boundary_work": "constant_pressure_only_pressure_volume_work",
+    "endpoint_temperature": "both_endpoints_at_reference_temperature",
+    "macroscopic_kinetic_potential_changes": "neglected",
+    "conversion": "stipulated_endpoint_not_predicted_yield_or_rate",
+    "mass_model": "chemical_precision_with_rounded_conventional_molar_masses",
+    "heat_sign": "positive_into_reacting_system",
+    "upstream_energy_and_equipment": "not_estimated",
+    "physical_experiment": "none",
+    "quantum_or_dynamic_solver": "none"
+  },
+  "tolerances": {
+    "mass_rounding_g_per_mol_water": "0.0001",
+    "enthalpy_arithmetic_kJ_per_mol_water": "0.000001"
+  }
+}

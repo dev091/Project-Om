@@ -13,6 +13,10 @@ class QuorumPolicy:
 
 
 def evaluate_quorum(results: list[AgentResult], policy: QuorumPolicy = QuorumPolicy()) -> dict:
+    agent_ids = [r.agent_id.strip() for r in results]
+    unique_agent_ids = set(agent_ids) - {""}
+    duplicate_agent_ids = sorted({agent_id for agent_id in agent_ids if agent_ids.count(agent_id) > 1})
+    identities_valid = bool(agent_ids) and all(agent_ids) and not duplicate_agent_ids
     teams = {r.team_id for r in results}
     roles = {r.role for r in results}
     uncited = [r for r in results if not r.citations]
@@ -21,7 +25,8 @@ def evaluate_quorum(results: list[AgentResult], policy: QuorumPolicy = QuorumPol
         if uncited else 0.0
     )
     passed = (
-        len(results) >= policy.min_agents
+        identities_valid
+        and len(unique_agent_ids) >= policy.min_agents
         and len(teams) >= policy.min_teams
         and (not policy.require_red_team or any("red" in role or "skeptic" in role for role in roles))
         and mean_uncited_conf <= policy.max_mean_confidence_without_citations
@@ -29,6 +34,9 @@ def evaluate_quorum(results: list[AgentResult], policy: QuorumPolicy = QuorumPol
     return {
         "passed": passed,
         "agent_count": len(results),
+        "unique_agent_count": len(unique_agent_ids),
+        "identities_valid": identities_valid,
+        "duplicate_agent_ids": duplicate_agent_ids,
         "team_count": len(teams),
         "roles": sorted(roles),
         "uncited_result_count": len(uncited),

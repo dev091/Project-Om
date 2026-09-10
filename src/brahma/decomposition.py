@@ -26,7 +26,8 @@ def build_multiscale_graph(request: BrahmaResearchRequest) -> list[Decomposition
         level="product",
         name=request.target_name,
         properties={"intent": request.intent, **request.required_properties},
-        evidence_state=EvidenceState.DEMONSTRATED,
+        # A user-supplied target name is an intent, not demonstrated evidence.
+        evidence_state=EvidenceState.SPECULATIVE,
     )
     nodes = [root]
     parent = root.node_id

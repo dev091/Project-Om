@@ -23,15 +23,22 @@ class RunManifest:
 
 
 def reproducibility_check(manifest: RunManifest) -> dict[str, Any]:
+    """Check required metadata only; this does not execute or verify a rerun."""
+    placeholders = {"unknown", "none", "null", "n/a", "na", "tbd", "placeholder", "unspecified", "pending", "unresolved"}
+
+    def supplied(value: str) -> bool:
+        return bool(value and value.strip() and value.strip().lower() not in placeholders)
+
     missing = []
-    if not manifest.code_revision:
+    if not supplied(manifest.code_revision):
         missing.append("code_revision")
-    if not manifest.model_or_solver:
+    if not supplied(manifest.model_or_solver):
         missing.append("model_or_solver")
-    if not manifest.data_sources:
+    if not manifest.data_sources or not all(supplied(source) for source in manifest.data_sources):
         missing.append("data_sources")
     return {
         "reproducible_manifest": not missing,
         "missing": missing,
         "fingerprint": manifest.fingerprint(),
+        "validation_scope": "metadata_only",
     }

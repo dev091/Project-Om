@@ -1,0 +1,108 @@
+{
+  "assumptions": {
+    "boundary_work": "constant_pressure_only_pressure_volume_work",
+    "conversion": "stipulated_endpoint_not_predicted_yield_or_rate",
+    "elemental_formation_enthalpy": "zero_by_reference_state_convention",
+    "endpoint_temperature": "both_endpoints_at_reference_temperature",
+    "feedstock": "existing_H2_and_O2",
+    "gas_reference": "ideal_gas_standard_state",
+    "heat_sign": "positive_into_reacting_system",
+    "macroscopic_kinetic_potential_changes": "neglected",
+    "mass_model": "chemical_precision_with_rounded_conventional_molar_masses",
+    "physical_experiment": "none",
+    "quantum_or_dynamic_solver": "none",
+    "upstream_energy_and_equipment": "not_estimated"
+  },
+  "benchmark_id": "water-reference-1mol-v1",
+  "checks": {
+    "hydrogen_atom_balance": true,
+    "liquid_reference_enthalpy_arithmetic": true,
+    "oxygen_atom_balance": true,
+    "rounded_mass_balance": true
+  },
+  "claim_scope": "source_lookup_and_analytical_ledger_only",
+  "inputs": {
+    "hydrogen_mol": "1",
+    "oxygen_mol": "0.5",
+    "target_water_mol": "1"
+  },
+  "limitations": [
+    "No physical experiment or physical matter creation was performed.",
+    "No quantum, kinetic, or dynamic solver was executed.",
+    "Reference lookup is not an independent thermochemical prediction.",
+    "Heat accounting requires the stated boundary and sign convention.",
+    "Enthalpy is not a minimum electricity or total process cost estimate.",
+    "Input domain: nonnegative amounts <= 1e6 mol, <= 24 significant digits, exponent >= -12; target exactly 1 mol.",
+    "Displayed molar masses omit relativistic mass-energy corrections at chemical precision."
+  ],
+  "manifest_sha256": "72851c73a300ddb3e275862f6a208088c3650368739feff72e610e2b4725e70a",
+  "model": {
+    "decimal_precision": 50,
+    "id": "standard-state-water-analytical-ledger",
+    "kind": "analytical_reference_ledger",
+    "version": "1.0.0"
+  },
+  "outputs": {
+    "heat_into_surroundings_kJ": "285.830",
+    "heat_into_system_kJ": "-285.830",
+    "hydrogen_remaining_mol": "0",
+    "mass_residual_g": "0.00002",
+    "minimum_electricity_kJ": null,
+    "oxygen_remaining_mol": "0.0",
+    "system_enthalpy_change_kJ": "-285.830",
+    "total_input_mass_g": "18.01528",
+    "total_output_and_remaining_mass_g": "18.01530",
+    "upstream_energy_kJ": null,
+    "water_mass_g": "18.0153",
+    "water_mol": "1"
+  },
+  "reference_state": {
+    "pressure_bar": "1",
+    "product_phase": "liquid",
+    "temperature_K": "298.15"
+  },
+  "runtime": {
+    "arithmetic": "decimal.Decimal",
+    "language": "Python",
+    "version": "3.12.14"
+  },
+  "source_uncertainty": {
+    "coverage": "not_established_from_inspected_record",
+    "reference": "Cox, Wagman, et al., 1984; CODATA Review",
+    "reported_plus_minus_kJ_per_mol": "0.040"
+  },
+  "sources": {
+    "hydrogen": {
+      "accessed_date": "2026-09-10",
+      "formula": "H2",
+      "molar_mass_g_per_mol": "2.01588",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740"
+    },
+    "oxygen": {
+      "accessed_date": "2026-09-10",
+      "formula": "O2",
+      "molar_mass_g_per_mol": "31.9988",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447"
+    },
+    "water": {
+      "accessed_date": "2026-09-10",
+      "formation_enthalpy_kJ_per_mol": "-285.830",
+      "formula": "H2O",
+      "molar_mass_g_per_mol": "18.0153",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "uncertainty": {
+        "coverage": "not_established_from_inspected_record",
+        "reference": "Cox, Wagman, et al., 1984; CODATA Review",
+        "reported_plus_minus_kJ_per_mol": "0.040"
+      },
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"
+    }
+  },
+  "status": "analytical_accounting_passed",
+  "tolerances": {
+    "enthalpy_arithmetic_kJ_per_mol_water": "0.000001",
+    "mass_rounding_g_per_mol_water": "0.0001"
+  }
+}

@@ -1,36 +1,31 @@
-# ChatGPT Council Live Status
+# Project Om Council execution status
 
-## Validated repository state
+Updated: 2026-09-10.
 
-- Om Research Council registry exists and defines 13 domain teams.
-- Each team uses 8 standard specialist roles: principal investigator, theorist, computational scientist, experimentalist, literature reviewer, skeptic/red-team, reproducibility reviewer, and synthesizer.
-- Baseline topology therefore represents 104 logical specialist roles.
-- Skills registry contains one domain skill entry per council team plus the master Research Council skill.
-- Vishnu verification and Mahesh safety/governance gates are part of the council contract.
-- Research-99 Core CI has completed successfully on the main branch.
+## Verified definitions and current implementation
 
-## ChatGPT operating mode
+- 13 domain teams, eight standard roles per team: 104 unique logical agent definitions.
+- 13 domain skill entries and the master Research Council skill load in the actual runtime.
+- Every team now has a concrete Phase 1 question and acceptance outcomes in research/operations/team-backlog.json.
+- The initial 104-role queue is stored in research/operations/execution-state.json. New scheduled state lives on om-research-operations.
+- src/council/operations.py validates observed start/result records and rejects invalid identities, replayed results and unsupported lifecycle transitions. It does not launch agents or prove uptime.
+- API startup and relevant-domain routing are now tested with installed runtime dependencies. Health explicitly reports a planning/registry API with no configured model backend.
+- Duplicate identities cannot establish review quorum; placeholder provenance cannot establish metadata readiness; a requested target is not automatically demonstrated science.
 
-For Project Om work in ChatGPT, the default operating method is Council Mode:
+## Work actually executed in this commissioning session
 
-1. route the problem to materially relevant domain teams;
-2. apply specialist perspectives and cross-domain review;
-3. require evidence grading and assumptions;
-4. perform red-team/falsification review for consequential claims;
-5. apply physics/math consistency checks where relevant;
-6. apply Vishnu verification;
-7. apply Mahesh safety/governance;
-8. synthesize the result while preserving material dissent and uncertainty.
+Three task-scoped specialist agents executed separate assignments: execution lifecycle implementation, primary-source water benchmark research, and independent runtime/scientific review. Their runtime identities are recorded in research/operations/session-execution.json. Code tests and arithmetic were actually executed. This is not evidence that all 104 logical roles have independently run.
 
-## Boundary
+The source-reviewed water benchmark is a conditional analytical ledger using existing chemical inventory. It does not demonstrate a physical creation device or a quantum solver.
 
-This status does not mean 104 independent background model processes are permanently running inside ChatGPT. It means the Project Om interaction uses the council specification as its active research operating framework. Claims of independent execution are made only when genuinely independent runs have occurred.
+## Background operation
 
-## Current validation conclusion
+The chosen mechanism is an hourly ChatGPT work cycle in America/New_York. Its prompt and persistence contract are in research/operations. The actual enabled state, automation ID and schedule are stored in the activation record on om-research-operations after successful creation.
 
-Council topology: VALIDATED
-Skill registry: VALIDATED
-Core CI: PASSING
-ChatGPT Council operating framework: ACTIVE
-Independent external/background worker processes: NOT CLAIMED
-Research-99 practical certification: NOT YET COMPLETE
+An enabled schedule establishes scheduled work, not successful future execution. A first background run is unverified until its returned output and persisted event exist. There is no claim of 104 permanent background processes or uninterrupted 24/7 uptime. Failures, platform limits and connection interruptions remain observable blockers.
+
+## Phase status
+
+Phase 1 remains IN PROGRESS. Evidence-backed Brahma adapter integration, pathway generation, energy accounting integration and contract freeze still require the gates in validation/phase1-status.md. The six-month plan remains authoritative. Neither role definitions nor passing unit tests establish Research-99 certification.
+
+CI evidence must be read from the exact commit's GitHub Actions run; old success is not transferred to new code.
