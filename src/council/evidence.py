@@ -1,7 +1,52 @@
+"""Fail-closed claim-to-source evidence contracts.
+
+The records in this module describe provenance and epistemic status. They do
+not infer a pathway, turn agreement into evidence, or attach an uncalibrated
+numeric confidence to a claim.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from hashlib import sha256
+import re
+from typing import Iterable
+
+from src.brahma.schemas import ContradictionRecord, ResearchAssumption
+
+
+_IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9_]*:[A-Za-z0-9][A-Za-z0-9._:-]*$")
+
+
+def _nonblank(value: str, field_name: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field_name} must be a nonblank string")
+    return value.strip()
+
+
+def validate_identifier(value: str, prefix: str, field_name: str | None = None) -> str:
+    """Return a normalized identifier or raise for an unstable/invalid one."""
+
+    name = field_name or f"{prefix.lower()}_id"
+    normalized = _nonblank(value, name)
+    if not normalized.startswith(f"{prefix}:") or not _IDENTIFIER.fullmatch(normalized):
+        raise ValueError(f"{name} must be a stable {prefix}:... identifier")
+    return normalized
+
+
+def _auto_id(prefix: str, *parts: str) -> str:
+    """Compatibility ID for legacy constructors; deterministic, never random."""
+
+    digest = sha256("\x1f".join(parts).encode("utf-8")).hexdigest()[:16]
+    return f"{prefix}:AUTO:{digest}"
+
+
+def _tuple_of_ids(values: Iterable[str], prefix: str, field_name: str) -> tuple[str, ...]:
+    result = tuple(validate_identifier(value, prefix, field_name) for value in values)
+    if len(result) != len(set(result)):
+        raise ValueError(f"{field_name} contains duplicate identifiers")
+    return result
 
 
 class EvidenceGrade(str, Enum):
@@ -11,36 +56,324 @@ class EvidenceGrade(str, Enum):
     SPECULATIVE = "speculative"
 
 
+class EvidenceModality(str, Enum):
+    """What the cited item contributes, never how persuasive it sounds."""
+
+    SOURCE_REPORT = "source_report"
+    OBSERVATION = "observation"
+    CALCULATION = "calculation"
+    MODEL_INFERENCE = "model_inference"
+    EXTRAPOLATION = "extrapolation"
+    SPECULATION = "speculation"
+
+
+def _grade(value: EvidenceGrade | str) -> EvidenceGrade:
+    if isinstance(value, EvidenceGrade):
+        return value
+    try:
+        return EvidenceGrade(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"unknown evidence grade: {value!r}") from exc
+
+
+def _modality(value: EvidenceModality | str) -> EvidenceModality:
+    if isinstance(value, EvidenceModality):
+        return value
+    aliases = {
+        "report": EvidenceModality.SOURCE_REPORT,
+        "source": EvidenceModality.SOURCE_REPORT,
+        "model": EvidenceModality.MODEL_INFERENCE,
+        "simulation": EvidenceModality.MODEL_INFERENCE,
+    }
+    if value in aliases:
+        return aliases[value]
+    try:
+        return EvidenceModality(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            "source_type/modality must be source_report, observation, "
+            "calculation, model_inference, extrapolation, or speculation"
+        ) from exc
+
+
+@dataclass(frozen=True)
+class SourceRecord:
+    source_id: str
+    citation: str
+    locator: str = ""
+    notes: str = ""
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "source_id", validate_identifier(self.source_id, "SRC"))
+        object.__setattr__(self, "citation", _nonblank(self.citation, "citation"))
+        if self.locator:
+            object.__setattr__(self, "locator", self.locator.strip())
+
+
+@dataclass(frozen=True)
+class ClaimRecord:
+    claim_id: str
+    statement: str
+    grade: EvidenceGrade = EvidenceGrade.SPECULATIVE
+    support_ids: tuple[str, ...] = ()
+    assumption_ids: tuple[str, ...] = ()
+    contradiction_ids: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "claim_id", validate_identifier(self.claim_id, "CLM"))
+        object.__setattr__(self, "statement", _nonblank(self.statement, "statement"))
+        object.__setattr__(self, "grade", _grade(self.grade))
+        object.__setattr__(self, "support_ids", _tuple_of_ids(self.support_ids, "SUP", "support_ids"))
+        object.__setattr__(self, "assumption_ids", _tuple_of_ids(self.assumption_ids, "ASM", "assumption_ids"))
+        object.__setattr__(
+            self, "contradiction_ids", _tuple_of_ids(self.contradiction_ids, "CTR", "contradiction_ids")
+        )
+
+
+@dataclass(frozen=True)
+class SupportRecord:
+    support_id: str
+    claim_id: str
+    source_id: str
+    modality: EvidenceModality
+    independently_corroborated: bool = False
+    notes: str = ""
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "support_id", validate_identifier(self.support_id, "SUP"))
+        object.__setattr__(self, "claim_id", validate_identifier(self.claim_id, "CLM"))
+        object.__setattr__(self, "source_id", validate_identifier(self.source_id, "SRC"))
+        object.__setattr__(self, "modality", _modality(self.modality))
+        if not isinstance(self.independently_corroborated, bool):
+            raise ValueError("independently_corroborated must be boolean")
+
+
+# Readable compatibility aliases for callers that use the contract nouns.
+SourceType = EvidenceModality
+ClaimSupport = SupportRecord
+
+
 @dataclass(frozen=True)
 class EvidenceRecord:
+    """Backward-conscious atomic record.
+
+    The original four positional fields remain valid. Stable IDs are accepted
+    explicitly and otherwise derived deterministically from legacy content.
+    New code should prefer ``SourceRecord`` + ``ClaimRecord`` + ``SupportRecord``.
+    """
+
     claim: str
     source: str
-    source_type: str
-    grade: EvidenceGrade
-    independently_corrobated: bool = False
+    source_type: EvidenceModality | str
+    grade: EvidenceGrade | str
+    independently_corrobated: bool | None = None
     notes: str = ""
+    claim_id: str | None = None
+    source_id: str | None = None
+    support_id: str | None = None
+    independently_corroborated: bool = False
+
+    def __post_init__(self) -> None:
+        claim = _nonblank(self.claim, "claim")
+        source = _nonblank(self.source, "source")
+        modality = _modality(self.source_type)
+        grade = _grade(self.grade)
+        corroborated = self.independently_corroborated
+        if self.independently_corrobated is not None:
+            if not isinstance(self.independently_corrobated, bool):
+                raise ValueError("independently_corrobated must be boolean")
+            if corroborated and corroborated != self.independently_corrobated:
+                raise ValueError("conflicting corroboration spellings")
+            corroborated = self.independently_corrobated
+        if not isinstance(corroborated, bool):
+            raise ValueError("independently_corroborated must be boolean")
+        if modality is EvidenceModality.SPECULATION and grade is not EvidenceGrade.SPECULATIVE:
+            raise ValueError("speculation cannot promote a claim above speculative")
+
+        claim_id = self.claim_id if self.claim_id is not None else _auto_id("CLM", claim)
+        source_id = self.source_id if self.source_id is not None else _auto_id("SRC", source)
+        support_id = (
+            self.support_id
+            if self.support_id is not None
+            else _auto_id("SUP", claim_id, source_id, modality.value)
+        )
+        object.__setattr__(self, "claim", claim)
+        object.__setattr__(self, "source", source)
+        object.__setattr__(self, "source_type", modality)
+        object.__setattr__(self, "grade", grade)
+        object.__setattr__(self, "claim_id", validate_identifier(claim_id, "CLM"))
+        object.__setattr__(self, "source_id", validate_identifier(source_id, "SRC"))
+        object.__setattr__(self, "support_id", validate_identifier(support_id, "SUP"))
+        # Keep the historical misspelling readable while making the corrected
+        # spelling canonical for new callers and summaries.
+        object.__setattr__(self, "independently_corrobated", corroborated)
+        object.__setattr__(self, "independently_corroborated", corroborated)
 
 
 @dataclass
 class ClaimLedger:
     records: list[EvidenceRecord] = field(default_factory=list)
+    sources: list[SourceRecord] = field(default_factory=list)
+    claims: list[ClaimRecord] = field(default_factory=list)
+    supports: list[SupportRecord] = field(default_factory=list)
+    assumptions: list[ResearchAssumption] = field(default_factory=list)
+    contradictions: list[ContradictionRecord] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self.validate()
+
+    @staticmethod
+    def _index(items: Iterable[object], attribute: str) -> dict[str, object]:
+        index: dict[str, object] = {}
+        for item in items:
+            identifier = getattr(item, attribute)
+            if identifier in index:
+                raise ValueError(f"duplicate {attribute}: {identifier}")
+            index[identifier] = item
+        return index
+
+    def validate(self) -> None:
+        source_by_id = self._index(self.sources, "source_id")
+        claim_by_id = self._index(self.claims, "claim_id")
+        support_by_id = self._index(self.supports, "support_id")
+        assumption_by_id = self._index(self.assumptions, "assumption_id")
+        contradiction_by_id = self._index(self.contradictions, "contradiction_id")
+        self._index([*self.supports, *self.records], "support_id")
+
+        for support in self.supports:
+            if support.claim_id not in claim_by_id:
+                raise ValueError(f"support {support.support_id} references unknown claim {support.claim_id}")
+            if support.source_id not in source_by_id:
+                raise ValueError(f"support {support.support_id} references unknown source {support.source_id}")
+
+        for claim in self.claims:
+            for support_id in claim.support_ids:
+                support = support_by_id.get(support_id)
+                if support is None:
+                    raise ValueError(f"claim {claim.claim_id} references unknown support {support_id}")
+                if support.claim_id != claim.claim_id:
+                    raise ValueError(f"support {support_id} belongs to a different claim")
+            for assumption_id in claim.assumption_ids:
+                assumption = assumption_by_id.get(assumption_id)
+                if assumption is None:
+                    raise ValueError(f"claim {claim.claim_id} references unknown assumption {assumption_id}")
+                if claim.claim_id not in assumption.claim_ids:
+                    raise ValueError(f"assumption {assumption_id} does not link back to {claim.claim_id}")
+            for contradiction_id in claim.contradiction_ids:
+                contradiction = contradiction_by_id.get(contradiction_id)
+                if contradiction is None:
+                    raise ValueError(f"claim {claim.claim_id} references unknown contradiction {contradiction_id}")
+                if claim.claim_id not in contradiction.claim_ids:
+                    raise ValueError(f"contradiction {contradiction_id} does not link back to {claim.claim_id}")
+
+        for assumption in self.assumptions:
+            if not assumption.claim_ids:
+                raise ValueError(
+                    f"assumption {assumption.assumption_id} must link to at least one claim"
+                )
+            for claim_id in assumption.claim_ids:
+                if claim_id not in claim_by_id:
+                    raise ValueError(f"assumption {assumption.assumption_id} references unknown claim {claim_id}")
+            for source_id in assumption.source_ids:
+                if source_id not in source_by_id:
+                    raise ValueError(f"assumption {assumption.assumption_id} references unknown source {source_id}")
+
+        for contradiction in self.contradictions:
+            if not contradiction.claim_ids:
+                raise ValueError(
+                    f"contradiction {contradiction.contradiction_id} must link to at least one claim"
+                )
+            for claim_id in contradiction.claim_ids:
+                if claim_id not in claim_by_id:
+                    raise ValueError(
+                        f"contradiction {contradiction.contradiction_id} references unknown claim {claim_id}"
+                    )
+            for source_id in contradiction.source_ids:
+                if source_id not in source_by_id:
+                    raise ValueError(
+                        f"contradiction {contradiction.contradiction_id} references unknown source {source_id}"
+                    )
+
+        substantive_support = {
+            support.claim_id
+            for support in self.supports
+            if support.modality is not EvidenceModality.SPECULATION
+        }
+        open_contradictions = {
+            claim_id
+            for contradiction in self.contradictions
+            if contradiction.resolution_status == "OPEN"
+            for claim_id in contradiction.claim_ids
+        }
+        for claim in self.claims:
+            if claim.grade is not EvidenceGrade.SPECULATIVE and claim.claim_id not in substantive_support:
+                raise ValueError(f"unsupported claim {claim.claim_id} cannot be promoted above speculative")
+            if claim.grade is not EvidenceGrade.SPECULATIVE and claim.claim_id in open_contradictions:
+                raise ValueError(f"claim {claim.claim_id} has an open contradiction and cannot be promoted")
 
     def add(self, record: EvidenceRecord) -> None:
+        if not isinstance(record, EvidenceRecord):
+            raise TypeError("record must be an EvidenceRecord")
+        if any(existing.support_id == record.support_id for existing in self.supports):
+            raise ValueError(f"duplicate support_id: {record.support_id}")
+        if any(existing.support_id == record.support_id for existing in self.records):
+            raise ValueError(f"duplicate support_id: {record.support_id}")
         self.records.append(record)
 
     def claims_without_sources(self) -> list[str]:
-        return [r.claim for r in self.records if not r.source.strip()]
+        linked_claims = {support.claim_id for support in self.supports}
+        missing = [claim.claim_id for claim in self.claims if claim.claim_id not in linked_claims]
+        # Strict records cannot contain blank sources; this clause preserves the
+        # historical method's behavior for any pre-validation objects.
+        missing.extend(record.claim_id for record in self.records if not record.source.strip())
+        return missing
 
-    def frontier_or_speculative(self) -> list[EvidenceRecord]:
-        return [r for r in self.records if r.grade in {EvidenceGrade.FRONTIER, EvidenceGrade.SPECULATIVE}]
+    def unsupported_claims(self) -> list[str]:
+        substantive = {
+            support.claim_id
+            for support in self.supports
+            if support.modality is not EvidenceModality.SPECULATION
+        }
+        return [claim.claim_id for claim in self.claims if claim.claim_id not in substantive]
 
-    def verification_summary(self) -> dict:
-        total = len(self.records)
-        corroborated = sum(r.independently_corrobated for r in self.records)
+    def frontier_or_speculative(self) -> list[EvidenceRecord | ClaimRecord]:
+        legacy = [
+            record
+            for record in self.records
+            if record.grade in {EvidenceGrade.FRONTIER, EvidenceGrade.SPECULATIVE}
+        ]
+        claims = [
+            claim
+            for claim in self.claims
+            if claim.grade in {EvidenceGrade.FRONTIER, EvidenceGrade.SPECULATIVE}
+        ]
+        return [*legacy, *claims]
+
+    def verification_summary(self) -> dict[str, object]:
+        total = len(self.records) + len(self.claims)
+        corroborated = sum(record.independently_corroborated for record in self.records)
+        corroborated_claims = {
+            support.claim_id for support in self.supports if support.independently_corroborated
+        }
+        corroborated += len(corroborated_claims)
+        open_contradictions = [
+            contradiction.contradiction_id
+            for contradiction in self.contradictions
+            if contradiction.resolution_status == "OPEN"
+        ]
         return {
             "total_claim_records": total,
+            "independently_corroborated": corroborated,
+            # Compatibility key retained for downstream readers of the typo.
             "independently_corrobated": corroborated,
             "corroboration_fraction": (corroborated / total) if total else 0.0,
             "missing_sources": self.claims_without_sources(),
+            "unsupported_claims": self.unsupported_claims(),
             "frontier_or_speculative_count": len(self.frontier_or_speculative()),
+            "open_contradictions": open_contradictions,
+            "dissent": [
+                contradiction.dissent
+                for contradiction in self.contradictions
+                if contradiction.dissent.strip()
+            ],
         }
