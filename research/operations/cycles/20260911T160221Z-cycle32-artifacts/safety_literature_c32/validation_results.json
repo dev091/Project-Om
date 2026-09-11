@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "check": "identity_fields",
+      "passed": true
+    },
+    {
+      "check": "exact_team_role",
+      "passed": true
+    },
+    {
+      "check": "exact_run_id",
+      "passed": true
+    },
+    {
+      "check": "unique_source_ids",
+      "passed": true
+    },
+    {
+      "check": "unique_claim_ids",
+      "passed": true
+    },
+    {
+      "check": "stable_source_ids",
+      "passed": true
+    },
+    {
+      "check": "stable_claim_ids",
+      "passed": true
+    },
+    {
+      "check": "source_required_fields",
+      "passed": true
+    },
+    {
+      "check": "source_access_dates",
+      "passed": true
+    },
+    {
+      "check": "official_retrieval_status",
+      "passed": true
+    },
+    {
+      "check": "claims_have_falsifiers",
+      "passed": true
+    },
+    {
+      "check": "claims_have_boundaries",
+      "passed": true
+    },
+    {
+      "check": "supported_claim_links",
+      "passed": true
+    },
+    {
+      "check": "unsupported_claims_explicit",
+      "passed": true
+    },
+    {
+      "check": "no_unknown_source_links",
+      "passed": true
+    },
+    {
+      "check": "source_challenges_present",
+      "passed": true
+    },
+    {
+      "check": "assumptions_present",
+      "passed": true
+    },
+    {
+      "check": "contradictions_present",
+      "passed": true
+    },
+    {
+      "check": "dissent_present",
+      "passed": true
+    },
+    {
+      "check": "phase_not_promoted",
+      "passed": true
+    },
+    {
+      "check": "physical_fail_closed",
+      "passed": true
+    },
+    {
+      "check": "vishnu_mahesh_explicit",
+      "passed": true
+    },
+    {
+      "check": "safe_next_work",
+      "passed": true
+    },
+    {
+      "check": "zero_actions",
+      "passed": true
+    }
+  ],
+  "ledger_sha256": "e529f032d0d622ed204eab9fd5e17083a00e705bf09ec343807b00f06e53a662",
+  "negative_tests": [
+    {
+      "mutation": "missing_run_id",
+      "rejected": true
+    },
+    {
+      "mutation": "duplicate_source_id",
+      "rejected": true
+    },
+    {
+      "mutation": "unknown_source",
+      "rejected": true
+    },
+    {
+      "mutation": "blank_falsifier",
+      "rejected": true
+    },
+    {
+      "mutation": "unsupported_promoted",
+      "rejected": true
+    },
+    {
+      "mutation": "false_freeze",
+      "rejected": true
+    },
+    {
+      "mutation": "physical_unlock",
+      "rejected": true
+    },
+    {
+      "mutation": "false_zero_action",
+      "rejected": true
+    }
+  ],
+  "negative_tests_rejected": 8,
+  "negative_tests_total": 8,
+  "overall_pass": true,
+  "schema_version": "1.0.0",
+  "semantic_checks_passed": 24,
+  "semantic_checks_total": 24,
+  "validator": "cycle32/safety_literature_c32/validate_artifacts.py"
+}
