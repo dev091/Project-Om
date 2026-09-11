@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260911T220358Z",
+  "task": {
+    "task_id": "phase1-initial/particle_nuclear_atomic::synthesizer",
+    "agent_id": "particle_nuclear_atomic::synthesizer",
+    "team_id": "particle_nuclear_atomic",
+    "role": "synthesizer",
+    "question": "Specify elemental, isotope and atomic identity fields required for the first water benchmark without implying nuclear transformation.",
+    "status": "completed",
+    "scientific_acceptance": "rejected",
+    "contract_status": "proposed_not_implemented_not_frozen",
+    "run_id": "20260911T220358Z-pna-synthesis",
+    "execution_reference": "/root/pna_synthesis_c38",
+    "backend": "ChatGPT task-scoped collaboration agent",
+    "started_at": "2026-09-11T22:16:11.402Z",
+    "finished_at": "2026-09-11T22:22:30.690Z"
+  },
+  "ownership": {
+    "allowed": "read-only synthesis package and terminal report under cycle38/pna_synthesis_c38/",
+    "writes_observed": [
+      "cycle38/pna_synthesis_c38/terminal_report.md",
+      "cycle38/pna_synthesis_c38/pna_contract_candidate.json",
+      "cycle38/pna_synthesis_c38/run_manifest.json"
+    ],
+    "repository_code_changed": false,
+    "git_or_remote_state_changed": false,
+    "prior_artifacts_changed": false,
+    "physical_or_external_action": false
+  },
+  "repository_provenance": {
+    "repository": "dev091/Project-Om",
+    "authentication_note": "Private-repository heads are bound to authenticated lifecycle-orchestrator receipts. Anonymous GitHub retrieval returned 404 and was not counted as an independent authentication.",
+    "main": {
+      "sha": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "receipt": "authenticated_lifecycle_context"
+    },
+    "review_head": {
+      "sha": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "receipt": "authenticated_lifecycle_context_and_recovery_local_blob_match_4_of_4"
+    },
+    "operations_pre_start": {
+      "sha": "86e9d8d3e2a50b06202df3803b224e8c87280e36",
+      "receipt": "authenticated_lifecycle_context"
+    },
+    "operations_lifecycle_start": {
+      "sha": "2fb8f7738302d3da5e27428d1d2b3c9bcdb86361",
+      "receipt": "authenticated_lifecycle_start_for_exact_task_run_and_execution_reference"
+    },
+    "cycle38_recovery_commit": {
+      "sha": "50bca9760e5c99720fa90ea163a30dd90b247a64",
+      "receipt": "authenticated_lifecycle_context_and_recovery_artifact_hashes_recomputed"
+    }
+  },
+  "historical_interrupted_task_preserved": {
+    "task_id": "phase1-initial/particle_nuclear_atomic::reproducibility_reviewer",
+    "run_id": "20260910T2258Z-pna-repro",
+    "execution_reference": "/root/pna_repro_cycle14",
+    "status": "failed",
+    "failure_finished_at": "2026-09-10T23:24:34.790Z",
+    "output": null,
+    "output_sha256": null,
+    "rewritten_by_this_run": false
+  },
+  "predecessor_hash_verification": {
+    "result": "5/5_PASS",
+    "files": [
+      {"role": "theorist", "path": "cycle12/pna_theorist_report.md", "sha256": "462da5cf1c6f7cec9ddc74b984f8589e35c16cd7f4c14450638de7e5f6bcf5be", "match": true},
+      {"role": "computational_scientist", "path": "cycle12/pna_computational_report.md", "sha256": "9e3478069cc08b3490e6ae3be11fa7c5ae0c66acb38e14a29d77f9dc4f6ab4a2", "match": true},
+      {"role": "experimentalist", "path": "cycle13/pna_experimental_report.md", "sha256": "8349ecc66b4d5aa92d79cef789eb2f79d5dd7337b15edbbebe9e8aab47d00ed8", "match": true},
+      {"role": "literature_reviewer", "path": "cycle13/pna_literature_report.md", "sha256": "0f9a5ca6c2d41ae5fcb6000695c1ad3d166af1d42f19178141a41706797a0a92", "match": true},
+      {"role": "skeptic_red_team", "path": "cycle13/pna_skeptic_report.md", "sha256": "7e64b9b683116cf6e9eddf03ba86b948106c0ca1b1d57141f9384f458b24624b", "match": true}
+    ]
+  },
+  "recovery_package_hash_verification": {
+    "result": "6/6_RECOMPUTED",
+    "files": [
+      {"path": "cycle38/pna_repro_recovery_c38/terminal_report.md", "sha256": "e74c015c363b33253314c469ffe45bca13f6f5727f842163abab19274e874b3a"},
+      {"path": "cycle38/pna_repro_recovery_c38/run_manifest.json", "sha256": "cd9fd868c53cd843c4b18b16ef1a4fd89c184cfd6af2e1bdb6bfb3a8bab4cb9b"},
+      {"path": "cycle38/pna_repro_recovery_c38/source_checks.json", "sha256": "f2d43c0c6ed30afa6e1ee1cf08a577d5a14ae6a03ad07625c36b8f2ba641f970"},
+      {"path": "cycle38/pna_repro_recovery_c38/independent_atom_inventory.json", "sha256": "3af8ef4bf06024bc155a76d3863ec17523f7813cca4e5ea7cf95f63decb65ec6"},
+      {"path": "cycle38/pna_repro_recovery_c38/pna_negative_attacks.json", "sha256": "f2d0c9ada3a8fa139b9aa75d5a00e093fe1c8ac9129d2364f56c2d3ed23f86db"},
+      {"path": "cycle38/pna_repro_recovery_c38/water_tests.log", "sha256": "713135407d77f87f35cf4724cf8de7ea7883b6cc6882fb4e4f987847af035540"}
+    ]
+  },
+  "evidence_summary": {
+    "boundary": {
+      "temperature": {"value": "298.15", "unit": "K"},
+      "pressure": {"value": "1", "unit": "bar"},
+      "reaction_extent": {"value": "1", "unit": "mol_H2O_stipulated_endpoint"},
+      "feedstock": {"H2": {"value": "1", "unit": "mol"}, "O2": {"value": "0.5", "unit": "mol"}},
+      "physical_sample": false,
+      "physical_device": false,
+      "physical_execution": false
+    },
+    "evaluated_or_defined": [
+      "H atomic number Z=1 and O atomic number Z=8",
+      "CIAAW 2024 normal-material atomic-weight and isotope-composition reference intervals",
+      "NIST evaluated H/O nuclide relative masses",
+      "exact SI Avogadro constant 6.02214076e23 mol^-1",
+      "evaluated water formation enthalpy -285.830 +/- 0.040 kJ/mol"
+    ],
+    "measured_this_run": [],
+    "derived_or_modeled": {
+      "H_residual": {"value": "0", "unit": "mol-atoms"},
+      "O_residual": {"value": "0", "unit": "mol-atoms"},
+      "H_atoms_per_mol_H2O": "1.204428152e24",
+      "O_atoms_per_mol_H2O": "6.02214076e23",
+      "total_nuclei_per_mol_H2O": "1.806642228e24",
+      "total_protons_per_mol_H2O": "6.022140760e24",
+      "total_electrons_if_neutral_per_mol_H2O": "6.022140760e24"
+    },
+    "software_behavior_from_recovery": {
+      "focused_water_tests": "13/13_PASS",
+      "water_cli_golden": "BYTE_IDENTICAL",
+      "strict_water_attacks": {"accepted": 0, "rejected": 12, "errors": 0},
+      "generic_pna_attacks": {"accepted": 12, "rejected": 0, "errors": 0},
+      "latest_full_repository_gate": "79/80_BLOCKED_MISSING_FASTAPI",
+      "duplicate_test_rerun_by_synthesizer": false
+    },
+    "isotope_status": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "nuclear_transformation_claim": false,
+    "matter_creation_claim": false
+  },
+  "sources": {
+    "access_date": "2026-09-11",
+    "source_body_hashes": null,
+    "source_body_hash_status": "UNAVAILABLE_FROM_RETRIEVAL_INTERFACE",
+    "records": [
+      {"source_id": "SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024", "url": "https://ciaaw.org/atomic-weights.htm", "grade": "A2_authoritative_evaluated_table", "modality": "evaluated_reference_data", "sample_measurement": false},
+      {"source_id": "SRC:PNA:RECOVERY:C38:CIAAW-ISO-2024", "url": "https://ciaaw.org/isotopic-abundances.htm", "grade": "A2_authoritative_evaluated_table", "modality": "evaluated_reference_data", "sample_measurement": false},
+      {"source_id": "SRC:PNA:RECOVERY:C38:NIST-H", "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H", "grade": "A2_authoritative_evaluated_database", "modality": "evaluated_reference_data", "sample_measurement": false},
+      {"source_id": "SRC:PNA:RECOVERY:C38:NIST-O", "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O", "grade": "A2_authoritative_evaluated_database", "modality": "evaluated_reference_data", "sample_measurement": false},
+      {"source_id": "SRC:PNA:RECOVERY:C38:BIPM-MOLE", "url": "https://www.bipm.org/en/si-base-units/mole", "grade": "A0_defining_SI_standard", "modality": "definition", "sample_measurement": false},
+      {"source_id": "SRC:PNA:RECOVERY:C38:IUPAC-PERIODIC", "url": "https://iupac.org/what-we-do/periodic-table-of-elements/", "grade": "A1_authoritative_standard_context", "modality": "standard_context", "sample_measurement": false},
+      {"source_id": "SRC-WAT-001", "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2", "grade": "evaluated_thermochemical_reference", "modality": "evaluated_reference_data", "sample_measurement": false},
+      {"source_id": "SRC-WAT-007", "url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf", "grade": "A1_primary_historical_experiment", "modality": "primary_experimental_report", "sample_measurement": false}
+    ]
+  },
+  "stable_records": {
+    "claim_ids": [
+      "CLM:PNA:SYN:C38:ELEMENT:v1",
+      "CLM:PNA:SYN:C38:IDENTITY:v1",
+      "CLM:PNA:SYN:C38:CHARGE:v1",
+      "CLM:PNA:SYN:C38:ISOTOPE:v1",
+      "CLM:PNA:SYN:C38:PROCESS:v1",
+      "CLM:PNA:SYN:C38:CONTRACT:v1",
+      "CLM:PNA:SYN:C38:RESOURCES:v1"
+    ],
+    "assumption_ids": [
+      "ASM:PNA:SYN:C38:CHEMICAL-SCOPE:v1",
+      "ASM:PNA:SYN:C38:AUTHENTICATED-BYTES:v1",
+      "ASM:PNA:SYN:C38:NEUTRAL:v1",
+      "ASM:PNA:SYN:C38:UNRESOLVED:v1",
+      "ASM:PNA:SYN:C38:ENDPOINT:v1",
+      "ASM:PNA:SYN:C38:MASS:v1"
+    ],
+    "contradiction_ids": [
+      "CTR:PNA:SYN:C38:STRICT-VS-GENERIC:v1",
+      "CTR:PNA:SYN:C38:ELEMENT-VS-NUCLIDE:v1",
+      "CTR:PNA:SYN:C38:REFERENCE-VS-SAMPLE:v1",
+      "CTR:PNA:SYN:C38:CHEMISTRY-VS-CREATION:v1",
+      "CTR:PNA:SYN:C38:ENTHALPY-VS-DEVICE:v1"
+    ],
+    "unknown_ids": [
+      "UNK:PNA:SYN:C38:SAMPLE:v1",
+      "UNK:PNA:SYN:C38:ISOTOPES:v1",
+      "UNK:PNA:SYN:C38:NUCLEAR:v1",
+      "UNK:PNA:SYN:C38:SOURCE-BYTES:v1",
+      "UNK:PNA:SYN:C38:PHYSICAL:v1",
+      "UNK:PNA:SYN:C38:IMPLEMENTATION:v1"
+    ],
+    "dissent_ids": [
+      "DISS:PNA:SYN:C38:WHITELIST:v1",
+      "DISS:PNA:SYN:C38:DOMINANT-ISOTOPE:v1",
+      "DISS:PNA:SYN:C38:SOFTWARE-VS-SCIENCE:v1"
+    ],
+    "falsifier_ids": [
+      "FAL:PNA:SYN:C38:ELEMENT:v1",
+      "FAL:PNA:SYN:C38:ISOTOPE-LEAK:v1",
+      "FAL:PNA:SYN:C38:CHARGE:v1",
+      "FAL:PNA:SYN:C38:PROCESS:v1",
+      "FAL:PNA:SYN:C38:GENERIC:v1",
+      "FAL:PNA:SYN:C38:PROVENANCE:v1",
+      "FAL:PNA:SYN:C38:PHYSICAL:v1",
+      "FAL:PNA:SYN:C38:FREEZE:v1"
+    ]
+  },
+  "resource_and_energy_nulls": {
+    "physical_conversion": null,
+    "physical_yield": null,
+    "rate": null,
+    "purity": null,
+    "minimum_electricity_kJ": null,
+    "device_energy_kJ": null,
+    "upstream_energy_kJ": null,
+    "feedstock_production_energy_kJ": null,
+    "equipment_and_consumables": null,
+    "emissions_kg_CO2e": null,
+    "note": "The evaluated -285.830 kJ/mol reaction enthalpy is separately typed and cannot populate these physical/resource fields."
+  },
+  "gate_status": {
+    "vishnu": "REJECT_CONTRACT_FREEZE",
+    "mahesh": "ALLOW_DIGITAL_ANALYTICAL_ONLY",
+    "phase_1": "IN_PROGRESS",
+    "team_terminality_is_consensus": false
+  },
+  "prioritized_backlog": [
+    {"priority": "P0", "item": "Implement versioned typed PNA records and semantic validator on a separate review branch."},
+    {"priority": "P0", "item": "Commit all stable generic/strict/Cycle12/experimental attacks plus valid controls as regressions."},
+    {"priority": "P0", "item": "Bind canonical source identity, immutable artifact/run provenance and validator-derived promotion."},
+    {"priority": "P1", "item": "Issue independently recomputed element, charge, isotope and nuclide receipts without NOT_EVALUATED coercion."},
+    {"priority": "P1", "item": "Harden source manifest with editions, retrieval state and content hashes where available."},
+    {"priority": "P1", "item": "Run affected/full tests and CI at exact head; resolve fastapi blocker without weakening the gate."},
+    {"priority": "P1", "item": "Obtain independent exact-head skeptic and reproducibility review before reconsidering Vishnu."},
+    {"priority": "P2", "item": "Only if separately authorized, define a measured-sample isotope evidence interface; no physical procedure is authorized here."}
+  ],
+  "outputs": [
+    {"path": "cycle38/pna_synthesis_c38/terminal_report.md", "sha256": "239f9f4a86e021cc32e3fbe341e699760483b7f22ae35f420823f23bf414163b", "bytes": 21847},
+    {"path": "cycle38/pna_synthesis_c38/pna_contract_candidate.json", "sha256": "87c20a07bbe0c030d6699f662822fdaac10460d712d5abdeafe6ab7219209b59", "bytes": 11600}
+  ],
+  "validation": {
+    "kind": "distinct_synthesis_artifact_validation_not_duplicate_repository_test",
+    "command": "jq JSON parse for both machine artifacts; jq fail-closed contract assertions; sha256sum comparison for report and candidate",
+    "result": "PASS",
+    "checks": {
+      "json_parse": "2/2_PASS",
+      "contract_assertions": "15/15_PASS",
+      "output_hashes": "2/2_PASS"
+    },
+    "finished_at": "2026-09-11T22:22:30.690Z"
+  }
+}
