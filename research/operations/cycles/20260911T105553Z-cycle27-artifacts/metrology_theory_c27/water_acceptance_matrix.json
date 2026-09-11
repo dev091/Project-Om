@@ -1,0 +1,43 @@
+{
+  "matrix_version": "0.1.0-candidate",
+  "benchmark_id": "water-reference-1mol-v1",
+  "evaluated_revision_context": {
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "local_export_git_identity": null
+  },
+  "evaluated_at": "2026-09-11",
+  "criteria": [
+    {"criterion_id": "MET-C27-001", "criterion": "Explicit measurand identity and definition", "required_for_freeze": true, "current": "PARTIAL", "basis": "Target and outputs exist, but there is no typed measurand record separating mass, amount, and enthalpy."},
+    {"criterion_id": "MET-C27-002", "criterion": "Units are explicit and dimensionally consistent", "required_for_freeze": true, "current": "PASS", "basis": "mol, g, kJ, K and bar are explicit; independent dimensional/arithmetic reconstruction agrees."},
+    {"criterion_id": "MET-C27-003", "criterion": "Reference state, phase and sign convention are closed", "required_for_freeze": true, "current": "PASS", "basis": "298.15 K, 1 bar, gas/gas/liquid and heat-positive-into-system are recursively pinned."},
+    {"criterion_id": "MET-C27-004", "criterion": "Evaluated reference, primary measurement, analytical result, model result and sample measurement cannot be conflated", "required_for_freeze": true, "current": "PARTIAL", "basis": "Source types and analytical scope exist, but outputs are not typed record-by-record and no schema forbids class promotion."},
+    {"criterion_id": "MET-C27-005", "criterion": "Every external source is bound to retrieved bytes", "required_for_freeze": true, "current": "FAIL", "basis": "Manifest explicitly says retrieved source bytes and content hashes are unavailable."},
+    {"criterion_id": "MET-C27-006", "criterion": "Exact-head software, dependency and environment provenance", "required_for_freeze": true, "current": "FAIL", "basis": "Golden has manifest hash but no exact Git commit, evaluator hash, dependency-lock hash, invocation or canonical environment hash."},
+    {"criterion_id": "MET-C27-007", "criterion": "Calibration traceability is present for instrument measurements and null otherwise", "required_for_freeze": true, "current": "PARTIAL", "basis": "No physical measurement is claimed, correctly avoiding calibration claims, but this distinction is not machine-enforced."},
+    {"criterion_id": "MET-C27-008", "criterion": "Uncertainty budget identifies Type A/B components and sensitivity coefficients", "required_for_freeze": true, "current": "FAIL", "basis": "Only a reported plus/minus 0.040 kJ/mol interval is transcribed; no component budget exists."},
+    {"criterion_id": "MET-C27-009", "criterion": "Coverage factor and coverage probability are explicit", "required_for_freeze": true, "current": "FAIL", "basis": "Coverage is explicitly unknown; 0.040 kJ/mol cannot be treated as standard or expanded uncertainty."},
+    {"criterion_id": "MET-C27-010", "criterion": "Covariance/correlation is represented or explicitly unresolved", "required_for_freeze": true, "current": "FAIL", "basis": "Covariance is listed as unknown but has no typed field or matrix."},
+    {"criterion_id": "MET-C27-011", "criterion": "Decision rule, acceptance interval and guard band are defined", "required_for_freeze": true, "current": "FAIL", "basis": "Regression tolerances are used as hard acceptance limits without a measurement-uncertainty decision rule."},
+    {"criterion_id": "MET-C27-012", "criterion": "Method identity and immutable method inputs", "required_for_freeze": true, "current": "PARTIAL", "basis": "Analytical model ID/version exists, but method code/input/source-byte closure is incomplete."},
+    {"criterion_id": "MET-C27-013", "criterion": "Instrument, configuration and firmware identity", "required_for_freeze": false, "current": "NOT_APPLICABLE", "basis": "No physical instrument or measurement was used."},
+    {"criterion_id": "MET-C27-014", "criterion": "Sample, batch, preparation and custody identity", "required_for_freeze": false, "current": "NOT_APPLICABLE", "basis": "No sample was measured; isotope/sample identity remains UNRESOLVED and must not be inferred."},
+    {"criterion_id": "MET-C27-015", "criterion": "Repeatability evidence", "required_for_freeze": false, "current": "NOT_APPLICABLE", "basis": "No measurement series exists; deterministic software reruns are not measurement repeatability."},
+    {"criterion_id": "MET-C27-016", "criterion": "Independent software reproducibility", "required_for_freeze": true, "current": "PARTIAL", "basis": "Stored manifest/golden and 13 focused tests pass; source bytes, environment lock and authenticated local Git identity remain absent."},
+    {"criterion_id": "MET-C27-017", "criterion": "Conservation and exact analytical arithmetic", "required_for_freeze": true, "current": "PASS", "basis": "H/O atom residuals 0; input 18.01528 g; product 18.0153 g; rounding residual +0.00002 g; delta H -285.830 kJ."},
+    {"criterion_id": "MET-C27-018", "criterion": "Regression tolerance is not misrepresented as physical uncertainty", "required_for_freeze": true, "current": "PASS", "basis": "Artifacts label 1e-6 kJ as arithmetic tolerance and retain source interval separately."},
+    {"criterion_id": "MET-C27-019", "criterion": "Isotope identity remains explicit", "required_for_freeze": true, "current": "PASS", "basis": "isotope_status is required and pinned to UNRESOLVED."},
+    {"criterion_id": "MET-C27-020", "criterion": "Device and upstream energy stay unresolved", "required_for_freeze": true, "current": "PASS", "basis": "physical_device_present=false; minimum_electricity_kJ and upstream_energy_kJ are null."},
+    {"criterion_id": "MET-C27-021", "criterion": "Vishnu has executable, exact-head verification evidence", "required_for_freeze": true, "current": "FAIL", "basis": "No exact-head executable metrology decision rule or independent contract closure is attached."},
+    {"criterion_id": "MET-C27-022", "criterion": "Mahesh prevents physical promotion", "required_for_freeze": true, "current": "PARTIAL", "basis": "This review is digital-only and makes no physical claim; repository-wide physical-boundary enforcement remains unresolved."},
+    {"criterion_id": "MET-C27-023", "criterion": "Required repository gate is green on the reviewed head", "required_for_freeze": true, "current": "FAIL", "basis": "Focused water tests pass, but the latest available full gate is not green because FastAPI is unavailable."}
+  ],
+  "summary": {
+    "PASS": 6,
+    "PARTIAL": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 3,
+    "required_for_freeze_failures": 8,
+    "contract_freeze": "REJECT"
+  }
+}
