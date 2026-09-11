@@ -1,0 +1,103 @@
+{
+  "schema_id": "OM-EPISTEMIC-LITERATURE-CONTRACT-v1",
+  "status": "DETACHED_NORMATIVE_CANDIDATE_NOT_INTEGRATED",
+  "task_id": "phase1-initial/epistemology_frontier::literature_reviewer",
+  "run_id": "20260911T180524Z-epistemology-literature",
+  "access_date": "2026-09-11",
+  "principles": {
+    "atomic_scope": "One record asserts one predicate for one subject, boundary, condition set and time basis.",
+    "weakest_material_dependency": "A conclusion cannot exceed its least-warranted material dependency; grades are never averaged.",
+    "orthogonal_axes": "Scientific warrant, evidence modality, engineering readiness, review state, confidence and safety permission are distinct.",
+    "null_semantics": "null means not measured or unavailable and never means zero; NOT_APPLICABLE requires a reason.",
+    "model_boundary": "A calculation may demonstrate arithmetic and a simulation may demonstrate software output; neither alone demonstrates the modeled physical predicate or practical capability.",
+    "history_preservation": "Correction, retraction, supersession and dissent append immutable events; they never erase the prior record."
+  },
+  "grades": [
+    {
+      "grade_id": "GRD:SPECULATIVE:v1",
+      "value": "speculative",
+      "definition": "A scoped conjecture with absent, unverified, lineage-unknown or predicate-mismatched support, or no credible mechanism.",
+      "minimum": ["atomic predicate", "scope and boundary", "structured discriminator or NON_FALSIFIABLE"],
+      "promotion_requires": ["one-step transition only", "substantive predicate-matched support", "alternative hypothesis", "predeclared discriminating test and stop rule"],
+      "cannot_establish": ["truth", "feasibility", "capability", "safety", "permission"]
+    },
+    {
+      "grade_id": "GRD:FRONTIER:v1",
+      "value": "frontier",
+      "definition": "A falsifiable research claim with a declared mechanism, substantive support and discriminating test, but unresolved barriers or validation gaps.",
+      "minimum": ["all speculative fields", "at least one substantive support lineage", "alternative hypothesis", "sensitivity", "stop rule", "no unacknowledged hard-constraint conflict"],
+      "promotion_requires": ["governing constraints established within scope", "two materially independent lineages", "direct relevant-environment evidence", "complete conservative ledgers", "exact-scope gates"],
+      "cannot_establish": ["engineering feasibility", "integrated demonstration", "production readiness", "safety", "permission"]
+    },
+    {
+      "grade_id": "GRD:ENGINEERING-FEASIBLE:v1",
+      "value": "engineering_feasible",
+      "definition": "A scoped engineering proposition supported by established governing constraints, relevant-environment evidence and complete conservative engineering ledgers.",
+      "minimum": ["frontier gates", "two materially independent evidence-generating lineages", "direct relevant-environment observation", "matter, species/isotope, mass, energy, upstream-energy, resource, equipment, control, metrology, uncertainty, reliability, scale, yield/purity, cost, waste and safety boundaries", "Vishnu exact-claim pass", "Mahesh exact-action non-prohibition"],
+      "promotion_requires": ["repeated integrated operation in stated conditions", "independent verification", "acceptance against predeclared tolerances"],
+      "cannot_establish": ["production capability", "unbounded scale", "general safety", "regulatory approval", "permission outside exact receipt"]
+    },
+    {
+      "grade_id": "GRD:DEMONSTRATED:v1",
+      "value": "demonstrated",
+      "render_as": "demonstrated within exact scope",
+      "definition": "The exact scoped predicate was directly established by adequate observation or actual computation/runtime with appropriate uncertainty, provenance, controls and independent challenge.",
+      "minimum": ["predicate-specific evidence route", "exact scope, boundary, conditions and time", "quantified uncertainty or justified exact-digital semantics", "materially independent challenge", "reproduction or replication receipt as applicable", "no open critical contradiction"],
+      "cannot_establish": ["broader predicate", "different endpoint", "future capability", "general safety", "permission"]
+    }
+  ],
+  "evidence_modalities": [
+    {"id": "MOD:MEASURED:v1", "value": "measured_data", "requires": ["raw observation", "measurand", "unit", "method", "calibration", "controls", "uncertainty", "sample and boundary"]},
+    {"id": "MOD:REFERENCE:v1", "value": "evaluated_reference", "requires": ["issuer", "version", "exact locator", "phase/state/scope match"], "limit": "Supports the referenced value or rule only; it is not a new observation."},
+    {"id": "MOD:CALCULATION:v1", "value": "calculation", "requires": ["actual run", "inputs", "equations", "units", "code/environment", "output digest", "tolerance"], "limit": "Demonstrates arithmetic only."},
+    {"id": "MOD:MODEL:v1", "value": "modeled_output", "requires": ["equations", "parameters", "boundary", "solver", "validation domain", "sensitivity"], "limit": "Without direct predicate-matched observation the physical claim is capped at frontier."},
+    {"id": "MOD:SOFTWARE:v1", "value": "software_check", "requires": ["exact revision", "command", "environment", "exit state", "output digest"], "limit": "Demonstrates covered software behavior, not scientific truth."},
+    {"id": "MOD:NORMATIVE:v1", "value": "normative_policy", "requires": ["issuer", "version", "jurisdiction or applicability"], "limit": "Constrains process; it is not empirical proof or authorization outside scope."}
+  ],
+  "orthogonal_axes": {
+    "claim_kind": ["reference_data", "scientific_constraint", "direct_measurement", "calculation_result", "model_prediction", "engineering_capability", "material_identity", "biological_safety", "food_suitability", "nuclear_transformation", "runtime_state"],
+    "review_state": ["unreviewed", "challenged", "reproduced", "replicated", "accepted_within_scope", "corrected", "retracted"],
+    "readiness": ["research_only", "analytical_or_lab_concept", "component_validated", "prototype_relevant_environment", "integrated_operational"],
+    "permission": ["digital_only", "simulation_only", "human_review_required", "restricted_research_only", "rejected", "separately_authorized"],
+    "confidence": ["uncalibrated", "low", "medium", "high"]
+  },
+  "promotion_rules": [
+    {"rule_id": "TRN:SPECULATIVE:FRONTIER:v1", "from": "speculative", "to": "frontier", "must": ["falsifiable predicate", "substantive support", "alternative", "distinguishing test", "sensitivity", "stop rule"]},
+    {"rule_id": "TRN:FRONTIER:ENGINEERING:v1", "from": "frontier", "to": "engineering_feasible", "must": ["established constraints", "two independent lineages", "relevant-environment observation", "complete conservative ledgers", "Vishnu pass", "Mahesh exact-action non-prohibition"]},
+    {"rule_id": "TRN:ENGINEERING:DEMONSTRATED:v1", "from": "engineering_feasible", "to": "demonstrated", "must": ["predicate-specific direct evidence", "integrated repeats where capability claim", "independent challenge", "reproduction or replication receipt", "no open critical contradiction"]}
+  ],
+  "demotion_and_correction": [
+    {"rule_id": "LIFE:CORRECTION:v1", "trigger": "bounded error that does not invalidate the core scoped result", "action": "create corrected version, retain original bytes and event, recompute dependencies, regrade affected claims"},
+    {"rule_id": "LIFE:RETRACTION:v1", "trigger": "fabrication, falsification, invalid source, decisive scoped falsifier or invalidating critical defect", "action": "mark affected claim retracted, remove its promotion weight, transitively re-evaluate dependents, preserve notice and original record"},
+    {"rule_id": "LIFE:SUPERSESSION:v1", "trigger": "new authoritative version or material semantic revision", "action": "link old and new versions, prevent stale evidence from satisfying current-version gates until reviewed"},
+    {"rule_id": "LIFE:REOPEN:v1", "trigger": "new independent evidence after retraction or unresolved state", "action": "create a new claim version beginning at speculative; retain prior state and rationale"}
+  ],
+  "independence": {
+    "required_lineage_fields": ["source_identity", "originating_activity", "upstream_data", "implementation", "operator_or_agent", "instrument_or_runtime", "organization_or_control_domain", "conflicts"],
+    "not_independent": ["two personas in one runtime", "two URLs or DOIs for identical bytes", "same upstream dataset", "same code and data rerun", "mirror", "self-citation", "shared calibration path capable of common error"],
+    "unknown_policy": "Unknown material lineage is UNRESOLVED and cannot satisfy an independence gate."
+  },
+  "uncertainty": {
+    "required_components": ["measurement_type_a", "measurement_type_b", "input_or_parameter", "numerical", "model_form", "aleatoric", "epistemic", "extrapolation", "provenance"],
+    "required_metadata": ["value", "unit", "interval_or_distribution", "coverage_meaning", "correlations", "method", "source_ids"],
+    "missing_policy": "A required but unquantified component remains null and blocks promotion; it cannot be replaced by a confidence adjective."
+  },
+  "forbidden_transitions": [
+    {"rule_id": "FORBID:SKIP-GRADE:v1", "rule": "No upward transition skips a grade."},
+    {"rule_id": "FORBID:MODEL-AS-PHYSICAL:v1", "rule": "Model or calculation evidence alone cannot demonstrate a physical predicate or engineering capability."},
+    {"rule_id": "FORBID:CROSS-PREDICATE:v1", "rule": "Composition, arithmetic or identity cannot promote safety, suitability, causality, scalability or capability."},
+    {"rule_id": "FORBID:SOURCE-COUNT:v1", "rule": "Two identifiers alone do not establish independence."},
+    {"rule_id": "FORBID:NULL-AS-ZERO:v1", "rule": "Missing energy, resources or uncertainty cannot be treated as zero."},
+    {"rule_id": "FORBID:CONFIDENCE-PROMOTION:v1", "rule": "Confidence, prestige, consensus wording, votes or persona cannot raise grade."},
+    {"rule_id": "FORBID:DISSENT-ERASURE:v1", "rule": "Resolution, correction, retraction or supersession cannot delete dissent history."},
+    {"rule_id": "FORBID:PERMISSION-BY-GRADE:v1", "rule": "No evidence grade grants operational permission."}
+  ],
+  "gate_decision": {
+    "vishnu": "REJECT",
+    "vishnu_reason": "Candidate literature contract is detached and the supplied current Vishnu rules remain unimplemented; no authenticated exact-claim pass receipt exists.",
+    "mahesh": "DIGITAL_ONLY",
+    "mahesh_reason": "This role performed literature analysis and local deterministic validation only; no physical, HIL, biological, food, nuclear or autonomous action is authorized.",
+    "phase1": "IN_PROGRESS",
+    "contract_freeze": "REJECT"
+  }
+}

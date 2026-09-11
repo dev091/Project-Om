@@ -1,0 +1,62 @@
+{
+  "schema_id": "OM-ROLE-RUN-MANIFEST-v1",
+  "cycle_id": "20260911T180524Z",
+  "run_id": "20260911T180524Z-epistemology-literature",
+  "task_id": "phase1-initial/epistemology_frontier::literature_reviewer",
+  "team_id": "epistemology_frontier",
+  "role": "literature_reviewer",
+  "runtime_identity": "/root/epistemology_lit_c34",
+  "started_at": "2026-09-11T18:05:24Z",
+  "completed_at": "2026-09-11T18:13:04Z",
+  "status": "completed",
+  "ownership": "cycle34/epistemology_lit_c34 only",
+  "question": "Define evidence grades and falsification criteria that distinguish established physics, engineering, frontier research and speculation.",
+  "repository_context": {
+    "repository": "dev091/Project-Om",
+    "main_head": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr_number": 1,
+    "draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "operations_pre_head": "cf9843864087079ec6818ee55cd3c1bfcc676edc",
+    "operations_pre_state_blob": "76f455830c5e5e4bb3fcf8df0684c2785faf8b51",
+    "identity_note": "Commit identities were task-supplied; local predecessor export has no authenticated .git metadata."
+  },
+  "predecessor_inputs": [
+    {"path": "cycle5/epistemology_frontier_pi_retry.md", "sha256": "547f0bad3cb4d58402b36073697ead04e3c6b9b9a5d1ef8545b1cc12d3317d45"},
+    {"path": "cycle8/epistemology_compute_report.md", "sha256": "f0d60e66090d56dfbfe7f65f9191436968c21d1a5371f1fbaacfbdd3dbd117fb"},
+    {"path": "cycle9/epistemology_skeptic_report.md", "sha256": "41c2b3d99f96d92c1087efc3cc9e5e7bd63b1de63d050eb0400aaf270e72ca9d"},
+    {"path": "cycle33/epistemology_theory_c33/terminal_report.md", "sha256": "5766dff34eb0ce40fc7d2daea52d2d071375bc2260f4dca2b0ad4abcc631b5ab"},
+    {"path": "cycle33/epistemology_theory_c33/source_claim_ledger.json", "sha256": "4e873b3bb54327ddd879b0c88fce2b144d6691e02a56594bd7ddf170dc4fb0a2"},
+    {"path": "cycle33/epistemology_theory_c33/claim_state_contract.json", "sha256": "458580fcf6dc96c301160f25d2847166623fd130645049b53c674172602040f7"},
+    {"path": "cycle33/epistemology_theory_c33/validation_results.json", "sha256": "6308b43996ab7b4e316ab41d5578ebd2de4b5da53c1bed29a7e10b8c8826383a"},
+    {"path": "cycle33/epistemology_experimental_c33/terminal_report.md", "sha256": "e417cc8fe7e66a614dd4a210e23beff505b5b82c7a7fb31ae049d7c943b98583"},
+    {"path": "cycle33/epistemology_experimental_c33/claim_source_ledger.json", "sha256": "2ad0b24e40755924992368ea4caec2bb16f821eb9e42191bd1f9c474aaa193e7"},
+    {"path": "cycle33/epistemology_experimental_c33/results.json", "sha256": "8bbd006cccacce93801a14431bff672a53de7043c325d0a36479e3981139fa06"},
+    {"path": "cycle33/epistemology_experimental_c33/validation_results.json", "sha256": "84e0180b005a71012452fc14f5b8691686c7365e2fcebcecebbc51352350466e"}
+  ],
+  "research_provenance": {
+    "access_date": "2026-09-11",
+    "method": "Fresh web retrieval of official/authoritative pages plus canonical DOI metadata; source assertions and limitations recorded in claim_source_ledger.json.",
+    "successful_official_retrievals": [
+      "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty",
+      "https://www.nationalacademies.org/projects/DBASSE-BBCSS-17-03/publication/25303",
+      "https://www.w3.org/TR/prov-dm/",
+      "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "https://www.nist.gov/programs-projects/research-data-framework-rdaf",
+      "https://www.crossref.org/documentation/crossmark/",
+      "https://datacite-metadata-schema.readthedocs.io/en/4.6/properties/relatedidentifier/",
+      "https://www.doi.org/the-identifier/what-is-a-doi",
+      "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/",
+      "https://ori.hhs.gov/definition-research-misconduct",
+      "https://www.nature.com/articles/sdata201618",
+      "https://www.bipm.org/en/committees/jc/jcgm/publications"
+    ],
+    "restricted_retrievals": [
+      {"url": "https://doi.org/10.1126/science.aac4716", "status": "HTTP_403_IN_TOOL", "handling": "Retained canonical DOI and bibliographic identity; made no fresh direct quotation and treated cross-domain inference as limited."}
+    ]
+  },
+  "commands": [
+    {"command": "PYTHONDONTWRITEBYTECODE=1 python cycle34/epistemology_lit_c34/validate_literature.py", "exit_code": 0, "result": "2/2 positive structural checks passed; 16/16 negative mutations rejected; 0 unsafe accepts"}
+  ],
+  "non_actions": ["no repository code edit", "no full repository suite rerun", "no GitHub mutation by this role", "no paid API", "no external model API", "no person contact", "no physical/HIL/device/sample/biological/food/nuclear action"],
+  "decision": {"vishnu": "REJECT", "mahesh": "DIGITAL_ONLY", "phase1": "IN_PROGRESS", "contract_freeze": "REJECT"}
+}
