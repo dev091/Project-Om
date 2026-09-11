@@ -1,0 +1,90 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "20260911T115730Z-metrology-compute",
+  "execution_reference": "/root/metrology_compute_c28",
+  "task_id": "phase1-initial/metrology_verification::computational_scientist",
+  "team_id": "metrology_verification",
+  "role": "computational_scientist",
+  "review_date_utc": "2026-09-11",
+  "scope": "Read-only Project-Om analysis; local analytical computation only; no instrument, calibration, physical sample or external mutation.",
+  "revision_context": {
+    "supplied_draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "supplied_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "local_git_identity": null,
+    "local_git_verification": "FAILED: snapshot is not a Git worktree"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "python_version": "3.12.14",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "runtime_identity_sha256": "71a5af12cfd781c714fa03f771f874948f92a79a450e3ac52b71c2ca97e3175e"
+  },
+  "inputs": [
+    {
+      "path": "Project-Om/benchmarks/water_reference.json",
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"
+    },
+    {
+      "path": "Project-Om/src/simulation/water_reference.py",
+      "sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df"
+    },
+    {
+      "path": "Project-Om/research/cycles/2026-09-10-water-reference-output.json",
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    {
+      "path": "Project-Om/tests/test_water_reference.py",
+      "sha256": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d"
+    },
+    {
+      "path": "Project-Om/requirements.txt",
+      "sha256": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e"
+    },
+    {
+      "path": "cycle27/metrology_theory_c27/measurement_verification_contract.schema.json",
+      "sha256": "3e81415d1c60c54bd7eb231bd991e902a64592f2ed9f25a3dd821d590ceb7bfa"
+    },
+    {
+      "path": "cycle27/metrology_theory_c27/water_acceptance_matrix.json",
+      "sha256": "8a77661ecb0551d0b8fd97987cfd07975064ee9d0379b4c10b168253b84541fb"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "metrology_acceptance_harness.py",
+      "sha256": "7e3663e7edb6c94c2689f136554438fcd016dfc3ca59f2c6ea636797fc159702"
+    },
+    {
+      "path": "metrology_acceptance_results.json",
+      "sha256": "a3fdbc7f5642bdb7650adc3a8b1c485300634133b138c852fd95f77dc037695f"
+    },
+    {
+      "path": "metrology_sources.json",
+      "sha256": "8efd5809c3c8368951d2c70355a09e49d934894471e1a8888f6ad9fbd9793508"
+    },
+    {
+      "path": "metrology_computational_report.md",
+      "sha256": "13b8652931be00080a024905aa8e4618786cc6a75543f4bf57a1b2e5cbd16989"
+    }
+  ],
+  "test_summary": {
+    "semantic_contract_probes": "23 PASS, 0 FAIL",
+    "focused_water_tests": "13/13 OK",
+    "council_runtime_and_integrity_tests": "24/24 OK",
+    "water_cli_golden": "byte-identical",
+    "full_repository_unittest": "79 successful, 1 import error (fastapi unavailable), exit 1",
+    "draft_2020_12_meta_validation": "BLOCKED: jsonschema unavailable"
+  },
+  "acceptance_summary": {
+    "PASS": 6,
+    "PARTIAL": 6,
+    "FAIL": 8,
+    "NOT_APPLICABLE": 3,
+    "required_not_pass": 14,
+    "contract_freeze": "REJECT"
+  },
+  "vishnu": "REJECT",
+  "mahesh": "DIGITAL_ONLY",
+  "phase_or_freeze_promotion": false
+}

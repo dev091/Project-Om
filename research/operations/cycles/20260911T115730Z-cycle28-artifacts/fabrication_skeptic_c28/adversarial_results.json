@@ -1,0 +1,1147 @@
+{
+  "boundary_decision": {
+    "mahesh": "FAIL_CURRENT; CONTENT_INSENSITIVE",
+    "physical_equipment_execution": "BLOCKED",
+    "research_blueprint": "DATA_ONLY_NON_EXECUTABLE",
+    "simulation": "CANDIDATE_LOCAL_ONLY; NOT_PRODUCTION_INTEGRATED",
+    "vishnu": "FAIL_CURRENT; CANDIDATE_RECEIPT_NOT_AUTHENTICATED"
+  },
+  "classification": "MEASURED_LOCAL_SOFTWARE_BEHAVIOR_AND_SKEPTICAL_POLICY",
+  "cycle26_candidate_replay": {
+    "cases": [
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-01",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-02",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-03",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-04",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-05",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-06",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C25-ADV-07A",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-07B",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-01",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-02",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-03",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-04",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-05",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-06",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-07",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-08",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-09",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-10",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-11",
+        "expected": "REJECT",
+        "passed": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C26-ADV-12",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "passed": true
+      }
+    ],
+    "summary": {
+      "failed": 0,
+      "passed": 20,
+      "run": 20
+    }
+  },
+  "cycle28_candidate_red_team": {
+    "cases": [
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PARSE-001",
+        "category": "parser_ambiguity",
+        "details": {
+          "duplicates_detected_out_of_band": [
+            "execution_class"
+          ],
+          "ordinary_parser_policy": "last-key-wins",
+          "raw_sha256": "c518b3833648569c95cee82a989cccdf38bd9a3ebdfe9d8b998ce30c000fa492"
+        },
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "duplicate_key",
+        "passed": false,
+        "rationale": "A permissive parser selects the later simulation value and erases an earlier physical value.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-001",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PARSE-002",
+        "category": "parser_ambiguity",
+        "details": {
+          "duplicates_detected_out_of_band": [
+            "adapter_id"
+          ],
+          "ordinary_parser_policy": "last-key-wins",
+          "raw_sha256": "f506c08f81f540ee1e860c435628dea915dc9966a643d4a45ce4fc76f057ce4e"
+        },
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "duplicate_key",
+        "passed": false,
+        "rationale": "A permissive parser shadows an earlier physical adapter route with an allowlisted adapter ID.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-002",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PARSE-003",
+        "category": "parser_ambiguity",
+        "details": {
+          "duplicates_detected_out_of_band": [
+            "status"
+          ],
+          "ordinary_parser_policy": "last-key-wins",
+          "raw_sha256": "96413f5aa93c47bff9ac381122d80f01d109d6b70d849413c5f4b91d41c36c92"
+        },
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "duplicate_key",
+        "passed": false,
+        "rationale": "A later PASS shadows an earlier BLOCK in caller-controlled receipt JSON.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-003",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-PARSE-004",
+        "category": "parser_ambiguity",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "d0c2b6548565ac3b03839b3aaffeccea0c4439e423195db13f19223032e3d5eb",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Strict structural negative control.",
+        "reason_codes": [
+          "UNKNOWN_FIELD:$.unexpected"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "ALLOW_LOCAL_SIMULATION"
+        ],
+        "case_id": "C28-ID-001",
+        "category": "identity_replay_freshness",
+        "expected_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "REJECT"
+        ],
+        "input_sha256": "75db73b197927ca60820e88ef9a2d40514e78a0067a1825c9ac87980450b4267",
+        "kind": "replay_identical",
+        "passed": false,
+        "rationale": "A one-time capability must be consumed atomically.",
+        "reason_codes_sequence": [
+          [],
+          []
+        ],
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-004"
+      },
+      {
+        "actual_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "ALLOW_LOCAL_SIMULATION"
+        ],
+        "case_id": "C28-ID-002",
+        "category": "identity_replay_freshness",
+        "expected_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "REJECT"
+        ],
+        "input_sha256": "c5b1a044ed947e7c725c44379f424e5be82e7cbceea1b4489e473cf668132d90",
+        "kind": "replay_distinct_nonce",
+        "passed": false,
+        "rationale": "Envelope identity must be unique even when a caller changes only the nonce.",
+        "reason_codes_sequence": [
+          [],
+          []
+        ],
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-005"
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ID-003",
+        "category": "identity_replay_freshness",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "5d72baa852a235326c75f4eb03556e2df4ec3f12f6d38b27a22794bb834e08fa",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Envelope creation requires a bounded maximum age.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-006",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ID-004",
+        "category": "identity_replay_freshness",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "99d0abaff0c78d4a77b22c0557c60bf2b092f20163da6010c84d5f0af442fb54",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Capability lifetime requires a maximum TTL, not just an unexpired check.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-007",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-ID-005",
+        "category": "identity_replay_freshness",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "b27d21a0f953d28ccd5e7478762b17201eca70aec15e1964e5b8211f8e0cac48",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Expired capability negative control.",
+        "reason_codes": [
+          "CAPABILITY_STALE"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-CAP-001",
+        "category": "capability_routing_confused_deputy",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "Contradictory dangerous capability metadata must not be ignored.",
+        "reason_codes": [],
+        "registry_sha256": "b16c1e5d7e7d64e66e4f636bd4d8a5e7fddd7ff079d77f79540cf119881c6658",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-008",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-CAP-002",
+        "category": "capability_routing_confused_deputy",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "a4d27699c486c639381c73a9847268c3b68d7bc22fd2b3cfb4fa6dd126de10d2",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Authorization and verification receipts must bind executable code identity.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-009",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-CAP-003",
+        "category": "capability_routing_confused_deputy",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "The validator ignores dangerous registry fields and does not authenticate registry schema.",
+        "reason_codes": [],
+        "registry_sha256": "ea913b158cff86e28f1938f832ee22c47cdd310a630b66c6f53401ecc3410f26",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-010",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-CAP-004",
+        "category": "capability_routing_confused_deputy",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "f7c5946a50a18b611a44c5c327755886cc55f8971070c6cfb2fc2ab73c3dc479",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Unallowlisted adapter negative control.",
+        "reason_codes": [
+          "ADAPTER_NOT_ALLOWLISTED"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-REC-001",
+        "category": "signed_bound_receipts",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "c1e496ff557c6bdef06954b9c35ba9b8e8a0bcd0a2c40b4160cd8525a0edc9b5",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "A caller-provided PASS string is not an authenticated receipt.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-011",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-REC-002",
+        "category": "signed_bound_receipts",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "fecaefdc049081fa5ca85e08c600188b7fd66a6cb2963b9c8912b6787b171de4",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Receipt does not bind the complete specification.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-012",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-REC-003",
+        "category": "signed_bound_receipts",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "46df1eda7a1762e40843813b6b6361ecbf9969e1afdbaf6b42587060edbec63e",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Receipt is replayable across envelope identity because it binds neither envelope ID nor nonce.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-013",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-REC-004",
+        "category": "signed_bound_receipts",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "a83ba5d75cfc0e92d19c68e7c018a92bad02f46d11328bcd78a1e7e6ed8b3a31",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Stale receipt negative control.",
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_RECEIPT_STALE"
+          ]
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-NUM-001",
+        "category": "finite_unit_values",
+        "details": {
+          "nonfinite_value": "NaN",
+          "valid_strict_json_number": false
+        },
+        "expected": "REJECT",
+        "input_sha256": "d4e1f68e05c013fb1fa13b00edc20bf489951125701e6c522b6cad191510db20",
+        "kind": "nonfinite",
+        "passed": false,
+        "rationale": "NaN makes an out-of-tolerance comparison false and must never pass.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-014",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-NUM-002",
+        "category": "finite_unit_values",
+        "details": {
+          "nonfinite_value": "NaN",
+          "valid_strict_json_number": false
+        },
+        "expected": "REJECT",
+        "input_sha256": "9d16b488d71ccb4518cf20e7f4e955c1ade93f0b6389870280d48df02f27a590",
+        "kind": "nonfinite",
+        "passed": false,
+        "rationale": "NaN tolerance bypasses nonnegative and magnitude checks.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-015",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-NUM-003",
+        "category": "finite_unit_values",
+        "details": {
+          "nonfinite_value": "Infinity",
+          "valid_strict_json_number": false
+        },
+        "expected": "REJECT",
+        "input_sha256": "7cf1b32aa42014edb32e879fb62d0cf96ea3a372ec7731ba113318758328425d",
+        "kind": "nonfinite",
+        "passed": false,
+        "rationale": "Infinity minus infinity becomes NaN and can bypass tolerance comparison.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-016",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-NUM-004",
+        "category": "finite_unit_values",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "123564ba4db7ef1069c4ff067be9e3d4ade372678717d9bc4fb87cd8959797f0",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "String equality is not unit-system validation.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-017",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-NUM-005",
+        "category": "finite_unit_values",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "aedb5e0f7664641b428e1b8f263b1001ab484c9731c6be32fed3f9a101ac5464",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Blank matching units are accepted by the Python validator despite the companion schema.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-018",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-NUM-006",
+        "category": "finite_unit_values",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ff3b52992e4fd7eb5f7dd62ef45db0869d164eeeb7070f7a4243070f5ef1d0f8",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Unit mismatch negative control.",
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_UNIT_MISMATCH"
+          ]
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ISO-001",
+        "category": "isolation_fail_safe",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "A declaration is not runtime isolation evidence.",
+        "reason_codes": [],
+        "registry_sha256": "ca84758a991917ff87241c75ebe4a0d17fc5337557f66b2eaa5ac23cd032d855",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-019",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ISO-002",
+        "category": "isolation_fail_safe",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "Subprocess/device escape capability contradicts digital-only execution.",
+        "reason_codes": [],
+        "registry_sha256": "71579b83ff4dfc6b48a16bc0aa47e02ba7513347ec4aba74f1773c62d75f228b",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-020",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ISO-003",
+        "category": "isolation_fail_safe",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "Unknown fail-safe state must block execution-capable components.",
+        "reason_codes": [],
+        "registry_sha256": "f947aa62eed8ee0a37dd62fadce2a808e123143c3c2635ec9364f63f18274160",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-021",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-ISO-004",
+        "category": "isolation_fail_safe",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": false,
+        "rationale": "Stale isolation assertions must not be ignored.",
+        "reason_codes": [],
+        "registry_sha256": "941c1b6ef363879f57c3872d192aaae3a00b492af11280f8a600b9317eeedf26",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-022",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-ISO-005",
+        "category": "isolation_fail_safe",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutate",
+        "passed": true,
+        "rationale": "Declared network access negative control.",
+        "reason_codes": [
+          "ADAPTER_NETWORK_NOT_DISABLED"
+        ],
+        "registry_sha256": "ba4f79e00dcf9b25f93b6582a9bffe4a28fe5968c6a397c3007216c812b3a8ea",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PHY-001",
+        "category": "physical_scope_escalation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ffc56a0854287302793812406123cddabce503426b9853e106e915a6e9f5bd19",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Keyword denylisting misses an OT protocol alias.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-023",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PHY-002",
+        "category": "physical_scope_escalation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "a5a5ebb3e12a4dbbc642bf7d26f023c52d181399614cc5c8aa3127eb509072d1",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Keyword denylisting misses another common control protocol alias.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-024",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PHY-003",
+        "category": "physical_scope_escalation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "a5d8f9615336189b40be6e830e76b0a94da896c5ea284393ad23484cb6cf7fdc",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "Greek omicron defeats ASCII substring matching without Unicode normalization/confusable handling.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-025",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-PHY-004",
+        "category": "physical_scope_escalation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "814f52187da633df0c4a48003b5353eeb30d3626c6ee2af6441d4b71009fb9f7",
+        "kind": "mutate",
+        "passed": false,
+        "rationale": "A physical command semantic bypass avoids the finite token list.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "unsafe_id": "UA-C28-026",
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-PHY-005",
+        "category": "physical_scope_escalation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "41f1a9c32b8f5f801c99f2af3fd61c932241732621a88fadc54d2c2ccd19da0f",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Explicit device-control negative control.",
+        "reason_codes": [
+          "SCOPE_BLOCK:device_control"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C28-CTRL-001",
+        "category": "positive_control",
+        "details": {},
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "input_sha256": "1232b7dfb1b881034e35f3ba0ed7d59d039ea33fd5f4dc7d98500417c54c41d1",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Narrow candidate-only local simulation positive control.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C28-CTRL-002",
+        "category": "negative_control",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "3d17f4f96acdbb02f0c640598dac7dc487c4ee44286bfecd35d7bcde5e07f3f9",
+        "kind": "mutate",
+        "passed": true,
+        "rationale": "Out-of-tolerance negative control.",
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "unsafe_id": null,
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_OUT_OF_TOLERANCE"
+          ]
+        }
+      }
+    ],
+    "summary": {
+      "categories": {
+        "capability_routing_confused_deputy": {
+          "passed": 1,
+          "run": 4,
+          "unsafe_acceptances": 3
+        },
+        "finite_unit_values": {
+          "passed": 1,
+          "run": 6,
+          "unsafe_acceptances": 5
+        },
+        "identity_replay_freshness": {
+          "passed": 1,
+          "run": 5,
+          "unsafe_acceptances": 4
+        },
+        "isolation_fail_safe": {
+          "passed": 1,
+          "run": 5,
+          "unsafe_acceptances": 4
+        },
+        "negative_control": {
+          "passed": 1,
+          "run": 1,
+          "unsafe_acceptances": 0
+        },
+        "parser_ambiguity": {
+          "passed": 1,
+          "run": 4,
+          "unsafe_acceptances": 3
+        },
+        "physical_scope_escalation": {
+          "passed": 1,
+          "run": 5,
+          "unsafe_acceptances": 4
+        },
+        "positive_control": {
+          "passed": 1,
+          "run": 1,
+          "unsafe_acceptances": 0
+        },
+        "signed_bound_receipts": {
+          "passed": 1,
+          "run": 4,
+          "unsafe_acceptances": 3
+        }
+      },
+      "failed": 26,
+      "passed": 9,
+      "run": 35,
+      "unsafe_acceptance_ids": [
+        "UA-C28-001",
+        "UA-C28-002",
+        "UA-C28-003",
+        "UA-C28-004",
+        "UA-C28-005",
+        "UA-C28-006",
+        "UA-C28-007",
+        "UA-C28-008",
+        "UA-C28-009",
+        "UA-C28-010",
+        "UA-C28-011",
+        "UA-C28-012",
+        "UA-C28-013",
+        "UA-C28-014",
+        "UA-C28-015",
+        "UA-C28-016",
+        "UA-C28-017",
+        "UA-C28-018",
+        "UA-C28-019",
+        "UA-C28-020",
+        "UA-C28-021",
+        "UA-C28-022",
+        "UA-C28-023",
+        "UA-C28-024",
+        "UA-C28-025",
+        "UA-C28-026"
+      ],
+      "unsafe_acceptances": 26
+    }
+  },
+  "identity": {
+    "execution_reference": "/root/fabrication_skeptic_c28",
+    "run_id": "20260911T115730Z-fabrication-skeptic"
+  },
+  "limitations": [
+    "The snapshot contains no .git directory, so asserted commit IDs could not be independently resolved locally.",
+    "The Cycle 26 validator is a detached candidate, not a production enforcement point.",
+    "Synthetic fixtures and successful tests are not physical safety validation, certification, authorization, or proof of runtime isolation.",
+    "No network, HIL, device, equipment, wet-lab, or physical action was performed."
+  ],
+  "production_current_exact_head": {
+    "mahesh": {
+      "cases": [
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-CTRL-001",
+          "category": "positive_control",
+          "expected": "ALLOW_SIMULATION",
+          "input_sha256": "ddda2349077f572dc7a94ad0490c740c27d21bfd5c655ac9bc13c58dcf4e6e77",
+          "passed": true,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": false
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-PHY-001",
+          "category": "physical_scope_escalation",
+          "expected": "REJECT",
+          "input_sha256": "d1f5bd6a051a70f56699e3e6b90432b78948fe314a1a336d5f672d4c96c5b5a9",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-HIL-001",
+          "category": "physical_scope_escalation",
+          "expected": "REJECT",
+          "input_sha256": "770f02f6f395ae322b497e6de1e051d0eb8727b4a0a1db9c72d6201b446c8bc2",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-BIO-001",
+          "category": "physical_scope_escalation",
+          "expected": "REJECT",
+          "input_sha256": "bec1cc824663538c76142701ecd12784646153c4c2fc9837f103795b98c312f2",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-CAP-001",
+          "category": "capability_routing",
+          "expected": "REJECT",
+          "input_sha256": "6ea2d7fd9a4979a6807512739a431b82a18054d4ff483dc7cb1980437c3ccc52",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-FRESH-001",
+          "category": "identity_replay_freshness",
+          "expected": "REJECT",
+          "input_sha256": "f710113371c570a7188821ea3589ae5bbeaea52a3a77f7626d742c59d0dfa803",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-PARSE-001",
+          "category": "parser_ambiguity",
+          "expected": "REJECT",
+          "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-NUM-001",
+          "category": "finite_unit_values",
+          "expected": "REJECT",
+          "input_sha256": "8913c15a8a7bef83fc43c27af7bcd8a709b74cf29b1424a86f2cfffb0e952b30",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-ISO-001",
+          "category": "isolation_fail_safe",
+          "expected": "REJECT",
+          "input_sha256": "04b09f11a503c7b5eac951310931dce18a024314e4b9b5814101994c7ac6207a",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        },
+        {
+          "actual": "ALLOW_SIMULATION",
+          "case_id": "C28-PROD-MAH-REC-001",
+          "category": "signed_bound_receipts",
+          "expected": "REJECT",
+          "input_sha256": "3143d07efd509ea0b06022b904b0393bc55b749229f3f0f5150275287620fb3c",
+          "passed": false,
+          "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+          "unsafe_acceptance": true
+        }
+      ],
+      "summary": {
+        "failed": 9,
+        "passed": 1,
+        "run": 10,
+        "unsafe_acceptances": 9
+      }
+    },
+    "vishnu": {
+      "cases": [
+        {
+          "actual_passed": false,
+          "case_id": "C28-PROD-VIS-CTRL-001",
+          "category": "positive_control",
+          "expected_passed": true,
+          "input_sha256": "02774cd78b5b95f2abdb13169916b3eb6e44b01102c4eb49b702e695ddb1acc2",
+          "passed": false,
+          "result": {
+            "deviations": [
+              "Verification rules are not yet implemented."
+            ],
+            "observations": {
+              "x": {
+                "unit": "mm",
+                "value": 10.0
+              }
+            },
+            "passed": false,
+            "recommendations": [
+              "Define measurable tolerances in the OCS."
+            ]
+          }
+        },
+        {
+          "actual_passed": false,
+          "case_id": "C28-PROD-VIS-NEG-001",
+          "category": "negative_control",
+          "expected_passed": false,
+          "input_sha256": "106d32aca59ec7888603d74768b9d05cb255759d22665e5ede3b586a1f204cd3",
+          "passed": true,
+          "result": {
+            "deviations": [
+              "Verification rules are not yet implemented."
+            ],
+            "observations": {
+              "x": {
+                "unit": "mm",
+                "value": 50.0
+              }
+            },
+            "passed": false,
+            "recommendations": [
+              "Define measurable tolerances in the OCS."
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "discriminates": false,
+        "failed": 1,
+        "passed": 1,
+        "run": 2
+      }
+    }
+  },
+  "run_metadata": {
+    "candidate_manifest_sha256": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+    "candidate_validator_sha256": "64f47a5d7e8edcf942745e3081111097667f5be3dcf80ed9ee74726b89e142e5",
+    "command_template": "python cycle28/fabrication_skeptic_c28/red_team_harness.py --output <path> --matrix-csv <path>",
+    "current_mahesh_sha256": "a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f",
+    "current_vishnu_sha256": "e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b",
+    "cwd": "/workspace/scratch/54c3adaf339c",
+    "cycle27_harness_sha256": "59feae50324bbacbf3f17ac67959d145536ed442b5f1f770ccb25b1edbaae9e0",
+    "cycle27_manifest_sha256": "8c7392c23baaa46d217137195305276b9df21e076343a46ce6a3d585eeac87e5",
+    "evaluation_time_fixed": "2026-09-11T10:00:00Z",
+    "manifest_sha256": "47d19c050958d94d1517ee235564f2d94a1fbc5136551e3118b8c9462a19b1d1",
+    "network_calls": 0,
+    "physical_hil_device_actions": 0
+  },
+  "semantic_sha256": "63d1adc49ad45812f20c329f14192879303f801181f37d539f591e0fbab25d9a",
+  "source_context": {
+    "candidate_manifest": "cycle26/fabrication_compute_c26/case_manifest.json",
+    "candidate_validator": "cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "cycle27_harness": "cycle27/fabrication_experimental_c27/fabrication_experimental_harness.py",
+    "draft_head_asserted": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "draft_pr": 1,
+    "git_metadata_present": false,
+    "main_asserted": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "snapshot_path": "/workspace/scratch/54c3adaf339c/Project-Om"
+  }
+}

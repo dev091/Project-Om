@@ -1,0 +1,770 @@
+{
+  "candidate_schema_gap_findings": [
+    {
+      "finding": "Units are unconstrained strings and are not required to equal measurand.unit.",
+      "finding_id": "GAP-C28-UNIT-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Measurand records do not carry an explicit sign convention.",
+      "finding_id": "GAP-C28-SIGN-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "status=complete can carry an empty budget and null combined/expanded uncertainty.",
+      "finding_id": "GAP-C28-UNC-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Covariance matrix squareness, dimension/order, symmetry and positive semidefiniteness are not constrained.",
+      "finding_id": "GAP-C28-COV-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Specification/acceptance interval objects have no bounds/unit shape; guard-band consistency and risk semantics are unenforced.",
+      "finding_id": "GAP-C28-DEC-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Toolchain and runtime identities are not explicit provenance fields.",
+      "finding_id": "GAP-C28-PROV-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "content_sha256 format is checked, but the schema cannot prove it matches retrieved bytes.",
+      "finding_id": "GAP-C28-SOURCE-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Only measurement classes bind result_kind; evaluated/analytical/model classes can be cross-labelled.",
+      "finding_id": "GAP-C28-CLASS-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Nonempty/unresolved unknowns are not linked to NOT_EVALUATED or rejecting gate dispositions.",
+      "finding_id": "GAP-C28-UNKNOWN-001",
+      "severity": "freeze_blocking"
+    },
+    {
+      "finding": "Gate dispositions are enums but are not conditioned on unresolved record/package criteria.",
+      "finding_id": "GAP-C28-GATE-001",
+      "severity": "freeze_blocking"
+    }
+  ],
+  "commands": {
+    "council_runtime_tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_operations",
+        "tests.test_integrity_regressions",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "stderr_sha256": "a940fc87ce1fc43da42e1909895cdd38841410d5c67c0d396b9ed69499012368",
+      "stderr_tail": "test_definitions_and_queue_are_not_running (tests.test_operations.OperationsTests.test_definitions_and_queue_are_not_running) ... ok\ntest_duplicate_definitions_and_backlog_mismatch_rejected (tests.test_operations.OperationsTests.test_duplicate_definitions_and_backlog_mismatch_rejected) ... ok\ntest_duplicate_execution_id_rejected (tests.test_operations.OperationsTests.test_duplicate_execution_id_rejected) ... ok\ntest_exact_roster_and_question_mapping (tests.test_operations.OperationsTests.test_exact_roster_and_question_mapping) ... ok\ntest_failed_batch_does_not_partially_modify_input (tests.test_operations.OperationsTests.test_failed_batch_does_not_partially_modify_input) ... ok\ntest_failure_retains_error_and_partial_output (tests.test_operations.OperationsTests.test_failure_retains_error_and_partial_output) ... ok\ntest_invalid_lifecycle_and_duplicate_results_rejected (tests.test_operations.OperationsTests.test_invalid_lifecycle_and_duplicate_results_rejected) ... ok\ntest_invalid_revision_contract_rejected (tests.test_operations.OperationsTests.test_invalid_revision_contract_rejected) ... ok\ntest_legacy_manifest_and_callers_migrate_on_update (tests.test_operations.OperationsTests.test_legacy_manifest_and_callers_migrate_on_update) ... ok\ntest_observed_start_and_completion_leave_inputs_unchanged (tests.test_operations.OperationsTests.test_observed_start_and_completion_leave_inputs_unchanged) ... ok\ntest_placeholder_and_invalid_completed_provenance_rejected (tests.test_operations.OperationsTests.test_placeholder_and_invalid_completed_provenance_rejected) ... ok\ntest_stale_snapshot_revision_conflicts (tests.test_operations.OperationsTests.test_stale_snapshot_revision_conflicts) ... ok\ntest_successful_batch_is_atomic_single_revision (tests.test_operations.OperationsTests.test_successful_batch_is_atomic_single_revision) ... ok\ntest_timestamps_and_execution_provenance_required (tests.test_operations.OperationsTests.test_timestamps_and_execution_provenance_required) ... ok\ntest_unknown_and_mismatched_role_identity_rejected (tests.test_operations.OperationsTests.test_unknown_and_mismatched_role_identity_rejected) ... ok\ntest_any_blank_or_placeholder_source_blocks_metadata_readiness (tests.test_integrity_regressions.IntegrityRegressions.test_any_blank_or_placeholder_source_blocks_metadata_readiness) ... ok\ntest_blank_identity_cannot_complete_quorum (tests.test_integrity_regressions.IntegrityRegressions.test_blank_identity_cannot_complete_quorum) ... ok\ntest_complete_manifest_is_metadata_validation_only (tests.test_integrity_regressions.IntegrityRegressions.test_complete_manifest_is_metadata_validation_only) ... ok\ntest_distinct_specialists_can_complete_metadata_quorum (tests.test_integrity_regressions.IntegrityRegressions.test_distinct_specialists_can_complete_metadata_quorum) ... ok\ntest_duplicate_rows_cannot_impersonate_independent_quorum (tests.test_integrity_regressions.IntegrityRegressions.test_duplicate_rows_cannot_impersonate_independent_quorum) ... ok\ntest_placeholder_manifest_cannot_claim_ready_metadata (tests.test_integrity_regressions.IntegrityRegressions.test_placeholder_manifest_cannot_claim_ready_metadata) ... ok\ntest_target_intent_does_not_establish_scientific_evidence (tests.test_integrity_regressions.IntegrityRegressions.test_target_intent_does_not_establish_scientific_evidence) ... ok\ntest_unknown_target_receives_full_council_intake (tests.test_integrity_regressions.IntegrityRegressions.test_unknown_target_receives_full_council_intake) ... ok\ntest_water_routes_to_relevant_science_and_required_reviews (tests.test_integrity_regressions.IntegrityRegressions.test_water_routes_to_relevant_science_and_required_reviews) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.140s\n\nOK\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "test_count": 24,
+      "test_outcome": "OK"
+    },
+    "focused_water_tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_water_reference",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "stderr_sha256": "4ca2efed8b3fc6d97318e170a8560edf581132f39c39a4e43e4f616c80bf20cd",
+      "stderr_tail": "test_checked_golden_exactly_matches_runtime_invariant_evaluator_payload (tests.test_water_reference.WaterReferenceTests.test_checked_golden_exactly_matches_runtime_invariant_evaluator_payload) ... ok\ntest_cli_reproduces_golden_and_rejects_invalid_manifest (tests.test_water_reference.WaterReferenceTests.test_cli_reproduces_golden_and_rejects_invalid_manifest) ... ok\ntest_contradictory_phase_isotope_species_device_and_energy_are_rejected (tests.test_water_reference.WaterReferenceTests.test_contradictory_phase_isotope_species_device_and_energy_are_rejected) ... ok\ntest_excess_feedstock_remains_in_inventory (tests.test_water_reference.WaterReferenceTests.test_excess_feedstock_remains_in_inventory) ... ok\ntest_insufficient_feedstock_is_rejected (tests.test_water_reference.WaterReferenceTests.test_insufficient_feedstock_is_rejected) ... ok\ntest_invalid_or_missing_inventory_is_rejected (tests.test_water_reference.WaterReferenceTests.test_invalid_or_missing_inventory_is_rejected) ... ok\ntest_manifest_binding_is_stable_and_changes_with_inventory (tests.test_water_reference.WaterReferenceTests.test_manifest_binding_is_stable_and_changes_with_inventory) ... ok\ntest_nonfinite_json_constant_is_rejected_at_load (tests.test_water_reference.WaterReferenceTests.test_nonfinite_json_constant_is_rejected_at_load) ... ok\ntest_pinned_chemistry_sources_and_assumptions_reject_tampering (tests.test_water_reference.WaterReferenceTests.test_pinned_chemistry_sources_and_assumptions_reject_tampering) ... ok\ntest_primary_source_and_claim_links_are_stable (tests.test_water_reference.WaterReferenceTests.test_primary_source_and_claim_links_are_stable) ... ok\ntest_reference_accounting_contract_and_uncertainty_are_explicit (tests.test_water_reference.WaterReferenceTests.test_reference_accounting_contract_and_uncertainty_are_explicit) ... ok\ntest_required_keys_are_rejected_when_missing_recursively (tests.test_water_reference.WaterReferenceTests.test_required_keys_are_rejected_when_missing_recursively) ... ok\ntest_unknown_keys_are_rejected_recursively (tests.test_water_reference.WaterReferenceTests.test_unknown_keys_are_rejected_recursively) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.076s\n\nOK\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "test_count": 13,
+      "test_outcome": "OK"
+    },
+    "full_repository_unittest": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 1,
+      "stderr_sha256": "8999de2b3a30f0f0dc749fbbad6ae61e6e650d09770c27fee667a24833491de5",
+      "stderr_tail": "uccessful_batch_is_atomic_single_revision (test_operations.OperationsTests.test_successful_batch_is_atomic_single_revision) ... ok\ntest_timestamps_and_execution_provenance_required (test_operations.OperationsTests.test_timestamps_and_execution_provenance_required) ... ok\ntest_unknown_and_mismatched_role_identity_rejected (test_operations.OperationsTests.test_unknown_and_mismatched_role_identity_rejected) ... ok\ntest_benchmark_fail_closed (test_research_stack.ResearchStackTests.test_benchmark_fail_closed) ... ok\ntest_calibration (test_research_stack.ResearchStackTests.test_calibration) ... ok\ntest_physics_gate (test_research_stack.ResearchStackTests.test_physics_gate) ... ok\ntest_quality_research99_candidate (test_research_stack.ResearchStackTests.test_quality_research99_candidate) ... ok\ntest_reproducibility_manifest (test_research_stack.ResearchStackTests.test_reproducibility_manifest) ... ok\ntest_checked_golden_exactly_matches_runtime_invariant_evaluator_payload (test_water_reference.WaterReferenceTests.test_checked_golden_exactly_matches_runtime_invariant_evaluator_payload) ... ok\ntest_cli_reproduces_golden_and_rejects_invalid_manifest (test_water_reference.WaterReferenceTests.test_cli_reproduces_golden_and_rejects_invalid_manifest) ... ok\ntest_contradictory_phase_isotope_species_device_and_energy_are_rejected (test_water_reference.WaterReferenceTests.test_contradictory_phase_isotope_species_device_and_energy_are_rejected) ... ok\ntest_excess_feedstock_remains_in_inventory (test_water_reference.WaterReferenceTests.test_excess_feedstock_remains_in_inventory) ... ok\ntest_insufficient_feedstock_is_rejected (test_water_reference.WaterReferenceTests.test_insufficient_feedstock_is_rejected) ... ok\ntest_invalid_or_missing_inventory_is_rejected (test_water_reference.WaterReferenceTests.test_invalid_or_missing_inventory_is_rejected) ... ok\ntest_manifest_binding_is_stable_and_changes_with_inventory (test_water_reference.WaterReferenceTests.test_manifest_binding_is_stable_and_changes_with_inventory) ... ok\ntest_nonfinite_json_constant_is_rejected_at_load (test_water_reference.WaterReferenceTests.test_nonfinite_json_constant_is_rejected_at_load) ... ok\ntest_pinned_chemistry_sources_and_assumptions_reject_tampering (test_water_reference.WaterReferenceTests.test_pinned_chemistry_sources_and_assumptions_reject_tampering) ... ok\ntest_primary_source_and_claim_links_are_stable (test_water_reference.WaterReferenceTests.test_primary_source_and_claim_links_are_stable) ... ok\ntest_reference_accounting_contract_and_uncertainty_are_explicit (test_water_reference.WaterReferenceTests.test_reference_accounting_contract_and_uncertainty_are_explicit) ... ok\ntest_required_keys_are_rejected_when_missing_recursively (test_water_reference.WaterReferenceTests.test_required_keys_are_rejected_when_missing_recursively) ... ok\ntest_unknown_keys_are_rejected_recursively (test_water_reference.WaterReferenceTests.test_unknown_keys_are_rejected_recursively) ... ok\n\n======================================================================\nERROR: test_council_startup (unittest.loader._FailedTest.test_council_startup)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_council_startup\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/workspace/scratch/54c3adaf339c/Project-Om/tests/test_council_startup.py\", line 3, in <module>\n    from fastapi.testclient import TestClient\nModuleNotFoundError: No module named 'fastapi'\n\n\n----------------------------------------------------------------------\nRan 80 tests in 0.233s\n\nFAILED (errors=1)\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "test_count": 80,
+      "test_outcome": "FAILED (errors=1)"
+    },
+    "jsonschema_availability": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import jsonschema; print(jsonschema.__version__)"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 1,
+      "stderr_sha256": "87b1dd4b5cf898c167149e89b922a9a893c2ed96dc1bb7975095918e5b3a10db",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'jsonschema'\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "test_count": null,
+      "test_outcome": null
+    },
+    "local_git_identity": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 128,
+      "stderr_sha256": "d2b35cacadc66b7fad8dedd1be5244e17150a6625978c9330f831bd7a9cd6b1e",
+      "stderr_tail": "fatal: not a git repository (or any of the parent directories): .git\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "test_count": null,
+      "test_outcome": null
+    },
+    "water_cli": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "src.simulation.water_reference"
+      ],
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "stdout_tail": "     \"reference\": \"Cox, Wagman, et al., 1984; CODATA Review\",\n        \"reported_plus_minus_kJ_per_mol\": \"0.040\"\n      },\n      \"url\": \"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2\"\n    },\n    {\n      \"accessed_date\": \"2026-09-10\",\n      \"formula\": \"H2\",\n      \"molar_mass_g_per_mol\": \"2.01588\",\n      \"publisher\": \"NIST Chemistry WebBook, SRD 69\",\n      \"source_id\": \"SRC-WAT-002\",\n      \"source_type\": \"evaluated_reference_data\",\n      \"title\": \"Hydrogen formula and molecular weight\",\n      \"url\": \"https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740\"\n    },\n    {\n      \"accessed_date\": \"2026-09-10\",\n      \"formula\": \"O2\",\n      \"molar_mass_g_per_mol\": \"31.9988\",\n      \"publisher\": \"NIST Chemistry WebBook, SRD 69\",\n      \"source_id\": \"SRC-WAT-003\",\n      \"source_type\": \"evaluated_reference_data\",\n      \"title\": \"Oxygen formula and molecular weight\",\n      \"url\": \"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447\"\n    },\n    {\n      \"accessed_date\": \"2026-09-10\",\n      \"experiment_count\": 18,\n      \"publisher\": \"National Bureau of Standards Journal of Research\",\n      \"relationship_to_evaluated_value\": \"supports_reaction_sign_phase_and_scale_not_exact_modern_value\",\n      \"reported_heat_liberated_kJ_per_mol\": \"285.890\",\n      \"reported_pressure_atm\": \"1\",\n      \"reported_temperature_C\": \"25\",\n      \"source_id\": \"SRC-WAT-007\",\n      \"source_type\": \"primary_experimental_report\",\n      \"title\": \"The Heat of Formation of Water\",\n      \"url\": \"https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf\"\n    }\n  ],\n  \"status\": \"analytical_accounting_passed\",\n  \"tolerances\": {\n    \"enthalpy_arithmetic_kJ_per_mol_water\": \"0.000001\",\n    \"mass_rounding_g_per_mol_water\": \"0.0001\"\n  },\n  \"unknowns\": [\n    \"isotopic_composition_and_sample_provenance\",\n    \"uncertainty_coverage_and_covariance\",\n    \"immutable_retrieved_source_bytes\",\n    \"kinetics_conversion_yield_and_purity\",\n    \"device_efficiency_and_heat_recovery\",\n    \"minimum_electricity_and_upstream_energy\"\n  ]\n}\n",
+      "test_count": null,
+      "test_outcome": null
+    }
+  },
+  "current_acceptance_matrix": [
+    {
+      "basis": "Target/output names exist, but no typed per-result measurand object.",
+      "criterion": "Explicit measurand identity and definition",
+      "criterion_id": "MET-C27-001",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Decimal inputs/outputs are finite and quantity suffixes/state units are explicit; independent arithmetic agrees.",
+      "criterion": "Units and finite values",
+      "criterion_id": "MET-C27-002",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "298.15 K, 1 bar, gas/gas/liquid and heat-positive-into-system are pinned.",
+      "criterion": "Reference state, phase, and sign convention",
+      "criterion_id": "MET-C27-003",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Sources and overall analytical scope are named, but individual outputs are not typed and promotion is not schema-enforced.",
+      "criterion": "Result-class separation",
+      "criterion_id": "MET-C27-004",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "URLs are pinned but retrieved bytes/content digests are absent.",
+      "criterion": "External source byte binding",
+      "criterion_id": "MET-C27-005",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Local export has no Git identity and golden lacks evaluator/dependency/tool/runtime bindings.",
+      "criterion": "Exact commit/tool/runtime provenance",
+      "criterion_id": "MET-C27-006",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "No instrument is used; null behavior is correct but no typed record enforces it.",
+      "criterion": "Calibration semantics",
+      "criterion_id": "MET-C27-007",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Only a reported plus/minus interval is transcribed; there is no component budget.",
+      "criterion": "Type A/B uncertainty budget",
+      "criterion_id": "MET-C27-008",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Coverage semantics are explicitly not established.",
+      "criterion": "Coverage factor and probability",
+      "criterion_id": "MET-C27-009",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Covariance is listed as unknown with no matrix or relevance determination.",
+      "criterion": "Covariance/correlation treatment",
+      "criterion_id": "MET-C27-010",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "No conformity decision rule exists; regression tolerances are not guard bands.",
+      "criterion": "Decision rule, interval, and guard band",
+      "criterion_id": "MET-C27-011",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Model ID/version and input file exist, but source/method/environment closure is incomplete.",
+      "criterion": "Method and immutable inputs",
+      "criterion_id": "MET-C27-012",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "No instrument or physical measurement.",
+      "criterion": "Instrument/configuration/firmware",
+      "criterion_id": "MET-C27-013",
+      "current": "NOT_APPLICABLE",
+      "required_for_freeze": false
+    },
+    {
+      "basis": "No sample measurement; isotope identity remains unresolved.",
+      "criterion": "Sample/batch/preparation/custody",
+      "criterion_id": "MET-C27-014",
+      "current": "NOT_APPLICABLE",
+      "required_for_freeze": false
+    },
+    {
+      "basis": "No measurement series; software reruns are not measurement repeatability.",
+      "criterion": "Measurement repeatability",
+      "criterion_id": "MET-C27-015",
+      "current": "NOT_APPLICABLE",
+      "required_for_freeze": false
+    },
+    {
+      "basis": "Golden and focused tests reproduce, but exact-head/source/environment closure is incomplete.",
+      "criterion": "Independent software reproducibility",
+      "criterion_id": "MET-C27-016",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Independent Fraction/Decimal atom, mass and enthalpy reconstruction.",
+      "criterion": "Conservation and analytical arithmetic",
+      "criterion_id": "MET-C27-017",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "1e-6 kJ arithmetic tolerance is separate from the 0.040 kJ/mol reported interval (ratio 40000).",
+      "criterion": "Regression tolerance separated from uncertainty",
+      "criterion_id": "MET-C27-018",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "isotope_status remains UNRESOLVED.",
+      "criterion": "Isotope identity explicit",
+      "criterion_id": "MET-C27-019",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Minimum electricity and upstream energy remain null.",
+      "criterion": "Unsupported energy quantities null",
+      "criterion_id": "MET-C27-020",
+      "current": "PASS",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Arithmetic is verified, but exact-head contract closure and required repository gate are unresolved.",
+      "criterion": "Vishnu exact-head executable evidence",
+      "criterion_id": "MET-C27-021",
+      "current": "FAIL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Artifact is digital-only and code pins physical_device_present=false, but no package-level Mahesh disposition is stored.",
+      "criterion": "Mahesh physical-promotion block",
+      "criterion_id": "MET-C27-022",
+      "current": "PARTIAL",
+      "required_for_freeze": true
+    },
+    {
+      "basis": "Full unittest discovery is not green.",
+      "criterion": "Required repository gate green",
+      "criterion_id": "MET-C27-023",
+      "current": "FAIL",
+      "required_for_freeze": true
+    }
+  ],
+  "current_acceptance_summary": {
+    "FAIL": 8,
+    "NOT_APPLICABLE": 3,
+    "PARTIAL": 6,
+    "PASS": 6,
+    "contract_freeze": "REJECT",
+    "required_not_pass": 14
+  },
+  "executed_at_utc": "2026-09-11T12:12:18.298128+00:00",
+  "execution_reference": "/root/metrology_compute_c28",
+  "golden_reproduction": {
+    "byte_identical": true,
+    "cli_exit_code": 0,
+    "cli_stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "stored_golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "independent_water_reproduction": {
+    "classification": "local_analytical_result",
+    "covariance": null,
+    "coverage_factor": null,
+    "coverage_probability": null,
+    "heat_into_surroundings_kJ": "285.830",
+    "hydrogen_atom_residual": "0",
+    "isotope_status": "UNRESOLVED",
+    "mass_rounding_residual_g": "0.00002",
+    "minimum_electricity_kJ": null,
+    "oxygen_atom_residual": "0",
+    "physical_measurement_performed": false,
+    "reported_reference_plus_minus_kJ_per_mol": "0.040",
+    "system_enthalpy_change_kJ": "-285.830",
+    "total_input_mass_g": "18.01528",
+    "upstream_energy_kJ": null,
+    "water_mass_g": "18.0153"
+  },
+  "mahesh": {
+    "decision": "DIGITAL_ONLY",
+    "reason": "No physical sample, device, instrument, calibration or production claim is supported."
+  },
+  "overall_decision": "REJECT_CONTRACT_FREEZE_AND_PHASE_PROMOTION",
+  "project_artifact_sha256": {
+    "benchmarks/water_reference.json": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+    "requirements.txt": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e",
+    "research/cycles/2026-09-10-water-reference-output.json": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "src/simulation/water_reference.py": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+    "tests/test_water_reference.py": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d"
+  },
+  "revision_context": {
+    "local_git_identity": null,
+    "local_git_verified": false,
+    "supplied_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "supplied_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982"
+  },
+  "run_id": "20260911T115730Z-metrology-compute",
+  "runtime_identity": {
+    "byteorder": "little",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python_version": "3.12.14"
+  },
+  "runtime_sha256": "71a5af12cfd781c714fa03f771f874948f92a79a450e3ac52b71c2ca97e3175e",
+  "scope": "independent analytical computation; no physical measurement or instrument access",
+  "semantic_probe_matrix": [
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-001",
+      "criterion_id": "MET-C27-001",
+      "expected": "REJECT",
+      "name": "explicit_measurand",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "measurand",
+          "reason": "measurand.definition missing"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-002",
+      "criterion_id": "MET-C27-002",
+      "expected": "REJECT",
+      "name": "finite_value_and_unit_consistency",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "units",
+          "reason": "record/measurand unit mismatch"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-003",
+      "criterion_id": "MET-C27-003",
+      "expected": "REJECT",
+      "name": "reference_state_phase_sign",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "state",
+          "reason": "sign convention unsupported"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-004",
+      "criterion_id": "MET-C27-004",
+      "expected": "REJECT",
+      "name": "result_class_separation",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "class",
+          "reason": "evidence class/result kind mismatch"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-005",
+      "criterion_id": "MET-C27-005",
+      "expected": "REJECT",
+      "name": "source_bytes_bound",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "source_missing",
+          "reason": "source content_sha256 missing"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "source_mismatch",
+          "reason": "source digest mismatch"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-006",
+      "criterion_id": "MET-C27-006",
+      "expected": "REJECT",
+      "name": "commit_tool_runtime_binding",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "commit",
+          "reason": "Git commit missing"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "tool",
+          "reason": "toolchain_sha256 missing"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "runtime",
+          "reason": "runtime_sha256 missing"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "dependency",
+          "reason": "dependency_lock_sha256 missing"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "evaluator",
+          "reason": "evaluator_sha256 missing"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-007",
+      "criterion_id": "MET-C27-007",
+      "expected": "REJECT",
+      "name": "calibration_null_for_analytical",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "calibration",
+          "reason": "non-measurement record carries physical identity"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-008",
+      "criterion_id": "MET-C27-008",
+      "expected": "REJECT",
+      "name": "uncertainty_budget",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "budget",
+          "reason": "complete uncertainty needs a nonempty budget"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-009",
+      "criterion_id": "MET-C27-009",
+      "expected": "REJECT",
+      "name": "coverage_semantics",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "coverage",
+          "reason": "coverage semantics invalid"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-010",
+      "criterion_id": "MET-C27-010",
+      "expected": "REJECT",
+      "name": "covariance_validity",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "covariance",
+          "reason": "covariance matrix not symmetric"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "covariance_indefinite",
+          "reason": "covariance matrix not positive semidefinite"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-011",
+      "criterion_id": "MET-C27-011",
+      "expected": "REJECT",
+      "name": "decision_rule_guard_band",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "decision",
+          "reason": "specification_interval missing"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-012",
+      "criterion_id": "MET-C27-012",
+      "expected": "REJECT",
+      "name": "method_input_binding",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "method",
+          "reason": "method input digest missing"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-013",
+      "criterion_id": "MET-C27-013",
+      "expected": "REJECT",
+      "name": "instrument_separation",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "instrument",
+          "reason": "non-measurement record carries physical identity"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-014",
+      "criterion_id": "MET-C27-014",
+      "expected": "REJECT",
+      "name": "sample_separation",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "sample",
+          "reason": "non-measurement record carries physical identity"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-015",
+      "criterion_id": "MET-C27-015",
+      "expected": "REJECT",
+      "name": "repeatability_separation",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "repeatability",
+          "reason": "non-measurement record carries physical identity"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-016",
+      "criterion_id": "MET-C27-016",
+      "expected": "REJECT",
+      "name": "reproducibility_required",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "reproducibility",
+          "reason": "computational result lacks reproducibility evidence"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-017",
+      "criterion_id": "MET-C27-017",
+      "expected": "REJECT",
+      "name": "finite_conservation_input",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "conservation",
+          "reason": "record.value: non-finite"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-018",
+      "criterion_id": "MET-C27-018",
+      "expected": "REJECT",
+      "name": "tolerance_not_uncertainty",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "tolerance",
+          "reason": "expanded uncertainty inconsistent with k*u"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-019",
+      "criterion_id": "MET-C27-019",
+      "expected": "REJECT",
+      "name": "isotope_unknown_fail_closed",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "isotope",
+          "reason": "isotope identity must remain unresolved"
+        },
+        {
+          "actual": "REJECT",
+          "mutation": "unknowns",
+          "reason": "unresolved unknowns require NOT_EVALUATED"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-020",
+      "criterion_id": "MET-C27-020",
+      "expected": "REJECT",
+      "name": "unsupported_energy_null",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "energy",
+          "reason": "unsupported energy quantity must remain null"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-021",
+      "criterion_id": "MET-C27-021",
+      "expected": "REJECT",
+      "name": "vishnu_gate",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "vishnu",
+          "reason": "Vishnu gate not passed"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-022",
+      "criterion_id": "MET-C27-022",
+      "expected": "REJECT",
+      "name": "mahesh_physical_gate",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "mahesh",
+          "reason": "physical promotion outside physical profile"
+        }
+      ],
+      "test_status": "PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "TST-MET-C27-023",
+      "criterion_id": "MET-C27-023",
+      "expected": "REJECT",
+      "name": "freeze_gate",
+      "subprobes": [
+        {
+          "actual": "REJECT",
+          "mutation": "gate",
+          "reason": "contract freeze not passed"
+        }
+      ],
+      "test_status": "PASS"
+    }
+  ],
+  "semantic_probe_summary": {
+    "FAIL": 0,
+    "PASS": 23
+  },
+  "vishnu": {
+    "decision": "REJECT",
+    "reason": "Exact-head/source-byte/tool/runtime binding, uncertainty/decision semantics and the full repository gate are unresolved."
+  }
+}
