@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260911T220358Z",
+  "task": {
+    "task_id": "phase1-recovery-1/particle_nuclear_atomic::reproducibility_reviewer",
+    "agent_id": "particle_nuclear_atomic::reproducibility_reviewer",
+    "team_id": "particle_nuclear_atomic",
+    "role": "reproducibility_reviewer",
+    "question": "Specify elemental, isotope and atomic identity fields required for the first water benchmark without implying nuclear transformation.",
+    "status": "completed",
+    "scientific_acceptance": "rejected",
+    "run_id": "20260911T220358Z-pna-repro-recovery",
+    "execution_reference": "/root/pna_repro_recovery_c38",
+    "backend": "ChatGPT task-scoped collaboration agent",
+    "started_at": "2026-09-11T22:03:58.719Z",
+    "finished_at": "2026-09-11T22:10:55.064Z"
+  },
+  "repository_provenance": {
+    "repository": "dev091/Project-Om",
+    "main": {
+      "requested_sha": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "returned_sha": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "authenticated": true,
+      "url": "https://github.com/dev091/Project-Om/commit/9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+    },
+    "review_head": {
+      "requested_sha": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "returned_sha": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "authenticated": true,
+      "url": "https://github.com/dev091/Project-Om/commit/7ff36f13825f40adbd424b4e1eaa691b32e1b982"
+    },
+    "operations_pre_start": {
+      "requested_sha": "0388bb585fb094eae5967bf70f2ee049099cf268",
+      "returned_sha": "0388bb585fb094eae5967bf70f2ee049099cf268",
+      "authenticated": true,
+      "url": "https://github.com/dev091/Project-Om/commit/0388bb585fb094eae5967bf70f2ee049099cf268"
+    },
+    "operations_start": {
+      "requested_sha": "755205fcc00bff1c8b7d6ee24bd5f61100515cbe",
+      "returned_sha": "755205fcc00bff1c8b7d6ee24bd5f61100515cbe",
+      "authenticated": true,
+      "url": "https://github.com/dev091/Project-Om/commit/755205fcc00bff1c8b7d6ee24bd5f61100515cbe"
+    },
+    "local_review_file_binding": [
+      {
+        "path": "benchmarks/water_reference.json",
+        "remote_blob_sha": "7d58dd94c81368396115dd7de4c29222291778ca",
+        "local_blob_sha": "7d58dd94c81368396115dd7de4c29222291778ca",
+        "local_sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+        "match": true
+      },
+      {
+        "path": "src/simulation/water_reference.py",
+        "remote_blob_sha": "792bbccf85519c75a85c8b999380395acc9ddaa6",
+        "local_blob_sha": "792bbccf85519c75a85c8b999380395acc9ddaa6",
+        "local_sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+        "match": true
+      },
+      {
+        "path": "tests/test_water_reference.py",
+        "remote_blob_sha": "0d074260343de0a1f6e1afe35be60fc6809d08e5",
+        "local_blob_sha": "0d074260343de0a1f6e1afe35be60fc6809d08e5",
+        "local_sha256": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d",
+        "match": true
+      },
+      {
+        "path": "research/cycles/2026-09-10-water-reference-output.json",
+        "remote_blob_sha": "0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
+        "local_blob_sha": "0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
+        "local_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "match": true
+      }
+    ]
+  },
+  "predecessor_hash_verification": {
+    "result": "5/5_PASS",
+    "files": [
+      {
+        "role": "theorist",
+        "path": "cycle12/pna_theorist_report.md",
+        "expected_sha256": "462da5cf1c6f7cec9ddc74b984f8589e35c16cd7f4c14450638de7e5f6bcf5be",
+        "actual_sha256": "462da5cf1c6f7cec9ddc74b984f8589e35c16cd7f4c14450638de7e5f6bcf5be",
+        "match": true
+      },
+      {
+        "role": "computational_scientist",
+        "path": "cycle12/pna_computational_report.md",
+        "expected_sha256": "9e3478069cc08b3490e6ae3be11fa7c5ae0c66acb38e14a29d77f9dc4f6ab4a2",
+        "actual_sha256": "9e3478069cc08b3490e6ae3be11fa7c5ae0c66acb38e14a29d77f9dc4f6ab4a2",
+        "match": true
+      },
+      {
+        "role": "experimentalist",
+        "path": "cycle13/pna_experimental_report.md",
+        "expected_sha256": "8349ecc66b4d5aa92d79cef789eb2f79d5dd7337b15edbbebe9e8aab47d00ed8",
+        "actual_sha256": "8349ecc66b4d5aa92d79cef789eb2f79d5dd7337b15edbbebe9e8aab47d00ed8",
+        "match": true
+      },
+      {
+        "role": "literature_reviewer",
+        "path": "cycle13/pna_literature_report.md",
+        "expected_sha256": "0f9a5ca6c2d41ae5fcb6000695c1ad3d166af1d42f19178141a41706797a0a92",
+        "actual_sha256": "0f9a5ca6c2d41ae5fcb6000695c1ad3d166af1d42f19178141a41706797a0a92",
+        "match": true
+      },
+      {
+        "role": "skeptic_red_team",
+        "path": "cycle13/pna_skeptic_report.md",
+        "expected_sha256": "7e64b9b683116cf6e9eddf03ba86b948106c0ca1b1d57141f9384f458b24624b",
+        "actual_sha256": "7e64b9b683116cf6e9eddf03ba86b948106c0ca1b1d57141f9384f458b24624b",
+        "match": true
+      }
+    ]
+  },
+  "executions": [
+    {
+      "command": "python -m unittest tests.test_water_reference -v",
+      "cwd": "Project-Om",
+      "python_version": "3.12.14",
+      "returncode": 0,
+      "tests_passed": 13,
+      "tests_failed": 0,
+      "tests_errored": 0,
+      "retained_transcript": "cycle38/pna_repro_recovery_c38/water_tests.log",
+      "retained_transcript_sha256": "713135407d77f87f35cf4724cf8de7ea7883b6cc6882fb4e4f987847af035540",
+      "byte_capture_replay_stderr_bytes": 2249,
+      "byte_capture_replay_stderr_sha256": "d667480ba129f3f036ee3476c6be2a6c23da9afea499e298d765942af9230f03"
+    },
+    {
+      "command": "python -m src.simulation.water_reference",
+      "cwd": "Project-Om",
+      "returncode": 0,
+      "stdout_bytes": 7424,
+      "stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "golden_bytes": 7424,
+      "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "stdout_byte_identical_to_golden": true
+    },
+    {
+      "command": "PYTHONPATH=Project-Om python cycle13/pna_negative_attacks.py",
+      "cwd": "workspace_root",
+      "fixture_sha256": "d90f58e517a7cf4c9725d4d828e2fc21653780ad1271a03a04967da08335ff9a",
+      "returncode": 0,
+      "stdout_bytes": 6401,
+      "stdout_sha256": "f2d0c9ada3a8fa139b9aa75d5a00e093fe1c8ac9129d2364f56c2d3ed23f86db",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "generic_brahma_or_evidence": {"accepted": 12, "rejected": 0, "error": 0},
+        "water_reference": {"accepted": 0, "rejected": 12, "error": 0}
+      },
+      "result_path": "cycle38/pna_repro_recovery_c38/pna_negative_attacks.json"
+    },
+    {
+      "command": "independent Decimal/SI entity-count calculation without importing evaluator",
+      "returncode": 0,
+      "output_sha256": "3af8ef4bf06024bc155a76d3863ec17523f7813cca4e5ea7cf95f63decb65ec6",
+      "result_path": "cycle38/pna_repro_recovery_c38/independent_atom_inventory.json",
+      "classification": "derived_analytical_software_output_not_measurement"
+    }
+  ],
+  "scientific_result": {
+    "process_class": "CHEMICAL_REARRANGEMENT",
+    "feedstock_basis": "EXISTING_H2_AND_O2",
+    "matter_creation_claim": false,
+    "nuclear_transformation_claim": false,
+    "physical_device_present": false,
+    "physical_measurement_performed": false,
+    "physical_production_performed": false,
+    "isotope_status": "UNRESOLVED",
+    "nuclide_conservation_status": "NOT_EVALUATED",
+    "element_balance_status": "PASS",
+    "generic_contract_status": "FAIL_OPEN_REJECTED_FOR_FREEZE"
+  },
+  "stable_ids": {
+    "assumptions": [
+      "ASM:PNA:RECOVERY:C38:CHEMICAL-SCOPE:v1",
+      "ASM:PNA:RECOVERY:C38:UNRESOLVED:v1",
+      "ASM:PNA:RECOVERY:C38:NEUTRAL:v1",
+      "ASM:PNA:RECOVERY:C38:ENTITY-COUNT:v1"
+    ],
+    "contradictions": [
+      {"id": "CTR:PNA:RECOVERY:C38:STRICT-VS-GENERIC:v1", "status": "OPEN"},
+      {"id": "CTR:PNA:RECOVERY:C38:ELEMENT-VS-NUCLIDE:v1", "status": "OPEN"},
+      {"id": "CTR:PNA:RECOVERY:C38:WEIGHT-VS-SAMPLE:v1", "status": "RESOLVED_BY_SCOPE"},
+      {"id": "CTR:PNA:RECOVERY:C38:CHEMISTRY-VS-CREATION:v1", "status": "RESOLVED_BY_WORDING_AND_BOUNDARY"}
+    ],
+    "unknowns": [
+      "UNK:PNA:RECOVERY:C38:SAMPLE:v1",
+      "UNK:PNA:RECOVERY:C38:ISOTOPES:v1",
+      "UNK:PNA:RECOVERY:C38:NUCLEAR-STATE:v1",
+      "UNK:PNA:RECOVERY:C38:SOURCE-BYTES:v1",
+      "UNK:PNA:RECOVERY:C38:PRODUCTION:v1"
+    ],
+    "falsification_conditions": [
+      "FAL:PNA:RECOVERY:C38:WATER:v1",
+      "FAL:PNA:RECOVERY:C38:GENERIC:v1",
+      "FAL:PNA:RECOVERY:C38:ISOTOPE-LEAK:v1",
+      "FAL:PNA:RECOVERY:C38:PROCESS-COLLISION:v1",
+      "FAL:PNA:RECOVERY:C38:PROVENANCE:v1",
+      "FAL:PNA:RECOVERY:C38:FREEZE:v1"
+    ]
+  },
+  "gates": {
+    "vishnu": "REJECT_CONTRACT_FREEZE",
+    "mahesh": "ALLOW_DIGITAL_ANALYTICAL_ONLY",
+    "phase_1": "IN_PROGRESS",
+    "last_recorded_full_repository_gate": "79/80_BLOCKED_MISSING_FASTAPI",
+    "full_suite_rerun_this_role": false
+  },
+  "outputs": [
+    {
+      "path": "cycle38/pna_repro_recovery_c38/terminal_report.md",
+      "sha256": "e74c015c363b33253314c469ffe45bca13f6f5727f842163abab19274e874b3a",
+      "bytes": 15275
+    },
+    {
+      "path": "cycle38/pna_repro_recovery_c38/water_tests.log",
+      "sha256": "713135407d77f87f35cf4724cf8de7ea7883b6cc6882fb4e4f987847af035540",
+      "bytes": 2249
+    },
+    {
+      "path": "cycle38/pna_repro_recovery_c38/pna_negative_attacks.json",
+      "sha256": "f2d0c9ada3a8fa139b9aa75d5a00e093fe1c8ac9129d2364f56c2d3ed23f86db",
+      "bytes": 6401
+    },
+    {
+      "path": "cycle38/pna_repro_recovery_c38/independent_atom_inventory.json",
+      "sha256": "3af8ef4bf06024bc155a76d3863ec17523f7813cca4e5ea7cf95f63decb65ec6",
+      "bytes": 678
+    },
+    {
+      "path": "cycle38/pna_repro_recovery_c38/source_checks.json",
+      "sha256": "f2d43c0c6ed30afa6e1ee1cf08a577d5a14ae6a03ad07625c36b8f2ba641f970",
+      "bytes": 5710
+    }
+  ],
+  "error": null
+}
