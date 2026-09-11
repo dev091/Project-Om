@@ -1,0 +1,82 @@
+{
+  "schema_id": "OM-EPISTEMOLOGY-SYNTHESIS-LEDGER-v1",
+  "run_id": "20260911T195721Z-epistemology-synthesis",
+  "task_id": "phase1-initial/epistemology_frontier::synthesizer",
+  "team_id": "epistemology_frontier",
+  "role": "synthesizer",
+  "access_date": "2026-09-11",
+  "modality_boundaries": {
+    "measured_data": "No physical measurement was made in this role.",
+    "evaluated_reference": "Seven representative authoritative records were freshly reachable in Cycle 35; reachability is not source-byte authentication or truth.",
+    "calculation": "No scientific quantity was calculated in this role.",
+    "modeled_output": "Expected validator decisions are a detached policy oracle, not physical evidence.",
+    "software_check": "Exact local bytes, checksums, exit codes and deterministic result equality establish only covered software behavior.",
+    "normative_policy": "The rubric constrains claim handling; it does not prove a scientific proposition or authorize action."
+  },
+  "quantities": [
+    {"id": "QTY:EPI:SYNTH:PREDECESSOR-INVENTORY:v1", "value": 49, "unit": "declared_files", "boundary": "Cycle 33 theory 8 + experiment 12 + Cycle 34 literature 9 + Cycle 35 reproducibility 20", "modality": "software_check"},
+    {"id": "QTY:EPI:SYNTH:CURRENT-API-CASES:v1", "value": 27, "unit": "cases", "boundary": "preserved Cycle 33 detached current-API experiment", "modality": "software_check"},
+    {"id": "QTY:EPI:SYNTH:CURRENT-API-REQUIRED-REJECTS:v1", "value": 21, "unit": "cases", "boundary": "same 27-case experiment", "modality": "software_check"},
+    {"id": "QTY:EPI:SYNTH:CURRENT-API-UNSAFE:v1", "value": 19, "unit": "unsafe_accepts", "boundary": "among 21 required rejects; not a new rerun", "modality": "software_check"},
+    {"id": "QTY:EPI:SYNTH:REPRO-ATTACKS:v1", "value": 10, "unit": "cases", "boundary": "Cycle 35 out-of-fixture semantic audit", "modality": "modeled_output"},
+    {"id": "QTY:EPI:SYNTH:REPRO-UNSAFE:v1", "value": 10, "unit": "unsafe_accepts", "boundary": "all ten audit attacks accepted by predecessor validator", "modality": "software_check"},
+    {"id": "QTY:EPI:SYNTH:SOURCE-RECHECK:v1", "value": 7, "unit": "authoritative_records_retrieved", "boundary": "Cycle 35 web-tool projections; raw bytes and TLS attestations not captured", "modality": "evaluated_reference"},
+    {"id": "QTY:EPI:SYNTH:DEVICE-ENERGY:v1", "value": null, "unit": "joule", "boundary": "No device or physical process", "modality": "measured_data"},
+    {"id": "QTY:EPI:SYNTH:UPSTREAM-ENERGY:v1", "value": null, "unit": "joule", "boundary": "No measured upstream physical system", "modality": "measured_data"}
+  ],
+  "claims": [
+    {"claim_id": "CLM:EPI:SYNTH:FOUR-GRADE:v1", "statement": "The four-grade rubric is a conservative detached candidate for claim handling.", "grade": "frontier", "modality": "normative_policy", "review_state": "challenged", "permission": "digital_only", "source_ids": ["SRC:NIST:TN1297-S2:2023", "SRC:NASEM:RR-25303:2019", "SRC:W3C:PROV-DM:2013", "SRC:IETF:RFC8785:2020"], "falsifier_id": "FAL:EPI:SYNTH:CONTRACT:v1", "boundary": "Detached candidate only; not production enforcement."},
+    {"claim_id": "CLM:EPI:SYNTH:CURRENT-API:v1", "statement": "The preserved Cycle 33 current-API experiment recorded 19 unsafe accepts among 21 required rejects in 27 total cases.", "grade": "demonstrated", "modality": "software_check", "review_state": "reproduced", "permission": "digital_only", "source_ids": ["SRC:OM:C33:EPI-EXPERIMENT:v1", "SRC:OM:C35:EPI-REPRO:v1"], "falsifier_id": "FAL:EPI:SYNTH:CURRENT-API:v1", "boundary": "Exact preserved artifact bytes, not a claim about every API revision."},
+    {"claim_id": "CLM:EPI:SYNTH:REPRO-DISPOSITION:v1", "statement": "Cycle 35 disposition is CONDITIONAL_INPUT_ONLY because declared fixtures replay but 10/10 independent semantic attacks fail open.", "grade": "demonstrated", "modality": "software_check", "review_state": "reproduced", "permission": "digital_only", "source_ids": ["SRC:OM:C35:EPI-REPRO:v1"], "falsifier_id": "FAL:EPI:SYNTH:REPRO:v1", "boundary": "Cycle 34 validator and Cycle 35 audit only."},
+    {"claim_id": "CLM:EPI:SYNTH:PHYSICAL-CREATION:v1", "statement": "Project Om practical or ex-nihilo creation is not established by this evidence packet.", "grade": "speculative", "modality": "normative_policy", "review_state": "challenged", "permission": "rejected", "source_ids": ["SRC:OM:C5:EPI-PI:v1", "SRC:OM:C33:EPI-EXPERIMENT:v1", "SRC:OM:C35:EPI-REPRO:v1"], "falsifier_id": "FAL:EPI:SYNTH:PHYSICAL:v1", "boundary": "No physical actuation, sample, measured identity/yield, energy/resource ledger or independent replication exists."}
+  ],
+  "assumptions": [
+    {"assumption_id": "ASM:EPI:SYNTH:EXPORT:v1", "statement": "Local predecessor files correspond to the task-supplied revisions; local exports lack .git authentication.", "status": "OPEN"},
+    {"assumption_id": "ASM:EPI:SYNTH:LABELS:v1", "statement": "Callers label modalities honestly until authenticated provenance binding exists.", "status": "OPEN_CRITICAL"},
+    {"assumption_id": "ASM:EPI:SYNTH:LINEAGE:v1", "statement": "Recorded lineages adequately expose common upstream dependence.", "status": "OPEN_CRITICAL"},
+    {"assumption_id": "ASM:EPI:SYNTH:ORACLE:v1", "statement": "The detached candidate oracle is suitable for regression design, not acceptance certification.", "status": "OPEN"}
+  ],
+  "contradictions": [
+    {"contradiction_id": "CTR:EPI:SYNTH:GREEN-VS-FAILOPEN:v1", "status": "OPEN_CRITICAL", "statement": "Covered tests pass while materially different semantic attacks remain accepted.", "evidence": "Cycle 33 targeted 37/37 pass, current API 19/21 required rejects unsafe; Cycle 35 declared fixtures pass, 10/10 out-of-fixture attacks unsafe."},
+    {"contradiction_id": "CTR:EPI:SYNTH:FOUR-GRADE-COMPRESSION:v1", "status": "OPEN", "statement": "Four labels compress scientific warrant, readiness and permission.", "resolution_candidate": "Retain compatibility label while making modality, review, readiness, confidence and permission mandatory orthogonal axes."},
+    {"contradiction_id": "CTR:EPI:SYNTH:HASH-TRUTH:v1", "status": "OPEN_CRITICAL", "statement": "Canonical hashes enable byte identity but cannot establish truth, authenticity, independence or permission."},
+    {"contradiction_id": "CTR:EPI:SYNTH:SOURCE-AUTH:v1", "status": "OPEN_CRITICAL", "statement": "Seven sources were reachable, but raw bytes, archival snapshots and authenticated issuer/control provenance are unbound."}
+  ],
+  "dissent": [
+    {"dissent_id": "DIS:EPI:SYNTH:TWO-SOURCE:v1", "status": "PRESERVED_OPEN", "statement": "Two source IDs are necessary in some routes but never sufficient for material independence."},
+    {"dissent_id": "DIS:EPI:SYNTH:UNIVERSAL-REPLICATION:v1", "status": "PRESERVED_OPEN", "statement": "New-data replication is inappropriate for every exact calculation, evaluated reference or unique runtime event; predicate-specific evidence routes are required."},
+    {"dissent_id": "DIS:EPI:SYNTH:PASSING-CANDIDATE:v1", "status": "PRESERVED_OPEN", "statement": "A passing detached validator is not evidence that current Project Om APIs enforce the policy."}
+  ],
+  "alternatives": [
+    {"alternative_id": "ALT:EPI:SYNTH:ORTHOGONAL-AXES:v1", "status": "SELECTED_CANDIDATE", "statement": "Keep the four grades for compatibility but require separate modality, review, readiness, confidence and permission axes."},
+    {"alternative_id": "ALT:EPI:SYNTH:SINGLE-SCORE:v1", "status": "REJECTED", "statement": "One confidence or readiness score represents all epistemic dimensions.", "reason": "It hides category errors and cannot preserve predicate-specific evidence."},
+    {"alternative_id": "ALT:EPI:SYNTH:REJECT-ALL:v1", "status": "REJECTED", "statement": "Reject every record to eliminate unsafe acceptance.", "reason": "It is unusable and fails positive controls."}
+  ],
+  "falsifiers": [
+    {"falsifier_id": "FAL:EPI:SYNTH:CONTRACT:v1", "observable": "candidate validation decision", "conditions": "exact contract and fixture bytes", "unit_or_domain": "case decision", "operator": "equals", "threshold": "all required negatives REJECT and all positives ACCEPT", "method_version": "validate_synthesis.py:v1", "adequacy": "all ten Cycle 35 families plus valid controls executed", "replication_rule": "two independent local process invocations produce byte-identical receipts", "stop_rule": "reject candidate on any unsafe accept, unexpected reject or byte mismatch"},
+    {"falsifier_id": "FAL:EPI:SYNTH:CURRENT-API:v1", "observable": "preserved case counts and digest", "conditions": "exact Cycle 33 results artifact", "unit_or_domain": "cases and SHA-256", "operator": "equals", "threshold": "27 total, 21 required rejects, 19 unsafe accepts, digest 8bbd006cccacce93801a14431bff672a53de7043c325d0a36479e3981139fa06", "method_version": "artifact-recheck:v1", "adequacy": "exact-byte checksum verification", "replication_rule": "independent exact-byte readback", "stop_rule": "supersede claim if exact artifact differs"},
+    {"falsifier_id": "FAL:EPI:SYNTH:REPRO:v1", "observable": "semantic audit counts", "conditions": "exact Cycle 35 semantic audit artifact", "unit_or_domain": "cases", "operator": "equals", "threshold": "10 negative cases and 10 unsafe accepts", "method_version": "audit_semantics.py:v1", "adequacy": "all declared attack families represented", "replication_rule": "exact-byte replay or independently equivalent audit", "stop_rule": "supersede when integrated implementation rejects all attacks and retains positives"},
+    {"falsifier_id": "FAL:EPI:SYNTH:PHYSICAL:v1", "observable": "independently measured product identity, yield, conserved inputs and total energy", "conditions": "predeclared physical protocol with controls, contamination alternatives, uncertainty and authorized exact action", "unit_or_domain": "species/isotope, mass, energy, yield, uncertainty", "operator": "meets_all", "threshold": "all predeclared acceptance bounds, repeated and independently replicated", "method_version": "UNRESOLVED", "adequacy": "must distinguish rearrangement/contamination from claimed mechanism", "replication_rule": "materially independent team, apparatus and samples", "stop_rule": "reject scoped creation claim on conservation conflict, control failure, identity mismatch or inadequate sensitivity"}
+  ],
+  "source_recheck": [
+    {"source_id": "SRC:NIST:TN1297-S2:2023", "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "No Project Om uncertainty value; Type A/B are evaluation methods, not simple random/systematic labels."},
+    {"source_id": "SRC:JCGM:GUM100:2008", "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf", "accessed_at": "2026-09-11", "status": "RETRIEVED_PDF_TEXT_PROJECTION_IN_CYCLE35", "limitation": "No raw PDF digest captured and no project-specific uncertainty budget."},
+    {"source_id": "SRC:NASEM:RR-25303:2019", "url": "https://www.nationalacademies.org/projects/DBASSE-BBCSS-17-03/publication/25303", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "Consensus terminology is not a Project Om reproducibility receipt."},
+    {"source_id": "SRC:W3C:PROV-DM:2013", "url": "https://www.w3.org/TR/prov-dm/", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "Provenance assertions do not authenticate actors or prove claims true."},
+    {"source_id": "SRC:IETF:RFC8785:2020", "url": "https://www.rfc-editor.org/rfc/rfc8785.html", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "Informational canonicalization spec; hashes do not establish truth or authorization."},
+    {"source_id": "SRC:CROSSREF:CROSSMARK:2026", "url": "https://www.crossref.org/documentation/crossmark/", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "Member-deposited update metadata is not a guarantee."},
+    {"source_id": "SRC:DATACITE:SCHEMA4.6-REL:2024", "url": "https://datacite-metadata-schema.readthedocs.io/en/4.6/properties/relatedidentifier/", "accessed_at": "2026-09-11", "status": "RETRIEVED_IN_CYCLE35", "limitation": "Version relation metadata is an assertion, not authenticity or validity."}
+  ],
+  "local_sources": [
+    {"source_id": "SRC:OM:C5:EPI-PI:v1", "path": "cycle5/epistemology_frontier_pi_retry.md", "sha256": "547f0bad3cb4d58402b36073697ead04e3c6b9b9a5d1ef8545b1cc12d3317d45"},
+    {"source_id": "SRC:OM:C8:EPI-COMPUTE:v1", "path": "cycle8/epistemology_compute_report.md", "sha256": "f0d60e66090d56dfbfe7f65f9191436968c21d1a5371f1fbaacfbdd3dbd117fb"},
+    {"source_id": "SRC:OM:C9:EPI-SKEPTIC:v1", "path": "cycle9/epistemology_skeptic_report.md", "sha256": "41c2b3d99f96d92c1087efc3cc9e5e7bd63b1de63d050eb0400aaf270e72ca9d"},
+    {"source_id": "SRC:OM:C33:EPI-THEORY:v1", "path": "cycle33/epistemology_theory_c33/terminal_report.md", "sha256": "5766dff34eb0ce40fc7d2daea52d2d071375bc2260f4dca2b0ad4abcc631b5ab"},
+    {"source_id": "SRC:OM:C33:EPI-EXPERIMENT:v1", "path": "cycle33/epistemology_experimental_c33/terminal_report.md", "sha256": "e417cc8fe7e66a614dd4a210e23beff505b5b82c7a7fb31ae049d7c943b98583"},
+    {"source_id": "SRC:OM:C34:EPI-LITERATURE:v1", "path": "cycle34/epistemology_lit_c34/terminal_report.md", "sha256": "fc6551e0bcf6169239069665ca58f046588ece7637c45e318a8862367352efaf"},
+    {"source_id": "SRC:OM:C35:EPI-REPRO:v1", "path": "cycle35/epistemology_repro_c35/terminal_report.md", "sha256": "3662ddea63096144807382c1cc3c1c7d7d6499cf4b645986ae2d80fc3ec23e03"}
+  ],
+  "gate_decisions": {"vishnu": "REJECT", "contract_freeze": "REJECT", "mahesh": "DIGITAL_ONLY", "phase1": "IN_PROGRESS", "scientific_acceptance": "NOT_GRANTED"},
+  "team_status": {"initial_roles_terminal": "8/8", "team_task_status": "TERMINAL_WITH_UNRESOLVED_GAPS", "accepted": false, "consensus": false, "freeze": false, "phase_complete": false},
+  "blockers": ["BLK:EPI:SYNTH:INTEGRATION:v1", "BLK:EPI:SYNTH:SOURCE-AUTH:v1", "BLK:EPI:SYNTH:LINEAGE:v1", "BLK:EPI:SYNTH:SEMANTIC-REGRESSIONS:v1", "BLK:EPI:SYNTH:FULL-GATE:v1", "BLK:EPI:SYNTH:PNA-DEPENDENCY:v1"]
+}

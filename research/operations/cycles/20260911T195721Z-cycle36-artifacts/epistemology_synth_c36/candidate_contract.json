@@ -1,0 +1,68 @@
+{
+  "schema_id": "OM-EPISTEMOLOGY-SYNTHESIS-CONTRACT-v1",
+  "status": "DETACHED_CANDIDATE_NOT_INTEGRATED",
+  "question": "Define evidence grades and falsification criteria that distinguish established physics, engineering, frontier research and speculation.",
+  "access_date": "2026-09-11",
+  "principles": {
+    "atomic_scope": "One versioned claim record asserts one predicate, subject, boundary, condition set and time basis.",
+    "weakest_dependency": "A conclusion cannot exceed its least-warranted material dependency; grades are never averaged.",
+    "orthogonal_axes": ["scientific_warrant", "evidence_modality", "review_state", "engineering_readiness", "confidence", "permission"],
+    "null_semantics": "null means not measured or unavailable, never zero; NOT_APPLICABLE requires a reason.",
+    "no_category_leap": "Literature support, theoretical possibility, model output, deterministic replay, software health or a plan cannot establish practical creation, physical demonstration, safety, permission or production readiness.",
+    "history": "Correction, retraction, supersession, reopening, contradiction and dissent append immutable events and trigger dependent regrading; they never erase history."
+  },
+  "closed_grades": ["speculative", "frontier", "engineering_feasible", "demonstrated"],
+  "closed_modalities": ["measured_data", "evaluated_reference", "calculation", "modeled_output", "software_check", "normative_policy"],
+  "grades": [
+    {
+      "value": "speculative",
+      "definition": "Scoped conjecture with absent, unverified, lineage-unknown or predicate-mismatched support, or no adequate mechanism.",
+      "minimum": ["atomic predicate", "scope", "boundary", "typed discriminator or NON_FALSIFIABLE"],
+      "cannot_establish": ["truth", "feasibility", "capability", "safety", "permission"]
+    },
+    {
+      "value": "frontier",
+      "definition": "Falsifiable research claim with a plausible mechanism, substantive predicate-matched support, a discriminating alternative and test, while barriers remain explicit.",
+      "promotion_requires": ["one-step transition", "typed falsifier", "alternative", "sensitivity", "stop rule", "no unacknowledged hard-constraint conflict"],
+      "demote_or_reject_when": ["adequate distinguishing prediction fails", "mechanism violates verified constraint", "critical assumption fails"]
+    },
+    {
+      "value": "engineering_feasible",
+      "definition": "Scoped engineering proposition with established governing constraints, relevant-environment direct evidence and complete conservative ledgers.",
+      "promotion_requires": ["two materially independent evidence-generating lineages", "direct relevant-environment observation", "matter/species/isotope/mass/energy/upstream-energy/resource/equipment/control/metrology/uncertainty/reliability/scale/yield/purity/cost/waste/safety boundaries", "exact-claim Vishnu pass", "exact-action Mahesh non-prohibition"],
+      "cannot_establish": ["production capability", "unbounded scale", "general safety", "regulatory approval", "permission outside exact receipt"]
+    },
+    {
+      "value": "demonstrated",
+      "render_as": "demonstrated within exact scope",
+      "definition": "The exact predicate was directly established by adequate observation or actual computation/runtime with appropriate uncertainty or exact-digital semantics, provenance, controls and independent challenge.",
+      "promotion_requires": ["predicate-specific evidence route", "exact scope and conditions", "independent challenge", "reproduction or replication as applicable", "no open critical contradiction"],
+      "cannot_establish": ["broader predicate", "future capability", "general safety", "permission"]
+    }
+  ],
+  "required_lineage_fields": ["source_identity", "originating_activity", "upstream_data", "implementation", "operator_or_agent", "instrument_or_runtime", "organization_or_control_domain", "conflicts"],
+  "independence_rule": "At least two lineages must differ materially in upstream data or implementation and control domain; distinct IDs, URLs, personas, mirrors or hashes alone do not establish independence.",
+  "typed_falsifier_fields": ["observable", "conditions", "unit_or_domain", "operator", "threshold", "method_version", "adequacy", "replication_rule", "stop_rule"],
+  "source_identity_fields": ["source_id", "issuer", "persistent_locator", "version", "content_digest", "accessed_at", "lineage", "update_status", "limitation"],
+  "lifecycle_rules": [
+    {"event": "correction", "preserve_history": true, "new_version": true, "regrade_dependents": true},
+    {"event": "retraction", "preserve_history": true, "remove_promotion_weight": true, "regrade_dependents": true},
+    {"event": "supersession", "preserve_history": true, "new_version": true, "stale_support_blocked": true, "regrade_dependents": true},
+    {"event": "reopen", "preserve_history": true, "new_version": true, "restart_grade": "speculative", "regrade_dependents": true}
+  ],
+  "promotion_rules": {
+    "one_step_only": true,
+    "predicate_match_required": true,
+    "open_critical_contradiction_blocks": true,
+    "critical_unknown_lineage_blocks_independence": true,
+    "caller_supplied_grade_is_not_authoritative": true,
+    "source_count_is_not_independence": true
+  },
+  "gates": {
+    "vishnu": "REJECT",
+    "contract_freeze": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "reason": "Detached candidate is not integrated; current API has 19 unsafe accepts among 21 required rejects; Cycle 35 audit found 10/10 semantic attacks fail open; authenticated source identity and exact-claim receipts are absent; latest full gate is 79/80."
+  }
+}
