@@ -16,9 +16,9 @@ PNA synthesis remained blocked by the failed PNA reproducibility role. Thermodyn
 
 | Task | Actual runtime | Run ID | Result |
 |---|---|---|---|
-| `phase1-initial/thermo_energy_statistical::skeptic_red_team` | `/root/thermo_skeptic_c22` | `20260911T055935Z-thermo-skeptic` | completed with returned output |
-| `phase1-initial/biophysics_biosystems::computational_scientist` | `/root/biophysics_compute_c22` | `20260911T055935Z-biophysics-compute` | completed with returned output |
-| `phase1-initial/biophysics_biosystems::experimentalist` | `/root/biophysics_experimental_c22` | `20260911T055935Z-biophysics-experimental` | completed with returned output |
+| `phase1-initial/thermo_energy_statistical::skeptic_red_team` | `/root/thermo_skeptic_c22` | `20260911T055807Z-thermo-skeptic` | completed with returned output |
+| `phase1-initial/biophysics_biosystems::computational_scientist` | `/root/biophysics_compute_c22` | `20260911T055807Z-biophysics-compute` | completed with returned output |
+| `phase1-initial/biophysics_biosystems::experimentalist` | `/root/biophysics_experimental_c22` | `20260911T055807Z-biophysics-experimental` | completed with returned output |
 
 ## Council synthesis
 
