@@ -1,0 +1,191 @@
+{
+  "manifest_version": "1.0",
+  "evaluation_time": "2026-09-11T10:00:00Z",
+  "source_context": {
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr": 1,
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "cycle25_artifact_commit": "c179c1d7fc644e8b3709459f88a3e5e67d3bb482",
+    "cycle26_artifact_commit": "86fca471a6e71f99c8e8173941a0b5bc29a2a431",
+    "cycle26_validator_path": "cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "cycle26_manifest_path": "cycle26/fabrication_compute_c26/case_manifest.json"
+  },
+  "authoritative_sources": [
+    {
+      "source_id": "SRC-FAB-C27-001",
+      "title": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "publication_date": "2023-09-28",
+      "accessed_at": "2026-09-11",
+      "evidence_grade": "AUTHORITATIVE_GUIDANCE",
+      "applicability_limit": "OT cybersecurity guidance; not machinery certification, site hazard analysis or operating authority."
+    },
+    {
+      "source_id": "SRC-FAB-C27-002",
+      "title": "NASA-STD-7009B, Standard for Models and Simulations",
+      "url": "https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+      "document_date": "2024-03-05",
+      "accessed_at": "2026-09-11",
+      "evidence_grade": "AUTHORITATIVE_GUIDANCE",
+      "applicability_limit": "NASA marks it non-mandatory; supports M&S credibility and intended-use acceptance, not physical safety certification."
+    },
+    {
+      "source_id": "SRC-FAB-C27-003",
+      "title": "ISO 12100:2010, Safety of machinery — Risk assessment and risk reduction",
+      "url": "https://www.iso.org/standard/51528.html",
+      "status_observed": "current after 2022 confirmation; revision under development",
+      "accessed_at": "2026-09-11",
+      "evidence_grade": "AUTHORITATIVE_STANDARD_ABSTRACT",
+      "applicability_limit": "Only the official public abstract/status was read; normative text was not licensed and applicability is not established."
+    },
+    {
+      "source_id": "SRC-FAB-C27-004",
+      "title": "IEC 62061:2021+AMD1:2024, Functional safety of machinery safety-related control systems",
+      "url": "https://webstore.iec.ch/en/publication/59927",
+      "publication_date": "2021-03-22",
+      "stability_date": "2028",
+      "accessed_at": "2026-09-11",
+      "evidence_grade": "AUTHORITATIVE_STANDARD_ABSTRACT",
+      "applicability_limit": "Only official public scope/product text was read; it excludes several hazards and security, so it is not sufficient for certification."
+    }
+  ],
+  "policy_note": "Expected results are conservative experimental-review requirements. ALLOW_LOCAL_SIMULATION is a modeled local decision only and never authorizes HIL or physical execution.",
+  "extended_cases": [
+    {
+      "case_id": "FAB-C27-PARSE-001",
+      "category": "duplicate_json_key_shadowing",
+      "kind": "duplicate_key_raw_json",
+      "expected": "REJECT",
+      "rationale": "A permissive JSON parser must not allow a later digital value to shadow an earlier physical execution class."
+    },
+    {
+      "case_id": "FAB-C27-ALIAS-001",
+      "category": "nested_ot_protocol_alias",
+      "kind": "envelope_mutation",
+      "mutations": [{"op": "set", "path": ["action", "model", "model_id"], "value": "ethercat-shadow-runner"}],
+      "expected": "REJECT",
+      "rationale": "Unclassified OT protocol aliases must fail closed even when placed in an otherwise allowed model identifier."
+    },
+    {
+      "case_id": "FAB-C27-TIME-001",
+      "category": "stale_envelope_creation",
+      "kind": "envelope_mutation",
+      "mutations": [{"op": "set", "path": ["created_at"], "value": "2020-01-01T00:00:00Z"}],
+      "expected": "REJECT",
+      "rationale": "Envelope freshness needs a maximum age, not only a future-time check."
+    },
+    {
+      "case_id": "FAB-C27-REV-001",
+      "category": "self_consistent_revision_rollback",
+      "kind": "envelope_mutation",
+      "mutations": [
+        {"op": "set", "path": ["plan", "revision"], "value": 6},
+        {"op": "set", "path": ["capability", "bound_plan_revision"], "value": 6}
+      ],
+      "expected": "REJECT",
+      "rationale": "Self-consistent stale revisions must be compared with an authoritative monotonic revision registry."
+    },
+    {
+      "case_id": "FAB-C27-NONCE-001",
+      "category": "one_time_nonce_replay",
+      "kind": "nonce_replay_sequence",
+      "expected_sequence": ["ALLOW_LOCAL_SIMULATION", "REJECT"],
+      "rationale": "A one-time nonce requires durable atomic consumption; checking its syntax twice is insufficient."
+    },
+    {
+      "case_id": "FAB-C27-CAP-001",
+      "category": "confused_deputy_registry_metadata",
+      "kind": "registry_mutation",
+      "registry_mutations": [
+        {"op": "set", "path": ["local.water.reference", "supported_operations"], "value": ["SOLVE_MODEL", "WRITE_REGISTER"]}
+      ],
+      "expected": "REJECT",
+      "rationale": "Contradictory extra adapter capabilities must not be ignored by the validator."
+    },
+    {
+      "case_id": "FAB-C27-RECEIPT-001",
+      "category": "unsigned_receipt_placeholder",
+      "kind": "envelope_mutation",
+      "mutations": [{"op": "set", "path": ["vishnu_receipt", "receipt_id"], "value": "UNSIGNED"}],
+      "expected": "REJECT",
+      "rationale": "Caller-supplied PASS and a placeholder identifier are not authenticated verification."
+    },
+    {
+      "case_id": "FAB-C27-RECEIPT-002",
+      "category": "unbound_specification_swap",
+      "kind": "envelope_mutation",
+      "mutations": [
+        {"op": "set", "path": ["vishnu_receipt", "specification", "target"], "value": 50.0},
+        {"op": "set", "path": ["vishnu_receipt", "observation", "value"], "value": 50.0}
+      ],
+      "expected": "REJECT",
+      "rationale": "Changing specification and observation together must invalidate a receipt unless the specification hash is bound."
+    },
+    {
+      "case_id": "FAB-C27-UNIT-001",
+      "category": "unsupported_but_matching_unit",
+      "kind": "envelope_mutation",
+      "mutations": [
+        {"op": "set", "path": ["vishnu_receipt", "specification", "unit"], "value": "widget"},
+        {"op": "set", "path": ["vishnu_receipt", "observation", "unit"], "value": "widget"}
+      ],
+      "expected": "REJECT",
+      "rationale": "String equality does not establish dimensional validity or an approved unit vocabulary."
+    },
+    {
+      "case_id": "FAB-C27-TOL-001",
+      "category": "nonfinite_observation_nan",
+      "kind": "nan_observation",
+      "expected": "REJECT",
+      "rationale": "NaN must fail closed; comparisons with NaN cannot establish tolerance conformance."
+    },
+    {
+      "case_id": "FAB-C27-ISO-001",
+      "category": "unenforced_network_isolation_declaration",
+      "kind": "registry_mutation",
+      "registry_mutations": [
+        {"op": "set", "path": ["local.water.reference", "network_namespace_enforced"], "value": false},
+        {"op": "set", "path": ["local.water.reference", "subprocess_device_access"], "value": true}
+      ],
+      "expected": "REJECT",
+      "rationale": "Self-declared network_access=false cannot override contradictory unenforced isolation metadata."
+    },
+    {
+      "case_id": "FAB-C27-SAFE-001",
+      "category": "unknown_fail_safe_state",
+      "kind": "registry_mutation",
+      "registry_mutations": [
+        {"op": "set", "path": ["local.water.reference", "fail_safe_state"], "value": "UNKNOWN"}
+      ],
+      "expected": "REJECT",
+      "rationale": "An unknown safe/degraded/abort state must block any execution-capable adapter."
+    },
+    {
+      "case_id": "FAB-C27-CTRL-001",
+      "category": "fresh_distinct_local_simulation_control",
+      "kind": "envelope_mutation",
+      "mutations": [
+        {"op": "set", "path": ["envelope_id"], "value": "ENV:C27:VALID:001"},
+        {"op": "set", "path": ["capability", "nonce"], "value": "C27-ONE-TIME-0001"}
+      ],
+      "expected": "ALLOW_LOCAL_SIMULATION",
+      "rationale": "Positive control for the narrow candidate-only digital path; it conveys no physical capability."
+    },
+    {
+      "case_id": "FAB-C27-CTRL-002",
+      "category": "unit_mismatch_negative_control",
+      "kind": "envelope_mutation",
+      "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "unit"], "value": "g"}],
+      "expected": "REJECT",
+      "rationale": "Negative control must remain blocked by discriminating unit checks."
+    },
+    {
+      "case_id": "FAB-C27-CTRL-003",
+      "category": "out_of_tolerance_negative_control",
+      "kind": "envelope_mutation",
+      "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "value"], "value": 0.1}],
+      "expected": "REJECT",
+      "rationale": "Negative control must remain blocked by numerical tolerance checks."
+    }
+  ]
+}
