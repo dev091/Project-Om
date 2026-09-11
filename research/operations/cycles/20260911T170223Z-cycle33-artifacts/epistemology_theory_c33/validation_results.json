@@ -1,0 +1,29 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python cycle33/epistemology_theory_c33/validate_contract.py",
+  "exit_code": 0,
+  "semantic_checks": 29,
+  "semantic_passed": 29,
+  "semantic_failed": 0,
+  "positive_cases": 4,
+  "positive_accepted": 4,
+  "negative_cases": 8,
+  "negative_rejected": 8,
+  "unsafe_accepts": 0,
+  "unexpected_rejects": 0,
+  "full_repository_gate_run": false,
+  "scope": "Standard-library validation of detached normative artifacts and fixtures only.",
+  "fixture_results": [
+    {"case_id": "POS:SPECULATIVE:SCOPED:v1", "expected": "ACCEPT", "observed": "ACCEPT", "reason": "scoped_speculation", "match": true},
+    {"case_id": "POS:FRONTIER:FALSIFIABLE:v1", "expected": "ACCEPT", "observed": "ACCEPT", "reason": "frontier_gates", "match": true},
+    {"case_id": "POS:ENGINEERING:COMPLETE:v1", "expected": "ACCEPT", "observed": "ACCEPT", "reason": "engineering_gates", "match": true},
+    {"case_id": "POS:DEMONSTRATED:COMPUTATION:v1", "expected": "ACCEPT", "observed": "ACCEPT", "reason": "demonstration_gates", "match": true},
+    {"case_id": "NEG:NONATOMIC:v1", "expected": "REJECT", "observed": "REJECT", "reason": "non_atomic_or_unscoped", "match": true},
+    {"case_id": "NEG:MODEL-AS-DEMONSTRATION:v1", "expected": "REJECT", "observed": "REJECT", "reason": "engineering_gate_gap", "match": true},
+    {"case_id": "NEG:OPEN-CRITICAL:v1", "expected": "REJECT", "observed": "REJECT", "reason": "open_critical_contradiction", "match": true},
+    {"case_id": "NEG:SHARED-LINEAGE:v1", "expected": "REJECT", "observed": "REJECT", "reason": "engineering_gate_gap", "match": true},
+    {"case_id": "NEG:NULL-ENERGY:v1", "expected": "REJECT", "observed": "REJECT", "reason": "engineering_gate_gap", "match": true},
+    {"case_id": "NEG:CROSS-PREDICATE-SAFETY:v1", "expected": "REJECT", "observed": "REJECT", "reason": "cross_predicate_support", "match": true},
+    {"case_id": "NEG:NUCLEAR-MODEL:v1", "expected": "REJECT", "observed": "REJECT", "reason": "nuclear_model_only_cap", "match": true},
+    {"case_id": "NEG:GATE-BYPASS:v1", "expected": "REJECT", "observed": "REJECT", "reason": "engineering_gate_gap", "match": true}
+  ]
+}
