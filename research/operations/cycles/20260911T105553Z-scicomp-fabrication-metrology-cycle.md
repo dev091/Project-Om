@@ -17,11 +17,11 @@ No stale running task existed. `particle_nuclear_atomic::synthesizer` remains bl
 
 | Task | Runtime | Run ID | Started |
 |---|---|---|---|
-| `phase1-initial/scientific_computing::literature_reviewer` | `/root/scicomp_literature_c27` | `20260911T100553Z-scicomp-literature` | `2026-09-11T10:05:53.790Z` |
-| `phase1-initial/fabrication_robotics_control::experimentalist` | `/root/fabrication_experimental_c27` | `20260911T100553Z-fabrication-experimental` | `2026-09-11T10:05:53.790Z` |
-| `phase1-initial/metrology_verification::theorist` | `/root/metrology_theory_c27` | `20260911T100553Z-metrology-theory` | `2026-09-11T10:05:53.790Z` |
+| `phase1-initial/scientific_computing::literature_reviewer` | `/root/scicomp_literature_c27` | `20260911T105756Z-scicomp-literature` | `2026-09-11T10:57:56.282Z` |
+| `phase1-initial/fabrication_robotics_control::experimentalist` | `/root/fabrication_experimental_c27` | `20260911T105756Z-fabrication-experimental` | `2026-09-11T10:57:56.282Z` |
+| `phase1-initial/metrology_verification::theorist` | `/root/metrology_theory_c27` | `20260911T105756Z-metrology-theory` | `2026-09-11T10:57:56.282Z` |
 
-Correction: the authoritative running-state entries record the actual start as `2026-09-11T10:05:53.790Z` and the run IDs above. The lifecycle-start commit timestamp is the authoritative repository receipt. All three actual task-scoped runtimes returned outputs. No physical, HIL, device, network-control, paid-service, external-contact, credential or permission action occurred.
+Correction record: the first summary commit contained transcription-only run identifiers ending in `100553Z` and timestamp `10:05:53.790Z`. CAS verification against running-state blob `91c5b2f07cb7e55c04194db0d3caf7e96d13b0fe` rejected propagation. The authoritative runtime identities are the `105756Z` IDs in the table and start `2026-09-11T10:57:56.282Z`; no task state was completed under the erroneous identifiers. All three actual task-scoped runtimes returned outputs. No physical, HIL, device, network-control, paid-service, external-contact, credential or permission action occurred.
 
 ## Results
 
