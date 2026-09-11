@@ -161,6 +161,19 @@ class DecompositionNode:
     properties: dict[str, Any] = field(default_factory=dict)
     evidence_state: EvidenceState = EvidenceState.SPECULATIVE
 
+    def __post_init__(self) -> None:
+        state = (
+            self.evidence_state
+            if isinstance(self.evidence_state, EvidenceState)
+            else EvidenceState(self.evidence_state)
+        )
+        object.__setattr__(self, "evidence_state", state)
+        if state is EvidenceState.DEMONSTRATED:
+            raise ValueError("caller-supplied DEMONSTRATED node lacks an evidence receipt")
+        charge = self.properties.get("net_charge_e")
+        if "neutral" in self.name.lower() and charge is not None and charge != 0:
+            raise ValueError("neutral species must declare net_charge_e = 0")
+
 
 @dataclass
 class BrahmaResearchRequest:
@@ -169,6 +182,41 @@ class BrahmaResearchRequest:
     required_properties: dict[str, Any] = field(default_factory=dict)
     constraints: dict[str, Any] = field(default_factory=dict)
     allowed_scope: str = "safe_legal_nonweapon_nonhuman"
+
+    def __post_init__(self) -> None:
+        self.intent = _nonblank(self.intent, "intent")
+        self.target_name = _nonblank(self.target_name, "target_name")
+        if not isinstance(self.required_properties, dict) or not isinstance(self.constraints, dict):
+            raise ValueError("required_properties and constraints must be dictionaries")
+        self.allowed_scope = _nonblank(self.allowed_scope, "allowed_scope")
+        properties = self.required_properties
+        constraints = self.constraints
+        known = {"hydrogen": 1, "oxygen": 8, "H": 1, "O": 8}
+        if "element" in properties and "atomic_number" in properties:
+            expected = known.get(properties["element"])
+            if expected is not None and properties["atomic_number"] != expected:
+                raise ValueError("element and atomic_number identity contradiction")
+        if "mass_number" in properties:
+            mass_number = properties["mass_number"]
+            if isinstance(mass_number, bool) or not isinstance(mass_number, int) or mass_number < 1:
+                raise ValueError("mass_number must be a positive integer")
+        if properties.get("isotope_status") == "RESOLVED" and not properties.get("isotopes"):
+            raise ValueError("resolved isotope identity requires nonempty typed isotope evidence")
+        if "ordinary H2O" in self.intent and properties.get("isotopologue") not in (None, "H2O"):
+            raise ValueError("isotopologue contradicts the declared ordinary-water identity")
+        if "chemical" in self.intent.lower() and str(constraints.get("process_class", "")).lower().startswith("nuclear"):
+            raise ValueError("chemical-rearrangement request cannot declare a nuclear process")
+        provenance_fields = {"source_id", "source_url", "content_sha256"}
+        if provenance_fields.intersection(constraints):
+            from .pna import SourceBinding
+
+            SourceBinding(
+                source_id=constraints.get("source_id", ""),
+                canonical_url=constraints.get("source_url", ""),
+                accessed_date=constraints.get("accessed_date", ""),
+                content_sha256=constraints.get("content_sha256"),
+                content_hash_status=constraints.get("content_hash_status"),
+            )
 
 
 @dataclass
@@ -185,6 +233,12 @@ class CandidatePathway:
     uncertainties: list[ResearchUncertainty] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.evidence_state, EvidenceState):
+            self.evidence_state = EvidenceState(self.evidence_state)
+        if self.evidence_state is EvidenceState.DEMONSTRATED:
+            raise ValueError("caller-supplied DEMONSTRATED pathway lacks an evidence receipt")
+
 
 @dataclass
 class BrahmaResearchBlueprint:
@@ -197,3 +251,11 @@ class BrahmaResearchBlueprint:
     missing_knowledge: list[str]
     evidence_state: EvidenceState
     provenance_fingerprint: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.evidence_state, EvidenceState):
+            self.evidence_state = EvidenceState(self.evidence_state)
+        if not re.fullmatch(r"[0-9a-f]{64}", self.provenance_fingerprint):
+            raise ValueError("provenance_fingerprint must bind a 64-character SHA-256 digest")
+        if self.evidence_state is EvidenceState.DEMONSTRATED:
+            raise ValueError("caller-supplied DEMONSTRATED blueprint lacks an evidence receipt")

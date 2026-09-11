@@ -8,6 +8,7 @@ numeric confidence to a claim.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from enum import Enum
 from hashlib import sha256
 import re
@@ -124,12 +125,31 @@ class SourceRecord:
     citation: str
     locator: str = ""
     notes: str = ""
+    accessed_date: str = ""
+    content_sha256: str | None = None
+    content_hash_status: str | None = None
+    retrieval_authenticated: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "source_id", validate_identifier(self.source_id, "SRC"))
         object.__setattr__(self, "citation", _nonblank(self.citation, "citation"))
         if self.locator:
             object.__setattr__(self, "locator", self.locator.strip())
+        if self.accessed_date:
+            try:
+                date.fromisoformat(self.accessed_date)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("accessed_date must be ISO YYYY-MM-DD") from exc
+        if self.content_sha256 is not None and not re.fullmatch(
+            r"[0-9a-f]{64}", self.content_sha256
+        ):
+            raise ValueError("content_sha256 must be 64 lowercase hexadecimal characters")
+        if self.content_hash_status not in (None, "EXPLICITLY_UNAVAILABLE"):
+            raise ValueError("content_hash_status must be EXPLICITLY_UNAVAILABLE when present")
+        if self.content_sha256 is not None and self.content_hash_status is not None:
+            raise ValueError("source content hash and hash-unavailable status are mutually exclusive")
+        if not isinstance(self.retrieval_authenticated, bool):
+            raise ValueError("retrieval_authenticated must be boolean")
 
 
 @dataclass(frozen=True)
@@ -381,9 +401,48 @@ class ClaimLedger:
                 source_by_id[support.source_id].locator.strip()
                 for support in substantive
             )
-            source_identity_count = len(
-                {locator.rstrip("/") for locator in source_locators if locator}
-            )
+            if claim.claim_id.startswith("CLM:PNA:") and claim.grade is not EvidenceGrade.SPECULATIVE:
+                from src.brahma.pna import canonical_source_locator
+
+                if claim.grade is EvidenceGrade.DEMONSTRATED:
+                    raise ValueError(
+                        f"promoted PNA claim {claim.claim_id} cannot be DEMONSTRATED "
+                        "without a domain validation receipt"
+                    )
+                bound_sources = tuple(source_by_id[support.source_id] for support in substantive)
+                for source in bound_sources:
+                    if (
+                        not source.retrieval_authenticated
+                        or not source.accessed_date
+                        or (
+                            source.content_sha256 is None
+                            and source.content_hash_status != "EXPLICITLY_UNAVAILABLE"
+                        )
+                    ):
+                        raise ValueError(
+                            f"promoted PNA claim {claim.claim_id} requires authenticated source provenance"
+                        )
+                    canonical_source_locator(source.locator)
+                statement = claim.statement.lower()
+                contradictions = (
+                    ("hydrogen has atomic number 8" in statement),
+                    ("oxygen has atomic number 1" in statement),
+                )
+                if any(contradictions):
+                    raise ValueError(
+                        f"promoted PNA claim {claim.claim_id} contains an element-identity contradiction"
+                    )
+            if claim.claim_id.startswith("CLM:PNA:"):
+                from src.brahma.pna import canonical_source_locator
+
+                source_identities = {
+                    canonical_source_locator(locator) for locator in source_locators if locator
+                }
+            else:
+                source_identities = {
+                    locator.rstrip("/") for locator in source_locators if locator
+                }
+            source_identity_count = len(source_identities)
             modalities = {support.modality for support in substantive}
             if (
                 claim.grade is not EvidenceGrade.SPECULATIVE
