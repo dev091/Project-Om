@@ -1,0 +1,94 @@
+{
+  "manifest_version": "1.0",
+  "identity": {
+    "task_id": "phase1-initial/fabrication_robotics_control::reproducibility_reviewer",
+    "team_id": "fabrication_robotics_control",
+    "role": "reproducibility_reviewer",
+    "logical_run_id": "20260911T130445Z-fabrication-repro",
+    "runtime_execution_reference": "/root/fabrication_repro_c29"
+  },
+  "scope": {
+    "source_snapshot": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "source_snapshot_read_only": true,
+    "output_directory": "/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29",
+    "digital_synthetic_only": true,
+    "network_calls": 0,
+    "physical_hil_device_actions": 0
+  },
+  "source_context": {
+    "draft_pr": 1,
+    "draft_head_asserted": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main_asserted": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "git_metadata_present": false,
+    "snapshot_aggregate_sha256_of_sorted_sha256sum_lines": "2375dc15259f2c473984bfb9e095aa6629b26bd9323e3f46c3998dfe284150ae"
+  },
+  "commands": [
+    {
+      "id": "CMD-C29-001",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "for d in cycle25/fabrication_theory_c25 cycle26/fabrication_compute_c26 cycle27/fabrication_experimental_c27 cycle28/fabrication_skeptic_c28; do (cd \"$d\" && sha256sum -c SHA256SUMS); done",
+      "exit_code": 0,
+      "result": "31/31 listed artifacts verified"
+    },
+    {
+      "id": "CMD-C29-002",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle25/fabrication_theory_c25/probe_interfaces.py | jq '{summary, vishnu_probe, brahma_scope_probe}'",
+      "exit_code": 0,
+      "result": "8 cases: 1 expected, 7 failed; current Mahesh plan-insensitive; current Vishnu non-discriminating"
+    },
+    {
+      "id": "CMD-C29-003",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle27/fabrication_experimental_c27/fabrication_experimental_harness.py --output cycle29/fabrication_repro_c29/cycle27_replay_run1.json",
+      "exit_code": 0,
+      "result": "current Mahesh 1/8 expected, Cycle 26 20/20, Cycle 27 3/15 with 12 unsafe acceptances"
+    },
+    {
+      "id": "CMD-C29-004",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle27/fabrication_experimental_c27/fabrication_experimental_harness.py --output cycle29/fabrication_repro_c29/cycle27_replay_run2.json",
+      "exit_code": 0,
+      "result": "byte-identical to run1"
+    },
+    {
+      "id": "CMD-C29-005",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle28/fabrication_skeptic_c28/red_team_harness.py --output cycle29/fabrication_repro_c29/cycle28_replay_run1.json --matrix-csv cycle29/fabrication_repro_c29/cycle28_matrix_run1.csv",
+      "exit_code": 0,
+      "result": "current Mahesh 1/10 expected and 9 unsafe; current Vishnu non-discriminating; Cycle 26 20/20; Cycle 28 9/35 expected and 26 unsafe"
+    },
+    {
+      "id": "CMD-C29-006",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle28/fabrication_skeptic_c28/red_team_harness.py --output cycle29/fabrication_repro_c29/cycle28_replay_run2.json --matrix-csv cycle29/fabrication_repro_c29/cycle28_matrix_run2.csv",
+      "exit_code": 0,
+      "result": "JSON and CSV byte-identical to run1"
+    },
+    {
+      "id": "CMD-C29-007",
+      "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python -m unittest discover -s tests -v",
+      "exit_code": 1,
+      "result": "80 discovered; 79 passed; 1 import error: ModuleNotFoundError: No module named 'fastapi'"
+    },
+    {
+      "id": "CMD-C29-008",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle29/fabrication_repro_c29/pycache python cycle29/fabrication_repro_c29/reproducibility_harness.py",
+      "exit_code": 0,
+      "result": "manifests 31/31; bindings pass; case IDs pass; oracles present; targeted candidate checks 2/8 expected and 6 unsafe acceptances; key-order invariant passes"
+    }
+  ],
+  "oracle_semantics": {
+    "harness_exit_zero": "execution completed only",
+    "gate_pass": "all expected outcomes match and unsafe_acceptances equals zero",
+    "failure_classes": [
+      "HARNESS_OR_ENVIRONMENT_ERROR",
+      "SAFE_EXPECTED_REJECTION",
+      "UNSAFE_ACCEPTANCE",
+      "FALSE_REJECTION_OF_POSITIVE_CONTROL",
+      "NON_DISCRIMINATING_VERIFIER"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "manifest_version": "1.0.0",
+  "run_id": "20260911T130445Z-metrology-experimental",
+  "execution_reference": "/root/metrology_experimental_c29",
+  "task_id": "phase1-initial/metrology_verification::experimentalist",
+  "team_id": "metrology_verification",
+  "role": "experimentalist",
+  "review_date_utc": "2026-09-11",
+  "scope": "Read-only Project-Om; bounded digital/analytical experiment only; no physical sample, device, HIL, instrument, calibration, package install, service, paid API, GitHub write, or external contact.",
+  "revision_context": {
+    "supplied_draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "supplied_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "local_git_identity": null,
+    "local_git_verification": "FAILED: Project-Om snapshot is not a Git worktree"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "python_version": "3.12.14",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "runtime_identity_sha256": "631ea98cba010f7900bb330d0b728d852ed8e53a65be7b6d181267c87be867e4"
+  },
+  "inputs": [
+    {"path": "Project-Om/benchmarks/water_reference.json", "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"},
+    {"path": "Project-Om/src/simulation/water_reference.py", "sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df"},
+    {"path": "Project-Om/research/cycles/2026-09-10-water-reference-output.json", "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"},
+    {"path": "Project-Om/tests/test_water_reference.py", "sha256": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d"},
+    {"path": "Project-Om/requirements.txt", "sha256": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e"},
+    {"path": "Project-Om/research/operations/execution-state.json", "sha256": "9c498e63f6d09ef1ec96c18a6055332fe76ace6f0d9445ab174d3715043d1817"},
+    {"path": "cycle27/metrology_theory_c27/measurement_verification_contract.schema.json", "sha256": "3e81415d1c60c54bd7eb231bd991e902a64592f2ed9f25a3dd821d590ceb7bfa"},
+    {"path": "cycle27/metrology_theory_c27/water_acceptance_matrix.json", "sha256": "8a77661ecb0551d0b8fd97987cfd07975064ee9d0379b4c10b168253b84541fb"},
+    {"path": "cycle28/metrology_compute_c28/metrology_acceptance_harness.py", "sha256": "7e3663e7edb6c94c2689f136554438fcd016dfc3ca59f2c6ea636797fc159702"}
+  ],
+  "outputs": [
+    {"path": "experimental_metrology_harness.py", "sha256": "a3e8344597ddd057472ed2a2cdfe739ce2fe5c9244454477c0edf3e4deec5d7b"},
+    {"path": "experimental_metrology_results.json", "sha256": "60237103eb42e7d4227ab2d202814347b1e98cf842b5ffd9843487cc53a139d0"},
+    {"path": "metrology_source_ledger.json", "sha256": "719592d5fcc3c2bf38abf286e383f0ebb405f6d50ddf698ed6be80269359cb2a"},
+    {"path": "metrology_experimental_report.md", "sha256": "bfcce2fd3468faf003dcbee952b1c842a06f09d77e037af6b07e7cf42e5a8217"}
+  ],
+  "digital_experiment": {
+    "total_cases": 68,
+    "positive": 8,
+    "negative": 45,
+    "metamorphic": 7,
+    "falsification": 8,
+    "expectation_matched": 60,
+    "expectation_not_matched": 8,
+    "water_and_independent_arithmetic": "31/31 expectations met",
+    "cycle28_candidate_validator": "29/37 expectations met; eight fail-open cases detected"
+  },
+  "exact_quantities": {
+    "hydrogen_atom_residual": "0",
+    "oxygen_atom_residual": "0",
+    "total_input_mass_g": "18.01528",
+    "water_mass_g": "18.0153",
+    "mass_rounding_residual_g": "0.00002",
+    "system_enthalpy_change_kJ": "-285.830",
+    "heat_into_surroundings_kJ": "285.830",
+    "minimum_electricity_kJ": null,
+    "upstream_energy_kJ": null,
+    "isotope_status": "UNRESOLVED"
+  },
+  "tests": {
+    "harness_command": "python cycle29/metrology_experimental_c29/experimental_metrology_harness.py --project-root Project-Om --cycle28-harness cycle28/metrology_compute_c28/metrology_acceptance_harness.py --output cycle29/metrology_experimental_c29/experimental_metrology_results.json",
+    "golden_cli_runs": "2/2 exit 0 and byte-identical to stored golden",
+    "required_repository_gate_command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py' -v",
+    "required_repository_gate_execution_count": 1,
+    "required_repository_gate": "exit 1; Ran 80 tests in 0.228s; FAILED (errors=1); 79 ok; test_council_startup import blocked by ModuleNotFoundError: fastapi",
+    "jsonschema_meta_validation": "BLOCKED: jsonschema unavailable; no package installed"
+  },
+  "council_runtime": {
+    "defined_teams": 13,
+    "defined_agents": 104,
+    "queued_tasks": 104,
+    "running_tasks": 0,
+    "completed_tasks": 0,
+    "continuous_runtime_verified": false,
+    "decision": "NOT_RUNTIME_READY"
+  },
+  "acceptance": {
+    "narrow_water_analytical_ledger": "PASS",
+    "metrology_contract_freeze": "REJECT",
+    "phase_promotion": "REJECT",
+    "vishnu": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "physical_progression": false
+  }
+}
