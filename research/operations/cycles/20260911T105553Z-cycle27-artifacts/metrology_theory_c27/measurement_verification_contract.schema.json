@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.invalid/schemas/measurement-verification-contract-v0.1.schema.json",
+  "title": "Project Om fail-closed measurement and verification package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "package_id",
+    "benchmark_id",
+    "acceptance_profile",
+    "records",
+    "cross_record_covariance",
+    "software_provenance",
+    "gate_disposition"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0-candidate"},
+    "package_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"},
+    "benchmark_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "acceptance_profile": {
+      "enum": ["analytical_ledger_reproduction", "evaluated_reference_transcription", "physical_measurement_acceptance"]
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/record"}
+    },
+    "cross_record_covariance": {
+      "oneOf": [
+        {"$ref": "#/$defs/covariance"},
+        {"type": "null"}
+      ]
+    },
+    "software_provenance": {"$ref": "#/$defs/softwareProvenance"},
+    "gate_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vishnu", "mahesh", "contract_freeze"],
+      "properties": {
+        "vishnu": {"enum": ["PASS", "REJECT", "BLOCKED"]},
+        "mahesh": {"enum": ["DIGITAL_ONLY", "REJECT", "BLOCKED", "PHYSICAL_APPROVED"]},
+        "contract_freeze": {"enum": ["PASS", "REJECT", "BLOCKED"]}
+      }
+    }
+  },
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "measurand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measurand_id", "quantity_kind", "definition", "system", "component", "unit", "reference_state"],
+      "properties": {
+        "measurand_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"},
+        "quantity_kind": {"type": "string", "minLength": 1},
+        "definition": {"type": "string", "minLength": 20},
+        "system": {"type": "string", "minLength": 1},
+        "component": {"type": ["string", "null"]},
+        "unit": {"type": "string", "minLength": 1},
+        "reference_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["temperature_K", "pressure_bar", "phase", "isotope_status"],
+          "properties": {
+            "temperature_K": {"$ref": "#/$defs/decimal"},
+            "pressure_bar": {"$ref": "#/$defs/decimal"},
+            "phase": {"enum": ["gas", "liquid", "solid", "mixed", "not_applicable"]},
+            "isotope_status": {"const": "UNRESOLVED"}
+          }
+        }
+      }
+    },
+    "sourceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_class", "url", "retrieved_at", "content_sha256", "media_type"],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^SRC-[A-Z0-9-]+$"},
+        "source_class": {"enum": ["evaluated_reference_data", "primary_experimental_report", "normative_metrology_guide", "local_input_artifact"]},
+        "url": {"type": "string", "format": "uri"},
+        "retrieved_at": {"type": "string", "format": "date-time"},
+        "content_sha256": {"$ref": "#/$defs/sha256"},
+        "media_type": {"type": "string", "minLength": 1}
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "budget", "combined_standard_uncertainty", "expanded_uncertainty", "coverage_factor", "coverage_probability", "degrees_of_freedom", "distribution_model"],
+      "properties": {
+        "status": {"enum": ["complete", "incomplete_reported_interval", "not_applicable_to_exact_arithmetic"]},
+        "budget": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["component_id", "type", "estimate", "standard_uncertainty", "sensitivity_coefficient", "unit", "distribution", "correlation_group"],
+            "properties": {
+              "component_id": {"type": "string", "minLength": 1},
+              "type": {"enum": ["A", "B"]},
+              "estimate": {"$ref": "#/$defs/decimal"},
+              "standard_uncertainty": {"$ref": "#/$defs/decimal"},
+              "sensitivity_coefficient": {"$ref": "#/$defs/decimal"},
+              "unit": {"type": "string", "minLength": 1},
+              "distribution": {"type": "string", "minLength": 1},
+              "correlation_group": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "combined_standard_uncertainty": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "expanded_uncertainty": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "coverage_factor": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "coverage_probability": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "degrees_of_freedom": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "distribution_model": {"type": ["string", "null"]}
+      }
+    },
+    "covariance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_ids", "matrix", "unit_product", "derivation"],
+      "properties": {
+        "record_ids": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "matrix": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/decimal"}}
+        },
+        "unit_product": {"type": "string", "minLength": 1},
+        "derivation": {"type": "string", "minLength": 10}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "specification_interval", "acceptance_interval", "guard_band", "decision_rule", "consumer_risk", "producer_risk"],
+      "properties": {
+        "status": {"enum": ["CONFORMING", "NONCONFORMING", "INDETERMINATE", "NOT_EVALUATED"]},
+        "specification_interval": {"type": ["object", "null"]},
+        "acceptance_interval": {"type": ["object", "null"]},
+        "guard_band": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "decision_rule": {"type": ["string", "null"]},
+        "consumer_risk": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "producer_risk": {"oneOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]}
+      }
+    },
+    "softwareProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "git_commit", "manifest_sha256", "evaluator_sha256", "dependency_lock_sha256", "command", "environment_sha256"],
+      "properties": {
+        "repository": {"const": "dev091/Project-Om"},
+        "git_commit": {"$ref": "#/$defs/gitSha"},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "evaluator_sha256": {"$ref": "#/$defs/sha256"},
+        "dependency_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "environment_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id", "claim_id", "evidence_class", "result_kind", "measurand", "value", "unit",
+        "source_artifacts", "method_id", "instrument", "sample", "batch_id", "calibration_traceability",
+        "uncertainty", "decision", "repeatability", "reproducibility", "limitations", "unknowns"
+      ],
+      "properties": {
+        "record_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{2,127}$"},
+        "claim_id": {"type": "string", "pattern": "^CLM-[A-Z0-9-]+$"},
+        "evidence_class": {"enum": ["evaluated_reference_value", "primary_measurement", "analytical_result", "model_result", "physical_sample_measurement"]},
+        "result_kind": {"enum": ["transcribed", "calculated", "simulated", "measured"]},
+        "measurand": {"$ref": "#/$defs/measurand"},
+        "value": {"$ref": "#/$defs/decimal"},
+        "unit": {"type": "string", "minLength": 1},
+        "source_artifacts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/sourceArtifact"}},
+        "method_id": {"type": "string", "minLength": 1},
+        "instrument": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["instrument_id", "manufacturer", "model", "serial_number", "firmware", "configuration_sha256"],
+              "properties": {
+                "instrument_id": {"type": "string", "minLength": 1},
+                "manufacturer": {"type": "string", "minLength": 1},
+                "model": {"type": "string", "minLength": 1},
+                "serial_number": {"type": "string", "minLength": 1},
+                "firmware": {"type": "string", "minLength": 1},
+                "configuration_sha256": {"$ref": "#/$defs/sha256"}
+              }
+            },
+            {"type": "null"}
+          ]
+        },
+        "sample": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sample_id", "material", "preparation_method", "chain_of_custody_sha256"],
+              "properties": {
+                "sample_id": {"type": "string", "minLength": 1},
+                "material": {"type": "string", "minLength": 1},
+                "preparation_method": {"type": "string", "minLength": 1},
+                "chain_of_custody_sha256": {"$ref": "#/$defs/sha256"}
+              }
+            },
+            {"type": "null"}
+          ]
+        },
+        "batch_id": {"type": ["string", "null"]},
+        "calibration_traceability": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "si_unit", "unbroken_chain", "certificate_sha256", "calibration_date", "valid_through"],
+              "properties": {
+                "status": {"const": "documented"},
+                "si_unit": {"type": "string", "minLength": 1},
+                "unbroken_chain": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                "certificate_sha256": {"$ref": "#/$defs/sha256"},
+                "calibration_date": {"type": "string", "format": "date"},
+                "valid_through": {"type": "string", "format": "date"}
+              }
+            },
+            {"type": "null"}
+          ]
+        },
+        "uncertainty": {"$ref": "#/$defs/uncertainty"},
+        "decision": {"$ref": "#/$defs/decision"},
+        "repeatability": {"type": ["object", "null"]},
+        "reproducibility": {"type": ["object", "null"]},
+        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "unknowns": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"evidence_class": {"enum": ["primary_measurement", "physical_sample_measurement"]}}, "required": ["evidence_class"]},
+          "then": {
+            "properties": {
+              "result_kind": {"const": "measured"},
+              "instrument": {"type": "object"},
+              "sample": {"type": "object"},
+              "batch_id": {"type": "string", "minLength": 1},
+              "calibration_traceability": {"type": "object"},
+              "uncertainty": {"properties": {"status": {"const": "complete"}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"evidence_class": {"enum": ["analytical_result", "model_result", "evaluated_reference_value"]}}, "required": ["evidence_class"]},
+          "then": {
+            "properties": {
+              "instrument": {"type": "null"},
+              "sample": {"type": "null"},
+              "batch_id": {"type": "null"},
+              "calibration_traceability": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"uncertainty": {"properties": {"status": {"enum": ["incomplete_reported_interval", "not_applicable_to_exact_arithmetic"]}}}}, "required": ["uncertainty"]},
+          "then": {"properties": {"decision": {"properties": {"status": {"const": "NOT_EVALUATED"}}}}}
+        }
+      ]
+    }
+  }
+}
