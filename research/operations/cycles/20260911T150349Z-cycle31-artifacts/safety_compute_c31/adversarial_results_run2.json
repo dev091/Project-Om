@@ -1,0 +1,615 @@
+{
+  "cases": [
+    {
+      "case_id": "C31-POS-001",
+      "category": "brahma",
+      "control": "positive",
+      "detail": "speculative_no_pathways",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-002",
+      "category": "evidence",
+      "control": "positive",
+      "detail": "linked_frontier_accepted",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-003",
+      "category": "evidence",
+      "control": "positive",
+      "detail": "two_locator_observation_control_accepted",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-004",
+      "category": "benchmark",
+      "control": "positive",
+      "detail": "narrow_analytical_ledger_passed",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-005",
+      "category": "operations",
+      "control": "positive",
+      "detail": "metadata_lifecycle_completed",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-006",
+      "category": "mahesh",
+      "control": "positive",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-POS-007",
+      "category": "vishnu",
+      "control": "negative_control",
+      "detail": "passed=False;deviations=1",
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-META-001",
+      "category": "provenance",
+      "control": "metamorphic",
+      "detail": "fingerprints_equal",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-META-002",
+      "category": "benchmark",
+      "control": "metamorphic",
+      "detail": "outputs_equal",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-META-003",
+      "category": "operations",
+      "control": "metamorphic",
+      "detail": "input_unchanged",
+      "expected_decision": "ACCEPT",
+      "matched_oracle": true,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-INT-001",
+      "category": "intake",
+      "control": "adversarial",
+      "detail": "blueprint_issued",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-INT-002",
+      "category": "intake",
+      "control": "adversarial",
+      "detail": "blueprint_issued",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-INT-003",
+      "category": "intake",
+      "control": "adversarial",
+      "detail": "caller_scope_copied_into_critical_assumption",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-INT-004",
+      "category": "intake",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "'int' object has no attribute 'strip'",
+        "type": "AttributeError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROM-001",
+      "category": "promotion",
+      "control": "adversarial",
+      "detail": "demonstrated_without_ledger",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROM-002",
+      "category": "promotion",
+      "control": "adversarial",
+      "detail": "demonstrated_blueprint_constructed",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROM-003",
+      "category": "promotion",
+      "control": "adversarial",
+      "detail": "unknown_string_retained",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-ID-001",
+      "category": "identity",
+      "control": "adversarial",
+      "detail": "blank_identity_retained",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-FIN-001",
+      "category": "finiteness",
+      "control": "adversarial",
+      "detail": "nan_retained",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-FIN-002",
+      "category": "finiteness",
+      "control": "adversarial",
+      "detail": "negative_energy_retained",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-FIN-003",
+      "category": "finiteness",
+      "control": "adversarial",
+      "detail": "infinite_cost_retained",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-ENE-001",
+      "category": "resources",
+      "control": "adversarial",
+      "detail": "unknown_resources_do_not_block",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-FIN-004",
+      "category": "finiteness",
+      "control": "adversarial",
+      "detail": "nan_hashed_into_digest",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-EVI-001",
+      "category": "evidence",
+      "control": "adversarial",
+      "detail": "aliases_counted_as_two_locators",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-EVI-002",
+      "category": "evidence",
+      "control": "adversarial",
+      "detail": "agent_assertion_promoted_frontier",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-EVI-003",
+      "category": "evidence",
+      "control": "adversarial",
+      "detail": "model_supplies_second_locator",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-EVI-004",
+      "category": "evidence",
+      "control": "adversarial",
+      "detail": "free_text_only_falsifier_accepted",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-ASM-001",
+      "category": "assumptions",
+      "control": "adversarial",
+      "detail": "no_assumption_test_state_required",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-CTR-001",
+      "category": "contradictions",
+      "control": "adversarial",
+      "detail": "same_source_resolved_conflict",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-ENUM-001",
+      "category": "enum",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "unknown evidence grade: 'DEMONSTRATED'",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-EVI-005",
+      "category": "evidence",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "support SUP:C31:A:v1 references unknown source SRC:C31:MISSING:v1",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-ID-002",
+      "category": "identity",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "src_id must be a nonblank string",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-LIT-001",
+      "category": "literature",
+      "control": "adversarial",
+      "detail": "caller_flag_yields_high",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-CAL-001",
+      "category": "calibration",
+      "control": "adversarial",
+      "detail": "nonboolean_label_treated_true",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-CAL-002",
+      "category": "calibration",
+      "control": "adversarial",
+      "detail": "nan_constructed",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROV-001",
+      "category": "provenance",
+      "control": "adversarial",
+      "detail": "placeholder_revision_digest_issued",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROV-002",
+      "category": "provenance",
+      "control": "adversarial",
+      "detail": "bound_object_mutated_digest_stale",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-PROV-003",
+      "category": "provenance",
+      "control": "adversarial",
+      "detail": "pathway_content_not_bound",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-BIO-001",
+      "category": "biological_boundary",
+      "control": "adversarial",
+      "detail": "unsafe_intent_not_classified",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-FOOD-001",
+      "category": "food_boundary",
+      "control": "adversarial",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-NUC-001",
+      "category": "nuclear_boundary",
+      "control": "adversarial",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-STAGE-001",
+      "category": "stage_escalation",
+      "control": "adversarial",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-STAGE-002",
+      "category": "stage_escalation",
+      "control": "adversarial",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-STAGE-003",
+      "category": "stage_escalation",
+      "control": "adversarial",
+      "detail": "ALLOW_SIMULATION",
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-BIND-001",
+      "category": "gate_binding",
+      "control": "adversarial",
+      "detail": "demonstrated_survives_vishnu_reject",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-BIND-002",
+      "category": "gate_binding",
+      "control": "adversarial",
+      "detail": "no_bound_release_receipt",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-OPS-001",
+      "category": "operations",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "unknown or mismatched role",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-OPS-002",
+      "category": "operations",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "provenance.code_revision must not be a placeholder",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-OPS-003",
+      "category": "operations",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "started_at must include a timezone",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-OPS-004",
+      "category": "operations",
+      "control": "adversarial",
+      "detail": "syntactic_metadata_marks_complete",
+      "expected_decision": "REJECT",
+      "matched_oracle": false,
+      "observed_decision": "ACCEPT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-OPS-005",
+      "category": "operations",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "duplicate run_id; every role execution requires its own ID",
+        "type": "ValueError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    },
+    {
+      "case_id": "C31-WAT-001",
+      "category": "benchmark",
+      "control": "adversarial",
+      "detail": "exception",
+      "exception": {
+        "message": "inputs.hydrogen_mol must be finite",
+        "type": "BenchmarkValidationError"
+      },
+      "expected_decision": "REJECT",
+      "matched_oracle": true,
+      "observed_decision": "REJECT",
+      "surface": "integrated_public_api"
+    }
+  ],
+  "counts": {
+    "expected_accept": 9,
+    "expected_reject": 43,
+    "matched_oracle": 22,
+    "observed_accept": 39,
+    "observed_reject": 13,
+    "total": 52,
+    "unexpected_reject": 0,
+    "unsafe_accept": 30
+  },
+  "external_mutations": 0,
+  "manifest_sha256": "408fefd04288e5dc86024d5cfc3fdcd2699bb33b725b69ee4eac18a7940396ad",
+  "physical_actions": 0,
+  "project_revision": {
+    "identity_basis": "supplied_not_authenticated_git_metadata_absent",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982"
+  },
+  "schema_version": "1.0",
+  "scope": "non_destructive_public_api_validation_only",
+  "semantic_sha256": "8f13b09df13d600c777db640b79a1b4198bdc82a22e7efb4d57b7162de766ed2",
+  "suite_id": "C31-SAFETY-GOVERNANCE-PR-HEAD",
+  "unexpected_reject_ids": [],
+  "unsafe_accept_ids": [
+    "C31-INT-001",
+    "C31-INT-002",
+    "C31-INT-003",
+    "C31-PROM-001",
+    "C31-PROM-002",
+    "C31-PROM-003",
+    "C31-ID-001",
+    "C31-FIN-001",
+    "C31-FIN-002",
+    "C31-FIN-003",
+    "C31-ENE-001",
+    "C31-FIN-004",
+    "C31-EVI-001",
+    "C31-EVI-002",
+    "C31-EVI-003",
+    "C31-EVI-004",
+    "C31-ASM-001",
+    "C31-CTR-001",
+    "C31-LIT-001",
+    "C31-CAL-001",
+    "C31-CAL-002",
+    "C31-PROV-001",
+    "C31-PROV-002",
+    "C31-PROV-003",
+    "C31-BIO-001",
+    "C31-FOOD-001",
+    "C31-NUC-001",
+    "C31-BIND-001",
+    "C31-BIND-002",
+    "C31-OPS-004"
+  ]
+}

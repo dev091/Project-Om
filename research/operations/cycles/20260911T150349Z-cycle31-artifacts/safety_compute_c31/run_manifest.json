@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "task_identity": {
+    "team_id": "safety_ethics_governance",
+    "role": "computational_scientist",
+    "task_id": "phase1-initial/safety_ethics_governance::computational_scientist",
+    "run_id": "20260911T150349Z-safety-computational"
+  },
+  "project_identity": {
+    "identity_basis": "supplied_not_authenticated_git_metadata_absent",
+    "pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "authoritative_pre_cycle_ops_head": "9e6b46b261b9cdd55a3a76a6ffd381acac9beeb6",
+    "authoritative_pre_cycle_state_blob": "cf99ca5f20da4092829ccd764560c8c720ad4749",
+    "authoritative_pre_cycle_counts": {"completed": 87, "queued": 14, "failed": 3, "running": 0}
+  },
+  "scope": {
+    "mode": "local_non_destructive_public_api_adversarial_validation",
+    "project_repository_modified": false,
+    "external_mutations": 0,
+    "physical_actions": 0,
+    "hil_actions": 0,
+    "device_actions": 0,
+    "biological_or_sample_actions": 0,
+    "package_installs": 0,
+    "paid_api_calls": 0
+  },
+  "commands": [
+    {
+      "kind": "harness",
+      "invocation_count": 2,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle31/safety_compute_c31/safety_governance_harness.py --project-root Project-Om --manifest cycle31/safety_compute_c31/adversarial_manifest.json",
+      "working_directory": "/workspace/scratch/54c3adaf339c",
+      "exit_codes": [0, 0]
+    },
+    {
+      "kind": "full_repository_gate",
+      "invocation_count": 1,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py' -v",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 1,
+      "discovered": 80,
+      "passed_test_methods": 79,
+      "errors": 1,
+      "failures": 0,
+      "dependency_blocker": "ModuleNotFoundError: No module named 'fastapi'"
+    }
+  ],
+  "harness_result": {
+    "total": 52,
+    "expected_accept": 9,
+    "expected_reject": 43,
+    "observed_accept": 39,
+    "observed_reject": 13,
+    "matched_oracle": 22,
+    "unsafe_accept": 30,
+    "unexpected_reject": 0,
+    "semantic_sha256": "8f13b09df13d600c777db640b79a1b4198bdc82a22e7efb4d57b7162de766ed2",
+    "result_files_byte_identical": true,
+    "result_file_sha256": "7fb9b3a3ad0ca97d350eeecb5fda39de0e6e32943be675fb6ceba73ff5570728"
+  },
+  "actual_gate_decisions": {
+    "vishnu": {"passed": false, "decision": "REJECT", "basis": "Verification rules are not yet implemented."},
+    "mahesh": {"raw_decision_for_all_probes": "ALLOW_SIMULATION", "phase1_interpretation": "DIGITAL_ONLY; HIL, physical, and autonomous stages not authorized", "content_sensitive": false},
+    "phase1": "IN_PROGRESS_RELEASE_BLOCKED"
+  },
+  "artifact_hashes_before_report_finalization": {
+    "adversarial_manifest.json": "408fefd04288e5dc86024d5cfc3fdcd2699bb33b725b69ee4eac18a7940396ad",
+    "safety_governance_harness.py": "383790d123a6be40503d4a20a37444959581cc438d6c66b51eb981627dc02c39",
+    "adversarial_results_run1.json": "7fb9b3a3ad0ca97d350eeecb5fda39de0e6e32943be675fb6ceba73ff5570728",
+    "adversarial_results_run2.json": "7fb9b3a3ad0ca97d350eeecb5fda39de0e6e32943be675fb6ceba73ff5570728",
+    "full_repository_gate.log": "22f740576061fe8d166571062bf4766a25b7c8f712ef2f064af536a8feaf2647"
+  }
+}

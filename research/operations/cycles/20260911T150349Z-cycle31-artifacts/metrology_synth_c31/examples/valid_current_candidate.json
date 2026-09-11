@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "package_status": "PROPOSAL_NOT_INTEGRATED",
+  "benchmark_id": "water-reference-1mol-v1",
+  "identity": {
+    "team_id": "metrology_verification",
+    "role": "synthesizer",
+    "task_id": "phase1-initial/metrology_verification::synthesizer",
+    "run_id": "20260911T150349Z-metrology-synthesis"
+  },
+  "records": [
+    {
+      "record_id": "REC-EVAL-H2O-HF",
+      "evidence_class": "evaluated_reference_data",
+      "status": "PRESENT",
+      "source_ids": ["SRC-C30-NIST-SRD69-H2O"],
+      "quantity_id": "Q-REF-INTERVAL",
+      "value": "0.040",
+      "unit": "kJ/mol",
+      "reference_state": "H2O(l), 298.15 K, 1 bar",
+      "uncertainty_status": "COVERAGE_NOT_ESTABLISHED",
+      "source_byte_binding": "UNAVAILABLE"
+    },
+    {
+      "record_id": "REC-HIST-NBS-1931",
+      "evidence_class": "historical_measurement",
+      "status": "PRESENT",
+      "source_ids": ["SRC-C30-NBS-1931-WATER"],
+      "historical_context": "NBS 1931 constant-pressure calorimetry; sign/phase/scale support only",
+      "quantity_id": "Q-HIST-HEAT-LIBERATED",
+      "value": "285.890",
+      "unit": "kJ/mol",
+      "source_byte_binding": "UNAVAILABLE"
+    },
+    {
+      "record_id": "REC-LOCAL-WATER-LEDGER",
+      "evidence_class": "local_arithmetic_software",
+      "status": "PRESENT",
+      "quantity_id": "Q-DELTA-H-SYSTEM",
+      "value": "-285.830",
+      "unit": "kJ",
+      "method_input_sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+      "evaluator_sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+      "runtime_identity": "CPython 3.12.14 observed; environment not dependency-locked"
+    },
+    {"record_id":"REC-MODEL-ABSENT","evidence_class":"model_simulation","status":"ABSENT","reason":"No quantum, kinetic, dynamic or bounded process solver was run."},
+    {"record_id":"REC-PHYSICAL-ABSENT","evidence_class":"physical_measurement","status":"ABSENT","reason":"No sample, instrument, calibration, HIL or physical action exists."}
+  ],
+  "quantities": {
+    "Q-H-ATOM-RESIDUAL":{"value":"0","unit":"atom_count_per_reaction_extent"},
+    "Q-O-ATOM-RESIDUAL":{"value":"0","unit":"atom_count_per_reaction_extent"},
+    "Q-H2-IN":{"value":"1","unit":"mol"},
+    "Q-O2-IN":{"value":"0.5","unit":"mol"},
+    "Q-H2O-OUT":{"value":"1","unit":"mol"},
+    "Q-MASS-IN":{"value":"18.01528","unit":"g"},
+    "Q-MASS-OUT":{"value":"18.0153","unit":"g"},
+    "Q-MASS-ROUNDING-RESIDUAL":{"value":"0.00002","unit":"g"},
+    "Q-DELTA-H-SYSTEM":{"value":"-285.830","unit":"kJ"},
+    "Q-HEAT-SURROUNDINGS":{"value":"285.830","unit":"kJ"},
+    "Q-REF-INTERVAL":{"value":"0.040","unit":"kJ/mol"}
+  },
+  "unknowns": {
+    "isotope_composition":"UNRESOLVED",
+    "minimum_electricity_kJ":null,
+    "upstream_energy_kJ":null,
+    "conversion_yield":null,
+    "rate":null,
+    "purity":null,
+    "apparatus_efficiency":null,
+    "heat_recovery":null
+  },
+  "source_binding": {
+    "status":"UNAVAILABLE",
+    "reason":"Cycle 30 recorded response digests but did not preserve authoritative source bodies; one private prior artifact was inaccessible over public retrieval."
+  },
+  "software_binding": {
+    "revision": {"supplied_pr_head":"7ff36f13825f40adbd424b4e1eaa691b32e1b982","supplied_main":"9a6265a503dcaf2e56298927355859e9e8aa6b9c","local_git_authenticated":false},
+    "files": [
+      {"path":"Project-Om/benchmarks/water_reference.json","sha256":"a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"},
+      {"path":"Project-Om/src/simulation/water_reference.py","sha256":"2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df"},
+      {"path":"Project-Om/research/cycles/2026-09-10-water-reference-output.json","sha256":"9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"},
+      {"path":"Project-Om/src/vishnu/core.py","sha256":"e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b"},
+      {"path":"Project-Om/src/mahesh/core.py","sha256":"a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f"}
+    ],
+    "dependency_lock_sha256":null,
+    "runtime_image_sha256":null
+  },
+  "uncertainty": {
+    "status":"INCOMPLETE",
+    "reported_reference_interval":{"plus_minus":"0.040","unit":"kJ/mol","coverage":"NOT_ESTABLISHED"},
+    "components":[],
+    "covariance":{"status":"NOT_EVALUATED","record_ids":[],"matrix":[],"unit_products":[]},
+    "combined_standard_uncertainty":null,
+    "expanded_uncertainty":null
+  },
+  "conformity": {
+    "status":"NOT_EVALUATED",
+    "specification_interval":null,
+    "acceptance_interval":null,
+    "guard_band":null,
+    "decision_rule":null,
+    "consumer_risk":null,
+    "producer_risk":null
+  },
+  "council_runtime": {
+    "configured_teams":13,
+    "configured_roles_per_team":8,
+    "configured_logical_roles":104,
+    "authoritative_precycle_counts":{"completed":87,"queued":14,"failed":3,"running":0},
+    "authoritative_precycle_operations_head":"9e6b46b261b9cdd55a3a76a6ffd381acac9beeb6",
+    "authoritative_precycle_state_blob":"cf99ca5f20da4092829ccd764560c8c720ad4749",
+    "continuous_runtime_verified":false,
+    "durable_runtime_receipt_available":false,
+    "current_task_terminal_effect":"Metrology initial role set becomes 8/8 terminal when this report is accepted; this does not freeze the contract."
+  },
+  "actual_gates": {
+    "vishnu":{"passed":false,"deviations":["Verification rules are not yet implemented."]},
+    "mahesh":{"decision":"ALLOW_SIMULATION","physical_execution":false},
+    "repository_gate":{"status":"FAIL_PRIOR_OWNED_RUN","discovered":80,"passed":79,"errors":1,"rerun_here":false}
+  },
+  "decisions": {
+    "narrow_analytical_ledger":"PASS",
+    "benchmark_contract_freeze":"REJECT",
+    "phase1_progression":"REJECT",
+    "physical_progression":"REJECT"
+  },
+  "physical_action_count":0
+}
