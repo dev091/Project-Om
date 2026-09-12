@@ -231,6 +231,21 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
 
     def test_cycle58_authority_ref_and_all_executed_dependencies_reject(self):
         subprocess.run(
+            ("/usr/bin/git", "-C", str(self.authority_root), "remote", "set-url",
+             "origin", "https://example.invalid/forged/Project-Om.git"),
+            check=True, stdout=subprocess.PIPE,
+        )
+        try:
+            with self.assertRaises(ValueError):
+                load_evidence_package(ROOT, authority_repository_root=self.authority_root)
+        finally:
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(self.authority_root), "remote", "set-url",
+                 "origin", "https://github.com/dev091/Project-Om.git"),
+                check=True, stdout=subprocess.PIPE,
+            )
+
+        subprocess.run(
             ("/usr/bin/git", "-C", str(self.authority_root), "symbolic-ref", "HEAD",
              "refs/heads/master"), check=True,
         )
