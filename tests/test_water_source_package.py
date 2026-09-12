@@ -189,7 +189,7 @@ class WaterSourcePackageTests(unittest.TestCase):
         return MODULE.validate_package(
             package or self.package,
             repository_root=root,
-            target_authority=self.target_authority,
+            **self.authority_ids(self.authority_root),
             now=self.now,
         )
 
@@ -198,7 +198,7 @@ class WaterSourcePackageTests(unittest.TestCase):
             MODULE.validate_package(
                 package,
                 repository_root=root,
-                target_authority=self.target_authority,
+                **self.authority_ids(self.authority_root),
                 now=self.now,
             )
 
@@ -609,7 +609,7 @@ class WaterSourcePackageTests(unittest.TestCase):
                 summary = MODULE.validate_package(
                     copy.deepcopy(self.package),
                     repository_root=linked,
-                    target_authority=self.target_authority,
+                    **self.authority_ids(self.authority_root),
                     now=self.now,
                 )
                 self.assertTrue(summary["authenticated"])
@@ -623,13 +623,46 @@ class WaterSourcePackageTests(unittest.TestCase):
             self.assert_rejected(copy.deepcopy(self.package), root=root)
 
     def test_cycle54_attack_missing_external_authority_rejected(self):
-        with self.assertRaises(MODULE.WaterSourcePackageError):
+        with self.assertRaises(TypeError):
             MODULE.validate_package(
                 copy.deepcopy(self.package),
                 repository_root=ROOT,
                 target_authority=None,
                 now=self.now,
             )
+
+    def test_cycle58_attack_loaded_authority_object_cannot_cross_public_boundary(self):
+        with self.assertRaises(TypeError):
+            MODULE.validate_package(
+                copy.deepcopy(self.package),
+                repository_root=ROOT,
+                target_authority=self.target_authority,
+                now=self.now,
+            )
+
+    def test_cycle58_attack_raw_authority_identities_fail_closed(self):
+        attacks = (
+            {"authority_repository_revision": "a" * 40},
+            {"authority_repository_tree": "b" * 40},
+            {"authority_path": "README.md"},
+            {"authority_blob_sha1": "c" * 40},
+            {"authority_bytes_sha256": "d" * 64},
+            {"authority_repository_revision": "not-a-commit"},
+            {"authority_blob_sha1": "not-a-blob"},
+            {"authority_bytes_sha256": "not-a-digest"},
+        )
+        baseline = self.authority_ids(self.authority_root)
+        for index, mutation in enumerate(attacks, start=1):
+            with self.subTest(case=f"C58-A{index:02d}"):
+                identities = dict(baseline)
+                identities.update(mutation)
+                with self.assertRaises(MODULE.WaterSourcePackageError):
+                    MODULE.validate_package(
+                        copy.deepcopy(self.package),
+                        repository_root=ROOT,
+                        **identities,
+                        now=self.now,
+                    )
 
     def test_cycle53_attack_missing_source_revision_object_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

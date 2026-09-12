@@ -429,7 +429,7 @@ def _safe_body_path(root: Path, value: str) -> Path:
     return candidate
 
 
-def validate_package(
+def _validate_package_with_loaded_authority(
     package: Mapping[str, Any],
     *,
     repository_root: Path,
@@ -618,15 +618,65 @@ def validate_package(
     }
 
 
+def validate_package(
+    package: Mapping[str, Any],
+    *,
+    repository_root: Path,
+    authority_repository_root: Path,
+    authority_repository_revision: str,
+    authority_repository_tree: str,
+    authority_path: str,
+    authority_blob_sha1: str,
+    authority_bytes_sha256: str,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Load immutable authority bytes, then validate the source package.
+
+    This is the public validation boundary.  It deliberately accepts only the
+    raw, immutable Git and byte identities needed by ``load_target_authority``;
+    a caller-constructed :class:`TargetAuthority` can never be supplied as
+    authentication evidence.
+    """
+
+    target_authority = load_target_authority(
+        authority_repository_root=authority_repository_root,
+        authority_repository_revision=authority_repository_revision,
+        authority_repository_tree=authority_repository_tree,
+        authority_path=authority_path,
+        authority_blob_sha1=authority_blob_sha1,
+        authority_bytes_sha256=authority_bytes_sha256,
+    )
+    return _validate_package_with_loaded_authority(
+        package,
+        repository_root=repository_root,
+        target_authority=target_authority,
+        now=now,
+    )
+
+
 def load_and_validate(
     path: Path = DEFAULT_PACKAGE,
     *,
     repository_root: Path | None = None,
-    target_authority: TargetAuthority,
+    authority_repository_root: Path,
+    authority_repository_revision: str,
+    authority_repository_tree: str,
+    authority_path: str,
+    authority_blob_sha1: str,
+    authority_bytes_sha256: str,
 ) -> dict[str, Any]:
     package = _load_json_without_duplicate_members(path.read_bytes(), "package")
     root = repository_root or path.resolve().parents[4]
-    return validate_package(package, repository_root=root, target_authority=target_authority)
+    return validate_package(
+        package,
+        repository_root=root,
+        authority_repository_root=authority_repository_root,
+        authority_repository_revision=authority_repository_revision,
+        authority_repository_tree=authority_repository_tree,
+        authority_path=authority_path,
+        authority_blob_sha1=authority_blob_sha1,
+        authority_bytes_sha256=authority_bytes_sha256,
+    )
 
 
 if __name__ == "__main__":
