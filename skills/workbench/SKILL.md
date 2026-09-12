@@ -39,13 +39,15 @@ may run. Minimal environment inheritance is not a secrets-access sandbox. Jobs
 share a filesystem; concurrent jobs must be read-only or have disjoint output paths.
 The repository-authority loader authenticates the exact commit, manifest, Git blobs
 and current bytes before execution. It does not make malicious code safe.
+Each command must use an authority-listed repository script as its direct entry
+point. Inline Python and unlisted scripts fail closed before execution.
 No background worker, deployment or automatic Git write is started by the module.
 
 ## Validation and continuation
 Blocked prerequisites must keep downstream jobs unexecuted. Missing reports,
 checkpoints, receipts or logs, changed source snapshots and failed/timeout jobs
 prevent a successful batch status. Verification re-authenticates current source
-bytes against the immutable manifest. Inspect
+bytes and requires the complete hashed artifact set against the immutable manifest. Inspect
 actual results. Keep a separate useful next-action checkpoint and carry forward
 lessons without automatically accepting generated claims. Never bypass independent
 review just because local tests are green. Work can continue only in an active turn

@@ -18,6 +18,8 @@ The configuration is `research/operations/self-improvement-policy.json`.
 2. Form one specific, falsifiable change hypothesis and preserve the baseline.
 3. Create a separately versioned candidate through the repository-authority loader,
    binding exact commit, path, Git blob, byte hash, callable, config and dependencies.
+   Authentication requires its loader-minted opaque proof; copying or populating
+   public identity metadata is not authentication.
    Do not let candidate code alter the evaluator, safety gates, evaluation data,
    reference answers or promotion policy.
 4. Select on development cases only. Allocate protected validation inputs outside

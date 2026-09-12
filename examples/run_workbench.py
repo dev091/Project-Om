@@ -21,15 +21,15 @@ def main() -> None:
     out = args.output.absolute()
     authority = load_repository_authority(root, revision=args.source_revision)
     tasks = [
-        WorkTask('compile', (sys.executable, '-m', 'compileall', '-q', 'src'),
-                 owner_role='build-verification'),
-        WorkTask('improvement-tests', (sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
-                                      '-p', 'test_self_improvement.py', '-v'), ('compile',), 'regression-verification'),
-        WorkTask('numerical-example', (sys.executable, '-m', 'examples.self_improvement_cycle',
+        WorkTask('compile', (sys.executable, 'examples/verified_task.py', 'compile'),
+                 owner_role='build-verification', source_path='examples/verified_task.py'),
+        WorkTask('improvement-tests', (sys.executable, 'examples/verified_task.py', 'improvement-tests'),
+                 ('compile',), 'regression-verification', 'examples/verified_task.py'),
+        WorkTask('numerical-example', (sys.executable, 'examples/self_improvement_cycle.py',
                                       '--output', str(out / 'numerical'), '--source-revision', args.source_revision,
                                       '--ledger', str(out / 'development-learning-ledger.jsonl'),
                                       '--expected-ledger-head', '0' * 64),
-                 ('compile',), 'numerical-verification'),
+                 ('compile',), 'numerical-verification', 'examples/self_improvement_cycle.py'),
     ]
     report = run_batch(tasks, root=root, output_dir=out, authority=authority,
                        limits=WorkLimits())

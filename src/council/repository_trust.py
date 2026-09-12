@@ -54,6 +54,15 @@ class AuthenticatedFile:
 
 
 @dataclass(frozen=True)
+class _CandidateProof:
+    """Opaque process-local proof bound to one complete candidate identity."""
+
+    identity: tuple[Any, ...]
+    token: object
+    authority: Any
+
+
+@dataclass(frozen=True)
 class RepositoryAuthority:
     """Identity minted only after an exact Git-object and worktree verification."""
 
@@ -70,6 +79,19 @@ class RepositoryAuthority:
     required_artifacts: tuple[str, ...]
     public_fixture_development_only: bool
     _verification_token: object
+
+    def verify_candidate(self, candidate: Any) -> bool:
+        """Accept only an identity proof minted by this verified authority."""
+        proof = getattr(candidate, "_repository_proof", None)
+        if not self.verified or not isinstance(proof, _CandidateProof) or proof.token is not _VERIFIED_AUTHORITY_TOKEN:
+            return False
+        expected = (
+            self.authority_id, self.source_revision, candidate.identity_sha256,
+            candidate.source_path, candidate.callable_qualname, candidate.config_sha256,
+            candidate.dependencies_sha256, candidate.source_sha256, candidate.version,
+            candidate.predict,
+        )
+        return proof.identity == expected
 
     @property
     def verified(self) -> bool:
@@ -114,15 +136,23 @@ class RepositoryAuthority:
             "candidate_id": candidate_id,
             "version": spec["version"],
         }
+        identity_sha = _digest(identity)
+        proof = _CandidateProof((
+            self.authority_id, self.source_revision, identity_sha, relative,
+            spec["callable_qualname"], config_sha, dependency_sha,
+            self.files[relative].sha256, spec["version"],
+            predict,
+        ), _VERIFIED_AUTHORITY_TOKEN, self)
         return candidate_type(
             spec["version"], self.files[relative].sha256, predict,
             authority_id=self.authority_id,
             repository_revision=self.source_revision,
-            identity_sha256=_digest(identity),
+            identity_sha256=identity_sha,
             source_path=relative,
             callable_qualname=spec["callable_qualname"],
             config_sha256=config_sha,
             dependencies_sha256=dependency_sha,
+            _repository_proof=proof,
         )
 
 
@@ -155,7 +185,7 @@ def load_repository_authority(
         "schema_version", "authority_id", "files", "policy_path", "policy_sha256",
         "candidate_specs", "required_artifacts", "public_fixture_development_only",
     }
-    if set(value) != required or value["schema_version"] != "1.0":
+    if set(value) != required or value["schema_version"] not in {"1.0", "2.0"}:
         raise ValueError("unsupported or incomplete authority manifest")
     if value["public_fixture_development_only"] is not True:
         raise ValueError("public fixture must remain development-only")

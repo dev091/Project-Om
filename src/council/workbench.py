@@ -50,6 +50,7 @@ class WorkTask:
     argv: tuple[str, ...]
     dependencies: tuple[str, ...] = ()
     owner_role: str = "lead-assistant"
+    source_path: str | None = None
 
     def __post_init__(self) -> None:
         _id(self.task_id)
@@ -65,6 +66,11 @@ class WorkTask:
         # No shell strings, executable lookup, or accidental non-Python commands.
         if Path(self.argv[0]).resolve() != Path(sys.executable).resolve():
             raise ValueError("workbench accepts this interpreter only; review Python code before execution")
+        if self.source_path is not None and (
+            not isinstance(self.source_path, str) or not self.source_path
+            or Path(self.source_path).is_absolute() or ".." in Path(self.source_path).parts
+        ):
+            raise ValueError("source_path must be repository-relative")
 
 
 @dataclass(frozen=True)
@@ -117,6 +123,32 @@ def _validate_graph(tasks: Sequence[WorkTask], maximum: int) -> None:
         if not ready:
             raise ValueError("cyclic task graph")
         resolved |= ready
+
+
+def _validate_task_sources(tasks: Sequence[WorkTask], authority: RepositoryAuthority) -> None:
+    """Bind each direct Python entry point to an authenticated repository file.
+
+    Inline ``-c`` and module ``-m`` execution are intentionally excluded because
+    their command source cannot be identified as one exact repository path. A
+    small, reviewed repository script can provide equivalent bounded behavior.
+    Imported standard-library code remains part of the trusted interpreter, while
+    every repository Python file used by approved entry points is authority-listed.
+    """
+    for task in tasks:
+        if task.source_path is None or task.source_path not in authority.files:
+            raise ValueError(f"task {task.task_id} source is not repository-authority bound")
+        if len(task.argv) < 2 or task.argv[1] in {"-c", "-m"}:
+            raise ValueError(f"task {task.task_id} must execute an authenticated repository script")
+        script = Path(task.argv[1])
+        if script.is_absolute():
+            try:
+                actual = str(script.resolve(strict=True).relative_to(authority.root))
+            except (ValueError, OSError) as exc:
+                raise ValueError(f"task {task.task_id} script escapes repository") from exc
+        else:
+            actual = str(script)
+        if actual != task.source_path or Path(actual).suffix != ".py":
+            raise ValueError(f"task {task.task_id} argv/source identity mismatch")
 
 
 def _terminate(process: subprocess.Popen) -> None:
@@ -217,6 +249,7 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
         raise ValueError("root must be a directory")
     if not isinstance(authority, RepositoryAuthority) or not authority.verified or authority.root != root:
         raise ValueError("repository-backed authority for this exact root is required")
+    _validate_task_sources(tasks, authority)
     source_revision = authority.source_revision
     source_paths = tuple(authority.files)
     before = snapshot(root, source_paths)
@@ -240,6 +273,14 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
             "manifest_git_blob_sha": authority.manifest_git_blob_sha,
             "manifest_sha256": authority.manifest_sha256,
             "policy_sha256": authority.policy_sha256,
+        },
+        "command_source_authentication": {
+            task.task_id: {
+                "source_path": task.source_path,
+                "git_blob_sha": authority.files[task.source_path].git_blob_sha,
+                "sha256": authority.files[task.source_path].sha256,
+            }
+            for task in tasks
         },
         "artifact_manifest": None,
     }
@@ -324,6 +365,26 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
                 or identity["manifest_git_blob_sha"] != authority.manifest_git_blob_sha
                 or identity["policy_sha256"] != authority.policy_sha256):
             return False
+        raw_plan = report["task_plan"]
+        if not isinstance(raw_plan, list) or not raw_plan:
+            return False
+        plan_tasks = []
+        for item in raw_plan:
+            if set(item) != {"task_id", "argv", "dependencies", "owner_role", "source_path"}:
+                return False
+            plan_tasks.append(WorkTask(
+                item["task_id"], tuple(item["argv"]), tuple(item["dependencies"]),
+                item["owner_role"], item["source_path"],
+            ))
+        _validate_graph(plan_tasks, report["limits"]["maximum_tasks"])
+        _validate_task_sources(plan_tasks, authority)
+        plans = {task.task_id: json.loads(_canonical(asdict(task))) for task in plan_tasks}
+        if set(plans) != {task["task_id"] for task in report["tasks"]}:
+            return False
+        for task in report["tasks"]:
+            plan = plans[task["task_id"]]
+            if any(task.get(key) != plan[key] for key in plan):
+                return False
         expected_sources = {path: entry.sha256 for path, entry in authority.files.items()}
         if (report["source_files_before"] != expected_sources
                 or report["source_files_after"] != expected_sources
@@ -334,6 +395,22 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
             return False
         artifacts = report["artifact_manifest"]
         if not isinstance(artifacts, dict) or not artifacts:
+            return False
+        required_artifacts = {"checkpoint.json"}
+        for task in report["tasks"]:
+            if task["kind"] != "not_executed":
+                required_artifacts.update((f"{task['task_id']}.json", task["stdout_stderr_log"]))
+        if set(artifacts) != required_artifacts:
+            return False
+        expected_commands = {
+            task["task_id"]: {
+                "source_path": task["source_path"],
+                "git_blob_sha": authority.files[task["source_path"]].git_blob_sha,
+                "sha256": authority.files[task["source_path"]].sha256,
+            }
+            for task in raw_plan
+        }
+        if report.get("command_source_authentication") != expected_commands:
             return False
         for name, identity_record in artifacts.items():
             path = (out / name).resolve(strict=True)

@@ -34,6 +34,21 @@ def measured_cycle(**overrides):
 
 
 class SelfImprovementTests(unittest.TestCase):
+    def test_public_identity_fields_cannot_authenticate_revision(self):
+        forged = Candidate(
+            "forged", "0" * 64, lambda x: x,
+            authority_id="caller", repository_revision="a" * 40,
+            identity_sha256="1" * 64, source_path="caller.py",
+            callable_qualname="predict", config_sha256="2" * 64,
+            dependencies_sha256="3" * 64,
+        )
+        report = measured_cycle(
+            baseline=forged,
+            candidates=[replace(forged, version="forged-2", predict=lambda x: x)],
+            source_revision="a" * 40,
+        )
+        self.assertFalse(report["source_revision_authenticated"])
+
     def test_actual_callbacks_are_executed_and_counted(self):
         calls = []
         result = measured_cycle(candidates=[candidate("better", lambda x: calls.append(x) or x + 0.5)])

@@ -6,7 +6,7 @@ No network, background loop, credentials, weight update or Git write is performe
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from math import comb, fsum, isfinite
 from numbers import Real
@@ -95,6 +95,7 @@ class Candidate:
     callable_qualname: str | None = None
     config_sha256: str | None = None
     dependencies_sha256: str | None = None
+    _repository_proof: object | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         _text(self.version, "version")
@@ -111,9 +112,16 @@ class Candidate:
 
     @property
     def repository_authenticated(self) -> bool:
-        return all((self.authority_id, self.repository_revision, self.identity_sha256,
+        if not all((self.authority_id, self.repository_revision, self.identity_sha256,
                     self.source_path, self.callable_qualname, self.config_sha256,
-                    self.dependencies_sha256))
+                    self.dependencies_sha256)):
+            return False
+        # Import lazily to avoid a module cycle. Public metadata alone is never an
+        # authentication proof; the loader mints a process-local opaque proof.
+        from .repository_trust import RepositoryAuthority
+        proof = self._repository_proof
+        authority = getattr(proof, "authority", None)
+        return isinstance(authority, RepositoryAuthority) and authority.verify_candidate(self)
 
 
 def _validate_cases(cases: Sequence[NumericalCase], label: str) -> None:

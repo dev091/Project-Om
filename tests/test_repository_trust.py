@@ -1,5 +1,6 @@
 import importlib.util
 import json
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -66,8 +67,21 @@ class RepositoryAuthorityTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             load_repository_authority(self.root, manifest_path="authority.json", revision="f" * 40)
         forged = Candidate("forged", "0" * 64, self.module.predict,
-                           authority_id="caller-says-authenticated")
+                           authority_id="caller-says-authenticated",
+                           repository_revision="f" * 40, identity_sha256="1" * 64,
+                           source_path="candidate_mod.py", callable_qualname="predict",
+                           config_sha256="2" * 64, dependencies_sha256="3" * 64)
         self.assertFalse(forged.repository_authenticated)
+
+    def test_loader_proof_is_bound_to_complete_candidate(self):
+        authority = load_repository_authority(self.root, manifest_path="authority.json")
+        candidate = authority.bind_candidate(
+            "identity", self.module.predict, config=self.config,
+            dependencies=self.dependencies, candidate_type=Candidate,
+        )
+        self.assertTrue(candidate.repository_authenticated)
+        self.assertFalse(replace(candidate, version="copied-proof").repository_authenticated)
+        self.assertFalse(replace(candidate, predict=lambda x: x).repository_authenticated)
 
     def test_changed_source_bytes_fail_reauthentication(self):
         (self.root / "candidate_mod.py").write_text("def predict(x):\n    return x + 1\n")

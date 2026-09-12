@@ -30,7 +30,10 @@ and the numerical example in separate command jobs. These are trusted-code tasks
 not model instances. Every batch writes per-task JSON receipts, output logs,
 checkpoint.json and report.json. Source files are hashed before and after work.
 `verify_batch_report` requires the report, checkpoint, every executed-task receipt
-and log, then re-authenticates current source bytes against the exact Git authority.
+and log in the complete hashed artifact manifest, then re-authenticates current
+source bytes against the exact Git authority. Every task directly executes a
+declared repository Python script; inline `-c`, `-m` and unlisted scripts fail
+before the evidence directory is created.
 Digest matching is integrity bookkeeping, not scientific truth. Test outputs may themselves
 contain information: run only audited commands and inspect before sharing artifacts.
 
@@ -45,7 +48,9 @@ marks failure and stops the job. Ordinary lingering descendants are cleaned up.
 Escaped process groups, memory consumption, malicious filesystem writes and network
 access require host-level isolation and are outside this trusted-code utility.
 
-Shape-only Git revisions and caller-selected source lists are rejected. Replay
+Shape-only Git revisions, caller-selected source lists and caller-populated
+candidate metadata are rejected; candidate authentication requires the opaque
+proof minted by the repository loader. Replay
 tolerance is capped by trusted policy. There is no automatic resume that trusts a checkpoint as proof of successful work.
 Reuse a stored checkpoint for investigation, then make a deliberate new run with a
 new output directory. Do not relabel repeated validation as a fresh holdout sample.
