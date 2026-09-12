@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/work/src/brahma/evidence_adapter.py", line 164, in _require_regular_repository_file
+    file_descriptor = open_relative(root_descriptor)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/work/src/brahma/evidence_adapter.py", line 146, in open_relative
+    next_descriptor = os.open(component, directory_flags, dir_fd=descriptor)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotADirectoryError: [Errno 20] Not a directory: 'brahma'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/replay_historical54.py", line 61, in <module>
+    main()
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/replay_historical54.py", line 49, in main
+    execute_preserved(
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/replay_historical54.py", line 43, in execute_preserved
+    exec(compile(text, str(source), "exec"), namespace)
+  File "/workspace/scratch/54c3adaf339c/cycle61/pr18_safety_review/replay_cycle56.py", line 83, in <module>
+    receipt = load_evidence_package(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/work/src/brahma/evidence_adapter.py", line 406, in load_evidence_package
+    manifest_mode, manifest_blob, manifest_bytes = _require_regular_repository_file(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle63/remote_binding_remediation/work/src/brahma/evidence_adapter.py", line 196, in _require_regular_repository_file
+    raise ValueError("repository path is missing, linked, or ambiguous") from exc
+ValueError: repository path is missing, linked, or ambiguous

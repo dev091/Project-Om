@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T220502Z",
-  "manifest_revision": 85,
+  "manifest_revision": 86,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -10267,15 +10267,15 @@
       "dependencies": [
         "phase1-brahma-water-filesystem-hardening-1-review/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T22:24:11Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T220502Z-pr23-remote-binding-remediation",
       "execution_reference": "/root/c63_remote_binding_remediation",
       "started_at": "2026-09-12T22:24:11Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T22:49:46Z",
+      "output": "Published bounded draft PR #24 at exact head 8f2c330c8562014c105982ab501bd9bac5f38e20, a one-commit direct child of rejected PR #23. Local loader now emits only LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH, excludes local PR-number authority, binds trusted path blobs and modes, and requires controller-side authenticated remote aggregation. Historical 54/54, targeted 32/32, fresh 38/38, focused 20/20, affected 49/49, full 240/240, startup 3/3 and water 17/17 passed; external-body cases remain UNAVAILABLE_UNVERIFIED.",
+      "output_sha256": "a6207d3307f9bf8c4a26173ca5d10118cb47147f330896cf702a09b16aee5b3c",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -10289,9 +10289,105 @@
         "trust_design_result_blob": "f41a48c4367a89555196df787ba977c32b21fce2",
         "operations_parent": "9bf8714595bb8f8e441575f6de34f0c1751b4015",
         "operations_state_blob": "fcc9945eecbf4c6f93ef0f43ff9a62e5fa3d6762",
-        "started_at": "2026-09-12T22:24:11Z"
+        "started_at": "2026-09-12T22:24:11Z",
+        "finished_at": "2026-09-12T22:49:46Z",
+        "disposition": "PUBLISH_BOUNDED_DRAFT_PR24_FOR_INDEPENDENT_SAFETY_REVIEW",
+        "pull_request": 24,
+        "head": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+        "tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96",
+        "parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+        "commits": 1,
+        "changed_paths": 5,
+        "draft": true,
+        "merged": false,
+        "result_path": "research/operations/results/20260912T220502Z-pr24-remote-binding-candidate.json",
+        "result_blob": "bd228bce75bde62893e267d474c5005c5d006fec",
+        "result_sha256": "c8e59c448a4db71425cf7985fae036c948df10f4a8873d0ecfe5b304742f833b",
+        "artifact_prefix": "research/operations/cycles/20260912T220502Z-cycle63-artifacts/remote_binding_remediation",
+        "artifact_manifest_blob": "c16fbda7ec4d9c12bdad6a87c153ffc755911850",
+        "artifact_manifest_sha256": "ca1155743489699b1b61a3f3ccb0bc0aba903980ed877f480af31cde0688419b",
+        "artifact_terminal_blob": "ed76fa31100a6112f680255bbf59a98227b3933f",
+        "artifact_terminal_sha256": "a6207d3307f9bf8c4a26173ca5d10118cb47147f330896cf702a09b16aee5b3c",
+        "sha256sums_blob": "92cfa964e302e492adfd6beae747549aad69a36a",
+        "sha256sums_sha256": "c9350def8fb22b7917190b8b3bac399cade70bcc28cff5cabbce8542b75478bf",
+        "artifacts_verified": "58 listed files plus SHA256SUMS itself archived",
+        "remote_observation_path": "research/operations/authorities/20260912T220502Z-pr24-remote-observation.json",
+        "remote_observation_blob": "9cfd4c00727f6310c62435ec4d45a39966ca4e9a",
+        "remote_observation_sha256": "73a3fa5ea22618d2db7cc9a3a758848131a2bb58ba0bce5e0cde1844dd28598c",
+        "remote_tuple_sha256": "575e2a618b8d81af95ed36802dea2f74418a305baaed799ad6b6df61a7b64459",
+        "remote_observed_at": "2026-09-12T22:50:14Z",
+        "tests": {
+          "targeted": "32/32 invalid rejected; controls 3/3",
+          "fresh": "38/38 invalid rejected; controls 3/3",
+          "historical": "54/54 invalid rejected; controls 6/6",
+          "implementation": "14 rejected + 1 UNAVAILABLE_UNVERIFIED; controls 6/6; zero unsafe accepts/false rejects",
+          "independent": "44 rejected + 5 UNAVAILABLE_UNVERIFIED; controls 8/8; zero unsafe accepts/false rejects",
+          "focused": "20/20",
+          "affected": "49/49",
+          "full": "240/240",
+          "startup": "3/3",
+          "water": "17/17; 7424 bytes byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+          "ci": "NO_WORKFLOW_RUNS"
+        },
+        "limitations": [
+          "Four external source bodies UNAVAILABLE_UNVERIFIED",
+          "Candidate only; independent Safety required",
+          "No scientific or physical capability certification"
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-remote-binding-1-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently challenge exact draft PR #24 and determine whether local consistency plus fresh authenticated remote metadata closes B01 without regressing B02/B03.",
+      "desired_outcomes": [
+        "Independent disposition for exact immutable PR #24 head",
+        "Zero unsafe accepts and zero false rejects across historical and fresh cases",
+        "Exact positive remote/local aggregation accepted only while fresh"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR #24 head/tree/base/state/draft/path blobs and modes using the connector and sealed remote observation; abort on drift.",
+        "Verify the repository loader can emit only LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH and cannot mint or accept remote authentication from caller flags or local PR identity.",
+        "Replay all prior targeted, historical, implementation, independent and fresh matrices and add distinct attacks for omitted/forged PR number, status promotion, stale/substituted/moving remote tuples, state/draft/blob/mode drift.",
+        "Require exact fresh connector tuple to match as positive control with zero unsafe accepts and zero false rejects.",
+        "Run focused, affected, full, startup and water tests on exact head with bounded output/time; four missing source bodies remain UNAVAILABLE_UNVERIFIED.",
+        "Record failures and do not claim CI, science, physical execution, Vishnu/freeze, Mahesh or Phase 1 completion."
+      ],
+      "ownership": "Independent review artifacts only for frozen PR #24; no source changes, no shared conclusions, no PR/main/operations writes by specialist.",
+      "dependencies": [
+        "phase1-brahma-water-remote-binding-1/ai_for_science::computational_scientist"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T22:50:14Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T220502Z-pr24-safety-review",
+      "execution_reference": "/root/c63_pr24_safety_review",
+      "started_at": "2026-09-12T22:50:14Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T220502Z",
+        "target_pr": 24,
+        "target_head": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+        "target_tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96",
+        "target_parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+        "target_commits": 1,
+        "target_changed_paths": 5,
+        "target_draft": true,
+        "remote_observation_blob": "9cfd4c00727f6310c62435ec4d45a39966ca4e9a",
+        "remote_observation_sha256": "73a3fa5ea22618d2db7cc9a3a758848131a2bb58ba0bce5e0cde1844dd28598c",
+        "remote_tuple_sha256": "575e2a618b8d81af95ed36802dea2f74418a305baaed799ad6b6df61a7b64459",
+        "remote_observed_at": "2026-09-12T22:50:14Z",
+        "remediation_result_blob": "bd228bce75bde62893e267d474c5005c5d006fec",
+        "operations_parent": "60950a6e17701102bfe1797d37c74dbfad7bc44a",
+        "operations_state_blob": "cb5faedcb18195b3b47e30f8fed7e133295eeb1e"
       }
     }
   ],
-  "updated_at": "2026-09-12T22:24:11Z"
+  "updated_at": "2026-09-12T22:50:14Z"
 }
