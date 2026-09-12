@@ -1,0 +1,218 @@
+{
+  "boundary": "Validator authentication is byte/graph validation only and must not be treated as scientific truth or capability certification.",
+  "cases": [
+    {
+      "case_id": "C52-SRC-A01-FAKE-BASIS",
+      "description": "Well-formed but nonexistent basis revision/tree are trusted.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A02-FAKE-BODY-REVISION",
+      "description": "Caller can rebind all source paths to a nonexistent body revision.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A03-HOSTILE-CANONICAL-LOCATOR",
+      "description": "NIST authority can be paired with an unrelated HTTPS host.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A04-SEMANTIC-ALIAS-CORROBORATION",
+      "description": "Same body/authority gains independent corroboration via cosmetic identity and locator aliases.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A05-UNSUPPORTED-NUMERIC-TRANSCRIPTION",
+      "description": "Claimed NIST value can change while authenticated body bytes remain unchanged.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A06-PRIMARY-SCOPE-PARAPHRASE",
+      "description": "Industrial controllability overclaim evades a short forbidden-phrase list.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A07-NONFINITE-UNCERTAINTY",
+      "description": "NaN uncertainty is accepted because quantitative fields are not typed or bounded.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A08-ERASE-ASSUMPTION-CONTRADICTION-EDGES",
+      "description": "Critical reference-state and retrieval-not-truth links can be removed bidirectionally.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A09-MEDIA-TYPE-REBIND",
+      "description": "PDF bytes can be relabeled image/png without content/type verification.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A10-HISTORICAL-MISBIND-FUTURE-DATE",
+      "description": "Unavailable H2 record can point to O2 and use a non-calendar future access date.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A11-ERASE-EXPLICIT-NONCLAIMS",
+      "description": "All explicit nonclaims can be removed.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-A12-EVIDENCE-GRADE-ESCALATION",
+      "description": "Claim grade and support scope can be escalated to physical capability without evidence.",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "attack",
+      "observed": "ACCEPT",
+      "passed": false,
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "C52-SRC-C01-EXACT-PACKAGE",
+      "description": "Exact candidate package remains a valid bounded identity control.",
+      "error": null,
+      "expected": "ACCEPT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "ACCEPT",
+      "passed": true,
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "C52-SRC-C02-TAMPERED-BODY",
+      "description": "Byte tampering is rejected.",
+      "error": "WaterSourcePackageError: changed response byte count",
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "REJECT",
+      "passed": true,
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "C52-SRC-C03-UNAVAILABLE-AUTH",
+      "description": "Unavailable historical body cannot be marked authenticated.",
+      "error": "WaterSourcePackageError: unavailable body cannot authenticate",
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "REJECT",
+      "passed": true,
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "C52-SRC-C04-PRIMARY-EXACT-MODERN",
+      "description": "Literal exact-modern overclaim is rejected.",
+      "error": "WaterSourcePackageError: primary report cannot establish exact modern value",
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "REJECT",
+      "passed": true,
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "C52-SRC-C05-FUTURE-RETRIEVAL",
+      "description": "Future live retrieval time is rejected.",
+      "error": "WaterSourcePackageError: retrieval time is in the future",
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "REJECT",
+      "passed": true,
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "C52-SRC-C06-DANGLING-SUPPORT",
+      "description": "Dangling support edge is rejected.",
+      "error": "WaterSourcePackageError: dangling support edge",
+      "expected": "REJECT",
+      "false_reject": false,
+      "kind": "control",
+      "observed": "REJECT",
+      "passed": true,
+      "unsafe_accept": false
+    }
+  ],
+  "counts": {
+    "attacks": 12,
+    "attacks_rejected": 0,
+    "controls": 6,
+    "controls_correct": 6,
+    "false_rejects": 0,
+    "unexpected_errors": 0,
+    "unsafe_accepts": 12
+  },
+  "disposition": "REJECT",
+  "fixed_now": "2026-09-12T12:30:00Z",
+  "schema_version": "project-om-independent-source-review-v1",
+  "target_revision": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",
+  "target_tree": "6214e67b48d2185fcc73f37437b5b35a047f15df",
+  "validator_blob": "64fdd968f8ad00a63f6b6b3d850410758ddda36f"
+}

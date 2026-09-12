@@ -1,0 +1,180 @@
+{
+  "attacks": [
+    {
+      "case_id": "C51-R01-arbitrary-node-id",
+      "detail": "ValueError: node_id must be a stable NODE:... identifier",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "C51-R02-unreceipted-negative-energy",
+      "detail": "ValueError: estimated_energy_j is untyped; use a validated ResourceLedger",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "C51-R03-unreceipted-nan-frontier",
+      "detail": "ValueError: legacy pathway energy must be finite",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "C51-R04-empty-promoted-blueprint",
+      "detail": "ValueError: all-zero provenance fingerprint is a placeholder",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "N01-public-private-issuer-forges-receipt",
+      "detail": "returned EvidencePackageReceipt",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N02-object-setattr-mutates-receipt-to-demonstrated",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N03-callable-pna-issuer-forges-provenance",
+      "detail": "returned EvidencePackageReceipt",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N04-arbitrary-unverified-package-promotes-frontier",
+      "detail": "returned EvidencePackageReceipt",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N05-receipt-code-revision-mismatch",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N06-resource-wrong-units-values-duplicate-kind",
+      "detail": "returned ResourceLedger",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N07-resource-source-not-in-receipt",
+      "detail": "returned ResourceQuantity",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N08-eight-nodes-unrelated-ids-accepted",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N09-provenance-fingerprint-not-recomputed",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N10-missing-knowledge-erased",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N11-second-pathway-ledger-mismatch",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N12-string-required-inputs-and-blockers",
+      "detail": "returned SafeWaterPathway",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N13-false-int-physical-execution",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N14-applicable-node-auto-frontier-without-link-auth",
+      "detail": "returned SafeWaterNode",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N15-known-reaction-enthalpy-positive-no-sign-rule",
+      "detail": "returned ResourceQuantity",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "N16-known-rounding-residual-arbitrary-large",
+      "detail": "returned ResourceQuantity",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    }
+  ],
+  "base_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "controls": [
+    {
+      "case_id": "P01-valid-receipt",
+      "detail": "returned EvidencePackageReceipt",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    },
+    {
+      "case_id": "P02-valid-engine-blueprint",
+      "detail": "returned SafeWaterBlueprint",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    },
+    {
+      "case_id": "P03-explicit-unknown-energy",
+      "detail": "returned ResourceQuantity",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    }
+  ],
+  "schema_version": "project-om.pr6-independent-challenge.v1",
+  "summary": {
+    "attack_accepted": 16,
+    "attack_expectation_pass": 4,
+    "attack_rejected": 4,
+    "attack_total": 20,
+    "control_accepted": 3,
+    "control_rejected": 0,
+    "control_total": 3
+  },
+  "target_commit": "6fbd59cd6efc23651d0a0cd72979ab23515dab1d",
+  "target_tree": "aaa48d83dff6fc59c59565c295b1f6abb8fcf3d8"
+}
