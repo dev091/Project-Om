@@ -14,6 +14,23 @@ import re
 
 _ID = re.compile(r"^[A-Z][A-Z0-9_]*:[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(?::[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)*$")
 _DIGEST = re.compile(r"(?!0{64})[0-9a-f]{64}")
+_SOURCE_IDS = (
+    "SRC:WAT:PNA:PERIODIC:v1",
+    "SRC:WAT:PNA:ISOTOPE:v1",
+    "SRC:WAT:TRANSCRIPTION:v1",
+)
+_BOUNDARY_ID = "BOUNDARY:WAT:ANALYTICAL:v1"
+_BOUNDARY_DESCRIPTION = "One-mole endpoint at 298.15 K and 1 bar from existing H2/O2"
+_BOUNDARY_INCLUDED = (
+    "stoichiometric feedstock", "rounded molar masses", "reaction enthalpy",
+)
+_BOUNDARY_EXCLUDED = (
+    "equipment", "kinetics", "yield", "efficiency", "upstream production",
+)
+_COMMON_UNCERTAINTY = "preserved explicitly; no new measurement"
+_COMMON_FALSIFIER = "reject on unit, boundary, arithmetic, source, or receipt mismatch"
+_UNKNOWN_UNCERTAINTY = "not established; unknown is not zero"
+_UNKNOWN_FALSIFIER = "reject null-to-zero or enthalpy substitution"
 
 
 def _text(value: str, name: str) -> str:
@@ -57,13 +74,14 @@ class SystemBoundary:
     physical_device_present: bool = False
 
     def __post_init__(self) -> None:
-        if not _ID.fullmatch(self.boundary_id) or not self.boundary_id.startswith("BOUNDARY:"):
-            raise ValueError("boundary_id must be a stable BOUNDARY:... identifier")
-        object.__setattr__(self, "description", _text(self.description, "description"))
-        object.__setattr__(self, "included", tuple(_text(v, "included item") for v in self.included))
-        object.__setattr__(self, "excluded", tuple(_text(v, "excluded item") for v in self.excluded))
-        if not self.included or not self.excluded:
-            raise ValueError("boundary must state both included and excluded terms")
+        if self.boundary_id != _BOUNDARY_ID:
+            raise ValueError("boundary_id is outside the closed safe-water vocabulary")
+        if self.description != _BOUNDARY_DESCRIPTION:
+            raise ValueError("boundary description is outside the closed analytical semantics")
+        if not isinstance(self.included, tuple) or self.included != _BOUNDARY_INCLUDED:
+            raise ValueError("boundary included terms must match the closed analytical boundary")
+        if not isinstance(self.excluded, tuple) or self.excluded != _BOUNDARY_EXCLUDED:
+            raise ValueError("boundary excluded terms must preserve all physical/process exclusions")
         if not isinstance(self.physical_device_present, bool) or self.physical_device_present:
             raise ValueError("Phase 1 safe-water boundary is digital-only")
 
@@ -85,8 +103,6 @@ class ResourceQuantity:
     measurement_run_receipt_sha256: str | None = None
 
     def __post_init__(self) -> None:
-        if not _ID.fullmatch(self.quantity_id) or not self.quantity_id.startswith("QTY:"):
-            raise ValueError("quantity_id must be a stable QTY:... identifier")
         try:
             kind = self.kind if isinstance(self.kind, QuantityKind) else QuantityKind(self.kind)
             status = self.status if isinstance(self.status, QuantityStatus) else QuantityStatus(self.status)
@@ -99,8 +115,26 @@ class ResourceQuantity:
         object.__setattr__(self, "unit", _text(self.unit, "unit"))
         object.__setattr__(self, "uncertainty", _text(self.uncertainty, "uncertainty"))
         object.__setattr__(self, "falsifier", _text(self.falsifier, "falsifier"))
-        if not _ID.fullmatch(self.boundary_id) or not self.boundary_id.startswith("BOUNDARY:"):
-            raise ValueError("boundary_id must be a stable BOUNDARY:... identifier")
+        expected_ids = {
+            QuantityKind.FEEDSTOCK_H2: "QTY:WAT:H2_INPUT:v1",
+            QuantityKind.FEEDSTOCK_O2: "QTY:WAT:O2_INPUT:v1",
+            QuantityKind.INPUT_MASS: "QTY:WAT:INPUT_MASS:v1",
+            QuantityKind.PRODUCT_MASS: "QTY:WAT:WATER_MASS:v1",
+            QuantityKind.ROUNDING_RESIDUAL: "QTY:WAT:MASS_RESIDUAL:v1",
+            QuantityKind.REACTION_ENTHALPY: "QTY:WAT:DELTA_H:v1",
+            QuantityKind.HEAT_TO_SURROUNDINGS: "QTY:WAT:HEAT_SURROUNDINGS:v1",
+            QuantityKind.SOURCE_UNCERTAINTY: "QTY:WAT:SOURCE_UNCERTAINTY:v1",
+            QuantityKind.MINIMUM_ELECTRICITY: "QTY:WAT:MIN_ELECTRICITY:v1",
+            QuantityKind.UPSTREAM_ENERGY: "QTY:WAT:UPSTREAM_ENERGY:v1",
+        }
+        if self.quantity_id != expected_ids[kind]:
+            raise ValueError("quantity_id does not match the closed quantity kind")
+        if self.boundary_id != _BOUNDARY_ID:
+            raise ValueError("quantity boundary is outside the closed safe-water boundary")
+        if not isinstance(self.source_ids, tuple):
+            raise TypeError("source_ids must be an immutable tuple")
+        if not isinstance(self.authorized_source_ids, tuple):
+            raise TypeError("authorized_source_ids must be an immutable tuple")
         source_ids = tuple(self.source_ids)
         authorized = tuple(self.authorized_source_ids)
         if any(not _ID.fullmatch(v) or not v.startswith("SRC:") for v in source_ids):
@@ -112,6 +146,8 @@ class ResourceQuantity:
             raise ValueError("authorized_source_ids must be repository-receipt source identities")
         if len(authorized) != len(set(authorized)) or not set(source_ids).issubset(authorized):
             raise ValueError("quantity source IDs are not authorized by the evidence receipt")
+        if authorized != _SOURCE_IDS:
+            raise ValueError("authorized_source_ids differ from the closed evidence identities")
         object.__setattr__(self, "authorized_source_ids", authorized)
         if self.evidence_receipt_sha256 is None or not _DIGEST.fullmatch(
             self.evidence_receipt_sha256
@@ -137,10 +173,23 @@ class ResourceQuantity:
                 self.measurement_run_receipt_sha256
             ):
                 raise ValueError("measurement label requires a measurement run receipt")
+        elif self.measurement_run_receipt_sha256 is not None:
+            raise ValueError("non-measurement quantity cannot carry a measurement receipt")
         if label is QuantityLabel.SOURCE_TRANSCRIPTION:
             raise ValueError("source transcription is unavailable without repository-authenticated source-body bytes")
         if label is QuantityLabel.UNVERIFIED_SOURCE_VALUE and not source_ids:
             raise ValueError("unverified source value requires explicit source IDs")
+        if label is QuantityLabel.UNVERIFIED_SOURCE_VALUE and source_ids != _SOURCE_IDS:
+            raise ValueError("unverified source value must retain all fixed source IDs")
+        if label in (QuantityLabel.MODEL_OUTPUT, QuantityLabel.SPECULATION) and source_ids:
+            raise ValueError("model/speculation quantities cannot claim source transcription IDs")
+        expected_epistemics = (
+            (_UNKNOWN_UNCERTAINTY, _UNKNOWN_FALSIFIER)
+            if status is QuantityStatus.UNKNOWN
+            else (_COMMON_UNCERTAINTY, _COMMON_FALSIFIER)
+        )
+        if (self.uncertainty, self.falsifier) != expected_epistemics:
+            raise ValueError("quantity epistemic semantics differ from the closed policy")
 
 
 @dataclass(frozen=True)
@@ -151,12 +200,14 @@ class ResourceLedger:
     evidence_receipt_sha256: str
 
     def __post_init__(self) -> None:
-        if not _ID.fullmatch(self.ledger_id) or not self.ledger_id.startswith("LEDGER:"):
-            raise ValueError("ledger_id must be a stable LEDGER:... identifier")
+        if self.ledger_id != "LEDGER:WAT:RESOURCE:v1":
+            raise ValueError("ledger_id differs from the closed safe-water ledger identity")
         if not isinstance(self.boundary, SystemBoundary):
             raise ValueError("boundary must be a typed SystemBoundary")
         self.boundary.__post_init__()
-        quantities = tuple(self.quantities)
+        if not isinstance(self.quantities, tuple):
+            raise TypeError("resource quantities must be an immutable tuple")
+        quantities = self.quantities
         if not quantities:
             raise ValueError("resource ledger cannot be empty")
         for quantity in quantities:

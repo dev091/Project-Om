@@ -27,11 +27,89 @@ from src.brahma.schemas import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+AUTHORITY_REL = (
+    "research/operations/authorities/"
+    "20260912T155925Z-pr12-b01-b05-remediation.json"
+)
+TRUSTED_PATHS = (
+    "research/evidence/packages/safe-water-cycle53.v1.json",
+    "src/brahma/evidence_adapter.py",
+    "src/brahma/evidence_package_manifest.v2.json",
+    "src/brahma/resources.py",
+    "src/brahma/safe_water.py",
+)
 
 
 class BrahmaSafeWaterContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._authority_tmp = tempfile.TemporaryDirectory(
+            prefix="project-om-brahma-authority-control-"
+        )
+        cls.authority_root = Path(cls._authority_tmp.name)
+        authority_path = cls.authority_root / AUTHORITY_REL
+        authority_path.parent.mkdir(parents=True, exist_ok=True)
+        git = lambda *args: subprocess.run(
+            ("/usr/bin/git", "-C", str(ROOT), *args),
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        record = {
+            "schema_version": "project-om.brahma-water-authority.v1",
+            "repository": "dev091/Project-Om",
+            "authority_branch": "om-research-operations",
+            "issued_from_checkpoint": "e5da033de28681c33ee2e4d696d4fa9ae1bb2fe1",
+            "task_id": (
+                "phase1-brahma-water-contract-4/"
+                "ai_for_science::computational_scientist"
+            ),
+            "status": "AUTHORIZED_FOR_INDEPENDENT_REVIEW",
+            "disposition": "CANDIDATE_ONLY",
+            "target": {
+                "pull_request": 999,
+                "revision": git("rev-parse", "HEAD"),
+                "tree": git("rev-parse", "HEAD^{tree}"),
+                "parent": git("rev-parse", "HEAD^"),
+                "trusted_path_blobs": {
+                    path: git("rev-parse", f"HEAD:{path}") for path in TRUSTED_PATHS
+                },
+            },
+        }
+        authority_path.write_text(
+            json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
+        )
+        subprocess.run(("/usr/bin/git", "init", "-q", str(cls.authority_root)), check=True)
+        subprocess.run(
+            ("/usr/bin/git", "-C", str(cls.authority_root), "config", "user.name", "fixture"),
+            check=True,
+        )
+        subprocess.run(
+            ("/usr/bin/git", "-C", str(cls.authority_root), "config", "user.email",
+             "fixture@example.invalid"),
+            check=True,
+        )
+        subprocess.run(
+            ("/usr/bin/git", "-C", str(cls.authority_root), "remote", "add", "origin",
+             "https://github.com/dev091/Project-Om.git"),
+            check=True,
+        )
+        subprocess.run(
+            ("/usr/bin/git", "-C", str(cls.authority_root), "add", AUTHORITY_REL),
+            check=True,
+        )
+        subprocess.run(
+            ("/usr/bin/git", "-C", str(cls.authority_root), "commit", "-q", "-m",
+             "test authority fixture"),
+            check=True,
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._authority_tmp.cleanup()
+
     def setUp(self):
-        self.receipt = load_evidence_package(ROOT)
+        self.receipt = load_evidence_package(
+            ROOT, authority_repository_root=self.authority_root
+        )
         self.engine = SafeWaterBrahmaEngine(code_revision=self.receipt.code_revision)
         self.blueprint = self.engine.plan(SafeWaterRequest("REQ:WAT:C53:CONTROL"), self.receipt)
 
@@ -40,6 +118,67 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                            for q in self.blueprint.resource_ledger.quantities)
         return ResourceLedger("LEDGER:WAT:C53:ATTACK", self.blueprint.resource_ledger.boundary,
                               quantities, self.receipt.receipt_sha256)
+
+    def _assert_authority_variant_rejected(self, raw: str):
+        with tempfile.TemporaryDirectory(
+            prefix="project-om-brahma-authority-attack-"
+        ) as tmp:
+            root = Path(tmp)
+            path = root / AUTHORITY_REL
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(raw)
+            subprocess.run(("/usr/bin/git", "init", "-q", str(root)), check=True)
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "config", "user.name", "fixture"),
+                check=True,
+            )
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "config", "user.email",
+                 "fixture@example.invalid"),
+                check=True,
+            )
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "remote", "add", "origin",
+                 "https://github.com/dev091/Project-Om.git"),
+                check=True,
+            )
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "add", AUTHORITY_REL), check=True
+            )
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "commit", "-q", "-m", "attack"),
+                check=True,
+            )
+            with self.assertRaises((TypeError, ValueError)):
+                load_evidence_package(ROOT, authority_repository_root=root)
+
+    def test_cycle57_exact_operations_authority_attacks_reject(self):
+        with self.assertRaises(TypeError):
+            load_evidence_package(ROOT)  # type: ignore[call-arg]
+        valid_raw = (self.authority_root / AUTHORITY_REL).read_text()
+        valid = json.loads(valid_raw)
+        revoked = json.loads(valid_raw)
+        revoked["status"] = "REVOKED"
+        self._assert_authority_variant_rejected(
+            json.dumps(revoked, sort_keys=True, separators=(",", ":")) + "\n"
+        )
+        moved = json.loads(valid_raw)
+        moved["target"]["revision"] = "a" * 40
+        self._assert_authority_variant_rejected(
+            json.dumps(moved, sort_keys=True, separators=(",", ":")) + "\n"
+        )
+        wrong_blob = json.loads(valid_raw)
+        first_path = next(iter(wrong_blob["target"]["trusted_path_blobs"]))
+        wrong_blob["target"]["trusted_path_blobs"][first_path] = "b" * 40
+        self._assert_authority_variant_rejected(
+            json.dumps(wrong_blob, sort_keys=True, separators=(",", ":")) + "\n"
+        )
+        duplicate = valid_raw.replace(
+            '{"authority_branch":',
+            '{"authority_branch":"om-research-operations","authority_branch":',
+            1,
+        )
+        self._assert_authority_variant_rejected(duplicate)
 
     def _forge_repository(self, *, physical_scope=False, extra_manifest=False,
                           arbitrary_records=False):
@@ -101,10 +240,22 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         self.assertEqual(len(self.receipt.code_blobs), 3)
         self.assertEqual(self.receipt.canonical_repository_origin,
                          "https://github.com/dev091/Project-Om.git")
-        self.assertEqual(self.receipt.operations_authority_commit,
-                         "e23c4f6648775981c1f74f57e9b9e8a26ff258f6")
+        self.assertEqual(
+            self.receipt.operations_authority_commit,
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(self.authority_root), "rev-parse", "HEAD"),
+                check=True, capture_output=True, text=True,
+            ).stdout.strip(),
+        )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "56a90f32a3c31e1f2178a5e3daa1f0e0f4e8f2a1")
+                         "64884c229a1bbe46a81e64120507140c36a79b4c")
+        self.assertEqual(
+            self.receipt.authorized_target_tree,
+            subprocess.run(
+                ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"),
+                check=True, capture_output=True, text=True,
+            ).stdout.strip(),
+        )
 
     def test_valid_blueprint_is_typed_linked_and_digital_only(self):
         self.assertEqual(len(self.blueprint.decomposition_graph), 8)
