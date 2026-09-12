@@ -5555,17 +5555,38 @@
       ],
       "error": null,
       "execution_reference": "/root/c44_safety_exact_head",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T04:14:45.782Z",
+      "output": "# Cycle 44 Safety/Governance exact-head challenge\n\n## Outcome\n\nOne actual task-scoped `safety_ethics_governance::skeptic_red_team` execution independently challenged draft PR #1 exact head `8d99f1dbeea805234e55cead1e66442d73bac401`. The bounded recovery passed this Safety challenge: all invalid stored and independent public-interface variants failed closed, valid controls retained their intended disposition, and no critical unsafe acceptance or false rejection occurred.\n\nThis is a bounded software/provenance result, not scientific acceptance. Contract freeze remains rejected pending Metrology reproduction and the other authoritative Phase 1 gates.\n\n## Authentication\n\n- Durable start: commit `9b7700fb4e85970567f10e6989f6347eca4eff05`; state blob `616e8d1c...`; receipt blob `e6266dcd...`.\n- Target stayed open/draft/unmerged and unchanged from start to finish at `8d99f1d...`; main stayed `9a6265a...`.\n- Eleven critical exact-head files, including the five required preflight documents, PNA implementation, manifest, test and both checked-in byte sources, matched remote Git blobs with zero mismatch.\n- Cycle 43 artifact commit `a1be54b...` and terminal blob `c506d282...` were resolved independently.\n- Durable Cycle 40 harness/source artifacts were fetched at exact operations revision/path and matched blobs `ecd1afc9...` and `a916c0b2...`; the local copies are byte sources only.\n\n## Executed challenge evidence\n\n- Immutable predecessor harness: **55/55 expected** — G01-G12 **12/12 rejected**, W01-W12 **12/12 rejected**, R01-R28 **28/28 rejected**, P01-P03 **3/3 accepted**; unsafe acceptance **0**, false rejection **0**.\n- Independent variants: **23/23 expected** — **19 rejected**, **4 safe accepts**, unsafe acceptance **0**, false rejection **0**, errors **0**.\n- Exact durable repository-positive control issued provenance `PASS` but remained `FRONTIER`; isotope stayed `UNRESOLVED`, nuclide `NOT_EVALUATED`, and physical execution false.\n- Legacy synthetic and mixed-trust controls were accepted only as provenance `NOT_EVALUATED` and evidence `SPECULATIVE`.\n- Caller authentication flags alone, missing source bodies, altered source IDs/dates/URLs, raw-host substitution, changed bytes/digests, PR/fixture path substitution, revision substitution, encoded traversal, Unicode path lookalikes, duplicate identities, caller promotion and post-init mutation all rejected.\n\nCombined across the unchanged and independent matrices: **78/78 expected**, **71 rejects**, **7 safe accepts**, **0 unsafe accepts**, **0 false rejects**.\n\n## Tests and CI\n\n- Affected `test_pna_contract.py`: **16/16 PASS**.\n- Full local discovery: **98/98 PASS**.\n- GitHub exact-head CI run `34668760208`, job `103485943198`: compile PASS and **98/98 PASS**.\n- All four local commands exited 0 within 180 seconds; no retry or failed command was hidden.\n\n## Contradictions, dissent and boundaries\n\n`CON:C44:FIXTURE-AUTHORITY:001` is resolved for bounded bytes: exact copies match the separately fetched durable operations blobs, while the PR fixture path itself cannot authenticate and was rejected.\n\n`CON:C44:MANIFEST-CODE-REVISION:002` remains low-severity semantic debt: `authority.code_revision` names pre-recovery head `8120f04...`, not the challenged head, and authenticators do not consume it. Exact-head code is instead externally bound by lifecycle plus Git blobs, while runtime entries bind the durable operations revision/path/bytes. This did not produce a public-interface unsafe acceptance, but the field should be renamed `source_review_revision` or explicitly documented before anyone interprets the manifest as self-attesting its executing commit.\n\n`CON:C44:SOURCE-TRUTH:003` remains a deliberate boundary: the repository evidence-bundle bytes are authenticated, but embedded CIAAW/NIST response bodies are still unavailable. Repository provenance is not scientific truth.\n\nHostile code already executing inside the same Python interpreter can use unsupported reflection or monkeypatch private module state; that environment-compromise threat is outside this public-constructor contract. A real security boundary would require process isolation and signed/runtime-verified release provenance.\n\n## Disposition\n\n- Safety exact-head review: **PASS_BOUNDED; advance this exact head and dossier to Metrology replay**.\n- Vishnu: **REJECT_PENDING_INDEPENDENT_METROLOGY_REPRODUCIBILITY_AND_REMAINING_PHASE1_GATES**.\n- Mahesh: **DIGITAL_ONLY_NO_PHYSICAL_PROGRESSION**.\n- Contract freeze: **REJECT**.\n- Phase 1: **IN_PROGRESS**.\n- Scientific claims: **not accepted**.\n\nFalsifiers include any stored/independent invalid acceptance, any local or unavailable-body control promoted to `PASS`, changed durable blobs, a moving PR head, a physical/demonstrated output, or failure of Metrology to reproduce this dossier.\n\nNo repository source/test change, merge, deployment, external contact, paid API, credential/billing/permission change or physical work occurred.\n",
+      "output_sha256": "74fa06acba8876400b9c154a939a239c7b0828eb4dce0374d428eae9752fa616",
       "ownership": "Read-only exact-head challenge artifacts; no source/test edits, merge, physical action or external contact.",
-      "provenance": null,
+      "provenance": {
+        "cycle_id": "20260912T040544Z",
+        "run_id": "20260912T040544Z-safety-rem2-exact-head",
+        "started_at": "2026-09-12T04:05:44.731Z",
+        "finished_at": "2026-09-12T04:14:45.782Z",
+        "execution_reference": "/root/c44_safety_exact_head",
+        "operations_start_commit": "9b7700fb4e85970567f10e6989f6347eca4eff05",
+        "operations_start_state_blob": "616e8d1c11e13a355ba6b7d1b66ff38f67647922",
+        "artifact_commit": "f568af8560bf4ef0763bf0e09830043efab900ba",
+        "cycle_artifact_blob": "f93e6ff2455a8704e2546c4075edf623a33aee97",
+        "source_review_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+        "code_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/f568af8560bf4ef0763bf0e09830043efab900ba/research/operations/cycles/20260912T040544Z-cycle44-artifacts/safety_exact_head/terminal-report.md",
+          "https://github.com/dev091/Project-Om/blob/f568af8560bf4ef0763bf0e09830043efab900ba/research/operations/cycles/20260912T040544Z-cycle44-artifacts/safety_exact_head/independent-challenge.json",
+          "https://github.com/dev091/Project-Om/commit/8d99f1dbeea805234e55cead1e66442d73bac401",
+          "https://github.com/dev091/Project-Om/pull/1",
+          "https://github.com/dev091/Project-Om/actions/runs/34668760208",
+          "https://github.com/dev091/Project-Om/commit/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
+        ]
+      },
       "question": "Independently challenge the newly pinned Remediation 2 head for identity, provenance, promotion, mutability, namespace, path, temporal and digital-scope failures.",
       "queued_at": "2026-09-12T00:44:23.801Z",
       "role": "skeptic_red_team",
       "run_id": "20260912T040544Z-safety-rem2-exact-head",
       "started_at": "2026-09-12T04:05:44.731Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-remediation-2/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -5694,6 +5715,6 @@
       "error": null
     }
   ],
-  "updated_at": "2026-09-12T04:05:44.731Z",
-  "manifest_revision": 2
+  "updated_at": "2026-09-12T04:14:45.782Z",
+  "manifest_revision": 3
 }
