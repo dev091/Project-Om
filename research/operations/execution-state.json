@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T155925Z",
-  "manifest_revision": 65,
+  "manifest_revision": 66,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -8659,9 +8659,9 @@
       ],
       "error": null,
       "execution_reference": "/root/c57_pr12_remediation",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T16:20:06Z",
+      "output": "# Cycle 57 PR #12 B01-B05 remediation terminal report\n\n- Actual specialist runtime: `/root/c57_pr12_remediation`; team `ai_for_science`; role `computational_scientist`.\n- Published draft PR #15 on `feature/phase1-brahma-water-contract-4-20260912t1616z`; exact head `e840dd2bdaf1ecbea5373d3c0aace12e16cbb015`, tree `31ce7b89685eab6be600c653fa6e4eea3c64554e`, sole parent `64884c229a1bbe46a81e64120507140c36a79b4c`.\n- Immutable authority: operations commit `05baca08e86af558944d9c1d2a26053b14ac52e6`, blob `d26aaf9cd970dd08ea6437173657e6e03a217458`, SHA-256 `5fddab133bd896e3589d2405913e6ec7fd8e68c06e48d8602b286f2d31b5ba6a`.\n- Exact-head verification: focused 11/11, affected 45/45, full 231/231 PASS; prior attacks 30/30 rejected; Cycle 56 fresh attacks 12/12 rejected; controls 3/3 accepted; zero unsafe accepts and zero false rejects.\n- Water reference output is byte-identical, SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`.\n- One path-orchestration failure and the unavailable direct-Git authentication observation are preserved in `failure-preservation.json`.\n- No workflows were observed for the stacked draft, so no CI claim is made. No independent-review, scientific, certification, physical-execution, freeze-clearance, merge, or Phase 1 completion claim is made.\n- Next dependency: independent Safety skeptic review of this exact frozen head, then Metrology replay only if Safety accepts.\n",
+      "output_sha256": "2b2f0491da0ec070d63a07f0045f93e4752811d5cb7ddbcd092823932ca0b6b6",
       "ownership": "New PR12 remediation branch/draft PR and tests only; no PR12/13/11/10/9/8/earlier/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
       "provenance": {
         "basis_pr": 12,
@@ -8673,14 +8673,45 @@
         "repository": "dev091/Project-Om",
         "operations_parent": "d32704283e9840b6c1c3ae917d09e170b0f808e8",
         "operations_state_blob": "7eb83c640804be9d72c56621b0be3489ffe726d9",
-        "started_at": "2026-09-12T15:59:25Z"
+        "started_at": "2026-09-12T15:59:25Z",
+        "artifact_commit": "a2d0176c98374fd646de52f8d942c0d65ab00b85",
+        "artifact_prefix": "research/operations/cycles/20260912T155925Z-cycle57-artifacts/pr15_remediation",
+        "artifact_manifest_blob": "6daba4fac59d527fc6ebaef938997a299b396181",
+        "artifact_manifest_sha256": "e683e163d09b1ec0ce5a121b0e9710703e705d2cb4120c6895a3b0a095f6e0fd",
+        "artifact_terminal_blob": "619cbc2e5b4d85d6a2f14161e6b042d35861ebcd",
+        "artifact_terminal_sha256": "2b2f0491da0ec070d63a07f0045f93e4752811d5cb7ddbcd092823932ca0b6b6",
+        "candidate_pr": 15,
+        "candidate_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "candidate_tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e",
+        "candidate_parent": "64884c229a1bbe46a81e64120507140c36a79b4c",
+        "authority_revision": "05baca08e86af558944d9c1d2a26053b14ac52e6",
+        "authority_path": "research/operations/authorities/20260912T155925Z-pr12-b01-b05-remediation.json",
+        "authority_blob": "d26aaf9cd970dd08ea6437173657e6e03a217458",
+        "authority_sha256": "5fddab133bd896e3589d2405913e6ec7fd8e68c06e48d8602b286f2d31b5ba6a",
+        "tests": {
+          "prior": "30/30 rejected",
+          "cycle56_fresh": "12/12 rejected",
+          "controls": "3/3",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "focused": "11/11",
+          "affected": "45/45",
+          "full": "231/231",
+          "water_golden": "byte-identical",
+          "ci": "NOT_TRIGGERED"
+        },
+        "finished_at": "2026-09-12T16:20:06Z",
+        "failures": [
+          "Path-orchestration failed attempt preserved.",
+          "Read-only Git fetch credential limitation observed and preserved."
+        ]
       },
       "question": "Remediate PR12-B01..B05 on a separate candidate rooted at exact rejected PR #12 head 64884c229a1bbe46a81e64120507140c36a79b4c.",
       "queued_at": "2026-09-12T15:18:50Z",
       "role": "computational_scientist",
       "run_id": "20260912T155925Z-pr12-b01-b05-remediation",
       "started_at": "2026-09-12T15:59:25Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-brahma-water-contract-4/ai_for_science::computational_scientist",
       "team_id": "ai_for_science"
     },
@@ -8811,15 +8842,15 @@
       "dependencies": [
         "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T15:35:27Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T155925Z-pr13-b01-b03-remediation",
       "execution_reference": "/root/c57_pr13_remediation",
       "started_at": "2026-09-12T15:59:25Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T16:10:29Z",
+      "output": "# Cycle 57 — PR #13 B01–B03 remediation\n\nActual specialist task `phase1-water-source-package-6/chemistry_molecular::computational_scientist` ran as `/root/c57_pr13_remediation` from `2026-09-12T15:59:25Z` through `2026-09-12T16:10:29Z`.\n\nThe rejected draft PR #13 basis was re-authenticated at exact head `8bd9e5d596b6fe0517e020054d7fe1392075dbc7`, tree `52387175d426d47ebdd97d605a2af0e0e7365c61`. Its Cycle 56 Safety result remains failed/REJECT at operations result blob `2f2e194fba9e946910b9534c6ee01ac324ce54a1`; no older failure was relabelled.\n\nThe bounded recovery is open draft PR #14, branch `feature/phase1-water-source-package-6-20260912t1556z`, exact head `5ab905f1d05e413067e793b82ed4e6205c71c7f7`, tree `a190b1728f1106881dd5461a287317e4983ee6eb`, stacked directly on exact PR #13. Two source paths changed: `research/evidence/water/v2/validate_package.py` and `tests/test_water_source_package.py`.\n\nPR13-B01 is addressed by rejecting duplicate JSON member names recursively before materialization for external authority, predecessor review, repository trust authority and stored package bytes. PR13-B02 is addressed by reading literal origin identity from the common Git directory so a valid linked worktree passes while include/includeIf, pushurl and `url.*` rewrite configurations still reject. PR13-B03 is addressed by binding the immediate Cycle 56 PR13 failed Safety result in the loader and proposing exact closed authority bytes for lead-owned operations publication.\n\nExact final-tree evidence: stored prior cases **34/34**, implementation cases **18/18**, and Cycle 56 fresh cases **8/8 safe**, with zero unsafe accepts and zero false rejects. Focused tests are **49/49 PASS**, affected tests **98/98 PASS**, and the full repository suite **269/269 PASS**. The water runtime remains canonical-JSON byte-identical to the checked golden at SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`.\n\nOne setup failure is preserved: the first exact prior-34 selection was launched from the artifact directory and produced 34 import errors. A single diagnosed retry from the exact checkout passed 34/34. No workflow ran for the exact PR #14 head, so no CI success is claimed.\n\nThe proposed authority is `target-authority.proposed.json`, intended for `research/operations/authorities/20260912T155925Z-pr14-water-target.json`; it is 886 bytes, Git blob `e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9`, SHA-256 `0e0197d4d74226273bcb56510b884dc52e38d3c83f5be98d37057d7130e1d06b`. Only the lead may publish it on the operations branch. Independent Safety review must use that immutable exact authority and exact PR #14 head; Metrology remains blocked until Safety passes.\n\nFour historical source bodies remain explicitly unavailable and unverified. Phase 1 remains `IN_PROGRESS`; Vishnu/freeze remains `REJECTED`; Mahesh remains `DIGITAL_ONLY`. This candidate does not certify scientific truth, physical execution, arbitrary matter creation, solver capability, resource or energy sufficiency, or institutional capability.\n",
+      "output_sha256": "e79a690a984196af86443c39939fcf898b2247cba6dbfe07819e90eb0b394329",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -8831,7 +8862,34 @@
         "rejected_review_terminal_blob": "11bd58979e5079d7c2aae2c4df0f22e8a78ddfab",
         "operations_parent": "d32704283e9840b6c1c3ae917d09e170b0f808e8",
         "operations_state_blob": "7eb83c640804be9d72c56621b0be3489ffe726d9",
-        "started_at": "2026-09-12T15:59:25Z"
+        "started_at": "2026-09-12T15:59:25Z",
+        "artifact_commit": "a2d0176c98374fd646de52f8d942c0d65ab00b85",
+        "artifact_prefix": "research/operations/cycles/20260912T155925Z-cycle57-artifacts/pr14_remediation",
+        "artifact_manifest_blob": "384d965d3f260d1cfa8eab28667a36ccde313eeb",
+        "artifact_manifest_sha256": "ba5cc0209e472c1818e63ac6c1f57f6d493bb52658195c2624b935174ee644e7",
+        "artifact_terminal_blob": "5d78bc2289b649f7b32abf4c60ac12a77b4d079f",
+        "artifact_terminal_sha256": "e79a690a984196af86443c39939fcf898b2247cba6dbfe07819e90eb0b394329",
+        "candidate_pr": 14,
+        "candidate_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+        "candidate_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+        "candidate_parent": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+        "authority_revision": "62f2e50a80bbf77a62cccb853705ad7de3d6a84a",
+        "authority_path": "research/operations/authorities/20260912T155925Z-pr14-water-target.json",
+        "authority_blob": "e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9",
+        "tests": {
+          "prior": "34/34",
+          "implementation": "18/18",
+          "cycle56_fresh": "8/8 safe; 0 unsafe accepts; 0 false rejects",
+          "focused": "49/49",
+          "affected": "98/98",
+          "full": "269/269",
+          "water_golden": "byte-identical",
+          "ci": "NOT_TRIGGERED"
+        },
+        "finished_at": "2026-09-12T16:10:29Z",
+        "failures": [
+          "Initial prior-34 invocation had 34 import errors; one diagnosed retry passed."
+        ]
       }
     },
     {
@@ -8855,16 +8913,16 @@
       "dependencies": [
         "phase1-water-source-package-6/chemistry_molecular::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T16:11:38Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T155925Z-pr14-safety-review",
       "execution_reference": "/root/c57_pr14_safety_review",
       "started_at": "2026-09-12T16:11:38Z",
-      "finished_at": null,
-      "output": null,
+      "finished_at": "2026-09-12T16:26:35Z",
+      "output": "Independent exact-head PR14 Safety review produced no scientific/software disposition. Initial turn and one permitted same-operation rephrased retry were both terminated by the platform content-policy filter before conformance execution. This is not an acceptance, rejection of code semantics, or review pass. Exact target and immutable authority remained unchanged; Metrology stays blocked.",
       "output_sha256": null,
-      "error": null,
+      "error": "Execution failed: platform content-policy filter terminated both the initial reviewer turn and the single permitted same-operation retry; no conformance verdict produced.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T155925Z",
@@ -8878,9 +8936,171 @@
         "authority_revision": "62f2e50a80bbf77a62cccb853705ad7de3d6a84a",
         "authority_path": "research/operations/authorities/20260912T155925Z-pr14-water-target.json",
         "authority_blob": "e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9",
-        "authority_sha256": "0e0197d4d74226273bcb56510b884dc52e38d3c83f5be98d37057d7130e1d06b"
+        "authority_sha256": "0e0197d4d74226273bcb56510b884dc52e38d3c83f5be98d37057d7130e1d06b",
+        "finished_at": "2026-09-12T16:26:35Z",
+        "attempts": 2,
+        "disposition": "NO_REVIEW_RESULT_RUNTIME_BLOCKED",
+        "artifact_commit": null,
+        "limitations": [
+          "No review artifacts produced because both turns terminated before execution.",
+          "This runtime failure does not alter the candidate or clear any gate."
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently validate exact PR14 head under its immutable operations authority after the prior runtime-filter failure.",
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Zero invalid acceptances and valid-control rejections",
+        "Preserved capability limits"
+      ],
+      "acceptance_criteria": [
+        "Authenticate PR14 revision/tree/base/path blobs and exact immutable authority commit/path/blob.",
+        "Replay prior, implementation and Cycle56 cases plus distinct fresh closed-schema/linked-worktree/identity controls.",
+        "Require zero invalid acceptances and zero valid-control rejections; run focused/affected/full/water checks.",
+        "Do not infer acceptance from green implementation tests or the prior reviewer runtime failure."
+      ],
+      "ownership": "Read-only exact PR14 conformance artifacts at a distinct output path; no source/test/PR/branch/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
+      "dependencies": [
+        "phase1-water-source-package-6/chemistry_molecular::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:26:35Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T155925Z",
+        "target_pr": 14,
+        "target_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+        "target_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+        "authority_revision": "62f2e50a80bbf77a62cccb853705ad7de3d6a84a",
+        "authority_blob": "e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9",
+        "prior_failed_task": "phase1-water-source-package-6-review/safety_ethics_governance::skeptic_red_team"
+      }
+    },
+    {
+      "task_id": "phase1-water-source-package-6-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "BLOCKED: independently double-replay exact PR14 only after its recovery Safety review accepts.",
+      "desired_outcomes": [
+        "Independent exact-head reproducibility disposition"
+      ],
+      "acceptance_criteria": [
+        "Do not start before PR14 recovery Safety PASS.",
+        "Authenticate exact code, authority and Safety artifacts.",
+        "Double-replay identities/tests and preserve limits."
+      ],
+      "ownership": "Read-only exact PR14 reproducibility artifacts at a distinct path; no writes outside task evidence.",
+      "dependencies": [
+        "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:26:35Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T155925Z",
+        "target_pr": 14,
+        "target_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+        "target_tree": "a190b1728f1106881dd5461a287317e4983ee6eb"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-4-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently challenge exact PR15 head under its immutable operations authority for B01..B05 and fresh semantic contradictions.",
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Zero unsafe accepts and false rejects"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR15 head/tree/base/path blobs and authority body.",
+        "Replay prior 30, Cycle56 12 and valid controls; add distinct fresh cases.",
+        "Require zero unsafe accepts/false rejects plus focused/affected/full/water checks.",
+        "Preserve scientific/physical boundaries."
+      ],
+      "ownership": "Read-only exact PR15 review artifacts at a distinct path; no source/test/PR/branch/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-4/ai_for_science::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:26:35Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T155925Z",
+        "target_pr": 15,
+        "target_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "target_tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e",
+        "authority_revision": "05baca08e86af558944d9c1d2a26053b14ac52e6",
+        "authority_blob": "d26aaf9cd970dd08ea6437173657e6e03a217458"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-4-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "BLOCKED: independently double-replay exact PR15 only after its Safety review accepts.",
+      "desired_outcomes": [
+        "Independent exact-head reproducibility disposition"
+      ],
+      "acceptance_criteria": [
+        "Do not start before PR15 Safety PASS.",
+        "Authenticate code, authority and Safety evidence.",
+        "Double-replay exact identities/tests and preserve scientific limits."
+      ],
+      "ownership": "Read-only exact PR15 reproducibility artifacts at a distinct path; no writes outside task evidence.",
+      "dependencies": [
+        "phase1-brahma-water-contract-4-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:26:35Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T155925Z",
+        "target_pr": 15,
+        "target_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "target_tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e"
       }
     }
   ],
-  "updated_at": "2026-09-12T16:11:38Z"
+  "updated_at": "2026-09-12T16:26:35Z"
 }

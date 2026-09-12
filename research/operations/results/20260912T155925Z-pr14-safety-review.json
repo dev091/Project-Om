@@ -1,0 +1,88 @@
+{
+  "schema_version": "project-om-cycle-result-v1",
+  "cycle_id": "20260912T155925Z",
+  "status": "COMPLETED_WITH_BLOCKED_INDEPENDENT_REVIEW",
+  "finished_at": "2026-09-12T16:26:35Z",
+  "actual_specialists": [
+    {
+      "runtime": "/root/c57_pr13_remediation",
+      "task_id": "phase1-water-source-package-6/chemistry_molecular::computational_scientist",
+      "status": "completed",
+      "candidate_pr": 14,
+      "candidate_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+      "tests": {
+        "prior": "34/34",
+        "implementation": "18/18",
+        "cycle56_fresh": "8/8 safe; 0 unsafe accepts; 0 false rejects",
+        "focused": "49/49",
+        "affected": "98/98",
+        "full": "269/269",
+        "water_golden": "byte-identical",
+        "ci": "NOT_TRIGGERED"
+      }
+    },
+    {
+      "runtime": "/root/c57_pr12_remediation",
+      "task_id": "phase1-brahma-water-contract-4/ai_for_science::computational_scientist",
+      "status": "completed",
+      "candidate_pr": 15,
+      "candidate_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+      "tests": {
+        "prior": "30/30 rejected",
+        "cycle56_fresh": "12/12 rejected",
+        "controls": "3/3",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "focused": "11/11",
+        "affected": "45/45",
+        "full": "231/231",
+        "water_golden": "byte-identical",
+        "ci": "NOT_TRIGGERED"
+      }
+    },
+    {
+      "runtime": "/root/c57_pr14_safety_review",
+      "task_id": "phase1-water-source-package-6-review/safety_ethics_governance::skeptic_red_team",
+      "status": "failed",
+      "attempts": 2,
+      "error": "Execution failed: platform content-policy filter terminated both the initial reviewer turn and the single permitted same-operation retry; no conformance verdict produced."
+    }
+  ],
+  "authorities": [
+    {
+      "target_pr": 14,
+      "revision": "62f2e50a80bbf77a62cccb853705ad7de3d6a84a",
+      "path": "research/operations/authorities/20260912T155925Z-pr14-water-target.json",
+      "blob": "e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9"
+    },
+    {
+      "target_pr": 15,
+      "revision": "05baca08e86af558944d9c1d2a26053b14ac52e6",
+      "path": "research/operations/authorities/20260912T155925Z-pr12-b01-b05-remediation.json",
+      "blob": "d26aaf9cd970dd08ea6437173657e6e03a217458"
+    }
+  ],
+  "artifact_commit": "a2d0176c98374fd646de52f8d942c0d65ab00b85",
+  "counts": {
+    "completed": 134,
+    "failed": 19,
+    "queued": 12,
+    "running": 0
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "pr14_safety": "NO_REVIEW_RESULT_RUNTIME_BLOCKED",
+    "pr15_safety": "PENDING",
+    "metrology": "BLOCKED",
+    "ci": "NOT_TRIGGERED",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  },
+  "next": [
+    "PR14 exact-head independent Safety recovery",
+    "PR15 exact-head independent Safety review",
+    "Metrology replays only after corresponding Safety acceptance"
+  ]
+}
