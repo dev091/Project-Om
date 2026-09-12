@@ -5896,16 +5896,41 @@
       ],
       "ownership": "Read-only exact-head challenge artifacts; no source/test edit, merge, deployment, main/other PR write, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T05:07:26.549Z",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260912T052620Z-pr1-semantics-safety",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c45_pr1_safety_review",
       "started_at": "2026-09-12T05:26:20.663Z",
-      "finished_at": null,
-      "output": null,
+      "finished_at": "2026-09-12T05:32:23.181Z",
+      "output": "Runtime returned a platform content-policy error before authentication, execution, or review output. One partial, unexecuted local test-script artifact was preserved. No independent Safety conclusion or test count exists.",
       "output_sha256": null,
-      "provenance": null,
-      "error": null
+      "provenance": {
+        "cycle_id": "20260912T045811Z",
+        "run_id": "20260912T052620Z-pr1-semantics-safety",
+        "started_at": "2026-09-12T05:26:20.663Z",
+        "finished_at": "2026-09-12T05:32:23.181Z",
+        "execution_reference": "/root/c45_pr1_safety_review",
+        "operations_start_commit": "78543b574ddad204f1606052cbc1d23b44082a36",
+        "operations_start_state_blob": "1efe795c0af11b5e60966bdef2a19e824a411581",
+        "start_receipt_blob": "e9e6124e0401f1ad08e1e1b0a383f4f999e40704",
+        "artifact_commit": "d3c936a5655b1b5ae6fe42020e4ddf4ac4c3bbce",
+        "partial_artifact_blob": "3aaaffdc51a9f1736da1fabdbb67952e6a851698",
+        "interruption_blob": "9c81526a012d964a6ce038b2ee67be84d1865abf",
+        "source_review_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "code_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/d3c936a5655b1b5ae6fe42020e4ddf4ac4c3bbce/research/operations/cycles/20260912T045811Z-cycle45-artifacts/pr1_safety_review/interruption.md",
+          "https://github.com/dev091/Project-Om/commit/934fc0194b014b65588191f61ec698ffe1d864d0",
+          "https://github.com/dev091/Project-Om/pull/1"
+        ]
+      },
+      "error": {
+        "type": "platform_content_policy_block",
+        "message": "Task-scoped agent turn was flagged for possible cybersecurity risk before returning a review result.",
+        "retryable": "bounded_rephrased_recovery_only",
+        "attempts_this_cycle": 1
+      }
     },
     {
       "task_id": "phase1-contract-semantics-review-1/metrology_verification::reproducibility_reviewer",
@@ -5925,7 +5950,7 @@
       ],
       "dependencies": [
         "phase1-contract-semantics-recovery-1/scientific_computing::computational_scientist",
-        "phase1-contract-semantics-review-1/safety_ethics_governance::skeptic_red_team"
+        "phase1-contract-semantics-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
       "ownership": "Read-only reproducibility artifacts; no source/test edit, merge, deployment, main/other PR write, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T05:07:26.550Z",
@@ -5938,7 +5963,10 @@
       "output": null,
       "output_sha256": null,
       "provenance": null,
-      "error": null
+      "error": null,
+      "historical_failed_dependencies": [
+        "phase1-contract-semantics-review-1/safety_ethics_governance::skeptic_red_team"
+      ]
     },
     {
       "task_id": "phase1-workbench-remediation-review-1/ai_for_science::skeptic_red_team",
@@ -6004,8 +6032,42 @@
       "output_sha256": null,
       "provenance": null,
       "error": null
+    },
+    {
+      "task_id": "phase1-contract-semantics-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "question": "Perform an independent, read-only offline schema-conformance and scientific-boundary review of PR #1 exact head 934fc0194b014b65588191f61ec698ffe1d864d0, checking manifest-v2 rejection behavior and provenance labels without security exploitation.",
+      "desired_outcomes": [
+        "Independent exact-head schema-conformance matrix for manifest v2",
+        "Evidence-based bounded Safety disposition with unavailable scientific evidence kept unverified"
+      ],
+      "acceptance_criteria": [
+        "Authenticate the exact Git revision and prior implementation artifacts before running inspected repository unit-test code.",
+        "Verify legacy/unknown manifest fields, unbound review revisions, changed manifest bytes, source/path/blob mismatches and caller promotion fail closed using ordinary offline unit inputs only.",
+        "Reproduce the stored 55-case and Cycle 44 23-case matrices and add narrowly scoped schema variants; require zero unsafe accepts/false rejects.",
+        "Require exact water golden, conservative unknowns, affected/full direct-head tests and associated CI; do not make a security certification.",
+        "Preserve the original failed run and use a new runtime identity; no source edits, branch writes, merge, deployment, external contact, paid API, credential/billing/permission change or physical action."
+      ],
+      "dependencies": [
+        "phase1-contract-semantics-recovery-1/scientific_computing::computational_scientist"
+      ],
+      "ownership": "Read-only offline schema-conformance artifacts in a distinct path; no source/test edits, repository branch writes, merge, deployment, external contact, paid API, credential/billing/permission change or physical action.",
+      "queued_at": "2026-09-12T05:32:23.182Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null,
+      "recovery_for": "phase1-contract-semantics-review-1/safety_ethics_governance::skeptic_red_team"
     }
   ],
-  "updated_at": "2026-09-12T05:26:20.663Z",
-  "manifest_revision": 11
+  "updated_at": "2026-09-12T05:32:23.181Z",
+  "manifest_revision": 12
 }
