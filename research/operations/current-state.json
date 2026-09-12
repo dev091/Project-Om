@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T205737Z",
-  "manifest_revision": 81,
+  "manifest_revision": 82,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9991,15 +9991,15 @@
       "dependencies": [
         "phase1-brahma-water-contract-8/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T21:09:09Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T205737Z-pr22-trust-boundary-design",
       "execution_reference": "/root/c62_trust_boundary_design",
       "started_at": "2026-09-12T21:09:09Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T21:12:57Z",
+      "output": "Defined a fail-closed two-layer trust gate. Current local-only loader cannot distinguish GitHub-published authority/PR identity from attacker-minted local siblings. Existing authenticated GitHub connector may issue REMOTE_AUTHENTICATED only inside trusted orchestration; loader may issue LOCAL_CONSISTENCY only; trusted aggregator PASS requires fresh exact tuple/digest match. Missing or stale verifier evidence remains UNAVAILABLE_UNVERIFIED.",
+      "output_sha256": "78605c50a34759953320a56c5ec3dc4f773a366cd3721f0758995b2a7555d13f",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -10013,9 +10013,73 @@
         "cycle62_blocked_result_blob": "f79e1ea2e0de276b1059eddefd093ddc0bf804db",
         "operations_parent": "afa057a9ecaacf7cb7e82d5a2ee598307fee51b0",
         "operations_state_blob": "33021e46fd21eb20b009a615663bafdcd7ec7982",
-        "started_at": "2026-09-12T21:09:09Z"
+        "started_at": "2026-09-12T21:09:09Z",
+        "finished_at": "2026-09-12T21:12:57Z",
+        "disposition": "ARCHITECTURE_DEFINED_B01_LOADER_BLOCKED",
+        "result_path": "research/operations/results/20260912T205737Z-pr22-trust-boundary-design.json",
+        "result_blob": "f41a48c4367a89555196df787ba977c32b21fce2",
+        "result_sha256": "7fae82a189d0e7219b86e19bce64427538c2ec1bf39f5f9ee5a7e45f1a8665de",
+        "artifact_prefix": "research/operations/cycles/20260912T205737Z-cycle62-artifacts/trust_boundary_design",
+        "artifact_manifest_blob": "5e49c874a6f8b49ac9840cd0eed894e8f6e2dcf6",
+        "artifact_manifest_sha256": "e17e3576bcf0a15bdb3d1da78d9e46fb55fd5c147f7512a2d336fcd40843b2b7",
+        "artifacts_verified": "7/7 listed files; SHA256SUMS itself archived",
+        "mechanisms": {
+          "live_authenticated_github": "AVAILABLE_ONLY_IN_TRUSTED_ORCHESTRATION_BOUNDARY",
+          "pinned_key_attestation": "UNAVAILABLE",
+          "github_oidc_attestation": "UNAVAILABLE",
+          "two_layer_gate": "RECOMMENDED"
+        },
+        "threat_cases": 8
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-filesystem-hardening-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Implement separately versioned PR22-B02/B03 filesystem hardening while preserving PR22-B01 as an explicit external trust-boundary blocker and preventing the local loader from claiming REMOTE_AUTHENTICATED.",
+      "desired_outcomes": [
+        "All trusted target/authority files bind working permission bits to authenticated Git modes",
+        "Every path component is traversed descriptor-relatively without symlink following",
+        "Local code reports only LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH"
+      ],
+      "acceptance_criteria": [
+        "Branch exactly from PR #22 head and preserve PR #22/Cycle61 rejection unchanged.",
+        "Use descriptor-relative O_NOFOLLOW/O_DIRECTORY traversal, open the final file O_NOFOLLOW, then fstat and read the same descriptor; compare working executable bits/type with authenticated Git mode for all target and authority paths.",
+        "Reject all Cycle61 B02/B03 executable-mode and parent-component symlink attacks with zero false rejects; retain B01 attacks explicitly blocked/unverified, not accepted.",
+        "Do not consume caller authenticated flags or claim remote PR authentication; align statuses with the Cycle62 two-layer architecture.",
+        "Run focused, affected, full, startup, water and relevant historical/fresh matrices; publish a bounded draft candidate only with exact head/tree/parent and truthful remaining blocker."
+      ],
+      "ownership": "New PR22 direct-child filesystem-hardening branch/draft PR/code/tests only; no PR22/prior/main/operations/permissions/credentials/deployments/external messages/paid APIs/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-trust-boundary-1/ai_for_science::principal_investigator"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T21:17:34Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T205737Z-pr22-b02-b03-hardening",
+      "execution_reference": "/root/c62_fs_hardening",
+      "started_at": "2026-09-12T21:17:34Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T205737Z",
+        "basis_pr": 22,
+        "basis_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "basis_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "basis_parent": "c60e3c73caf693f6698973698999481d97a4a042",
+        "cycle61_rejection_commit": "02b4502b19d63bdf5fd4a3b3946dd83591afec8d",
+        "cycle62_blocked_result_blob": "f79e1ea2e0de276b1059eddefd093ddc0bf804db",
+        "cycle62_design_result_blob": "f41a48c4367a89555196df787ba977c32b21fce2",
+        "operations_parent": "e7248e4cf5a4aeaa669712513551379031c88173",
+        "operations_state_blob": "daf4179a01f7a7c5522ebd3616a2e972a16505eb",
+        "started_at": "2026-09-12T21:17:34Z",
+        "remaining_blocker": "PR22-B01 external remote publication/PR identity authentication"
       }
     }
   ],
-  "updated_at": "2026-09-12T21:09:09Z"
+  "updated_at": "2026-09-12T21:17:34Z"
 }
