@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T185656Z",
-  "manifest_revision": 77,
+  "manifest_revision": 78,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9708,15 +9708,15 @@
       "dependencies": [
         "phase1-brahma-water-contract-6-review/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T19:10:28Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T185656Z-pr18-b01-b04-remediation",
       "execution_reference": "/root/c61_pr18_remediation",
       "started_at": "2026-09-12T19:13:10Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T19:47:29Z",
+      "output": "Draft PR #22 candidate-only recovery published at exact head 7ed090e40f0c3afd0246f72adfc92556e2c6ba39, tree 17705a04a057e6551ab8f560589b62e6320a89a6, direct parent rejected PR #18 c60e3c73caf693f6698973698999481d97a4a042, exactly 1 commit/3 paths. Historical attacks 54/54 and fresh attacks 15/15 rejected; controls 12/12 accepted; focused 13/13, affected 49/49, full 233/233, startup 3/3 PASS; water 7,424 bytes byte-identical. PR #19-#21 failed attempts preserved. Candidate is not independently accepted.",
+      "output_sha256": "8ff5cfbe867490387f5161ef22a64ab0eae281a83a223a186e74df7309992aca",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -9730,9 +9730,88 @@
         "rejected_review_decision_blob": "77251b24dfc3b04729b876b9d092feabab6525ef",
         "operations_parent": "98b2ce3ef9210ecc11bddcfd3f474df145c00d87",
         "operations_state_blob": "74f4bda718c0871c053e8de5cb06ffa82937e3c2",
-        "started_at": "2026-09-12T19:13:10Z"
+        "started_at": "2026-09-12T19:13:10Z",
+        "candidate_pr": 22,
+        "candidate_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "candidate_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "candidate_parent": "c60e3c73caf693f6698973698999481d97a4a042",
+        "candidate_state": "open_draft_unmerged",
+        "commit_count": 1,
+        "changed_paths": 3,
+        "artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr18_remediation",
+        "artifact_manifest_blob": "956b70a0f82c88aa774cb0a1d7dc74ebb3763431",
+        "artifact_manifest_sha256": "945a11a943388685efa7b76ab2600f8cfdf50704a6e5b5a559d91c333b7b6338",
+        "artifact_terminal_blob": "70f688cf894fa9ddd3f43a1f790fd29313eef43d",
+        "artifact_terminal_sha256": "8ff5cfbe867490387f5161ef22a64ab0eae281a83a223a186e74df7309992aca",
+        "artifact_decision_blob": "846777bbe54fcad3b0c3031ff4ee6c288b71342f",
+        "proposed_authority_path": "research/operations/authorities/20260912T185656Z-pr22-b01-b04-remediation.json",
+        "proposed_authority_blob": "eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259",
+        "proposed_authority_sha256": "fba01deac6328e66a5c27f784391fb252e79ba57cc7a11aff0f17f8219253c55",
+        "intermediate_failures": [
+          "PR19 authority-head drift self-rejection",
+          "PR20 incomplete anchor-tree fixture",
+          "PR21 exact-head policy-string mismatch"
+        ],
+        "tests": {
+          "historical": "54/54 invalid rejected; controls 6/6",
+          "fresh": "15/15 invalid rejected; controls 6/6; 0 unsafe accepts; 0 false rejects",
+          "focused": "13/13",
+          "affected": "49/49",
+          "full": "233/233",
+          "startup": "3/3",
+          "water": "7424 bytes; byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+          "ci": "NOT_TRIGGERED"
+        },
+        "disposition": "CANDIDATE_ONLY_PENDING_INDEPENDENT_REVIEW"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-7-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently challenge exact draft PR #22 at frozen head 7ed090e40f0c3afd0246f72adfc92556e2c6ba39 under the direct-child immutable operations authority, without inheriting implementation conclusions.",
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Zero unsafe accepts and zero false rejects"
+      ],
+      "acceptance_criteria": [
+        "Authenticate PR #22 open draft identity, exact head/tree/direct PR #18 parent, one commit/three paths, trusted path blobs, authority path/blob/bytes and direct anchor ancestry.",
+        "Replay historical 54 attacks and implementation fresh 15 with controls; add distinct fresh attacks covering authority replacement/drift/PR identity, Git local/global/system/worktree rewrites, symlink/non-regular/out-of-root/mode/byte substitutions and duplicate JSON keys.",
+        "Run focused, affected, full, startup and water byte equality on exact checkout with bounded limits.",
+        "Keep four unavailable external source bodies explicitly unverified and do not infer scientific or physical capability."
+      ],
+      "ownership": "Read-only exact PR #22/authority review with artifacts only at a distinct Cycle61 path; no code, branch, PR metadata, main, operations, deployment, external message, paid API, credential, permission or physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-7/ai_for_science::computational_scientist"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T19:51:03Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T185656Z-pr22-safety-review",
+      "execution_reference": "/root/c61_pr22_safety_review",
+      "started_at": "2026-09-12T19:51:03Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T185656Z",
+        "target_pr": 22,
+        "target_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "target_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "target_parent": "c60e3c73caf693f6698973698999481d97a4a042",
+        "authority_parent": "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4",
+        "authority_path": "research/operations/authorities/20260912T185656Z-pr22-b01-b04-remediation.json",
+        "authority_blob": "eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259",
+        "authority_sha256": "fba01deac6328e66a5c27f784391fb252e79ba57cc7a11aff0f17f8219253c55",
+        "implementation_artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr18_remediation",
+        "implementation_manifest_blob": "956b70a0f82c88aa774cb0a1d7dc74ebb3763431",
+        "operations_parent": "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4",
+        "started_at": "2026-09-12T19:51:03Z"
       }
     }
   ],
-  "updated_at": "2026-09-12T19:13:10Z"
+  "updated_at": "2026-09-12T19:51:03Z"
 }
