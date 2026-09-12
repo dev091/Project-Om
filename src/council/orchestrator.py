@@ -3,10 +3,12 @@ from __future__ import annotations
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+import json
 
 from .registry import CouncilRegistry
 from .router import CouncilRouter
 from .skills import SkillRegistry
+from .self_improvement import ImprovementPolicy, run_cycle
 
 
 class CouncilOrchestrator:
@@ -20,6 +22,13 @@ class CouncilOrchestrator:
 
     def __init__(self, root: str | Path = ".") -> None:
         root = Path(root)
+        policy_path = root / "research" / "operations" / "self-improvement-policy.json"
+        self.improvement_policy_from_file = policy_path.exists()
+        self.improvement_policy = ImprovementPolicy.from_mapping(
+            json.loads(policy_path.read_text(encoding="utf-8"))
+        ) if policy_path.exists() else ImprovementPolicy()
+        improvement_skill_path = root / "skills" / "self-improvement" / "SKILL.md"
+        self.improvement_skill = improvement_skill_path.read_text(encoding="utf-8") if improvement_skill_path.exists() else ""
         self.registry = CouncilRegistry(root / "agents" / "council.yaml")
         self.router = CouncilRouter(self.registry)
         self.skills = SkillRegistry(root)
@@ -61,6 +70,13 @@ class CouncilOrchestrator:
                 "speculative",
             ],
             "quality_target": 99,
+            "post_run_improvement": {
+                "scope": "bounded_numerical_evaluation_then_review",
+                "policy": asdict(self.improvement_policy),
+                "skill_loaded": bool(self.improvement_skill.strip()),
+                "automatic_production_promotion": False,
+                "requires_actual_execution_evidence": True,
+            },
             "research_99_protocol_loaded": bool(self.research_99_protocol.strip()),
             "skill_loaded": bool(self.master_skill.strip()),
         }
@@ -70,9 +86,14 @@ class CouncilOrchestrator:
         summary.update(
             {
                 **self.skills.status(),
-                "runtime": "council-v0.2",
+                "runtime": "council-v0.3",
                 "execution_mode": "research-99-orchestration-ready",
-                "runtime_scope": "planning_and_registry",
+                "runtime_scope": "planning_registry_and_bounded_numerical_evaluation",
+                "self_improvement_policy_loaded": self.improvement_policy_from_file,
+                "self_improvement_evaluator_available": True,
+                "self_improvement_skill_loaded": bool(self.improvement_skill.strip()),
+                "self_improvement_running": False,
+                "automatic_production_promotion": False,
                 "model_backend_configured": False,
                 "independent_workers_started_by_api": 0,
                 "research_execution_verified_by_health": False,
@@ -81,3 +102,10 @@ class CouncilOrchestrator:
             }
         )
         return summary
+
+    def evaluate_improvement(self, baseline, candidates, development, validation, *,
+                             source_revision: str, previously_used_validation_digests=()) -> dict[str, Any]:
+        """Run trusted numerical callbacks now; no worker/model is spawned."""
+        return run_cycle(baseline, candidates, development, validation,
+                         source_revision=source_revision, policy=self.improvement_policy,
+                         previously_used_validation_digests=previously_used_validation_digests)
