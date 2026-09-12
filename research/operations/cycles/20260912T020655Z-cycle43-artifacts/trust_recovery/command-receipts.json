@@ -1,0 +1,166 @@
+{
+  "schema_version": "project-om-command-receipts-v1",
+  "runtime": {
+    "python": "3.12.14",
+    "platform": "Linux 6.18.35 x86_64",
+    "git": "2.51.1",
+    "workbench_used": false
+  },
+  "superseded_pre_review_verification": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m py_compile src/brahma/pna_trust.py src/brahma/pna.py tests/test_pna_contract.py",
+      "started_at": "2026-09-12T02:16:26.906Z",
+      "completed_at": "2026-09-12T02:16:26.950Z",
+      "exit_code": 0,
+      "stdout": "logs/py_compile.stdout.log",
+      "stderr": "logs/py_compile.stderr.log"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m compileall -q src tests",
+      "started_at": "2026-09-12T02:16:34.743Z",
+      "completed_at": "2026-09-12T02:16:34.774Z",
+      "exit_code": 0,
+      "stdout": "logs/compileall.stdout.log",
+      "stderr": "logs/compileall.stderr.log"
+    },
+    {
+      "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "started_at": "2026-09-12T02:16:43.621Z",
+      "completed_at": "2026-09-12T02:16:43.698Z",
+      "exit_code": 0,
+      "stdout": "logs/cycle40-harness.json",
+      "stderr": "logs/cycle40-harness.stderr.log",
+      "result": "55/55 expected dispositions; 52 invalid controls rejected; P01-P03 accepted; 0 unsafe acceptances; 0 false rejections"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_pna_contract tests.test_integrity_regressions tests.test_water_reference",
+      "started_at": "2026-09-12T02:16:51.247Z",
+      "completed_at": "2026-09-12T02:16:51.468Z",
+      "exit_code": 0,
+      "stdout": "logs/targeted-tests.stdout.log",
+      "stderr": "logs/targeted-tests.stderr.log",
+      "result": "36/36 PASS"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v",
+      "started_at": "2026-09-12T02:17:18.641Z",
+      "completed_at": "2026-09-12T02:17:19.236Z",
+      "exit_code": 0,
+      "stdout": "logs/full-tests.stdout.log",
+      "stderr": "logs/full-tests.stderr.log",
+      "result": "96/96 PASS"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference",
+      "started_at": "2026-09-12T02:17:35.921Z",
+      "completed_at": "2026-09-12T02:17:35.984Z",
+      "exit_code": 0,
+      "stdout": "logs/water-control.json",
+      "stderr": "logs/water-control.stderr.log",
+      "result": "semantic golden MATCH; output SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    {
+      "command": "bounded repository-authenticated positive receipt",
+      "started_at": "2026-09-12T02:17:47.088Z",
+      "completed_at": "2026-09-12T02:17:47.154Z",
+      "exit_code": 0,
+      "stdout": "logs/repository-auth-positive.json",
+      "stderr": "logs/repository-auth-positive.stderr.log",
+      "result": "provenance PASS for exact repository artifacts; isotope UNRESOLVED; nuclide NOT_EVALUATED; physical false"
+    }
+  ],
+  "independent_root_review_finding": {
+    "severity": "CRITICAL",
+    "finding": "First repository-positive revision/path pair was nonexistent at PR head 8120f04 (404).",
+    "disposition": "Corrected to exact durable operations artifact commit/path/blob and fully rerun before publication."
+  },
+  "corrected_final_verification": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m py_compile src/brahma/pna_trust.py src/brahma/pna.py tests/test_pna_contract.py",
+      "started_at": "2026-09-12T02:27:40.037Z",
+      "completed_at": "2026-09-12T02:27:40.074Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-py_compile.stdout.log",
+      "stderr": "logs/corrected-py_compile.stderr.log"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m compileall -q src tests",
+      "started_at": "2026-09-12T02:27:46.645Z",
+      "completed_at": "2026-09-12T02:27:46.674Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-compileall.stdout.log",
+      "stderr": "logs/corrected-compileall.stderr.log"
+    },
+    {
+      "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "started_at": "2026-09-12T02:27:54.697Z",
+      "completed_at": "2026-09-12T02:27:54.772Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-cycle40-harness.json",
+      "stderr": "logs/corrected-cycle40-harness.stderr.log",
+      "result": "55/55 expected; 52 invalid rejected; P01-P03 accepted; zero unsafe/false"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_pna_contract tests.test_integrity_regressions tests.test_water_reference",
+      "started_at": "2026-09-12T02:28:02.033Z",
+      "completed_at": "2026-09-12T02:28:02.211Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-targeted-tests.stdout.log",
+      "stderr": "logs/corrected-targeted-tests.stderr.log",
+      "result": "37/37 PASS"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v",
+      "started_at": "2026-09-12T02:28:10.193Z",
+      "completed_at": "2026-09-12T02:28:10.761Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-full-tests.stdout.log",
+      "stderr": "logs/corrected-full-tests.stderr.log",
+      "result": "97/97 PASS"
+    },
+    {
+      "command": "bounded corrected repository-authenticated positive receipt",
+      "started_at": "2026-09-12T02:28:20.945Z",
+      "completed_at": "2026-09-12T02:28:21.012Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-repository-auth-positive.json",
+      "stderr": "logs/corrected-repository-auth-positive.stderr.log",
+      "result": "provenance PASS at exact e6e3a486 durable operations paths"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference",
+      "started_at": "2026-09-12T02:28:30.186Z",
+      "completed_at": "2026-09-12T02:28:30.261Z",
+      "exit_code": 0,
+      "stdout": "logs/corrected-water-control.json",
+      "stderr": "logs/corrected-water-control.stderr.log",
+      "result": "semantic golden MATCH; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  ],
+  "preserved_nonfinal_attempts": [
+    {
+      "command": "/usr/bin/time ... python -m py_compile ...",
+      "started_at": "2026-09-12T02:16:18.461Z",
+      "completed_at": "2026-09-12T02:16:18.464Z",
+      "exit_code": 127,
+      "classification": "wrapper error; /usr/bin/time unavailable; compiler did not run"
+    },
+    {
+      "command": "python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "exit_code": 1,
+      "classification": "invocation error; missing PYTHONPATH caused ModuleNotFoundError: src; corrected command passed"
+    },
+    {
+      "command": "first affected-suite development run",
+      "exit_code": 1,
+      "classification": "36 tests ran with one stale expected-error-regex failure; assertion updated to the new explicit caller-assertion diagnostic; final affected run passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -v",
+      "started_at": "2026-09-12T02:16:58.052Z",
+      "completed_at": "2026-09-12T02:16:58.090Z",
+      "exit_code": 5,
+      "classification": "mis-specified discovery root; 0 tests ran; corrected -s tests command passed 96 tests"
+    }
+  ]
+}
