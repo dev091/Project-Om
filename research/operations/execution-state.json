@@ -6773,14 +6773,14 @@
       ],
       "ownership": "Source/tests only on PR #2 branch feat/measured-self-improvement-20260911; no PR #1/PR #3/main/operations writes, merge, deployment, external contact, paid API, credentials/billing/permissions or physical action.",
       "queued_at": "2026-09-12T09:11:38.414Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T085620Z-pr2-remediation-4",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c49_pr2_remediation4",
       "started_at": "2026-09-12T09:12:06.459Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T09:23:18.499Z",
+      "output": "# Cycle 49 PR #2 semantic-binding remediation\n\n## Terminal disposition\n\n`PASS`\n\nTask `phase1-workbench-remediation-4/ai_for_science::computational_scientist` ran as an actual `ai_for_science::computational_scientist` specialist with runtime ID `/root/c49_pr2_remediation4`. Work began from exact open draft PR #2 head `dbe204a81e294fb41a68ef8295350970e5a34e38`, tree `5851c2ccdc80253f58dae011f5c6f1296bb14c83`, and unchanged main `9a6265a503dcaf2e56298927355859e9e8aa6b9c`. Cycle 49 review evidence was authenticated at operations commit `7d16ca8990ae1c5d378a6e8578de2e452b9373f0` with terminal blob `87ed19deab43185a18365f7f6c4b1c139d0de6a8`.\n\nExecution ran from `2026-09-12T09:16:53.414Z` through `2026-09-12T09:23:18.499Z`.\n\n## Reproduction and implementation\n\nBefore editing, all six reported semantic contradictions were reproduced against the immutable starting head: coherent rebinding of run ID, candidate identity, validation workload digest, authority identity, ledger JSONL bytes, and ledger head were all falsely accepted (6/6 unsafe accepts).\n\nThe standalone verifier now binds a successful improvement package across:\n\n- exact evaluation digest and exact ledger-row digest;\n- byte-identical JSONL and ledger-entry evidence;\n- evaluation payload and ledger payload;\n- ledger row, previous head, retained head and head receipt;\n- batch report, task plan argv, run ID and source revision;\n- repository authority ID, manifest path/blob/bytes and policy identity;\n- repository-derived baseline and recommended candidate identities;\n- development/validation workload digests and evaluation report digest;\n- development-only, authenticated-source and no-promotion boundary flags.\n\nOne initial local iteration was intentionally retained: requiring every successful generic batch under a schema-v2 authority to contain numerical evidence broke two prior benign variants. The condition was narrowed to batches that actually declare the four-part numerical evidence bundle. The corrected version preserves generic valid packages and complete failed packages.\n\n## Verification\n\n- Six semantic regressions: 6/6 rejected, zero unsafe accepts; valid complete package accepted.\n- Workbench suite: 40/40 passed.\n- Repository-authority, self-improvement and workbench affected suites: 93/93 passed.\n- Full local suite: 139/139 passed in 4.160 seconds.\n- Prior published controls: 14/14 per replay, 28/28 across two replays.\n- Cycle 47 benign variants: 6/6 per replay, 12/12 across two replays.\n- Exact-head GitHub CI run `34685642419`, job `103532045140`: 139/139 passed in 5.222 seconds. The runner tested merge `e6205901e21d819b1b92e25ecbc2e4ddfdfe7634` of exact feature head into unchanged main; this is not a main-branch merge.\n\n## Publication and provenance\n\nPublished by a non-forced fast-forward to existing PR #2 branch `feat/measured-self-improvement-20260911`:\n\n- commit `5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d`;\n- parent `dbe204a81e294fb41a68ef8295350970e5a34e38`;\n- tree `86fb08597d4aa22a8e6852ae58d944cfcb9dc46a`;\n- changed paths: `src/council/workbench.py`, `tests/test_workbench.py`, and `research/operations/evaluation-authority.json`.\n\nConnected GitHub reads verified the exact parent/tree, all three changed Git blob IDs, PR #2 remains open/draft/unmerged, and main remains unchanged. PR #1, PR #3 and operations were not modified by this specialist.\n\n## Dissent, uncertainty and falsifiers\n\nThis is bounded integrity/conformance evidence, not cryptographic attestation or a security certification. A writer able to rewrite every package byte can still create a new internally coherent record; independently retained operations heads and reviews remain necessary. Historical missing bytes remain failed evidence and were not reconstructed or relabelled.\n\nThe public Euler/Heun fixture remains development-only. It does not establish scientific, institutional, model, production or physical capability and performs no promotion.\n\nThis PASS is falsified if an independent exact-head replay accepts any of the six contradictions, rejects either valid package class, finds a source/blob mismatch, or fails affected/full tests or exact-head CI. Required next step: independent skeptic review of exact head `5bdfbc6c...`, then Metrology double replay before PR #3 integration.\n",
+      "output_sha256": "10ac2a0218930c748f1b32b1f0bdb15a0cb18d7918d01dad14e55f562ba093eb",
       "provenance": {
         "cycle_id": "20260912T085620Z",
         "run_id": "20260912T085620Z-pr2-remediation-4",
@@ -6789,12 +6789,80 @@
         "source_review_revision": "dbe204a81e294fb41a68ef8295350970e5a34e38",
         "source_tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83",
         "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
-        "rejection_artifact_commit": "7d16ca8990ae1c5d378a6e8578de2e452b9373f0"
+        "rejection_artifact_commit": "7d16ca8990ae1c5d378a6e8578de2e452b9373f0",
+        "finished_at": "2026-09-12T09:23:18.499Z",
+        "operations_start_commit": "feb674781f6ebbfe1b7bf0d6983c3d4db64cc6b1",
+        "operations_start_state_blob": "5f76699ba4150bf6f53376bab1b970aa8c9f04bb",
+        "start_receipt_blob": "c3199604061632085866de3baf1b29d688bdb1f7",
+        "code_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+        "code_parent": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+        "code_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+        "artifact_commit": "aa2bb4e545bb0eedf72ae3fb7439468a0c9aae30",
+        "artifact_terminal_blob": "5d4069cc3ead0d9f9fa00bc97e67ff1473a6478c",
+        "artifact_sums_blob": "f93f8f8ed29e111d8437550b54034eb9845232c8",
+        "results": {
+          "pre_fix_unsafe_accepts": "6/6",
+          "post_fix_rejections": "6/6",
+          "post_fix_unsafe_accepts": 0,
+          "valid_package_accepted": true,
+          "affected_workbench": "40/40",
+          "affected_tests": "93/93",
+          "full_tests": "139/139",
+          "prior_controls_variants_double_replay": "40/40",
+          "exact_head_ci": "139/139",
+          "decision": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW"
+        },
+        "exact_head_ci_run_id": "34685642419",
+        "exact_head_ci_job_id": "103532045140",
+        "dissent": [
+          "Integrity binding is not cryptographic attestation or a hostile-writer security boundary.",
+          "Historical missing bytes remain failed evidence.",
+          "Public numerical fixture remains development-only with no promotion or capability certification."
+        ],
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/aa2bb4e545bb0eedf72ae3fb7439468a0c9aae30/research/operations/cycles/20260912T085620Z-cycle49-artifacts/pr2_remediation4/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+          "https://github.com/dev091/Project-Om/actions/runs/34685642419"
+        ]
       },
       "error": null,
       "recovery_for": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
+    },
+    {
+      "task_id": "phase1-workbench-remediation-4-review/ai_for_science::skeptic_red_team",
+      "agent_id": "ai_for_science::skeptic_red_team",
+      "team_id": "ai_for_science",
+      "role": "skeptic_red_team",
+      "question": "Independently perform a benign exact-head conformance review of PR #2 remediation-4 head 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d, focusing on the six cross-artifact semantic contradiction classes and preservation of all prior workbench controls.",
+      "desired_outcomes": [
+        "Independent exact-head disposition for remediation-4 semantic binding",
+        "Authenticated deterministic evidence suitable for downstream Metrology replay"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR #2 head/tree, Cycle 49 rejection artifacts, remediation-4 artifact package and exact-head CI before execution.",
+        "Reproduce the six contradiction cases using benign structured mutations and require all six to fail closed with zero false rejects on valid complete and failed package classes.",
+        "Replay prior 14 controls and Cycle 47 variants twice; verify artifact completeness, atomic publication, evaluation retention, ledger continuity, time/output and source-identity boundaries.",
+        "Run affected/full tests on the exact checkout and inspect associated exact-head CI logs.",
+        "Keep historical missing bytes failed and public workload development-only; make no security, scientific, institutional, production or physical capability claim."
+      ],
+      "dependencies": [
+        "phase1-workbench-remediation-4/ai_for_science::computational_scientist"
+      ],
+      "ownership": "Read-only exact-head benign conformance artifacts; no source/test, PR, branch, main, operations, deployment, external contact, paid API, credential/billing/permission or physical writes.",
+      "queued_at": "2026-09-12T09:27:31.113Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null,
+      "recovery_for": "phase1-workbench-remediation-4/ai_for_science::computational_scientist"
     }
   ],
-  "updated_at": "2026-09-12T09:12:06.459Z",
-  "manifest_revision": 32
+  "updated_at": "2026-09-12T09:27:31.113Z",
+  "manifest_revision": 33
 }
