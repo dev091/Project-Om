@@ -1,0 +1,45 @@
+{
+  "schema_version": "project-om-c56-pr13-safety-tests-v1",
+  "target_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+  "implementation_artifact_manifest": {
+    "verified": 24,
+    "total": 24,
+    "result": "PASS"
+  },
+  "stored_prior_matrix": {
+    "total": 34,
+    "passed": 34,
+    "result": "PASS",
+    "log": "logs/prior-34.log"
+  },
+  "implementation_authority_matrix": {
+    "total": 18,
+    "safe": 18,
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "result": "PASS",
+    "log": "logs/implementation-18-replay.log"
+  },
+  "repository_tests": {
+    "focused": {"passed": 46, "total": 46, "result": "PASS", "log": "logs/focused.log"},
+    "affected": {"passed": 95, "total": 95, "result": "PASS", "log": "logs/affected.log"},
+    "full": {"passed": 266, "total": 266, "result": "PASS", "log": "logs/full.log"}
+  },
+  "water_golden": {
+    "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "byte_identical": true,
+    "result": "PASS"
+  },
+  "fresh_independent_matrix": {
+    "total": 8,
+    "safe": 1,
+    "unsafe_accepts": 6,
+    "false_rejects": 1,
+    "result": "FAIL",
+    "results": "fresh-authority-results.json",
+    "log": "logs/fresh-authority.log"
+  },
+  "retry_count": 0,
+  "overall": "FAIL"
+}
