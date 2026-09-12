@@ -6091,16 +6091,83 @@
       ],
       "ownership": "Read-only PR #2 reproducibility artifacts; no source/test edit, merge, deployment, main/other PR write, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T05:22:39.345Z",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260912T080236Z-pr2-metrology-replay",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c48_pr2_metrology",
       "started_at": "2026-09-12T08:04:25.734Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
-      "error": null,
+      "finished_at": "2026-09-12T08:17:08.730555Z",
+      "output": "# Cycle 48 PR #2 Metrology reproducibility review\n\n## Lifecycle and decision\n\n- Task: `phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer`\n- Runtime: `/root/c48_pr2_metrology`\n- Started: `2026-09-12T08:04:25.734Z`\n- Finished: `2026-09-12T08:17:08.730555Z`\n- Immutable PR #2: `620f0ae85f300702da2717efdfebe6fcfb7713f4`; tree `d82a495151da692f7f8b10ed0fac267bb60cf3f1`\n- Operations start commit: `396e0945e78f274107854ac55a1112109e225b22`\n- Decision: **`REJECT`**\n\nStrict acceptance is rejected despite green software replays. The exact source tree,\nboth Cycle 47 packages, all controls, variants, affected/full tests, bounded execution,\nand the development-only numerical result replay cleanly. The preserved implementation\npackage is not artifact-complete for metrology: the failed CLI package omits four files\ndeclared by its own artifact manifest, and the successful numerical run omits both its\nfull `evaluation.json` and durable learning-ledger record. Those missing bytes prevent\nauthentication of the original per-case result and continuity from its published ledger\nhead. A fresh recomputation cannot retroactively repair the historical package.\n\n## Authentication and replay\n\n- Connected GitHub evidence pins open draft PR #2 to `620f0ae85f300702da2717efdfebe6fcfb7713f4` on main `9a6265a503dcaf2e56298927355859e9e8aa6b9c`;\n  the Git data object binds the head to tree `d82a495151da692f7f8b10ed0fac267bb60cf3f1` and is unsigned.\n- Exact tree reconstruction: **87/87 blobs**, locally recomputed tree and commit IDs exact.\n- Implementation artifact commit `48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba`: **14/14 published blobs match**.\n- Accepted skeptic commit `262c4fbed1e3838bfb77ef993c08742c1bbd945a`: **6/6 published blobs match** and its own\n  five-entry content manifest matches local SHA-256 values.\n- Control matrix: **14/14 PASS in each of two fresh-process passes**.\n- Cycle 47 variant groups: **6/6 PASS in each pass**.\n- Exact-head affected suite: **84/84 PASS twice**; full suite: **130/130 PASS twice**.\n- Associated GitHub Actions run `34680842768`, job `103519078983`: success, **130/130**;\n  checkout log pins generated merge `4f4c1c82ddf2d70ffeec4557c5d8cb155ed84057`\n  as `620f0ae85f300702da2717efdfebe6fcfb7713f4` into `9a6265a503dcaf2e56298927355859e9e8aa6b9c`.\n- Initial failure remains genuine: report digest verifies and logs retain the direct-script\n  `ModuleNotFoundError`; however missing declared receipts make that package incomplete:\n  `compile.json, compile.log, improvement-tests.json, numerical-example.json`.\n\n## Development-only 1% accounting\n\n- Workload: public `y'=-k*y`, Euler-8 baseline, development-selected Euler-16/Heun-8;\n  8 development + 30 validation cases, 2 repetitions, **168** callback evaluations.\n- Metric: mean normalized absolute error. Baseline `0.0050788159733007616`;\n  Heun-8 `7.9065147033685618e-05`.\n- Relative reduction: `0.98443236623470332`\n  (98.443237%), above the configured 1% target.\n- Per-case validation: 30 wins, 0 regressions;\n  paired sign-test p=9.31322574615e-10.\n- Both replays are byte-identical at the evaluation-report level and remain\n  `development_candidate_only`; no production promotion or scientific certification.\n- Fresh ledger timestamps/heads differ as expected, while both chains validate and reject\n  reused validation and wrong expected heads. The data are public and therefore not a\n  protected/blinded holdout.\n\n## Dissent, unknowns, and falsifiers\n\n- Trust gap: historical failed CLI artifact completeness is 3/7 declared files; four are absent.\n- Trust gap: the successful package preserves only the numerical stdout summary, not the full\n  evaluation report or the ledger row whose head it prints. Original holdout/ledger continuity\n  is therefore unauthenticated.\n- Expected byte instability is confined to unittest timing text and new ledger timestamps/heads;\n  semantic conformance outputs and evaluation reports are stable.\n- No unsafe acceptance or ordinary valid-case false rejection was observed in executed controls.\n- Falsifiers: any package supplies the exact missing historical blobs from the stated immutable\n  commit; any exact-tree replay changes the metric/case outcome; any regression replaces the\n  champion; any invalid source, incomplete current batch, reused validation, wrong ledger head,\n  timeout, or descendant-hang case is accepted; or exact-head CI ceases to pass.\n\nThis is a bounded software/metrology reproducibility decision, not security, scientific,\nmodel, institutional, or production certification. No protected reference was modified.\n",
+      "output_sha256": "3339f79cc3f3f5b394bda20e13a30c3dcbd92fdbba248f36301885a46448fb45",
+      "provenance": {
+        "cycle_id": "20260912T080236Z",
+        "run_id": "20260912T080236Z-pr2-metrology-replay",
+        "started_at": "2026-09-12T08:04:25.734Z",
+        "finished_at": "2026-09-12T08:17:08.730555Z",
+        "execution_reference": "/root/c48_pr2_metrology",
+        "operations_start_commit": "396e0945e78f274107854ac55a1112109e225b22",
+        "operations_start_state_blob": "22569edc3a79892759904ea722a362d777e75f64",
+        "start_receipt_blob": "214be716685b867ea29302e303343685be0203c6",
+        "source_review_revision": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+        "code_revision": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+        "code_tree": "d82a495151da692f7f8b10ed0fac267bb60cf3f1",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "implementation_artifact_commit": "48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba",
+        "skeptic_artifact_commit": "262c4fbed1e3838bfb77ef993c08742c1bbd945a",
+        "artifact_commit": "613515bfffa12ed4cd37b253c47a0212d9ae6225",
+        "artifact_blobs": {
+          "terminal-report.md": "27593069a7cfd690a42f1ca5a84065131d97c410",
+          "replay-results.json": "51e4c27c194700800a676e471b50dd4995d6351a",
+          "replay.py": "11ea59d731887a79370ec5d9c37740dd58954848",
+          "artifact-manifest.json": "16708c711729910b76686e016f14707456fe8231"
+        },
+        "artifact_sha256": {
+          "terminal-report.md": "3339f79cc3f3f5b394bda20e13a30c3dcbd92fdbba248f36301885a46448fb45",
+          "replay-results.json": "96b09ff6582b67085cf6c83c9d208a486c8f36dacc81a249229be4dc6ba146cf",
+          "replay.py": "a5f77fda9910397e70814394336f43e1373abc7e509693fadd26356a17eff750",
+          "artifact-manifest.json": "1f44d33b3aa6c0f2ed00e2b471104ce4b18955b0fd3db1c4fcc9876d7b1f968d"
+        },
+        "exact_head_ci_run_id": "34680842768",
+        "exact_head_ci_job_id": "103519078983",
+        "results": {
+          "exact_tree_blobs": "87/87",
+          "published_controls_double_replay": "14/14 twice",
+          "cycle47_variants_double_replay": "6/6 twice",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "affected_tests": "84/84 twice",
+          "full_tests": "130/130 twice",
+          "development_workload_calls": 168,
+          "development_relative_error_reduction_percent": "98.4432366",
+          "development_wins": 30,
+          "development_regressions": 0,
+          "historical_package_complete": false,
+          "decision": "REJECT"
+        },
+        "contradictions": [
+          {
+            "id": "CON-WB-C48-001",
+            "finding": "Preserved failed CLI package contains only 3 of 7 artifacts declared by its own manifest; compile.json, compile.log, improvement-tests.json and numerical-example.json are missing."
+          },
+          {
+            "id": "CON-WB-C48-002",
+            "finding": "Preserved successful numerical package omits the full evaluation.json and durable ledger row, so original per-case and ledger continuity cannot be authenticated."
+          }
+        ],
+        "dissent": [
+          "Fresh deterministic development replay is stable but cannot retroactively authenticate omitted historical evidence.",
+          "The 98.4432366% relative error reduction is measured only on the public development fixture and is not scientific or institutional capability evidence."
+        ],
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/613515bfffa12ed4cd37b253c47a0212d9ae6225/research/operations/cycles/20260912T080236Z-cycle48-artifacts/pr2_metrology/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/620f0ae85f300702da2717efdfebe6fcfb7713f4",
+          "https://github.com/dev091/Project-Om/actions/runs/34680842768"
+        ]
+      },
+      "error": {
+        "code": "EVIDENCE_PACKAGE_INCOMPLETE",
+        "message": "Historical failed CLI and successful numerical evidence packages are incomplete; original per-case results and learning-ledger continuity cannot be authenticated."
+      },
       "historical_failed_dependencies": [
         "phase1-workbench-remediation-review-1/ai_for_science::skeptic_red_team"
       ],
@@ -6435,8 +6502,43 @@
         ]
       },
       "error": null
+    },
+    {
+      "task_id": "phase1-workbench-remediation-3/ai_for_science::computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "question": "Implement a bounded PR #2 evidence-package recovery from exact head 620f0ae85f300702da2717efdfebe6fcfb7713f4: every failed/successful workbench run must durably retain the complete manifest-declared artifact set, full evaluation report and corresponding append-only ledger row with immutable source/run identity.",
+      "desired_outcomes": [
+        "Complete fail-closed workbench evidence packages for both failed and successful runs",
+        "Authenticated per-case evaluation and learning-ledger continuity without retroactive relabeling"
+      ],
+      "acceptance_criteria": [
+        "Preserve the Cycle 48 Metrology rejection and reproduce CON-WB-C48-001/002 before editing.",
+        "Make package creation atomic or fail closed: every declared required artifact must be present, hashed and verified for failed and successful runs.",
+        "Persist the full evaluation.json and exact append-only ledger row/head used by each numerical decision; bind run, candidate, workload and authority revisions.",
+        "Add regressions for omitted failed-run artifacts, omitted evaluation, missing/mismatched ledger row and report/manifest rewrites.",
+        "Retain prior controls, 1% relative-error semantics, protected-reference separation, per-case veto, failed candidates and champion; public fixture remains development-only.",
+        "Run affected/full tests and exact-head CI; publish only a non-forced reviewable PR #2 candidate."
+      ],
+      "dependencies": [
+        "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer"
+      ],
+      "ownership": "Source/tests only on PR #2 branch feat/measured-self-improvement-20260911; no PR #1/PR #3/main/operations writes, merge, deployment, external contact, paid API, credentials/billing/permissions or physical action.",
+      "queued_at": "2026-09-12T08:17:08.731Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null,
+      "recovery_for": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer"
     }
   ],
-  "updated_at": "2026-09-12T08:04:25.734Z",
-  "manifest_revision": 25
+  "updated_at": "2026-09-12T08:18:00.000Z",
+  "manifest_revision": 26
 }
