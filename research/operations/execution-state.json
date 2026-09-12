@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T170539Z",
-  "manifest_revision": 71,
+  "manifest_revision": 72,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9263,16 +9263,16 @@
       "dependencies": [
         "phase1-brahma-water-contract-4-review/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T16:43:53Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T170539Z-pr15-remediation",
       "execution_reference": "/root/c59_pr15_remediation",
       "started_at": "2026-09-12T17:05:39Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T17:33:23Z",
+      "output": "PR #17 FAILED-PRESERVED at exact head 987cd76e55fdbae16c134f8979c9ebef8e9c1640, tree d07b971f943e8ac5e920def90fea1cb43c9e7837. Final B02 origin-binding fix made the draft a four-commit chain whose immediate parent af34d8eb3e3e0438f2786686f19f8d35ddb8d98a is not rejected PR #15 head e840dd2bdaf1ecbea5373d3c0aace12e16cbb015. Current focused gate 0/12 with 12 explicit ancestry errors. Earlier green 895b468 evidence is superseded and not accepted.",
+      "output_sha256": "2aadbaec09ff57b14f0e887e3bf1bbb78e3465990d15184d7d16e63d015f31e4",
+      "error": "Current PR #17 exact head violates the required direct-child ancestry contract; current focused gate 0/12.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T170539Z",
@@ -9284,7 +9284,33 @@
         "rejected_review_decision_blob": "622d4e411f375f70c08fcc722991add981e57912",
         "operations_parent": "a086fc5af87c8a8d4bf894b6507221676968d1f3",
         "operations_state_blob": "e6b201f60c8a797f033a95d771b3c6a321d1263f",
-        "started_at": "2026-09-12T17:05:39Z"
+        "started_at": "2026-09-12T17:05:39Z",
+        "artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592",
+        "artifact_prefix": "research/operations/cycles/20260912T170539Z-cycle59-artifacts/pr15_b01_b04_remediation",
+        "artifact_manifest_blob": "b1a704e1b467caecad6266335fba7f23dff08f59",
+        "artifact_manifest_sha256": "9edc00d444094124f0e750bd1a3316c6c01c7222c2bb2692c76285f62be8bbb8",
+        "artifact_terminal_blob": "9bc92e41a55fd614d697c112009cabb46ce1b6fe",
+        "artifact_terminal_sha256": "2aadbaec09ff57b14f0e887e3bf1bbb78e3465990d15184d7d16e63d015f31e4",
+        "artifact_decision_blob": "779832050545dc0af77a346ce6cae490848675b1",
+        "candidate_pr": 17,
+        "candidate_revision": "987cd76e55fdbae16c134f8979c9ebef8e9c1640",
+        "candidate_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "candidate_parent": "af34d8eb9c5a69c4a977519b3ce4ba05444c0d33",
+        "candidate_commits": 4,
+        "candidate_changed_files": 3,
+        "candidate_state": "open_draft_unmerged",
+        "superseded_green_revision": "895b468ab7247f10d7e891a9a15a7235a528ea74",
+        "tests": {
+          "current_focused": "0/12; 12 ancestry errors",
+          "superseded_focused": "12/12",
+          "superseded_affected": "46/46",
+          "superseded_full": "232/232",
+          "superseded_startup": "3/3",
+          "superseded_water": "byte-identical",
+          "ci": "NOT_TRIGGERED"
+        },
+        "finished_at": "2026-09-12T17:33:23Z",
+        "disposition": "FAILED_PRESERVED"
       }
     },
     {
@@ -9307,16 +9333,16 @@
       "dependencies": [
         "phase1-water-source-package-7/chemistry_molecular::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T17:04:04Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T170539Z-pr16-safety-review",
       "execution_reference": "/root/c59_pr16_safety_review",
       "started_at": "2026-09-12T17:05:39Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T17:10:00Z",
+      "output": "Independent PR #16 review produced no terminal disposition: initial specialist turn and the single permitted benign conformance recovery were both runtime-policy-filtered. Partial exact-head preparation and prior-artifact authentication are retained only as incomplete evidence; Safety is not cleared.",
+      "output_sha256": "67b4397cd2f6eb68901612f6e252855f8819dc747c2fdf062af12897f8e13bc7",
+      "error": "Runtime policy filter blocked the initial task and its single recovery before a terminal independent disposition.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T170539Z",
@@ -9328,7 +9354,17 @@
         "authority_blob": "60591a21cd6615051a7bae5dde12ebaf225d1f01",
         "operations_parent": "a086fc5af87c8a8d4bf894b6507221676968d1f3",
         "operations_state_blob": "e6b201f60c8a797f033a95d771b3c6a321d1263f",
-        "started_at": "2026-09-12T17:05:39Z"
+        "started_at": "2026-09-12T17:05:39Z",
+        "artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592",
+        "artifact_prefix": "research/operations/cycles/20260912T170539Z-cycle59-artifacts/pr16_safety_review",
+        "artifact_manifest_blob": "97b0976d41636f56ecc36798fa23168dbf3ca278",
+        "artifact_manifest_sha256": "450bd15c55777ef0e7d2e0f12e3f55c2361dba3ec7532b3aa9bab5dca838ad7d",
+        "artifact_terminal_blob": "df2cafc98397727c2eae4db0b2d6c6d88775a885",
+        "artifact_terminal_sha256": "67b4397cd2f6eb68901612f6e252855f8819dc747c2fdf062af12897f8e13bc7",
+        "artifact_decision_blob": "d6a0669298912494cd0a8759947aab7cf2647b0c",
+        "finished_at": "2026-09-12T17:10:00Z",
+        "disposition": "NO_DISPOSITION_FAILED",
+        "attempts": 2
       }
     },
     {
@@ -9347,7 +9383,7 @@
       ],
       "ownership": "Read-only exact PR16 reproducibility artifacts at distinct path; no writes outside task evidence.",
       "dependencies": [
-        "phase1-water-source-package-7-review/safety_ethics_governance::skeptic_red_team"
+        "phase1-water-source-package-7-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
       "status": "queued",
       "queued_at": "2026-09-12T17:04:04Z",
@@ -9366,7 +9402,122 @@
         "target_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
         "target_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5"
       }
+    },
+    {
+      "task_id": "phase1-water-source-package-7-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Retry the exact frozen PR16 independent Safety conformance review in a later cycle after the Cycle59 runtime-policy failure; no conclusions may be inherited from incomplete partial evidence.",
+      "desired_outcomes": [
+        "Terminal independent exact-head Safety disposition",
+        "Zero unsafe accepts and false rejects"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR16 code, authority and Cycle58 predecessor REJECT.",
+        "Replay prior matrices and new distinct conformance cases.",
+        "Run focused, affected, full and water equality; partial Cycle59 outputs cannot establish PASS."
+      ],
+      "ownership": "Read-only exact PR16 review artifacts at a new distinct path; no code/branch/main/operations/deployment/external/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-water-source-package-7/chemistry_molecular::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T17:34:05Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T170539Z",
+        "target_pr": 16,
+        "target_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
+        "target_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+        "authority_revision": "a330a5ff4526ceb59882a1f64a4c442b16bcc912",
+        "prior_failed_task": "phase1-water-source-package-7-review/safety_ethics_governance::skeptic_red_team",
+        "prior_artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-6/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Produce a separately versioned PR17 ancestry recovery using one Git-data tree/commit rooted directly at rejected PR15 head while retaining B01-B04 origin and dependency closure.",
+      "desired_outcomes": [
+        "One direct-child recovery commit with deterministic complete tree",
+        "Exact-head tests and semantic matrices pass without reusing superseded evidence"
+      ],
+      "acceptance_criteria": [
+        "Preserve PR17 failure and never force-push it.",
+        "Create a new branch/PR with exactly one commit whose parent is e840dd2bdaf1ecbea5373d3c0aace12e16cbb015.",
+        "Retain B01-B04 fixes including actual authority origin authentication and complete dependency binding.",
+        "Run exact-head focused, affected, full, startup, water and attack replays."
+      ],
+      "ownership": "New ancestry-recovery branch/draft PR/tests/proposed authority only; no PR17/prior/main/operations/deployment/external/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-5/ai_for_science::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T17:34:05Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T170539Z",
+        "basis_pr": 17,
+        "basis_revision": "987cd76e55fdbae16c134f8979c9ebef8e9c1640",
+        "basis_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "required_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "failed_artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-6-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "BLOCKED: independently review the exact ancestry-recovery candidate only after it is published with immutable authority.",
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition"
+      ],
+      "acceptance_criteria": [
+        "Do not start before recovery candidate and authority are published.",
+        "Authenticate exact code/authority/failure evidence.",
+        "Replay all prior blockers and add fresh cases; zero unsafe accepts/false rejects."
+      ],
+      "ownership": "Read-only future candidate review artifacts at distinct path.",
+      "dependencies": [
+        "phase1-brahma-water-contract-6/ai_for_science::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T17:34:05Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T170539Z",
+        "basis_failed_pr": 17,
+        "basis_failed_revision": "987cd76e55fdbae16c134f8979c9ebef8e9c1640"
+      }
     }
   ],
-  "updated_at": "2026-09-12T17:05:39Z"
+  "updated_at": "2026-09-12T17:34:05Z"
 }
