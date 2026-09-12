@@ -17,7 +17,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "7ed090e40f0c3afd0246f72adfc92556e2c6ba39"
+_AUTHORIZED_BASIS_REVISION = "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -102,7 +102,9 @@ def _reject_url_rewrites(root: Path) -> None:
         raise ValueError("Git URL rewrite configuration is forbidden in every scope")
 
 
-def _require_regular_repository_file(root: Path, path: str, head: str) -> tuple[str, bytes]:
+def _require_regular_repository_file(
+    root: Path, path: str, head: str
+) -> tuple[str, str, bytes]:
     """Bind one descriptor-read file to the authenticated Git mode, blob and bytes."""
 
     record = _git(root, "ls-tree", head, "--", path).decode().rstrip("\n")
@@ -201,7 +203,7 @@ def _require_regular_repository_file(root: Path, path: str, head: str) -> tuple[
     committed = _git(root, "show", f"{head}:{path}")
     if working != committed:
         raise ValueError("working repository file differs from exact repository HEAD")
-    return blob, committed
+    return fields[0], blob, committed
 
 
 def _require_keys(value: dict[str, object], expected: set[str], name: str) -> None:
@@ -264,14 +266,15 @@ class EvidencePackageReceipt:
         "repository", "canonical_repository_origin", "repository_root",
         "operations_authority_commit", "operations_authority_tree",
         "operations_authority_ref", "operations_authority_path",
-        "operations_authority_blob", "operations_authority_sha256",
+        "operations_authority_mode", "operations_authority_blob",
+        "operations_authority_sha256",
         "authorized_basis_revision", "authorized_target_revision",
-        "authorized_target_tree", "authorized_target_pull_request",
+        "authorized_target_tree", "local_authority_pull_request_claim",
         "authority_repository_root",
         "manifest_path", "manifest_revision",
         "manifest_blob", "manifest_sha256", "package_id", "package_path",
         "package_blob", "package_sha256", "source_revision", "code_revision",
-        "code_blobs", "claim_ids", "source_ids", "assumption_ids",
+        "code_blobs", "trusted_path_bindings", "claim_ids", "source_ids", "assumption_ids",
         "contradiction_ids", "pna_benchmark_id", "pna_source_binding_ids",
         "derived_evidence_state", "source_body_limit", "authentication_state",
         "receipt_sha256",
@@ -329,14 +332,11 @@ def _load_operations_authority(
     if ancestry.returncode or authority_head == _OPERATIONS_TRUST_ANCHOR:
         raise ValueError("operations authority is not a descendant of the immutable rejection anchor")
 
-    target_head = _git(target_root, "rev-parse", "HEAD").decode().strip()
-    target_tree = _git(target_root, "rev-parse", "HEAD^{tree}").decode().strip()
-    target_parent = _git(target_root, "rev-parse", "HEAD^").decode().strip()
     authority_parent = _git(authority_root, "rev-parse", "HEAD^").decode().strip()
     if authority_parent != _OPERATIONS_TRUST_ANCHOR:
         raise ValueError("operations authority must be issued directly from the rejection anchor")
     authority_path = _AUTHORITY_PATH
-    authority_blob, authority_bytes = _require_regular_repository_file(
+    authority_mode, authority_blob, authority_bytes = _require_regular_repository_file(
         authority_root, authority_path, authority_head
     )
     authority = _load_json(authority_bytes, "operations authority")
@@ -360,36 +360,33 @@ def _load_operations_authority(
     target = authority["target"]
     assert isinstance(target, dict)
     pull_request = target.get("pull_request")
-    if (
-        target.get("revision") != target_head
-        or target.get("tree") != target_tree
-        or target.get("parent") != _AUTHORIZED_BASIS_REVISION
-        or not isinstance(pull_request, int) or isinstance(pull_request, bool)
-        or pull_request <= 18
-    ):
-        raise ValueError("operations authority does not select the exact candidate identity")
+    if not isinstance(pull_request, int) or isinstance(pull_request, bool) or pull_request <= 0:
+        raise ValueError("operations authority PR claim must be a positive integer")
+    for name in ("revision", "parent"):
+        if not isinstance(target.get(name), str) or not _REVISION.fullmatch(target[name]):
+            raise ValueError("operations authority target claim contains an invalid revision")
+    if not isinstance(target.get("tree"), str) or not _REVISION.fullmatch(target["tree"]):
+        raise ValueError("operations authority target claim contains an invalid tree")
     trusted = target.get("trusted_path_blobs")
-    if not isinstance(trusted, dict) or set(trusted) != _TRUSTED_CURRENT_PATHS:
-        raise ValueError("operations authority must bind every trusted candidate path")
-    actual_trusted = {
-        path: _git(target_root, "rev-parse", f"{target_head}:{path}").decode().strip()
-        for path in sorted(_TRUSTED_CURRENT_PATHS)
-    }
-    if trusted != actual_trusted:
-        raise ValueError("operations authority candidate path/blob map mismatch")
-    if target_parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("candidate is not a direct filesystem-hardening child of rejected PR #22")
+    if not isinstance(trusted, dict):
+        raise ValueError("operations authority target claim path map must be an object")
+    for path, blob in trusted.items():
+        _safe_path(path, "operations authority claimed path")
+        if not isinstance(blob, str) or not _REVISION.fullmatch(blob):
+            raise ValueError("operations authority target claim contains an invalid blob")
     return {
         "payload": authority,
         "revision": authority_head,
         "tree": authority_tree,
         "ref": _OPERATIONS_AUTHORITY_REF,
         "path": authority_path,
+        "mode": authority_mode,
         "blob": authority_blob,
         "sha256": sha256(authority_bytes).hexdigest(),
         "repository_root": str(authority_root),
-        "target_tree": target_tree,
-        "target_pull_request": pull_request,
+        # Audit-only historical claim. It is deliberately excluded from the
+        # local comparison tuple and can never authenticate a remote PR.
+        "target_pull_request_claim": pull_request,
     }
 
 
@@ -406,7 +403,7 @@ def load_evidence_package(
     head = _git(root, "rev-parse", "HEAD").decode().strip()
     if not _REVISION.fullmatch(head):
         raise ValueError("repository HEAD must be an exact commit SHA")
-    manifest_blob, manifest_bytes = _require_regular_repository_file(
+    manifest_mode, manifest_blob, manifest_bytes = _require_regular_repository_file(
         root, _MANIFEST_PATH, head
     )
     manifest = _load_json(manifest_bytes, "evidence manifest")
@@ -419,13 +416,13 @@ def load_evidence_package(
         raise ValueError("manifest must bind the exact current repository revision")
     parent = _git(root, "rev-parse", f"{head}^").decode().strip()
     if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct filesystem-hardening child of rejected PR #22")
+        raise ValueError("repository HEAD is not a direct remote-binding child of rejected PR #23")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
         "operations_authority_ref": _OPERATIONS_AUTHORITY_REF,
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
-        "candidate_policy": "DIRECT_CHILD_AUTHORITY_SELECTS_EXACT_CURRENT_REVISION",
+        "candidate_policy": "LOCAL_CONSISTENCY_ONLY_REMOTE_IDENTITY_EXCLUDED",
     }
     if manifest.get("authority") != expected_authority or canonical_origin != _CANONICAL_ORIGIN:
         raise ValueError("manifest lacks the fixed operations-backed repository authority")
@@ -436,7 +433,9 @@ def load_evidence_package(
         raise ValueError("package_blob must be an exact Git blob ID")
     if not isinstance(package_sha, str) or not _DIGEST.fullmatch(package_sha):
         raise ValueError("package_sha256 must be a nonzero digest")
-    actual_blob, package_bytes = _require_regular_repository_file(root, package_path, head)
+    package_mode, actual_blob, package_bytes = _require_regular_repository_file(
+        root, package_path, head
+    )
     if actual_blob != package_blob or sha256(package_bytes).hexdigest() != package_sha:
         raise ValueError("package revision/path/blob/bytes mismatch")
     package = _load_json(package_bytes, "evidence package")
@@ -454,10 +453,18 @@ def load_evidence_package(
         path = _safe_path(raw_path, "code path")
         if not isinstance(expected_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_blob):
             raise ValueError("code blob identity must be exact")
-        actual, _committed = _require_regular_repository_file(root, path, head)
+        mode, actual, _committed = _require_regular_repository_file(root, path, head)
         if actual != expected_blob:
             raise ValueError("contract code revision/path/blob/bytes mismatch")
         checked_code.append((path, expected_blob))
+
+    trusted_bindings = {
+        _MANIFEST_PATH: (manifest_mode, manifest_blob),
+        package_path: (package_mode, package_blob),
+    }
+    for path, blob in checked_code:
+        mode = _git(root, "ls-tree", head, "--", path).decode().split(None, 1)[0]
+        trusted_bindings[path] = (mode, blob)
 
     package_id = _identifier(package.get("package_id"), "PKG", "package_id")
     if package_id != manifest.get("package_id"):
@@ -502,18 +509,24 @@ def load_evidence_package(
         "operations_authority_tree": operations_authority["tree"],
         "operations_authority_ref": operations_authority["ref"],
         "operations_authority_path": operations_authority["path"],
+        "operations_authority_mode": operations_authority["mode"],
         "operations_authority_blob": operations_authority["blob"],
         "operations_authority_sha256": operations_authority["sha256"],
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
         "authorized_target_revision": head,
-        "authorized_target_tree": operations_authority["target_tree"],
-        "authorized_target_pull_request": operations_authority["target_pull_request"],
+        "authorized_target_tree": _git(root, "rev-parse", "HEAD^{tree}").decode().strip(),
+        "local_authority_pull_request_claim": operations_authority["target_pull_request_claim"],
         "authority_repository_root": operations_authority["repository_root"],
         "manifest_path": _MANIFEST_PATH, "manifest_revision": head,
         "manifest_blob": manifest_blob, "manifest_sha256": sha256(manifest_bytes).hexdigest(),
         "package_id": package_id, "package_path": package_path, "package_blob": package_blob,
         "package_sha256": package_sha, "source_revision": head, "code_revision": head,
-        "code_blobs": tuple(checked_code), "claim_ids": claims, "source_ids": sources,
+        "code_blobs": tuple(checked_code),
+        "trusted_path_bindings": tuple(
+            (path, mode, blob)
+            for path, (mode, blob) in sorted(trusted_bindings.items())
+        ),
+        "claim_ids": claims, "source_ids": sources,
         "assumption_ids": assumptions, "contradiction_ids": contradictions,
         "pna_benchmark_id": pna["benchmark_id"],
         "pna_source_binding_ids": tuple(pna["source_binding_ids"]),
@@ -522,6 +535,23 @@ def load_evidence_package(
         "authentication_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
     }
     return _issue(values)
+
+
+def local_comparison_tuple(receipt: EvidencePackageReceipt) -> dict[str, object]:
+    """Return local facts for a trusted controller; never assert remote auth."""
+
+    verify_evidence_receipt(receipt)
+    return {
+        "authentication_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+        "repository": receipt.repository,
+        "revision": receipt.authorized_target_revision,
+        "tree": receipt.authorized_target_tree,
+        "parent": receipt.authorized_basis_revision,
+        "trusted_paths": {
+            path: {"mode": mode, "blob": blob}
+            for path, mode, blob in receipt.trusted_path_bindings
+        },
+    }
 
 
 def verify_evidence_receipt(receipt: EvidencePackageReceipt) -> None:
