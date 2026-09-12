@@ -1,0 +1,128 @@
+{
+  "schema_version": "project-om-water-source-trust-authority-v1",
+  "authority_id": "AUTH:WATER:SAFE-SOURCE:v2.1",
+  "repository": "dev091/Project-Om",
+  "authority_scope": "Repository-backed identity and bounded transcription conformance only; not scientific truth or physical capability.",
+  "rejected_predecessor": {
+    "revision": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",
+    "tree": "6214e67b48d2185fcc73f37437b5b35a047f15df",
+    "disposition": "REJECT",
+    "review_commit": "67c77464a2e27dc01ae4ab8e9a28ca0d2bc2f3a5",
+    "review_terminal_blob": "57ca4b2e49c2ebfa4e1578e121d7c0ba26cbdc18"
+  },
+  "basis_revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "basis_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+  "source_body_revision": "d6658da16b3c8dd38a15fbb4591fc5464f40170c",
+  "package_path": "research/evidence/water/v2/source-package.json",
+  "package_sha256": "0adbfe35893490cf6cbf2ca9eed7d7fb4ae5de55fea1eefb07aafe0035d3a5ee",
+  "package_blob_sha1": "1e6f19c7d77d204178e05d76e725ae7349edaf54",
+  "required_explicit_nonclaims": [
+    "No reaction process, conversion, yield, kinetics, equipment, solver result, energy budget, or physical execution is established.",
+    "No arbitrary matter creation or institutional or scientific capability is certified.",
+    "Retrieval authentication is not scientific validation or independent corroboration."
+  ],
+  "sources": {
+    "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912": {
+      "authority_family": "NIST",
+      "canonical_host": "webbook.nist.gov",
+      "canonical_path": "/cgi/cbook.cgi",
+      "canonical_query": "ID=C7732185&Mask=2",
+      "identity_key": "NIST-SRD69|CAS-7732-18-5|MASK-2|HTML",
+      "source_kind": "evaluated_reference_database",
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "media_type": "text/html; charset=UTF-8",
+      "body_magic": "<!DOCTYPE html>",
+      "repository_path": "research/evidence/water/v2/bodies/nist-water-condensed-20260912.html",
+      "repository_blob_sha1": "df4f84a479f4caa225c9c4c155563f7b48b9e3a3",
+      "response_sha256": "a66bd89c3e2984c466e18da882b50c09020b6d53c87c08179515fa9a00d8b0e3",
+      "response_bytes": 29449
+    },
+    "SRC:WATER:NIST-WEBBOOK:H2:20260912": {
+      "authority_family": "NIST",
+      "canonical_host": "webbook.nist.gov",
+      "canonical_path": "/cgi/cbook.cgi",
+      "canonical_query": "ID=C1333740",
+      "identity_key": "NIST-SRD69|CAS-1333-74-0|BASE-HTML",
+      "source_kind": "evaluated_reference_database",
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "media_type": "text/html; charset=UTF-8",
+      "body_magic": "<!DOCTYPE html>",
+      "repository_path": "research/evidence/water/v2/bodies/nist-hydrogen-20260912.html",
+      "repository_blob_sha1": "7e863f75e9885acd1375d04d4cd02b7d661b3ee0",
+      "response_sha256": "55b0e1814e3516869d87ee0cb8b2d6dd2052771d252325fe0631cf3360bd7d60",
+      "response_bytes": 19614
+    },
+    "SRC:WATER:NIST-WEBBOOK:O2:20260912": {
+      "authority_family": "NIST",
+      "canonical_host": "webbook.nist.gov",
+      "canonical_path": "/cgi/cbook.cgi",
+      "canonical_query": "ID=C7782447",
+      "identity_key": "NIST-SRD69|CAS-7782-44-7|BASE-HTML",
+      "source_kind": "evaluated_reference_database",
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "media_type": "text/html; charset=UTF-8",
+      "body_magic": "<!DOCTYPE html>",
+      "repository_path": "research/evidence/water/v2/bodies/nist-oxygen-20260912.html",
+      "repository_blob_sha1": "0671b9185c31be82c11f566498b9fe1ca6f79700",
+      "response_sha256": "e560d808cbdf9ae551ac159008f2c542791111bfa22ccad58b47b4523b7990cb",
+      "response_bytes": 18387
+    },
+    "SRC:WATER:NIST-JRES:ROSSINI-1931:20260912": {
+      "authority_family": "NIST",
+      "canonical_host": "nvlpubs.nist.gov",
+      "canonical_path": "/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+      "canonical_query": "",
+      "identity_key": "NIST-JRES|VOLUME-6|RP259|ROSSINI-1931|PDF",
+      "source_kind": "primary_experimental_report",
+      "evidence_grade": "A_PRIMARY_EXPERIMENTAL_REPORT_WITH_HISTORICAL_UNITS",
+      "media_type": "application/pdf",
+      "body_magic": "%PDF-",
+      "repository_path": "research/evidence/water/v2/bodies/rossini-1931-heat-of-formation-water.pdf",
+      "repository_blob_sha1": "cdd8d6247bed044e95c6d952e5f5bb833c2321ee",
+      "response_sha256": "ce0eeb90fd07f24ebbf9e0c0ceffb78408781e6f6c31bf8cd7849d68e1c6f864",
+      "response_bytes": 3168524
+    }
+  },
+  "claim_contract": {
+    "CLM:WATER:NIST-EVALUATED:H2O-LIQUID:v2": {
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "support_ids": ["SUP:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912"],
+      "assumption_ids": ["ASM:WATER:REFERENCE-STATE:v2", "ASM:WATER:ISOTOPE-STATE:v2"],
+      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
+      "quantities": [{"name": "standard_formation_enthalpy_liquid", "value": "-285.830", "standard_uncertainty": "0.040", "unit": "kJ/mol"}, {"name": "molecular_weight", "value": "18.0153", "unit": "g/mol"}]
+    },
+    "CLM:WATER:NIST-EVALUATED:H2:v2": {
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "support_ids": ["SUP:WATER:NIST-WEBBOOK:H2:20260912"],
+      "assumption_ids": ["ASM:WATER:ISOTOPE-STATE:v2"],
+      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
+      "quantities": [{"name": "hydrogen_molecular_weight", "value": "2.01588", "unit": "g/mol"}]
+    },
+    "CLM:WATER:NIST-EVALUATED:O2:v2": {
+      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
+      "support_ids": ["SUP:WATER:NIST-WEBBOOK:O2:20260912"],
+      "assumption_ids": ["ASM:WATER:ISOTOPE-STATE:v2"],
+      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
+      "quantities": [{"name": "oxygen_molecular_weight", "value": "31.9988", "unit": "g/mol"}]
+    },
+    "CLM:WATER:ROSSINI-1931:SIGN-PHASE-SCALE:v2": {
+      "evidence_grade": "A_PRIMARY_EXPERIMENTAL_REPORT_WITH_HISTORICAL_UNITS",
+      "support_ids": ["SUP:WATER:NIST-JRES:ROSSINI-1931:20260912"],
+      "assumption_ids": ["ASM:WATER:PRIMARY-CALORIMETRY-SCOPE:v2"],
+      "contradiction_ids": ["CTR:WATER:PRIMARY-NOT-EXACT-MODERN:v2", "CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
+      "quantities": [{"name": "reported_heat_liberated_scale", "value": "285.890", "unit": "kJ/mol"}, {"name": "reported_temperature", "value": "25", "unit": "degC"}, {"name": "reported_pressure", "value": "1", "unit": "atm"}, {"name": "experiment_count", "value": "18", "unit": "count"}]
+    }
+  },
+  "support_scopes": {
+    "SUP:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912": "evaluated value, formula, and conventional molecular weight only",
+    "SUP:WATER:NIST-WEBBOOK:H2:20260912": "formula and conventional molecular weight only",
+    "SUP:WATER:NIST-WEBBOOK:O2:20260912": "formula and conventional molecular weight only",
+    "SUP:WATER:NIST-JRES:ROSSINI-1931:20260912": "exothermic sign, liquid phase, and approximate historical scale only; never the exact modern evaluated value"
+  },
+  "historical_bindings": {
+    "SRC:WATER:HIST:NIST-WEBBOOK:H2O-LIQUID:20260910": "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912",
+    "SRC:WATER:HIST:NIST-WEBBOOK:H2:20260910": "SRC:WATER:NIST-WEBBOOK:H2:20260912",
+    "SRC:WATER:HIST:NIST-WEBBOOK:O2:20260910": "SRC:WATER:NIST-WEBBOOK:O2:20260912",
+    "SRC:WATER:HIST:NIST-JRES:ROSSINI-1931:20260910": "SRC:WATER:NIST-JRES:ROSSINI-1931:20260912"
+  }
+}
