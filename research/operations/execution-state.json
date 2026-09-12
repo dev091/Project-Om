@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T180017Z",
-  "manifest_revision": 74,
+  "manifest_revision": 75,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9385,15 +9385,15 @@
       "dependencies": [
         "phase1-water-source-package-7-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T17:04:04Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T180017Z-pr16-metrology-replay",
       "execution_reference": "/root/c60_pr16_metrology_replay",
-      "started_at": "2026-09-12T18:15:10Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "started_at": "2026-09-12T18:19:07Z",
+      "finished_at": "2026-09-12T18:25:06Z",
+      "output": "PR #16 exact-head bounded software reproducibility PASS. Authority, Safety result and 28/28 Safety artifacts authenticated. Two clean exact-tree surrogate replays each passed conformance 93/93, focused 51/51, affected 100/100 and full 271/271 with zero unsafe accepts/false rejects. Water 2/2 raw byte-identical (7424 bytes, SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6). Comparison 15/15 semantically identical; timing and temporary fixture IDs explain raw log differences.",
+      "output_sha256": "d5355a6edcfef8234ef7cc4ba3c26bd23388388387f9b5153e886d2995cad5fe",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -9408,7 +9408,39 @@
         "safety_decision_blob": "6506083d10d94c45be3fc76ce1d0f18daffa98f1",
         "operations_parent": "81d2f3de5d76deea71075b74462dd29dd7bfb51e",
         "operations_state_blob": "f6de0b95771d3b34339f5805a0c6fb7b968966ef",
-        "started_at": "2026-09-12T18:15:10Z"
+        "started_at": "2026-09-12T18:19:07Z",
+        "dispatched_at": "2026-09-12T18:15:10Z",
+        "finished_at": "2026-09-12T18:25:06Z",
+        "artifact_commit": "3589b70bd616375f8d3209408dfa7023258a91e7",
+        "artifact_prefix": "research/operations/cycles/20260912T180017Z-cycle60-artifacts/pr16_metrology_replay",
+        "artifact_manifest_blob": "b2c9afdb79241aaba3cdfc746fa288b221e66e41",
+        "artifact_manifest_sha256": "0b62f699906f38291455d5716fcd2288386fc5ed2601b1cadafcbf4641a4648b",
+        "artifact_terminal_blob": "4d22e579eaf58d06227a881576ca6a4b42522c15",
+        "artifact_terminal_sha256": "d5355a6edcfef8234ef7cc4ba3c26bd23388388387f9b5153e886d2995cad5fe",
+        "artifact_decision_blob": "5262becf1bc933b9b0007426922c090bff87be25",
+        "disposition": "PASS",
+        "safety_artifacts_verified": "28/28",
+        "replays": {
+          "run1": {
+            "conformance": "93/93",
+            "focused": "51/51",
+            "affected": "100/100",
+            "full": "271/271",
+            "water": "byte-identical"
+          },
+          "run2": {
+            "conformance": "93/93",
+            "focused": "51/51",
+            "affected": "100/100",
+            "full": "271/271",
+            "water": "byte-identical"
+          },
+          "comparison": "15/15 semantically identical; 4/15 raw identical; expected timing/temporary fixture ID differences"
+        },
+        "limitations": [
+          "Private Git transport unavailable; GitHub-authenticated exact remote tree/blobs executed through clean local surrogate commits.",
+          "Four historical 2026-09-10 source bodies remain unavailable/unverified."
+        ]
       }
     },
     {
@@ -9587,7 +9619,46 @@
         "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81",
         "implementation_artifact_commit": "8f022067952d0db3768d0cad39d506209f80e41b"
       }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-6-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "BLOCKED: independently double-replay exact PR18 only after exact-head Safety accepts.",
+      "desired_outcomes": [
+        "Independent exact-head reproducibility disposition"
+      ],
+      "acceptance_criteria": [
+        "Do not start before PR18 Safety PASS.",
+        "Authenticate exact PR18 code, immutable authority and Safety evidence.",
+        "Double-replay exact tests/matrices/water and preserve source/transport limitations."
+      ],
+      "ownership": "Read-only exact future PR18 reproducibility artifacts at distinct path; no writes outside task evidence.",
+      "dependencies": [
+        "phase1-brahma-water-contract-6-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T18:25:06Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T180017Z",
+        "target_pr": 18,
+        "target_revision": "c60e3c73caf693f6698973698999481d97a4a042",
+        "target_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "target_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "authority_revision": "8f022067952d0db3768d0cad39d506209f80e41b",
+        "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81"
+      }
     }
   ],
-  "updated_at": "2026-09-12T18:15:10Z"
+  "updated_at": "2026-09-12T18:25:06Z"
 }
