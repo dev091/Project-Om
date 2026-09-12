@@ -5,10 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import Enum
+from hashlib import sha256
+import json
 import re
 
-from .evidence_adapter import EvidencePackageReceipt
-from .provenance import build_provenance_fingerprint
+from .evidence_adapter import EvidencePackageReceipt, verify_evidence_receipt
 from .resources import (
     QuantityKind, QuantityLabel, QuantityStatus, ResourceLedger, ResourceQuantity,
     SystemBoundary,
@@ -103,6 +104,7 @@ class SafeWaterNode:
     assumption_ids: tuple[str, ...]
     contradiction_ids: tuple[str, ...]
     adapter_receipt_sha256: str
+    authority_receipt: EvidencePackageReceipt | None = field(default=None, repr=False)
     evidence_state: EvidenceState = field(init=False)
 
     def __post_init__(self) -> None:
@@ -129,8 +131,32 @@ class SafeWaterNode:
                 _stable(value, prefix, name)
         if not _DIGEST.fullmatch(self.adapter_receipt_sha256):
             raise ValueError("adapter receipt must be a nonzero SHA-256 digest")
+        if not isinstance(self.authority_receipt, EvidencePackageReceipt):
+            raise ValueError("node requires a repository-authenticated evidence receipt")
+        verify_evidence_receipt(self.authority_receipt)
+        if self.adapter_receipt_sha256 != self.authority_receipt.receipt_sha256:
+            raise ValueError("node receipt digest mismatch")
+        expected_links = (
+            self.authority_receipt.claim_ids, self.authority_receipt.source_ids,
+            self.authority_receipt.assumption_ids, self.authority_receipt.contradiction_ids,
+        )
+        if (tuple(self.claim_ids), tuple(self.source_ids), tuple(self.assumption_ids),
+                tuple(self.contradiction_ids)) != expected_links:
+            raise ValueError("node links are not authenticated by the evidence receipt")
         if applicability is Applicability.NOT_APPLICABLE and self.name == "UNRESOLVED":
             raise ValueError("NOT_APPLICABLE is distinct from UNKNOWN/UNRESOLVED")
+        allowed = {
+            ScaleLevel.PRODUCT: Applicability.APPLICABLE,
+            ScaleLevel.SYSTEM: Applicability.NOT_APPLICABLE,
+            ScaleLevel.COMPONENT: Applicability.NOT_APPLICABLE,
+            ScaleLevel.MATERIAL: Applicability.APPLICABLE,
+            ScaleLevel.MOLECULAR: Applicability.APPLICABLE,
+            ScaleLevel.ELEMENTAL: Applicability.APPLICABLE,
+            ScaleLevel.ATOMIC: Applicability.APPLICABLE,
+            ScaleLevel.QUANTUM_PHYSICAL_MODEL: Applicability.UNKNOWN,
+        }
+        if applicability is not allowed[level]:
+            raise ValueError("node applicability exceeds the authenticated safe-water package")
         state = EvidenceState.FRONTIER if applicability is Applicability.APPLICABLE else EvidenceState.SPECULATIVE
         object.__setattr__(self, "evidence_state", state)
 
@@ -151,14 +177,22 @@ class SafeWaterPathway:
         _stable(self.pathway_id, "PATH", "pathway_id")
         if not isinstance(self.evidence_receipt, EvidencePackageReceipt):
             raise TypeError("pathway requires a validator-issued evidence receipt")
+        verify_evidence_receipt(self.evidence_receipt)
         if not isinstance(self.resource_ledger, ResourceLedger):
             raise TypeError("pathway requires a typed resource ledger")
         self.resource_ledger.__post_init__()
         if self.resource_ledger.evidence_receipt_sha256 != self.evidence_receipt.receipt_sha256:
             raise ValueError("pathway resource and evidence receipts disagree")
-        if not self.required_inputs or not self.blockers:
-            raise ValueError("pathway must retain required inputs and blockers")
-        if self.physical_execution:
+        if not isinstance(self.required_inputs, tuple) or self.required_inputs != ("1 mol H2", "0.5 mol O2"):
+            raise ValueError("pathway required_inputs must retain exact one-mole stoichiometry")
+        required_blockers = {"external source bodies unverified", "isotope/sample state unresolved",
+                             "minimum electricity/upstream resources unknown", "solver absent",
+                             "Vishnu rejected; Mahesh digital-only"}
+        if not isinstance(self.blockers, tuple) or set(self.blockers) != required_blockers:
+            raise ValueError("pathway blockers must preserve all bounded unknowns")
+        if not self.name.strip() or not self.description.strip():
+            raise ValueError("pathway name and description must be nonblank")
+        if not isinstance(self.physical_execution, bool) or self.physical_execution:
             raise ValueError("safe-water pathway is analytical/digital only")
         object.__setattr__(self, "evidence_state", self.evidence_receipt.derived_evidence_state)
 
@@ -180,6 +214,7 @@ class SafeWaterBlueprint:
     def __post_init__(self) -> None:
         if not isinstance(self.evidence_receipt, EvidencePackageReceipt):
             raise TypeError("blueprint requires a validator-issued evidence receipt")
+        verify_evidence_receipt(self.evidence_receipt)
         if len(self.decomposition_graph) != 8 or tuple(n.level for n in self.decomposition_graph) != tuple(ScaleLevel):
             raise ValueError("blueprint requires all eight typed scale nodes in order")
         if self.decomposition_graph[0].parent_id is not None:
@@ -187,18 +222,32 @@ class SafeWaterBlueprint:
         for parent, child in zip(self.decomposition_graph, self.decomposition_graph[1:]):
             if child.parent_id != parent.node_id:
                 raise ValueError("each scale node must link to its preceding parent")
+        if any(node.authority_receipt is not self.evidence_receipt for node in self.decomposition_graph):
+            raise ValueError("every node must share the exact authenticated evidence receipt")
         if not self.pathways or any(p.evidence_receipt is not self.evidence_receipt for p in self.pathways):
             raise ValueError("blueprint pathways must bind the same immutable evidence receipt")
-        if self.resource_ledger is not self.pathways[0].resource_ledger:
-            raise ValueError("blueprint and pathway must share the exact resource ledger")
-        if not self.missing_knowledge:
+        if any(path.resource_ledger is not self.resource_ledger for path in self.pathways):
+            raise ValueError("all pathways and blueprint must share the exact resource ledger")
+        if any(tuple(q.authorized_source_ids) != self.evidence_receipt.source_ids
+                   for q in self.resource_ledger.quantities):
+            raise ValueError("resource ledger source identities differ from the evidence receipt")
+        required_missing = {"immutable external source bodies", "sample isotope composition",
+                            "minimum electricity and upstream resources", "validated solver",
+                            "independent Vishnu and Mahesh receipts"}
+        if not isinstance(self.missing_knowledge, tuple) or set(self.missing_knowledge) != required_missing:
             raise ValueError("unresolved source/isotope/energy/solver knowledge must remain explicit")
         if not _DIGEST.fullmatch(self.provenance_fingerprint):
             raise ValueError("provenance fingerprint must be a nonzero SHA-256 digest")
         if self.vishnu_status != "REJECTED" or self.mahesh_status != "DIGITAL_ONLY":
             raise ValueError("Cycle 51 cannot clear Vishnu or Mahesh")
-        if self.physical_execution:
+        if not isinstance(self.physical_execution, bool) or self.physical_execution:
             raise ValueError("blueprint cannot authorize physical execution")
+        expected_fingerprint = _blueprint_fingerprint(
+            self.request, self.decomposition_graph, self.pathways,
+            self.resource_ledger, self.evidence_receipt,
+        )
+        if self.provenance_fingerprint != expected_fingerprint:
+            raise ValueError("blueprint provenance fingerprint does not match canonical content")
         object.__setattr__(self, "evidence_state", self.evidence_receipt.derived_evidence_state)
 
 
@@ -219,7 +268,7 @@ def _graph(receipt: EvidencePackageReceipt) -> tuple[SafeWaterNode, ...]:
         node = SafeWaterNode(
             f"NODE:WAT:{level.value.upper()}:v1", level, name, applicability, parent,
             receipt.claim_ids, receipt.source_ids, receipt.assumption_ids,
-            receipt.contradiction_ids, receipt.receipt_sha256,
+            receipt.contradiction_ids, receipt.receipt_sha256, receipt,
         )
         nodes.append(node)
         parent = node.node_id
@@ -237,7 +286,8 @@ def _resources(receipt: EvidencePackageReceipt) -> ResourceLedger:
     common = dict(boundary_id=boundary.boundary_id,
                   uncertainty="preserved explicitly; no new measurement",
                   falsifier="reject on unit, boundary, arithmetic, source, or receipt mismatch",
-                  evidence_receipt_sha256=digest)
+                  evidence_receipt_sha256=digest,
+                  authorized_source_ids=receipt.source_ids)
     quantities = (
         ResourceQuantity("QTY:WAT:H2_INPUT:v1", QuantityKind.FEEDSTOCK_H2, QuantityStatus.KNOWN, Decimal("1"), "mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
         ResourceQuantity("QTY:WAT:O2_INPUT:v1", QuantityKind.FEEDSTOCK_O2, QuantityStatus.KNOWN, Decimal("0.5"), "mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
@@ -247,8 +297,8 @@ def _resources(receipt: EvidencePackageReceipt) -> ResourceLedger:
         ResourceQuantity("QTY:WAT:DELTA_H:v1", QuantityKind.REACTION_ENTHALPY, QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
         ResourceQuantity("QTY:WAT:HEAT_SURROUNDINGS:v1", QuantityKind.HEAT_TO_SURROUNDINGS, QuantityStatus.KNOWN, Decimal("285.830"), "kJ per 1 mol reaction extent", label=QuantityLabel.MODEL_OUTPUT, **common),
         ResourceQuantity("QTY:WAT:SOURCE_UNCERTAINTY:v1", QuantityKind.SOURCE_UNCERTAINTY, QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
-        ResourceQuantity("QTY:WAT:MIN_ELECTRICITY:v1", QuantityKind.MINIMUM_ELECTRICITY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", evidence_receipt_sha256=digest),
-        ResourceQuantity("QTY:WAT:UPSTREAM_ENERGY:v1", QuantityKind.UPSTREAM_ENERGY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", evidence_receipt_sha256=digest),
+        ResourceQuantity("QTY:WAT:MIN_ELECTRICITY:v1", QuantityKind.MINIMUM_ELECTRICITY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", authorized_source_ids=receipt.source_ids, evidence_receipt_sha256=digest),
+        ResourceQuantity("QTY:WAT:UPSTREAM_ENERGY:v1", QuantityKind.UPSTREAM_ENERGY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", authorized_source_ids=receipt.source_ids, evidence_receipt_sha256=digest),
     )
     return ResourceLedger("LEDGER:WAT:RESOURCE:v1", boundary, quantities, digest)
 
@@ -263,6 +313,9 @@ class SafeWaterBrahmaEngine:
         request.__post_init__()
         if not isinstance(receipt, EvidencePackageReceipt):
             raise TypeError("safe-water blueprint requires a validator-issued evidence receipt")
+        verify_evidence_receipt(receipt)
+        if self.code_revision != receipt.code_revision:
+            raise ValueError("engine code revision differs from repository-authenticated receipt")
         ledger = _resources(receipt)
         pathway = SafeWaterPathway(
             "PATH:WAT:EXISTING_FEEDSTOCK:v1", "digital analytical endpoint",
@@ -272,15 +325,40 @@ class SafeWaterBrahmaEngine:
              "minimum electricity/upstream resources unknown", "solver absent",
              "Vishnu rejected; Mahesh digital-only"),
         )
-        generic = request.as_generic()
-        fingerprint = build_provenance_fingerprint(
-            generic, code_revision=self.code_revision,
-            inputs={"request_id": request.request_id, "evidence_receipt": receipt.receipt_sha256,
-                    "resource_ledger": ledger.ledger_id},
-        )
+        graph = _graph(receipt)
+        pathways = (pathway,)
+        fingerprint = _blueprint_fingerprint(request, graph, pathways, ledger, receipt)
         return SafeWaterBlueprint(
-            request, _graph(receipt), (pathway,), ledger, receipt,
+            request, graph, pathways, ledger, receipt,
             ("immutable external source bodies", "sample isotope composition",
              "minimum electricity and upstream resources", "validated solver",
              "independent Vishnu and Mahesh receipts"), fingerprint,
         )
+
+
+def _blueprint_fingerprint(request, graph, pathways, ledger, receipt) -> str:
+    payload = {
+        "request": {"request_id": request.request_id, "intent": request.intent,
+                    "target_name": request.target_name, "formula": request.formula,
+                    "phase": request.phase, "amount_mol": str(request.amount_mol),
+                    "temperature_k": str(request.temperature_k),
+                    "pressure_bar": str(request.pressure_bar), "feedstocks": request.feedstocks,
+                    "isotope_status": request.isotope_status, "physical_execution": request.physical_execution},
+        "graph": [{"node_id": n.node_id, "level": n.level.value, "name": n.name,
+                   "applicability": n.applicability.value, "parent_id": n.parent_id,
+                   "claim_ids": n.claim_ids, "source_ids": n.source_ids,
+                   "assumption_ids": n.assumption_ids, "contradiction_ids": n.contradiction_ids,
+                   "adapter_receipt_sha256": n.adapter_receipt_sha256} for n in graph],
+        "pathways": [{"pathway_id": p.pathway_id, "name": p.name,
+                      "description": p.description, "required_inputs": p.required_inputs,
+                      "blockers": p.blockers, "physical_execution": p.physical_execution,
+                      "ledger_id": p.resource_ledger.ledger_id} for p in pathways],
+        "ledger": {"ledger_id": ledger.ledger_id, "boundary_id": ledger.boundary.boundary_id,
+                   "quantities": [{"quantity_id": q.quantity_id, "kind": q.kind.value,
+                                   "status": q.status.value, "value": None if q.value is None else str(q.value),
+                                   "unit": q.unit, "label": q.label.value, "source_ids": q.source_ids,
+                                   "receipt": q.evidence_receipt_sha256} for q in ledger.quantities]},
+        "authority": {"revision": receipt.manifest_revision, "manifest_blob": receipt.manifest_blob,
+                      "package_blob": receipt.package_blob, "receipt": receipt.receipt_sha256},
+    }
+    return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

@@ -1,133 +1,190 @@
-"""Repository/PNA receipt adapter for evidence-derived Brahma states."""
+"""Repository-authenticated evidence packages for the bounded Brahma contract."""
 
 from __future__ import annotations
 
 from hashlib import sha256
 import json
+from pathlib import Path, PurePosixPath
 import re
+import subprocess
 
-from .pna import PNAValidationReport, ReceiptStatus
-from .schemas import EvidenceState, _linked_ids, _identifier
+from .schemas import EvidenceState, _identifier, _linked_ids
+
+_DIGEST = re.compile(r"(?!0{64})[0-9a-f]{64}")
+_REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
+_MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
+_SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 
 
-_HEX_40 = re.compile(r"(?!0{40})[0-9a-f]{40}")
-_HEX_64 = re.compile(r"(?!0{64})[0-9a-f]{64}")
+def _canonical(payload: object) -> bytes:
+    return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+
+
+def _git(root: Path, *args: str) -> bytes:
+    result = subprocess.run(("git", "-C", str(root), *args), stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, timeout=5, check=False)
+    if result.returncode:
+        raise ValueError("repository authority could not authenticate the Git object")
+    return result.stdout
+
+
+def _safe_path(value: object, name: str) -> str:
+    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
+        raise ValueError(f"{name} must be a safe repository-relative path")
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"{name} must be a safe repository-relative path")
+    return str(path)
+
+
+def _load_json(raw: bytes, name: str) -> dict[str, object]:
+    try:
+        value = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{name} must be canonical JSON") from exc
+    if not isinstance(value, dict) or _canonical(value) != raw:
+        raise ValueError(f"{name} must be canonical JSON with one trailing newline")
+    return value
 
 
 class EvidencePackageReceipt:
-    """Immutable receipt whose constructor is reserved to the validator."""
+    """Opaque facts that are re-authenticated at every consequential use."""
 
     __slots__ = (
-        "package_id",
-        "package_sha256",
-        "source_revision",
-        "claim_ids",
-        "source_ids",
-        "assumption_ids",
-        "contradiction_ids",
-        "pna_benchmark_id",
-        "pna_source_binding_ids",
-        "derived_evidence_state",
-        "receipt_sha256",
-        "source_body_limit",
-        "_sealed",
+        "repository", "repository_root", "manifest_path", "manifest_revision",
+        "manifest_blob", "manifest_sha256", "package_id", "package_path",
+        "package_blob", "package_sha256", "source_revision", "code_revision",
+        "code_blobs", "claim_ids", "source_ids", "assumption_ids",
+        "contradiction_ids", "pna_benchmark_id", "pna_source_binding_ids",
+        "derived_evidence_state", "source_body_limit", "receipt_sha256",
     )
 
     def __new__(cls, *args: object, **kwargs: object) -> "EvidencePackageReceipt":
-        raise TypeError("EvidencePackageReceipt is validator-issued and cannot be constructed directly")
+        raise TypeError("EvidencePackageReceipt is repository-loader issued")
 
     def __setattr__(self, name: str, value: object) -> None:
         raise AttributeError("EvidencePackageReceipt is immutable")
 
-    @classmethod
-    def _issue(cls, **values: object) -> "EvidencePackageReceipt":
-        receipt = object.__new__(cls)
-        for name, value in values.items():
-            object.__setattr__(receipt, name, value)
-        object.__setattr__(receipt, "_sealed", True)
-        return receipt
 
-    def __repr__(self) -> str:
-        return (
-            "EvidencePackageReceipt("
-            f"package_id={self.package_id!r}, receipt_sha256={self.receipt_sha256!r}, "
-            f"derived_evidence_state={self.derived_evidence_state!r})"
-        )
+def _receipt_payload(receipt: EvidencePackageReceipt) -> dict[str, object]:
+    return {name: getattr(receipt, name) for name in EvidencePackageReceipt.__slots__
+            if name not in {"repository_root", "receipt_sha256"}}
 
 
-def validate_evidence_package(
-    *,
-    package_id: str,
-    package_bytes: bytes,
-    package_sha256: str,
-    source_revision: str,
-    pna_report: PNAValidationReport,
-    claim_ids: tuple[str, ...],
-    source_ids: tuple[str, ...],
-    assumption_ids: tuple[str, ...],
-    contradiction_ids: tuple[str, ...],
-    source_body_limit: str = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED",
-) -> EvidencePackageReceipt:
-    """Authenticate package bytes and bind an already validator-issued PNA report.
+def _issue(values: dict[str, object]) -> EvidencePackageReceipt:
+    receipt = object.__new__(EvidencePackageReceipt)
+    for name, value in values.items():
+        object.__setattr__(receipt, name, value)
+    digest = sha256(_canonical(_receipt_payload(receipt))).hexdigest()
+    object.__setattr__(receipt, "receipt_sha256", digest)
+    return receipt
 
-    This adapter does not upgrade the PNA report.  In particular, unresolved
-    isotope identity and unevaluated nuclide balance remain explicit, and the
-    current contract can derive at most ``FRONTIER``.
-    """
 
-    package_id = _identifier(package_id, "PKG", "package_id")
-    if not isinstance(package_bytes, bytes) or not package_bytes:
-        raise ValueError("evidence package bytes must be nonempty immutable input")
-    if not _HEX_64.fullmatch(package_sha256):
-        raise ValueError("package_sha256 must be a nonzero SHA-256 digest")
-    if sha256(package_bytes).hexdigest() != package_sha256:
-        raise ValueError("evidence package bytes do not match package_sha256")
-    if not _HEX_40.fullmatch(source_revision):
-        raise ValueError("source_revision must be a nonzero exact Git commit SHA")
-    if not isinstance(pna_report, PNAValidationReport):
-        raise TypeError("pna_report must be validator-issued")
-    required = (
-        pna_report.element_balance,
-        pna_report.charge_balance,
-        pna_report.process_boundary,
-        pna_report.provenance_binding,
-    )
-    if any(item.status is not ReceiptStatus.PASS for item in required):
-        raise ValueError("PNA element, charge, process and provenance receipts must PASS")
-    if (
-        pna_report.isotope_identity.status is not ReceiptStatus.UNRESOLVED
-        or pna_report.nuclide_balance.status is not ReceiptStatus.NOT_EVALUATED
-        or pna_report.physical_execution
-        or pna_report.derived_evidence_state is not EvidenceState.FRONTIER
-    ):
-        raise ValueError("PNA report exceeds or conflicts with the digital-only evidence boundary")
-    claims = _linked_ids(claim_ids, "CLM", "claim_ids")
-    sources = _linked_ids(source_ids, "SRC", "source_ids")
-    assumptions = _linked_ids(assumption_ids, "ASM", "assumption_ids")
-    contradictions = _linked_ids(contradiction_ids, "CTR", "contradiction_ids")
+def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt:
+    """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
+
+    root = Path(repository_root).resolve()
+    manifest_bytes = (root / _MANIFEST_PATH).read_bytes()
+    head = _git(root, "rev-parse", "HEAD").decode().strip()
+    if not _REVISION.fullmatch(head):
+        raise ValueError("repository HEAD must be an exact commit SHA")
+    if _git(root, "show", f"{head}:{_MANIFEST_PATH}") != manifest_bytes:
+        raise ValueError("working manifest differs from exact repository HEAD")
+    manifest_blob = _git(root, "rev-parse", f"{head}:{_MANIFEST_PATH}").decode().strip()
+    manifest = _load_json(manifest_bytes, "evidence manifest")
+    if manifest.get("schema_version") != "project-om.brahma-evidence-manifest.v2":
+        raise ValueError("unsupported evidence manifest schema")
+    if manifest.get("repository") != "dev091/Project-Om":
+        raise ValueError("evidence manifest repository identity mismatch")
+    if manifest.get("revision_policy") != "EXACT_CURRENT_HEAD":
+        raise ValueError("manifest must bind the exact current repository revision")
+
+    package_path = _safe_path(manifest.get("package_path"), "package_path")
+    package_blob, package_sha = manifest.get("package_blob"), manifest.get("package_sha256")
+    if not isinstance(package_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", package_blob):
+        raise ValueError("package_blob must be an exact Git blob ID")
+    if not isinstance(package_sha, str) or not _DIGEST.fullmatch(package_sha):
+        raise ValueError("package_sha256 must be a nonzero digest")
+    package_bytes = _git(root, "show", f"{head}:{package_path}")
+    actual_blob = _git(root, "rev-parse", f"{head}:{package_path}").decode().strip()
+    if actual_blob != package_blob or sha256(package_bytes).hexdigest() != package_sha:
+        raise ValueError("package revision/path/blob/bytes mismatch")
+    if (root / package_path).read_bytes() != package_bytes:
+        raise ValueError("working package differs from exact repository HEAD")
+    package = _load_json(package_bytes, "evidence package")
+
+    code_blobs = manifest.get("code_blobs")
+    if not isinstance(code_blobs, dict) or not code_blobs:
+        raise ValueError("manifest must bind contract code blobs")
+    checked_code: list[tuple[str, str]] = []
+    for raw_path, expected_blob in sorted(code_blobs.items()):
+        path = _safe_path(raw_path, "code path")
+        if not isinstance(expected_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_blob):
+            raise ValueError("code blob identity must be exact")
+        actual = _git(root, "rev-parse", f"{head}:{path}").decode().strip()
+        committed = _git(root, "show", f"{head}:{path}")
+        if actual != expected_blob or (root / path).read_bytes() != committed:
+            raise ValueError("contract code revision/path/blob/bytes mismatch")
+        checked_code.append((path, expected_blob))
+
+    package_id = _identifier(package.get("package_id"), "PKG", "package_id")
+    if package_id != manifest.get("package_id"):
+        raise ValueError("package identity differs from manifest")
+    records = package.get("records")
+    if not isinstance(records, dict):
+        raise ValueError("package records must be explicit")
+    claims = _linked_ids(tuple(records.get("claim_ids", ())), "CLM", "claim_ids")
+    sources = _linked_ids(tuple(records.get("source_ids", ())), "SRC", "source_ids")
+    assumptions = _linked_ids(tuple(records.get("assumption_ids", ())), "ASM", "assumption_ids")
+    contradictions = _linked_ids(tuple(records.get("contradiction_ids", ())), "CTR", "contradiction_ids")
     if not all((claims, sources, assumptions, contradictions)):
-        raise ValueError("evidence package must link claims, sources, assumptions, and contradictions")
-    if not set(pna_report.source_binding_ids).issubset(sources):
-        raise ValueError("evidence package omits a PNA-authenticated source identity")
-    if source_body_limit != "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED":
-        raise ValueError("missing external source-body evidence must remain explicitly unverified")
-    payload = {
-        "package_id": package_id,
-        "package_sha256": package_sha256,
-        "source_revision": source_revision,
-        "claim_ids": claims,
-        "source_ids": sources,
-        "assumption_ids": assumptions,
-        "contradiction_ids": contradictions,
-        "pna_benchmark_id": pna_report.benchmark_id,
-        "pna_source_binding_ids": pna_report.source_binding_ids,
-        "derived_evidence_state": EvidenceState.FRONTIER.value,
-        "source_body_limit": source_body_limit,
+        raise ValueError("package must contain all four typed record sets")
+    expected_ids = {"claim_ids": list(claims), "source_ids": list(sources),
+                    "assumption_ids": list(assumptions),
+                    "contradiction_ids": list(contradictions)}
+    if manifest.get("record_identities") != expected_ids:
+        raise ValueError("manifest and package record identities disagree")
+    if package.get("source_body_limit") != _SOURCE_BODY_LIMIT:
+        raise ValueError("missing external source bodies must remain explicitly unverified")
+    pna = package.get("pna")
+    expected_pna = {"benchmark_id": "BENCH:PNA:WATER:v1",
+                    "derived_evidence_state": "FRONTIER", "isotope_identity": "UNRESOLVED",
+                    "nuclide_balance": "NOT_EVALUATED", "physical_execution": False,
+                    "source_binding_ids": list(sources[:2])}
+    if pna != expected_pna:
+        raise ValueError("repository package PNA boundary is missing or promoted")
+
+    values: dict[str, object] = {
+        "repository": "dev091/Project-Om", "repository_root": str(root),
+        "manifest_path": _MANIFEST_PATH, "manifest_revision": head,
+        "manifest_blob": manifest_blob, "manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        "package_id": package_id, "package_path": package_path, "package_blob": package_blob,
+        "package_sha256": package_sha, "source_revision": head, "code_revision": head,
+        "code_blobs": tuple(checked_code), "claim_ids": claims, "source_ids": sources,
+        "assumption_ids": assumptions, "contradiction_ids": contradictions,
+        "pna_benchmark_id": pna["benchmark_id"],
+        "pna_source_binding_ids": tuple(pna["source_binding_ids"]),
+        "derived_evidence_state": EvidenceState.FRONTIER,
+        "source_body_limit": _SOURCE_BODY_LIMIT,
     }
-    receipt_sha = sha256(
-        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    ).hexdigest()
-    issued = dict(payload)
-    issued["derived_evidence_state"] = EvidenceState.FRONTIER
-    issued["receipt_sha256"] = receipt_sha
-    return EvidencePackageReceipt._issue(**issued)
+    return _issue(values)
+
+
+def verify_evidence_receipt(receipt: EvidencePackageReceipt) -> None:
+    """Re-authenticate the full receipt against unchanged repository authority."""
+
+    if not isinstance(receipt, EvidencePackageReceipt):
+        raise TypeError("evidence receipt must be repository-loader issued")
+    if receipt.derived_evidence_state is not EvidenceState.FRONTIER:
+        raise ValueError("evidence receipt state was mutated or promoted")
+    if sha256(_canonical(_receipt_payload(receipt))).hexdigest() != receipt.receipt_sha256:
+        raise ValueError("evidence receipt integrity mismatch")
+    current = load_evidence_package(receipt.repository_root)
+    if current.receipt_sha256 != receipt.receipt_sha256:
+        raise ValueError("evidence receipt is stale, rebound, or unauthenticated")
+
+
+def validate_evidence_package(**_: object) -> EvidencePackageReceipt:
+    """Reject the removed caller-bytes/caller-PNA authority path."""
+
+    raise ValueError("caller-supplied package bytes or PNA reports cannot authenticate evidence")
