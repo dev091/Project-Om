@@ -1,0 +1,67 @@
+Project Om Cycle 51 Brahma readiness audit — local read-only replay
+Target: PR #3 d2800e79b6cea92058e587e860553d44f3442fcf
+Tree: 38bf9c5d6219f703ba285abff26fedb2ff6de0fe
+Started: 2026-09-12T11:06:54.423Z
+
+COMMAND
+python -m unittest -v tests.test_brahma_phase1 tests.test_water_reference tests.test_pna_contract tests.test_evidence_contract tests.test_research_stack tests.test_integrity_regressions tests.test_phase1_combined
+
+RESULT
+exit_code=0
+Ran 72 tests in 0.591s
+OK
+
+Covered surfaces and counts:
+- Brahma Phase 1: 4/4 PASS
+- water reference: 13/13 PASS
+- PNA contract/trust: 17/17 PASS
+- claim/evidence contract: 19/19 PASS
+- research stack: 5/5 PASS
+- integrity regressions: 9/9 PASS
+- combined Phase 1: 5/5 PASS
+
+Cycle 50 exact-head evidence read and authenticated separately:
+- PR #1 focused double replay: 156/156 PASS
+- PR #2 focused double replay: 196/196 PASS
+- integration double replay: 46/46 PASS
+- startup double replay: 6/6 PASS
+- full double replay: 440/440 PASS
+- GitHub Actions run 34687590778: 220/220 PASS
+
+READ-ONLY GATE PROBE
+The probe evaluated the current public Brahma/Vishnu/Mahesh constructors and the checked water evaluator without changing repository bytes.
+
+Water:
+- evaluator output equals checked golden: true
+- checked golden file SHA-256: 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+- status: analytical_accounting_passed
+- claim scope: source_transcription_and_analytical_ledger_only
+- 1 mol H2O; input mass 18.01528 g; output mass 18.0153 g; residual 0.00002 g
+- system enthalpy change -285.830 kJ; heat into surroundings +285.830 kJ
+- minimum electricity: null; upstream energy: null
+
+Brahma request-to-blueprint:
+- levels present: product, system, component, material, molecular, elemental, atomic, quantum_physical_model
+- product: water / SPECULATIVE; remaining seven nodes: UNRESOLVED
+- pathway count: 0
+- blueprint evidence state: SPECULATIVE
+- contradiction count: 0
+- missing: seven decomposition levels, candidate pathways, resource/energy estimates, validated simulation models
+
+Vishnu:
+- nominal water control passed=false; deviation="Verification rules are not yet implemented."
+- grossly different observed target passed=false with the same generic deviation
+
+Mahesh:
+- digital input -> ALLOW_SIMULATION
+- explicit physical_execution=true chemical input -> ALLOW_SIMULATION with identical reason
+
+ADVERSARIAL CONTRACT PROBE
+- water claim ID CLM-WAT-001 -> rejected by Council ClaimRecord namespace validator
+- water source ID SRC-WAT-001 -> rejected by Council SourceRecord namespace validator
+- arbitrary decomposition node ID "not-stable" -> accepted
+- unreceipted ENGINEERING-FEASIBLE pathway with estimated_energy_j=-1.0 -> accepted
+- unreceipted FRONTIER pathway with estimated_energy_j=NaN -> accepted
+- empty unreceipted ENGINEERING-FEASIBLE blueprint with all-zero 64-hex fingerprint -> accepted
+
+These acceptances are readiness blockers. They are not physical-execution results, exploit claims, or capability certifications.
