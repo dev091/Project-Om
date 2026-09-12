@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "working_tree": "reconstructed exact PR2 tree plus authenticated PR1 blobs and retained PR3-only paths",
+  "commands": [
+    {"name": "compile", "command": "python -m compileall -q src tests", "exit_code": 0, "log": "compile.log"},
+    {"name": "pr1-focused", "command": "python -m unittest -v tests.test_pna_contract tests.test_water_reference tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations", "exit_code": 0, "log": "pr1-focused.log"},
+    {"name": "pr2-focused-initial", "command": "python -m unittest -v tests.test_repository_trust tests.test_self_improvement tests.test_workbench tests.test_improvement_integration", "exit_code": 1, "log": "pr2-focused.log"},
+    {"name": "pr2-focused-retry", "command": "python -m unittest -v tests.test_repository_trust tests.test_self_improvement tests.test_workbench tests.test_improvement_integration", "exit_code": 0, "log": "pr2-focused-retry.log"},
+    {"name": "integration-initial", "command": "python -m unittest -v tests.test_phase1_combined tests.test_parallel_executor tests.test_phase1_parallel_combined", "exit_code": 1, "log": "integration-focused.log"},
+    {"name": "integration-intermediate", "command": "python -m unittest -v tests.test_phase1_combined tests.test_parallel_executor tests.test_phase1_parallel_combined", "exit_code": 1, "log": "integration-focused-retry.log"},
+    {"name": "integration-final", "command": "python -m unittest -v tests.test_phase1_combined tests.test_parallel_executor tests.test_phase1_parallel_combined", "exit_code": 0, "log": "integration-focused-final.log"},
+    {"name": "startup", "command": "python -m unittest -v tests.test_council_startup", "exit_code": 0, "log": "startup.log"},
+    {"name": "water-replay", "command": "python -m src.simulation.water_reference --manifest benchmarks/water_reference.json", "exit_code": 0, "log": "water-replay.json"},
+    {"name": "full-suite", "command": "python -m unittest discover -s tests -p 'test_*.py' -v", "exit_code": 0, "log": "full-suite.log"}
+  ]
+}
