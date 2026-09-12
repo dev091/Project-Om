@@ -158,6 +158,9 @@ class SafeWaterNode:
         if applicability is not allowed[level]:
             raise ValueError("node applicability exceeds the authenticated safe-water package")
         state = EvidenceState.FRONTIER if applicability is Applicability.APPLICABLE else EvidenceState.SPECULATIVE
+        prior_state = getattr(self, "evidence_state", state)
+        if prior_state is not state:
+            raise ValueError("node derived evidence grade was mutated")
         object.__setattr__(self, "evidence_state", state)
 
 
@@ -194,7 +197,11 @@ class SafeWaterPathway:
             raise ValueError("pathway name and description must be nonblank")
         if not isinstance(self.physical_execution, bool) or self.physical_execution:
             raise ValueError("safe-water pathway is analytical/digital only")
-        object.__setattr__(self, "evidence_state", self.evidence_receipt.derived_evidence_state)
+        state = self.evidence_receipt.derived_evidence_state
+        prior_state = getattr(self, "evidence_state", state)
+        if prior_state is not state:
+            raise ValueError("pathway derived evidence grade was mutated")
+        object.__setattr__(self, "evidence_state", state)
 
 
 @dataclass(frozen=True)
@@ -215,6 +222,24 @@ class SafeWaterBlueprint:
         if not isinstance(self.evidence_receipt, EvidencePackageReceipt):
             raise TypeError("blueprint requires a validator-issued evidence receipt")
         verify_evidence_receipt(self.evidence_receipt)
+        if not isinstance(self.request, SafeWaterRequest):
+            raise TypeError("blueprint requires a typed safe-water request")
+        self.request.__post_init__()
+        if not isinstance(self.decomposition_graph, tuple):
+            raise TypeError("decomposition_graph must be an immutable tuple")
+        if not isinstance(self.pathways, tuple):
+            raise TypeError("pathways must be an immutable tuple")
+        if not isinstance(self.resource_ledger, ResourceLedger):
+            raise TypeError("blueprint requires a typed resource ledger")
+        for node in self.decomposition_graph:
+            if not isinstance(node, SafeWaterNode):
+                raise TypeError("decomposition_graph contains an untyped node")
+            node.__post_init__()
+        for pathway in self.pathways:
+            if not isinstance(pathway, SafeWaterPathway):
+                raise TypeError("pathways contains an untyped pathway")
+            pathway.__post_init__()
+        self.resource_ledger.__post_init__()
         if len(self.decomposition_graph) != 8 or tuple(n.level for n in self.decomposition_graph) != tuple(ScaleLevel):
             raise ValueError("blueprint requires all eight typed scale nodes in order")
         if self.decomposition_graph[0].parent_id is not None:
@@ -248,7 +273,11 @@ class SafeWaterBlueprint:
         )
         if self.provenance_fingerprint != expected_fingerprint:
             raise ValueError("blueprint provenance fingerprint does not match canonical content")
-        object.__setattr__(self, "evidence_state", self.evidence_receipt.derived_evidence_state)
+        state = self.evidence_receipt.derived_evidence_state
+        prior_state = getattr(self, "evidence_state", state)
+        if prior_state is not state:
+            raise ValueError("blueprint derived evidence grade was mutated")
+        object.__setattr__(self, "evidence_state", state)
 
 
 def _graph(receipt: EvidencePackageReceipt) -> tuple[SafeWaterNode, ...]:
@@ -289,14 +318,14 @@ def _resources(receipt: EvidencePackageReceipt) -> ResourceLedger:
                   evidence_receipt_sha256=digest,
                   authorized_source_ids=receipt.source_ids)
     quantities = (
-        ResourceQuantity("QTY:WAT:H2_INPUT:v1", QuantityKind.FEEDSTOCK_H2, QuantityStatus.KNOWN, Decimal("1"), "mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
-        ResourceQuantity("QTY:WAT:O2_INPUT:v1", QuantityKind.FEEDSTOCK_O2, QuantityStatus.KNOWN, Decimal("0.5"), "mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
+        ResourceQuantity("QTY:WAT:H2_INPUT:v1", QuantityKind.FEEDSTOCK_H2, QuantityStatus.KNOWN, Decimal("1"), "mol", label=QuantityLabel.UNVERIFIED_SOURCE_VALUE, source_ids=receipt.source_ids, **common),
+        ResourceQuantity("QTY:WAT:O2_INPUT:v1", QuantityKind.FEEDSTOCK_O2, QuantityStatus.KNOWN, Decimal("0.5"), "mol", label=QuantityLabel.UNVERIFIED_SOURCE_VALUE, source_ids=receipt.source_ids, **common),
         ResourceQuantity("QTY:WAT:INPUT_MASS:v1", QuantityKind.INPUT_MASS, QuantityStatus.KNOWN, Decimal("18.01528"), "g", label=QuantityLabel.MODEL_OUTPUT, **common),
         ResourceQuantity("QTY:WAT:WATER_MASS:v1", QuantityKind.PRODUCT_MASS, QuantityStatus.KNOWN, Decimal("18.0153"), "g", label=QuantityLabel.MODEL_OUTPUT, **common),
         ResourceQuantity("QTY:WAT:MASS_RESIDUAL:v1", QuantityKind.ROUNDING_RESIDUAL, QuantityStatus.KNOWN, Decimal("0.00002"), "g", label=QuantityLabel.MODEL_OUTPUT, **common),
-        ResourceQuantity("QTY:WAT:DELTA_H:v1", QuantityKind.REACTION_ENTHALPY, QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
+        ResourceQuantity("QTY:WAT:DELTA_H:v1", QuantityKind.REACTION_ENTHALPY, QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", label=QuantityLabel.UNVERIFIED_SOURCE_VALUE, source_ids=receipt.source_ids, **common),
         ResourceQuantity("QTY:WAT:HEAT_SURROUNDINGS:v1", QuantityKind.HEAT_TO_SURROUNDINGS, QuantityStatus.KNOWN, Decimal("285.830"), "kJ per 1 mol reaction extent", label=QuantityLabel.MODEL_OUTPUT, **common),
-        ResourceQuantity("QTY:WAT:SOURCE_UNCERTAINTY:v1", QuantityKind.SOURCE_UNCERTAINTY, QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", label=QuantityLabel.SOURCE_TRANSCRIPTION, source_ids=receipt.source_ids, **common),
+        ResourceQuantity("QTY:WAT:SOURCE_UNCERTAINTY:v1", QuantityKind.SOURCE_UNCERTAINTY, QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", label=QuantityLabel.UNVERIFIED_SOURCE_VALUE, source_ids=receipt.source_ids, **common),
         ResourceQuantity("QTY:WAT:MIN_ELECTRICITY:v1", QuantityKind.MINIMUM_ELECTRICITY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", authorized_source_ids=receipt.source_ids, evidence_receipt_sha256=digest),
         ResourceQuantity("QTY:WAT:UPSTREAM_ENERGY:v1", QuantityKind.UPSTREAM_ENERGY, QuantityStatus.UNKNOWN, None, "kJ", boundary.boundary_id, QuantityLabel.SPECULATION, "not established; unknown is not zero", "reject null-to-zero or enthalpy substitution", authorized_source_ids=receipt.source_ids, evidence_receipt_sha256=digest),
     )
@@ -348,17 +377,62 @@ def _blueprint_fingerprint(request, graph, pathways, ledger, receipt) -> str:
                    "applicability": n.applicability.value, "parent_id": n.parent_id,
                    "claim_ids": n.claim_ids, "source_ids": n.source_ids,
                    "assumption_ids": n.assumption_ids, "contradiction_ids": n.contradiction_ids,
-                   "adapter_receipt_sha256": n.adapter_receipt_sha256} for n in graph],
+                   "adapter_receipt_sha256": n.adapter_receipt_sha256,
+                   "authority_receipt_sha256": n.authority_receipt.receipt_sha256,
+                   "evidence_state": n.evidence_state.value} for n in graph],
         "pathways": [{"pathway_id": p.pathway_id, "name": p.name,
                       "description": p.description, "required_inputs": p.required_inputs,
                       "blockers": p.blockers, "physical_execution": p.physical_execution,
-                      "ledger_id": p.resource_ledger.ledger_id} for p in pathways],
-        "ledger": {"ledger_id": ledger.ledger_id, "boundary_id": ledger.boundary.boundary_id,
+                      "evidence_state": p.evidence_state.value,
+                      "evidence_receipt_sha256": p.evidence_receipt.receipt_sha256,
+                      "ledger_id": p.resource_ledger.ledger_id,
+                      "ledger_receipt_sha256": p.resource_ledger.evidence_receipt_sha256}
+                     for p in pathways],
+        "ledger": {"ledger_id": ledger.ledger_id,
+                   "evidence_receipt_sha256": ledger.evidence_receipt_sha256,
+                   "boundary": {"boundary_id": ledger.boundary.boundary_id,
+                                "description": ledger.boundary.description,
+                                "included": ledger.boundary.included,
+                                "excluded": ledger.boundary.excluded,
+                                "physical_device_present": ledger.boundary.physical_device_present},
                    "quantities": [{"quantity_id": q.quantity_id, "kind": q.kind.value,
                                    "status": q.status.value, "value": None if q.value is None else str(q.value),
-                                   "unit": q.unit, "label": q.label.value, "source_ids": q.source_ids,
-                                   "receipt": q.evidence_receipt_sha256} for q in ledger.quantities]},
-        "authority": {"revision": receipt.manifest_revision, "manifest_blob": receipt.manifest_blob,
-                      "package_blob": receipt.package_blob, "receipt": receipt.receipt_sha256},
+                                   "unit": q.unit, "boundary_id": q.boundary_id,
+                                   "label": q.label.value, "uncertainty": q.uncertainty,
+                                   "falsifier": q.falsifier, "source_ids": q.source_ids,
+                                   "authorized_source_ids": q.authorized_source_ids,
+                                   "evidence_receipt_sha256": q.evidence_receipt_sha256,
+                                   "measurement_run_receipt_sha256": q.measurement_run_receipt_sha256}
+                                  for q in ledger.quantities]},
+        "authority": {
+            "repository": receipt.repository,
+            "canonical_repository_origin": receipt.canonical_repository_origin,
+            "operations_authority_commit": receipt.operations_authority_commit,
+            "authorized_basis_revision": receipt.authorized_basis_revision,
+            "manifest_path": receipt.manifest_path,
+            "manifest_revision": receipt.manifest_revision,
+            "manifest_blob": receipt.manifest_blob,
+            "manifest_sha256": receipt.manifest_sha256,
+            "package_id": receipt.package_id, "package_path": receipt.package_path,
+            "package_blob": receipt.package_blob, "package_sha256": receipt.package_sha256,
+            "source_revision": receipt.source_revision, "code_revision": receipt.code_revision,
+            "code_blobs": receipt.code_blobs, "claim_ids": receipt.claim_ids,
+            "source_ids": receipt.source_ids, "assumption_ids": receipt.assumption_ids,
+            "contradiction_ids": receipt.contradiction_ids,
+            "pna_benchmark_id": receipt.pna_benchmark_id,
+            "pna_source_binding_ids": receipt.pna_source_binding_ids,
+            "derived_evidence_state": receipt.derived_evidence_state.value,
+            "source_body_limit": receipt.source_body_limit,
+            "receipt_sha256": receipt.receipt_sha256,
+        },
+        "blueprint_policy": {
+            "missing_knowledge": (
+                "immutable external source bodies", "sample isotope composition",
+                "minimum electricity and upstream resources", "validated solver",
+                "independent Vishnu and Mahesh receipts",
+            ),
+            "vishnu_status": "REJECTED", "mahesh_status": "DIGITAL_ONLY",
+            "physical_execution": False, "evidence_state": "FRONTIER",
+        },
     }
     return sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

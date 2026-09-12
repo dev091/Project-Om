@@ -29,6 +29,7 @@ class QuantityStatus(str, Enum):
 
 class QuantityLabel(str, Enum):
     SOURCE_TRANSCRIPTION = "SOURCE_TRANSCRIPTION"
+    UNVERIFIED_SOURCE_VALUE = "UNVERIFIED_SOURCE_VALUE"
     MODEL_OUTPUT = "MODEL_OUTPUT"
     MEASUREMENT = "MEASUREMENT"
     SPECULATION = "SPECULATION"
@@ -136,8 +137,10 @@ class ResourceQuantity:
                 self.measurement_run_receipt_sha256
             ):
                 raise ValueError("measurement label requires a measurement run receipt")
-        if label is QuantityLabel.SOURCE_TRANSCRIPTION and not source_ids:
-            raise ValueError("source transcription requires source_ids")
+        if label is QuantityLabel.SOURCE_TRANSCRIPTION:
+            raise ValueError("source transcription is unavailable without repository-authenticated source-body bytes")
+        if label is QuantityLabel.UNVERIFIED_SOURCE_VALUE and not source_ids:
+            raise ValueError("unverified source value requires explicit source IDs")
 
 
 @dataclass(frozen=True)
@@ -169,14 +172,14 @@ class ResourceLedger:
         if len(by_kind) != len(quantities) or set(by_kind) != set(QuantityKind):
             raise ValueError("safe-water ledger requires exactly one quantity of every closed kind")
         expected = {
-            QuantityKind.FEEDSTOCK_H2: (QuantityStatus.KNOWN, Decimal("1"), "mol", QuantityLabel.SOURCE_TRANSCRIPTION),
-            QuantityKind.FEEDSTOCK_O2: (QuantityStatus.KNOWN, Decimal("0.5"), "mol", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.FEEDSTOCK_H2: (QuantityStatus.KNOWN, Decimal("1"), "mol", QuantityLabel.UNVERIFIED_SOURCE_VALUE),
+            QuantityKind.FEEDSTOCK_O2: (QuantityStatus.KNOWN, Decimal("0.5"), "mol", QuantityLabel.UNVERIFIED_SOURCE_VALUE),
             QuantityKind.INPUT_MASS: (QuantityStatus.KNOWN, Decimal("18.01528"), "g", QuantityLabel.MODEL_OUTPUT),
             QuantityKind.PRODUCT_MASS: (QuantityStatus.KNOWN, Decimal("18.0153"), "g", QuantityLabel.MODEL_OUTPUT),
             QuantityKind.ROUNDING_RESIDUAL: (QuantityStatus.KNOWN, Decimal("0.00002"), "g", QuantityLabel.MODEL_OUTPUT),
-            QuantityKind.REACTION_ENTHALPY: (QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.REACTION_ENTHALPY: (QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", QuantityLabel.UNVERIFIED_SOURCE_VALUE),
             QuantityKind.HEAT_TO_SURROUNDINGS: (QuantityStatus.KNOWN, Decimal("285.830"), "kJ per 1 mol reaction extent", QuantityLabel.MODEL_OUTPUT),
-            QuantityKind.SOURCE_UNCERTAINTY: (QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.SOURCE_UNCERTAINTY: (QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", QuantityLabel.UNVERIFIED_SOURCE_VALUE),
             QuantityKind.MINIMUM_ELECTRICITY: (QuantityStatus.UNKNOWN, None, "kJ", QuantityLabel.SPECULATION),
             QuantityKind.UPSTREAM_ENERGY: (QuantityStatus.UNKNOWN, None, "kJ", QuantityLabel.SPECULATION),
         }
