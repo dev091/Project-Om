@@ -5818,18 +5818,41 @@
       ],
       "ownership": "Source/tests only on PR #1 branch codex/phase1-contract-hardening-20260910t1458z; no PR #2/PR #3/main writes, merge, deployment, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T04:38:24.428Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T045811Z-pr1-manifest-semantics",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c45_pr1_semantics",
       "started_at": "2026-09-12T04:58:11.094Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
+      "finished_at": "2026-09-12T05:07:26.548Z",
+      "output": "# Cycle 45 — PR #1 manifest-semantics recovery\n\n## Result\n\n`completed` for the bounded implementation task. The patch is published as commit `934fc0194b014b65588191f61ec698ffe1d864d0` on the existing draft PR #1 branch by a non-forced fast-forward from exact base `8d99f1dbeea805234e55cead1e66442d73bac401`. It is not merged or frozen.\n\n## Implemented contract\n\n- Manifest schema and fixed filename advance from v1 to v2.\n- Misleading `authority.code_revision` is removed. V2 rejects that legacy field rather than silently migrating it.\n- `authority.source_review_revision` has one enforced meaning: it identifies the revision on an explicitly bounded `LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION` entry.\n- The loader rejects a review revision not present on such a control. The field cannot attest to the currently importing code, the checkout, or caller-supplied provenance.\n- Repository run/source revision, path, SHA-256, Git blob, canonical URL, and byte binding remain unchanged.\n\n## Verification actually run\n\n- `python -m unittest tests.test_pna_contract -v`: 17/17 PASS.\n- `PYTHONPATH=. python tests/fixtures/pna/cycle40_review_harness.py`: 55/55 expected; 52 rejects, 3 bounded accepts, zero unsafe accepts/false rejects.\n- `PYTHONPATH=. python cycle45_semantics_challenge.py`: Cycle 44 matrix 23/23 expected; 19 rejects, 4 bounded accepts, zero unsafe accepts/false rejects.\n- `python -m compileall -q src`: PASS.\n- `python -m unittest discover -s tests -p 'test_*.py' -v`: 99/99 PASS locally.\n- GitHub Actions run `34674722081`, job `103502402299`, exact head `934fc0194b014b65588191f61ec698ffe1d864d0`: success, 99/99 PASS.\n- Safe-water golden JSON remains exact under its invariant comparison test. The positive typed PNA control remains `FRONTIER`, isotope identity `UNRESOLVED`, nuclide balance `NOT_EVALUATED`, and physical execution `false`.\n\nThe stored Cycle 40 harness is a behavior replay with historical metadata; exact candidate identity is established separately by the new commit tree/blobs and exact-head CI.\n\n## Files\n\n- `src/brahma/pna_trust.py`: loader/schema semantics and enforced bounded-review relation.\n- `src/brahma/pna_trust_manifest.v1.json`: deleted.\n- `src/brahma/pna_trust_manifest.v2.json`: versioned manifest with `source_review_revision`.\n- `tests/test_pna_contract.py`: legacy-field and unbound-review-revision rejection regressions.\n\n## Unknowns, dissent, and falsifiers\n\n- `UNK:PNA:C45:SOURCE-BODIES:001`: embedded external response bodies remain explicitly unavailable and scientifically unverified; repository evidence-bundle bytes alone do not resolve that.\n- `UNK:PNA:C45:ISOTOPE:002`: sample/isotope identity remains `UNRESOLVED`; no nuclide claim is accepted.\n- `UNK:PNA:C45:ENERGY:003`: minimum electricity, upstream energy, equipment, yield, purity, kinetics, and emissions remain unknown/null.\n- `CON:PNA:C45:SELF-ATTESTATION:001` is resolved only for the misleading field semantics: v2 rejects legacy `code_revision` and requires the renamed review revision to bind a non-runtime-authenticating historical control. This does not authenticate executing code.\n- `DIS:PNA:C45:FREEZE:001`: implementation author evidence is not independent review. Vishnu/freeze remain rejected pending fresh Safety and Metrology executions against `934fc0194b014b65588191f61ec698ffe1d864d0`; Mahesh remains digital-only.\n- `FAL:PNA:C45:SCHEMA:001`: invalidate this result if v2 accepts `authority.code_revision`, an unbound `source_review_revision`, an altered manifest byte, or an unknown/missing authority field.\n- `FAL:PNA:C45:PROVENANCE:002`: invalidate if caller flags, caller-declared hashes, relabeled local bytes, revision/path aliases, or unavailable bodies can produce repository-authenticated provenance.\n- `FAL:PNA:C45:REGRESSION:003`: invalidate if any stored 55-case or Cycle 44 23-case expectation regresses, the water golden changes, an unknown receipt promotes to PASS, or exact-head CI fails.\n\n## Gate disposition\n\nImplementation acceptance is bounded software evidence only. Vishnu `REJECT`, freeze `REJECT`, Mahesh `DIGITAL_ONLY`, Phase 1 `IN_PROGRESS`. Fresh independent Safety and Metrology reviews are the next dependency-ordered tasks; PR #3 was not touched.\n",
+      "output_sha256": "7a635ee52bcb93555a6cb3fb8c02124ed612dbddf16d7c73f70f0d08998d830c",
+      "provenance": {
+        "cycle_id": "20260912T045811Z",
+        "run_id": "20260912T045811Z-pr1-manifest-semantics",
+        "started_at": "2026-09-12T04:58:11.094Z",
+        "finished_at": "2026-09-12T05:07:26.548Z",
+        "execution_reference": "/root/c45_pr1_semantics",
+        "operations_start_commit": "21f62716c593c441534d6b0ed8ee45eb181cbd88",
+        "operations_start_state_blob": "378f63e0a5667011735e1978d4c20b6d58cced30",
+        "start_receipt_blob": "96c1477b8c42cce32d5c53a48219d7d23e0049a3",
+        "artifact_commit": "69a45ff081e6d5ebecce1c2e0e70238c7473f670",
+        "cycle_artifact_blob": "2febfbd791d7808dd7be3b3c79d1ac24065eda09",
+        "source_review_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+        "code_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "exact_head_ci_run_id": "34674722081",
+        "exact_head_ci_job_id": "103502402299",
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/69a45ff081e6d5ebecce1c2e0e70238c7473f670/research/operations/cycles/20260912T045811Z-cycle45-artifacts/pr1_semantics/terminal-report.md",
+          "https://github.com/dev091/Project-Om/blob/69a45ff081e6d5ebecce1c2e0e70238c7473f670/research/operations/cycles/20260912T045811Z-cycle45-artifacts/pr1_semantics/run-manifest.json",
+          "https://github.com/dev091/Project-Om/commit/934fc0194b014b65588191f61ec698ffe1d864d0",
+          "https://github.com/dev091/Project-Om/pull/1",
+          "https://github.com/dev091/Project-Om/actions/runs/34674722081"
+        ]
+      },
       "error": null
     }
   ],
-  "updated_at": "2026-09-12T04:58:11.094Z",
-  "manifest_revision": 8
+  "updated_at": "2026-09-12T05:07:26.548Z",
+  "manifest_revision": 9
 }
