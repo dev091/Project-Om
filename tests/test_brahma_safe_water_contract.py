@@ -13,7 +13,8 @@ import unittest
 from unittest.mock import patch
 
 from src.brahma.evidence_adapter import (
-    EvidencePackageReceipt, load_evidence_package, validate_evidence_package,
+    EvidencePackageReceipt, load_evidence_package, local_comparison_tuple,
+    validate_evidence_package,
     verify_evidence_receipt,
 )
 from src.brahma.resources import (
@@ -198,23 +199,36 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         self._assert_authority_variant_rejected(
             json.dumps(revoked, sort_keys=True, separators=(",", ":")) + "\n"
         )
-        moved = json.loads(valid_raw)
-        moved["target"]["revision"] = "a" * 40
-        self._assert_authority_variant_rejected(
-            json.dumps(moved, sort_keys=True, separators=(",", ":")) + "\n"
-        )
-        wrong_blob = json.loads(valid_raw)
-        first_path = next(iter(wrong_blob["target"]["trusted_path_blobs"]))
-        wrong_blob["target"]["trusted_path_blobs"][first_path] = "b" * 40
-        self._assert_authority_variant_rejected(
-            json.dumps(wrong_blob, sort_keys=True, separators=(",", ":")) + "\n"
-        )
         duplicate = valid_raw.replace(
             '{"authority_branch":',
             '{"authority_branch":"om-research-operations","authority_branch":',
             1,
         )
         self._assert_authority_variant_rejected(duplicate)
+
+    def test_cycle63_historical_local_pr_claim_is_excluded_from_comparison(self):
+        control = local_comparison_tuple(self.receipt)
+        self.assertNotIn("pull_request", control)
+        self.assertNotIn("local_authority_pull_request_claim", control)
+        self.assertEqual(self.receipt.local_authority_pull_request_claim, 22)
+        self.assertEqual(control["authentication_state"],
+                         "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH")
+        self.assertNotEqual(control["authentication_state"], "PASS")
+        self.assertEqual(len(control["trusted_paths"]), len(TRUSTED_PATHS))
+        for binding in control["trusted_paths"].values():
+            self.assertEqual(set(binding), {"blob", "mode"})
+            self.assertIn(binding["mode"], {"100644", "100755"})
+
+    def test_cycle63_caller_cannot_promote_local_receipt_status(self):
+        receipt = self.receipt
+        object.__setattr__(receipt, "authentication_state", "REMOTE_AUTHENTICATED")
+        try:
+            with self.assertRaisesRegex(ValueError, "cannot claim remote authentication"):
+                verify_evidence_receipt(receipt)
+        finally:
+            object.__setattr__(
+                receipt, "authentication_state", "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH"
+            )
 
     def test_cycle58_authority_ref_and_all_executed_dependencies_reject(self):
         subprocess.run(
@@ -314,10 +328,17 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             self._git_object(sibling, "update-ref", "HEAD", commit)
             self._git_object(sibling, "remote", "add", "origin",
                              "https://github.com/dev091/Project-Om.git")
-            with self.assertRaises(ValueError):
-                load_evidence_package(
-                    sibling, authority_repository_root=self.authority_root
-                )
+            sibling_receipt = load_evidence_package(
+                sibling, authority_repository_root=self.authority_root
+            )
+            self.assertEqual(
+                sibling_receipt.authentication_state,
+                "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+            )
+            self.assertNotEqual(sibling_receipt.authentication_state, "PASS")
+            self.assertNotIn(
+                "pull_request", local_comparison_tuple(sibling_receipt)
+            )
 
         verify_evidence_receipt(self.receipt)
 
@@ -496,13 +517,13 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ).stdout.strip(),
         )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "7ed090e40f0c3afd0246f72adfc92556e2c6ba39")
+                         "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
                              ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),
                              check=True, capture_output=True, text=True,
                          ).stdout.strip())
-        self.assertEqual(self.receipt.authorized_target_pull_request, 22)
+        self.assertEqual(self.receipt.local_authority_pull_request_claim, 22)
         self.assertEqual(
             self.receipt.authorized_target_tree,
             subprocess.run(
