@@ -1,0 +1,65 @@
+{
+  "schema_version": "project-om-reproducibility-run-manifest-v1",
+  "cycle_id": "20260912T003315Z",
+  "task_id": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
+  "agent_id": "metrology_verification::reproducibility_reviewer",
+  "team_id": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "run_id": "20260912T003315Z-metrology-repro",
+  "started_at": "2026-09-12T00:34:28.858Z",
+  "completed_at": "2026-09-12T00:44:23.801Z",
+  "execution_reference": "/root/c41_metrology_repro",
+  "operations_start_commit": "76f3a90f948e007a98f6e3a4ed6da06e96b2f834",
+  "operations_start_state_blob": "fcd7fd30a420ab3bb71f22771c906852a6bf1142",
+  "exact_code_review_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "main_head": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "prior_completed_operations_head": "7bc659605cd70fe8ed19b716e9b715f59ff220f7",
+  "cycle40_artifact_commit": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+  "scope": "Read-only reproduction and gate adjudication",
+  "mutations": {
+    "source": false,
+    "tests": false,
+    "fixtures": false,
+    "branches": false,
+    "pull_requests": false,
+    "remote_state": false,
+    "physical_actions": false,
+    "external_contact": false,
+    "fresh_outputs_only_in_assigned_directory": true
+  },
+  "inputs": [
+    {"kind": "code_head", "identity": "8120f04aa128199ebc2d0a2117c15181e81c309d"},
+    {"kind": "implementation_terminal_report", "git_blob": "71e2777b9452aed543c77ecf60a594bda364a713"},
+    {"kind": "challenge_artifact_commit", "identity": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"},
+    {"kind": "challenge_receipt", "git_blob": "e5adf385041fae1b529713f9ae309d6385cbc17c", "sha256": "6156b40bb84595e798a957ecd71452600b8eb015f59736883288d5f075e2dd20"},
+    {"kind": "github_ci", "run_id": 34657922313, "run_number": 14, "job_id": 103454210736}
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "pip": "26.2.1",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.5",
+    "starlette": "1.6.0",
+    "httpx": "0.28.1",
+    "pyyaml": "6.0.3",
+    "details": "environment.txt"
+  },
+  "outputs": {
+    "terminal_report": "terminal-report.md",
+    "lifecycle_authentication": "lifecycle-authentication.json",
+    "reproducibility_receipt": "reproducibility-receipt.json",
+    "source_ledger": "source-ledger.json",
+    "gate_matrix": "gate-matrix.json",
+    "ci_evidence": "ci-evidence.json",
+    "command_receipts": "command-receipts.json",
+    "artifact_manifest": "artifact-manifest.json",
+    "sha256_manifest": "SHA256SUMS",
+    "git_blob_manifest": "GIT-BLOBS"
+  },
+  "terminal_decision": {
+    "vishnu": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "contract_freeze": "REJECT"
+  }
+}
