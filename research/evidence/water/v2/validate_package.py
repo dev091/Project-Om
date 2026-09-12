@@ -31,6 +31,33 @@ FORBIDDEN_CLAIM_PATTERNS = (
     "practical controllability",
     "solver capability",
 )
+TARGET_AUTHORITY_SCHEMA = "project-om-external-target-authority-v1"
+AUTHORIZED_TARGET_STATUS = "AUTHORIZED_TARGET_BINDING_FOR_INDEPENDENT_REVIEW"
+TARGET_AUTHORITY_KEYS = frozenset(
+    {
+        "schema_version",
+        "authority_repository",
+        "operations_checkpoint",
+        "authority_path",
+        "target_repository",
+        "target_revision",
+        "target_tree",
+        "allowed_raw_origins",
+        "review_result_revision",
+        "review_result_path",
+        "review_result_blob",
+        "authorization_status",
+    }
+)
+EXPECTED_PREDECESSOR_REVIEW = {
+    "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
+    "agent_id": "safety_ethics_governance::skeptic_red_team",
+    "status": "failed",
+    "disposition": "REJECT",
+    "pr": 9,
+    "revision": "7793188bc49f7382dd6df85460940969430733b0",
+    "tree": "10426611482b8d05121f0d444a863e75536f3f9e",
+}
 
 
 class WaterSourcePackageError(ValueError):
@@ -143,6 +170,13 @@ def _commit_tree(root: Path, revision: str, expected_tree: str | None = None) ->
     return tree
 
 
+def _authority_commit_changes_path(root: Path, revision: str, path: str) -> bool:
+    """Require the selected issuance commit itself to create/change the record."""
+
+    completed = _git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", revision, "--", path)
+    return completed.stdout.splitlines() == [path]
+
+
 def _raw_origin(root: Path) -> str:
     """Read origin literally from the repository config, with includes disabled.
 
@@ -163,14 +197,25 @@ def _raw_origin(root: Path) -> str:
             parser.read_file(stream)
     except (OSError, UnicodeError, ConfigError) as exc:
         raise WaterSourcePackageError("repository-local Git config is invalid") from exc
+    sections = parser.sections()
+    lowered_sections = tuple(section.casefold() for section in sections)
     _require(
-        not any(section == "include" or section.startswith("includeIf ") for section in parser.sections()),
+        not any(section == "include" or section.startswith("includeif ") for section in lowered_sections),
         "repository-local Git config includes are forbidden",
+    )
+    _require(
+        not any(section == "url" or section.startswith('url "') for section in lowered_sections),
+        "repository-local Git URL rewrites are forbidden",
     )
     section = 'remote "origin"'
     _require(parser.has_section(section), "raw origin is missing")
-    options = parser[section]
-    _require(set(options) <= {"url", "fetch", "pushurl", "tagOpt", "mirror", "promisor", "partialclonefilter"}, "unexpected origin configuration")
+    raw_options = dict(parser[section])
+    options = {key.casefold(): value for key, value in raw_options.items()}
+    _require(len(options) == len(raw_options), "duplicate case-insensitive origin option")
+    _require(
+        set(options) <= {"url", "fetch", "pushurl", "tagopt", "mirror", "promisor", "partialclonefilter"},
+        "unexpected origin configuration",
+    )
     _require("url" in options and "pushurl" not in options, "raw origin is missing or ambiguous")
     raw = options["url"].strip()
     _require(raw and "\n" not in raw and "\r" not in raw, "raw origin is invalid")
@@ -181,6 +226,7 @@ def load_target_authority(
     *,
     authority_repository_root: Path,
     authority_repository_revision: str,
+    authority_repository_tree: str,
     authority_path: str,
     authority_blob_sha1: str,
     authority_bytes_sha256: str,
@@ -195,14 +241,19 @@ def load_target_authority(
 
     root = authority_repository_root.resolve(strict=True)
     _require(SHA1_PATTERN.fullmatch(authority_repository_revision) is not None, "invalid authority repository revision")
+    _require(SHA1_PATTERN.fullmatch(authority_repository_tree) is not None, "invalid authority repository tree")
     _require(SHA1_PATTERN.fullmatch(authority_blob_sha1) is not None, "invalid authority blob identity")
     _require(SHA256_PATTERN.fullmatch(authority_bytes_sha256) is not None, "invalid authority byte identity")
     _require(PurePosixPath(authority_path).parts[:3] == ("research", "operations", "authorities"), "authority path is outside operations authority records")
     _require(_git_line(root, "rev-parse", "--is-inside-work-tree") == "true", "authority root is not a Git worktree")
     _require(Path(_git_line(root, "rev-parse", "--show-toplevel")).resolve(strict=True) == root, "authority root is not its repository top level")
     _require(_raw_origin(root) in ("https://github.com/dev091/Project-Om.git", "git@github.com:dev091/Project-Om.git"), "authority repository raw origin mismatch")
-    authority_tree = _commit_tree(root, authority_repository_revision)
+    authority_tree = _commit_tree(root, authority_repository_revision, authority_repository_tree)
     _require(_tracked_blob(root, authority_repository_revision, authority_path) == authority_blob_sha1, "authority path/blob mismatch")
+    _require(
+        _authority_commit_changes_path(root, authority_repository_revision, authority_path),
+        "selected authority revision does not issue the authority path",
+    )
     payload = _committed_bytes(root, authority_repository_revision, authority_path)
     _require(_git_blob_sha1(payload) == authority_blob_sha1, "authority Git blob bytes mismatch")
     _require(sha256(payload).hexdigest() == authority_bytes_sha256, "authority byte digest mismatch")
@@ -210,7 +261,10 @@ def load_target_authority(
         record = json.loads(payload)
     except json.JSONDecodeError as exc:
         raise WaterSourcePackageError("target authority is invalid JSON") from exc
-    _require(record.get("schema_version") == "project-om-external-target-authority-v1", "unknown target authority schema")
+    _require(isinstance(record, Mapping), "target authority must be an object")
+    _require(set(record) == TARGET_AUTHORITY_KEYS, "target authority schema fields mismatch")
+    _require(record.get("schema_version") == TARGET_AUTHORITY_SCHEMA, "unknown target authority schema")
+    _require(record.get("authorization_status") == AUTHORIZED_TARGET_STATUS, "target authority is not authorized")
     _require(record.get("authority_repository") == "dev091/Project-Om", "target authority repository mismatch")
     operations_checkpoint = record.get("operations_checkpoint")
     _require(SHA1_PATTERN.fullmatch(str(operations_checkpoint)) is not None, "invalid operations authorization checkpoint")
@@ -240,7 +294,21 @@ def load_target_authority(
         _tracked_blob(root, str(review_result_revision), review_result_path) == review_result_blob,
         "review result path/blob mismatch",
     )
-    _committed_bytes(root, str(review_result_revision), review_result_path)
+    review_payload = _committed_bytes(root, str(review_result_revision), review_result_path)
+    try:
+        review = json.loads(review_payload)
+    except json.JSONDecodeError as exc:
+        raise WaterSourcePackageError("predecessor review result is invalid JSON") from exc
+    _require(isinstance(review, Mapping), "predecessor review result must be an object")
+    target = review.get("target")
+    _require(isinstance(target, Mapping), "predecessor review target is missing")
+    _require(review.get("task_id") == EXPECTED_PREDECESSOR_REVIEW["task_id"], "predecessor review task mismatch")
+    _require(review.get("agent_id") == EXPECTED_PREDECESSOR_REVIEW["agent_id"], "predecessor review agent mismatch")
+    _require(review.get("status") == EXPECTED_PREDECESSOR_REVIEW["status"], "predecessor review status mismatch")
+    _require(review.get("disposition") == EXPECTED_PREDECESSOR_REVIEW["disposition"], "predecessor review disposition mismatch")
+    _require(target.get("pr") == EXPECTED_PREDECESSOR_REVIEW["pr"], "predecessor review PR mismatch")
+    _require(target.get("revision") == EXPECTED_PREDECESSOR_REVIEW["revision"], "predecessor review revision mismatch")
+    _require(target.get("tree") == EXPECTED_PREDECESSOR_REVIEW["tree"], "predecessor review tree mismatch")
     return TargetAuthority(
         authority_repository_revision=authority_repository_revision,
         authority_repository_tree=authority_tree,
