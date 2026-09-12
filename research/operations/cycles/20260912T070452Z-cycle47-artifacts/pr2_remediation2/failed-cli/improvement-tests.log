@@ -1,0 +1,21 @@
+test_self_improvement (unittest.loader._FailedTest.test_self_improvement) ... ERROR
+
+======================================================================
+ERROR: test_self_improvement (unittest.loader._FailedTest.test_self_improvement)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_self_improvement
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/54c3adaf339c/cycle47/pr2_remediation2/tests/test_self_improvement.py", line 8, in <module>
+    from src.council.self_improvement import (
+ModuleNotFoundError: No module named 'src'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
