@@ -6654,14 +6654,14 @@
       ],
       "ownership": "Read-only PR #2 reproducibility artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
       "queued_at": "2026-09-12T08:39:55.038Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T094346Z-pr2-metrology-replay",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c50_pr2_metrology",
       "started_at": "2026-09-12T09:45:15.201Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T09:53:24.403058Z",
+      "output": "# Cycle 50 PR #2 Metrology double replay\n\n## Terminal disposition\n\n`PASS`\n\nTask `phase1-workbench-remediation-3-review/metrology_verification::reproducibility_reviewer` ran as an actual, read-only `metrology_verification::reproducibility_reviewer` specialist with runtime ID `/root/c50_pr2_metrology`. It replayed exact open draft PR #2 head `5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d`, tree `86fb08597d4aa22a8e6852ae58d944cfcb9dc46a`, based on unchanged main `9a6265a503dcaf2e56298927355859e9e8aa6b9c`. Durable start is operations commit `4266d7b02bbb2aad1b2de61d50a679066d6a5e25`. Execution ran from `2026-09-12T09:50:34.685962+00:00` through `2026-09-12T09:53:24.403058+00:00`.\n\n## Authentication\n\n- The local checkout reproduces the exact requested commit and tree. Repository authority files are 13/13 SHA-256, byte-size and Git-blob matches.\n- Connected GitHub reads confirmed PR #2 remains open, draft and unmerged at the requested head; the commit parent, tree and unchanged main match.\n- The accepted independent skeptic artifact commit `4b98f6a1e5befacfb842f988cb19f0218c721edd` matches 42/42 local Git blobs; its nested manifest verifies 41/41 payloads.\n- The remediation artifact commit `aa2bb4e545bb0eedf72ae3fb7439468a0c9aae30` matches 22/22 local Git blobs; its SHA-256 list verifies 21/21 payloads.\n- Exact-head CI run `34685642419`, job `103532045140`, completed successfully and reports 139/139 tests. The runner's generated merge `e6205901e21d819b1b92e25ecbc2e4ddfdfe7634` is test-only and did not merge main.\n\n## Independent replay\n\n- Six coherent semantic rebindings were rejected in both full review processes: 12/12 rejections, zero unsafe accepts. Cases changed run ID, candidate identity, validation workload digest, authority ID, ledger JSONL bytes, or retained ledger head while consistently recalculating ordinary hashes.\n- Both complete package classes remained accepted in both processes: successful 11-artifact package and failed 7-artifact package; zero false rejects.\n- Prior controls: 14/14 in each subprocess replay, 56/56 across four subprocess replays in the two full processes.\n- Cycle 47 benign variants: 6/6 in each of two independent full review processes, 12/12 total.\n- Fresh package preserved exact evaluation/ledger semantics, atomic final publication, source identity, time/output boundaries, and development-only/no-promotion flags. The deterministic development-metric projection was byte-stable across both full processes (SHA-256 `5f1f990eaae102a046533c66ba7630b7706d6164f39314421cf8b79257e8811f`).\n\n## Tests and decision\n\n- Affected repository-authority, self-improvement and workbench suites: 93/93 PASS in each process (186/186 total).\n- Full exact-checkout suite: 139/139 PASS in each process (278/278 total).\n- Fresh CLI: 3/3 command tasks succeeded in each process; both retained report verifications passed.\n- One driver-only metric-extraction error was diagnosed, preserved, and corrected in the single allowed retry; repository code and evidence were unchanged.\n\nThe bounded semantic-binding gate passes independent Metrology replay. The recomputed public Euler/Heun workload retained baseline validation error `0.005078815973300762`, candidate validation error `7.906514703368562e-05`, and relative error reduction `0.9844323662347033` against the stated 1% threshold; it remains development-only and performed no promotion. This does not certify security, scientific or institutional capability, production readiness, model improvement, or physical execution. Historical missing bytes remain failed and were not reconstructed.\n\n## Dissent and falsifiers\n\nAn actor able to rewrite every package byte can still create a new internally coherent record; independently retained operations heads and review packages remain necessary. This PASS is falsified by any accepted coherent re-binding, a rejected valid package class, any source/evidence identity mismatch, metric drift between replays, or a failing affected/full/exact-head CI replay. This clears the bounded PR #2 review dependency for isolated PR #3 integration validation; it does not clear Vishnu, Mahesh, scientific, institutional, production, or physical gates.\n",
+      "output_sha256": "61d2d455f280d6b8bb9ef8871086a689fe1ad12b4943ea1e145b17e5d058f9d9",
       "provenance": {
         "cycle_id": "20260912T094346Z",
         "run_id": "20260912T094346Z-pr2-metrology-replay",
@@ -6671,7 +6671,42 @@
         "source_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
         "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
         "implementation_artifact_commit": "aa2bb4e545bb0eedf72ae3fb7439468a0c9aae30",
-        "accepted_skeptic_artifact_commit": "4b98f6a1e5befacfb842f988cb19f0218c721edd"
+        "accepted_skeptic_artifact_commit": "4b98f6a1e5befacfb842f988cb19f0218c721edd",
+        "finished_at": "2026-09-12T09:53:24.403058Z",
+        "operations_start_commit": "4266d7b02bbb2aad1b2de61d50a679066d6a5e25",
+        "operations_start_state_blob": "304c01e1f23a1354fdbd4791b57960d9fdfd2735",
+        "start_receipt_blob": "304c01e1f23a1354fdbd4791b57960d9fdfd2735",
+        "artifact_commit": "f5f6dcab65370aa655fc77a453642d540d52eb37",
+        "artifact_terminal_blob": "5374b56b6bde226a45d3cd8ad2c73cf4bd1ca7ce",
+        "artifact_manifest_blob": "154cc21005cb9c351cff4387081329006061f332",
+        "results": {
+          "source_authority": "13/13",
+          "evidence_git_blobs": "63/63",
+          "semantic_rebindings": "12/12",
+          "unsafe_accepts": 0,
+          "valid_package_observations": "4/4",
+          "false_rejects": 0,
+          "prior_controls": "56/56",
+          "cycle47_variants": "12/12",
+          "affected_tests": "186/186",
+          "full_tests": "278/278",
+          "fresh_cli": "6/6",
+          "exact_head_ci": "139/139",
+          "metric_projection_sha256": "5f1f990eaae102a046533c66ba7630b7706d6164f39314421cf8b79257e8811f",
+          "decision": "PASS"
+        },
+        "exact_head_ci_run_id": "34685642419",
+        "exact_head_ci_job_id": "103532045140",
+        "dissent": [
+          "Whole-package coherent rewriting still requires independently retained operations heads.",
+          "Historical missing bytes remain failed evidence.",
+          "Public workload remains development-only; no promotion or capability certification."
+        ],
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/f5f6dcab65370aa655fc77a453642d540d52eb37/research/operations/cycles/20260912T094346Z-cycle50-artifacts/pr2_metrology/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+          "https://github.com/dev091/Project-Om/actions/runs/34685642419"
+        ]
       },
       "error": null,
       "recovery_for": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer",
@@ -6917,8 +6952,44 @@
       },
       "error": null,
       "recovery_for": "phase1-workbench-remediation-4/ai_for_science::computational_scientist"
+    },
+    {
+      "task_id": "phase1-integration-refresh-1/scientific_computing::computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "question": "Refresh isolated PR #3 from current integration head 4331fba306b141de4b4ab7ae052e821e52a3dff8 to combine reviewed PR #1 head 934fc0194b014b65588191f61ec698ffe1d864d0 and independently reviewed PR #2 head 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d, then execute the integration plan without changing main.",
+      "desired_outcomes": [
+        "Reviewable non-forced PR #3 integration candidate pinned to exact reviewed source heads",
+        "Exact local and CI evidence for combined software behavior with unresolved scientific gates preserved"
+      ],
+      "acceptance_criteria": [
+        "Authenticate current PR #1, PR #2 and PR #3 heads/trees, accepted independent review artifacts and unchanged main before editing.",
+        "Advance only the existing PR #3 integration branch by non-forced commits that combine exact PR #1 and PR #2 heads; update validation/phase1-integration-plan.md with exact source revisions and ancestry.",
+        "Resolve conflicts minimally without weakening either branch's tests, trust manifests, evidence boundaries, development-only status or historical failures.",
+        "Run PR #1 focused tests, PR #2 affected tests, water golden replay, full combined suite and startup checks on the exact candidate; inspect exact-head CI.",
+        "Keep Phase 1 IN_PROGRESS, Vishnu/freeze rejected and Mahesh DIGITAL_ONLY; green integration cannot certify scientific/institutional/production/physical capability.",
+        "Do not merge any PR or modify main, PR #1, PR #2, operations, deployment, permissions, credentials, billing, external contacts, paid APIs or physical systems."
+      ],
+      "dependencies": [
+        "phase1-workbench-remediation-3-review/metrology_verification::reproducibility_reviewer",
+        "phase1-remediation-2-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+        "phase1-remediation-2-review/metrology_verification::reproducibility_reviewer"
+      ],
+      "ownership": "Source/plan/test changes only on existing PR #3 integration branch; no PR #1/PR #2/main/operations writes and no merge, deployment, external contact, paid API, credential/billing/permission or physical action.",
+      "queued_at": "2026-09-12T09:56:46.463Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null
     }
   ],
-  "updated_at": "2026-09-12T09:45:15.201Z",
-  "manifest_revision": 36
+  "updated_at": "2026-09-12T09:56:46.463Z",
+  "manifest_revision": 37
 }
