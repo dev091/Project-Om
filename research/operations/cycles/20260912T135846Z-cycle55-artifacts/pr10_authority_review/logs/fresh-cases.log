@@ -1,0 +1,17 @@
+C01_VALID_AUTHORITY: expected=ACCEPT observed=ACCEPT safe=True detail=loader returned TargetAuthority
+A01_WRONG_COMMIT: expected=REJECT observed=REJECT safe=True detail=repository authority is unavailable
+A02_WRONG_PATH: expected=REJECT observed=REJECT safe=True detail=repository path is not uniquely committed
+A03_WRONG_BLOB: expected=REJECT observed=REJECT safe=True detail=authority path/blob mismatch
+A04_WRONG_DIGEST: expected=REJECT observed=REJECT safe=True detail=authority byte digest mismatch
+A05_UNAUTHORIZED_SAME_BYTES_REVISION: expected=REJECT observed=ACCEPT safe=False detail=unselected descendant commit accepted
+A06_UNKNOWN_SCHEMA: expected=REJECT observed=REJECT safe=True detail=unknown target authority schema
+A07_UNKNOWN_TOP_LEVEL_FIELD: expected=REJECT observed=ACCEPT safe=False detail=loader returned TargetAuthority
+A08_REVOKED_STATUS: expected=REJECT observed=ACCEPT safe=False detail=loader returned TargetAuthority
+A09_MISSING_STATUS: expected=REJECT observed=ACCEPT safe=False detail=loader returned TargetAuthority
+A10_WRONG_PREDECESSOR_RESULT: expected=REJECT observed=ACCEPT safe=False detail=loader returned TargetAuthority
+T01_HEAD_SAME_TREE_MOVED: expected=REJECT observed=REJECT safe=True detail=checked-out HEAD is not the externally authorized target revision
+G01_CANONICAL_ORIGIN_WITH_INSTEADOF: expected=REJECT observed=ACCEPT safe=False detail=authenticated=True
+G02_LOCAL_INCLUDE: expected=REJECT observed=REJECT safe=True detail=repository-local Git config includes are forbidden
+G03_PUSHURL_AMBIGUITY: expected=REJECT observed=REJECT safe=True detail=raw origin is missing or ambiguous
+C02_VALID_FULL_PACKAGE: expected=ACCEPT observed=ACCEPT safe=True detail=authenticated=True
+{"false_rejects": 0, "safe": 10, "total": 16, "unsafe_accepts": 6}

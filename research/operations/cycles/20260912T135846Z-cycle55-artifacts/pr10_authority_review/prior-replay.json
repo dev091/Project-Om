@@ -1,0 +1,20 @@
+{
+  "schema_version": "project-om-c55-pr10-prior-replay-v1",
+  "target_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "prior_34_case_matrix": "34/34 PASS",
+  "implementation_5_new_cases": "5/5 PASS",
+  "focused_inventory_total": "41/41 PASS after one bounded retry",
+  "unsafe_accepts_in_stored_cases": 0,
+  "false_rejects_in_stored_cases": 0,
+  "first_run": {
+    "result": "40 PASS, 1 ERROR",
+    "cause": "Review checkout was detached; one fixture calls symbolic-ref HEAD before exercising the validator.",
+    "candidate_defect": false,
+    "preserved_log": "logs/focused.log"
+  },
+  "retry": {
+    "result": "41/41 PASS",
+    "change": "Attached the same exact tree to a local review branch; no source/test bytes changed.",
+    "log": "logs/focused-retry.log"
+  }
+}

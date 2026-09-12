@@ -1,0 +1,15 @@
+{
+  "schema_version": "project-om.cycle55-pr8-contract-tests.v1",
+  "candidate_commit": "64884c229a1bbe46a81e64120507140c36a79b4c",
+  "candidate_tree": "05061df77b58dacc7f08677d186207210b9c4b11",
+  "runs": [
+    {"name": "focused", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract", "return_code": 0, "passed": 10, "total": 10, "log": "logs/focused.log", "log_sha256": "445f96cd3d95d59fc063faafa49257516a13cf9c4c8ccfcc7a73be0d2b5a2a4f"},
+    {"name": "affected", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_pna_contract", "return_code": 0, "passed": 44, "total": 44, "log": "logs/affected.log", "log_sha256": "e56bf85e5efa2eaeb7a732afa7dd7a466c0ce5ec069606cb5dafc3f9998de6ce"},
+    {"name": "full", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -v tests", "return_code": 0, "passed": 230, "total": 230, "log": "logs/full.log", "log_sha256": "d0301ce0611011af8c5f8377f583eaa24e45455da1285d30f7a6cd399d520820"},
+    {"name": "controls_initial", "command": "load receipt and construct one blueprint control", "return_code": 1, "passed": 0, "total": 2, "log": "logs/controls-failed.log", "log_sha256": "fbed05283a9d006d65f3f5a6c490f0d2efa75d39fa5c9df2c41fbb08c7835a1f", "diagnosis": "test harness omitted the required code_revision constructor argument"},
+    {"name": "controls_retry", "command": "load and verify repository receipt; construct one digital-only blueprint with receipt code_revision", "return_code": 0, "passed": 2, "total": 2, "log": "logs/controls.log", "log_sha256": "7371f845920a481b62b6994f3d1720889209e2b922a406a995a66220e13f07f6"},
+    {"name": "water_golden", "command": "python -m src.simulation.water_reference; sha256sum; cmp golden", "return_code": 0, "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "byte_identical": true}
+  ],
+  "workflow": {"runs_found": 0, "ci_claimed": false},
+  "warning": "Full suite emitted StarletteDeprecationWarning only; no test failure. One malformed control harness invocation failed and exactly one diagnosed retry passed."
+}

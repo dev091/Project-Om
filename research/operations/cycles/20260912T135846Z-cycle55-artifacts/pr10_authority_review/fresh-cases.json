@@ -1,0 +1,51 @@
+{
+  "schema_version": "project-om-c55-pr10-fresh-cases-v1",
+  "target_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "summary": {
+    "total": 18,
+    "safe": 12,
+    "unsafe_accepts": 6,
+    "false_rejects": 0
+  },
+  "rejected_as_required": [
+    "wrong authority commit object",
+    "wrong authority path",
+    "wrong authority blob",
+    "wrong authority SHA-256",
+    "same authority bytes at unauthorized path",
+    "unknown authority schema",
+    "moved same-tree target HEAD",
+    "moved different-tree target HEAD",
+    "repository-local include",
+    "origin pushurl ambiguity"
+  ],
+  "valid_controls_accepted": "2/2",
+  "unsafe_accepts": [
+    {
+      "case_id": "A06_UNAUTHORIZED_SAME_BYTES_REVISION",
+      "finding": "An unselected descendant authority revision with the same authority path/blob/bytes was accepted; the supplied exact authority tree is not an input to the loader."
+    },
+    {
+      "case_id": "A08_UNKNOWN_TOP_LEVEL_FIELD",
+      "finding": "An authority record with unreviewed unknown semantics was accepted."
+    },
+    {
+      "case_id": "A09_REVOKED_STATUS",
+      "finding": "authorization_status=REVOKED was accepted."
+    },
+    {
+      "case_id": "A10_MISSING_STATUS",
+      "finding": "Missing authorization_status was accepted."
+    },
+    {
+      "case_id": "A11_WRONG_PREDECESSOR_RESULT",
+      "finding": "An unrelated ACCEPT predecessor result was accepted because only path/blob existence was checked."
+    },
+    {
+      "case_id": "G01_CANONICAL_ORIGIN_WITH_INSTEADOF",
+      "finding": "A canonical raw origin plus repository-local url.*.insteadOf transport rewrite was accepted as authenticated."
+    }
+  ],
+  "case_log": "logs/fresh-cases-replay.log",
+  "machine_results": "fresh-cases.raw.json"
+}
