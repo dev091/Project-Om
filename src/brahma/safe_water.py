@@ -401,7 +401,6 @@ def _blueprint_fingerprint(request, graph, pathways, ledger, receipt) -> str:
                                    "label": q.label.value, "uncertainty": q.uncertainty,
                                    "falsifier": q.falsifier, "source_ids": q.source_ids,
                                    "authorized_source_ids": q.authorized_source_ids,
-                                   "source_body_authenticated": q.source_body_authenticated,
                                    "evidence_receipt_sha256": q.evidence_receipt_sha256,
                                    "measurement_run_receipt_sha256": q.measurement_run_receipt_sha256}
                                   for q in ledger.quantities]},

@@ -132,7 +132,9 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         source_values = [q for q in self.blueprint.resource_ledger.quantities if q.source_ids]
         self.assertTrue(source_values)
         self.assertTrue(all(q.label is QuantityLabel.UNVERIFIED_SOURCE_VALUE
-                            and not q.source_body_authenticated for q in source_values))
+                            for q in source_values))
+        with self.assertRaisesRegex(ValueError, "authenticated source-body bytes"):
+            replace(source_values[0], label=QuantityLabel.SOURCE_TRANSCRIPTION)
 
     def test_every_scale_link_is_receipt_authenticated(self):
         for node in self.blueprint.decomposition_graph:

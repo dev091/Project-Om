@@ -83,7 +83,6 @@ class ResourceQuantity:
     authorized_source_ids: tuple[str, ...] = ()
     evidence_receipt_sha256: str | None = None
     measurement_run_receipt_sha256: str | None = None
-    source_body_authenticated: bool = False
 
     def __post_init__(self) -> None:
         if not _ID.fullmatch(self.quantity_id) or not self.quantity_id.startswith("QTY:"):
@@ -138,13 +137,8 @@ class ResourceQuantity:
                 self.measurement_run_receipt_sha256
             ):
                 raise ValueError("measurement label requires a measurement run receipt")
-        if not isinstance(self.source_body_authenticated, bool):
-            raise ValueError("source_body_authenticated must be boolean")
         if label is QuantityLabel.SOURCE_TRANSCRIPTION:
-            if not source_ids or not self.source_body_authenticated:
-                raise ValueError("source transcription requires authenticated source-body bytes")
-        elif self.source_body_authenticated:
-            raise ValueError("authenticated source-body status requires SOURCE_TRANSCRIPTION label")
+            raise ValueError("source transcription is unavailable without repository-authenticated source-body bytes")
         if label is QuantityLabel.UNVERIFIED_SOURCE_VALUE and not source_ids:
             raise ValueError("unverified source value requires explicit source IDs")
 
