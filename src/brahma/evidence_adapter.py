@@ -14,6 +14,27 @@ _DIGEST = re.compile(r"(?!0{64})[0-9a-f]{64}")
 _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
+_CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
+_OPERATIONS_AUTHORITY_COMMIT = "e23c4f6648775981c1f74f57e9b9e8a26ff258f6"
+_AUTHORIZED_BASIS_REVISION = "56a90f32a3c31e1f2178a5e3daa1f0e0f4e8f2a1"
+_EXPECTED_RECORD_IDENTITIES = {
+    "assumption_ids": ["ASM:WAT:EXISTING_FEEDSTOCK:v1"],
+    "claim_ids": ["CLM:WAT:ANALYTICAL:v1"],
+    "contradiction_ids": ["CTR:WAT:SOURCE_BODY:v1"],
+    "source_ids": [
+        "SRC:WAT:PNA:PERIODIC:v1",
+        "SRC:WAT:PNA:ISOTOPE:v1",
+        "SRC:WAT:TRANSCRIPTION:v1",
+    ],
+}
+_MANIFEST_KEYS = {
+    "authority", "code_blobs", "package_blob", "package_id", "package_path",
+    "package_sha256", "record_identities", "repository", "revision_policy",
+    "schema_version",
+}
+_PACKAGE_KEYS = {
+    "package_id", "pna", "records", "schema_version", "scope", "source_body_limit",
+}
 
 
 def _canonical(payload: object) -> bytes:
@@ -21,11 +42,37 @@ def _canonical(payload: object) -> bytes:
 
 
 def _git(root: Path, *args: str) -> bytes:
-    result = subprocess.run(("git", "-C", str(root), *args), stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, timeout=5, check=False)
+    env = {
+        "HOME": "/nonexistent", "LANG": "C", "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin", "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    result = subprocess.run(("/usr/bin/git", "-C", str(root), *args),
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            timeout=5, check=False, env=env)
     if result.returncode:
         raise ValueError("repository authority could not authenticate the Git object")
     return result.stdout
+
+
+def _require_keys(value: dict[str, object], expected: set[str], name: str) -> None:
+    if set(value) != expected:
+        missing = sorted(expected - set(value))
+        unknown = sorted(set(value) - expected)
+        raise ValueError(f"{name} schema mismatch; missing={missing}, unknown={unknown}")
+
+
+def _repository_origin(root: Path) -> str:
+    raw = _git(root, "config", "--local", "--get", "remote.origin.url").decode().strip()
+    aliases = {
+        _CANONICAL_ORIGIN: _CANONICAL_ORIGIN,
+        "git@github.com:dev091/Project-Om.git": _CANONICAL_ORIGIN,
+    }
+    try:
+        return aliases[raw]
+    except KeyError as exc:
+        raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
 
 
 def _safe_path(value: object, name: str) -> str:
@@ -51,7 +98,9 @@ class EvidencePackageReceipt:
     """Opaque facts that are re-authenticated at every consequential use."""
 
     __slots__ = (
-        "repository", "repository_root", "manifest_path", "manifest_revision",
+        "repository", "canonical_repository_origin", "repository_root",
+        "operations_authority_commit", "authorized_basis_revision",
+        "manifest_path", "manifest_revision",
         "manifest_blob", "manifest_sha256", "package_id", "package_path",
         "package_blob", "package_sha256", "source_revision", "code_revision",
         "code_blobs", "claim_ids", "source_ids", "assumption_ids",
@@ -84,6 +133,7 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
     """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
 
     root = Path(repository_root).resolve()
+    canonical_origin = _repository_origin(root)
     manifest_bytes = (root / _MANIFEST_PATH).read_bytes()
     head = _git(root, "rev-parse", "HEAD").decode().strip()
     if not _REVISION.fullmatch(head):
@@ -92,12 +142,24 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
         raise ValueError("working manifest differs from exact repository HEAD")
     manifest_blob = _git(root, "rev-parse", f"{head}:{_MANIFEST_PATH}").decode().strip()
     manifest = _load_json(manifest_bytes, "evidence manifest")
-    if manifest.get("schema_version") != "project-om.brahma-evidence-manifest.v2":
+    _require_keys(manifest, _MANIFEST_KEYS, "evidence manifest")
+    if manifest.get("schema_version") != "project-om.brahma-evidence-manifest.v3":
         raise ValueError("unsupported evidence manifest schema")
     if manifest.get("repository") != "dev091/Project-Om":
         raise ValueError("evidence manifest repository identity mismatch")
     if manifest.get("revision_policy") != "EXACT_CURRENT_HEAD":
         raise ValueError("manifest must bind the exact current repository revision")
+    parent = _git(root, "rev-parse", f"{head}^").decode().strip()
+    if parent != _AUTHORIZED_BASIS_REVISION:
+        raise ValueError("repository HEAD is not a direct descendant of the authorized basis")
+    expected_authority = {
+        "canonical_repository_origin": _CANONICAL_ORIGIN,
+        "operations_authority_commit": _OPERATIONS_AUTHORITY_COMMIT,
+        "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
+        "candidate_policy": "DIRECT_SEPARATELY_VERSIONED_DESCENDANT",
+    }
+    if manifest.get("authority") != expected_authority or canonical_origin != _CANONICAL_ORIGIN:
+        raise ValueError("manifest lacks the fixed operations-backed repository authority")
 
     package_path = _safe_path(manifest.get("package_path"), "package_path")
     package_blob, package_sha = manifest.get("package_blob"), manifest.get("package_sha256")
@@ -112,6 +174,11 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
     if (root / package_path).read_bytes() != package_bytes:
         raise ValueError("working package differs from exact repository HEAD")
     package = _load_json(package_bytes, "evidence package")
+    _require_keys(package, _PACKAGE_KEYS, "evidence package")
+    if package.get("schema_version") != "project-om.safe-water-evidence-package.v2":
+        raise ValueError("unsupported evidence package schema")
+    if package.get("scope") != "DIGITAL_ANALYTICAL_ONLY":
+        raise ValueError("evidence package scope must remain digital analytical only")
 
     code_blobs = manifest.get("code_blobs")
     if not isinstance(code_blobs, dict) or not code_blobs:
@@ -133,6 +200,7 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
     records = package.get("records")
     if not isinstance(records, dict):
         raise ValueError("package records must be explicit")
+    _require_keys(records, set(_EXPECTED_RECORD_IDENTITIES), "package records")
     claims = _linked_ids(tuple(records.get("claim_ids", ())), "CLM", "claim_ids")
     sources = _linked_ids(tuple(records.get("source_ids", ())), "SRC", "source_ids")
     assumptions = _linked_ids(tuple(records.get("assumption_ids", ())), "ASM", "assumption_ids")
@@ -142,11 +210,19 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
     expected_ids = {"claim_ids": list(claims), "source_ids": list(sources),
                     "assumption_ids": list(assumptions),
                     "contradiction_ids": list(contradictions)}
-    if manifest.get("record_identities") != expected_ids:
+    if expected_ids != _EXPECTED_RECORD_IDENTITIES:
+        raise ValueError("package record identities are not operations-authorized")
+    if manifest.get("record_identities") != _EXPECTED_RECORD_IDENTITIES:
         raise ValueError("manifest and package record identities disagree")
     if package.get("source_body_limit") != _SOURCE_BODY_LIMIT:
         raise ValueError("missing external source bodies must remain explicitly unverified")
     pna = package.get("pna")
+    if not isinstance(pna, dict):
+        raise ValueError("package PNA boundary must be a closed object")
+    _require_keys(pna, {
+        "benchmark_id", "derived_evidence_state", "isotope_identity",
+        "nuclide_balance", "physical_execution", "source_binding_ids",
+    }, "package PNA boundary")
     expected_pna = {"benchmark_id": "BENCH:PNA:WATER:v1",
                     "derived_evidence_state": "FRONTIER", "isotope_identity": "UNRESOLVED",
                     "nuclide_balance": "NOT_EVALUATED", "physical_execution": False,
@@ -155,7 +231,10 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
         raise ValueError("repository package PNA boundary is missing or promoted")
 
     values: dict[str, object] = {
-        "repository": "dev091/Project-Om", "repository_root": str(root),
+        "repository": "dev091/Project-Om", "canonical_repository_origin": canonical_origin,
+        "repository_root": str(root),
+        "operations_authority_commit": _OPERATIONS_AUTHORITY_COMMIT,
+        "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
         "manifest_path": _MANIFEST_PATH, "manifest_revision": head,
         "manifest_blob": manifest_blob, "manifest_sha256": sha256(manifest_bytes).hexdigest(),
         "package_id": package_id, "package_path": package_path, "package_blob": package_blob,

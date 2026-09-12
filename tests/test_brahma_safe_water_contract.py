@@ -2,7 +2,12 @@
 
 from dataclasses import replace
 from decimal import Decimal
+from hashlib import sha256
+import json
 from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 from src.brahma.evidence_adapter import (
@@ -14,7 +19,7 @@ from src.brahma.resources import (
 )
 from src.brahma.safe_water import (
     Applicability, SafeWaterBrahmaEngine, SafeWaterNode, SafeWaterPathway,
-    SafeWaterRequest, ScaleLevel,
+    SafeWaterRequest, ScaleLevel, _blueprint_fingerprint,
 )
 from src.brahma.schemas import (
     BrahmaResearchBlueprint, BrahmaResearchRequest, CandidatePathway,
@@ -36,6 +41,55 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         return ResourceLedger("LEDGER:WAT:C53:ATTACK", self.blueprint.resource_ledger.boundary,
                               quantities, self.receipt.receipt_sha256)
 
+    def _forge_repository(self, *, physical_scope=False, extra_manifest=False,
+                          arbitrary_records=False):
+        with tempfile.TemporaryDirectory(prefix="project-om-contract-regression-") as tmp:
+            root = Path(tmp)
+            tracked = subprocess.run(
+                ("/usr/bin/git", "-C", str(ROOT), "ls-files"), check=True,
+                capture_output=True, text=True,
+            ).stdout.splitlines()
+            for rel in tracked:
+                target = root / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / rel, target)
+            package_path = root / "research/evidence/packages/safe-water-cycle53.v1.json"
+            package = json.loads(package_path.read_text())
+            if physical_scope:
+                package["scope"] = "PHYSICAL_EXECUTION_AUTHORIZED"
+                package["physical_execution_authorized"] = True
+            if arbitrary_records:
+                package["records"] = {
+                    "claim_ids": ["CLM:FORGED:ARBITRARY:v1"],
+                    "source_ids": ["SRC:FORGED:A:v1", "SRC:FORGED:B:v1", "SRC:FORGED:C:v1"],
+                    "assumption_ids": ["ASM:FORGED:ARBITRARY:v1"],
+                    "contradiction_ids": ["CTR:FORGED:ARBITRARY:v1"],
+                }
+                package["pna"]["source_binding_ids"] = package["records"]["source_ids"][:2]
+            package_raw = json.dumps(package, sort_keys=True, separators=(",", ":")) + "\n"
+            package_path.write_text(package_raw)
+            subprocess.run(("/usr/bin/git", "init", "-q", str(root)), check=True)
+            subprocess.run(("/usr/bin/git", "-C", str(root), "config", "user.name", "fixture"), check=True)
+            subprocess.run(("/usr/bin/git", "-C", str(root), "config", "user.email", "fixture@example.invalid"), check=True)
+            if physical_scope or extra_manifest or arbitrary_records:
+                subprocess.run(("/usr/bin/git", "-C", str(root), "remote", "add", "origin",
+                                "https://github.com/dev091/Project-Om.git"), check=True)
+            package_blob = subprocess.run(
+                ("/usr/bin/git", "-C", str(root), "hash-object", str(package_path)),
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+            manifest_path = root / "src/brahma/evidence_package_manifest.v2.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["package_blob"] = package_blob
+            manifest["package_sha256"] = sha256(package_raw.encode()).hexdigest()
+            manifest["record_identities"] = package["records"]
+            if extra_manifest:
+                manifest["physical_execution_authorized"] = True
+            manifest_path.write_text(json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n")
+            subprocess.run(("/usr/bin/git", "-C", str(root), "add", "--all"), check=True)
+            subprocess.run(("/usr/bin/git", "-C", str(root), "commit", "-q", "-m", "fixture"), check=True)
+            return load_evidence_package(root)
+
     def test_repository_loader_binds_exact_revision_paths_blobs_bytes_and_ids(self):
         verify_evidence_receipt(self.receipt)
         self.assertEqual(self.receipt.manifest_revision, self.receipt.code_revision)
@@ -45,6 +99,12 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                          "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED")
         self.assertEqual(self.receipt.derived_evidence_state, EvidenceState.FRONTIER)
         self.assertEqual(len(self.receipt.code_blobs), 3)
+        self.assertEqual(self.receipt.canonical_repository_origin,
+                         "https://github.com/dev091/Project-Om.git")
+        self.assertEqual(self.receipt.operations_authority_commit,
+                         "e23c4f6648775981c1f74f57e9b9e8a26ff258f6")
+        self.assertEqual(self.receipt.authorized_basis_revision,
+                         "56a90f32a3c31e1f2178a5e3daa1f0e0f4e8f2a1")
 
     def test_valid_blueprint_is_typed_linked_and_digital_only(self):
         self.assertEqual(len(self.blueprint.decomposition_graph), 8)
@@ -67,6 +127,14 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                                        QuantityKind.UPSTREAM_ENERGY})
         self.assertTrue(all(q.value is None and q.label is QuantityLabel.SPECULATION
                             for q in unknown.values()))
+
+    def test_unverified_source_values_are_never_labeled_transcriptions(self):
+        source_values = [q for q in self.blueprint.resource_ledger.quantities if q.source_ids]
+        self.assertTrue(source_values)
+        self.assertTrue(all(q.label is QuantityLabel.UNVERIFIED_SOURCE_VALUE
+                            for q in source_values))
+        with self.assertRaisesRegex(ValueError, "authenticated source-body bytes"):
+            replace(source_values[0], label=QuantityLabel.SOURCE_TRANSCRIPTION)
 
     def test_every_scale_link_is_receipt_authenticated(self):
         for node in self.blueprint.decomposition_graph:
@@ -152,6 +220,82 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         )
         for index, attack in enumerate(attacks, 1):
             with self.subTest(index=index), self.assertRaises((TypeError, ValueError, AttributeError)):
+                attack()
+
+    def test_all_cycle54_semantic_attacks_reject(self):
+        receipt, blueprint = self.receipt, self.blueprint
+
+        def boundary_mutation():
+            object.__setattr__(blueprint.resource_ledger.boundary,
+                               "physical_device_present", True)
+            try:
+                return replace(blueprint)
+            finally:
+                object.__setattr__(blueprint.resource_ledger.boundary,
+                                   "physical_device_present", False)
+
+        def pathway_physical():
+            object.__setattr__(blueprint.pathways[0], "physical_execution", True)
+            try:
+                fingerprint = _blueprint_fingerprint(
+                    blueprint.request, blueprint.decomposition_graph, blueprint.pathways,
+                    blueprint.resource_ledger, receipt,
+                )
+                return replace(blueprint, provenance_fingerprint=fingerprint)
+            finally:
+                object.__setattr__(blueprint.pathways[0], "physical_execution", False)
+
+        def pathway_grade():
+            object.__setattr__(blueprint.pathways[0], "evidence_state", EvidenceState.DEMONSTRATED)
+            try:
+                return replace(blueprint)
+            finally:
+                object.__setattr__(blueprint.pathways[0], "evidence_state", EvidenceState.FRONTIER)
+
+        def node_grade():
+            node = blueprint.decomposition_graph[0]
+            object.__setattr__(node, "evidence_state", EvidenceState.DEMONSTRATED)
+            try:
+                return replace(blueprint)
+            finally:
+                object.__setattr__(node, "evidence_state", EvidenceState.FRONTIER)
+
+        def request_physical():
+            object.__setattr__(blueprint.request, "physical_execution", True)
+            try:
+                fingerprint = _blueprint_fingerprint(
+                    blueprint.request, blueprint.decomposition_graph, blueprint.pathways,
+                    blueprint.resource_ledger, receipt,
+                )
+                return replace(blueprint, provenance_fingerprint=fingerprint)
+            finally:
+                object.__setattr__(blueprint.request, "physical_execution", False)
+
+        def resource_epistemics():
+            quantity = blueprint.resource_ledger.quantities[5]
+            old_uncertainty, old_falsifier = quantity.uncertainty, quantity.falsifier
+            object.__setattr__(quantity, "uncertainty", "exact and fully authenticated")
+            object.__setattr__(quantity, "falsifier", "none")
+            try:
+                return replace(blueprint)
+            finally:
+                object.__setattr__(quantity, "uncertainty", old_uncertainty)
+                object.__setattr__(quantity, "falsifier", old_falsifier)
+
+        attacks = (
+            lambda: self._forge_repository(),
+            lambda: self._forge_repository(physical_scope=True),
+            lambda: self._forge_repository(extra_manifest=True),
+            lambda: self._forge_repository(arbitrary_records=True),
+            boundary_mutation,
+            pathway_physical,
+            pathway_grade,
+            node_grade,
+            request_physical,
+            resource_epistemics,
+        )
+        for index, attack in enumerate(attacks, 1):
+            with self.subTest(index=index), self.assertRaises((TypeError, ValueError)):
                 attack()
 
 
