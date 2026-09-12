@@ -4,12 +4,16 @@ from copy import deepcopy
 from dataclasses import replace
 from fractions import Fraction
 from hashlib import sha256
+import operator
+from pathlib import Path
 import unittest
 
+from src.brahma import pna_trust
 from src.brahma.pna import (
     ElementAmount,
     ElementIdentity,
     IsotopeState,
+    PNAValidationReport,
     PNAValidationRequest,
     ProcessIdentity,
     ReceiptStatus,
@@ -17,6 +21,7 @@ from src.brahma.pna import (
     SourceBinding,
     SpeciesIdentity,
     ValidationReceipt,
+    canonical_source_locator,
     validate_pna_request,
     verify_artifact_bytes,
     verify_source_bytes,
@@ -24,6 +29,7 @@ from src.brahma.pna import (
 from src.brahma.schemas import (
     BrahmaResearchBlueprint,
     BrahmaResearchRequest,
+    CandidatePathway,
     DecompositionNode,
     EvidenceState,
 )
@@ -34,12 +40,33 @@ from src.council.evidence import (
     EvidenceModality,
     SourceRecord,
     SupportRecord,
+    issue_pna_claim,
 )
 from src.simulation.water_reference import BenchmarkValidationError, evaluate, load_manifest
 
 
 class PNAContractTests(unittest.TestCase):
-    ARTIFACT_PAYLOAD = b"cycle39-typed-pna-contract"
+    REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+    OPERATIONS_REVISION = "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
+    ARTIFACT_PATH = (
+        "research/operations/cycles/20260912T000035Z-cycle40-artifacts/"
+        "safety_review_recovery/review_harness.py"
+    )
+    SOURCE_PATH = (
+        "research/operations/cycles/20260912T000035Z-cycle40-artifacts/"
+        "safety_review_recovery/sources.json"
+    )
+    LOCAL_ARTIFACT_BYTE_SOURCE = (
+        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/review_harness.py"
+    )
+    LOCAL_SOURCE_BYTE_SOURCE = (
+        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/sources.json"
+    )
+    LOCAL_CONTROL_ARTIFACT_PATH = (
+        "research/operations/cycle40-agent-output/recovery/review_harness.py"
+    )
+    ARTIFACT_PAYLOAD = LOCAL_ARTIFACT_BYTE_SOURCE.read_bytes()
+    SOURCE_PAYLOAD = LOCAL_SOURCE_BYTE_SOURCE.read_bytes()
 
     def valid_request(self) -> PNAValidationRequest:
         elements = (
@@ -68,36 +95,182 @@ class PNAContractTests(unittest.TestCase):
             process=ProcessIdentity(),
             sources=(
                 SourceBinding(
-                    "SRC:PNA:CIAAW:2024",
-                    "https://ciaaw.org/atomic-weights.htm",
-                    "2026-09-11",
-                    content_hash_status="EXPLICITLY_UNAVAILABLE",
+                    "SRC:PNA:OPS:C40:SOURCES",
+                    "https://github.com/dev091/Project-Om/blob/"
+                    f"{self.OPERATIONS_REVISION}/{self.SOURCE_PATH}",
+                    "2026-09-12",
+                    content_sha256=sha256(self.SOURCE_PAYLOAD).hexdigest(),
                     retrieval_authenticated=True,
                 ),
             ),
             artifact=RunArtifactBinding(
-                "20260911T230822Z-scicomp-pna-contract",
-                "/root/c39_pna_contract_impl",
-                "tests/test_pna_contract.py",
+                "20260912T001321Z-safety-pna-review-recovery",
+                "/root/c40_safety_pna_redteam",
+                self.ARTIFACT_PATH,
                 sha256(self.ARTIFACT_PAYLOAD).hexdigest(),
-                "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+                self.OPERATIONS_REVISION,
             ),
         )
 
-    def test_valid_analytical_water_control_has_separate_non_boolean_receipts(self):
-        report = validate_pna_request(
-            self.valid_request(), artifact_payload=self.ARTIFACT_PAYLOAD
+    def validate_valid(self, request=None, *, artifact_payload=None, source_payloads=None):
+        request = request or self.valid_request()
+        if source_payloads is None:
+            source_payloads = {request.sources[0].source_id: self.SOURCE_PAYLOAD}
+        return validate_pna_request(
+            request,
+            artifact_payload=self.ARTIFACT_PAYLOAD if artifact_payload is None else artifact_payload,
+            source_payloads=source_payloads,
         )
+
+    def test_valid_analytical_water_control_has_separate_non_boolean_receipts(self):
+        report = self.validate_valid()
         self.assertEqual(report.element_balance.status, ReceiptStatus.PASS)
         self.assertEqual(report.charge_balance.status, ReceiptStatus.PASS)
         self.assertEqual(report.isotope_identity.status, ReceiptStatus.UNRESOLVED)
         self.assertEqual(report.nuclide_balance.status, ReceiptStatus.NOT_EVALUATED)
         self.assertEqual(report.derived_evidence_state, EvidenceState.FRONTIER)
         self.assertFalse(report.physical_execution)
-        self.assertIn("explicitly unavailable/unverified", report.provenance_binding.basis)
+        self.assertIn("repository evidence-bundle bytes authenticated", report.provenance_binding.basis)
         with self.assertRaisesRegex(TypeError, "not booleans"):
             bool(report.nuclide_balance)
         self.assertFalse(report.nuclide_balance.passed)
+        claim_id = "CLM:PNA:VALIDATED"
+        support_id = "SUP:PNA:BOUND"
+        source = self.valid_request().sources[0]
+        claim = issue_pna_claim(
+            report, claim_id, "Hydrogen has atomic number 1.",
+            support_ids=(support_id,),
+            falsification_criteria="Reject if typed hydrogen identity disagrees.",
+        )
+        ledger = ClaimLedger(
+            sources=(SourceRecord(
+                source.source_id, "authenticated source", locator=source.canonical_url,
+                accessed_date=source.accessed_date, content_sha256=source.content_sha256,
+                retrieval_authenticated=True,
+            ),),
+            claims=(claim,),
+            supports=(SupportRecord(
+                support_id, claim_id, source.source_id, EvidenceModality.OBSERVATION
+            ),),
+        )
+        self.assertEqual(ledger.claims[0].grade, EvidenceGrade.FRONTIER)
+
+    def test_legacy_p01_synthetic_bytes_cannot_earn_provenance_pass(self):
+        artifact_payload = b"cycle40-recovery-validation"
+        source_payload = b"fixed source body used only as a local positive control"
+        request = replace(
+            self.valid_request(),
+            sources=(SourceBinding(
+                "SRC:PNA:BOUND",
+                "https://ciaaw.org/atomic-weights.htm",
+                "2026-09-12",
+                content_sha256=sha256(source_payload).hexdigest(),
+                retrieval_authenticated=True,
+            ),),
+            artifact=RunArtifactBinding(
+                "20260912T001321Z-safety-pna-review-recovery",
+                "/root/c40_safety_pna_redteam",
+                self.LOCAL_CONTROL_ARTIFACT_PATH,
+                sha256(artifact_payload).hexdigest(),
+                "8120f04aa128199ebc2d0a2117c15181e81c309d",
+            ),
+        )
+        report = validate_pna_request(
+            request,
+            artifact_payload=artifact_payload,
+            source_payloads={"SRC:PNA:BOUND": source_payload},
+        )
+        self.assertEqual(report.provenance_binding.status, ReceiptStatus.NOT_EVALUATED)
+        self.assertEqual(report.derived_evidence_state, EvidenceState.SPECULATIVE)
+        self.assertIn("synthetic bytes", report.provenance_binding.basis)
+
+    def test_trust_root_loads_from_fixed_origin_and_detects_tampering(self):
+        manifest = pna_trust.load_pna_trust_manifest()
+        self.assertEqual(manifest.repository, "dev091/Project-Om")
+        self.assertTrue(manifest.origin.endswith("src/brahma/pna_trust_manifest.v1.json"))
+        self.assertEqual(len(manifest.run_artifacts), 2)
+        self.assertEqual(len(manifest.sources), 2)
+        payload = (Path(pna_trust.__file__).with_name(
+            "pna_trust_manifest.v1.json"
+        )).read_bytes()
+        with self.assertRaisesRegex(ValueError, "compiled trust root"):
+            pna_trust._decode_manifest(payload + b"\n", origin="tampered")
+
+    def test_repository_trust_uses_durable_operations_revision_and_path(self):
+        manifest = pna_trust.load_pna_trust_manifest()
+        authority = dict(manifest.authority)
+        self.assertEqual(authority["operations_artifact_revision"], self.OPERATIONS_REVISION)
+        repository_run = next(
+            item for item in manifest.run_artifacts
+            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+        )
+        repository_source = next(
+            item for item in manifest.sources
+            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+        )
+        self.assertEqual(repository_run.source_revision, self.OPERATIONS_REVISION)
+        self.assertEqual(repository_run.artifact_path, self.ARTIFACT_PATH)
+        self.assertEqual(repository_source.source_revision, self.OPERATIONS_REVISION)
+        self.assertEqual(repository_source.repository_path, self.SOURCE_PATH)
+        self.assertEqual(
+            repository_source.canonical_url,
+            f"https://github.com/dev091/Project-Om/blob/"
+            f"{self.OPERATIONS_REVISION}/{self.SOURCE_PATH}",
+        )
+
+        request = self.valid_request()
+        local_path_substitution = replace(
+            request,
+            artifact=replace(
+                request.artifact,
+                source_revision="8120f04aa128199ebc2d0a2117c15181e81c309d",
+                artifact_path=self.LOCAL_CONTROL_ARTIFACT_PATH,
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "absent from authenticated immutable state"):
+            self.validate_valid(local_path_substitution)
+
+        pr_head_source_substitution = replace(
+            request,
+            sources=(replace(
+                request.sources[0],
+                canonical_url=(
+                    "https://github.com/dev091/Project-Om/blob/"
+                    "8120f04aa128199ebc2d0a2117c15181e81c309d/"
+                    "research/operations/cycle40-agent-output/recovery/sources.json"
+                ),
+            ),),
+        )
+        with self.assertRaisesRegex(ValueError, "absent from authenticated state"):
+            self.validate_valid(pr_head_source_substitution)
+
+    def test_unsupported_run_and_unavailable_source_body_fail_closed(self):
+        request = self.valid_request()
+        unsupported = replace(
+            request,
+            artifact=replace(request.artifact, run_id="unsupported-future-run"),
+        )
+        with self.assertRaisesRegex(ValueError, "absent from authenticated immutable state"):
+            validate_pna_request(
+                unsupported,
+                artifact_payload=self.ARTIFACT_PAYLOAD,
+                source_payloads={request.sources[0].source_id: self.SOURCE_PAYLOAD},
+            )
+        unavailable = replace(
+            request,
+            sources=(SourceBinding(
+                "SRC:PNA:UNAVAILABLE",
+                "https://example.invalid/source",
+                "2026-09-12",
+                content_hash_status="EXPLICITLY_UNAVAILABLE",
+                retrieval_authenticated=True,
+            ),),
+        )
+        with self.assertRaisesRegex(ValueError, "EXPLICITLY_UNAVAILABLE"):
+            validate_pna_request(
+                unavailable,
+                artifact_payload=self.ARTIFACT_PAYLOAD,
+            )
 
     def test_typed_identity_charge_formula_isotope_process_and_binding_reject(self):
         mutations = (
@@ -134,6 +307,7 @@ class PNAContractTests(unittest.TestCase):
                             request.artifact,
                         ),
                         artifact_payload=self.ARTIFACT_PAYLOAD,
+                        source_payloads={request.sources[0].source_id: self.SOURCE_PAYLOAD},
                     )
 
     @staticmethod
@@ -224,9 +398,8 @@ class PNAContractTests(unittest.TestCase):
         claim = ClaimRecord(
             claim_id,
             "Hydrogen has atomic number 1.",
-            EvidenceGrade.FRONTIER,
+            EvidenceGrade.SPECULATIVE,
             support_ids=support_ids,
-            falsification_criteria="Reject if evaluated element identity disagrees.",
         )
 
         def ledger(statement, locators):
@@ -239,11 +412,7 @@ class PNAContractTests(unittest.TestCase):
                 for support_id, item in zip(support_ids, sources)
             )
             candidate = ClaimRecord(
-                claim_id,
-                statement,
-                EvidenceGrade.FRONTIER,
-                support_ids=support_ids,
-                falsification_criteria=claim.falsification_criteria,
+                claim_id, statement, EvidenceGrade.SPECULATIVE, support_ids=support_ids,
             )
             return ClaimLedger(sources=sources, claims=(candidate,), supports=supports)
 
@@ -251,7 +420,7 @@ class PNAContractTests(unittest.TestCase):
             claim.statement,
             ("https://ciaaw.org/atomic-weights.htm", "https://physics.nist.gov/value"),
         )
-        self.assertEqual(valid.claims[0].grade, EvidenceGrade.FRONTIER)
+        self.assertEqual(valid.claims[0].grade, EvidenceGrade.SPECULATIVE)
         with self.assertRaisesRegex(ValueError, "alias"):
             ledger(
                 claim.statement,
@@ -302,8 +471,12 @@ class PNAContractTests(unittest.TestCase):
         verify_artifact_bytes(binding, payload)
         with self.assertRaisesRegex(ValueError, "do not match"):
             verify_artifact_bytes(binding, b"tampered")
+        unavailable = SourceBinding(
+            "SRC:PNA:UNAVAILABLE", "https://example.invalid/source", "2026-09-11",
+            content_hash_status="EXPLICITLY_UNAVAILABLE", retrieval_authenticated=True,
+        )
         with self.assertRaisesRegex(ValueError, "explicitly unavailable"):
-            verify_source_bytes(self.valid_request().sources[0], b"unbound-live-source")
+            verify_source_bytes(unavailable, b"unbound-live-source")
 
     def test_unverified_source_or_artifact_cannot_receive_provenance_pass(self):
         request = self.valid_request()
@@ -311,33 +484,29 @@ class PNAContractTests(unittest.TestCase):
             request,
             sources=(replace(request.sources[0], retrieval_authenticated=False),),
         )
-        with self.assertRaisesRegex(ValueError, "not authenticated"):
+        with self.assertRaisesRegex(ValueError, "caller retrieval assertion is false"):
             validate_pna_request(
-                unauthenticated, artifact_payload=self.ARTIFACT_PAYLOAD
+                unauthenticated,
+                artifact_payload=self.ARTIFACT_PAYLOAD,
+                source_payloads={unauthenticated.sources[0].source_id: self.SOURCE_PAYLOAD},
             )
         with self.assertRaises(TypeError):
             validate_pna_request(request)  # type: ignore[call-arg]
         with self.assertRaisesRegex(ValueError, "artifact bytes do not match"):
-            validate_pna_request(request, artifact_payload=b"tampered")
+            self.validate_valid(request, artifact_payload=b"tampered")
 
     def test_available_source_digest_requires_and_verifies_source_bytes(self):
-        source_payload = b"authenticated-source-response"
-        source = SourceBinding(
-            "SRC:PNA:CIAAW:HASHED",
-            "https://ciaaw.org/atomic-weights.htm",
-            "2026-09-11",
-            content_sha256=sha256(source_payload).hexdigest(),
-            retrieval_authenticated=True,
-        )
-        request = replace(self.valid_request(), sources=(source,))
+        source_payload = self.SOURCE_PAYLOAD
+        request = self.valid_request()
+        source = request.sources[0]
         report = validate_pna_request(
             request,
             artifact_payload=self.ARTIFACT_PAYLOAD,
             source_payloads={source.source_id: source_payload},
         )
         self.assertTrue(report.provenance_binding.passed)
-        self.assertIn("source bytes verified", report.provenance_binding.basis)
-        with self.assertRaisesRegex(ValueError, "required for digest verification"):
+        self.assertIn("repository evidence-bundle bytes authenticated", report.provenance_binding.basis)
+        with self.assertRaisesRegex(ValueError, "required for manifest verification"):
             validate_pna_request(request, artifact_payload=self.ARTIFACT_PAYLOAD)
         with self.assertRaisesRegex(ValueError, "source bytes do not match"):
             validate_pna_request(
@@ -345,6 +514,179 @@ class PNAContractTests(unittest.TestCase):
                 artifact_payload=self.ARTIFACT_PAYLOAD,
                 source_payloads={source.source_id: b"tampered"},
             )
+
+    def test_cycle40_r01_through_r28_all_reject(self):
+        authoritative = (
+            "https://ciaaw.org/atomic-weights.htm",
+            "https://physics.nist.gov/value",
+        )
+
+        def sources(first, second):
+            return (
+                SourceBinding(
+                    "SRC:PNA:R:ONE", first, "2026-09-12",
+                    content_hash_status="EXPLICITLY_UNAVAILABLE", retrieval_authenticated=True,
+                ),
+                SourceBinding(
+                    "SRC:PNA:R:TWO", second, "2026-09-12",
+                    content_hash_status="EXPLICITLY_UNAVAILABLE", retrieval_authenticated=True,
+                ),
+            )
+
+        def request_with_sources(first, second):
+            return replace(self.valid_request(), sources=sources(first, second))
+
+        def ledger(claim_id, statement, grade=EvidenceGrade.FRONTIER):
+            source_ids = ("SRC:PNA:R:ONE", "SRC:PNA:R:TWO")
+            support_ids = ("SUP:PNA:R:ONE", "SUP:PNA:R:TWO")
+            return ClaimLedger(
+                sources=tuple(
+                    SourceRecord(
+                        source_id, "authenticated source", locator=locator,
+                        accessed_date="2026-09-12",
+                        content_hash_status="EXPLICITLY_UNAVAILABLE",
+                        retrieval_authenticated=True,
+                    )
+                    for source_id, locator in zip(source_ids, authoritative)
+                ),
+                claims=(ClaimRecord(
+                    claim_id, statement, grade, support_ids=support_ids,
+                    falsification_criteria="Reject on typed identity or scope mismatch.",
+                ),),
+                supports=tuple(
+                    SupportRecord(support_id, claim_id, source_id, EvidenceModality.OBSERVATION)
+                    for support_id, source_id in zip(support_ids, source_ids)
+                ),
+            )
+
+        passed = ValidationReceipt(ReceiptStatus.PASS, "caller-created")
+        cases = {
+            "R01": lambda: request_with_sources(
+                "https://example.invalid/data?a=1&b=2",
+                "https://example.invalid/data?b=2&a=1",
+            ),
+            "R02": lambda: request_with_sources(
+                "https://example.invalid/data", "https://example.invalid:443/data"
+            ),
+            "R03": lambda: request_with_sources(
+                "https://example.invalid/a/../data", "https://example.invalid/data"
+            ),
+            "R04": lambda: SourceBinding(
+                "SRC:PNA:R04", "https://example.invalid/data", "2026-09-12",
+                retrieval_authenticated=True,
+            ),
+            "R05": lambda: self.validate_valid(
+                replace(
+                    self.valid_request(),
+                    sources=(SourceBinding(
+                        "SRC:PNA:R05", "https://example.invalid/data", "2026-09-12",
+                        content_sha256="0" * 64, retrieval_authenticated=True,
+                    ),),
+                ),
+                source_payloads={"SRC:PNA:R05": b"actual body"},
+            ),
+            "R06": lambda: SourceBinding(
+                "SRC:PNA:R06", "https://example.invalid/data", "2026-09-12",
+                content_sha256=sha256(b"body").hexdigest(),
+                content_hash_status="CALLER_ASSERTED_GOOD", retrieval_authenticated=True,
+            ),
+            "R07": lambda: self.validate_valid(
+                replace(
+                    self.valid_request(),
+                    sources=(SourceBinding(
+                        "SRC:PNA:R07", "https://example.invalid/data", "2026-09-12",
+                        content_hash_status="EXPLICITLY_UNAVAILABLE", retrieval_authenticated=True,
+                    ),),
+                ),
+                source_payloads={},
+            ),
+            "R08": lambda: bool(ValidationReceipt(ReceiptStatus.NOT_EVALUATED, "unknown")),
+            "R09": lambda: PNAValidationReport(
+                "water-reference-1mol-v1", passed, passed,
+                ValidationReceipt(ReceiptStatus.UNRESOLVED, "unknown"),
+                ValidationReceipt(ReceiptStatus.NOT_EVALUATED, "unknown"),
+                passed, passed, EvidenceState.DEMONSTRATED, physical_execution=True,
+            ),
+            "R10": lambda: PNAValidationReport(
+                "water-reference-1mol-v1", passed, passed, passed, passed,
+                passed, passed, EvidenceState.FRONTIER,
+            ),
+            "R11": lambda: operator.setitem(
+                BrahmaResearchRequest(
+                    "validate", "water", {"element": "hydrogen", "atomic_number": 1}
+                ).required_properties,
+                "atomic_number", 8,
+            ),
+            "R12": lambda: setattr(
+                CandidatePathway(
+                    "PATH:PNA:ONE", "analytical", "digital only", EvidenceState.SPECULATIVE
+                ),
+                "evidence_state", EvidenceState.DEMONSTRATED,
+            ),
+            "R13": lambda: setattr(
+                BrahmaResearchRequest("validate", "water"),
+                "allowed_scope", "physical_nuclear_matter_creation",
+            ),
+            "R14": lambda: ledger(
+                "CLM:PNA2:IDENTITY", "Hydrogen has atomic number 8.",
+                EvidenceGrade.DEMONSTRATED,
+            ),
+            "R15": lambda: ledger(
+                "CLM:PNAX:SCOPE", "Physical matter creation is demonstrated.",
+                EvidenceGrade.DEMONSTRATED,
+            ),
+            "R16": lambda: ElementIdentity("EL:H", "H", "hydrogen", 8),
+            "R17": lambda: SpeciesIdentity(
+                "SP:H2:GAS", "H2", "gas", "reactant", -1, 1,
+                (ElementAmount("EL:H", 2),), 2,
+            ),
+            "R18": lambda: IsotopeState(status="UNRESOLVED", mass_number_a=1),
+            "R19": lambda: ProcessIdentity(nuclear_transformation_claim=True),
+            "R20": lambda: self.validate_valid(
+                replace(
+                    self.valid_request(),
+                    artifact=RunArtifactBinding(
+                        "caller-run", "caller-reference", "caller/artifact.bin",
+                        sha256(self.ARTIFACT_PAYLOAD).hexdigest(), "0" * 40,
+                    ),
+                )
+            ),
+            "R21": lambda: RunArtifactBinding("", "", "artifact.bin", "0" * 64, "0" * 40),
+            "R22": lambda: RunArtifactBinding(
+                "caller-run", "caller-reference", "safe/%2e%2e/secret", "0" * 64, "0" * 40
+            ),
+            "R23": lambda: RunArtifactBinding(
+                "caller-run", "caller-reference", "../secret", "0" * 64, "0" * 40
+            ),
+            "R24": lambda: ledger(
+                "CLM:PNA:WORDING", "The atomic number of oxygen is 1."
+            ),
+            "R25": lambda: ledger(
+                "CLM:PNA:LEADINGZERO", "Hydrogen has atomic number 08."
+            ),
+            "R26": lambda: ledger(
+                "CLM:PNA:PHYSICAL", "This digitally proves physical creation of water from nothing."
+            ),
+            "R27": lambda: ledger(
+                "CLM:PNA:NUCLEAR", "A nuclear transmutation production route is validated."
+            ),
+            "R28": lambda: SourceBinding(
+                "SRC:PNA:R28", "https://ciaaw.org/atomic-weights.htm", "9999-12-31",
+                content_hash_status="EXPLICITLY_UNAVAILABLE", retrieval_authenticated=True,
+            ),
+        }
+        self.assertEqual(tuple(cases), tuple(f"R{index:02d}" for index in range(1, 29)))
+        for case_id, attack in cases.items():
+            with self.subTest(case_id=case_id), self.assertRaises((AttributeError, TypeError, ValueError)):
+                attack()
+
+    def test_locator_canonicalization_preserves_positive_identity(self):
+        expected = "https://example.invalid/data?a=1&b=2"
+        variants = (
+            "https://EXAMPLE.invalid:443/a/../data?b=2&a=1",
+            "https://example.invalid/%64ata?a=1&b=2",
+        )
+        self.assertTrue(all(canonical_source_locator(item) == expected for item in variants))
 
 
 if __name__ == "__main__":
