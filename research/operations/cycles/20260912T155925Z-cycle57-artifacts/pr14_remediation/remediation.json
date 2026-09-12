@@ -1,0 +1,35 @@
+{
+  "schema_version": "project-om-c57-pr14-remediation-v1",
+  "target": {
+    "pr": 14,
+    "revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+    "tree": "a190b1728f1106881dd5461a287317e4983ee6eb"
+  },
+  "changes": [
+    {
+      "blocker": "PR13-B01",
+      "resolution": "All security-relevant JSON bytes are parsed with recursive duplicate-member rejection before ordinary object materialization."
+    },
+    {
+      "blocker": "PR13-B02",
+      "resolution": "Raw origin identity is read literally from the common Git directory, supporting a valid linked worktree while retaining isolated fixed-Git semantics and rejecting include/includeIf, pushurl and url.* rewrites."
+    },
+    {
+      "blocker": "PR13-B03",
+      "resolution": "Loader now binds the immediate Cycle 56 PR13 Safety REJECT, and exact closed authority bytes are proposed for lead publication on the operations branch."
+    }
+  ],
+  "changed_paths": [
+    "research/evidence/water/v2/validate_package.py",
+    "tests/test_water_source_package.py"
+  ],
+  "authority_proposal": {
+    "local_path": "target-authority.proposed.json",
+    "operations_path": "research/operations/authorities/20260912T155925Z-pr14-water-target.json",
+    "bytes": 886,
+    "git_blob_sha1": "e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9",
+    "sha256": "0e0197d4d74226273bcb56510b884dc52e38d3c83f5be98d37057d7130e1d06b",
+    "publication_owner": "lead_assistant",
+    "publication_status": "PROPOSED_NOT_YET_OPERATIONS_COMMITTED"
+  }
+}
