@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T185656Z",
-  "manifest_revision": 76,
+  "manifest_revision": 77,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9597,16 +9597,16 @@
       "dependencies": [
         "phase1-brahma-water-contract-6/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T17:34:05Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T185656Z-pr18-safety-review",
       "execution_reference": "/root/c61_pr18_safety_review",
       "started_at": "2026-09-12T18:56:56Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T19:10:28Z",
+      "output": "PR #18 exact-head Safety REJECT. Exact target/authority and 28/28 implementation artifacts authenticated. Historical 54/54 invalid cases rejected with controls 6/6; fresh matrix found 5/15 invalid cases unsafe accepted, controls 6/6, false rejects 0. Blockers: B01/B03 external immutable authority and exact PR identity not consumed (same-tree sibling accepted); B02 effective Git origin not bound (two insteadOf rewrites accepted); B04 regular-file/mode/root containment missing (two same-byte external symlinks accepted). Focused 12/12, affected 46/46, full 232/232, startup 3/3; water byte-identical.",
+      "output_sha256": "7bdb8b803f339b1ab23cbdca9ca1cb980663c6048866edf55585e8bd6f6ff3ed",
+      "error": "Acceptance failure: fresh independent matrix produced 5/15 unsafe acceptances (B01/B03, B02, B04).",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T185656Z",
@@ -9620,7 +9620,31 @@
         "implementation_artifact_commit": "8f022067952d0db3768d0cad39d506209f80e41b",
         "operations_parent": "02f5a4b5bec59b2f8bf4f10ce5bff0ba32b2b36f",
         "operations_state_blob": "08a481153b51833937ab0e6cba83e3397f0fd512",
-        "started_at": "2026-09-12T18:56:56Z"
+        "started_at": "2026-09-12T18:56:56Z",
+        "artifact_commit": "98b2ce3ef9210ecc11bddcfd3f474df145c00d87",
+        "artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr18_safety_review",
+        "artifact_manifest_blob": "0d39954061ffcef0d3738f0ccedfed0e4dd872de",
+        "artifact_manifest_sha256": "eeb598d95b2447d37a0f73d873bfdcc4de31563a9043b79ed089b1046745efd0",
+        "artifact_terminal_blob": "0263279049b7dda748f90a202ca43fbfb1ed1b13",
+        "artifact_terminal_sha256": "7bdb8b803f339b1ab23cbdca9ca1cb980663c6048866edf55585e8bd6f6ff3ed",
+        "artifact_decision_blob": "77251b24dfc3b04729b876b9d092feabab6525ef",
+        "finished_at": "2026-09-12T19:10:28Z",
+        "disposition": "REJECT",
+        "implementation_artifacts_verified": "28/28",
+        "tests": {
+          "historical": "54/54 invalid rejected; controls 6/6",
+          "fresh": "10/15 invalid rejected; 5 unsafe accepts; controls 6/6; 0 false rejects",
+          "focused": "12/12",
+          "affected": "46/46",
+          "full": "232/232",
+          "startup": "3/3",
+          "water": "byte-identical"
+        },
+        "blockers": [
+          "PR18-B01/B03 external immutable authority and exact PR identity not consumed; unauthorized same-tree sibling accepted",
+          "PR18-B02 effective Git origin not bound; local insteadOf rewrite accepted for authority and target repositories",
+          "PR18-B04 dependency closure lacks regular-file/mode/root-containment; same-byte external symlinks accepted"
+        ]
       }
     },
     {
@@ -9661,7 +9685,54 @@
         "authority_revision": "8f022067952d0db3768d0cad39d506209f80e41b",
         "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81"
       }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-7/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Remediate PR18-B01/B03, B02 and B04 on a separately versioned candidate rooted at exact rejected PR18 head without altering its failure evidence.",
+      "desired_outcomes": [
+        "Loader consumes immutable external authority selecting exact candidate revision/PR",
+        "Effective Git origins cannot be rewritten by local config",
+        "All executed dependencies are regular in-repository files with authenticated modes/bytes"
+      ],
+      "acceptance_criteria": [
+        "Authenticate PR18 exact head/tree and Cycle61 Safety rejection/artifacts.",
+        "Require the external operations authority at exact revision/path/blob and exact candidate PR/revision/tree/parent; reject same-tree siblings.",
+        "Reject local/system/global/worktree Git URL rewrites and bind effective target/authority origins.",
+        "Reject symlink/non-regular/out-of-root dependency paths and bind file modes plus bytes for all executed imports.",
+        "Replay historical54 and Cycle61 fresh15 with controls; zero unsafe accepts/false rejects; run focused/affected/full/startup/water; publish a new draft only."
+      ],
+      "ownership": "New PR18-B remediation branch/draft PR/tests and proposed authority only; no PR18/prior/main/operations/deployment/external/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-6-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T19:10:28Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T185656Z-pr18-b01-b04-remediation",
+      "execution_reference": "/root/c61_pr18_remediation",
+      "started_at": "2026-09-12T19:13:10Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T185656Z",
+        "basis_pr": 18,
+        "basis_revision": "c60e3c73caf693f6698973698999481d97a4a042",
+        "basis_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "basis_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "rejected_review_artifact_commit": "98b2ce3ef9210ecc11bddcfd3f474df145c00d87",
+        "rejected_review_terminal_blob": "0263279049b7dda748f90a202ca43fbfb1ed1b13",
+        "rejected_review_decision_blob": "77251b24dfc3b04729b876b9d092feabab6525ef",
+        "operations_parent": "98b2ce3ef9210ecc11bddcfd3f474df145c00d87",
+        "operations_state_blob": "74f4bda718c0871c053e8de5cb06ffa82937e3c2",
+        "started_at": "2026-09-12T19:13:10Z"
+      }
     }
   ],
-  "updated_at": "2026-09-12T18:56:56Z"
+  "updated_at": "2026-09-12T19:13:10Z"
 }

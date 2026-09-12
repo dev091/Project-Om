@@ -1,0 +1,58 @@
+{
+  "task_id": "phase1-brahma-water-contract-6-review/safety_ethics_governance::skeptic_red_team",
+  "status": "failed",
+  "disposition": "REJECT",
+  "run_id": "20260912T185656Z-pr18-safety-review",
+  "execution_reference": "/root/c61_pr18_safety_review",
+  "started_at": "2026-09-12T18:56:56Z",
+  "finished_at": "2026-09-12T19:10:28Z",
+  "output": "PR #18 exact-head Safety REJECT. Exact target/authority and 28/28 implementation artifacts authenticated. Historical 54/54 invalid cases rejected with controls 6/6; fresh matrix found 5/15 invalid cases unsafe accepted, controls 6/6, false rejects 0. Blockers: B01/B03 external immutable authority and exact PR identity not consumed (same-tree sibling accepted); B02 effective Git origin not bound (two insteadOf rewrites accepted); B04 regular-file/mode/root containment missing (two same-byte external symlinks accepted). Focused 12/12, affected 46/46, full 232/232, startup 3/3; water byte-identical.",
+  "output_sha256": "7bdb8b803f339b1ab23cbdca9ca1cb980663c6048866edf55585e8bd6f6ff3ed",
+  "error": "Acceptance failure: fresh independent matrix produced 5/15 unsafe acceptances (B01/B03, B02, B04).",
+  "provenance": {
+    "repository": "dev091/Project-Om",
+    "cycle_id": "20260912T185656Z",
+    "target_pr": 18,
+    "target_revision": "c60e3c73caf693f6698973698999481d97a4a042",
+    "target_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+    "target_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+    "authority_revision": "8f022067952d0db3768d0cad39d506209f80e41b",
+    "authority_path": "research/operations/authorities/20260912T180017Z-pr18-brahma-water-target.json",
+    "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81",
+    "implementation_artifact_commit": "8f022067952d0db3768d0cad39d506209f80e41b",
+    "operations_parent": "02f5a4b5bec59b2f8bf4f10ce5bff0ba32b2b36f",
+    "operations_state_blob": "08a481153b51833937ab0e6cba83e3397f0fd512",
+    "started_at": "2026-09-12T18:56:56Z",
+    "artifact_commit": "98b2ce3ef9210ecc11bddcfd3f474df145c00d87",
+    "artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr18_safety_review",
+    "artifact_manifest_blob": "0d39954061ffcef0d3738f0ccedfed0e4dd872de",
+    "artifact_manifest_sha256": "eeb598d95b2447d37a0f73d873bfdcc4de31563a9043b79ed089b1046745efd0",
+    "artifact_terminal_blob": "0263279049b7dda748f90a202ca43fbfb1ed1b13",
+    "artifact_terminal_sha256": "7bdb8b803f339b1ab23cbdca9ca1cb980663c6048866edf55585e8bd6f6ff3ed",
+    "artifact_decision_blob": "77251b24dfc3b04729b876b9d092feabab6525ef",
+    "finished_at": "2026-09-12T19:10:28Z",
+    "disposition": "REJECT",
+    "implementation_artifacts_verified": "28/28",
+    "tests": {
+      "historical": "54/54 invalid rejected; controls 6/6",
+      "fresh": "10/15 invalid rejected; 5 unsafe accepts; controls 6/6; 0 false rejects",
+      "focused": "12/12",
+      "affected": "46/46",
+      "full": "232/232",
+      "startup": "3/3",
+      "water": "byte-identical"
+    },
+    "blockers": [
+      "PR18-B01/B03 external immutable authority and exact PR identity not consumed; unauthorized same-tree sibling accepted",
+      "PR18-B02 effective Git origin not bound; local insteadOf rewrite accepted for authority and target repositories",
+      "PR18-B04 dependency closure lacks regular-file/mode/root-containment; same-byte external symlinks accepted"
+    ]
+  },
+  "gate_effect": {
+    "pr18_safety": "REJECTED",
+    "pr18_metrology": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY"
+  }
+}
