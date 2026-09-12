@@ -1,0 +1,35 @@
+{
+  "schema_version": "project-om-role-start-v1",
+  "cycle_id": "20260912T070452Z",
+  "task_id": "phase1-workbench-remediation-2/ai_for_science::computational_scientist",
+  "team_id": "ai_for_science",
+  "role": "computational_scientist",
+  "run_id": "20260912T070452Z-pr2-remediation-2",
+  "execution_reference": "/root/c47_pr2_remediation2",
+  "backend": "ChatGPT task-scoped collaboration agent",
+  "started_at": "2026-09-12T07:18:23.525Z",
+  "operations_parent_commit": "0cae0806d8a0571b70b5b7eb04bd30647461febd",
+  "operations_parent_state_blob": "7291efb436b89bfd5e2a96be671457aac173c138",
+  "target_revision": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+  "dependency_evidence": {
+    "review_task": "phase1-workbench-remediation-review-recovery-1/ai_for_science::skeptic_red_team",
+    "review_result_commit": "0cae0806d8a0571b70b5b7eb04bd30647461febd",
+    "review_artifact_commit": "901ff9513ecef947c04d6d5c6a06fedadad37626",
+    "review_terminal_blob": "2a3050802a085095c6b6f320f47106e26bcd514f",
+    "decision": "REJECT_PENDING_REMEDIATION",
+    "blockers": [
+      "CON-WB-C47-001",
+      "CON-WB-C47-002",
+      "CON-WB-C47-003"
+    ]
+  },
+  "ownership": "Source/tests only on PR #2 branch feat/measured-self-improvement-20260911; no PR #1/PR #3/main/operations writes, merge, deployment, external contact, paid API, credentials/billing/permissions or physical action.",
+  "acceptance_criteria": [
+    "Preserve Cycle 47 rejection and reproduce all three CON-WB-C47 blockers before changing code.",
+    "Require an immutable loader-minted authority token or equivalent repository-verified object before source_revision_authenticated can be true; caller-populated Candidate fields alone must fail.",
+    "Require checkpoint.json in the signed artifact manifest and reject any omission or self-consistent report rewrite.",
+    "Bind every executed Python source/module path to the authenticated repository manifest; reject unlisted command sources while retaining bounded dependency/timeout/output behavior.",
+    "Retain all prior 14 controls, public-fixture development-only labeling, failed-candidate/champion rules, affected/full tests and exact-head CI; publish only a non-forced reviewable PR #2 commit."
+  ],
+  "command_processes_counted_as_agents": false
+}
