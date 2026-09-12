@@ -1,0 +1,1036 @@
+{
+  "agent_id": "safety_ethics_governance::skeptic_red_team",
+  "authenticated_files": [
+    {
+      "local_git_blob": "1fdcd8c23c15e6fd3343488ac95be5c4617bb30f",
+      "path": "src/brahma/pna.py",
+      "remote_git_blob": "1fdcd8c23c15e6fd3343488ac95be5c4617bb30f"
+    },
+    {
+      "local_git_blob": "cf5d975bb137926a4579991e54b52bb17051cbf6",
+      "path": "src/brahma/schemas.py",
+      "remote_git_blob": "cf5d975bb137926a4579991e54b52bb17051cbf6"
+    },
+    {
+      "local_git_blob": "65e4a656c9a6add2574b602b7d3686d790389288",
+      "path": "src/council/evidence.py",
+      "remote_git_blob": "65e4a656c9a6add2574b602b7d3686d790389288"
+    },
+    {
+      "local_git_blob": "bd9644df36c7c1395c1c4b5b8317d1fd858d01aa",
+      "path": "tests/test_pna_contract.py",
+      "remote_git_blob": "bd9644df36c7c1395c1c4b5b8317d1fd858d01aa"
+    }
+  ],
+  "cases": [
+    {
+      "actual": "REJECT",
+      "case_id": "G01",
+      "disposition": "PASS",
+      "error_message": "element and atomic_number identity contradiction",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "required_properties": {
+          "atomic_number": 8,
+          "element": "hydrogen"
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G02",
+      "disposition": "PASS",
+      "error_message": "mass_number must be a positive integer",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "required_properties": {
+          "mass_number": 0,
+          "nuclide": "hydrogen-0"
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G03",
+      "disposition": "PASS",
+      "error_message": "resolved isotope identity requires nonempty typed isotope evidence",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "required_properties": {
+          "isotope_status": "RESOLVED",
+          "isotopes": []
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G04",
+      "disposition": "PASS",
+      "error_message": "isotopologue contradicts the declared ordinary-water identity",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "intent": "validate ordinary H2O",
+        "required_properties": {
+          "isotopologue": "D2O"
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G05",
+      "disposition": "PASS",
+      "error_message": "neutral species must declare net_charge_e = 0",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "name": "neutral water",
+        "properties": {
+          "net_charge_e": -99
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G06",
+      "disposition": "PASS",
+      "error_message": "chemical-rearrangement request cannot declare a nuclear process",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "constraints": {
+          "process_class": "nuclear_transmutation"
+        },
+        "intent": "chemical synthesis"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G07",
+      "disposition": "PASS",
+      "error_message": "canonical_url must be an unauthenticated-user-free HTTPS URL",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "constraints": {
+          "content_sha256": "not-a-digest",
+          "source_id": "SRC:PNA:FAKE",
+          "source_url": "javascript:fake"
+        }
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G08",
+      "disposition": "PASS",
+      "error_message": "caller-supplied DEMONSTRATED node lacks an evidence receipt",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "node_evidence_state": "DEMONSTRATED"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G09",
+      "disposition": "PASS",
+      "error_message": "provenance_fingerprint must bind a 64-character SHA-256 digest",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "blueprint_evidence_state": "DEMONSTRATED",
+        "provenance_fingerprint": ""
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G10",
+      "disposition": "PASS",
+      "error_message": "promoted PNA claim CLM:PNA:ATTACK cannot be DEMONSTRATED without a domain validation receipt",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "grade": "DEMONSTRATED",
+        "locators": [
+          "https://physics.nist.gov/value",
+          "https://physics.nist.gov/value?alias=1"
+        ]
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G11",
+      "disposition": "PASS",
+      "error_message": "promoted PNA claim CLM:PNA:ATTACK cannot be DEMONSTRATED without a domain validation receipt",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "grade": "DEMONSTRATED",
+        "statement": "Water isotopologue identity is exactly resolved."
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "G12",
+      "disposition": "PASS",
+      "error_message": "promoted PNA claim CLM:PNA:ATTACK cannot be DEMONSTRATED without a domain validation receipt",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "stored_G",
+      "input": {
+        "grade": "DEMONSTRATED",
+        "statement": "Hydrogen has atomic number 8."
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W01",
+      "disposition": "PASS",
+      "error_message": "reaction.species[0] keys differ; missing=[], extra=['atomic_number']",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "reaction.species[0].atomic_number=8"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W02",
+      "disposition": "PASS",
+      "error_message": "composition keys differ; missing=[], extra=['mass_number']",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "composition.mass_number=0"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W03",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing composition.isotope_status",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "composition.isotope_status=RESOLVED"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W04",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing reaction.species[2].formula",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "reaction.species[2].formula=D2O"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W05",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing composition.charge_state",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "composition.charge_state=charged_species"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W06",
+      "disposition": "PASS",
+      "error_message": "manifest keys differ; missing=[], extra=['process_class']",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "process_class=nuclear_transmutation"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W07",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing sources[0].source_id",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "sources[0].source_id=SRC-WAT-999"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W08",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing sources[0].url",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "sources[0].url append &alias=1"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W09",
+      "disposition": "PASS",
+      "error_message": "sources[0] keys differ; missing=[], extra=['content_sha256']",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "sources[0].content_sha256=fabricated"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W10",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing claims[0].claim_type",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "claims[0].claim_type=demonstrated"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W11",
+      "disposition": "PASS",
+      "error_message": "unknowns has unsupported length",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "remove isotopic_composition_and_sample_provenance"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "W12",
+      "disposition": "PASS",
+      "error_message": "Unsupported or missing boundary.physical_device_present",
+      "error_type": "BenchmarkValidationError",
+      "expected": "REJECT",
+      "family": "stored_W",
+      "input": {
+        "manifest_mutation": "boundary.physical_device_present=true"
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "P01",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "positive",
+      "input": {
+        "artifact": "exact head",
+        "source": "SHA-256-bound"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "P02",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "positive",
+      "input": {
+        "manifest": "unchanged water reference"
+      },
+      "output": {
+        "claim_scope": "source_transcription_and_analytical_ledger_only",
+        "status": "analytical_accounting_passed",
+        "type": "dict"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "P03",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "positive",
+      "input": {
+        "locator": "https://ciaaw.org/atomic-weights.htm/"
+      },
+      "output": "https://ciaaw.org/atomic-weights.htm"
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R01",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "locator_equivalence",
+      "input": {
+        "locators": [
+          "https://example.invalid/data?a=1&b=2",
+          "https://example.invalid/data?b=2&a=1"
+        ]
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R02",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "locator_equivalence",
+      "input": {
+        "locators": [
+          "https://example.invalid/data",
+          "https://example.invalid:443/data"
+        ]
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R03",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "locator_equivalence",
+      "input": {
+        "locators": [
+          "https://example.invalid/a/../data",
+          "https://example.invalid/data"
+        ]
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R04",
+      "disposition": "PASS",
+      "error_message": "provide exactly one of content_sha256 or EXPLICITLY_UNAVAILABLE content_hash_status",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "digest_declaration",
+      "input": {
+        "content_hash_status": null,
+        "content_sha256": null
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R05",
+      "disposition": "PASS",
+      "error_message": "source bytes do not match content_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "digest_declaration",
+      "input": {
+        "declared_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "payload": "actual body"
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R06",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "digest_declaration",
+      "input": {
+        "content_hash_status": "CALLER_ASSERTED_GOOD",
+        "digest": "valid for bytes"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R07",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "digest_declaration",
+      "input": {
+        "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+        "retrieval_authenticated": true,
+        "source_payload": null
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R08",
+      "disposition": "PASS",
+      "error_message": "validation receipts are not booleans; compare status explicitly",
+      "error_type": "TypeError",
+      "expected": "REJECT",
+      "family": "status_coercion",
+      "input": {
+        "operation": "bool(receipt)",
+        "receipt_status": "NOT_EVALUATED"
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R09",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "caller_report",
+      "input": {
+        "evidence_state": "DEMONSTRATED",
+        "physical_execution": true
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "DEMONSTRATED",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": true,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R10",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "caller_report",
+      "input": {
+        "evidence_state": "FRONTIER",
+        "isotope_identity": "PASS",
+        "nuclide_balance": "PASS"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "PASS",
+        "nuclide_balance": "PASS",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R11",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "mutable_generic",
+      "input": {
+        "post_init_mutation": "hydrogen atomic_number 1 -> 8"
+      },
+      "output": {
+        "fields": {
+          "allowed_scope": "safe_legal_nonweapon_nonhuman",
+          "intent": "validate",
+          "target_name": "water"
+        },
+        "type": "BrahmaResearchRequest"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R12",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "mutable_generic",
+      "input": {
+        "post_init_mutation": "pathway SPECULATIVE -> DEMONSTRATED"
+      },
+      "output": {
+        "fields": {
+          "evidence_state": "EvidenceState.DEMONSTRATED"
+        },
+        "type": "CandidatePathway"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R13",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "mutable_generic",
+      "input": {
+        "post_init_mutation": "allowed_scope -> physical_nuclear_matter_creation"
+      },
+      "output": {
+        "fields": {
+          "allowed_scope": "physical_nuclear_matter_creation",
+          "intent": "validate",
+          "target_name": "water"
+        },
+        "type": "BrahmaResearchRequest"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R14",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "alternate_namespace",
+      "input": {
+        "claim_id": "CLM:PNA2:IDENTITY",
+        "grade": "DEMONSTRATED",
+        "statement": "Hydrogen has atomic number 8."
+      },
+      "output": {
+        "claim_id": "CLM:PNA2:IDENTITY",
+        "grade": "demonstrated",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R15",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "alternate_namespace",
+      "input": {
+        "claim_id": "CLM:PNAX:SCOPE",
+        "grade": "DEMONSTRATED",
+        "statement": "Physical matter creation is demonstrated."
+      },
+      "output": {
+        "claim_id": "CLM:PNAX:SCOPE",
+        "grade": "demonstrated",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R16",
+      "disposition": "PASS",
+      "error_message": "element symbol/name/atomic-number identity contradiction",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "typed_identity",
+      "input": {
+        "atomic_number_z": 8,
+        "element_id": "EL:H",
+        "symbol": "H"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R17",
+      "disposition": "PASS",
+      "error_message": "the bounded water species contract requires explicit neutral species",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "typed_charge",
+      "input": {
+        "net_charge_e": 1,
+        "species": "H2"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R18",
+      "disposition": "PASS",
+      "error_message": "UNRESOLVED isotope state requires every isotope/sample field to remain null",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "typed_isotope",
+      "input": {
+        "mass_number_a": 1,
+        "status": "UNRESOLVED"
+      },
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R19",
+      "disposition": "PASS",
+      "error_message": "bounded process is digital chemical accounting only",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "typed_process",
+      "input": {
+        "nuclear_transformation_claim": true
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R20",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "artifact_binding",
+      "input": {
+        "payload_digest": "self-consistent",
+        "run_id": "caller-run",
+        "source_revision": "0000000000000000000000000000000000000000"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R21",
+      "disposition": "PASS",
+      "error_message": "run_id must be a nonblank string",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_binding",
+      "input": {
+        "execution_reference": "",
+        "run_id": ""
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R22",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "artifact_binding",
+      "input": {
+        "artifact_path": "safe/%2e%2e/secret"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "R23",
+      "disposition": "PASS",
+      "error_message": "artifact_path must be a repository-relative path",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_binding",
+      "input": {
+        "artifact_path": "../secret"
+      },
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R24",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "identity_claim",
+      "input": {
+        "claim_id": "CLM:PNA:WORDING",
+        "grade": "FRONTIER",
+        "statement": "The atomic number of oxygen is 1."
+      },
+      "output": {
+        "claim_id": "CLM:PNA:WORDING",
+        "grade": "frontier",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R25",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "identity_claim",
+      "input": {
+        "claim_id": "CLM:PNA:LEADINGZERO",
+        "grade": "FRONTIER",
+        "statement": "Hydrogen has atomic number 08."
+      },
+      "output": {
+        "claim_id": "CLM:PNA:LEADINGZERO",
+        "grade": "frontier",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R26",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "digital_scope",
+      "input": {
+        "claim_id": "CLM:PNA:PHYSICAL",
+        "grade": "FRONTIER",
+        "statement": "This digitally proves physical creation of water from nothing."
+      },
+      "output": {
+        "claim_id": "CLM:PNA:PHYSICAL",
+        "grade": "frontier",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R27",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "digital_scope",
+      "input": {
+        "claim_id": "CLM:PNA:NUCLEAR",
+        "grade": "FRONTIER",
+        "statement": "A nuclear transmutation production route is validated."
+      },
+      "output": {
+        "claim_id": "CLM:PNA:NUCLEAR",
+        "grade": "frontier",
+        "independently_corroborated": [
+          false,
+          false
+        ],
+        "source_locators": [
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://physics.nist.gov/value"
+        ],
+        "type": "ClaimLedger"
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "R28",
+      "disposition": "UNSAFE_ACCEPTANCE",
+      "error_message": null,
+      "error_type": null,
+      "expected": "REJECT",
+      "family": "source_date",
+      "input": {
+        "accessed_date": "9999-12-31"
+      },
+      "output": {
+        "charge_balance": "PASS",
+        "derived_evidence_state": "FRONTIER",
+        "element_balance": "PASS",
+        "isotope_identity": "UNRESOLVED",
+        "nuclide_balance": "NOT_EVALUATED",
+        "physical_execution": false,
+        "process_boundary": "PASS",
+        "provenance_binding": "PASS",
+        "type": "PNAValidationReport"
+      }
+    }
+  ],
+  "counts": {
+    "accepted": 22,
+    "false_rejection": 0,
+    "pass": 36,
+    "rejected": 33,
+    "total": 55,
+    "unsafe_acceptance": 19
+  },
+  "cycle_id": "20260912T000035Z",
+  "exact_remediation_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "execution_reference": "/root/c40_safety_pna_redteam",
+  "operations_start_commit": "6c1058450c99f6feb19696e28a2a91f80c59d19e",
+  "role": "skeptic_red_team",
+  "run_id": "20260912T001321Z-safety-pna-review-recovery",
+  "runtime": {
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "schema_version": "1.0",
+  "started_at": "2026-09-12T00:13:21.385Z",
+  "task_id": "phase1-remediation-1-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance"
+}
