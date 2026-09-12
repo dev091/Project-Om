@@ -190,6 +190,7 @@ def _load_operations_authority(
     authority_head = _git(authority_root, "rev-parse", "HEAD").decode().strip()
     authority_tree = _git(authority_root, "rev-parse", "HEAD^{tree}").decode().strip()
     authority_ref = _git(authority_root, "symbolic-ref", "--quiet", "HEAD").decode().strip()
+    authority_origin = _repository_origin(authority_root)
     selected_ref = _git(
         authority_root, "show-ref", "--hash", "--verify", _OPERATIONS_AUTHORITY_REF
     ).decode().strip()
@@ -197,6 +198,7 @@ def _load_operations_authority(
         authority_head != _OPERATIONS_AUTHORITY_COMMIT
         or authority_tree != _OPERATIONS_AUTHORITY_TREE
         or authority_ref != _OPERATIONS_AUTHORITY_REF
+        or authority_origin != _CANONICAL_ORIGIN
         or selected_ref != _OPERATIONS_AUTHORITY_COMMIT
     ):
         raise ValueError("operations authority commit/tree/ref is not the compiled trust root")
