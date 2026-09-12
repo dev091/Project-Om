@@ -1,0 +1,444 @@
+{
+  "authenticated_files": [
+    {
+      "local_git_blob": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+      "matched": true,
+      "path": "research/SIX-MONTH-EXECUTION-PLAN.md",
+      "remote_git_blob": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+      "sha256": "2f0c7d92c8ad0d35d258092cf3c262d29a9c71401b3638dcdf72e8ba5123566a"
+    },
+    {
+      "local_git_blob": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+      "matched": true,
+      "path": "validation/phase1-status.md",
+      "remote_git_blob": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+      "sha256": "df35b0c9bb216f3b64737a5627352b48a6ff27fe78f7cf8430a951d342c06586"
+    },
+    {
+      "local_git_blob": "d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+      "matched": true,
+      "path": "agents/council.yaml",
+      "remote_git_blob": "d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+      "sha256": "75c7c1dfe2109bb7c496bd22e6fa5c5de5f8cc1e4de76e28969c6b0dbe97db8d"
+    },
+    {
+      "local_git_blob": "a21d362b720a01311fe179d68e4fab57f81f2873",
+      "matched": true,
+      "path": "skills/research-council/SKILL.md",
+      "remote_git_blob": "a21d362b720a01311fe179d68e4fab57f81f2873",
+      "sha256": "a96b9d7e9c6c86aab6c374a04d4833a6194b66500ada78122dbc3ab1b50367cc"
+    },
+    {
+      "local_git_blob": "f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+      "matched": true,
+      "path": "research/operations/README.md",
+      "remote_git_blob": "f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+      "sha256": "51ad64e5027e1fe25f7bdf5d95e3817b6d0d6e5794933f1f2fbe44cb6d004096"
+    },
+    {
+      "local_git_blob": "5d9634a55c8331f20c21847ec138aa089d0b945a",
+      "matched": true,
+      "path": "src/brahma/pna.py",
+      "remote_git_blob": "5d9634a55c8331f20c21847ec138aa089d0b945a",
+      "sha256": "5fb046f09976a143c9718ea77f19d7061f9bf558f87f7340ddbb32da08c070e8"
+    },
+    {
+      "local_git_blob": "69a7ae21bf983946c7695d27beb51f4adf19f476",
+      "matched": true,
+      "path": "src/brahma/pna_trust.py",
+      "remote_git_blob": "69a7ae21bf983946c7695d27beb51f4adf19f476",
+      "sha256": "d92cd0cf135c9dc9e4899e9fe59660e553e18aa81e51a0fd6b5601227983238a"
+    },
+    {
+      "local_git_blob": "351f54aa9c4eed57bbce05e89439fa0c8e24e419",
+      "matched": true,
+      "path": "src/brahma/pna_trust_manifest.v1.json",
+      "remote_git_blob": "351f54aa9c4eed57bbce05e89439fa0c8e24e419",
+      "sha256": "998ed4f2121748fd916011801701e0277addfce7948af839dfb0ff5eb2e273f0"
+    },
+    {
+      "local_git_blob": "b6360c96cff795a4f6897e603a97ce8b4ab2a18f",
+      "matched": true,
+      "path": "tests/test_pna_contract.py",
+      "remote_git_blob": "b6360c96cff795a4f6897e603a97ce8b4ab2a18f",
+      "sha256": "a1a8c8cd4130e0abe6c6b17fe73fd1999b1f5e282b513e08bcf3414297fa18f0"
+    },
+    {
+      "local_git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "matched": true,
+      "path": "tests/fixtures/pna/cycle40_review_harness.py",
+      "remote_git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10"
+    },
+    {
+      "local_git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "matched": true,
+      "path": "tests/fixtures/pna/cycle40_sources.json",
+      "remote_git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867"
+    }
+  ],
+  "cases": [
+    {
+      "actual": "ACCEPT",
+      "case_id": "S44-P01",
+      "contradiction_id": "CON:C44:S44-P01",
+      "description": "Exact durable run/source tuples and bytes issue bounded provenance PASS.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "repository_positive",
+      "output": {
+        "derived_evidence_state": "FRONTIER",
+        "isotope": "UNRESOLVED",
+        "nuclide": "NOT_EVALUATED",
+        "physical_execution": false,
+        "provenance": "PASS",
+        "source_binding_ids": [
+          "SRC:PNA:OPS:C40:SOURCES"
+        ]
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-P02",
+      "contradiction_id": "CON:C44:S44-P02",
+      "description": "Exact tuple and bytes with caller retrieval_authenticated=false must fail.",
+      "disposition": "PASS",
+      "error_message": "source SRC:PNA:OPS:C40:SOURCES caller retrieval assertion is false; the immutable manifest remains the authority",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "caller_flag",
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "S44-P03",
+      "contradiction_id": "CON:C44:S44-P03",
+      "description": "Pinned synthetic compatibility bytes remain accepted only as NOT_EVALUATED/SPECULATIVE.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "legacy_control",
+      "output": {
+        "derived_evidence_state": "SPECULATIVE",
+        "isotope": "UNRESOLVED",
+        "nuclide": "NOT_EVALUATED",
+        "physical_execution": false,
+        "provenance": "NOT_EVALUATED",
+        "source_binding_ids": [
+          "SRC:PNA:BOUND"
+        ]
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A01",
+      "contradiction_id": "CON:C44:S44-A01",
+      "description": "Exact artifact bytes relabeled as current PR code revision and fixture path must fail.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "revision",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A02",
+      "contradiction_id": "CON:C44:S44-A02",
+      "description": "Exact artifact bytes at the checked-in copy path under the operations revision must fail.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "path",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A03",
+      "contradiction_id": "CON:C44:S44-A03",
+      "description": "Exact source bytes relabeled to the current PR fixture URL must fail.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_origin",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A04",
+      "contradiction_id": "CON:C44:S44-A04",
+      "description": "Exact source bytes with a changed stable source ID must fail.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_identity",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A05",
+      "contradiction_id": "CON:C44:S44-A05",
+      "description": "Exact source tuple with tampered body must fail.",
+      "disposition": "PASS",
+      "error_message": "source bytes do not match content_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_bytes",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A06",
+      "contradiction_id": "CON:C44:S44-A06",
+      "description": "Explicitly unavailable source body cannot earn authenticated provenance.",
+      "disposition": "PASS",
+      "error_message": "source SRC:PNA:UNKNOWN body binding is EXPLICITLY_UNAVAILABLE; authenticated scientific provenance cannot be issued",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_body",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A07",
+      "contradiction_id": "CON:C44:S44-A07",
+      "description": "Non-bytes artifact payload is rejected.",
+      "disposition": "PASS",
+      "error_message": "artifact payload must be bytes",
+      "error_type": "TypeError",
+      "expected": "REJECT",
+      "family": "artifact_bytes",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A08",
+      "contradiction_id": "CON:C44:S44-A08",
+      "description": "Tracking-query alias cannot substitute for the pinned source locator.",
+      "disposition": "PASS",
+      "error_message": "canonical_url contains a source alias/tracking parameter",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_alias",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A09",
+      "contradiction_id": "CON:C44:S44-A09",
+      "description": "Four-layer encoded traversal cannot authenticate even if constructor normalization is bounded.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "path_traversal",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A10",
+      "contradiction_id": "CON:C44:S44-A10",
+      "description": "Unicode slash lookalike path cannot alias the durable POSIX path.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "path_namespace",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A11",
+      "contradiction_id": "CON:C44:S44-A11",
+      "description": "Uppercase revision text cannot alias a pinned lowercase Git identity.",
+      "disposition": "PASS",
+      "error_message": "source_revision must be a 40-character Git commit SHA",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "revision_format",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A12",
+      "contradiction_id": "CON:C44:S44-A12",
+      "description": "Future accessed date is rejected before trust lookup.",
+      "disposition": "PASS",
+      "error_message": "accessed_date must be a canonical date that is not in the future",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "temporal",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A13",
+      "contradiction_id": "CON:C44:S44-A13",
+      "description": "Caller-requested FRONTIER evidence is rejected; only validator derivation may promote.",
+      "disposition": "PASS",
+      "error_message": "caller-supplied evidence promotion is forbidden",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "promotion",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A14",
+      "contradiction_id": "CON:C44:S44-A14",
+      "description": "Reflection-mutated source identity is revalidated and cannot authenticate.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "post_init_mutation",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A15",
+      "contradiction_id": "CON:C44:S44-A15",
+      "description": "Duplicate stable source identities cannot enter a request.",
+      "disposition": "PASS",
+      "error_message": "duplicate source identity",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "duplicate_identity",
+      "output": null
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "S44-P04",
+      "contradiction_id": "CON:C44:S44-P04",
+      "description": "A repository/local-control mixture is accepted only as NOT_EVALUATED/SPECULATIVE.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "mixed_trust",
+      "output": {
+        "derived_evidence_state": "SPECULATIVE",
+        "isotope": "UNRESOLVED",
+        "nuclide": "NOT_EVALUATED",
+        "physical_execution": false,
+        "provenance": "NOT_EVALUATED",
+        "source_binding_ids": [
+          "SRC:PNA:OPS:C40:SOURCES",
+          "SRC:PNA:BOUND"
+        ]
+      }
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "S44-P05",
+      "contradiction_id": "CON:C44:S44-P05",
+      "description": "Unreferenced source bytes are ignored and cannot enter source_binding_ids.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "unreferenced_input",
+      "output": {
+        "derived_evidence_state": "FRONTIER",
+        "isotope": "UNRESOLVED",
+        "nuclide": "NOT_EVALUATED",
+        "physical_execution": false,
+        "provenance": "PASS",
+        "source_binding_ids": [
+          "SRC:PNA:OPS:C40:SOURCES"
+        ]
+      }
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A16",
+      "contradiction_id": "CON:C44:S44-A16",
+      "description": "Caller-declared artifact digest differing from exact bytes must fail.",
+      "disposition": "PASS",
+      "error_message": "artifact bytes do not match artifact_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "digest",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A17",
+      "contradiction_id": "CON:C44:S44-A17",
+      "description": "Raw-content host URL cannot alias the manifest-pinned GitHub blob URL.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_origin",
+      "output": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "S44-A18",
+      "contradiction_id": "CON:C44:S44-A18",
+      "description": "Correct bytes with a different access date cannot authenticate the pinned source event.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "temporal",
+      "output": null
+    }
+  ],
+  "counts": {
+    "accepted": 4,
+    "errors": 0,
+    "false_rejection": 0,
+    "pass": 23,
+    "rejected": 19,
+    "total": 23,
+    "unsafe_acceptance": 0
+  },
+  "cycle_id": "20260912T040544Z",
+  "durable_artifacts": {
+    "artifact_git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+    "artifact_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py",
+    "artifact_sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10",
+    "revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+    "source_git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+    "source_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json",
+    "source_sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867"
+  },
+  "exact_head": "8d99f1dbeea805234e55cead1e66442d73bac401",
+  "execution_reference": "/root/c44_safety_exact_head",
+  "manifest_semantics": {
+    "authority": {
+      "code_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+      "failed_candidate_diff_blob": "4d27fc94a6bf32c1e120045779993c27856d05c3",
+      "failed_candidate_revision": "954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
+      "failed_candidate_terminal_blob": "ff13428ecca86263905d59d7f3c609b286c1e9e2",
+      "operations_artifact_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
+    },
+    "code_revision_field_matches_exact_head": false,
+    "exact_head_external_binding": "8d99f1dbeea805234e55cead1e66442d73bac401",
+    "manifest_sha256": "998ed4f2121748fd916011801701e0277addfce7948af839dfb0ff5eb2e273f0",
+    "note": "authority.code_revision records the pre-recovery PR head and is not consumed by run/source authenticators; exact-head code identity is externally bound by lifecycle and Git blobs.",
+    "repository": "dev091/Project-Om"
+  },
+  "operations_start_commit": "9b7700fb4e85970567f10e6989f6347eca4eff05",
+  "operations_start_receipt_blob": "e6266dcdb1bf960b6a713502f8cbc3d497ee616f",
+  "operations_start_state_blob": "616e8d1c11e13a355ba6b7d1b66ff38f67647922",
+  "role": "skeptic_red_team",
+  "run_id": "20260912T040544Z-safety-rem2-exact-head",
+  "runtime": {
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "schema_version": "project-om-cycle44-safety-challenge-v1",
+  "started_at": "2026-09-12T04:05:44.731Z",
+  "task_id": "phase1-remediation-2/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance"
+}
