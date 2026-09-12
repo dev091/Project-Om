@@ -1,12 +1,22 @@
 {
-  "schema_version": "project-om-water-source-trust-authority-v2",
-  "authority_id": "AUTH:WATER:SAFE-SOURCE:v3",
+  "schema_version": "project-om-water-source-trust-authority-v3",
+  "authority_id": "AUTH:WATER:SAFE-SOURCE:v4",
   "repository": "dev091/Project-Om",
   "repository_origins": [
     "https://github.com/dev091/Project-Om.git",
     "git@github.com:dev091/Project-Om.git"
   ],
-  "target_ref": "refs/remotes/origin/feature/phase1-water-source-package-3-20260912t1304z",
+  "target_authority_required": {
+    "record_schema": "project-om-external-target-authority-v1",
+    "record_location": "a separately checked-out exact research/operations/authorities Git blob",
+    "required_identities": [
+      "operations commit and tree",
+      "authority path, Git blob and SHA-256",
+      "target repository, revision and tree",
+      "raw repository origin",
+      "independent review-result blob"
+    ]
+  },
   "authority_scope": "Repository-backed identity and bounded transcription conformance only; not scientific truth or physical capability.",
   "rejected_predecessor": {
     "revision": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",

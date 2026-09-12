@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from configparser import ConfigParser, Error as ConfigError
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from hashlib import sha1, sha256
@@ -10,14 +11,14 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
-from typing import Any, Mapping
+from typing import Any, Mapping, NamedTuple
 from urllib.parse import urlsplit
 
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 DEFAULT_PACKAGE = PACKAGE_DIR / "source-package.json"
 AUTHORITY_PATH = "research/evidence/water/v2/trust-authority.json"
-AUTHORITY_BLOB_SHA1 = "fbc088f99924ec511aa93f94fd67419b3f22e294"
+AUTHORITY_BLOB_SHA1 = "746a69ab3fc6bc91e1b8340975f0b437ec02d254"
 TRUSTED_GIT = Path("/usr/bin/git")
 ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9_-]*:[A-Za-z0-9][A-Za-z0-9._-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
@@ -34,6 +35,24 @@ FORBIDDEN_CLAIM_PATTERNS = (
 
 class WaterSourcePackageError(ValueError):
     """The source package is incomplete, inconsistent, or unauthenticated."""
+
+
+class TargetAuthority(NamedTuple):
+    """Immutable target identity loaded from a separate operations checkout."""
+
+    authority_repository_revision: str
+    authority_repository_tree: str
+    authority_path: str
+    authority_blob_sha1: str
+    authority_bytes_sha256: str
+    target_repository: str
+    target_revision: str
+    target_tree: str
+    allowed_raw_origins: tuple[str, ...]
+    operations_checkpoint: str
+    review_result_revision: str
+    review_result_path: str
+    review_result_blob: str
 
 
 def _require(condition: bool, message: str) -> None:
@@ -79,6 +98,7 @@ def _git(root: Path, *arguments: str, binary: bool = False) -> subprocess.Comple
         "PATH": "/usr/bin:/bin",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_COUNT": "0",
         "GIT_NO_REPLACE_OBJECTS": "1",
         "GIT_OPTIONAL_LOCKS": "0",
     }
@@ -123,24 +143,135 @@ def _commit_tree(root: Path, revision: str, expected_tree: str | None = None) ->
     return tree
 
 
-def _bind_repository(root: Path, authority: Mapping[str, Any]) -> tuple[str, str]:
+def _raw_origin(root: Path) -> str:
+    """Read origin literally from the repository config, with includes disabled.
+
+    ``git remote get-url`` applies ``url.*.insteadOf`` rewrites.  Repository
+    identity must instead be based on the stored raw value.  The fixed Git
+    process is used only to locate the repository config; Python then reads
+    exactly that file and deliberately ignores all system/global/include
+    configuration.
+    """
+
+    git_dir = Path(_git_line(root, "rev-parse", "--absolute-git-dir")).resolve(strict=True)
+    config_path = git_dir / "config"
+    _require(config_path.is_file(), "repository-local Git config is unavailable")
+    parser = ConfigParser(interpolation=None, strict=True)
+    parser.optionxform = str
+    try:
+        with config_path.open("r", encoding="utf-8") as stream:
+            parser.read_file(stream)
+    except (OSError, UnicodeError, ConfigError) as exc:
+        raise WaterSourcePackageError("repository-local Git config is invalid") from exc
+    _require(
+        not any(section == "include" or section.startswith("includeIf ") for section in parser.sections()),
+        "repository-local Git config includes are forbidden",
+    )
+    section = 'remote "origin"'
+    _require(parser.has_section(section), "raw origin is missing")
+    options = parser[section]
+    _require(set(options) <= {"url", "fetch", "pushurl", "tagOpt", "mirror", "promisor", "partialclonefilter"}, "unexpected origin configuration")
+    _require("url" in options and "pushurl" not in options, "raw origin is missing or ambiguous")
+    raw = options["url"].strip()
+    _require(raw and "\n" not in raw and "\r" not in raw, "raw origin is invalid")
+    return raw
+
+
+def load_target_authority(
+    *,
+    authority_repository_root: Path,
+    authority_repository_revision: str,
+    authority_path: str,
+    authority_blob_sha1: str,
+    authority_bytes_sha256: str,
+) -> TargetAuthority:
+    """Load one exact authority blob from a separate operations checkout.
+
+    The caller provides immutable Git/blob identities, never an
+    ``authenticated`` boolean.  The authority bytes are read from the named
+    commit, not from the authority worktree.  Selecting those identities is an
+    orchestrator trust-boundary decision and is retained in every result.
+    """
+
+    root = authority_repository_root.resolve(strict=True)
+    _require(SHA1_PATTERN.fullmatch(authority_repository_revision) is not None, "invalid authority repository revision")
+    _require(SHA1_PATTERN.fullmatch(authority_blob_sha1) is not None, "invalid authority blob identity")
+    _require(SHA256_PATTERN.fullmatch(authority_bytes_sha256) is not None, "invalid authority byte identity")
+    _require(PurePosixPath(authority_path).parts[:3] == ("research", "operations", "authorities"), "authority path is outside operations authority records")
+    _require(_git_line(root, "rev-parse", "--is-inside-work-tree") == "true", "authority root is not a Git worktree")
+    _require(Path(_git_line(root, "rev-parse", "--show-toplevel")).resolve(strict=True) == root, "authority root is not its repository top level")
+    _require(_raw_origin(root) in ("https://github.com/dev091/Project-Om.git", "git@github.com:dev091/Project-Om.git"), "authority repository raw origin mismatch")
+    authority_tree = _commit_tree(root, authority_repository_revision)
+    _require(_tracked_blob(root, authority_repository_revision, authority_path) == authority_blob_sha1, "authority path/blob mismatch")
+    payload = _committed_bytes(root, authority_repository_revision, authority_path)
+    _require(_git_blob_sha1(payload) == authority_blob_sha1, "authority Git blob bytes mismatch")
+    _require(sha256(payload).hexdigest() == authority_bytes_sha256, "authority byte digest mismatch")
+    try:
+        record = json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise WaterSourcePackageError("target authority is invalid JSON") from exc
+    _require(record.get("schema_version") == "project-om-external-target-authority-v1", "unknown target authority schema")
+    _require(record.get("authority_repository") == "dev091/Project-Om", "target authority repository mismatch")
+    operations_checkpoint = record.get("operations_checkpoint")
+    _require(SHA1_PATTERN.fullmatch(str(operations_checkpoint)) is not None, "invalid operations authorization checkpoint")
+    try:
+        _git(root, "merge-base", "--is-ancestor", str(operations_checkpoint), authority_repository_revision)
+    except WaterSourcePackageError as exc:
+        raise WaterSourcePackageError("operations checkpoint is not an ancestor of target authority") from exc
+    _require(record.get("authority_path") == authority_path, "target authority path mismatch")
+    target_revision = record.get("target_revision")
+    target_tree = record.get("target_tree")
+    _require(SHA1_PATTERN.fullmatch(str(target_revision)) is not None, "invalid target revision")
+    _require(SHA1_PATTERN.fullmatch(str(target_tree)) is not None, "invalid target tree")
+    origins = record.get("allowed_raw_origins")
+    _require(isinstance(origins, list) and origins and len(origins) == len(set(origins)), "invalid raw-origin authority")
+    _require(set(origins) <= {"https://github.com/dev091/Project-Om.git", "git@github.com:dev091/Project-Om.git"}, "noncanonical raw origin in authority")
+    review_result_revision = record.get("review_result_revision")
+    review_result_path = record.get("review_result_path")
+    review_result_blob = record.get("review_result_blob")
+    _require(review_result_revision == operations_checkpoint, "review result revision is not the authorization checkpoint")
+    _require(
+        isinstance(review_result_path, str)
+        and PurePosixPath(review_result_path).parts[:3] == ("research", "operations", "results"),
+        "review result path is outside operations results",
+    )
+    _require(SHA1_PATTERN.fullmatch(str(review_result_blob)) is not None, "invalid review result identity")
+    _require(
+        _tracked_blob(root, str(review_result_revision), review_result_path) == review_result_blob,
+        "review result path/blob mismatch",
+    )
+    _committed_bytes(root, str(review_result_revision), review_result_path)
+    return TargetAuthority(
+        authority_repository_revision=authority_repository_revision,
+        authority_repository_tree=authority_tree,
+        authority_path=authority_path,
+        authority_blob_sha1=authority_blob_sha1,
+        authority_bytes_sha256=authority_bytes_sha256,
+        target_repository=str(record.get("target_repository")),
+        target_revision=str(target_revision),
+        target_tree=str(target_tree),
+        allowed_raw_origins=tuple(origins),
+        operations_checkpoint=str(operations_checkpoint),
+        review_result_revision=str(review_result_revision),
+        review_result_path=review_result_path,
+        review_result_blob=str(review_result_blob),
+    )
+
+
+def _bind_repository(root: Path, authority: Mapping[str, Any], target_authority: TargetAuthority) -> tuple[str, str]:
     expected_repository = authority.get("repository")
     _require(expected_repository == "dev091/Project-Om", "trust authority repository mismatch")
     _require(_git_line(root, "rev-parse", "--is-inside-work-tree") == "true", "authority root is not a Git worktree")
     top = Path(_git_line(root, "rev-parse", "--show-toplevel")).resolve(strict=True)
     _require(top == root.resolve(strict=True), "authority root is not the repository top level")
 
-    origins = [line for line in _git(root, "remote", "get-url", "--all", "origin").stdout.splitlines() if line]
-    allowed_origins = authority.get("repository_origins")
-    _require(isinstance(allowed_origins, list) and origins and len(origins) == 1, "canonical origin is missing or ambiguous")
-    _require(origins[0] in allowed_origins, "origin does not identify the authoritative repository")
+    _require(target_authority.target_repository == expected_repository, "external target repository mismatch")
+    _require(_raw_origin(root) in target_authority.allowed_raw_origins, "raw origin does not identify the authoritative repository")
 
-    target_ref = authority.get("target_ref")
-    _require(isinstance(target_ref, str) and target_ref.startswith("refs/remotes/origin/feature/phase1-water-source-package-3-"), "unexpected target authority ref")
-    target_revision = _git_line(root, "rev-parse", f"{target_ref}^{{commit}}")
+    target_revision = target_authority.target_revision
+    target_tree = _commit_tree(root, target_revision, target_authority.target_tree)
     head_revision = _git_line(root, "rev-parse", "HEAD^{commit}")
-    _require(head_revision == target_revision, "checked-out HEAD is not the authenticated target revision")
-    target_tree = _commit_tree(root, target_revision)
+    _require(head_revision == target_revision, "checked-out HEAD is not the externally authorized target revision")
     _require(_git_line(root, "rev-parse", "HEAD^{tree}") == target_tree, "checked-out target tree mismatch")
     return target_revision, target_tree
 
@@ -150,7 +281,7 @@ def _committed_bytes(root: Path, revision: str, path: str) -> bytes:
     return _git(root, "cat-file", "blob", f"{revision}:{path}", binary=True).stdout
 
 
-def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any], str, str]:
+def _load_authority(root: Path, target_authority: TargetAuthority) -> tuple[Mapping[str, Any], Mapping[str, Any], str, str]:
     authority_path = root / AUTHORITY_PATH
     _require(authority_path.is_file(), "missing repository trust authority")
     authority_bytes = authority_path.read_bytes()
@@ -160,8 +291,8 @@ def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any], s
         authority = json.loads(authority_bytes)
     except json.JSONDecodeError as exc:
         raise WaterSourcePackageError("trust authority is invalid JSON") from exc
-    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v2", "unknown trust authority")
-    target_revision, target_tree = _bind_repository(root, authority)
+    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v3", "unknown trust authority")
+    target_revision, target_tree = _bind_repository(root, authority, target_authority)
     _require(_tracked_blob(root, target_revision, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not bound to the target commit")
     _require(_committed_bytes(root, target_revision, AUTHORITY_PATH) == authority_bytes, "working authority differs from target commit")
 
@@ -220,10 +351,17 @@ def _safe_body_path(root: Path, value: str) -> Path:
     return candidate
 
 
-def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: datetime | None = None) -> dict[str, Any]:
+def validate_package(
+    package: Mapping[str, Any],
+    *,
+    repository_root: Path,
+    target_authority: TargetAuthority,
+    now: datetime | None = None,
+) -> dict[str, Any]:
     """Authenticate bytes and validate the complete claim/source graph."""
 
-    authority, stored_package, target_revision, target_tree = _load_authority(repository_root)
+    _require(isinstance(target_authority, TargetAuthority), "external target authority is required")
+    authority, stored_package, target_revision, target_tree = _load_authority(repository_root, target_authority)
     _require(package == stored_package, "caller package differs from repository-backed authority")
     _require(package.get("schema_version") == "project-om-water-source-package-v2.0.0", "unknown schema version")
     _require(package.get("repository") == "dev091/Project-Om", "repository authority mismatch")
@@ -388,16 +526,30 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
         "authenticated": True,
         "target_revision": target_revision,
         "target_tree": target_tree,
+        "target_authority_revision": target_authority.authority_repository_revision,
+        "target_authority_tree": target_authority.authority_repository_tree,
+        "target_authority_path": target_authority.authority_path,
+        "target_authority_blob_sha1": target_authority.authority_blob_sha1,
+        "target_authority_sha256": target_authority.authority_bytes_sha256,
+        "target_authority_operations_checkpoint": target_authority.operations_checkpoint,
+        "target_authority_review_result_revision": target_authority.review_result_revision,
+        "target_authority_review_result_path": target_authority.review_result_path,
+        "target_authority_review_result_blob": target_authority.review_result_blob,
         "scientific_truth_certified": False,
         "physical_capability_certified": False,
     }
 
 
-def load_and_validate(path: Path = DEFAULT_PACKAGE, *, repository_root: Path | None = None) -> dict[str, Any]:
+def load_and_validate(
+    path: Path = DEFAULT_PACKAGE,
+    *,
+    repository_root: Path | None = None,
+    target_authority: TargetAuthority,
+) -> dict[str, Any]:
     package = json.loads(path.read_text(encoding="utf-8"))
     root = repository_root or path.resolve().parents[4]
-    return validate_package(package, repository_root=root)
+    return validate_package(package, repository_root=root, target_authority=target_authority)
 
 
 if __name__ == "__main__":
-    print(json.dumps(load_and_validate(), indent=2, sort_keys=True))
+    raise SystemExit("load a pinned operations target authority before validation")
