@@ -1,0 +1,11 @@
+# PR #16 exact-head Metrology replay — PASS
+
+Draft PR #16 remained frozen at head `b18d6092d51df80c2e108cd56ee5d414c3dce924`, tree `62c9d24910572f83124bf88afef8a90ff6fba9f5`, base `5ab905f1d05e413067e793b82ed4e6205c71c7f7`. Its two changed blobs, the immutable target authority at `a330a5ff4526ceb59882a1f64a4c442b16bcc912`, and the new independent Safety `PASS` result blob `faf23f925edbcc5347f6364c649ca02af0d041d9` authenticated. The Safety manifest blob was `49834404ba68b5f6ba4025c69fe3ae89c16874e7` with SHA-256 `f8a0d893608c5270ab6d255e77730c2a0dce04307564bdf0d4196d5e481177d1`; all **28/28** listed Safety artifacts verified.
+
+Two standalone repositories carrying the exact separately authenticated remote tree were clean before execution. Each replay passed prior **34/34**, implementation **18/18**, Cycle 56 **8/8**, Cycle 58 **19/19**, and Cycle 60 fresh **14/14** conformance observations: **93/93 per run**, zero unsafe accepts and zero false rejects. Each also passed focused **51/51**, affected **100/100**, and full **271/271** tests. Both 7,424-byte analytical water outputs were raw byte-identical to the golden and to each other, SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`.
+
+Across 15 compared result/log/output files, semantic normalization produced **15/15 identical** results. Only **4/15** were raw byte-identical because logs record wall-clock durations and temporary authority-fixture commits receive different time-derived IDs. These are explained execution-metadata differences; case outcomes, exit statuses, counts, error classes, identities after fixture-ID normalization, and scientific output were unchanged.
+
+Private Git transport remained unavailable, so the remote PR commit and exact operations commit were authenticated through GitHub while execution used a local surrogate commit with the exact target tree and blobs. This limitation remains explicit. The four 2026-09-10 historical source bodies remain unavailable and unverified.
+
+Disposition: **PASS** for bounded exact-head software reproducibility. This does not certify CI, scientific truth, physical capability, solver or energy/resource sufficiency, arbitrary matter creation, or execution. Phase 1 remains `IN_PROGRESS`; Vishnu/freeze remains `REJECTED`; Mahesh remains `DIGITAL_ONLY`.

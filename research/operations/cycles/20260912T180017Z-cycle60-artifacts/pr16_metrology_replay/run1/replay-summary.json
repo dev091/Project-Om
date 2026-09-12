@@ -1,0 +1,123 @@
+{
+  "decision": "PASS",
+  "execution_surrogate_revision": "9165f9da06197da014372c3aef9a307d9c7c32a6",
+  "schema_version": "project-om-cycle60-pr16-metrology-run-v1",
+  "steps": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "replay_prior34.py"
+      ],
+      "duration_seconds": 2.028098,
+      "exit_code": 0,
+      "log_sha256": "c1cd1ee263f4acde37517cbfd7824fec7dd6dca81e68179d30ff5c051b84b4b7",
+      "name": "prior34",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "replay_implementation_18.py"
+      ],
+      "duration_seconds": 1.085602,
+      "exit_code": 0,
+      "log_sha256": "2eabe691331cf2f36dc9a8aed3698a579f2ab318059c4486a6649ed626c50ff8",
+      "name": "implementation18",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "replay_cycle56_fresh.py"
+      ],
+      "duration_seconds": 0.532383,
+      "exit_code": 0,
+      "log_sha256": "e7ad27435923b9c69231a09e1d9de6a7aafaf2b4da76f77f431a406d8f549c96",
+      "name": "cycle56_8",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "replay_cycle58_19.py"
+      ],
+      "duration_seconds": 1.165721,
+      "exit_code": 0,
+      "log_sha256": "e8024314bb53a4d5c5084b6cbab9ccff5d73ec4b2c7d0281c4e20cca7a15bc06",
+      "name": "cycle58_19",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "replay_cycle60_fresh.py"
+      ],
+      "duration_seconds": 0.696072,
+      "exit_code": 0,
+      "log_sha256": "3ab0047cde15c3b4cabfd2680f99d937a1bcfb785e7f6487bf02ff79cdb9683b",
+      "name": "cycle60_14",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-q",
+        "tests.test_water_source_package"
+      ],
+      "duration_seconds": 3.151854,
+      "exit_code": 0,
+      "log_sha256": "feea29dd241999be68bb71db7d64f0316202f74b63164772b7e13b4d29fd4f19",
+      "name": "focused",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-q",
+        "tests.test_water_source_package",
+        "tests.test_water_reference",
+        "tests.test_evidence_contract",
+        "tests.test_pna_contract"
+      ],
+      "duration_seconds": 3.462661,
+      "exit_code": 0,
+      "log_sha256": "8791b50ffc4f1e2c942c6b3cee7e0970c84585aefc8175ec05bc6cb0265953a6",
+      "name": "affected",
+      "timeout_seconds": 180
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "duration_seconds": 8.805874,
+      "exit_code": 0,
+      "log_sha256": "13a655ad83106cdbf7dbf7672cbea765c8587d9e78e475577f7ca5e6eafe7aff",
+      "name": "full",
+      "timeout_seconds": 240
+    }
+  ],
+  "target_remote_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
+  "target_remote_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+  "water": {
+    "duration_seconds": 0.033109,
+    "exit_code": 0,
+    "golden_bytes": 7424,
+    "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "raw_byte_identical": true,
+    "runtime_bytes": 7424,
+    "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "stderr": ""
+  }
+}

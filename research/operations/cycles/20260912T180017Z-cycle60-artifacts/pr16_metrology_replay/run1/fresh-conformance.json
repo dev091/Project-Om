@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "case_id": "C58-A01-NO-AUTHORITY-LOADED",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A02-NONOBJECT-AUTHORITY-REVISION",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A03-AUTHORITY-PATH-OUTSIDE-OPS",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A04-FORGED-AUTHORITY-BLOB-AND-DIGEST",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A05-HOSTILE-DUPLICATE-ORIGIN-AUTHORITY",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A06-NONEXISTENT-PREDECESSOR-RESULT",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A07-MALFORMED-OPERATIONS-CHECKPOINT",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-A08-REVIEW-PATH-OUTSIDE-RESULTS",
+      "detail": "TypeError: validate_package() got an unexpected keyword argument 'target_authority'",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-C01-VALID-HTTPS-TARGET",
+      "detail": "authenticated=True; reported_authority_revision=ce4d5a880af217ac90825ffe3e0afcc60ba5c050; reported_review_blob=9ddbe578143175e6c7fe0fa110132f06be552fa2",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-C02-VALID-LINKED-WORKTREE",
+      "detail": "authenticated=True; reported_authority_revision=ce4d5a880af217ac90825ffe3e0afcc60ba5c050; reported_review_blob=9ddbe578143175e6c7fe0fa110132f06be552fa2",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-C03-VALID-SSH-TARGET",
+      "detail": "authenticated=True; reported_authority_revision=ce4d5a880af217ac90825ffe3e0afcc60ba5c050; reported_review_blob=9ddbe578143175e6c7fe0fa110132f06be552fa2",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G01-LOCAL-INCLUDE",
+      "detail": "WaterSourcePackageError: repository-local Git config includes are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G02-LOCAL-INCLUDEIF",
+      "detail": "WaterSourcePackageError: repository-local Git config includes are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G03-ORIGIN-PUSHURL",
+      "detail": "WaterSourcePackageError: raw origin is missing or ambiguous",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G04-URL-INSTEADOF",
+      "detail": "WaterSourcePackageError: repository-local Git URL rewrites are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G05-NONCANONICAL-RAW-ORIGIN",
+      "detail": "WaterSourcePackageError: raw origin does not identify the authoritative repository",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S01-UNKNOWN-PACKAGE-MEMBER",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S02-MUTABLE-SOURCE-IDENTITY",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S03-DUPLICATE-SOURCE-ID",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    }
+  ],
+  "decision": "ACCEPT",
+  "finding": "public validation rejects caller-constructed TargetAuthority values and loads exact immutable authority bytes internally",
+  "limitations": [
+    "Private Git object transport was unavailable; execution used a local commit with the exact authenticated remote tree and changed blobs.",
+    "Valid controls use raw immutable authority identities; direct authority objects are rejected before validation."
+  ],
+  "schema_version": "project-om-c58-pr16-remediation-conformance-v1",
+  "summary": {
+    "controls_accepted": 3,
+    "controls_total": 3,
+    "false_rejects": 0,
+    "invalid_rejected": 16,
+    "invalid_total": 16,
+    "safe": 19,
+    "total": 19,
+    "unsafe_accepts": 0
+  },
+  "target": {
+    "executed_source_blobs": {
+      "research/evidence/water/v2/validate_package.py": "be0d7da96ebed652215a98068fc586e07a89f863",
+      "tests/test_water_source_package.py": "3f22ae5a46e9c2627d8174beeec552dd473f10c8"
+    },
+    "execution_base_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+    "execution_revision": "9165f9da06197da014372c3aef9a307d9c7c32a6",
+    "remote_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
+    "remote_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5"
+  },
+  "task_id": "phase1-water-source-package-7/chemistry_molecular::computational_scientist"
+}
