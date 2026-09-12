@@ -1,0 +1,162 @@
+{
+  "authentication_passed": true,
+  "ci": {
+    "all_steps_success": true,
+    "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "conclusion": "success",
+    "head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+    "head_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+    "job_id": 103537191420,
+    "merge_checkout": "7ef924d26f5b957b5e0cba52ccb8d65784e63dde",
+    "run_id": 34687590778,
+    "tests_passed": 220,
+    "workflow": "Research-99 Core CI"
+  },
+  "decision": "PASS",
+  "dissent": [
+    "PR #1 auxiliary authority metadata remains bounded dissent from its accepted independent review.",
+    "Exact remote commit ancestry was authenticated through GitHub; local tests used a byte-exact 101-blob reconstruction whose computed tree equals the target tree, while exact commit-object execution is supplied by CI's generated merge checkout.",
+    "A green integration suite establishes compatibility and deterministic software behavior only."
+  ],
+  "durable_run_id": "20260912T094346Z-pr3-integration-review",
+  "falsifiers": [
+    "source, target, tree, parent or main head drift",
+    "any missing or substituted PR #1/PR #2 blob",
+    "obsolete v1 manifest reappearance or v2 manifest mismatch",
+    "loss of retained parallel-executor behavior",
+    "non-byte-identical water replay",
+    "test or CI regression, false acceptance/rejection, or test weakening",
+    "promotion, certification, or relabeling of preserved historical failures"
+  ],
+  "finished_at": "2026-09-12T10:24:11.483652+00:00",
+  "gates": {
+    "bounded_software_integration": "PASS",
+    "institutional_certification": false,
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "physical_execution": false,
+    "production_readiness": false,
+    "scientific_certification": false,
+    "vishnu_freeze": "REJECTED"
+  },
+  "hidden_promotion_observed": false,
+  "historical_failure_relabeling_observed": false,
+  "lifecycle_receipt_blob": "ddf3114c4b038c112e6a6b006b2cb225740ab6ab",
+  "lifecycle_start_commit": "47072594abe8d33387ed8427d407bc7a19b9ef30",
+  "lifecycle_state_blob": "f372e76f3e68751e327997e92c830ffee1a7a55f",
+  "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "parents": [
+    "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+    "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d"
+  ],
+  "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+  "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+  "processes": {
+    "pass1": {
+      "full_suite": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass1/full-suite.log",
+        "passed": 220,
+        "seconds": 4.747,
+        "skipped": 0
+      },
+      "integration_parallel": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass1/integration-parallel.log",
+        "passed": 23,
+        "seconds": 0.585,
+        "skipped": 0
+      },
+      "pr1_focused": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass1/pr1-focused.log",
+        "passed": 78,
+        "seconds": 0.234,
+        "skipped": 0
+      },
+      "pr2_focused": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass1/pr2-focused.log",
+        "passed": 98,
+        "seconds": 3.778,
+        "skipped": 0
+      },
+      "startup": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass1/startup.log",
+        "passed": 3,
+        "seconds": 0.014,
+        "skipped": 0
+      },
+      "water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    "pass2": {
+      "full_suite": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass2/full-suite.log",
+        "passed": 220,
+        "seconds": 4.658,
+        "skipped": 0
+      },
+      "integration_parallel": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass2/integration-parallel.log",
+        "passed": 23,
+        "seconds": 0.609,
+        "skipped": 0
+      },
+      "pr1_focused": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass2/pr1-focused.log",
+        "passed": 78,
+        "seconds": 0.227,
+        "skipped": 0
+      },
+      "pr2_focused": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass2/pr2-focused.log",
+        "passed": 98,
+        "seconds": 3.771,
+        "skipped": 0
+      },
+      "startup": {
+        "errors": 0,
+        "failed": 0,
+        "log": "pass2/startup.log",
+        "passed": 3,
+        "seconds": 0.015,
+        "skipped": 0
+      },
+      "water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  },
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/c50_pr3_review",
+  "schema_version": "1.0",
+  "specialist_started_at": "2026-09-12T10:14:50.435483Z",
+  "target_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "target_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+  "task_id": "phase1-integration-refresh-1",
+  "team": "metrology_verification",
+  "test_weakening_observed": false,
+  "unknowns": [
+    "isotope/sample composition",
+    "minimum electricity and upstream energy/resources",
+    "quantum/kinetic/dynamic solver validation",
+    "unavailable external source-body bytes"
+  ],
+  "water_golden": {
+    "byte_identical_across_two_processes_and_golden": true,
+    "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  }
+}
