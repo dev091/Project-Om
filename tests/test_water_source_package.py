@@ -81,13 +81,37 @@ class WaterSourcePackageTests(unittest.TestCase):
             ["/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"],
             check=True, capture_output=True, text=True,
         ).stdout.strip()
+        env = os.environ.copy()
+        env.update({
+            "GIT_AUTHOR_NAME": "Project Om test fixture",
+            "GIT_AUTHOR_EMAIL": "test@invalid.example",
+            "GIT_COMMITTER_NAME": "Project Om test fixture",
+            "GIT_COMMITTER_EMAIL": "test@invalid.example",
+        })
+        cls.review_path = "research/operations/results/test-predecessor-review.json"
+        review = cls.authority_root / cls.review_path
+        review.parent.mkdir(parents=True)
+        review.write_text('{"disposition":"REJECT","test_fixture_only":true}\n', encoding="utf-8")
+        subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "add", cls.review_path], check=True)
+        subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "commit", "-m", "test review checkpoint"],
+            check=True, capture_output=True, env=env,
+        )
+        operations_checkpoint = subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        review_blob = subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", f"HEAD:{cls.review_path}"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
         cls.authority_path = "research/operations/authorities/test-water-target.json"
         path = cls.authority_root / cls.authority_path
         path.parent.mkdir(parents=True)
         record = {
             "schema_version": "project-om-external-target-authority-v1",
             "authority_repository": "dev091/Project-Om",
-            "operations_checkpoint": "e23c4f6648775981c1f74f57e9b9e8a26ff258f6",
+            "operations_checkpoint": operations_checkpoint,
             "authority_path": cls.authority_path,
             "target_repository": "dev091/Project-Om",
             "target_revision": target_revision,
@@ -96,18 +120,12 @@ class WaterSourcePackageTests(unittest.TestCase):
                 "https://github.com/dev091/Project-Om.git",
                 "git@github.com:dev091/Project-Om.git",
             ],
-            "review_result_blob": "e4308732ba4c86c65431811fb58e7eb73930334e",
-            "test_fixture_only": True,
+            "review_result_revision": operations_checkpoint,
+            "review_result_path": cls.review_path,
+            "review_result_blob": review_blob,
         }
         path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "add", cls.authority_path], check=True)
-        env = os.environ.copy()
-        env.update({
-            "GIT_AUTHOR_NAME": "Project Om test fixture",
-            "GIT_AUTHOR_EMAIL": "test@invalid.example",
-            "GIT_COMMITTER_NAME": "Project Om test fixture",
-            "GIT_COMMITTER_EMAIL": "test@invalid.example",
-        })
         subprocess.run(
             ["/usr/bin/git", "-C", str(cls.authority_root), "commit", "-m", "test authority"],
             check=True, capture_output=True, env=env,

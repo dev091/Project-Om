@@ -50,6 +50,8 @@ class TargetAuthority(NamedTuple):
     target_tree: str
     allowed_raw_origins: tuple[str, ...]
     operations_checkpoint: str
+    review_result_revision: str
+    review_result_path: str
     review_result_blob: str
 
 
@@ -212,6 +214,10 @@ def load_target_authority(
     _require(record.get("authority_repository") == "dev091/Project-Om", "target authority repository mismatch")
     operations_checkpoint = record.get("operations_checkpoint")
     _require(SHA1_PATTERN.fullmatch(str(operations_checkpoint)) is not None, "invalid operations authorization checkpoint")
+    try:
+        _git(root, "merge-base", "--is-ancestor", str(operations_checkpoint), authority_repository_revision)
+    except WaterSourcePackageError as exc:
+        raise WaterSourcePackageError("operations checkpoint is not an ancestor of target authority") from exc
     _require(record.get("authority_path") == authority_path, "target authority path mismatch")
     target_revision = record.get("target_revision")
     target_tree = record.get("target_tree")
@@ -220,8 +226,21 @@ def load_target_authority(
     origins = record.get("allowed_raw_origins")
     _require(isinstance(origins, list) and origins and len(origins) == len(set(origins)), "invalid raw-origin authority")
     _require(set(origins) <= {"https://github.com/dev091/Project-Om.git", "git@github.com:dev091/Project-Om.git"}, "noncanonical raw origin in authority")
+    review_result_revision = record.get("review_result_revision")
+    review_result_path = record.get("review_result_path")
     review_result_blob = record.get("review_result_blob")
+    _require(review_result_revision == operations_checkpoint, "review result revision is not the authorization checkpoint")
+    _require(
+        isinstance(review_result_path, str)
+        and PurePosixPath(review_result_path).parts[:3] == ("research", "operations", "results"),
+        "review result path is outside operations results",
+    )
     _require(SHA1_PATTERN.fullmatch(str(review_result_blob)) is not None, "invalid review result identity")
+    _require(
+        _tracked_blob(root, str(review_result_revision), review_result_path) == review_result_blob,
+        "review result path/blob mismatch",
+    )
+    _committed_bytes(root, str(review_result_revision), review_result_path)
     return TargetAuthority(
         authority_repository_revision=authority_repository_revision,
         authority_repository_tree=authority_tree,
@@ -233,6 +252,8 @@ def load_target_authority(
         target_tree=str(target_tree),
         allowed_raw_origins=tuple(origins),
         operations_checkpoint=str(operations_checkpoint),
+        review_result_revision=str(review_result_revision),
+        review_result_path=review_result_path,
         review_result_blob=str(review_result_blob),
     )
 
@@ -510,6 +531,9 @@ def validate_package(
         "target_authority_path": target_authority.authority_path,
         "target_authority_blob_sha1": target_authority.authority_blob_sha1,
         "target_authority_sha256": target_authority.authority_bytes_sha256,
+        "target_authority_operations_checkpoint": target_authority.operations_checkpoint,
+        "target_authority_review_result_revision": target_authority.review_result_revision,
+        "target_authority_review_result_path": target_authority.review_result_path,
         "target_authority_review_result_blob": target_authority.review_result_blob,
         "scientific_truth_certified": False,
         "physical_capability_certified": False,
