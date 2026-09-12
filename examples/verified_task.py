@@ -13,6 +13,8 @@ def main() -> int:
     parser.add_argument("operation", choices=("compile", "improvement-tests"))
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
     if args.operation == "compile":
         return 0 if compileall.compile_dir(root / "src", quiet=1) else 1
     suite = unittest.defaultTestLoader.discover(

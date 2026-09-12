@@ -11,6 +11,11 @@ from pathlib import Path
 import argparse
 import json
 import math
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.council.self_improvement import Candidate, ImprovementPolicy, NumericalCase, run_cycle
 from src.council.improvement_ledger import record_cycle, used_validation_digests
@@ -68,7 +73,7 @@ def main() -> None:
     parser.add_argument("--expected-ledger-head", required=True,
                         help="head authenticated by the external operations record")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = ROOT
     authority = load_repository_authority(root, revision=args.source_revision)
     args.output.mkdir(parents=True, exist_ok=True)
     ledger = args.ledger.resolve()
