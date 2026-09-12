@@ -60,8 +60,9 @@ class ImprovementPolicy:
         for key in ("target_relative_error_reduction", "significance_level"):
             if not 0 < _number(getattr(self, key), key) < 1:
                 raise ValueError(f"{key} must be strictly between zero and one")
-        if _number(self.replay_tolerance, "replay_tolerance") < 0:
-            raise ValueError("replay_tolerance must be nonnegative")
+        replay = _number(self.replay_tolerance, "replay_tolerance")
+        if not 0 <= replay <= 1e-12:
+            raise ValueError("replay_tolerance must be within the trusted [0, 1e-12] bound")
 
     @classmethod
     def from_mapping(cls, value: dict[str, Any]) -> ImprovementPolicy:
@@ -87,6 +88,13 @@ class Candidate:
     version: str
     source_sha256: str
     predict: Callable[..., float]
+    authority_id: str | None = None
+    repository_revision: str | None = None
+    identity_sha256: str | None = None
+    source_path: str | None = None
+    callable_qualname: str | None = None
+    config_sha256: str | None = None
+    dependencies_sha256: str | None = None
 
     def __post_init__(self) -> None:
         _text(self.version, "version")
@@ -95,6 +103,17 @@ class Candidate:
             raise ValueError("source_sha256 must be a lowercase SHA-256 digest")
         if not callable(self.predict):
             raise ValueError("predict must be callable")
+        optional_hashes = (self.identity_sha256, self.config_sha256, self.dependencies_sha256)
+        if any(x is not None and (not isinstance(x, str) or len(x) != 64
+                                  or any(c not in "0123456789abcdef" for c in x))
+               for x in optional_hashes):
+            raise ValueError("bound candidate digests must be lowercase SHA-256 values")
+
+    @property
+    def repository_authenticated(self) -> bool:
+        return all((self.authority_id, self.repository_revision, self.identity_sha256,
+                    self.source_path, self.callable_qualname, self.config_sha256,
+                    self.dependencies_sha256))
 
 
 def _validate_cases(cases: Sequence[NumericalCase], label: str) -> None:
@@ -135,6 +154,13 @@ def _evaluate(candidate: Candidate, cases: Sequence[NumericalCase], policy: Impr
     valid = not errors and all(r["replay_passed"] and r["loss"] is not None for r in rows)
     mean = fsum(r["loss"] / len(rows) for r in rows) if valid else None
     return {"version": candidate.version, "source_sha256": candidate.source_sha256,
+            "repository_authenticated": candidate.repository_authenticated,
+            "repository_revision": candidate.repository_revision,
+            "identity_sha256": candidate.identity_sha256,
+            "source_path": candidate.source_path,
+            "callable_qualname": candidate.callable_qualname,
+            "config_sha256": candidate.config_sha256,
+            "dependencies_sha256": candidate.dependencies_sha256,
             "valid": valid, "mean_normalized_absolute_error": mean,
             "cases": rows, "errors": errors,
             "prediction_calls": len(cases) * policy.repetitions}
@@ -147,14 +173,18 @@ def run_cycle(
     validation: Sequence[NumericalCase],
     *,
     source_revision: str,
+    previously_used_validation_digests: Sequence[str],
     policy: ImprovementPolicy | None = None,
-    previously_used_validation_digests: Sequence[str] = (),
 ) -> dict[str, Any]:
-    """Evaluate one bounded cycle and nominate, never silently promote, a candidate.
+    """Evaluate one bounded DEVELOPMENT cycle; never nominate or promote.
 
     The trusted caller owns the evaluator/reference answers and must isolate them
     from candidate generation. Public examples here are NOT blinded benchmarks.
     Reuse of a validation set listed by the persistent ledger fails before execution.
+    This low-level API deliberately cannot return ``candidate_for_review`` because
+    caller-provided source/revision/history declarations are not authentication.
+    A protected evaluation must be orchestrated through repository authority and a
+    mandatory externally authenticated ledger head.
     Call-count limits are enforced; OS-level CPU/time limits must be imposed by the
     execution host before running untrusted/expensive code. This function does not
     guarantee callback isolation or statistical independence of benchmark cases.
@@ -187,9 +217,14 @@ def run_cycle(
     development_runs = [_evaluate(c, development, policy) for c in candidates]
     valid = [(c, r) for c, r in zip(candidates, development_runs) if r["valid"]]
     report: dict[str, Any] = {
-        "schema_version": "1.0", "source_revision": source_revision,
-        "scope": "bounded_numerical_development_evaluation",
+        "schema_version": "1.1", "source_revision": source_revision,
+        "source_revision_authenticated": all(
+            c.repository_authenticated and c.repository_revision == source_revision
+            for c in (baseline, *candidates)
+        ),
+        "scope": "bounded_public_development_evaluation",
         "policy": asdict(policy), "metric": "mean_normalized_absolute_error_lower_is_better",
+        "policy_sha256": digest(asdict(policy)),
         "development_digest": digest([asdict(c) for c in development]),
         "validation_digest": validation_digest, "validation_content_digest": validation_content_digest,
         "validation_consumed": False,
@@ -200,6 +235,7 @@ def run_cycle(
         "relative_error_reduction": None, "sign_test_p_value": None,
         "scientific_capability_certified": False, "independent_model_runs": 0,
         "production_promotion_performed": False,
+        "public_fixture_development_only": True,
     }
     if not baseline_dev["valid"] or not valid:
         report["reasons"].append("invalid baseline or no reproducible candidate")
@@ -225,7 +261,10 @@ def run_cycle(
             if p > policy.significance_level:
                 report["reasons"].append("insufficient paired evidence; sign-test assumptions require independent cases")
             if not report["reasons"]:
-                report.update(decision="candidate_for_review", recommended_version=chosen.version)
+                report.update(decision="development_candidate_only", recommended_version=chosen.version)
+                report["reasons"].append(
+                    "public/development evaluation cannot nominate scientific promotion"
+                )
     report["prediction_calls"] = sum(
         r["prediction_calls"] for r in [baseline_dev, *development_runs,
             report["baseline_validation"], report["candidate_validation"]] if r is not None

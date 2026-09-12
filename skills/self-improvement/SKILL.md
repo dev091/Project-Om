@@ -16,22 +16,24 @@ The configuration is `research/operations/self-improvement-policy.json`.
 1. Read the current champion, previous learning ledger, unresolved failures and
    actual execution receipts. A queued role is not a completed independent review.
 2. Form one specific, falsifiable change hypothesis and preserve the baseline.
-3. Create a separately versioned candidate with source and parameter identity.
+3. Create a separately versioned candidate through the repository-authority loader,
+   binding exact commit, path, Git blob, byte hash, callable, config and dependencies.
    Do not let candidate code alter the evaluator, safety gates, evaluation data,
    reference answers or promotion policy.
-4. Select on development cases only. Allocate fresh validation inputs, record
-   their digest in the learning ledger and keep reference answers away from
-   candidate generation. A public fixture is a development test, not a blinded
-   benchmark. Return validation failures without trying another candidate on
-   the same validation data.
+4. Select on development cases only. Allocate protected validation inputs outside
+   candidate generation. A public fixture is development-only and can return only
+   `development_candidate_only`, never scientific nomination. Validation history
+   requires a durable ledger and separately authenticated expected head; missing,
+   truncated or reused history fails closed.
 5. Execute, record errors, replay and compare. Never replace a failed run with an
    invented success. The default target is a 1% **relative reduction in measured
    error**, not a guaranteed 1% gain in intelligence or correctness each run.
 6. Retain the baseline on regressions, insufficient evidence, invalid scores,
    replay failure or exhausted budget. Preserve negative results and lessons.
-7. For real promotion, obtain independent review with actual runtime receipts,
+7. For any later nomination, require a separate protected-validation interface,
+   then obtain independent review with actual runtime receipts,
    citations and applicable physics/uncertainty checks; apply Vishnu and Mahesh
-   checks. This evaluator returns `candidate_for_review`, not certification.
+   checks. This repository does not auto-promote or certify a candidate.
 8. Push an approved, tested patch with a rollback revision. Keep source history
    and evaluation artifacts. Use earlier lessons on the next authorized cycle.
 

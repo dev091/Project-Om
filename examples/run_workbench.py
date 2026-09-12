@@ -9,6 +9,7 @@ import json
 import sys
 
 from src.council.workbench import WorkLimits, WorkTask, run_batch, verify_batch_report
+from src.council.repository_trust import load_repository_authority
 
 
 def main() -> None:
@@ -18,20 +19,21 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     out = args.output.absolute()
+    authority = load_repository_authority(root, revision=args.source_revision)
     tasks = [
         WorkTask('compile', (sys.executable, '-m', 'compileall', '-q', 'src'),
                  owner_role='build-verification'),
         WorkTask('improvement-tests', (sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
                                       '-p', 'test_self_improvement.py', '-v'), ('compile',), 'regression-verification'),
         WorkTask('numerical-example', (sys.executable, '-m', 'examples.self_improvement_cycle',
-                                      '--output', str(out / 'numerical'), '--source-revision', args.source_revision),
+                                      '--output', str(out / 'numerical'), '--source-revision', args.source_revision,
+                                      '--ledger', str(out / 'development-learning-ledger.jsonl'),
+                                      '--expected-ledger-head', '0' * 64),
                  ('compile',), 'numerical-verification'),
     ]
-    files = sorted({str(p.relative_to(root)) for folder in ('src', 'tests', 'examples')
-                    for p in (root / folder).rglob('*.py')})
-    report = run_batch(tasks, root=root, output_dir=out, source_revision=args.source_revision,
-                       source_paths=files, limits=WorkLimits())
-    verified = verify_batch_report(report, out)
+    report = run_batch(tasks, root=root, output_dir=out, authority=authority,
+                       limits=WorkLimits())
+    verified = verify_batch_report(report, out, authority)
     print(json.dumps({'all_succeeded': report['all_succeeded'], 'logs_verified': verified,
                       'commands': [{'id': t['task_id'], 'status': t['status'], 'pid': t['pid']}
                                    for t in report['tasks']],

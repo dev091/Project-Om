@@ -4,8 +4,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import subprocess
+from hashlib import sha256
 
 from src.council.workbench import WorkLimits, WorkTask, run_batch, snapshot, verify_batch_report
+from src.council.repository_trust import load_repository_authority
 
 
 @unittest.skipUnless(os.name == 'posix', 'POSIX process-group supervisor')
@@ -16,14 +19,33 @@ class WorkbenchTests(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.root = self.base / 'repo'; self.root.mkdir()
         (self.root / 'source.py').write_text('# test fixture\n')
+        policy = self.root / 'policy.json'; policy.write_text(json.dumps({'replay_tolerance': 1e-12}))
+        subprocess.run(['git','init','-q'],cwd=self.root,check=True)
+        subprocess.run(['git','config','user.email','test@example.invalid'],cwd=self.root,check=True)
+        subprocess.run(['git','config','user.name','Test'],cwd=self.root,check=True)
+        subprocess.run(['git','add','.'],cwd=self.root,check=True)
+        subprocess.run(['git','commit','-qm','sources'],cwd=self.root,check=True)
+        files=[]
+        for name in ('policy.json','source.py'):
+            data=(self.root/name).read_bytes()
+            blob=subprocess.check_output(['git','rev-parse',f'HEAD:{name}'],cwd=self.root,text=True).strip()
+            files.append({'path':name,'git_blob_sha':blob,'sha256':sha256(data).hexdigest(),'size_bytes':len(data)})
+        manifest={'schema_version':'1.0','authority_id':'test-authority','files':files,
+                  'policy_path':'policy.json','policy_sha256':sha256(policy.read_bytes()).hexdigest(),
+                  'candidate_specs':{},'required_artifacts':['checkpoint.json','report.json','receipts','logs'],
+                  'public_fixture_development_only':True}
+        (self.root/'authority.json').write_text(json.dumps(manifest,sort_keys=True))
+        subprocess.run(['git','add','authority.json'],cwd=self.root,check=True)
+        subprocess.run(['git','commit','-qm','authority'],cwd=self.root,check=True)
+        self.authority=load_repository_authority(self.root,manifest_path='authority.json')
         self.out = self.base / 'evidence'
 
     def task(self, name='task', code='print("ok")', deps=()):
         return WorkTask(name, (sys.executable, '-c', code), deps)
 
     def run_tasks(self, tasks=None, **kwargs):
-        args = dict(root=self.root, output_dir=self.out, source_revision='a'*40,
-                    source_paths=['source.py'], limits=WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5))
+        args = dict(root=self.root, output_dir=self.out, authority=self.authority,
+                    limits=WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5))
         args.update(kwargs)
         return run_batch(tasks if tasks is not None else [self.task()], **args)
 
@@ -33,7 +55,7 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(r['tasks'][0]['returncode'], 0)
         self.assertIsInstance(r['tasks'][0]['pid'], int)
         self.assertEqual((self.out / 'task.log').read_text(), 'ok\n')
-        self.assertTrue(verify_batch_report(r, self.out))
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
         self.assertEqual(r['independent_model_agents_started'], 0)
         self.assertFalse(r['native_chatgpt_settings_changed'])
         self.assertFalse(r['research_quality_certified'])
@@ -142,21 +164,9 @@ class WorkbenchTests(unittest.TestCase):
         r = self.run_tasks([self.task(code='from pathlib import Path; Path("source.py").unlink()')])
         self.assertFalse(r['source_snapshot_unchanged'])
 
-    def test_source_path_escape_rejected(self):
-        for sources in [['../outside'],['/etc/passwd'],['source.py','source.py'],[]]:
-            with self.subTest(sources=sources),self.assertRaises(ValueError): self.run_tasks(source_paths=sources)
-
-    def test_symlink_escape_rejected(self):
-        other=self.base/'outside';other.write_text('outside')
-        (self.root / 'link').symlink_to(other)
-        with self.assertRaises(ValueError): self.run_tasks(source_paths=['link'])
-
-    def test_missing_source_fails_before_output_creation(self):
-        with self.assertRaises(FileNotFoundError): self.run_tasks(source_paths=['absent'])
-        self.assertFalse(self.out.exists())
-
-    def test_bad_source_revision_rejected(self):
-        with self.assertRaises(ValueError): self.run_tasks(source_revision='unknown')
+    def test_fake_revision_cannot_mint_authority(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            load_repository_authority(self.root,manifest_path='authority.json',revision='f'*40)
 
     def test_private_env_var_not_inherited(self):
         os.environ['OM_TEST_SECRET']='do-not-pass'
@@ -168,19 +178,27 @@ class WorkbenchTests(unittest.TestCase):
     def test_metadata_and_log_tampering_detected(self):
         r=self.run_tasks()
         altered=json.loads(json.dumps(r));altered['all_succeeded']=False
-        self.assertFalse(verify_batch_report(altered,self.out))
+        self.assertFalse(verify_batch_report(altered,self.out,self.authority))
         (self.out/'task.log').write_text('edited')
-        self.assertFalse(verify_batch_report(r,self.out))
+        self.assertFalse(verify_batch_report(r,self.out,self.authority))
 
     def test_missing_log_detected(self):
         r=self.run_tasks();(self.out/'task.log').unlink()
-        self.assertFalse(verify_batch_report(r,self.out))
+        self.assertFalse(verify_batch_report(r,self.out,self.authority))
 
     def test_checkpoint_and_receipts_persisted(self):
         r=self.run_tasks()
         self.assertEqual(json.loads((self.out/'checkpoint.json').read_text())['tasks'],r['tasks'])
         self.assertEqual(json.loads((self.out/'task.json').read_text()),r['tasks'][0])
         self.assertEqual(json.loads((self.out/'report.json').read_text()),r)
+
+    def test_missing_receipt_or_checkpoint_fails_verification(self):
+        r=self.run_tasks();(self.out/'task.json').unlink()
+        self.assertFalse(verify_batch_report(r,self.out,self.authority))
+
+    def test_current_source_reauthentication_is_mandatory(self):
+        r=self.run_tasks();(self.root/'source.py').write_text('changed after run')
+        self.assertFalse(verify_batch_report(r,self.out,self.authority))
 
     def test_child_inherited_pipe_cannot_hang_forever(self):
         code='import subprocess,sys; subprocess.Popen([sys.executable,"-c","import time;time.sleep(10)"]);print("parent exit")'

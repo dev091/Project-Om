@@ -104,7 +104,7 @@ class CouncilOrchestrator:
         return summary
 
     def evaluate_improvement(self, baseline, candidates, development, validation, *,
-                             source_revision: str, previously_used_validation_digests=()) -> dict[str, Any]:
+                             source_revision: str, previously_used_validation_digests) -> dict[str, Any]:
         """Run trusted numerical callbacks now; no worker/model is spawned."""
         return run_cycle(baseline, candidates, development, validation,
                          source_revision=source_revision, policy=self.improvement_policy,

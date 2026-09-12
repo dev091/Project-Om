@@ -24,12 +24,14 @@ python -m unittest discover -s tests -p 'test_workbench.py' -v
 python -m examples.run_workbench --output /tmp/om-workbench-new --source-revision <40-char-commit>
 ```
 
-The example first compiles source, then runs the self-improvement regression tests
+The example first authenticates the current Git revision through
+`research/operations/evaluation-authority.json`, then compiles source and runs the self-improvement regression tests
 and the numerical example in separate command jobs. These are trusted-code tasks,
 not model instances. Every batch writes per-task JSON receipts, output logs,
 checkpoint.json and report.json. Source files are hashed before and after work.
-`verify_batch_report` checks the report/log hashes and byte counts. Digest matching
-is integrity bookkeeping, not scientific authentication. Test outputs may themselves
+`verify_batch_report` requires the report, checkpoint, every executed-task receipt
+and log, then re-authenticates current source bytes against the exact Git authority.
+Digest matching is integrity bookkeeping, not scientific truth. Test outputs may themselves
 contain information: run only audited commands and inspect before sharing artifacts.
 
 ## Bounds and failure behavior
@@ -43,7 +45,8 @@ marks failure and stops the job. Ordinary lingering descendants are cleaned up.
 Escaped process groups, memory consumption, malicious filesystem writes and network
 access require host-level isolation and are outside this trusted-code utility.
 
-There is no automatic resume that trusts a checkpoint as proof of successful work.
+Shape-only Git revisions and caller-selected source lists are rejected. Replay
+tolerance is capped by trusted policy. There is no automatic resume that trusts a checkpoint as proof of successful work.
 Reuse a stored checkpoint for investigation, then make a deliberate new run with a
 new output directory. Do not relabel repeated validation as a fresh holdout sample.
 

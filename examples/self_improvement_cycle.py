@@ -7,15 +7,17 @@ training, agent spawning, background work or physical experimentation occurs.
 from __future__ import annotations
 from decimal import Decimal, localcontext
 from functools import partial
-from hashlib import sha256
 from pathlib import Path
 import argparse
-import inspect
 import json
 import math
 
-from src.council.self_improvement import Candidate, ImprovementPolicy, NumericalCase, canonical, run_cycle
+from src.council.self_improvement import Candidate, ImprovementPolicy, NumericalCase, run_cycle
 from src.council.improvement_ledger import record_cycle, used_validation_digests
+from src.council.repository_trust import RepositoryAuthority, load_repository_authority
+
+
+RUNTIME_DEPENDENCIES = {"python": ">=3.12", "stdlib": "decimal,functools,hashlib,math"}
 
 
 def euler(k: float, t: float, *, steps: int) -> float:
@@ -34,10 +36,12 @@ def heun(k: float, t: float, *, steps: int) -> float:
     return y
 
 
-def make_candidate(function, steps: int) -> Candidate:
-    source = inspect.getsource(function) + canonical({"steps": steps})
-    return Candidate(f"{function.__name__}-{steps}", sha256(source.encode()).hexdigest(),
-                     partial(function, steps=steps))
+def make_candidate(authority: RepositoryAuthority, candidate_id: str,
+                   function, steps: int) -> Candidate:
+    return authority.bind_candidate(
+        candidate_id, partial(function, steps=steps), config={"steps": steps},
+        dependencies=RUNTIME_DEPENDENCIES, candidate_type=Candidate,
+    )
 
 
 def cases(prefix: str, start: int, count: int) -> list[NumericalCase]:
@@ -59,18 +63,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-revision", default="uncommitted-local-run")
+    parser.add_argument("--ledger", type=Path, required=True,
+                        help="durable append-only learning ledger, separate from output")
+    parser.add_argument("--expected-ledger-head", required=True,
+                        help="head authenticated by the external operations record")
     args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    authority = load_repository_authority(root, revision=args.source_revision)
     args.output.mkdir(parents=True, exist_ok=True)
-    ledger = args.output / "learning-ledger.jsonl"
-    report = run_cycle(make_candidate(euler, 8), [make_candidate(euler, 16), make_candidate(heun, 8)],
+    ledger = args.ledger.resolve()
+    report = run_cycle(make_candidate(authority, "euler-8", euler, 8),
+                       [make_candidate(authority, "euler-16", euler, 16),
+                        make_candidate(authority, "heun-8", heun, 8)],
                        cases("dev", 0, 8), cases("validation", 20, 30),
-                       source_revision=args.source_revision, policy=ImprovementPolicy(),
-                       previously_used_validation_digests=used_validation_digests(ledger))
+                       source_revision=authority.source_revision,
+                       policy=ImprovementPolicy.from_mapping(dict(authority.policy)),
+                       previously_used_validation_digests=used_validation_digests(
+                           ledger, expected_head=args.expected_ledger_head))
     head = record_cycle(ledger, report, [
         "A higher-order integrator reduced error on this finite development workload.",
         "This fixture is public and not a blinded capability evaluation.",
         "Preserve baseline until independent review; do not reuse these validation cases for selection."
-    ])
+    ], expected_head=args.expected_ledger_head)
     (args.output / "evaluation.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(json.dumps({"decision": report["decision"], "recommended_version": report["recommended_version"],
                       "relative_error_reduction": report["relative_error_reduction"],
