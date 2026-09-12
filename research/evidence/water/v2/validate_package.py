@@ -65,11 +65,11 @@ def _git_blob_sha1(payload: bytes) -> str:
 
 
 def _tracked_blob(root: Path, path: str) -> str:
-    """Resolve a path from the repository index; caller data is never authority."""
+    """Resolve a path from the checked-out commit; caller data is never authority."""
 
     try:
         completed = subprocess.run(
-            ["git", "-C", str(root), "ls-files", "--stage", "--", path],
+            ["git", "-C", str(root), "ls-tree", "HEAD", "--", path],
             check=True,
             capture_output=True,
             text=True,
@@ -78,10 +78,10 @@ def _tracked_blob(root: Path, path: str) -> str:
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise WaterSourcePackageError("repository authority is unavailable") from exc
     rows = [line for line in completed.stdout.splitlines() if line]
-    _require(len(rows) == 1, "authority manifest is not uniquely tracked")
+    _require(len(rows) == 1, "repository path is not uniquely committed")
     fields = rows[0].split()
-    _require(len(fields) >= 4 and fields[2] == "0", "authority manifest has an unresolved index state")
-    return fields[1]
+    _require(len(fields) >= 4 and fields[1] == "blob", "repository path is not a committed blob")
+    return fields[2]
 
 
 def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
@@ -209,6 +209,7 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
             _require(retrieval.get("response_sha256") == expected.get("response_sha256"), "response digest is not authoritative")
             _require(SHA1_PATTERN.fullmatch(str(retrieval.get("repository_blob_sha1", ""))) is not None and retrieval["repository_blob_sha1"] == _git_blob_sha1(payload), "changed repository blob identity")
             _require(retrieval.get("repository_blob_sha1") == expected.get("repository_blob_sha1"), "repository blob is not authoritative")
+            _require(_tracked_blob(repository_root, retrieval["repository_path"]) == expected.get("repository_blob_sha1"), "body path is not bound to the checked-out repository commit")
             _require(retrieval["repository_blob_sha1"] not in live_body_blobs, "same body cannot become independent corroboration")
             live_body_blobs.add(retrieval["repository_blob_sha1"])
             _require(retrieval.get("repository_revision") == body_revision, "source revision is not the immutable body revision")
