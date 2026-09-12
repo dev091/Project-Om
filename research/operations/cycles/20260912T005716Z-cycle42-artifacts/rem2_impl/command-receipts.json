@@ -1,0 +1,80 @@
+{
+  "schema_version": "project-om-remediation-2-command-receipts-v1",
+  "cycle_id": "20260912T005716Z",
+  "run_id": "20260912T005716Z-rem2-implementation",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.5",
+    "starlette": "1.6.0",
+    "httpx": "0.28.1",
+    "pyyaml": "6.0.3"
+  },
+  "commands": [
+    {
+      "id": "py_compile",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m py_compile src/brahma/pna.py src/brahma/schemas.py src/brahma/core.py src/brahma/feasibility.py src/brahma/provenance.py src/council/evidence.py tests/test_pna_contract.py",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.143786522,
+      "combined_output": null,
+      "result": "PASS; no output"
+    },
+    {
+      "id": "compileall",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m compileall -q src tests",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.088835531,
+      "combined_output": null,
+      "result": "PASS; no output"
+    },
+    {
+      "id": "stored_attacks",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python ../cycle13/pna_negative_attacks.py",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.158003015,
+      "combined_output": "stored_attacks.log",
+      "result": "PASS; generic G01-G12 12/12 rejected, water W01-W12 12/12 rejected, zero errors"
+    },
+    {
+      "id": "water_control",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m src.simulation.water_reference",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.121686717,
+      "combined_output": "water_control.log",
+      "result": "PASS; SHA-256 equals checked golden 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    {
+      "id": "cycle40_harness",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/54c3adaf339c/Project-Om python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "working_directory": "/workspace/scratch/54c3adaf339c",
+      "exit_code": 0,
+      "wall_time_seconds": 0.112875729,
+      "combined_output": "cycle40_harness.log",
+      "result": "PASS; 55/55 expected dispositions, P 3/3 accepted, R01-R28 28/28 rejected, zero unsafe acceptances/false rejections"
+    },
+    {
+      "id": "targeted_tests",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m unittest tests.test_pna_contract tests.test_brahma_phase1 tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_water_reference -v",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.183525665,
+      "combined_output": "targeted_tests.log",
+      "result": "PASS; 61/61"
+    },
+    {
+      "id": "full_tests",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m unittest discover -s tests -v",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "wall_time_seconds": 0.513060296,
+      "combined_output": "full_tests.log",
+      "result": "PASS; 93/93; one nonblocking Starlette/httpx deprecation warning"
+    }
+  ]
+}
