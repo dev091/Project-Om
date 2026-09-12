@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -328,6 +329,78 @@ else: raise RuntimeError('unknown fixture action')
 
 @unittest.skipUnless(os.name == 'posix', 'POSIX process-group supervisor')
 class WorkbenchCliPackageTests(unittest.TestCase):
+    @staticmethod
+    def _identity(path):
+        data = path.read_bytes()
+        return {'sha256': sha256(data).hexdigest(), 'size_bytes': len(data)}
+
+    def _rebind(self, package, mutate):
+        report_path = package / 'report.json'
+        report = json.loads(report_path.read_text())
+        mutate(package)
+        task = next(x for x in report['tasks'] if x['task_id'] == 'numerical-example')
+        for name in task['artifact_paths']:
+            identity = self._identity(package / name)
+            task['artifacts'][name] = identity
+            report['artifact_manifest'][name] = identity
+        receipt = package / 'numerical-example.json'
+        receipt.write_text(json.dumps(task, indent=2, sort_keys=True) + '\n')
+        report['artifact_manifest']['numerical-example.json'] = self._identity(receipt)
+        checkpoint_path = package / 'checkpoint.json'
+        checkpoint = json.loads(checkpoint_path.read_text())
+        checkpoint['tasks'] = report['tasks']
+        checkpoint_path.write_text(json.dumps(checkpoint, indent=2, sort_keys=True) + '\n')
+        report['artifact_manifest']['checkpoint.json'] = self._identity(checkpoint_path)
+        unsigned = dict(report); unsigned.pop('report_sha256', None)
+        report['report_sha256'] = sha256(json.dumps(
+            unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+        ).encode()).hexdigest()
+        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+        return report
+
+    @staticmethod
+    def _edit(path, change):
+        value = json.loads(path.read_text())
+        change(value)
+        path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+
+    def test_standalone_verifier_rejects_cross_artifact_contradictions(self):
+        root = Path(__file__).resolve().parents[1]
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        with tempfile.TemporaryDirectory() as temporary:
+            fresh = Path(temporary) / 'fresh'
+            completed = subprocess.run(
+                [sys.executable, '-m', 'examples.run_workbench', '--output', str(fresh),
+                 '--source-revision', revision], cwd=root, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stdout)
+            authority = load_repository_authority(root, revision=revision)
+            valid = json.loads((fresh / 'report.json').read_text())
+            self.assertTrue(verify_batch_report(valid, fresh, authority))
+            mutations = {
+                'run-id': lambda p: self._edit(
+                    p / 'numerical/evaluation.json', lambda x: x.__setitem__('run_id', 'different-run')),
+                'candidate-identity': lambda p: self._edit(
+                    p / 'numerical/evaluation.json',
+                    lambda x: x['candidate_validation'].__setitem__('identity_sha256', 'f' * 64)),
+                'validation-digest': lambda p: self._edit(
+                    p / 'numerical/evaluation.json', lambda x: x.__setitem__('validation_digest', 'e' * 64)),
+                'authority-identity': lambda p: self._edit(
+                    p / 'numerical/evaluation.json',
+                    lambda x: x['repository_authority'].__setitem__('authority_id', 'different-authority')),
+                'ledger-bytes': lambda p: (p / 'development-learning-ledger.jsonl').write_bytes(
+                    (p / 'development-learning-ledger.jsonl').read_bytes() + b'\n'),
+                'ledger-head': lambda p: self._edit(
+                    p / 'numerical/ledger-head.json', lambda x: x.__setitem__('ledger_head', 'd' * 64)),
+            }
+            for name, mutation in mutations.items():
+                trial = Path(temporary) / name
+                shutil.copytree(fresh, trial)
+                rebound = self._rebind(trial, mutation)
+                with self.subTest(name=name):
+                    self.assertFalse(verify_batch_report(rebound, trial, authority))
+
     def test_success_package_contains_full_evaluation_and_exact_ledger_row(self):
         root = Path(__file__).resolve().parents[1]
         revision = subprocess.check_output(

@@ -492,6 +492,142 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path) -> boo
         return False
 
 
+_IMPROVEMENT_EVIDENCE_PATHS = {
+    "numerical/evaluation.json",
+    "development-learning-ledger.jsonl",
+    "numerical/ledger-entry.json",
+    "numerical/ledger-head.json",
+}
+
+
+def _argument(argv: Sequence[str], name: str) -> str:
+    """Return one required option value from a recorded direct-command argv."""
+    positions = [index for index, value in enumerate(argv) if value == name]
+    if len(positions) != 1 or positions[0] + 1 >= len(argv):
+        raise ValueError(f"missing or repeated evidence option: {name}")
+    return argv[positions[0] + 1]
+
+
+def _candidate_identity(authority: RepositoryAuthority, candidate_id: str) -> str:
+    """Reconstruct the identity committed by RepositoryAuthority.bind_candidate."""
+    spec = authority.candidate_specs[candidate_id]
+    source = authority.files[spec["source_path"]]
+    return _hash({
+        "authority_id": authority.authority_id,
+        "repository_revision": authority.source_revision,
+        "source_path": spec["source_path"],
+        "source_git_blob_sha": source.git_blob_sha,
+        "source_sha256": source.sha256,
+        "callable_qualname": spec["callable_qualname"],
+        "config_sha256": spec["config_sha256"],
+        "dependencies_sha256": spec["dependencies_sha256"],
+        "candidate_id": candidate_id,
+        "version": spec["version"],
+    })
+
+
+def _verify_improvement_evidence(report: dict[str, Any], out: Path,
+                                 authority: RepositoryAuthority) -> bool:
+    """Bind a successful numerical package across every retained evidence view.
+
+    Artifact SHA-256 values establish byte integrity only.  This check additionally
+    requires the evaluation, exact ledger row/JSONL bytes, ledger-head receipt,
+    batch report, recorded argv and repository authority to describe one run.
+    """
+    evidence_tasks = [
+        task for task in report["tasks"]
+        if set(task.get("artifact_paths", ())) == _IMPROVEMENT_EVIDENCE_PATHS
+    ]
+    if not evidence_tasks:
+        return True
+    if len(evidence_tasks) != 1:
+        return False
+    task = evidence_tasks[0]
+    if task.get("status") != "succeeded":
+        # An unsuccessful task may legitimately have no complete nested package.
+        return not (_IMPROVEMENT_EVIDENCE_PATHS <= set(task.get("artifacts", ())))
+
+    evaluation_bytes = (out / "numerical/evaluation.json").read_bytes()
+    ledger_bytes = (out / "development-learning-ledger.jsonl").read_bytes()
+    entry_bytes = (out / "numerical/ledger-entry.json").read_bytes()
+    head_bytes = (out / "numerical/ledger-head.json").read_bytes()
+    if ledger_bytes != entry_bytes:
+        return False
+    evaluation = json.loads(evaluation_bytes)
+    row = json.loads(entry_bytes)
+    head = json.loads(head_bytes)
+
+    evaluation_unsigned = dict(evaluation)
+    evaluation_hash = evaluation_unsigned.pop("report_sha256", None)
+    row_unsigned = dict(row)
+    row_hash = row_unsigned.pop("entry_sha256", None)
+    if (not isinstance(evaluation_hash, str) or evaluation_hash != _hash(evaluation_unsigned)
+            or not isinstance(row_hash, str) or row_hash != _hash(row_unsigned)
+            or row.get("kind") != "evaluation" or row.get("payload") != evaluation):
+        return False
+
+    plan = next(item for item in report["task_plan"] if item["task_id"] == task["task_id"])
+    expected_run = _argument(plan["argv"], "--run-id")
+    expected_revision = _argument(plan["argv"], "--source-revision")
+    expected_previous_head = _argument(plan["argv"], "--expected-ledger-head")
+    if (_argument(plan["argv"], "--output") != "{workbench_output}/numerical"
+            or _argument(plan["argv"], "--ledger")
+            != "{workbench_output}/development-learning-ledger.jsonl"):
+        return False
+
+    authority_identity = {
+        "authority_id": authority.authority_id,
+        "source_revision": authority.source_revision,
+        "manifest_path": authority.manifest_path,
+        "manifest_git_blob_sha": authority.manifest_git_blob_sha,
+        "manifest_sha256": authority.manifest_sha256,
+        "policy_sha256": authority.policy_sha256,
+    }
+    if (expected_run != report["run_id"] or expected_revision != report["source_revision"]
+            or expected_revision != authority.source_revision
+            or evaluation.get("run_id") != expected_run or head.get("run_id") != expected_run
+            or evaluation.get("source_revision") != expected_revision
+            or head.get("source_revision") != expected_revision
+            or evaluation.get("repository_authority") != authority_identity
+            or report.get("repository_authority") != {
+                key: authority_identity[key] for key in authority_identity if key != "source_revision"
+            }):
+        return False
+
+    baseline_id = _candidate_identity(authority, evaluation["baseline_version"])
+    recommended_id = _candidate_identity(authority, evaluation["recommended_version"])
+    candidates = {
+        candidate["version"]: candidate for candidate in evaluation["candidate_development"]
+    }
+    if (evaluation["baseline_development"]["identity_sha256"] != baseline_id
+            or evaluation["baseline_validation"]["identity_sha256"] != baseline_id
+            or evaluation["candidate_validation"]["identity_sha256"] != recommended_id
+            or candidates[evaluation["recommended_version"]]["identity_sha256"] != recommended_id):
+        return False
+
+    return (
+        head.get("schema_version") == "1.0"
+        and head.get("authority_id") == authority.authority_id
+        and head.get("manifest_git_blob_sha") == authority.manifest_git_blob_sha
+        and head.get("development_digest") == evaluation.get("development_digest")
+        and head.get("validation_digest") == evaluation.get("validation_digest")
+        and head.get("baseline_identity_sha256") == baseline_id
+        and head.get("recommended_identity_sha256") == recommended_id
+        and head.get("evaluation_report_sha256") == evaluation_hash
+        and head.get("ledger_sequence") == row.get("sequence")
+        and head.get("previous_ledger_head") == expected_previous_head
+        and row.get("previous_sha256") == expected_previous_head
+        and head.get("ledger_entry_sha256") == row_hash
+        and head.get("ledger_head") == row_hash
+        and evaluation.get("evidence_identity_authenticated") is True
+        and evaluation.get("source_revision_authenticated") is True
+        and evaluation.get("public_fixture_development_only") is True
+        and evaluation.get("production_promotion_performed") is False
+        and evaluation.get("scientific_capability_certified") is False
+        and evaluation.get("policy") == dict(authority.policy)
+    )
+
+
 def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
                         authority: RepositoryAuthority) -> bool:
     """Require the exact authority, report, checkpoint, receipts, logs and sources."""
@@ -579,6 +715,6 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
             data = path.read_bytes()
             if len(data) != task["output_bytes"] or sha256(data).hexdigest() != task["output_sha256"]:
                 return False
-        return True
+        return _verify_improvement_evidence(report, out, authority)
     except (ValueError, TypeError, OSError, KeyError):
         return False
