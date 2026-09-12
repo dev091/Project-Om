@@ -79,6 +79,7 @@ class ResourceQuantity:
     uncertainty: str
     falsifier: str
     source_ids: tuple[str, ...] = ()
+    authorized_source_ids: tuple[str, ...] = ()
     evidence_receipt_sha256: str | None = None
     measurement_run_receipt_sha256: str | None = None
 
@@ -100,11 +101,17 @@ class ResourceQuantity:
         if not _ID.fullmatch(self.boundary_id) or not self.boundary_id.startswith("BOUNDARY:"):
             raise ValueError("boundary_id must be a stable BOUNDARY:... identifier")
         source_ids = tuple(self.source_ids)
+        authorized = tuple(self.authorized_source_ids)
         if any(not _ID.fullmatch(v) or not v.startswith("SRC:") for v in source_ids):
             raise ValueError("source_ids must contain stable SRC:... identifiers")
         if len(source_ids) != len(set(source_ids)):
             raise ValueError("source_ids contains duplicates")
         object.__setattr__(self, "source_ids", source_ids)
+        if not authorized or any(not _ID.fullmatch(v) or not v.startswith("SRC:") for v in authorized):
+            raise ValueError("authorized_source_ids must be repository-receipt source identities")
+        if len(authorized) != len(set(authorized)) or not set(source_ids).issubset(authorized):
+            raise ValueError("quantity source IDs are not authorized by the evidence receipt")
+        object.__setattr__(self, "authorized_source_ids", authorized)
         if self.evidence_receipt_sha256 is None or not _DIGEST.fullmatch(
             self.evidence_receipt_sha256
         ):
@@ -158,10 +165,31 @@ class ResourceLedger:
         ids = [item.quantity_id for item in quantities]
         if len(ids) != len(set(ids)):
             raise ValueError("resource ledger contains duplicate quantity IDs")
-        kinds = {item.kind for item in quantities}
-        required = {QuantityKind.FEEDSTOCK_H2, QuantityKind.FEEDSTOCK_O2}
-        if not required.issubset(kinds):
-            raise ValueError("safe-water resource ledger is missing required H2/O2 feedstock")
+        by_kind = {item.kind: item for item in quantities}
+        if len(by_kind) != len(quantities) or set(by_kind) != set(QuantityKind):
+            raise ValueError("safe-water ledger requires exactly one quantity of every closed kind")
+        expected = {
+            QuantityKind.FEEDSTOCK_H2: (QuantityStatus.KNOWN, Decimal("1"), "mol", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.FEEDSTOCK_O2: (QuantityStatus.KNOWN, Decimal("0.5"), "mol", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.INPUT_MASS: (QuantityStatus.KNOWN, Decimal("18.01528"), "g", QuantityLabel.MODEL_OUTPUT),
+            QuantityKind.PRODUCT_MASS: (QuantityStatus.KNOWN, Decimal("18.0153"), "g", QuantityLabel.MODEL_OUTPUT),
+            QuantityKind.ROUNDING_RESIDUAL: (QuantityStatus.KNOWN, Decimal("0.00002"), "g", QuantityLabel.MODEL_OUTPUT),
+            QuantityKind.REACTION_ENTHALPY: (QuantityStatus.KNOWN, Decimal("-285.830"), "kJ per 1 mol reaction extent", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.HEAT_TO_SURROUNDINGS: (QuantityStatus.KNOWN, Decimal("285.830"), "kJ per 1 mol reaction extent", QuantityLabel.MODEL_OUTPUT),
+            QuantityKind.SOURCE_UNCERTAINTY: (QuantityStatus.KNOWN, Decimal("0.040"), "kJ/mol", QuantityLabel.SOURCE_TRANSCRIPTION),
+            QuantityKind.MINIMUM_ELECTRICITY: (QuantityStatus.UNKNOWN, None, "kJ", QuantityLabel.SPECULATION),
+            QuantityKind.UPSTREAM_ENERGY: (QuantityStatus.UNKNOWN, None, "kJ", QuantityLabel.SPECULATION),
+        }
+        for kind, domain in expected.items():
+            item = by_kind[kind]
+            if (item.status, item.value, item.unit, item.label) != domain:
+                raise ValueError(f"{kind.value} violates closed water units/value/sign semantics")
+        if by_kind[QuantityKind.FEEDSTOCK_H2].value != 2 * by_kind[QuantityKind.FEEDSTOCK_O2].value:
+            raise ValueError("safe-water H2/O2 stoichiometric ratio must be exactly 2:1")
+        if abs(by_kind[QuantityKind.ROUNDING_RESIDUAL].value) > Decimal("0.0001"):
+            raise ValueError("safe-water mass residual exceeds tolerance")
+        if by_kind[QuantityKind.REACTION_ENTHALPY].value >= 0 or by_kind[QuantityKind.HEAT_TO_SURROUNDINGS].value <= 0:
+            raise ValueError("water enthalpy/heat sign convention mismatch")
         if not _DIGEST.fullmatch(self.evidence_receipt_sha256):
             raise ValueError("resource ledger requires a nonzero evidence receipt digest")
         if any(item.evidence_receipt_sha256 != self.evidence_receipt_sha256 for item in quantities):
