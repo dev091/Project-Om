@@ -1,0 +1,13 @@
+{
+  "schema_version": "project-om.cycle55-pr8-contract-tests.v1",
+  "candidate_commit": "04f09d7b683edae3dd4869bf3832c70e85cc3895",
+  "candidate_tree": "3baad84e8981793fef3f5b406dce3d7e82056273",
+  "runs": [
+    {"name": "focused", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract", "return_code": 0, "passed": 10, "total": 10, "log": "logs/focused.log", "log_sha256": "d019c3823ccbe06e67db35d5589ce5c23f3c6ba22d5fdcfc53fab14f429ee688"},
+    {"name": "affected", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_pna_contract", "return_code": 0, "passed": 44, "total": 44, "log": "logs/affected.log", "log_sha256": "f53dbbdd12947fd66abebee1c10b09211a1d65c13a16271eeaeb8faf4f650522"},
+    {"name": "full", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -v tests", "return_code": 0, "passed": 230, "total": 230, "log": "logs/full.log", "log_sha256": "c11f6097fc06318dd96450e7c774330c88f5e5b633202ae72162533429995a7f"},
+    {"name": "water_golden", "command": "python -m src.simulation.water_reference; sha256sum; cmp golden", "return_code": 0, "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "byte_identical": true}
+  ],
+  "workflow": {"runs_found": 0, "ci_claimed": false},
+  "warning": "StarletteDeprecationWarning only; no failure"
+}
