@@ -6,7 +6,10 @@ import copy
 from datetime import datetime, timezone
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -63,6 +66,24 @@ class WaterSourcePackageTests(unittest.TestCase):
     def assert_rejected(self, package, root=ROOT):
         with self.assertRaises(MODULE.WaterSourcePackageError):
             MODULE.validate_package(package, repository_root=root, now=self.now)
+
+    def copy_repository(self, parent):
+        destination = Path(parent) / "repository"
+        shutil.copytree(
+            ROOT,
+            destination,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+        return destination
+
+    def run_git(self, root, *arguments):
+        return subprocess.run(
+            ["/usr/bin/git", "-C", str(root), *arguments],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        ).stdout.strip()
 
     def test_control_exact_package(self):
         summary = self.validate()
@@ -243,6 +264,76 @@ class WaterSourcePackageTests(unittest.TestCase):
     def test_attack_authority_manifest_cannot_be_caller_supplied(self):
         attacked = copy.deepcopy(self.package)
         attacked["authority"] = {"authenticated": True}
+        self.assert_rejected(attacked)
+
+    def test_cycle53_attack_same_tree_different_head_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            tree = self.run_git(root, "rev-parse", "HEAD^{tree}")
+            different = self.run_git(root, "commit-tree", tree, "-p", "HEAD", "-m", "different local head")
+            active_branch = self.run_git(root, "symbolic-ref", "HEAD")
+            self.run_git(root, "update-ref", active_branch, different)
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle53_attack_missing_source_revision_object_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            revision = "d6658da16b3c8dd38a15fbb4591fc5464f40170c"
+            (root / ".git/objects" / revision[:2] / revision[2:]).unlink()
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle53_attack_missing_basis_commit_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            revision = "d2800e79b6cea92058e587e860553d44f3442fcf"
+            (root / ".git/objects" / revision[:2] / revision[2:]).unlink()
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle53_attack_noncanonical_origin_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            self.run_git(root, "remote", "set-url", "origin", "/tmp/not-project-om")
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle53_attack_path_git_in_non_repository_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            plain = temp / "plain"
+            bindir = temp / "bin"
+            plain.mkdir()
+            bindir.mkdir()
+            fake_git = bindir / "git"
+            fake_git.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            fake_git.chmod(0o755)
+            old_path = os.environ.get("PATH", "")
+            os.environ["PATH"] = str(bindir) + os.pathsep + old_path
+            try:
+                self.assert_rejected(copy.deepcopy(self.package), root=plain)
+            finally:
+                os.environ["PATH"] = old_path
+
+    def test_cycle53_malformed_sources_mapping_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["sources"] = {}
+        self.assert_rejected(attacked)
+
+    def test_cycle53_duplicate_claim_id_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["claims"].append(copy.deepcopy(attacked["claims"][0]))
+        self.assert_rejected(attacked)
+
+    def test_cycle53_negative_uncertainty_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "-0.040"
+        self.assert_rejected(attacked)
+
+    def test_cycle53_unavailable_byte_authority_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        historical = next(
+            source for source in attacked["sources"]
+            if source["retrieval"]["status"] == "EXPLICITLY_UNAVAILABLE"
+        )
+        historical["retrieval"]["repository_path"] = "unverified-body.txt"
         self.assert_rejected(attacked)
 
     def test_case_inventory_is_stable(self):
