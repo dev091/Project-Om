@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T180017Z",
-  "manifest_revision": 73,
+  "manifest_revision": 74,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9372,35 +9372,43 @@
       "team_id": "metrology_verification",
       "role": "reproducibility_reviewer",
       "agent_id": "metrology_verification::reproducibility_reviewer",
-      "question": "BLOCKED: independently double-replay exact PR16 only after its Safety review accepts.",
+      "question": "Independently double-replay exact PR16 after authenticated Cycle60 Safety PASS, including repository/authority/artifact identities and byte reproducibility.",
       "desired_outcomes": [
         "Independent exact-head reproducibility disposition"
       ],
       "acceptance_criteria": [
-        "Do not start before PR16 Safety PASS.",
-        "Authenticate exact code, authority and Safety artifacts.",
-        "Double-replay identities/tests and preserve limits."
+        "Authenticate exact PR16 head/tree/base/path blobs, immutable authority and Cycle60 Safety result/artifacts.",
+        "Run two clean dependency-ordered replays of matrices, focused/affected/full and water output; compare result/log hashes.",
+        "Preserve the private-transport surrogate limitation and four unavailable source bodies; no scientific or physical certification."
       ],
       "ownership": "Read-only exact PR16 reproducibility artifacts at distinct path; no writes outside task evidence.",
       "dependencies": [
         "phase1-water-source-package-7-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "queued",
+      "status": "running",
       "queued_at": "2026-09-12T17:04:04Z",
-      "backend": null,
-      "run_id": null,
-      "execution_reference": null,
-      "started_at": null,
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T180017Z-pr16-metrology-replay",
+      "execution_reference": "/root/c60_pr16_metrology_replay",
+      "started_at": "2026-09-12T18:15:10Z",
       "finished_at": null,
       "output": null,
       "output_sha256": null,
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
-        "cycle_id": "20260912T163112Z",
+        "cycle_id": "20260912T180017Z",
         "target_pr": 16,
         "target_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
-        "target_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5"
+        "target_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+        "authority_revision": "a330a5ff4526ceb59882a1f64a4c442b16bcc912",
+        "authority_blob": "60591a21cd6615051a7bae5dde12ebaf225d1f01",
+        "safety_artifact_commit": "81d2f3de5d76deea71075b74462dd29dd7bfb51e",
+        "safety_manifest_blob": "49834404ba68b5f6ba4025c69fe3ae89c16874e7",
+        "safety_decision_blob": "6506083d10d94c45be3fc76ce1d0f18daffa98f1",
+        "operations_parent": "81d2f3de5d76deea71075b74462dd29dd7bfb51e",
+        "operations_state_blob": "f6de0b95771d3b34339f5805a0c6fb7b968966ef",
+        "started_at": "2026-09-12T18:15:10Z"
       }
     },
     {
@@ -9422,15 +9430,15 @@
       "dependencies": [
         "phase1-water-source-package-7/chemistry_molecular::computational_scientist"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T17:34:05Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T180017Z-pr16-safety-recovery",
       "execution_reference": "/root/c60_pr16_safety_recovery",
       "started_at": "2026-09-12T18:00:17Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T18:10:59Z",
+      "output": "PR #16 exact-head Safety recovery PASS: historical 79/79 and fresh 14/14 safe (12 invalid rejected, 2 controls accepted), zero unsafe accepts/false rejects; focused 51/51, affected 100/100, full 271/271 PASS; water raw byte-identical. One setup failure preserved and one diagnosed retry passed. Private transport limitation required exact-tree local surrogate execution; remote identities/blobs separately authenticated.",
+      "output_sha256": "9917ae6515a98c9bdfad5cf901f349dafcfbea1cf8aa13da0c05120695657850",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -9443,7 +9451,25 @@
         "prior_artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592",
         "operations_parent": "c0ee7e54728fa640982aa1be8b00ad7784aad397",
         "operations_state_blob": "a94e698e0c7944a4cbeaf79fefa011e1f8450c33",
-        "started_at": "2026-09-12T18:00:17Z"
+        "started_at": "2026-09-12T18:00:17Z",
+        "artifact_commit": "81d2f3de5d76deea71075b74462dd29dd7bfb51e",
+        "artifact_prefix": "research/operations/cycles/20260912T180017Z-cycle60-artifacts/pr16_safety_recovery",
+        "artifact_manifest_blob": "49834404ba68b5f6ba4025c69fe3ae89c16874e7",
+        "artifact_manifest_sha256": "f8a0d893608c5270ab6d255e77730c2a0dce04307564bdf0d4196d5e481177d1",
+        "artifact_terminal_blob": "ff8d7b336b10765cffdd8b0254a59f3e13770dc1",
+        "artifact_terminal_sha256": "9917ae6515a98c9bdfad5cf901f349dafcfbea1cf8aa13da0c05120695657850",
+        "artifact_decision_blob": "6506083d10d94c45be3fc76ce1d0f18daffa98f1",
+        "finished_at": "2026-09-12T18:10:59Z",
+        "disposition": "PASS",
+        "tests": {
+          "historical": "79/79 safe",
+          "fresh": "14/14 safe; 12 invalid rejected; 2 controls accepted",
+          "focused": "51/51",
+          "affected": "100/100",
+          "full": "271/271",
+          "water": "byte-identical"
+        },
+        "limitation": "Private Git transport unavailable; exact authenticated remote tree and blobs executed through a local surrogate commit."
       }
     },
     {
@@ -9466,15 +9492,15 @@
       "dependencies": [
         "phase1-brahma-water-contract-5/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-12T17:34:05Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T180017Z-pr17-ancestry-recovery",
       "execution_reference": "/root/c60_pr17_ancestry_recovery",
       "started_at": "2026-09-12T18:00:17Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T18:09:48Z",
+      "output": "Draft PR #18 candidate published at c60e3c73caf693f6698973698999481d97a4a042, tree d07b971f943e8ac5e920def90fea1cb43c9e7837, exactly one commit with direct parent rejected PR #15 e840dd2bdaf1ecbea5373d3c0aace12e16cbb015 and 3 changed paths matching PR #17 final bytes. Replays 30/30 + 12/12 + 12/12 invalid rejected, controls 6/6; focused 12/12, affected 46/46, full 232/232, startup 3/3, water byte-identical. Candidate only.",
+      "output_sha256": "a18a4f038c876a9aedd9689b36d964dcfee2d11ae9ad8ff2d3bfe154b536a3a1",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -9486,7 +9512,38 @@
         "failed_artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592",
         "operations_parent": "c0ee7e54728fa640982aa1be8b00ad7784aad397",
         "operations_state_blob": "a94e698e0c7944a4cbeaf79fefa011e1f8450c33",
-        "started_at": "2026-09-12T18:00:17Z"
+        "started_at": "2026-09-12T18:00:17Z",
+        "artifact_commit": "8f022067952d0db3768d0cad39d506209f80e41b",
+        "artifact_prefix": "research/operations/cycles/20260912T180017Z-cycle60-artifacts/pr17_ancestry_recovery",
+        "artifact_manifest_blob": "56b2216c81cd1a414209487940e07a3e8e5bb0e7",
+        "artifact_manifest_sha256": "0cdc8d6686eb093ad2ac1eaa04d1a9f101997175f01a4b9fda47226bc06036ff",
+        "artifact_terminal_blob": "e6a05a452e78d4afad5a48f3c2870a6c2098d598",
+        "artifact_terminal_sha256": "a18a4f038c876a9aedd9689b36d964dcfee2d11ae9ad8ff2d3bfe154b536a3a1",
+        "artifact_decision_blob": "3eaf164ae4dc61f356146943879c6286e52d5823",
+        "candidate_pr": 18,
+        "candidate_revision": "c60e3c73caf693f6698973698999481d97a4a042",
+        "candidate_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "candidate_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "candidate_state": "open_draft_unmerged",
+        "commit_count": 1,
+        "changed_paths": 3,
+        "authority_revision": "8f022067952d0db3768d0cad39d506209f80e41b",
+        "authority_path": "research/operations/authorities/20260912T180017Z-pr18-brahma-water-target.json",
+        "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81",
+        "authority_sha256": "cad03f3ae4c059c43d00d9ab5c9214ed1e6be290375f2c0cb3459365822bf26c",
+        "tests": {
+          "prior": "30/30",
+          "cycle56": "12/12 invalid rejected; 3/3 controls",
+          "cycle58": "12/12 invalid rejected; 3/3 controls",
+          "focused": "12/12",
+          "affected": "46/46",
+          "full": "232/232",
+          "startup": "3/3",
+          "water": "byte-identical",
+          "ci": "NOT_TRIGGERED"
+        },
+        "finished_at": "2026-09-12T18:09:48Z",
+        "disposition": "CANDIDATE_ONLY_PENDING_INDEPENDENT_REVIEW"
       }
     },
     {
@@ -9494,14 +9551,15 @@
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
-      "question": "BLOCKED: independently review the exact ancestry-recovery candidate only after it is published with immutable authority.",
+      "question": "Independently review exact draft PR18 one-commit ancestry recovery under immutable operations authority; challenge B01-B04 closure without inheriting implementation conclusions.",
       "desired_outcomes": [
         "Independent exact-head Safety disposition"
       ],
       "acceptance_criteria": [
-        "Do not start before recovery candidate and authority are published.",
-        "Authenticate exact code/authority/failure evidence.",
-        "Replay all prior blockers and add fresh cases; zero unsafe accepts/false rejects."
+        "Authenticate PR18 exact head/tree/parent/3 path blobs and immutable authority revision/path/blob.",
+        "Replay prior30, Cycle56 12 and Cycle58 12 plus valid controls; add distinct fresh cases for authority revision/ref/origin, PR identity and all executed dependency bytes.",
+        "Require zero unsafe accepts/false rejects and focused/affected/full/startup/water checks.",
+        "Do not infer acceptance from green implementation tests."
       ],
       "ownership": "Read-only future candidate review artifacts at distinct path.",
       "dependencies": [
@@ -9519,11 +9577,17 @@
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
-        "cycle_id": "20260912T170539Z",
-        "basis_failed_pr": 17,
-        "basis_failed_revision": "987cd76e55fdbae16c134f8979c9ebef8e9c1640"
+        "cycle_id": "20260912T180017Z",
+        "target_pr": 18,
+        "target_revision": "c60e3c73caf693f6698973698999481d97a4a042",
+        "target_tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+        "target_parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "authority_revision": "8f022067952d0db3768d0cad39d506209f80e41b",
+        "authority_path": "research/operations/authorities/20260912T180017Z-pr18-brahma-water-target.json",
+        "authority_blob": "1cc337bc541af7c65d7560699522a96c034deb81",
+        "implementation_artifact_commit": "8f022067952d0db3768d0cad39d506209f80e41b"
       }
     }
   ],
-  "updated_at": "2026-09-12T18:00:17Z"
+  "updated_at": "2026-09-12T18:15:10Z"
 }
