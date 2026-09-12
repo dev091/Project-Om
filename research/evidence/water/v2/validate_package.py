@@ -50,13 +50,13 @@ TARGET_AUTHORITY_KEYS = frozenset(
     }
 )
 EXPECTED_PREDECESSOR_REVIEW = {
-    "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
+    "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
     "agent_id": "safety_ethics_governance::skeptic_red_team",
     "status": "failed",
     "disposition": "REJECT",
-    "pr": 9,
-    "revision": "7793188bc49f7382dd6df85460940969430733b0",
-    "tree": "10426611482b8d05121f0d444a863e75536f3f9e",
+    "pr": 13,
+    "revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+    "tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
 }
 
 
@@ -85,6 +85,23 @@ class TargetAuthority(NamedTuple):
 def _require(condition: bool, message: str) -> None:
     if not condition:
         raise WaterSourcePackageError(message)
+
+
+def _load_json_without_duplicate_members(payload: bytes | str, label: str) -> Any:
+    """Parse JSON while rejecting duplicate object members at every depth."""
+
+    def reject_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise WaterSourcePackageError(f"{label} contains duplicate JSON member: {key}")
+            result[key] = value
+        return result
+
+    try:
+        return json.loads(payload, object_pairs_hook=reject_duplicates)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise WaterSourcePackageError(f"{label} is invalid JSON") from exc
 
 
 def _index(items: list[Mapping[str, Any]], field: str, prefix: str) -> dict[str, Mapping[str, Any]]:
@@ -187,8 +204,13 @@ def _raw_origin(root: Path) -> str:
     configuration.
     """
 
-    git_dir = Path(_git_line(root, "rev-parse", "--absolute-git-dir")).resolve(strict=True)
-    config_path = git_dir / "config"
+    # Repository identity lives in the common Git directory. A linked
+    # worktree's per-worktree gitdir has no repository config and must not be
+    # mistaken for the common directory.
+    common_dir = Path(
+        _git_line(root, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    ).resolve(strict=True)
+    config_path = common_dir / "config"
     _require(config_path.is_file(), "repository-local Git config is unavailable")
     parser = ConfigParser(interpolation=None, strict=True)
     parser.optionxform = str
@@ -257,10 +279,7 @@ def load_target_authority(
     payload = _committed_bytes(root, authority_repository_revision, authority_path)
     _require(_git_blob_sha1(payload) == authority_blob_sha1, "authority Git blob bytes mismatch")
     _require(sha256(payload).hexdigest() == authority_bytes_sha256, "authority byte digest mismatch")
-    try:
-        record = json.loads(payload)
-    except json.JSONDecodeError as exc:
-        raise WaterSourcePackageError("target authority is invalid JSON") from exc
+    record = _load_json_without_duplicate_members(payload, "target authority")
     _require(isinstance(record, Mapping), "target authority must be an object")
     _require(set(record) == TARGET_AUTHORITY_KEYS, "target authority schema fields mismatch")
     _require(record.get("schema_version") == TARGET_AUTHORITY_SCHEMA, "unknown target authority schema")
@@ -295,10 +314,7 @@ def load_target_authority(
         "review result path/blob mismatch",
     )
     review_payload = _committed_bytes(root, str(review_result_revision), review_result_path)
-    try:
-        review = json.loads(review_payload)
-    except json.JSONDecodeError as exc:
-        raise WaterSourcePackageError("predecessor review result is invalid JSON") from exc
+    review = _load_json_without_duplicate_members(review_payload, "predecessor review result")
     _require(isinstance(review, Mapping), "predecessor review result must be an object")
     target = review.get("target")
     _require(isinstance(target, Mapping), "predecessor review target is missing")
@@ -355,10 +371,7 @@ def _load_authority(root: Path, target_authority: TargetAuthority) -> tuple[Mapp
     authority_bytes = authority_path.read_bytes()
     authority_blob = _git_blob_sha1(authority_bytes)
     _require(authority_blob == AUTHORITY_BLOB_SHA1, "trust authority bytes changed")
-    try:
-        authority = json.loads(authority_bytes)
-    except json.JSONDecodeError as exc:
-        raise WaterSourcePackageError("trust authority is invalid JSON") from exc
+    authority = _load_json_without_duplicate_members(authority_bytes, "trust authority")
     _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v3", "unknown trust authority")
     target_revision, target_tree = _bind_repository(root, authority, target_authority)
     _require(_tracked_blob(root, target_revision, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not bound to the target commit")
@@ -384,10 +397,7 @@ def _load_authority(root: Path, target_authority: TargetAuthority) -> tuple[Mapp
     _require(_git_blob_sha1(stored_bytes) == authority.get("package_blob_sha1"), "authoritative package blob changed")
     _require(_tracked_blob(root, target_revision, package_path) == authority.get("package_blob_sha1"), "package is not bound to the target commit")
     _require(_committed_bytes(root, target_revision, package_path) == stored_bytes, "working package differs from target commit")
-    try:
-        stored_package = json.loads(stored_bytes)
-    except json.JSONDecodeError as exc:
-        raise WaterSourcePackageError("authoritative package is invalid JSON") from exc
+    stored_package = _load_json_without_duplicate_members(stored_bytes, "authoritative package")
     return authority, stored_package, target_revision, target_tree
 
 
@@ -614,7 +624,7 @@ def load_and_validate(
     repository_root: Path | None = None,
     target_authority: TargetAuthority,
 ) -> dict[str, Any]:
-    package = json.loads(path.read_text(encoding="utf-8"))
+    package = _load_json_without_duplicate_members(path.read_bytes(), "package")
     root = repository_root or path.resolve().parents[4]
     return validate_package(package, repository_root=root, target_authority=target_authority)
 
