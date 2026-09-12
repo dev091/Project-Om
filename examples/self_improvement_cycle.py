@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.council.self_improvement import Candidate, ImprovementPolicy, NumericalCase, run_cycle
-from src.council.improvement_ledger import record_cycle, used_validation_digests
+from src.council.self_improvement import Candidate, ImprovementPolicy, NumericalCase, canonical, run_cycle
+from src.council.improvement_ledger import read_ledger, record_cycle, used_validation_digests
 from src.council.repository_trust import RepositoryAuthority, load_repository_authority
 
 
@@ -72,11 +72,21 @@ def main() -> None:
                         help="durable append-only learning ledger, separate from output")
     parser.add_argument("--expected-ledger-head", required=True,
                         help="head authenticated by the external operations record")
+    parser.add_argument("--run-id", required=True,
+                        help="immutable workbench run identity bound into the ledger row")
     args = parser.parse_args()
     root = ROOT
     authority = load_repository_authority(root, revision=args.source_revision)
-    args.output.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=False)
     ledger = args.ledger.resolve()
+    authority_identity = {
+        "authority_id": authority.authority_id,
+        "source_revision": authority.source_revision,
+        "manifest_path": authority.manifest_path,
+        "manifest_git_blob_sha": authority.manifest_git_blob_sha,
+        "manifest_sha256": authority.manifest_sha256,
+        "policy_sha256": authority.policy_sha256,
+    }
     report = run_cycle(make_candidate(authority, "euler-8", euler, 8),
                        [make_candidate(authority, "euler-16", euler, 16),
                         make_candidate(authority, "heun-8", heun, 8)],
@@ -84,13 +94,40 @@ def main() -> None:
                        source_revision=authority.source_revision,
                        policy=ImprovementPolicy.from_mapping(dict(authority.policy)),
                        previously_used_validation_digests=used_validation_digests(
-                           ledger, expected_head=args.expected_ledger_head))
+                           ledger, expected_head=args.expected_ledger_head),
+                       run_id=args.run_id, repository_authority=authority_identity)
+    evaluation = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    evaluation_tmp = args.output / ".evaluation.json.tmp"
+    evaluation_tmp.write_text(evaluation)
+    evaluation_tmp.replace(args.output / "evaluation.json")
     head = record_cycle(ledger, report, [
         "A higher-order integrator reduced error on this finite development workload.",
         "This fixture is public and not a blinded capability evaluation.",
         "Preserve baseline until independent review; do not reuse these validation cases for selection."
     ], expected_head=args.expected_ledger_head)
-    (args.output / "evaluation.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    row = read_ledger(ledger, expected_head=head)[-1]
+    if row["payload"] != report or row["entry_sha256"] != head:
+        raise RuntimeError("appended ledger row does not exactly bind the evaluation")
+    entry = canonical(row) + "\n"
+    entry_tmp = args.output / ".ledger-entry.json.tmp"
+    entry_tmp.write_text(entry)
+    entry_tmp.replace(args.output / "ledger-entry.json")
+    receipt = {
+        "schema_version": "1.0", "run_id": args.run_id,
+        "source_revision": authority.source_revision,
+        "authority_id": authority.authority_id,
+        "manifest_git_blob_sha": authority.manifest_git_blob_sha,
+        "evaluation_report_sha256": report["report_sha256"],
+        "development_digest": report["development_digest"],
+        "validation_digest": report["validation_digest"],
+        "baseline_identity_sha256": report["baseline_development"]["identity_sha256"],
+        "recommended_identity_sha256": report["candidate_validation"]["identity_sha256"],
+        "ledger_sequence": row["sequence"], "previous_ledger_head": row["previous_sha256"],
+        "ledger_head": head, "ledger_entry_sha256": row["entry_sha256"],
+    }
+    head_tmp = args.output / ".ledger-head.json.tmp"
+    head_tmp.write_text(json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    head_tmp.replace(args.output / "ledger-head.json")
     print(json.dumps({"decision": report["decision"], "recommended_version": report["recommended_version"],
                       "relative_error_reduction": report["relative_error_reduction"],
                       "prediction_calls": report["prediction_calls"], "ledger_head": head,

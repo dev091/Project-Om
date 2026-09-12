@@ -29,6 +29,7 @@ elif action == 'sleep': time.sleep(float(sys.argv[2]))
 elif action == 'output': print('x' * int(sys.argv[2]))
 elif action == 'mutate': Path('source.py').write_text('changed')
 elif action == 'delete': Path('source.py').unlink()
+elif action == 'artifact': Path(sys.argv[2]).write_text('artifact')
 elif action == 'env': print(os.getenv('OM_TEST_SECRET', 'ABSENT'))
 elif action == 'child':
     subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(10)'])
@@ -94,6 +95,15 @@ else: raise RuntimeError('unknown fixture action')
         self.assertEqual(rows['other']['status'], 'succeeded')
         self.assertFalse((self.out / 'blocked.log').exists())
         self.assertFalse(r['all_succeeded'])
+
+    def test_failed_three_task_package_retains_all_seven_declared_files(self):
+        r = self.run_tasks([self.task('a'), self.task('b', 'fail'), self.task('c')])
+        self.assertFalse(r['all_succeeded'])
+        self.assertEqual(set(r['artifact_manifest']), {
+            'checkpoint.json', 'a.json', 'a.log', 'b.json', 'b.log', 'c.json', 'c.log',
+        })
+        self.assertTrue(all((self.out / name).is_file() for name in r['artifact_manifest']))
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
 
     def test_timeout_terminates_hanging_command(self):
         r = self.run_tasks([self.task('task', 'sleep', (), '10')],
@@ -173,6 +183,22 @@ else: raise RuntimeError('unknown fixture action')
         for name in ['../outside','', 'a/b','a\\b']:
             with self.subTest(name=name), self.assertRaises(ValueError): self.task(name)
 
+    def test_unsafe_or_duplicate_artifact_paths_rejected(self):
+        for paths in [('../outside',), ('/absolute',), ('same', 'same'), ['mutable']]:
+            with self.subTest(paths=paths), self.assertRaises(ValueError):
+                WorkTask('x', (sys.executable, 'fixture_task.py', 'ok'),
+                         source_path='fixture_task.py', artifact_paths=paths)
+        for tasks in [
+            [self.task('a'), WorkTask('b', (sys.executable, 'fixture_task.py', 'ok'),
+                                      source_path='fixture_task.py', artifact_paths=('a.log',))],
+            [WorkTask('a', (sys.executable, 'fixture_task.py', 'ok'),
+                      source_path='fixture_task.py', artifact_paths=('nested',)),
+             WorkTask('b', (sys.executable, 'fixture_task.py', 'ok'),
+                      source_path='fixture_task.py', artifact_paths=('nested/file',))],
+        ]:
+            with self.subTest(tasks=tasks), self.assertRaises(ValueError):
+                self.run_tasks(tasks)
+
     def test_duplicate_dependencies_and_mutable_argv_rejected(self):
         with self.assertRaises(ValueError): self.task(deps=('a','a'))
         with self.assertRaises(ValueError): WorkTask('a', [sys.executable,'-c','print(1)'])
@@ -233,6 +259,46 @@ else: raise RuntimeError('unknown fixture action')
         self.assertEqual(json.loads((self.out/'task.json').read_text()),r['tasks'][0])
         self.assertEqual(json.loads((self.out/'report.json').read_text()),r)
 
+    def test_successful_declared_output_is_hashed_and_verified(self):
+        task = WorkTask(
+            'task',
+            (sys.executable, 'fixture_task.py', 'artifact', '{workbench_output}/result.json'),
+            source_path='fixture_task.py',
+            artifact_paths=('result.json',),
+        )
+        r = self.run_tasks([task])
+        self.assertEqual(r['artifact_manifest']['result.json']['sha256'], sha256(b'artifact').hexdigest())
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
+
+    def test_missing_declared_output_turns_success_into_failure(self):
+        task = WorkTask('task', (sys.executable, 'fixture_task.py', 'ok'),
+                        source_path='fixture_task.py', artifact_paths=('missing.json',))
+        r = self.run_tasks([task])
+        self.assertEqual(r['tasks'][0]['status'], 'artifact_missing')
+        self.assertFalse(r['all_succeeded'])
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
+
+    def test_declared_output_tampering_is_detected(self):
+        task = WorkTask(
+            'task', (sys.executable, 'fixture_task.py', 'artifact', '{workbench_output}/result.json'),
+            source_path='fixture_task.py', artifact_paths=('result.json',),
+        )
+        r = self.run_tasks([task])
+        (self.out / 'result.json').write_text('rewritten')
+        self.assertFalse(verify_batch_report(r, self.out, self.authority))
+
+    def test_final_package_path_is_not_visible_until_complete(self):
+        from concurrent.futures import ThreadPoolExecutor
+        import time
+        task = self.task('task', 'sleep', (), '.2')
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(self.run_tasks, [task])
+            time.sleep(.05)
+            self.assertFalse(self.out.exists())
+            r = future.result()
+        self.assertTrue(self.out.is_dir())
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
+
     def test_missing_receipt_or_checkpoint_fails_verification(self):
         r=self.run_tasks();(self.out/'task.json').unlink()
         self.assertFalse(verify_batch_report(r,self.out,self.authority))
@@ -258,6 +324,49 @@ else: raise RuntimeError('unknown fixture action')
         r=self.run_tasks([self.task(action='child')],limits=WorkLimits(task_timeout_seconds=.2,batch_timeout_seconds=2))
         self.assertEqual(r['tasks'][0]['status'],'timed_out')
         self.assertLess(r['tasks'][0]['duration_seconds'],2)
+
+
+@unittest.skipUnless(os.name == 'posix', 'POSIX process-group supervisor')
+class WorkbenchCliPackageTests(unittest.TestCase):
+    def test_success_package_contains_full_evaluation_and_exact_ledger_row(self):
+        root = Path(__file__).resolve().parents[1]
+        revision = subprocess.check_output(
+            ['git', 'rev-parse', 'HEAD'], cwd=root, text=True
+        ).strip()
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary) / 'package'
+            completed = subprocess.run(
+                [sys.executable, '-m', 'examples.run_workbench', '--output', str(out),
+                 '--source-revision', revision],
+                cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stdout)
+            report = json.loads((out / 'report.json').read_text())
+            evaluation = json.loads((out / 'numerical/evaluation.json').read_text())
+            row = json.loads((out / 'numerical/ledger-entry.json').read_text())
+            head = json.loads((out / 'numerical/ledger-head.json').read_text())
+            ledger_line = (out / 'development-learning-ledger.jsonl').read_text()
+            self.assertEqual(ledger_line, (out / 'numerical/ledger-entry.json').read_text())
+            self.assertEqual(row['payload'], evaluation)
+            self.assertEqual(row['entry_sha256'], head['ledger_head'])
+            self.assertEqual(report['run_id'], evaluation['run_id'])
+            self.assertEqual(report['run_id'], head['run_id'])
+            self.assertTrue(evaluation['evidence_identity_authenticated'])
+            self.assertEqual(evaluation['source_revision'], revision)
+            self.assertEqual(evaluation['repository_authority']['source_revision'], revision)
+            self.assertEqual(set(report['artifact_manifest']), {
+                'checkpoint.json', 'compile.json', 'compile.log',
+                'improvement-tests.json', 'improvement-tests.log',
+                'numerical-example.json', 'numerical-example.log',
+                'numerical/evaluation.json', 'development-learning-ledger.jsonl',
+                'numerical/ledger-entry.json', 'numerical/ledger-head.json',
+            })
+            authority = load_repository_authority(root, revision=revision)
+            self.assertTrue(verify_batch_report(report, out, authority))
+            for name, identity in report['artifact_manifest'].items():
+                data = (out / name).read_bytes()
+                self.assertEqual(len(data), identity['size_bytes'])
+                self.assertEqual(sha256(data).hexdigest(), identity['sha256'])
 
 
 if __name__=='__main__': unittest.main()

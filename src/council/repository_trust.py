@@ -233,8 +233,13 @@ def load_repository_authority(
     artifacts = value["required_artifacts"]
     if not isinstance(artifacts, list) or not artifacts or any(not isinstance(x, str) or not x for x in artifacts):
         raise ValueError("required_artifacts must be nonempty strings")
-    if set(artifacts) != {"report.json", "checkpoint.json", "receipts", "logs"}:
-        raise ValueError("authority must require report, checkpoint, receipts and logs")
+    core_artifacts = {"report.json", "checkpoint.json", "receipts", "logs"}
+    evidence_artifacts = {
+        "evaluation.json", "learning-ledger.jsonl", "ledger-entry.json", "ledger-head.json",
+    }
+    expected_artifacts = core_artifacts | (evidence_artifacts if value["schema_version"] == "2.0" else set())
+    if set(artifacts) != expected_artifacts:
+        raise ValueError("authority artifact contract is incomplete")
     return RepositoryAuthority(
         root=root, source_revision=resolved, manifest_path=manifest_path,
         manifest_git_blob_sha=manifest_blob, manifest_sha256=sha256(manifest_bytes).hexdigest(),

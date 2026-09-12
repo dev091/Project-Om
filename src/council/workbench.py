@@ -20,9 +20,12 @@ import os
 import re
 import selectors
 import signal
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 
 from .repository_trust import RepositoryAuthority
 
@@ -51,6 +54,7 @@ class WorkTask:
     dependencies: tuple[str, ...] = ()
     owner_role: str = "lead-assistant"
     source_path: str | None = None
+    artifact_paths: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         _id(self.task_id)
@@ -71,6 +75,13 @@ class WorkTask:
             or Path(self.source_path).is_absolute() or ".." in Path(self.source_path).parts
         ):
             raise ValueError("source_path must be repository-relative")
+        if (not isinstance(self.artifact_paths, tuple)
+                or len(set(self.artifact_paths)) != len(self.artifact_paths)):
+            raise ValueError("artifact_paths must be a unique immutable tuple")
+        for name in self.artifact_paths:
+            if (not isinstance(name, str) or not name or Path(name).is_absolute()
+                    or ".." in Path(name).parts):
+                raise ValueError("artifact_paths must be output-relative")
 
 
 @dataclass(frozen=True)
@@ -114,6 +125,14 @@ def _validate_graph(tasks: Sequence[WorkTask], maximum: int) -> None:
     ids = {t.task_id for t in tasks}
     if len(ids) != len(tasks):
         raise ValueError("duplicate task IDs")
+    reserved = {"checkpoint.json", "report.json"}
+    reserved.update(name for task in tasks for name in (f"{task.task_id}.json", f"{task.task_id}.log"))
+    declared = [name for task in tasks for name in task.artifact_paths]
+    if len(set(declared)) != len(declared) or set(declared) & reserved:
+        raise ValueError("artifact paths collide with another artifact or workbench record")
+    parts = [Path(name).parts for name in declared]
+    if any(a != b and (a[:len(b)] == b or b[:len(a)] == a) for a in parts for b in parts):
+        raise ValueError("artifact file and directory paths collide")
     for task in tasks:
         if task.task_id in task.dependencies or set(task.dependencies) - ids:
             raise ValueError("unknown or self dependency")
@@ -168,6 +187,7 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
         "started_at": _stamp(), "finished_at": None, "pid": None, "returncode": None,
         "error": None, "duration_seconds": None, "output_bytes": 0,
         "stdout_stderr_log": f"{task.task_id}.log", "output_sha256": None,
+        "artifacts": {},
     }
     begin = time.monotonic()
     deadline = min(batch_deadline, begin + limits.task_timeout_seconds)
@@ -181,7 +201,8 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
         # Explicit minimal environment, no inherited API keys or arbitrary PYTHONPATH.
         env = {"PATH": os.defpath, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
                "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-        process = subprocess.Popen(task.argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
+        argv = tuple(value.replace("{workbench_output}", str(out)) for value in task.argv)
+        process = subprocess.Popen(argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                    start_new_session=True, shell=False)
         record["pid"] = process.pid
@@ -228,12 +249,25 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
         (out / f"{task.task_id}.log").write_bytes(data)
         record.update(finished_at=_stamp(), duration_seconds=time.monotonic() - begin,
                       output_bytes=len(data), output_sha256=sha256(data).hexdigest())
+        declared: dict[str, dict[str, Any]] = {}
+        missing = False
+        for name in task.artifact_paths:
+            path = (out / name).resolve()
+            if not path.is_relative_to(out) or not path.is_file():
+                missing = True
+                continue
+            artifact = path.read_bytes()
+            declared[name] = {"sha256": sha256(artifact).hexdigest(), "size_bytes": len(artifact)}
+        record["artifacts"] = declared
+        if record["status"] == "succeeded" and missing:
+            record["status"] = "artifact_missing"
+            record["error"] = "MissingDeclaredArtifact"
     return record
 
 
-def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | Path,
-              authority: RepositoryAuthority,
-              limits: WorkLimits | None = None) -> dict[str, Any]:
+def _run_batch_to_directory(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: Path,
+                            authority: RepositoryAuthority, limits: WorkLimits,
+                            run_id: str) -> dict[str, Any]:
     """Execute a finite trusted-code DAG and persist per-task receipts/checkpoints.
 
     POSIX hosts only, because descendant cleanup requires process groups. Output
@@ -242,7 +276,6 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
     """
     if os.name != "posix":
         raise RuntimeError("POSIX process groups are required")
-    limits = limits or WorkLimits()
     _validate_graph(tasks, limits.maximum_tasks)
     root = Path(root).resolve(strict=True)
     if not root.is_dir():
@@ -255,12 +288,13 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
     before = snapshot(root, source_paths)
     if before != {path: entry.sha256 for path, entry in authority.files.items()}:
         raise ValueError("current source bytes do not match repository authority")
-    out = Path(output_dir).absolute()
+    out = output_dir
     out.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     deadline = start + limits.batch_timeout_seconds
     report: dict[str, Any] = {
-        "schema_version": "1.1", "scope": "bounded_trusted_python_commands",
+        "schema_version": "1.2", "scope": "bounded_trusted_python_commands",
+        "run_id": run_id, "package_state": "building",
         "source_revision": source_revision, "source_files_before": before,
         "source_files_after": None, "source_snapshot_unchanged": None,
         "limits": asdict(limits), "started_at": _stamp(), "finished_at": None,
@@ -302,7 +336,7 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
                 if failed or time.monotonic() >= deadline:
                     results[key] = {**json.loads(_canonical(asdict(task))), "kind": "not_executed",
                                     "status": "blocked_dependency" if failed else "blocked_budget",
-                                    "blocked_by": failed, "pid": None}
+                                    "blocked_by": failed, "pid": None, "artifacts": {}}
                     del pending[key]
                     checkpoint()
                 elif all(d in results for d in task.dependencies) and len(running) < limits.parallel_commands:
@@ -333,6 +367,7 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
     for task in report["tasks"]:
         if task["kind"] != "not_executed":
             required.update((f"{task['task_id']}.json", task["stdout_stderr_log"]))
+        required.update(task.get("artifacts", {}))
     for name in sorted(required):
         path = out / name
         if not path.is_file():
@@ -340,16 +375,68 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
         data = path.read_bytes()
         artifacts[name] = {"sha256": sha256(data).hexdigest(), "size_bytes": len(data)}
     report["artifact_manifest"] = artifacts
+    report["package_state"] = "complete"
     report["report_sha256"] = _hash(report)
     (out / "report.json").write_bytes(_canonical(report))
     return report
 
 
-def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
-                        authority: RepositoryAuthority) -> bool:
-    """Require the exact authority, report, checkpoint, receipts, logs and sources."""
+def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | Path,
+              authority: RepositoryAuthority, limits: WorkLimits | None = None,
+              run_id: str | None = None) -> dict[str, Any]:
+    """Build and verify a complete package before publishing its final path.
+
+    Task failures are evidence and are published with their receipts and logs. An
+    internal packaging error leaves no partial final directory and never replaces
+    an earlier package.
+    """
+    limits = limits or WorkLimits()
+    run_id = run_id or f"workbench-{uuid.uuid4().hex}"
+    _id(run_id)
+    out = Path(output_dir).absolute()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        raise FileExistsError(str(out))
+    lock = out.with_name(f".{out.name}.package.lock")
+    lock_fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    staging: Path | None = None
     try:
-        if not isinstance(authority, RepositoryAuthority) or not authority.verified:
+        os.close(lock_fd)
+        staging = Path(tempfile.mkdtemp(prefix=f".{out.name}.staging-", dir=out.parent))
+        staging.rmdir()  # the internal builder retains create-new semantics
+        report = _run_batch_to_directory(
+            tasks, root=root, output_dir=staging, authority=authority,
+            limits=limits, run_id=run_id,
+        )
+        if not _verify_package_bytes(report, staging):
+            raise RuntimeError("workbench package failed internal verification")
+        if out.exists():
+            raise FileExistsError(str(out))
+        os.rename(staging, out)
+        staging = None
+        try:
+            parent_fd = os.open(out.parent, os.O_RDONLY)
+            try:
+                os.fsync(parent_fd)
+            finally:
+                os.close(parent_fd)
+        except OSError:
+            pass
+        return report
+    finally:
+        if staging is not None:
+            shutil.rmtree(staging, ignore_errors=True)
+        try:
+            lock.unlink()
+        except FileNotFoundError:
+            pass
+
+
+def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path) -> bool:
+    """Verify package completeness without reclassifying a source-mutation failure."""
+    try:
+        if (report.get("schema_version") != "1.2" or report.get("package_state") != "complete"
+                or not isinstance(report.get("run_id"), str)):
             return False
         payload = dict(report)
         expected = payload.pop("report_sha256", None)
@@ -358,6 +445,61 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
         out = Path(output_dir).resolve(strict=True)
         if json.loads((out / "report.json").read_bytes()) != report:
             return False
+        checkpoint = json.loads((out / "checkpoint.json").read_bytes())
+        if checkpoint.get("tasks") != report["tasks"]:
+            return False
+        artifacts = report["artifact_manifest"]
+        if not isinstance(artifacts, dict) or not artifacts:
+            return False
+        required_artifacts = {"checkpoint.json"}
+        plans = {item["task_id"]: item for item in report["task_plan"]}
+        for task in report["tasks"]:
+            if task["kind"] != "not_executed":
+                required_artifacts.update((f"{task['task_id']}.json", task["stdout_stderr_log"]))
+            declared = task.get("artifacts")
+            if not isinstance(declared, dict):
+                return False
+            planned = set(plans[task["task_id"]]["artifact_paths"])
+            if task["status"] == "succeeded" and set(declared) != planned:
+                return False
+            if not set(declared) <= planned:
+                return False
+            required_artifacts.update(declared)
+        if set(artifacts) != required_artifacts:
+            return False
+        for name, identity_record in artifacts.items():
+            path = (out / name).resolve(strict=True)
+            if not path.is_relative_to(out):
+                return False
+            data = path.read_bytes()
+            if (len(data) != identity_record["size_bytes"]
+                    or sha256(data).hexdigest() != identity_record["sha256"]):
+                return False
+        for task in report["tasks"]:
+            for name, identity_record in task["artifacts"].items():
+                if artifacts.get(name) != identity_record:
+                    return False
+            if task["kind"] == "not_executed":
+                continue
+            receipt_name = f"{task['task_id']}.json"
+            if json.loads((out / receipt_name).read_bytes()) != task:
+                return False
+            data = (out / task["stdout_stderr_log"]).read_bytes()
+            if len(data) != task["output_bytes"] or sha256(data).hexdigest() != task["output_sha256"]:
+                return False
+        return True
+    except (ValueError, TypeError, OSError, KeyError):
+        return False
+
+
+def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
+                        authority: RepositoryAuthority) -> bool:
+    """Require the exact authority, report, checkpoint, receipts, logs and sources."""
+    try:
+        if (not isinstance(authority, RepositoryAuthority) or not authority.verified
+                or not _verify_package_bytes(report, output_dir)):
+            return False
+        out = Path(output_dir).resolve(strict=True)
         identity = report["repository_authority"]
         if (report["source_revision"] != authority.source_revision
                 or identity["authority_id"] != authority.authority_id
@@ -370,11 +512,13 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
             return False
         plan_tasks = []
         for item in raw_plan:
-            if set(item) != {"task_id", "argv", "dependencies", "owner_role", "source_path"}:
+            if set(item) != {
+                "task_id", "argv", "dependencies", "owner_role", "source_path", "artifact_paths"
+            }:
                 return False
             plan_tasks.append(WorkTask(
                 item["task_id"], tuple(item["argv"]), tuple(item["dependencies"]),
-                item["owner_role"], item["source_path"],
+                item["owner_role"], item["source_path"], tuple(item["artifact_paths"]),
             ))
         _validate_graph(plan_tasks, report["limits"]["maximum_tasks"])
         _validate_task_sources(plan_tasks, authority)
@@ -390,16 +534,20 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
                 or report["source_files_after"] != expected_sources
                 or snapshot(authority.root, tuple(authority.files)) != expected_sources):
             return False
-        checkpoint = json.loads((out / "checkpoint.json").read_bytes())
-        if checkpoint.get("tasks") != report["tasks"]:
-            return False
         artifacts = report["artifact_manifest"]
-        if not isinstance(artifacts, dict) or not artifacts:
-            return False
         required_artifacts = {"checkpoint.json"}
         for task in report["tasks"]:
             if task["kind"] != "not_executed":
                 required_artifacts.update((f"{task['task_id']}.json", task["stdout_stderr_log"]))
+            declared = task.get("artifacts")
+            if not isinstance(declared, dict):
+                return False
+            planned = set(plans[task["task_id"]]["artifact_paths"])
+            if task["status"] == "succeeded" and set(declared) != planned:
+                return False
+            if not set(declared) <= planned:
+                return False
+            required_artifacts.update(declared)
         if set(artifacts) != required_artifacts:
             return False
         expected_commands = {
@@ -412,14 +560,10 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
         }
         if report.get("command_source_authentication") != expected_commands:
             return False
-        for name, identity_record in artifacts.items():
-            path = (out / name).resolve(strict=True)
-            if not path.is_relative_to(out):
-                return False
-            data = path.read_bytes()
-            if (len(data) != identity_record["size_bytes"]
-                    or sha256(data).hexdigest() != identity_record["sha256"]):
-                return False
+        for task in report["tasks"]:
+            for name, identity_record in task["artifacts"].items():
+                if artifacts.get(name) != identity_record:
+                    return False
         for task in report["tasks"]:
             if task["kind"] == "not_executed":
                 continue

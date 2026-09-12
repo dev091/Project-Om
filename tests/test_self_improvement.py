@@ -177,6 +177,18 @@ class SelfImprovementTests(unittest.TestCase):
                       [candidate("better", lambda x: x)], dev_cases(), val_cases(),
                       source_revision="caller-only")
 
+    def test_run_and_authority_identity_are_paired_and_fail_closed(self):
+        with self.assertRaises(ValueError):
+            measured_cycle(run_id='run-only')
+        with self.assertRaises(ValueError):
+            measured_cycle(repository_authority={})
+        with self.assertRaises(ValueError):
+            measured_cycle(run_id='forged', repository_authority={
+                'authority_id': 'forged', 'source_revision': 'test-fixture',
+                'manifest_path': 'authority.json', 'manifest_git_blob_sha': 'a' * 40,
+                'manifest_sha256': 'b' * 64, 'policy_sha256': 'c' * 64,
+            })
+
     def test_report_checksum_detects_mutation(self):
         r = measured_cycle()
         self.assertTrue(verify_report(r))
@@ -222,6 +234,7 @@ class LearningLedgerTests(unittest.TestCase):
         rows = read_ledger(self.path, head)
         self.assertEqual(rows[0]["lessons"], ["test lesson"])
         self.assertEqual(used_validation_digests(self.path, expected_head=head), (r["validation_digest"],))
+        self.assertIn('run_id', rows[0]['payload'])
 
     def test_negative_results_are_kept(self):
         r = measured_cycle(candidates=[candidate("worse", lambda x: x + 2)])

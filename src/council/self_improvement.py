@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from math import comb, fsum, isfinite
 from numbers import Real
-from typing import Any, Callable, Sequence
+from typing import Any, Callable, Mapping, Sequence
 import json
 
 
@@ -162,6 +162,7 @@ def _evaluate(candidate: Candidate, cases: Sequence[NumericalCase], policy: Impr
     valid = not errors and all(r["replay_passed"] and r["loss"] is not None for r in rows)
     mean = fsum(r["loss"] / len(rows) for r in rows) if valid else None
     return {"version": candidate.version, "source_sha256": candidate.source_sha256,
+            "authority_id": candidate.authority_id,
             "repository_authenticated": candidate.repository_authenticated,
             "repository_revision": candidate.repository_revision,
             "identity_sha256": candidate.identity_sha256,
@@ -183,6 +184,8 @@ def run_cycle(
     source_revision: str,
     previously_used_validation_digests: Sequence[str],
     policy: ImprovementPolicy | None = None,
+    run_id: str | None = None,
+    repository_authority: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Evaluate one bounded DEVELOPMENT cycle; never nominate or promote.
 
@@ -207,6 +210,21 @@ def run_cycle(
         raise ValueError("candidate budget exceeded or no candidates supplied")
     if any(not isinstance(c, Candidate) for c in (baseline, *candidates)):
         raise ValueError("invalid candidate")
+    if (run_id is None) != (repository_authority is None):
+        raise ValueError("run_id and repository_authority must be supplied together")
+    authority_identity = None
+    evidence_identity_authenticated = False
+    if run_id is not None:
+        _text(run_id, "run_id")
+        required_authority = {
+            "authority_id", "source_revision", "manifest_path", "manifest_git_blob_sha",
+            "manifest_sha256", "policy_sha256",
+        }
+        if not isinstance(repository_authority, Mapping) or set(repository_authority) != required_authority:
+            raise ValueError("repository_authority identity is incomplete")
+        authority_identity = dict(repository_authority)
+        if any(not isinstance(value, str) or not value for value in authority_identity.values()):
+            raise ValueError("repository_authority values must be nonempty strings")
     if len({c.version for c in (baseline, *candidates)}) != len(candidates) + 1:
         raise ValueError("candidate versions must be unique and different from baseline")
     if {c.case_id for c in development} & {c.case_id for c in validation}:
@@ -224,12 +242,33 @@ def run_cycle(
     baseline_dev = _evaluate(baseline, development, policy)
     development_runs = [_evaluate(c, development, policy) for c in candidates]
     valid = [(c, r) for c, r in zip(candidates, development_runs) if r["valid"]]
+    all_candidates = (baseline, *candidates)
+    source_authenticated = all(
+        c.repository_authenticated and c.repository_revision == source_revision
+        for c in all_candidates
+    )
+    if authority_identity is not None:
+        proof_authority = getattr(getattr(baseline, "_repository_proof", None), "authority", None)
+        expected_authority = {
+            "authority_id": getattr(proof_authority, "authority_id", None),
+            "source_revision": getattr(proof_authority, "source_revision", None),
+            "manifest_path": getattr(proof_authority, "manifest_path", None),
+            "manifest_git_blob_sha": getattr(proof_authority, "manifest_git_blob_sha", None),
+            "manifest_sha256": getattr(proof_authority, "manifest_sha256", None),
+            "policy_sha256": getattr(proof_authority, "policy_sha256", None),
+        }
+        same_authority = all(
+            getattr(getattr(c, "_repository_proof", None), "authority", None) is proof_authority
+            for c in all_candidates
+        )
+        if not source_authenticated or not same_authority or authority_identity != expected_authority:
+            raise ValueError("repository_authority does not match authenticated candidates")
+        evidence_identity_authenticated = True
     report: dict[str, Any] = {
-        "schema_version": "1.1", "source_revision": source_revision,
-        "source_revision_authenticated": all(
-            c.repository_authenticated and c.repository_revision == source_revision
-            for c in (baseline, *candidates)
-        ),
+        "schema_version": "1.2", "source_revision": source_revision,
+        "source_revision_authenticated": source_authenticated,
+        "run_id": run_id, "repository_authority": authority_identity,
+        "evidence_identity_authenticated": evidence_identity_authenticated,
         "scope": "bounded_public_development_evaluation",
         "policy": asdict(policy), "metric": "mean_normalized_absolute_error_lower_is_better",
         "policy_sha256": digest(asdict(policy)),

@@ -32,6 +32,9 @@ output per task. Bounds can be tightened; do not advertise them as platform limi
 or as unlimited execution. The command supervisor creates separate POSIX process
 groups, closes ordinary lingering descendants, and records errors rather than
 calling them success. It requires a new output directory and declared source files.
+The package is built at an unpublished staging path, internally verified, and
+atomically renamed into place. Successful tasks must produce every declared nested
+artifact; omissions become failures. Failed tasks still retain every receipt and log.
 
 ## Safety boundaries
 This is not filesystem/network/CPU/memory isolation. Only reviewed, trusted code
@@ -52,3 +55,5 @@ actual results. Keep a separate useful next-action checkpoint and carry forward
 lessons without automatically accepting generated claims. Never bypass independent
 review just because local tests are green. Work can continue only in an active turn
 or an enabled scheduled run; neither implies uninterrupted 24x7 execution.
+Numerical packages retain the full evaluation, exact appended ledger row, ledger
+head receipt and ledger bytes, all bound to one run ID and repository authority.
