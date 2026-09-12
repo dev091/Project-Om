@@ -1,0 +1,9 @@
+{
+  "schema_version": "project-om.cycle62-failure-preservation.v1",
+  "runs": [
+    {"run": "focused-initial", "status": "FAILED", "result": "0/15; 15 errors", "cause": "basis revision still pointed to PR18 instead of required PR22 direct parent", "disposition": "corrected before publication"},
+    {"run": "focused-second", "status": "FAILED", "result": "14/15; 1 assertion failure", "cause": "test regex expected path-changed wording while implementation emitted file-changed wording", "disposition": "assertion generalized; implementation behavior unchanged"},
+    {"run": "exact-combined-replay-initial", "status": "FAILED", "result": "independent and historical harnesses interrupted", "cause": "deliberate symlink fixture remained after the combined harness abort", "disposition": "fixture restored; one isolated exact independent replay succeeded"},
+    {"run": "exact-historical-initial", "status": "FAILED", "result": "control load rejected executable adapter", "cause": "deliberate mode fixture remained after prior harness failure", "disposition": "fixture restored; one exact historical retry succeeded"}
+  ]
+}
