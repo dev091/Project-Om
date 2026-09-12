@@ -1,0 +1,21 @@
+{
+  "schema_version": "project-om.cycle61-pr22-failure-preservation.v1",
+  "test_failures": [],
+  "test_retries": 0,
+  "auxiliary_failures": [
+    {
+      "sequence": 1,
+      "command_group": "exact authority receipt log plus implementation checksum log",
+      "cause": "The combined logging command was launched from the evidence root instead of the execution checkout and implementation artifact directories.",
+      "first_errors": [
+        "tee: ../logs/exact-authority-load.log: No such file or directory",
+        "ModuleNotFoundError: No module named 'src'",
+        "sha256sum -c was evaluated against the wrong current directory"
+      ],
+      "diagnosis": "Harness working-directory error; not a target test or product failure.",
+      "retry_count": 1,
+      "retry_result": "PASS after splitting the two commands and using their correct fixed working directories."
+    }
+  ],
+  "preservation_note": "The first error text is retained here because the failed combined command did not create its intended log files. No failed target test was retried or hidden."
+}

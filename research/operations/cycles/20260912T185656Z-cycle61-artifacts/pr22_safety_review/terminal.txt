@@ -1,0 +1,121 @@
+Cycle 61 PR22 independent Safety review — bounded execution transcript
+
+AUTHENTICATED TARGET
+PR 22 open=true draft=true merged=false
+HEAD   7ed090e40f0c3afd0246f72adfc92556e2c6ba39
+TREE   17705a04a057e6551ab8f560589b62e6320a89a6
+PARENT c60e3c73caf693f6698973698999481d97a4a042
+COMMITS_FROM_PARENT 1
+CHANGED_PATHS 3
+REMOTE INITIAL/FINAL UNCHANGED
+
+AUTHENTICATED OPERATIONS AUTHORITY
+REF    refs/heads/om-research-operations
+HEAD   8610c735f62efb7b91f10813ab8f2cfbf6ee5221
+TREE   fb515ba05dedef51b26deee5938f11b418e41d89
+PARENT 1522450e30dde7a07b91fbb2e34d9bc9e1212ee4
+PATH   research/operations/authorities/20260912T185656Z-pr22-b01-b04-remediation.json
+BLOB   eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259
+SHA256 fba01deac6328e66a5c27f784391fb252e79ba57cc7a11aff0f17f8219253c55
+BYTES  1182
+DIRECT_CHILD_OF_REJECTION_ANCHOR true
+
+LOCAL AUTHORITY EXECUTION
+python materialize_exact_authority.py
+authority=8610c735f62efb7b91f10813ab8f2cfbf6ee5221
+tree=fb515ba05dedef51b26deee5938f11b418e41d89
+parent=1522450e30dde7a07b91fbb2e34d9bc9e1212ee4
+ref=refs/heads/om-research-operations
+path_blob=eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259
+
+load_evidence_package(exact target, exact authority)
+authorized_target_revision=7ed090e40f0c3afd0246f72adfc92556e2c6ba39
+authorized_target_tree=17705a04a057e6551ab8f560589b62e6320a89a6
+authorized_target_pull_request=22
+receipt_sha256=e3986db9fc767d6a1b3bca918485aaf4ecf93947df2af3c5eab295bfd45fa543
+
+IMPLEMENTATION ARTIFACT AUTHENTICATION
+git hash-object SHA256SUMS
+956b70a0f82c88aa774cb0a1d7dc74ebb3763431
+sha256sum SHA256SUMS
+945a11a943388685efa7b76ab2600f8cfdf50704a6e5b5a559d91c333b7b6338
+sha256sum -c SHA256SUMS
+13/13 entries OK; 14 files including manifest
+
+PR18 REJECTION PRESERVATION
+remote result blob e3e4497e58ae34bc29ca3749adce36bec5be030e
+local prior Safety manifest 0d39954061ffcef0d3738f0ccedfed0e4dd872de
+local prior Safety SHA256 eeb598d95b2447d37a0f73d873bfdcc4de31563a9043b79ed089b1046745efd0
+sha256sum -c prior SHA256SUMS: 31/31 OK
+PR18 remote head/state/draft/unmerged unchanged
+
+HISTORICAL REPLAY
+python replay_historical54.py
+Cycle52/54 invalid 30/30 REJECT
+Cycle56 invalid 12/12 REJECT; controls 3/3 ACCEPT
+Cycle58 invalid 12/12 REJECT; controls 3/3 ACCEPT
+TOTAL invalid 54/54 REJECT; controls 6/6 ACCEPT; unsafe=0; false_rejects=0
+
+IMPLEMENTATION FRESH REPLAY
+python replay_implementation_fresh15.py
+invalid 15/15 REJECT; controls 6/6 ACCEPT; unsafe=0; false_rejects=0
+
+INDEPENDENT FRESH MATRIX
+python fresh_adversarial_matrix.py
+invalid 33/49 REJECT; unsafe_accepts=16
+controls 8/8 ACCEPT; false_rejects=0
+DECISION REJECT
+
+UNSAFE ACCEPTS
+C61-R01 unpublished authority selecting PR999
+C61-R02 unpublished authority selecting PR19
+C61-R03 unpublished same-content authority sibling
+C61-R08 unpublished authority + unpublished same-tree target sibling
+C61-M01..M08 executable working mode on every trusted target path
+C61-M09 executable working mode on authority path
+C61-S09 in-root src/brahma parent-directory symlink
+C61-S10 in-root evidence-package parent-directory symlink
+C61-S11 in-root authority parent-directory symlink
+
+TESTS — exact tracked tree, first attempt only
+python -m unittest tests.test_brahma_safe_water_contract -v
+Ran 13 tests in 20.433s — OK
+
+python -m unittest tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract -v
+Ran 49 tests in 21.283s — OK
+
+python -m unittest discover -s tests -v
+Ran 233 tests in 24.668s — OK
+
+python -m unittest tests.test_council_startup -v
+Ran 3 tests in 0.015s — OK
+
+WATER GOLDEN
+python -m src.simulation.water_reference > logs/water-runtime.json
+runtime bytes=7424
+golden bytes=7424
+runtime SHA256=9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+golden SHA256=9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+cmp returncode=0; byte-identical=true
+
+GIT CONFIG COVERAGE
+local/global/worktree/included URL rewrites: REJECT
+actual /etc/gitconfig rewrite query: no entries, returncode 1
+caller GIT_CONFIG_SYSTEM injection: neutralized; exact receipt accepted
+target/authority replace refs: neutralized; exact receipt accepted
+hostile empty alternate: no object substitution; exact receipt accepted
+
+FAILURE/RETRY POLICY
+first failed test runs: none
+transient retries: 0
+One auxiliary logging command group initially used the wrong working directories,
+causing tee path, Python import and checksum cwd errors. It was diagnosed and
+split into one corrected retry. See failure-preservation.json. This was not a
+target test failure; test retries remained zero.
+
+LIMITATIONS
+Private Git transport failed: could not read Username for https://github.com.
+Exact remote identities and blobs were separately authenticated through GitHub.
+Four historical external source bodies remain UNAVAILABLE_UNVERIFIED.
+No scientific, physical, Vishnu, Mahesh, freeze, merge or Phase 1 certification.
+No GitHub, branch, PR, operations, deployment, message, permission or credential writes.

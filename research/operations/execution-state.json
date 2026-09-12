@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T185656Z",
-  "manifest_revision": 78,
+  "manifest_revision": 79,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9785,16 +9785,16 @@
       "dependencies": [
         "phase1-brahma-water-contract-7/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T19:51:03Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T185656Z-pr22-safety-review",
       "execution_reference": "/root/c61_pr22_safety_review",
-      "started_at": "2026-09-12T19:51:03Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "started_at": "2026-09-12T19:54:00Z",
+      "finished_at": "2026-09-12T20:16:27Z",
+      "output": "PR #22 exact-head Safety REJECT. Target and direct-child authority authenticated unchanged. Historical 54/54 invalid and implementation fresh 15/15 invalid rejected with controls 12/12; independent fresh matrix rejected only 33/49 invalid, with 16 unsafe accepts, controls 8/8 and zero false rejects. Unsafe acceptances covered unpublished replacement authorities/PR identities and forged same-tree authority-target siblings, executable working-mode substitutions on all eight trusted target paths plus authority, and in-root parent-directory symlinks. Focused 13/13, affected 49/49, full 233/233, startup 3/3 PASS; water 7,424 bytes byte-identical. Green tests do not clear trust.",
+      "output_sha256": "61606140bf3d1a6b1f8aa5711f5bf0664e70dbf1234de9c04e61440abd4b1a24",
+      "error": "Acceptance failure: independent fresh matrix produced 16/49 unsafe accepts; authority publication identity, working-file modes and parent-directory path components remain unauthenticated.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T185656Z",
@@ -9809,9 +9809,121 @@
         "implementation_artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr18_remediation",
         "implementation_manifest_blob": "956b70a0f82c88aa774cb0a1d7dc74ebb3763431",
         "operations_parent": "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4",
-        "started_at": "2026-09-12T19:51:03Z"
+        "started_at": "2026-09-12T19:51:03Z",
+        "authority_revision": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
+        "authority_tree": "fb515ba05dedef51b26deee5938f11b418e41d89",
+        "authority_direct_parent": "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4",
+        "artifact_prefix": "research/operations/cycles/20260912T185656Z-cycle61-artifacts/pr22_safety_review",
+        "artifact_manifest_blob": "b06c7c380d9035402919b78db425eec479f2b09c",
+        "artifact_manifest_sha256": "60c52a93f57125cf527c6edc993aa493692c691a06f77d26992053230c4b0c23",
+        "artifact_terminal_blob": "0d182f81abe3f81f2c2e1df5968a0a1baeaf9b0f",
+        "artifact_terminal_sha256": "61606140bf3d1a6b1f8aa5711f5bf0664e70dbf1234de9c04e61440abd4b1a24",
+        "artifact_decision_blob": "e7318234e4e695b14f38e471786a52f4360b924c",
+        "implementation_artifacts_verified": "13/13 entries; 14 files including manifest",
+        "prior_pr18_rejection_preserved": true,
+        "tests": {
+          "historical": "54/54 invalid rejected; controls 6/6",
+          "implementation_fresh": "15/15 invalid rejected; controls 6/6",
+          "independent_fresh": "33/49 invalid rejected; 16 unsafe accepts; controls 8/8; 0 false rejects",
+          "focused": "13/13",
+          "affected": "49/49",
+          "full": "233/233",
+          "startup": "3/3",
+          "water": "7424 bytes; byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+        },
+        "blockers": [
+          "PR22-B01 local direct-child commit/ref/origin facts do not authenticate the uniquely published external authority or exact PR identity; unpublished/same-content authority siblings and forged authority-target siblings accepted",
+          "PR22-B02 working-file permission bits are not compared with authenticated Git mode; executable substitutions accepted for eight target paths and authority",
+          "PR22-B03 symlinks in parent path components are not rejected; in-root directory symlink substitutions accepted"
+        ],
+        "limitations": [
+          "Private Git transport unavailable; connector-authenticated remote identities/blobs were executed via reconstructed local exact objects.",
+          "Four historical external source bodies remain UNAVAILABLE_UNVERIFIED."
+        ],
+        "finished_at": "2026-09-12T20:16:27Z",
+        "disposition": "REJECT"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-8/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Remediate PR22-B01-B03 on a separately versioned candidate while preserving PR #22 and its independent Safety rejection unchanged.",
+      "desired_outcomes": [
+        "Cryptographically or externally authenticated immutable authority identity binds exact candidate PR/revision/tree/parent instead of trusting a locally mintable sibling commit/ref.",
+        "Every trusted file's working mode and every path component are authenticated without symlink traversal."
+      ],
+      "acceptance_criteria": [
+        "Read Cycle61 PR22 Safety rejection and reproduce all 49 fresh attacks plus historical matrices.",
+        "Do not accept canonical origin strings or local refs as proof that an authority commit was externally published; use an independently verifiable immutable authority identity at the trusted boundary and bind exact PR number.",
+        "Compare working file permissions to authenticated Git mode for target and authority files; reject symlinks in every path component and use no-follow/open-handle checks if feasible.",
+        "Publish only a new draft exact-head candidate on the rejected PR22 head; run focused, affected, full, startup and water; retain missing source bodies as explicitly unverified."
+      ],
+      "ownership": "New PR22-B remediation branch/draft PR/tests/proposed authority only; no PR22/prior/main/operations/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-7-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T20:18:02Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T185656Z",
+        "basis_pr": 22,
+        "basis_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "basis_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "basis_parent": "c60e3c73caf693f6698973698999481d97a4a042",
+        "rejected_review_authority": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
+        "rejected_review_manifest_blob": "b06c7c380d9035402919b78db425eec479f2b09c",
+        "rejected_review_terminal_sha256": "61606140bf3d1a6b1f8aa5711f5bf0664e70dbf1234de9c04e61440abd4b1a24"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-7-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "BLOCKED: independently double-replay exact PR #22 only after exact-head Safety accepts.",
+      "desired_outcomes": [
+        "Independent exact-head reproducibility disposition"
+      ],
+      "acceptance_criteria": [
+        "Do not start while PR #22 Safety is REJECT.",
+        "If a later exact-head Safety recovery passes, authenticate that exact code, external authority and Safety evidence before double replay.",
+        "Preserve source/transport limitations and water byte equality."
+      ],
+      "ownership": "Read-only future exact-head reproducibility artifacts at a distinct path.",
+      "dependencies": [
+        "phase1-brahma-water-contract-7-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T20:18:02Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T185656Z",
+        "target_pr": 22,
+        "target_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "target_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "authority_revision": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
+        "blocked_by": "PR22 Safety REJECT"
       }
     }
   ],
-  "updated_at": "2026-09-12T19:51:03Z"
+  "updated_at": "2026-09-12T20:18:02Z"
 }
