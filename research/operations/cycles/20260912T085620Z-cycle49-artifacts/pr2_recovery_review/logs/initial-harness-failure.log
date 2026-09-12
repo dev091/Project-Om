@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "replay.py", line 403, in main
+    continuity = semantic_continuity(fresh)
+  File "replay.py", line 255, in semantic_continuity
+    "validation_wins": evaluation["validation_summary"]["wins"],
+KeyError: 'validation_summary'
+
+Diagnosis: the review harness used the superseded nested field name. The exact
+target emits top-level validation_wins and validation_regressions. Candidate
+tests and the fresh bounded run had completed successfully before this harness
+error. The harness was corrected once; this preserved log is not reclassified.
