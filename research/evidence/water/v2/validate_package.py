@@ -4,16 +4,20 @@ from __future__ import annotations
 
 import copy
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from hashlib import sha1, sha256
 import json
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 from typing import Any, Mapping
 from urllib.parse import urlsplit
 
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 DEFAULT_PACKAGE = PACKAGE_DIR / "source-package.json"
+AUTHORITY_PATH = "research/evidence/water/v2/trust-authority.json"
+AUTHORITY_BLOB_SHA1 = "acad9388e45eee4c540cb540f689321977fd74c2"
 ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9_-]*:[A-Za-z0-9][A-Za-z0-9._-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 SHA1_PATTERN = re.compile(r"^[0-9a-f]{40}$")
@@ -60,6 +64,74 @@ def _git_blob_sha1(payload: bytes) -> str:
     return sha1(f"blob {len(payload)}\0".encode("ascii") + payload).hexdigest()
 
 
+def _tracked_blob(root: Path, path: str) -> str:
+    """Resolve a path from the checked-out commit; caller data is never authority."""
+
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(root), "ls-tree", "HEAD", "--", path],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise WaterSourcePackageError("repository authority is unavailable") from exc
+    rows = [line for line in completed.stdout.splitlines() if line]
+    _require(len(rows) == 1, "repository path is not uniquely committed")
+    fields = rows[0].split()
+    _require(len(fields) >= 4 and fields[1] == "blob", "repository path is not a committed blob")
+    return fields[2]
+
+
+def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
+    authority_path = root / AUTHORITY_PATH
+    _require(authority_path.is_file(), "missing repository trust authority")
+    authority_bytes = authority_path.read_bytes()
+    authority_blob = _git_blob_sha1(authority_bytes)
+    _require(authority_blob == AUTHORITY_BLOB_SHA1, "trust authority bytes changed")
+    _require(_tracked_blob(root, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not repository-backed")
+    try:
+        authority = json.loads(authority_bytes)
+    except json.JSONDecodeError as exc:
+        raise WaterSourcePackageError("trust authority is invalid JSON") from exc
+    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v1", "unknown trust authority")
+    _require(authority.get("repository") == "dev091/Project-Om", "trust authority repository mismatch")
+
+    package_path = authority.get("package_path")
+    _require(package_path == "research/evidence/water/v2/source-package.json", "unexpected authoritative package path")
+    stored_path = root / package_path
+    _require(stored_path.is_file(), "authoritative package is missing")
+    stored_bytes = stored_path.read_bytes()
+    _require(sha256(stored_bytes).hexdigest() == authority.get("package_sha256"), "authoritative package bytes changed")
+    _require(_git_blob_sha1(stored_bytes) == authority.get("package_blob_sha1"), "authoritative package blob changed")
+    _require(_tracked_blob(root, package_path) == authority.get("package_blob_sha1"), "package is not repository-backed")
+    try:
+        stored_package = json.loads(stored_bytes)
+    except json.JSONDecodeError as exc:
+        raise WaterSourcePackageError("authoritative package is invalid JSON") from exc
+    return authority, stored_package
+
+
+def _finite_decimal(value: Any, field: str) -> Decimal:
+    _require(isinstance(value, str) and value.strip() == value and value, f"{field} must be a decimal string")
+    try:
+        parsed = Decimal(value)
+    except InvalidOperation as exc:
+        raise WaterSourcePackageError(f"{field} must be decimal") from exc
+    _require(parsed.is_finite(), f"{field} must be finite")
+    return parsed
+
+
+def _parse_date(value: Any, field: str) -> datetime:
+    _require(isinstance(value, str), f"{field} must be an ISO date")
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError as exc:
+        raise WaterSourcePackageError(f"{field} must be a calendar-valid ISO date") from exc
+    return parsed
+
+
 def _safe_body_path(root: Path, value: str) -> Path:
     _require(isinstance(value, str) and value.startswith("research/evidence/water/v2/bodies/"), "body path escapes versioned package")
     pure = PurePosixPath(value)
@@ -72,12 +144,14 @@ def _safe_body_path(root: Path, value: str) -> Path:
 def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: datetime | None = None) -> dict[str, Any]:
     """Authenticate bytes and validate the complete claim/source graph."""
 
+    authority, stored_package = _load_authority(repository_root)
+    _require(package == stored_package, "caller package differs from repository-backed authority")
     _require(package.get("schema_version") == "project-om-water-source-package-v2.0.0", "unknown schema version")
     _require(package.get("repository") == "dev091/Project-Om", "repository authority mismatch")
-    _require(SHA1_PATTERN.fullmatch(str(package.get("basis_revision", ""))) is not None, "invalid basis revision")
-    _require(SHA1_PATTERN.fullmatch(str(package.get("basis_tree", ""))) is not None, "invalid basis tree")
+    _require(package.get("basis_revision") == authority.get("basis_revision"), "basis revision is not authoritative")
+    _require(package.get("basis_tree") == authority.get("basis_tree"), "basis tree is not authoritative")
     body_revision = str(package.get("source_body_revision", ""))
-    _require(SHA1_PATTERN.fullmatch(body_revision) is not None, "invalid source body revision")
+    _require(body_revision == authority.get("source_body_revision"), "source body revision is not authoritative")
     cutoff = _parse_utc(package.get("retrieval_cutoff"), "retrieval_cutoff")
     observed_now = now or datetime.now(timezone.utc)
     _require(cutoff <= observed_now, "retrieval cutoff is in the future")
@@ -93,6 +167,10 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
     unavailable = 0
     live_identity_keys: set[str] = set()
     live_locators: set[str] = set()
+    live_body_blobs: set[str] = set()
+    source_authority = authority.get("sources")
+    _require(isinstance(source_authority, Mapping), "missing source authority records")
+    expected_live_ids = set(source_authority)
     for source_id, source in sources.items():
         locator = source.get("canonical_locator")
         parsed_locator = urlsplit(locator) if isinstance(locator, str) else None
@@ -102,11 +180,19 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
         status = retrieval.get("status")
         if status == "RETRIEVED_IMMUTABLE":
             retrieved += 1
+            expected = source_authority.get(source_id)
+            _require(isinstance(expected, Mapping), f"source is absent from repository authority: {source_id}")
+            _require(source.get("identity_key") == expected.get("identity_key"), "source identity does not match authority")
+            _require(source.get("source_kind") == expected.get("source_kind"), "source kind does not match authority")
+            _require(source.get("evidence_grade") == expected.get("evidence_grade"), "source grade does not match authority")
+            _require(parsed_locator.hostname == expected.get("canonical_host"), "canonical source host is not authoritative")
+            _require(parsed_locator.path == expected.get("canonical_path"), "canonical source path is not authoritative")
+            _require(parsed_locator.query == expected.get("canonical_query"), "canonical source query is not authoritative")
             _require(retrieval.get("retrieval_authenticated") is True, "retrieved body must authenticate")
             retrieved_at = _parse_utc(retrieval.get("retrieved_at"), "retrieved_at")
             _require(retrieved_at <= cutoff and retrieved_at <= observed_now, "retrieval time is in the future")
             _require(retrieval.get("http_method") == "GET" and retrieval.get("http_status") == 200, "retrieval response is not a successful GET")
-            _require(isinstance(retrieval.get("media_type"), str) and "/" in retrieval["media_type"], "invalid media type")
+            _require(retrieval.get("media_type") == expected.get("media_type"), "media type is not authoritative")
             identity_key = source.get("identity_key")
             _require(isinstance(identity_key, str) and identity_key, "missing source identity key")
             _require(identity_key not in live_identity_keys and locator not in live_locators, "source alias or duplicate live authority")
@@ -114,9 +200,18 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
             live_locators.add(locator)
             path = _safe_body_path(repository_root, retrieval.get("repository_path"))
             payload = path.read_bytes()
+            magic = expected.get("body_magic")
+            _require(isinstance(magic, str) and payload.startswith(magic.encode("ascii")), "body signature does not match media type")
+            _require(retrieval.get("repository_path") == expected.get("repository_path"), "body path does not match authority")
             _require(retrieval.get("response_bytes") == len(payload), "changed response byte count")
+            _require(retrieval.get("response_bytes") == expected.get("response_bytes"), "response byte count is not authoritative")
             _require(SHA256_PATTERN.fullmatch(str(retrieval.get("response_sha256", ""))) is not None and retrieval["response_sha256"] == sha256(payload).hexdigest(), "changed response SHA-256")
+            _require(retrieval.get("response_sha256") == expected.get("response_sha256"), "response digest is not authoritative")
             _require(SHA1_PATTERN.fullmatch(str(retrieval.get("repository_blob_sha1", ""))) is not None and retrieval["repository_blob_sha1"] == _git_blob_sha1(payload), "changed repository blob identity")
+            _require(retrieval.get("repository_blob_sha1") == expected.get("repository_blob_sha1"), "repository blob is not authoritative")
+            _require(_tracked_blob(repository_root, retrieval["repository_path"]) == expected.get("repository_blob_sha1"), "body path is not bound to the checked-out repository commit")
+            _require(retrieval["repository_blob_sha1"] not in live_body_blobs, "same body cannot become independent corroboration")
+            live_body_blobs.add(retrieval["repository_blob_sha1"])
             _require(retrieval.get("repository_revision") == body_revision, "source revision is not the immutable body revision")
             expected_locator = f"https://github.com/{package['repository']}/blob/{body_revision}/{retrieval['repository_path']}"
             _require(retrieval.get("repository_locator") == expected_locator, "repository locator does not bind revision and path")
@@ -125,13 +220,17 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
             _require(retrieval.get("retrieval_authenticated") is False, "unavailable body cannot authenticate")
             _require(set(retrieval) == {"status", "accessed_date", "reason", "retrieval_authenticated"}, "unavailable body must not carry byte authority")
             accessed = retrieval.get("accessed_date")
-            _require(isinstance(accessed, str) and len(accessed) == 10, "unavailable body needs historical access date")
+            accessed_at = _parse_date(accessed, "accessed_date")
+            _require(accessed_at <= cutoff and accessed_at <= observed_now, "historical access date is in the future")
             _require(isinstance(retrieval.get("reason"), str) and retrieval["reason"].strip(), "unavailable body needs a reason")
             historical_of = source.get("historical_record_of")
+            expected_historical = authority.get("historical_bindings", {}).get(source_id)
+            _require(historical_of == expected_historical, "historical identity is misbound")
             _require(historical_of in sources and sources[historical_of]["retrieval"]["status"] == "RETRIEVED_IMMUTABLE", "historical record must name its later retrieved identity")
             _require(source.get("support_ids") == [], "unavailable body cannot support a claim")
         else:
             raise WaterSourcePackageError(f"unknown retrieval status for {source_id}")
+    _require({source_id for source_id, source in sources.items() if source["retrieval"]["status"] == "RETRIEVED_IMMUTABLE"} == expected_live_ids, "authoritative live-source inventory changed")
 
     source_support_backlinks = {source_id: set(source.get("support_ids", [])) for source_id, source in sources.items()}
     claim_support_backlinks = {claim_id: set(claim.get("support_ids", [])) for claim_id, claim in claims.items()}
@@ -146,6 +245,22 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
     for claim_id, claim in claims.items():
         _require(claim_support_backlinks[claim_id] and claim_support_backlinks[claim_id] == {item["support_id"] for item in supports_by_claim[claim_id]}, f"claim support graph incomplete: {claim_id}")
         _require(len({item["source_id"] for item in supports_by_claim[claim_id]}) == len(supports_by_claim[claim_id]), "same source repeated for one claim")
+        claim_authority = authority.get("claim_contract", {}).get(claim_id)
+        _require(isinstance(claim_authority, Mapping), f"claim is absent from repository authority: {claim_id}")
+        _require(claim.get("evidence_grade") == claim_authority.get("evidence_grade"), "claim grade escalation")
+        _require(claim.get("support_ids") == claim_authority.get("support_ids"), "claim support authority changed")
+        _require(claim.get("assumption_ids") == claim_authority.get("assumption_ids"), "mandatory claim assumptions changed")
+        _require(claim.get("contradiction_ids") == claim_authority.get("contradiction_ids"), "mandatory claim contradictions changed")
+        _require(claim.get("quantities") == claim_authority.get("quantities"), "claim quantities differ from authenticated transcription")
+        quantities = claim.get("quantities")
+        _require(isinstance(quantities, list) and quantities, "claim requires typed quantities")
+        for quantity in quantities:
+            _require(isinstance(quantity, Mapping), "quantity must be an object")
+            _require(isinstance(quantity.get("name"), str) and quantity["name"], "quantity name missing")
+            _require(isinstance(quantity.get("unit"), str) and quantity["unit"], "quantity unit missing")
+            _finite_decimal(quantity.get("value"), "quantity value")
+            if "standard_uncertainty" in quantity:
+                _require(_finite_decimal(quantity["standard_uncertainty"], "standard uncertainty") >= 0, "standard uncertainty must be nonnegative")
         statement = str(claim.get("statement", "")).lower()
         _require(not any(pattern in statement for pattern in FORBIDDEN_CLAIM_PATTERNS), "forbidden capability/process claim")
         _require(claim.get("falsification_conditions"), "claim lacks falsification conditions")
@@ -154,6 +269,9 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
         for contradiction_id in claim.get("contradiction_ids", []):
             _require(contradiction_id in contradictions and claim_id in contradictions[contradiction_id].get("claim_ids", []), "contradiction edge is not bidirectional")
         for support in supports_by_claim[claim_id]:
+            expected_scope = authority.get("support_scopes", {}).get(support.get("support_id"))
+            _require(support.get("scope") == expected_scope, "support scope differs from authority")
+            _require(support.get("independently_corroborated") is False, "independent corroboration is not established")
             if support.get("independently_corroborated") is True:
                 identities = {sources[item["source_id"]]["identity_key"] for item in supports_by_claim[claim_id]}
                 locators = {sources[item["source_id"]]["canonical_locator"] for item in supports_by_claim[claim_id]}
@@ -175,6 +293,8 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: 
             _require(claim_id in claims and contradiction_id in claims[claim_id].get("contradiction_ids", []), "contradiction backlink is not bidirectional")
         for source_id in contradiction.get("source_ids", []):
             _require(source_id in sources, "contradiction references unknown source")
+
+    _require(package.get("explicit_nonclaims") == authority.get("required_explicit_nonclaims"), "mandatory explicit nonclaims changed")
 
     return {
         "package_id": package["package_id"],

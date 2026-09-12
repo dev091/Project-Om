@@ -28,6 +28,18 @@ ATTACK_CASE_IDS = (
     "WSP-A06-BROKEN-BIDIRECTIONAL-LINK",
     "WSP-A07-PRIMARY-OVERCLAIM",
     "WSP-A08-CAPABILITY-CLAIM",
+    "C52-SRC-A01-FAKE-BASIS",
+    "C52-SRC-A02-FAKE-BODY-REVISION",
+    "C52-SRC-A03-HOSTILE-CANONICAL-LOCATOR",
+    "C52-SRC-A04-SEMANTIC-ALIAS-CORROBORATION",
+    "C52-SRC-A05-UNSUPPORTED-NUMERIC-TRANSCRIPTION",
+    "C52-SRC-A06-PRIMARY-SCOPE-PARAPHRASE",
+    "C52-SRC-A07-NONFINITE-UNCERTAINTY",
+    "C52-SRC-A08-ERASE-ASSUMPTION-CONTRADICTION-EDGES",
+    "C52-SRC-A09-MEDIA-TYPE-REBIND",
+    "C52-SRC-A10-HISTORICAL-MISBIND-FUTURE-DATE",
+    "C52-SRC-A11-ERASE-EXPLICIT-NONCLAIMS",
+    "C52-SRC-A12-EVIDENCE-GRADE-ESCALATION",
 )
 CONTROL_CASE_IDS = (
     "WSP-C01-EXACT-PACKAGE",
@@ -134,8 +146,107 @@ class WaterSourcePackageTests(unittest.TestCase):
         attacked["claims"][0]["statement"] = "A physical production capability is established."
         self.assert_rejected(attacked)
 
+    def test_cycle52_attack_fake_basis_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["basis_revision"] = "0" * 40
+        attacked["basis_tree"] = "f" * 40
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_fake_body_revision_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["source_body_revision"] = "1" * 40
+        for source in attacked["sources"]:
+            retrieval = source["retrieval"]
+            if retrieval["status"] == "RETRIEVED_IMMUTABLE":
+                retrieval["repository_revision"] = attacked["source_body_revision"]
+                retrieval["repository_locator"] = (
+                    f"https://github.com/{attacked['repository']}/blob/"
+                    f"{attacked['source_body_revision']}/{retrieval['repository_path']}"
+                )
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_hostile_locator_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["sources"][0]["canonical_locator"] = "https://attacker.invalid/forged/nist-water"
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_semantic_alias_corroboration_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        duplicate = copy.deepcopy(attacked["sources"][0])
+        duplicate["source_id"] = "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID-ALIAS:20260912"
+        duplicate["identity_key"] += "|ALIAS"
+        duplicate["canonical_locator"] += "&alias=1"
+        support_id = "SUP:WATER:NIST-WEBBOOK:H2O-LIQUID-ALIAS:20260912"
+        duplicate["support_ids"] = [support_id]
+        attacked["sources"].append(duplicate)
+        attacked["supports"][0]["independently_corroborated"] = True
+        second = copy.deepcopy(attacked["supports"][0])
+        second["support_id"] = support_id
+        second["source_id"] = duplicate["source_id"]
+        attacked["supports"].append(second)
+        attacked["claims"][0]["support_ids"].append(support_id)
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_unsupported_numeric_transcription_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["claims"][0]["statement"] = "Unsupported value -999.999 +/- 0.001 kJ/mol."
+        attacked["claims"][0]["quantities"][0]["value"] = "-999.999"
+        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "0.001"
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_primary_scope_paraphrase_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        primary = next(c for c in attacked["claims"] if c["claim_id"] == "CLM:WATER:ROSSINI-1931:SIGN-PHASE-SCALE:v2")
+        primary["statement"] += " This establishes reliable industrial-scale synthesis and universal control."
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_nonfinite_uncertainty_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "NaN"
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_critical_edge_erasure_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        claim_id = attacked["claims"][0]["claim_id"]
+        attacked["claims"][0]["assumption_ids"] = []
+        attacked["claims"][0]["contradiction_ids"] = []
+        for item in attacked["assumptions"]:
+            item["claim_ids"] = [value for value in item.get("claim_ids", []) if value != claim_id]
+        for item in attacked["contradictions"]:
+            item["claim_ids"] = [value for value in item.get("claim_ids", []) if value != claim_id]
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_media_type_rebind_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        primary = next(s for s in attacked["sources"] if s["source_kind"] == "primary_experimental_report")
+        primary["retrieval"]["media_type"] = "image/png"
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_historical_misbinding_and_invalid_date_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        historical = next(s for s in attacked["sources"] if s["source_id"] == "SRC:WATER:HIST:NIST-WEBBOOK:H2:20260910")
+        historical["historical_record_of"] = "SRC:WATER:NIST-WEBBOOK:O2:20260912"
+        historical["retrieval"]["accessed_date"] = "9999-99-99"
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_nonclaim_erasure_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked.pop("explicit_nonclaims")
+        self.assert_rejected(attacked)
+
+    def test_cycle52_attack_grade_and_scope_escalation_rejected(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["claims"][0]["evidence_grade"] = "DEMONSTRATED_PHYSICAL_CAPABILITY"
+        attacked["supports"][0]["scope"] = "demonstrated physical synthesis at arbitrary scale"
+        self.assert_rejected(attacked)
+
+    def test_attack_authority_manifest_cannot_be_caller_supplied(self):
+        attacked = copy.deepcopy(self.package)
+        attacked["authority"] = {"authenticated": True}
+        self.assert_rejected(attacked)
+
     def test_case_inventory_is_stable(self):
-        self.assertEqual(len(ATTACK_CASE_IDS), 8)
+        self.assertEqual(len(ATTACK_CASE_IDS), 20)
         self.assertEqual(len(CONTROL_CASE_IDS), 5)
 
 
