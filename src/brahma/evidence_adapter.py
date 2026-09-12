@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import subprocess
 
 from .schemas import EvidenceState, _identifier, _linked_ids
@@ -15,20 +17,12 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015"
-_AUTHORIZED_BASIS_TREE = "31ce7b89685eab6be600c653fa6e4eea3c64554e"
-_AUTHORIZED_BASIS_PARENT = "64884c229a1bbe46a81e64120507140c36a79b4c"
-_LIFECYCLE_START_CHECKPOINT = "e5da033de28681c33ee2e4d696d4fa9ae1bb2fe1"
-_OPERATIONS_AUTHORITY_COMMIT = "05baca08e86af558944d9c1d2a26053b14ac52e6"
-_OPERATIONS_AUTHORITY_TREE = "3ef45ba7ee75b275417940778b95cf5e3d09ef7f"
+_AUTHORIZED_BASIS_REVISION = "c60e3c73caf693f6698973698999481d97a4a042"
+_OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
-_OPERATIONS_AUTHORITY_BLOB = "d26aaf9cd970dd08ea6437173657e6e03a217458"
-_OPERATIONS_AUTHORITY_SHA256 = (
-    "5fddab133bd896e3589d2405913e6ec7fd8e68c06e48d8602b286f2d31b5ba6a"
-)
 _AUTHORITY_PATH = (
     "research/operations/authorities/"
-    "20260912T155925Z-pr12-b01-b05-remediation.json"
+    "20260912T185656Z-pr21-b01-b04-remediation.json"
 )
 _AUTHORITY_KEYS = {
     "authority_branch", "disposition", "issued_from_checkpoint", "repository",
@@ -36,15 +30,6 @@ _AUTHORITY_KEYS = {
 }
 _AUTHORITY_TARGET_KEYS = {
     "parent", "pull_request", "revision", "tree", "trusted_path_blobs",
-}
-_TRUSTED_BASIS_PATH_BLOBS = {
-    "research/evidence/packages/safe-water-cycle53.v1.json":
-        "fde2a65241ebde3c5873dd8774771ec6735b8990",
-    "src/brahma/evidence_adapter.py": "fbc53e284a95f57daabe93f7e4bb430de3f5858b",
-    "src/brahma/evidence_package_manifest.v2.json":
-        "554721d11cc0dba3134e9ae0e33d4e64b0f9468a",
-    "src/brahma/resources.py": "9605aec4b760a0790a221d7977b724480574f3fc",
-    "src/brahma/safe_water.py": "067b94deecc40e7c0352e755f3d8a5847a3050a1",
 }
 _EXECUTED_CONTRACT_PATHS = {
     "src/brahma/__init__.py",
@@ -97,6 +82,51 @@ def _git(root: Path, *args: str) -> bytes:
     return result.stdout
 
 
+def _reject_url_rewrites(root: Path) -> None:
+    """Fail closed when any Git configuration scope can rewrite transport URLs."""
+
+    env = {
+        "HOME": os.environ.get("HOME", "/nonexistent"),
+        "LANG": "C", "LC_ALL": "C", "PATH": "/usr/bin:/bin",
+        "GIT_CONFIG_NOSYSTEM": "0", "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    result = subprocess.run(
+        ("/usr/bin/git", "-C", str(root), "config", "--show-origin", "--get-regexp",
+         r"^url\..*\.insteadOf$"),
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5, check=False, env=env,
+    )
+    if result.returncode not in {0, 1}:
+        raise ValueError("Git URL rewrite configuration could not be audited")
+    if result.returncode == 0 and result.stdout.strip():
+        raise ValueError("Git URL rewrite configuration is forbidden in every scope")
+
+
+def _require_regular_repository_file(root: Path, path: str, head: str) -> tuple[str, bytes]:
+    """Bind a working regular file to its authenticated Git mode, blob and bytes."""
+
+    candidate = root / path
+    try:
+        metadata = candidate.lstat()
+        resolved = candidate.resolve(strict=True)
+        resolved.relative_to(root)
+    except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
+        raise ValueError("repository path is missing, linked, or outside the repository") from exc
+    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
+        raise ValueError("repository path must be a regular non-symlink file")
+    record = _git(root, "ls-tree", head, "--", path).decode().rstrip("\n")
+    fields = record.split(None, 3)
+    if len(fields) != 4 or fields[0] != "100644" or fields[1] != "blob":
+        raise ValueError("repository path must have authenticated regular-file Git mode 100644")
+    if fields[3] != path:
+        raise ValueError("repository path identity is ambiguous")
+    blob = fields[2]
+    committed = _git(root, "show", f"{head}:{path}")
+    if candidate.read_bytes() != committed:
+        raise ValueError("working repository file differs from exact repository HEAD")
+    return blob, committed
+
+
 def _require_keys(value: dict[str, object], expected: set[str], name: str) -> None:
     if set(value) != expected:
         missing = sorted(expected - set(value))
@@ -105,7 +135,11 @@ def _require_keys(value: dict[str, object], expected: set[str], name: str) -> No
 
 
 def _repository_origin(root: Path) -> str:
-    raw = _git(root, "config", "--local", "--get", "remote.origin.url").decode().strip()
+    _reject_url_rewrites(root)
+    urls = _git(root, "remote", "get-url", "--all", "origin").decode().splitlines()
+    if len(urls) != 1:
+        raise ValueError("repository origin must have one unambiguous URL")
+    raw = urls[0].strip()
     aliases = {
         _CANONICAL_ORIGIN: _CANONICAL_ORIGIN,
         "git@github.com:dev091/Project-Om.git": _CANONICAL_ORIGIN,
@@ -151,7 +185,8 @@ class EvidencePackageReceipt:
         "operations_authority_commit", "operations_authority_tree",
         "operations_authority_ref", "operations_authority_path",
         "operations_authority_blob", "operations_authority_sha256",
-        "authorized_basis_revision", "authorized_target_tree",
+        "authorized_basis_revision", "authorized_target_revision",
+        "authorized_target_tree", "authorized_target_pull_request",
         "authority_repository_root",
         "manifest_path", "manifest_revision",
         "manifest_blob", "manifest_sha256", "package_id", "package_path",
@@ -195,69 +230,85 @@ def _load_operations_authority(
         authority_root, "show-ref", "--hash", "--verify", _OPERATIONS_AUTHORITY_REF
     ).decode().strip()
     if (
-        authority_head != _OPERATIONS_AUTHORITY_COMMIT
-        or authority_tree != _OPERATIONS_AUTHORITY_TREE
-        or authority_ref != _OPERATIONS_AUTHORITY_REF
+        authority_ref != _OPERATIONS_AUTHORITY_REF
         or authority_origin != _CANONICAL_ORIGIN
-        or selected_ref != _OPERATIONS_AUTHORITY_COMMIT
+        or selected_ref != authority_head
+        or not _REVISION.fullmatch(authority_head)
     ):
-        raise ValueError("operations authority commit/tree/ref is not the compiled trust root")
-    authority_bytes = _git(
-        authority_root, "show", f"{_OPERATIONS_AUTHORITY_COMMIT}:{_AUTHORITY_PATH}"
+        raise ValueError("operations authority commit/tree/ref/origin is not exact")
+    ancestry = subprocess.run(
+        ("/usr/bin/git", "-C", str(authority_root), "merge-base", "--is-ancestor",
+         _OPERATIONS_TRUST_ANCHOR, authority_head),
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5, check=False,
+        env={"HOME": "/nonexistent", "LANG": "C", "LC_ALL": "C",
+             "PATH": "/usr/bin:/bin", "GIT_CONFIG_GLOBAL": "/dev/null",
+             "GIT_CONFIG_NOSYSTEM": "1", "GIT_NO_REPLACE_OBJECTS": "1",
+             "GIT_TERMINAL_PROMPT": "0"},
     )
-    if (authority_root / _AUTHORITY_PATH).read_bytes() != authority_bytes:
-        raise ValueError("working operations authority differs from the pinned commit")
-    authority_blob = _git(
-        authority_root, "rev-parse", f"{_OPERATIONS_AUTHORITY_COMMIT}:{_AUTHORITY_PATH}"
-    ).decode().strip()
-    if (
-        authority_blob != _OPERATIONS_AUTHORITY_BLOB
-        or sha256(authority_bytes).hexdigest() != _OPERATIONS_AUTHORITY_SHA256
-    ):
-        raise ValueError("operations authority path/blob/bytes mismatch")
+    if ancestry.returncode or authority_head == _OPERATIONS_TRUST_ANCHOR:
+        raise ValueError("operations authority is not a descendant of the immutable rejection anchor")
+
+    target_head = _git(target_root, "rev-parse", "HEAD").decode().strip()
+    target_tree = _git(target_root, "rev-parse", "HEAD^{tree}").decode().strip()
+    target_parent = _git(target_root, "rev-parse", "HEAD^").decode().strip()
+    authority_parent = _git(authority_root, "rev-parse", "HEAD^").decode().strip()
+    if authority_parent != _OPERATIONS_TRUST_ANCHOR:
+        raise ValueError("operations authority must be issued directly from the rejection anchor")
+    authority_path = _AUTHORITY_PATH
+    authority_blob, authority_bytes = _require_regular_repository_file(
+        authority_root, authority_path, authority_head
+    )
     authority = _load_json(authority_bytes, "operations authority")
     _require_keys(authority, _AUTHORITY_KEYS, "operations authority")
+    target = authority.get("target")
+    if not isinstance(target, dict):
+        raise ValueError("operations authority target must be an object")
+    _require_keys(target, _AUTHORITY_TARGET_KEYS, "operations authority target")
     if authority.get("schema_version") != "project-om.brahma-water-authority.v1":
         raise ValueError("unsupported operations authority schema")
     expected_top = {
         "repository": "dev091/Project-Om",
         "authority_branch": "om-research-operations",
-        "issued_from_checkpoint": _LIFECYCLE_START_CHECKPOINT,
-        "task_id": "phase1-brahma-water-contract-4/ai_for_science::computational_scientist",
+        "issued_from_checkpoint": _OPERATIONS_TRUST_ANCHOR,
+        "task_id": "phase1-brahma-water-contract-7/ai_for_science::computational_scientist",
         "status": "AUTHORIZED_FOR_INDEPENDENT_REVIEW",
         "disposition": "CANDIDATE_ONLY",
     }
     if any(authority.get(key) != value for key, value in expected_top.items()):
         raise ValueError("operations authority policy fields mismatch")
-    target = authority.get("target")
-    if not isinstance(target, dict):
-        raise ValueError("operations authority target must be a closed object")
-    _require_keys(target, _AUTHORITY_TARGET_KEYS, "operations authority target")
+    target = authority["target"]
+    assert isinstance(target, dict)
+    pull_request = target.get("pull_request")
     if (
-        target.get("revision") != _AUTHORIZED_BASIS_REVISION
-        or target.get("tree") != _AUTHORIZED_BASIS_TREE
-        or target.get("parent") != _AUTHORIZED_BASIS_PARENT
-        or target.get("pull_request") != 15
+        target.get("revision") != target_head
+        or target.get("tree") != target_tree
+        or target.get("parent") != _AUTHORIZED_BASIS_REVISION
+        or not isinstance(pull_request, int) or isinstance(pull_request, bool)
+        or pull_request <= 18
     ):
-        raise ValueError("operations authority does not select exact rejected PR #15 basis")
+        raise ValueError("operations authority does not select the exact candidate identity")
     trusted = target.get("trusted_path_blobs")
-    if trusted != _TRUSTED_BASIS_PATH_BLOBS:
-        raise ValueError("operations authority basis path/blob map mismatch")
-    if (
-        _git(target_root, "rev-parse", f"{_AUTHORIZED_BASIS_REVISION}^{{tree}}")
-        .decode().strip() != _AUTHORIZED_BASIS_TREE
-    ):
-        raise ValueError("authorized PR #15 basis tree is unavailable or substituted")
+    if not isinstance(trusted, dict) or set(trusted) != _TRUSTED_CURRENT_PATHS:
+        raise ValueError("operations authority must bind every trusted candidate path")
+    actual_trusted = {
+        path: _git(target_root, "rev-parse", f"{target_head}:{path}").decode().strip()
+        for path in sorted(_TRUSTED_CURRENT_PATHS)
+    }
+    if trusted != actual_trusted:
+        raise ValueError("operations authority candidate path/blob map mismatch")
+    if target_parent != _AUTHORIZED_BASIS_REVISION:
+        raise ValueError("candidate is not a direct remediation child of rejected PR #18")
     return {
         "payload": authority,
-        "revision": _OPERATIONS_AUTHORITY_COMMIT,
-        "tree": _OPERATIONS_AUTHORITY_TREE,
+        "revision": authority_head,
+        "tree": authority_tree,
         "ref": _OPERATIONS_AUTHORITY_REF,
-        "path": _AUTHORITY_PATH,
+        "path": authority_path,
         "blob": authority_blob,
         "sha256": sha256(authority_bytes).hexdigest(),
         "repository_root": str(authority_root),
-        "target_tree": _AUTHORIZED_BASIS_TREE,
+        "target_tree": target_tree,
+        "target_pull_request": pull_request,
     }
 
 
@@ -271,13 +322,12 @@ def load_evidence_package(
     root = Path(repository_root).resolve()
     canonical_origin = _repository_origin(root)
     operations_authority = _load_operations_authority(root, authority_repository_root)
-    manifest_bytes = (root / _MANIFEST_PATH).read_bytes()
     head = _git(root, "rev-parse", "HEAD").decode().strip()
     if not _REVISION.fullmatch(head):
         raise ValueError("repository HEAD must be an exact commit SHA")
-    if _git(root, "show", f"{head}:{_MANIFEST_PATH}") != manifest_bytes:
-        raise ValueError("working manifest differs from exact repository HEAD")
-    manifest_blob = _git(root, "rev-parse", f"{head}:{_MANIFEST_PATH}").decode().strip()
+    manifest_blob, manifest_bytes = _require_regular_repository_file(
+        root, _MANIFEST_PATH, head
+    )
     manifest = _load_json(manifest_bytes, "evidence manifest")
     _require_keys(manifest, _MANIFEST_KEYS, "evidence manifest")
     if manifest.get("schema_version") != "project-om.brahma-evidence-manifest.v3":
@@ -291,11 +341,10 @@ def load_evidence_package(
         raise ValueError("repository HEAD is not a direct remediation child of rejected PR #15")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
-        "authority_path": _AUTHORITY_PATH,
-        "operations_authority_commit": _OPERATIONS_AUTHORITY_COMMIT,
+        "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
         "operations_authority_ref": _OPERATIONS_AUTHORITY_REF,
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
-        "candidate_policy": "PINNED_REJECTED_BASIS_PLUS_EXTERNAL_TARGET_AUTHORITY",
+        "candidate_policy": "EXACT_EXTERNAL_AUTHORITY_SELECTS_CURRENT_REVISION",
     }
     if manifest.get("authority") != expected_authority or canonical_origin != _CANONICAL_ORIGIN:
         raise ValueError("manifest lacks the fixed operations-backed repository authority")
@@ -306,12 +355,9 @@ def load_evidence_package(
         raise ValueError("package_blob must be an exact Git blob ID")
     if not isinstance(package_sha, str) or not _DIGEST.fullmatch(package_sha):
         raise ValueError("package_sha256 must be a nonzero digest")
-    package_bytes = _git(root, "show", f"{head}:{package_path}")
-    actual_blob = _git(root, "rev-parse", f"{head}:{package_path}").decode().strip()
+    actual_blob, package_bytes = _require_regular_repository_file(root, package_path, head)
     if actual_blob != package_blob or sha256(package_bytes).hexdigest() != package_sha:
         raise ValueError("package revision/path/blob/bytes mismatch")
-    if (root / package_path).read_bytes() != package_bytes:
-        raise ValueError("working package differs from exact repository HEAD")
     package = _load_json(package_bytes, "evidence package")
     _require_keys(package, _PACKAGE_KEYS, "evidence package")
     if package.get("schema_version") != "project-om.safe-water-evidence-package.v2":
@@ -327,9 +373,8 @@ def load_evidence_package(
         path = _safe_path(raw_path, "code path")
         if not isinstance(expected_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_blob):
             raise ValueError("code blob identity must be exact")
-        actual = _git(root, "rev-parse", f"{head}:{path}").decode().strip()
-        committed = _git(root, "show", f"{head}:{path}")
-        if actual != expected_blob or (root / path).read_bytes() != committed:
+        actual, _committed = _require_regular_repository_file(root, path, head)
+        if actual != expected_blob:
             raise ValueError("contract code revision/path/blob/bytes mismatch")
         checked_code.append((path, expected_blob))
 
@@ -379,7 +424,9 @@ def load_evidence_package(
         "operations_authority_blob": operations_authority["blob"],
         "operations_authority_sha256": operations_authority["sha256"],
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
+        "authorized_target_revision": head,
         "authorized_target_tree": operations_authority["target_tree"],
+        "authorized_target_pull_request": operations_authority["target_pull_request"],
         "authority_repository_root": operations_authority["repository_root"],
         "manifest_path": _MANIFEST_PATH, "manifest_revision": head,
         "manifest_blob": manifest_blob, "manifest_sha256": sha256(manifest_bytes).hexdigest(),
