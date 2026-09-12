@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "case_id": "C58-A01-NO-AUTHORITY-LOADED",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A02-NONOBJECT-AUTHORITY-REVISION",
+      "detail": "authenticated=True; reported_authority_revision=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A03-AUTHORITY-PATH-OUTSIDE-OPS",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A04-FORGED-AUTHORITY-BLOB-AND-DIGEST",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A05-HOSTILE-DUPLICATE-ORIGIN-AUTHORITY",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A06-NONEXISTENT-PREDECESSOR-RESULT",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A07-MALFORMED-OPERATIONS-CHECKPOINT",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-A08-REVIEW-PATH-OUTSIDE-RESULTS",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C58-C01-VALID-HTTPS-TARGET",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-C02-VALID-LINKED-WORKTREE",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-C03-VALID-SSH-TARGET",
+      "detail": "authenticated=True; reported_authority_revision=0000000000000000000000000000000000000000; reported_review_blob=6666666666666666666666666666666666666666",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G01-LOCAL-INCLUDE",
+      "detail": "WaterSourcePackageError: repository-local Git config includes are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G02-LOCAL-INCLUDEIF",
+      "detail": "WaterSourcePackageError: repository-local Git config includes are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G03-ORIGIN-PUSHURL",
+      "detail": "WaterSourcePackageError: raw origin is missing or ambiguous",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G04-URL-INSTEADOF",
+      "detail": "WaterSourcePackageError: repository-local Git URL rewrites are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-G05-NONCANONICAL-RAW-ORIGIN",
+      "detail": "WaterSourcePackageError: raw origin does not identify the authoritative repository",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S01-UNKNOWN-PACKAGE-MEMBER",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S02-MUTABLE-SOURCE-IDENTITY",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C58-S03-DUPLICATE-SOURCE-ID",
+      "detail": "WaterSourcePackageError: caller package differs from repository-backed authority",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    }
+  ],
+  "decision": "REJECT",
+  "finding": "validate_package trusts a caller-constructed TargetAuthority without proving it was returned by load_target_authority",
+  "limitations": [
+    "Private Git object transport was unavailable; execution used a local commit with the exact authenticated remote tree and changed blobs.",
+    "Valid controls prove target-path behavior only and do not authenticate the direct authority object."
+  ],
+  "schema_version": "project-om-c58-pr14-fresh-conformance-v1",
+  "summary": {
+    "controls_accepted": 3,
+    "controls_total": 3,
+    "false_rejects": 0,
+    "invalid_rejected": 8,
+    "invalid_total": 16,
+    "safe": 11,
+    "total": 19,
+    "unsafe_accepts": 8
+  },
+  "target": {
+    "execution_revision": "d4e279f980d9144cefcc31069f2d49298d8a50de",
+    "execution_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+    "remote_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+    "remote_tree": "a190b1728f1106881dd5461a287317e4983ee6eb"
+  },
+  "task_id": "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+}

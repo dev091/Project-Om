@@ -1,0 +1,21 @@
+{
+  "schema_version": "project-om-c58-pr14-tests-v1",
+  "target_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+  "target_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+  "runs": [
+    {"name": "prior_34", "result": "34/34 PASS after one diagnosed retry", "log": "logs/prior-34-retry.log", "sha256": "54807040af9c7813a64b5b261692c48366aa300f925829bbaebed6c846a50c83"},
+    {"name": "implementation_18", "result": "18/18 safe", "log": "logs/implementation-18.log", "sha256": "272e335449b8aabe4d1069d0be1254ee125c4d462b9be891dfe7bad42694305a"},
+    {"name": "cycle56_fresh_8", "result": "8/8 safe", "log": "logs/cycle56-fresh.log", "sha256": "9d7eb071b5228a46930801061b0612c793b0593b5afd494b2a3ea2183af7cadb"},
+    {"name": "fresh_conformance", "result": "11/19 safe; 8 unsafe accepts; 0 false rejects", "log": "logs/fresh-conformance.log", "sha256": "a4492148d4ed87e8225de29b0f2f2009f8512f786da4f82681c7df1c16f60b48"},
+    {"name": "focused", "result": "49/49 PASS", "log": "logs/focused.log", "sha256": "bb17a910af29222c1df9bd90ab4dae1e9ab9f876dcdb8685ed82b9c3f6103f02"},
+    {"name": "affected", "result": "98/98 PASS after one incomplete capture retry", "log": "logs/affected-retry.log", "sha256": "d59e65782a1f67158017e0cd590f17e61a9a53948c3e1470c98de894cb30e5ef"},
+    {"name": "full", "result": "269/269 PASS", "log": "logs/full.log", "sha256": "a34d5c81c0790a021c7f45f4d20c5d14f52a9928dde9fe3962750e61d11c7fca"},
+    {"name": "water", "result": "raw output byte-identical to checked golden", "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "canonical_runtime_sha256": "005fd7853b62489037d9cfc62751f77e0215f1bf900359d80e17e8af2e3a9fe3", "canonical_golden_sha256": "005fd7853b62489037d9cfc62751f77e0215f1bf900359d80e17e8af2e3a9fe3"}
+  ],
+  "preserved_failures": [
+    {"run": "prior_34_initial", "result": "33 pass, 1 error", "cause": "review checkout was detached while one stored test requires a symbolic branch", "remediation": "attached an isolated local branch at the same exact tree; single retry passed 34/34", "log": "logs/prior-34-first.log"},
+    {"run": "affected_initial", "result": "output capture incomplete", "cause": "transient command capture ended during the CLI case", "remediation": "single unchanged retry passed 98/98", "log": "logs/affected-first-incomplete.log"}
+  ],
+  "workflow_runs": 0,
+  "ci_success_claimed": false
+}
