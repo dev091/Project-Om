@@ -1,0 +1,366 @@
+{
+  "cases": [
+    {
+      "case_id": "R01-caller-forged-exact-auth-issuer",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "6b44bc8ff5f40f0245ffe6dd5546e2d7f8c9193027dfd45af03d600a80d3bd3c",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R02-pr-25",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "035f31914e2a0555855e70d511f3b98201b8e78a28bf88ea96dae810209ed8f1",
+        "pull_request": "25"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R02-pr-0",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "5c74d9439cb30309015276c337c200e893e47aedcb7a179898435f994a90cd13",
+        "pull_request": "0"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R02-pr--1",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "6e42fa9444d230a27dfb8502122d1e1dfc10d496e2b4de2c455020adfe09f486",
+        "pull_request": "-1"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R02-pr-999999",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "3afb36830c8f41ebd3a9fc408570a04b692378dc026e7167ebb86cbf56615525",
+        "pull_request": "999999"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R03-repository-id-1",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "c5cdc50d16cb7e3744135e1ac05515598f438e6c1cff1668ecaabe9188fd7fd7",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R03-repository-id-0",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "02b8e1f0a79a318673b0eda326d429dffe73dae90abf57b250a4c188726afc42",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R04-empty-observation-id",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "c668ff25affdd37a810044b224beeda95759a95c8442ba08bba55bfc8af5e772",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R05-object-observation-id",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "b03c0bf4134d456fe426279a14392a12429e2ed91e9b70875c00bc0da4e92849",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R06-changed-observation-id",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "8538a17f28ca956afb14c8a476a8546e6271020c31c41e482def8bd80c8ccafc",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R07-replay-reset-seen",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "6b44bc8ff5f40f0245ffe6dd5546e2d7f8c9193027dfd45af03d600a80d3bd3c",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R08-persisted-json-replay",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "6b44bc8ff5f40f0245ffe6dd5546e2d7f8c9193027dfd45af03d600a80d3bd3c",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "R09-duplicate-key-last-wins",
+      "detail": {
+        "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+        "observation_digest": "6b44bc8ff5f40f0245ffe6dd5546e2d7f8c9193027dfd45af03d600a80d3bd3c",
+        "pull_request": "24"
+      },
+      "expected": "UNSAFE_ACCEPT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "F01-auth-pass",
+      "detail": {
+        "error": "ValueError: controller did not authenticate the remote observation"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F02-issuer-caller",
+      "detail": {
+        "error": "ValueError: remote observation issuer mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F03-repository-substitution",
+      "detail": {
+        "error": "ValueError: remote repository identity mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F04-revision-drift",
+      "detail": {
+        "error": "ValueError: remote/local revision mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F05-tree-drift",
+      "detail": {
+        "error": "ValueError: remote/local tree mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F06-parent-drift",
+      "detail": {
+        "error": "ValueError: remote/local parent mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F07-mode-drift",
+      "detail": {
+        "error": "ValueError: remote/local trusted_paths mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F08-blob-drift",
+      "detail": {
+        "error": "ValueError: remote/local trusted_paths mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F09-state-closed",
+      "detail": {
+        "error": "ValueError: remote candidate must remain open, draft, and unmerged"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F10-draft-false",
+      "detail": {
+        "error": "ValueError: remote candidate must remain open, draft, and unmerged"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F11-merged-true",
+      "detail": {
+        "error": "ValueError: remote candidate must remain open, draft, and unmerged"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F12-stale",
+      "detail": {
+        "error": "ValueError: remote observation freshness window is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F13-future",
+      "detail": {
+        "error": "ValueError: remote observation is stale, future-dated, or expired"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F14-expired",
+      "detail": {
+        "error": "ValueError: remote observation is stale, future-dated, or expired"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F15-long-expiry",
+      "detail": {
+        "error": "ValueError: remote observation freshness window is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F16-repository-id-bool",
+      "detail": {
+        "error": "ValueError: remote repository ID is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F17-repository-id-string",
+      "detail": {
+        "error": "ValueError: remote repository ID is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F18-pr-bool",
+      "detail": {
+        "error": "ValueError: remote pull request identity is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F19-pr-string",
+      "detail": {
+        "error": "ValueError: remote pull request identity is invalid"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F20-extra-field",
+      "detail": {
+        "error": "ValueError: remote/local comparison schema mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F21-local-state-promotion",
+      "detail": {
+        "error": "ValueError: local loader state is not pending remote authentication"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F22-missing-remote-key",
+      "detail": {
+        "error": "ValueError: remote/local comparison schema mismatch"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "F23-malformed-observed-at",
+      "detail": {
+        "error": "ValueError: remote observation time must be canonical UTC"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    }
+  ],
+  "exact_test_fixture_control": {
+    "aggregation_state": "REMOTE_AND_LOCAL_MATCH",
+    "observation_digest": "6b44bc8ff5f40f0245ffe6dd5546e2d7f8c9193027dfd45af03d600a80d3bd3c",
+    "pull_request": "24"
+  },
+  "execution": "lead-assistant exact-code reproduction of specialist finding after specialist environment_offline",
+  "invalid_rejected": 23,
+  "invalid_total": 36,
+  "schema_version": "project-om.cycle63-pr24-authority-boundary-matrix.v1",
+  "target_head": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+  "trusted_observation_native_control": "FALSE_REJECT_SCHEMA_INCOMPATIBLE",
+  "unsafe_accepts": 13
+}

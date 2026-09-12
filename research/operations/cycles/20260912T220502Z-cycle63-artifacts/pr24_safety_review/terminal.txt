@@ -1,0 +1,24 @@
+Actual specialist runtime /root/c63_pr24_safety_review
+Task: phase1-brahma-water-remote-binding-1-review/safety_ethics_governance::skeptic_red_team
+Started: 2026-09-12T22:50:14Z
+Finished/closed: 2026-09-12T23:03:12Z
+Target: PR #24 8f2c330c8562014c105982ab501bd9bac5f38e20
+
+Re-authentication: exact head/tree/parent, 1 commit/5 paths, open draft unmerged, 0 workflow runs, no drift.
+
+Specialist finding:
+- tests/remote_binding_controller.py is explicitly test-only.
+- aggregate_authenticated_remote accepts a caller-provided dict after checking spoofable string fields authentication_state=REMOTE_AUTHENTICATED and issuer=github-app-connector.
+- It does not pin exact PR #24, repository ID, observation ID provenance, or durable replay state.
+- Fresh matrix: 36 invalid, 23 rejected, 13 unsafe accepted.
+- The sealed trusted observation project-om.trusted-pr-observation.v1 is schema-incompatible and cannot be consumed natively; no authenticated transformer/attestation path exists.
+- Loader itself remains LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH.
+- Four source bodies remain UNAVAILABLE_UNVERIFIED.
+
+Environment:
+- Shell execution became environment_offline after independent clone.
+- One transient retry was attempted after diagnosis and also did not recover.
+- Focused/full/startup/water were not independently rerun and implementation counts are not relabelled independent.
+- Lead assistant reproduced the 36/23/13 authority-boundary matrix on the same exact checkout for archival only.
+
+Decision: REJECT. Metrology blocked. Phase 1 IN_PROGRESS.

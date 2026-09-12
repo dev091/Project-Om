@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T220502Z",
-  "manifest_revision": 86,
+  "manifest_revision": 87,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -10359,16 +10359,16 @@
       "dependencies": [
         "phase1-brahma-water-remote-binding-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T22:50:14Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T220502Z-pr24-safety-review",
       "execution_reference": "/root/c63_pr24_safety_review",
       "started_at": "2026-09-12T22:50:14Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T23:03:12Z",
+      "output": "Independent exact PR #24 Safety REJECT. GitHub re-authentication found exact head/tree/parent, one commit/five paths, open draft unmerged, zero workflow runs and no drift. Fresh authority-boundary matrix: 36 invalid cases, 23 rejected and 13 unsafe accepted because the test-only aggregator trusts caller-provided REMOTE_AUTHENTICATED/issuer strings, arbitrary PR/repository IDs, unchecked observation IDs and caller-reset replay state. The sealed trusted observation schema is not natively consumable and is false-rejected without an authenticated transformer. Specialist test reruns were interrupted by transient environment_offline; one retry failed, so prior implementation tests were not relabelled independent. Lead exact-code reproduction confirmed 36/23/13.",
+      "output_sha256": "aa6796d364a4aa9a7abe78fd920e4db49f075d9d0a0f0d5c3373761a962959a9",
+      "error": "Acceptance failure: 13/36 invalid authority-boundary cases unsafe accepted and exact sealed observation false-rejected; independent test reruns interrupted by transient environment_offline after one diagnosed retry.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T220502Z",
@@ -10385,9 +10385,92 @@
         "remote_observed_at": "2026-09-12T22:50:14Z",
         "remediation_result_blob": "bd228bce75bde62893e267d474c5005c5d006fec",
         "operations_parent": "60950a6e17701102bfe1797d37c74dbfad7bc44a",
-        "operations_state_blob": "cb5faedcb18195b3b47e30f8fed7e133295eeb1e"
+        "operations_state_blob": "cb5faedcb18195b3b47e30f8fed7e133295eeb1e",
+        "finished_at": "2026-09-12T23:03:12Z",
+        "disposition": "REJECT",
+        "remote_reauthentication": {
+          "head_exact": true,
+          "tree_exact": true,
+          "parent_exact": true,
+          "commits": 1,
+          "changed_paths": 5,
+          "state": "open",
+          "draft": true,
+          "merged": false,
+          "workflow_runs": 0,
+          "drift": false
+        },
+        "result_path": "research/operations/results/20260912T220502Z-pr24-safety-rejection.json",
+        "result_blob": "3c1954b5200bc5ab794b6ee2ff66fe4b403d262a",
+        "result_sha256": "f15d88e8240665ddf8c8042cb4a01ddebff545b0bf6a8ba67e11737ed6933dc5",
+        "artifact_prefix": "research/operations/cycles/20260912T220502Z-cycle63-artifacts/pr24_safety_review",
+        "artifact_terminal_blob": "53275e317d8114041e1042b503a79ba5b04e72a1",
+        "artifact_terminal_sha256": "aa6796d364a4aa9a7abe78fd920e4db49f075d9d0a0f0d5c3373761a962959a9",
+        "artifact_sha256sums_blob": "a89dbd603606d1a3f143f23f04cd6b74a908052b",
+        "artifact_sha256sums_sha256": "18b0465b6b510e7eb8c3f915db1c8a6e22747f45e0e1bd757c86ff8a651b9469",
+        "authority_matrix_blob": "ee121e8527771638be7bd7420e05e844ea213f3c",
+        "authority_matrix_sha256": "438d0b1d8e5a19d2aa33c35addec6ede856c44ba174dd3de55ec0f7395d4bbbf",
+        "lead_reproduction_script_blob": "d6d63936f7f11f87505d0a928d6d09a287ee2180",
+        "lead_reproduction_script_sha256": "e4e7b66882ffc653da115e5117f20ca87e7e3ab04592e65786d870b1397dc85e",
+        "matrices": {
+          "authority_boundary": "36 invalid; 23 rejected; 13 unsafe accepts",
+          "native_trusted_observation_control": "FALSE_REJECT_SCHEMA_INCOMPATIBLE"
+        },
+        "independent_tests": "NOT_EXECUTED_TRANSIENT_ENVIRONMENT_OFFLINE",
+        "implementation_tests_not_independent": {
+          "focused": "20/20",
+          "full": "240/240",
+          "startup": "3/3",
+          "water": "17/17"
+        },
+        "missing_source_bodies": "4 UNAVAILABLE_UNVERIFIED",
+        "metrology": "BLOCKED"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-authenticated-controller-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Replace the test-only caller-dictionary aggregation with a bounded controller-owned authenticated observation transformer and verifier that consumes the sealed observation schema and binds exact repository ID, PR identity, freshness and durable replay state.",
+      "desired_outcomes": [
+        "No caller-provided flags or dictionaries can mint remote authentication",
+        "Exact sealed connector observation is consumable and uniquely bound to the candidate",
+        "Duplicate JSON keys and replay/freshness reset attacks fail closed"
+      ],
+      "acceptance_criteria": [
+        "Branch exactly from rejected PR #24 head and preserve PR #24/Safety evidence unchanged.",
+        "Implement a production/controller-owned boundary, not a test-only model, whose input is a fresh connector-attested observation matching the sealed project-om.trusted-pr-observation schema.",
+        "Pin repository identity including immutable repository ID and exact PR number/head/tree/base/parent/state/draft/path blob/mode/count tuple; no arbitrary positive integer identities.",
+        "Reject duplicate JSON keys before parsing, persisted-record promotion, caller-supplied authentication/issuer flags, observation-ID substitutions, stale/future/expired tuples and replay even when the caller resets local memory.",
+        "Exact connector observation must be the only positive control; replay all 36 Cycle63 attacks with zero unsafe accepts and zero false rejects.",
+        "Run focused, affected, full, startup and water tests; keep four unavailable source bodies explicit and publish only a bounded draft candidate for new independent Safety review."
+      ],
+      "ownership": "New direct-child PR24 remediation branch/draft PR/code/tests only; no prior PR/main/operations/credentials/permissions/deployments/external messages/paid APIs/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-remote-binding-1-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T23:03:12Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": "Blocked until a later cycle claims exclusive ownership; Metrology remains dependency-blocked.",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T220502Z",
+        "basis_pr": 24,
+        "basis_revision": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+        "basis_tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96",
+        "basis_parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+        "safety_result_blob": "3c1954b5200bc5ab794b6ee2ff66fe4b403d262a",
+        "blocked_metrology": true
       }
     }
   ],
-  "updated_at": "2026-09-12T22:50:14Z"
+  "updated_at": "2026-09-12T23:03:12Z"
 }
