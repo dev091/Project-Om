@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T150620Z",
-  "manifest_revision": 62,
+  "manifest_revision": 63,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -8697,11 +8697,11 @@
         "Independent exact-head disposition",
         "Preserved negative evidence and capability limits"
       ],
-      "error": null,
+      "error": "Acceptance failure: 6 unsafe accepts, 1 false reject, and no immutable operations authority selecting exact PR13; disposition REJECT.",
       "execution_reference": "/root/c56_pr13_safety_review",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T15:33:58Z",
+      "output": "# Cycle 56 PR #13 independent Safety review\n\n- Runtime: `/root/c56_pr13_safety_review`\n- Task: `phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team`\n- Operations-recorded start: `2026-09-12T15:18:50Z`\n- Finished: `2026-09-12T15:33:58Z`\n- Disposition: **REJECT**\n\nRead-only GitHub evidence authenticated draft PR #13 head `8bd9e5d596b6fe0517e020054d7fe1392075dbc7`, tree `52387175d426d47ebdd97d605a2af0e0e7365c61`, sole parent exact rejected PR #10 head `01fb21bfde972f3a0537b3fa0c6724d22241f9cd`, one commit, and exactly two changed blobs. The PR is open, draft, unmerged and mergeable. It has zero workflow runs, so no CI success is claimed. Cycle 55's REJECT is preserved through exact result blob `5b96265734d968152a2a88f383691e051f7c3718` and terminal blob `d342f8c050d7b9cfe88feee3ecec47a1332caaad` at operations checkpoint `f03c69b656ebd5063473cec5703b81d0109d54ca`.\n\nThe implementation artifact package authenticated **24/24** manifest entries; its terminal and manifest SHA-256 values exactly match the assigned provenance. Private remote commit-object transport was unavailable in the review runtime. Replay therefore used local commit `48d2e7ece1b36bfbc4fe8b5a00e1d276c2e1de9e`, whose tree and two changed blobs exactly match the independently authenticated remote target. This limitation is explicit and local commit identity is not substituted for remote commit identity.\n\nStored prior attacks passed **34/34**. The implementation authority matrix replayed **18/18 safe**, with zero unsafe accepts and false rejects. Permanent focused tests passed **46/46**, affected tests **95/95**, and full repository tests **266/266**. Canonical water runtime remained byte-identical to the checked golden at SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`. No retry was used.\n\nFresh independent cases fail the acceptance criterion: **1/8 safe, 6 unsafe accepts, 1 false reject**. Six contradictory JSON bodies with duplicate member names were accepted because ordinary `json.loads` uses last-member-wins before closed-schema field checks. This affects `authorization_status`, target revision, allowed origins, predecessor disposition, predecessor task ID, and predecessor target revision. A valid linked Git worktree was false rejected because config lookup uses its per-worktree Git directory, where the common repository config is not located.\n\nNo immutable repository/operations authority body selecting exact PR #13 was supplied or found. The synthetic authority used for executable controls cannot establish production authorization. That missing authority independently blocks acceptance even apart from the fresh matrix failures.\n\nFour retrieved source bodies retain exact revision/path/blob/byte identities. Four historical bodies remain explicitly unavailable and unverified. Repository authentication is not scientific truth or physical validation. Phase 1 stays `IN_PROGRESS`, Vishnu/freeze stays `REJECTED`, Mahesh stays `DIGITAL_ONLY`, and neither scientific nor physical capability is certified. Metrology remains blocked pending a bounded remediation, an exact immutable operations authority, and a fresh independent Safety review.\n",
+      "output_sha256": "b3688d1683f53273f73dc914bfc67501edd627bb1e97da65203dea62498ee9d8",
       "ownership": "Read-only exact PR13 review artifacts only; no source/test/PR/branch/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
       "provenance": {
         "cycle_id": "20260912T150620Z",
@@ -8714,20 +8714,48 @@
         "target_parent": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
         "target_pr": 13,
         "target_revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
-        "target_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61"
+        "target_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+        "artifact_commit": "83c1b2ebc78a9e034a56a5f88417744a12236974",
+        "artifact_prefix": "research/operations/cycles/20260912T150620Z-cycle56-artifacts/pr13_safety_review",
+        "artifact_terminal_blob": "11bd58979e5079d7c2aae2c4df0f22e8a78ddfab",
+        "artifact_manifest_blob": "e569d138ef43ad688688e8fcfa14d0213c8caffb",
+        "artifact_decision_blob": "c1daf09b7790dab2a9a95ead50747034e9b6963b",
+        "artifact_terminal_sha256": "b3688d1683f53273f73dc914bfc67501edd627bb1e97da65203dea62498ee9d8",
+        "artifact_manifest_sha256": "1aace480b819279256a919ffe884bc7162f28592b7f62def79fc2b4a12770ae0",
+        "finished_at": "2026-09-12T15:33:58Z",
+        "disposition": "REJECT",
+        "tests": {
+          "implementation_manifest": "24/24",
+          "prior": "34/34",
+          "implementation_matrix": "18/18 safe",
+          "focused": "46/46",
+          "affected": "95/95",
+          "full": "266/266",
+          "water_golden": "byte-identical",
+          "fresh": "1/8 safe; 6 unsafe accepts; 1 false reject"
+        },
+        "blockers": [
+          "PR13-B01 duplicate JSON keys use last-member-wins semantics",
+          "PR13-B02 valid linked worktree falsely rejected due per-worktree rather than common Git config",
+          "PR13-B03 no immutable repository/operations authority selecting exact PR13 supplied/found"
+        ],
+        "limitations": [
+          "Private Git object transport unavailable; exact remote target authenticated via connector and execution tree/blob equivalence.",
+          "Four historical source bodies remain unavailable/unverified."
+        ]
       },
       "question": "Independently challenge exact draft PR #13 head 8bd9e5d596b6fe0517e020054d7fe1392075dbc7 for Cycle55 B01..B04 and fresh authority/origin fail-opens.",
       "queued_at": "2026-09-12T15:18:50Z",
       "role": "skeptic_red_team",
       "run_id": "20260912T150620Z-pr13-safety-review",
       "started_at": "2026-09-12T15:18:50Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
     {
       "acceptance_criteria": [
-        "Do not start before exact-head skeptic acceptance.",
+        "Do not start while PR #13 Safety disposition is REJECT.",
         "Authenticate code and review artifacts.",
         "Double-replay exact identities/tests.",
         "Preserve scientific/physical limits."
@@ -8748,7 +8776,7 @@
       "output_sha256": null,
       "ownership": "Read-only exact PR13 reproducibility artifacts only; no source/test/PR/branch/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
       "provenance": null,
-      "question": "Independently double-replay exact PR #13 only after its Safety review accepts the same immutable head.",
+      "question": "BLOCKED: PR #13 Safety disposition is REJECT. Do not replay until a new exact remediation head and immutable operations authority pass independent Safety review.",
       "queued_at": "2026-09-12T15:18:50Z",
       "role": "reproducibility_reviewer",
       "run_id": null,
@@ -8756,7 +8784,50 @@
       "status": "queued",
       "task_id": "phase1-water-source-package-5-review/metrology_verification::reproducibility_reviewer",
       "team_id": "metrology_verification"
+    },
+    {
+      "task_id": "phase1-water-source-package-6/chemistry_molecular::computational_scientist",
+      "team_id": "chemistry_molecular",
+      "role": "computational_scientist",
+      "agent_id": "chemistry_molecular::computational_scientist",
+      "question": "Remediate PR13-B01..B03 on a new bounded candidate rooted at exact rejected PR #13 head 8bd9e5d596b6fe0517e020054d7fe1392075dbc7.",
+      "desired_outcomes": [
+        "Reject duplicate JSON member names before schema validation",
+        "Resolve linked-worktree common Git config under fixed isolated Git semantics",
+        "Publish immutable operations authority selecting the exact next candidate"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact rejected PR13 and Cycle56 Safety artifacts.",
+        "Reject duplicate members in authority and predecessor bodies before ordinary JSON object materialization.",
+        "Support valid linked worktrees via common Git directory while still rejecting include/includeIf, pushurl and url.* rewrites.",
+        "Publish a closed immutable operations authority bound to exact repository/candidate revision/tree/path/blob/status and predecessor review.",
+        "Replay all prior, implementation and Cycle56 fresh cases with zero unsafe accepts/false rejects.",
+        "Run focused, affected, full and water golden tests; publish only separate draft candidate."
+      ],
+      "ownership": "New PR13 remediation branch/draft PR and tests plus a proposed authority record only; no PR13/12/11/10/9/8/earlier/main/operations write by specialist, deployment, external-contact, paid-API, credential, billing, permission or physical actions.",
+      "dependencies": [
+        "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T15:35:27Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T150620Z",
+        "basis_pr": 13,
+        "basis_revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+        "basis_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+        "rejected_review_artifact_commit": "83c1b2ebc78a9e034a56a5f88417744a12236974",
+        "rejected_review_terminal_blob": "11bd58979e5079d7c2aae2c4df0f22e8a78ddfab"
+      }
     }
   ],
-  "updated_at": "2026-09-12T15:18:50Z"
+  "updated_at": "2026-09-12T15:35:27Z"
 }
