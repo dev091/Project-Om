@@ -553,6 +553,69 @@ class WaterSourcePackageTests(unittest.TestCase):
             with self.assertRaises(MODULE.WaterSourcePackageError):
                 MODULE.load_target_authority(**self.authority_ids(root))
 
+    def test_cycle57_attack_duplicate_target_authority_member_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.authority_copy(directory)
+            authority = root / self.authority_path
+            payload = authority.read_text(encoding="utf-8")
+            authority.write_text(
+                payload.replace(
+                    "{\n",
+                    '{\n  "authorization_status": "REVOKED",\n',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            self.run_git(root, "add", self.authority_path)
+            self.commit_fixture(root, "duplicate target authority member")
+            with self.assertRaises(MODULE.WaterSourcePackageError):
+                MODULE.load_target_authority(**self.authority_ids(root))
+
+    def test_cycle57_attack_duplicate_predecessor_member_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.authority_copy(directory)
+            review = root / self.review_path
+            payload = review.read_text(encoding="utf-8")
+            review.write_text(
+                payload.replace(
+                    "{\n",
+                    '{\n  "disposition": "ACCEPT",\n',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            self.run_git(root, "add", self.review_path)
+            self.commit_fixture(root, "duplicate predecessor member")
+            checkpoint = self.run_git(root, "rev-parse", "HEAD")
+            review_blob = self.run_git(root, "rev-parse", f"HEAD:{self.review_path}")
+            authority = root / self.authority_path
+            record = json.loads(authority.read_text(encoding="utf-8"))
+            record.update({
+                "operations_checkpoint": checkpoint,
+                "review_result_revision": checkpoint,
+                "review_result_blob": review_blob,
+            })
+            authority.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            self.run_git(root, "add", self.authority_path)
+            self.commit_fixture(root, "reissue for duplicate predecessor")
+            with self.assertRaises(MODULE.WaterSourcePackageError):
+                MODULE.load_target_authority(**self.authority_ids(root))
+
+    def test_cycle57_control_linked_worktree_uses_common_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            linked = Path(directory) / "linked"
+            self.run_git(ROOT, "worktree", "add", "--detach", str(linked), "HEAD")
+            try:
+                summary = MODULE.validate_package(
+                    copy.deepcopy(self.package),
+                    repository_root=linked,
+                    target_authority=self.target_authority,
+                    now=self.now,
+                )
+                self.assertTrue(summary["authenticated"])
+            finally:
+                self.run_git(ROOT, "worktree", "remove", "--force", str(linked))
+
     def test_cycle54_attack_local_include_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy_repository(directory)
