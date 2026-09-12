@@ -17,7 +17,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "c60e3c73caf693f6698973698999481d97a4a042"
+_AUTHORIZED_BASIS_REVISION = "7ed090e40f0c3afd0246f72adfc92556e2c6ba39"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -103,26 +103,103 @@ def _reject_url_rewrites(root: Path) -> None:
 
 
 def _require_regular_repository_file(root: Path, path: str, head: str) -> tuple[str, bytes]:
-    """Bind a working regular file to its authenticated Git mode, blob and bytes."""
+    """Bind one descriptor-read file to the authenticated Git mode, blob and bytes."""
 
-    candidate = root / path
-    try:
-        metadata = candidate.lstat()
-        resolved = candidate.resolve(strict=True)
-        resolved.relative_to(root)
-    except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
-        raise ValueError("repository path is missing, linked, or outside the repository") from exc
-    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
-        raise ValueError("repository path must be a regular non-symlink file")
     record = _git(root, "ls-tree", head, "--", path).decode().rstrip("\n")
     fields = record.split(None, 3)
-    if len(fields) != 4 or fields[0] != "100644" or fields[1] != "blob":
-        raise ValueError("repository path must have authenticated regular-file Git mode 100644")
+    if len(fields) != 4 or fields[0] not in {"100644", "100755"} or fields[1] != "blob":
+        raise ValueError("repository path must have an authenticated regular-file Git mode")
     if fields[3] != path:
         raise ValueError("repository path identity is ambiguous")
+    required_flags = ("O_CLOEXEC", "O_DIRECTORY", "O_NOFOLLOW", "O_NONBLOCK")
+    if any(not hasattr(os, name) for name in required_flags):
+        raise ValueError("descriptor-relative no-follow repository access is unavailable")
+
+    root_text = os.path.abspath(os.fspath(root))
+    root_parts = PurePosixPath(root_text).parts
+    if not root_parts or root_parts[0] != "/":
+        raise ValueError("repository root must have an unambiguous absolute identity")
+    directory_flags = os.O_RDONLY | os.O_CLOEXEC | os.O_DIRECTORY | os.O_NOFOLLOW
+    file_flags = os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK
+
+    def open_root() -> int:
+        descriptor = os.open("/", directory_flags)
+        try:
+            for component in root_parts[1:]:
+                next_descriptor = os.open(component, directory_flags, dir_fd=descriptor)
+                os.close(descriptor)
+                descriptor = next_descriptor
+            return descriptor
+        except BaseException:
+            os.close(descriptor)
+            raise
+
+    def open_relative(root_descriptor: int) -> int:
+        parts = PurePosixPath(path).parts
+        if not parts or any(part in {"", ".", "..", "/"} for part in parts):
+            raise ValueError("repository path identity is ambiguous")
+        descriptor = os.dup(root_descriptor)
+        try:
+            for component in parts[:-1]:
+                next_descriptor = os.open(component, directory_flags, dir_fd=descriptor)
+                os.close(descriptor)
+                descriptor = next_descriptor
+            result = os.open(parts[-1], file_flags, dir_fd=descriptor)
+            os.close(descriptor)
+            return result
+        except BaseException:
+            os.close(descriptor)
+            raise
+
+    root_descriptor = -1
+    file_descriptor = -1
+    confirmation_descriptor = -1
+    try:
+        root_descriptor = open_root()
+        root_metadata = os.fstat(root_descriptor)
+        if not stat.S_ISDIR(root_metadata.st_mode):
+            raise ValueError("repository root must be a real directory")
+        file_descriptor = open_relative(root_descriptor)
+        before = os.fstat(file_descriptor)
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError("repository path must be a regular non-symlink file")
+        expected_executable = fields[0] == "100755"
+        actual_executable = bool(stat.S_IMODE(before.st_mode) & 0o111)
+        if actual_executable != expected_executable:
+            raise ValueError("working file executable bits differ from authenticated Git mode")
+        chunks: list[bytes] = []
+        while True:
+            chunk = os.read(file_descriptor, 65536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+        working = b"".join(chunks)
+        after = os.fstat(file_descriptor)
+        stable = (
+            before.st_dev, before.st_ino, before.st_mode, before.st_size,
+            before.st_mtime_ns, before.st_ctime_ns,
+        ) == (
+            after.st_dev, after.st_ino, after.st_mode, after.st_size,
+            after.st_mtime_ns, after.st_ctime_ns,
+        )
+        if not stable:
+            raise ValueError("repository file changed while it was being authenticated")
+        confirmation_descriptor = open_relative(root_descriptor)
+        confirmed = os.fstat(confirmation_descriptor)
+        if (confirmed.st_dev, confirmed.st_ino) != (before.st_dev, before.st_ino):
+            raise ValueError("repository path changed while it was being authenticated")
+    except (FileNotFoundError, NotADirectoryError, OSError, ValueError) as exc:
+        if isinstance(exc, ValueError):
+            raise
+        raise ValueError("repository path is missing, linked, or ambiguous") from exc
+    finally:
+        for descriptor in (confirmation_descriptor, file_descriptor, root_descriptor):
+            if descriptor >= 0:
+                os.close(descriptor)
+
     blob = fields[2]
     committed = _git(root, "show", f"{head}:{path}")
-    if candidate.read_bytes() != committed:
+    if working != committed:
         raise ValueError("working repository file differs from exact repository HEAD")
     return blob, committed
 
@@ -178,7 +255,10 @@ def _load_json(raw: bytes, name: str) -> dict[str, object]:
 
 
 class EvidencePackageReceipt:
-    """Opaque facts that are re-authenticated at every consequential use."""
+    """Opaque local-consistency facts rechecked at every consequential use.
+
+    Remote PR publication is intentionally outside this loader's trust boundary.
+    """
 
     __slots__ = (
         "repository", "canonical_repository_origin", "repository_root",
@@ -193,7 +273,8 @@ class EvidencePackageReceipt:
         "package_blob", "package_sha256", "source_revision", "code_revision",
         "code_blobs", "claim_ids", "source_ids", "assumption_ids",
         "contradiction_ids", "pna_benchmark_id", "pna_source_binding_ids",
-        "derived_evidence_state", "source_body_limit", "receipt_sha256",
+        "derived_evidence_state", "source_body_limit", "authentication_state",
+        "receipt_sha256",
     )
 
     def __new__(cls, *args: object, **kwargs: object) -> "EvidencePackageReceipt":
@@ -221,7 +302,7 @@ def _load_operations_authority(
     target_root: Path,
     authority_repository_root: str | Path,
 ) -> dict[str, object]:
-    authority_root = Path(authority_repository_root).resolve()
+    authority_root = Path(os.path.abspath(os.fspath(authority_repository_root)))
     authority_head = _git(authority_root, "rev-parse", "HEAD").decode().strip()
     authority_tree = _git(authority_root, "rev-parse", "HEAD^{tree}").decode().strip()
     authority_ref = _git(authority_root, "symbolic-ref", "--quiet", "HEAD").decode().strip()
@@ -297,7 +378,7 @@ def _load_operations_authority(
     if trusted != actual_trusted:
         raise ValueError("operations authority candidate path/blob map mismatch")
     if target_parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("candidate is not a direct remediation child of rejected PR #18")
+        raise ValueError("candidate is not a direct filesystem-hardening child of rejected PR #22")
     return {
         "payload": authority,
         "revision": authority_head,
@@ -319,7 +400,7 @@ def load_evidence_package(
 ) -> EvidencePackageReceipt:
     """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
 
-    root = Path(repository_root).resolve()
+    root = Path(os.path.abspath(os.fspath(repository_root)))
     canonical_origin = _repository_origin(root)
     operations_authority = _load_operations_authority(root, authority_repository_root)
     head = _git(root, "rev-parse", "HEAD").decode().strip()
@@ -338,7 +419,7 @@ def load_evidence_package(
         raise ValueError("manifest must bind the exact current repository revision")
     parent = _git(root, "rev-parse", f"{head}^").decode().strip()
     if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct remediation child of rejected PR #15")
+        raise ValueError("repository HEAD is not a direct filesystem-hardening child of rejected PR #22")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
@@ -438,6 +519,7 @@ def load_evidence_package(
         "pna_source_binding_ids": tuple(pna["source_binding_ids"]),
         "derived_evidence_state": EvidenceState.FRONTIER,
         "source_body_limit": _SOURCE_BODY_LIMIT,
+        "authentication_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
     }
     return _issue(values)
 
@@ -449,6 +531,8 @@ def verify_evidence_receipt(receipt: EvidencePackageReceipt) -> None:
         raise TypeError("evidence receipt must be repository-loader issued")
     if receipt.derived_evidence_state is not EvidenceState.FRONTIER:
         raise ValueError("evidence receipt state was mutated or promoted")
+    if receipt.authentication_state != "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH":
+        raise ValueError("local evidence receipt cannot claim remote authentication")
     if sha256(_canonical(_receipt_payload(receipt))).hexdigest() != receipt.receipt_sha256:
         raise ValueError("evidence receipt integrity mismatch")
     current = load_evidence_package(
