@@ -95,14 +95,14 @@ class WaterSourcePackageTests(unittest.TestCase):
             json.dumps(
                 {
                     "schema_version": "1.0",
-                    "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
+                    "task_id": "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
                     "agent_id": "safety_ethics_governance::skeptic_red_team",
                     "status": "failed",
                     "disposition": "REJECT",
                     "target": {
-                        "pr": 13,
-                        "revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
-                        "tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+                        "pr": 14,
+                        "revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+                        "tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
                     },
                     "test_fixture_only": True,
                 },
@@ -189,7 +189,7 @@ class WaterSourcePackageTests(unittest.TestCase):
         return MODULE.validate_package(
             package or self.package,
             repository_root=root,
-            target_authority=self.target_authority,
+            **self.authority_ids(self.authority_root),
             now=self.now,
         )
 
@@ -198,7 +198,7 @@ class WaterSourcePackageTests(unittest.TestCase):
             MODULE.validate_package(
                 package,
                 repository_root=root,
-                target_authority=self.target_authority,
+                **self.authority_ids(self.authority_root),
                 now=self.now,
             )
 
@@ -609,7 +609,7 @@ class WaterSourcePackageTests(unittest.TestCase):
                 summary = MODULE.validate_package(
                     copy.deepcopy(self.package),
                     repository_root=linked,
-                    target_authority=self.target_authority,
+                    **self.authority_ids(self.authority_root),
                     now=self.now,
                 )
                 self.assertTrue(summary["authenticated"])
@@ -623,13 +623,46 @@ class WaterSourcePackageTests(unittest.TestCase):
             self.assert_rejected(copy.deepcopy(self.package), root=root)
 
     def test_cycle54_attack_missing_external_authority_rejected(self):
-        with self.assertRaises(MODULE.WaterSourcePackageError):
+        with self.assertRaises(TypeError):
             MODULE.validate_package(
                 copy.deepcopy(self.package),
                 repository_root=ROOT,
                 target_authority=None,
                 now=self.now,
             )
+
+    def test_cycle58_attack_loaded_authority_object_cannot_cross_public_boundary(self):
+        with self.assertRaises(TypeError):
+            MODULE.validate_package(
+                copy.deepcopy(self.package),
+                repository_root=ROOT,
+                target_authority=self.target_authority,
+                now=self.now,
+            )
+
+    def test_cycle58_attack_raw_authority_identities_fail_closed(self):
+        attacks = (
+            {"authority_repository_revision": "a" * 40},
+            {"authority_repository_tree": "b" * 40},
+            {"authority_path": "README.md"},
+            {"authority_blob_sha1": "c" * 40},
+            {"authority_bytes_sha256": "d" * 64},
+            {"authority_repository_revision": "not-a-commit"},
+            {"authority_blob_sha1": "not-a-blob"},
+            {"authority_bytes_sha256": "not-a-digest"},
+        )
+        baseline = self.authority_ids(self.authority_root)
+        for index, mutation in enumerate(attacks, start=1):
+            with self.subTest(case=f"C58-A{index:02d}"):
+                identities = dict(baseline)
+                identities.update(mutation)
+                with self.assertRaises(MODULE.WaterSourcePackageError):
+                    MODULE.validate_package(
+                        copy.deepcopy(self.package),
+                        repository_root=ROOT,
+                        **identities,
+                        now=self.now,
+                    )
 
     def test_cycle53_attack_missing_source_revision_object_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
