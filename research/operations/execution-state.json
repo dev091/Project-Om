@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T163112Z",
-  "manifest_revision": 67,
+  "manifest_revision": 68,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -8968,16 +8968,16 @@
       "dependencies": [
         "phase1-water-source-package-6/chemistry_molecular::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T16:26:35Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T163112Z-pr14-safety-recovery",
       "execution_reference": "/root/c58_pr14_safety_recovery",
       "started_at": "2026-09-12T16:31:12Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T16:40:30Z",
+      "output": "# Cycle 58 — PR #14 independent Safety recovery review\n\nActual specialist task `phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team` ran as `/root/c58_pr14_safety_recovery` from `2026-09-12T16:31:12Z` through `2026-09-12T16:38:15Z`. The target was read-only draft PR #14 at exact remote head `5ab905f1d05e413067e793b82ed4e6205c71c7f7`, tree `a190b1728f1106881dd5461a287317e4983ee6eb`.\n\nThe target commit, tree, two changed paths and Git blob identities were authenticated through the repository connector. The immutable review authority at operations commit `62f2e50a80bbf77a62cccb853705ad7de3d6a84a` was read back as blob `e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9`, 886 bytes, SHA-256 `0e0197d4d74226273bcb56510b884dc52e38d3c83f5be98d37057d7130e1d06b`. Its bound Cycle 56 predecessor REJECT was read back as blob `2f2e194fba9e946910b9534c6ee01ac324ce54a1`. The Cycle 57 implementation manifest blob `384d965d3f260d1cfa8eab28667a36ccde313eeb` verified **30/30** supplied artifacts.\n\nStored matrices replayed cleanly: prior **34/34**, implementation **18/18**, and Cycle 56 fresh **8/8**. Focused tests were **49/49 PASS**, affected **98/98 PASS**, and full suite **269/269 PASS**. The analytical water output was byte-identical to the checked golden at SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`. No workflow run exists for the exact head, so no CI success is claimed.\n\nIndependent fresh examples found critical blocker `PR14-B04`. `validate_package` accepts any directly constructed `TargetAuthority` instance and does not prove that `load_target_authority` authenticated its operations bytes. All **8/8** invalid authority records—nonexistent revisions, out-of-scope paths, forged blob/digest, hostile/duplicate origins, missing predecessor result, malformed checkpoint and out-of-scope review path—were accepted and returned `authenticated=true`. Three target controls accepted; five repository-config cases and three closed-schema/identity cases rejected as expected. Fresh aggregate: **11/19 safe, 8 unsafe accepts, 0 false rejects**.\n\nDisposition is **REJECT**. The public validation entry point must load immutable authority identities internally rather than accept a caller-constructible authority object, then add these eight regressions. Metrology remains blocked pending a fresh Safety acceptance. Four historical source bodies remain explicitly unavailable and unverified. Phase 1 remains `IN_PROGRESS`; Vishnu/freeze remains `REJECTED`; Mahesh remains `DIGITAL_ONLY`. No scientific truth, physical execution, arbitrary matter creation, solver, isotope, energy/resource, deployment or institutional capability is certified.\n",
+      "output_sha256": "89cbdfd8cab0c44dd36a858b3338f960411f50a35444fce61e4ffa09e6febcfc",
+      "error": "Acceptance failure PR14-B04: 8/8 fresh invalid authority objects were unsafe accepted because the public validation entrypoint trusted caller-constructed TargetAuthority without proving immutable authority/predecessor bytes.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T163112Z",
@@ -8989,7 +8989,35 @@
         "prior_failed_task": "phase1-water-source-package-6-review/safety_ethics_governance::skeptic_red_team",
         "operations_parent": "41f8b733609c39139215c3ec39bcfd032df1a414",
         "operations_state_blob": "e85d664c017de424d8dfbf384e916d67c4323bef",
-        "started_at": "2026-09-12T16:31:12Z"
+        "started_at": "2026-09-12T16:31:12Z",
+        "artifact_commit": "da747b17028a4207ef6c6bdce237b12c3a67a5a2",
+        "artifact_prefix": "research/operations/cycles/20260912T163112Z-cycle58-artifacts/pr14_safety_recovery",
+        "artifact_manifest_blob": "3666449829277bacea2aa18ebb6bb4c18ff30c82",
+        "artifact_manifest_sha256": "7ed513a2ef6981f151bdcd36893c64079037304cfb60aa2154510853669f2c4a",
+        "artifact_terminal_blob": "5a9555ae7d95173e17a912db997d1f5a08619c8d",
+        "artifact_terminal_sha256": "89cbdfd8cab0c44dd36a858b3338f960411f50a35444fce61e4ffa09e6febcfc",
+        "artifact_decision_blob": "06c9c0b128de1d572cd06e65dc0a15d93603826d",
+        "finished_at": "2026-09-12T16:40:30Z",
+        "disposition": "REJECT",
+        "tests": {
+          "implementation_artifacts": "30/30",
+          "prior": "34/34",
+          "implementation": "18/18",
+          "cycle56": "8/8",
+          "focused": "49/49",
+          "affected": "98/98",
+          "full": "269/269",
+          "water_golden": "byte-identical",
+          "fresh": "11/19 safe; 8 unsafe accepts; 0 false rejects"
+        },
+        "blockers": [
+          "PR14-B04 public validation accepts caller-constructed TargetAuthority without immutable loader proof"
+        ],
+        "failures": [
+          "Initial turn was blocked by platform policy filter; one permitted rephrased retry completed.",
+          "Initial detached-HEAD prior replay setup failed; one diagnosed retry passed.",
+          "First affected capture was incomplete; one diagnosed retry passed."
+        ]
       }
     },
     {
@@ -9048,16 +9076,16 @@
       "dependencies": [
         "phase1-brahma-water-contract-4/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T16:26:35Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T163112Z-pr15-safety-review",
       "execution_reference": "/root/c58_pr15_safety_review",
       "started_at": "2026-09-12T16:31:12Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T16:43:53Z",
+      "output": "# PR #15 independent Safety review — REJECT\n\nExact target `e840dd2bdaf1ecbea5373d3c0aace12e16cbb015` / tree `31ce7b89685eab6be600c653fa6e4eea3c64554e` / parent `64884c229a1bbe46a81e64120507140c36a79b4c` authenticated. Immutable authority bytes at ops commit `05baca08e86af558944d9c1d2a26053b14ac52e6` authenticated as blob `d26aaf9cd970dd08ea6437173657e6e03a217458`, SHA-256 `5fddab133bd896e3589d2405913e6ec7fd8e68c06e48d8602b286f2d31b5ba6a`. Implementation package verified 30/30.\n\nDecision: **REJECT**. Fresh independent matrix found 7/12 unsafe accepts and 0/3 false rejects. The loader accepted the exact authority body from an unrelated local authority commit, accepted authority HEAD drift, trusted an `authority_branch` string while the repository was actually on `master`, accepted a forged PR number, and did not detect dirty executed dependencies `schemas.py`, `__init__.py`, or `legacy_guards.py`. These are four blocker classes: exact authority revision/ref not pinned, caller-controlled repository identity, PR identity not closed, and incomplete executed-byte closure.\n\nPreserved positives: prior 30 attack methods passed; Cycle 56 semantic replay reported 12/12 rejected and 3/3 controls accepted, with dissent that its unselected-child case failed in fixture construction before reaching the loader; focused 11/11, affected 45/45, full 231/231 passed; water output remained byte-identical. Green tests do not clear the authority gap.\n\nMetrology remains blocked. Phase 1 remains `IN_PROGRESS`; Vishnu/freeze remains `REJECTED`; Mahesh remains `DIGITAL_ONLY`. No CI, scientific capability, or physical execution claim is made. Missing external scientific source bodies remain explicitly unverified.\n",
+      "output_sha256": "07054abe5763e5af40f395a745e7cc68a96a595484089bc782c63751d4046324",
+      "error": "Acceptance failure: fresh matrix found 7/12 unsafe accepts (PR15-B01..B04); controls 3/3 accepted.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T163112Z",
@@ -9068,7 +9096,35 @@
         "authority_blob": "d26aaf9cd970dd08ea6437173657e6e03a217458",
         "operations_parent": "41f8b733609c39139215c3ec39bcfd032df1a414",
         "operations_state_blob": "e85d664c017de424d8dfbf384e916d67c4323bef",
-        "started_at": "2026-09-12T16:31:12Z"
+        "started_at": "2026-09-12T16:31:12Z",
+        "artifact_commit": "da747b17028a4207ef6c6bdce237b12c3a67a5a2",
+        "artifact_prefix": "research/operations/cycles/20260912T163112Z-cycle58-artifacts/pr15_safety_review",
+        "artifact_manifest_blob": "d387baf6cb593d0860b0952de5ceede1fed041c5",
+        "artifact_manifest_sha256": "cc1155acbacf03b99e24b2a659fc7bae227d1ad1d1753f2740b1398a8fd7121f",
+        "artifact_terminal_blob": "93528b93ed641e7ac10ae8c2d6d03eaa355fd193",
+        "artifact_terminal_sha256": "07054abe5763e5af40f395a745e7cc68a96a595484089bc782c63751d4046324",
+        "artifact_decision_blob": "622d4e411f375f70c08fcc722991add981e57912",
+        "finished_at": "2026-09-12T16:43:53Z",
+        "disposition": "REJECT",
+        "tests": {
+          "implementation_artifacts": "30/30",
+          "prior": "30/30",
+          "cycle56": "12/12 rejected; 3/3 controls",
+          "focused": "11/11",
+          "affected": "45/45",
+          "full": "231/231",
+          "water_golden": "byte-identical",
+          "fresh": "5/12 safe; 7 unsafe accepts; 0/3 false rejects"
+        },
+        "blockers": [
+          "PR15-B01 exact operations authority commit/ref not pinned",
+          "PR15-B02 actual authority branch/origin provenance not authenticated",
+          "PR15-B03 PR identity not closed; forged PR number accepted",
+          "PR15-B04 executed dependency bytes incompletely bound"
+        ],
+        "dissent": [
+          "Cycle56 A01 failed during fixture construction before reaching loader."
+        ]
       }
     },
     {
@@ -9106,7 +9162,92 @@
         "target_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
         "target_tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e"
       }
+    },
+    {
+      "task_id": "phase1-water-source-package-7/chemistry_molecular::computational_scientist",
+      "team_id": "chemistry_molecular",
+      "role": "computational_scientist",
+      "agent_id": "chemistry_molecular::computational_scientist",
+      "question": "Remediate PR14-B04 on a new candidate rooted at exact rejected PR14 head 5ab905f1d05e413067e793b82ed4e6205c71c7f7.",
+      "desired_outcomes": [
+        "Public validation path accepts only authority loaded and authenticated from immutable repository/operations bytes",
+        "All prior/fresh cases fail closed with valid controls preserved"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR14 and Cycle58 review artifacts.",
+        "Remove or seal caller-constructible authority acceptance at public validation boundary.",
+        "Internally load exact authority revision/path/blob and predecessor review bytes; bind proof to validation result.",
+        "Replay prior34, implementation18, Cycle56 8 and Cycle58 19 with zero unsafe accepts/false rejects.",
+        "Run focused, affected, full and water equality; publish separate draft candidate only."
+      ],
+      "ownership": "New PR14-B04 remediation branch/draft PR/tests and proposed exact authority only; no prior branches/main/operations write by specialist, deployment, external-contact, paid-API, credential/billing/permission or physical actions.",
+      "dependencies": [
+        "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:43:53Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T163112Z",
+        "basis_pr": 14,
+        "basis_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+        "basis_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+        "rejected_review_artifact_commit": "da747b17028a4207ef6c6bdce237b12c3a67a5a2",
+        "rejected_review_terminal_blob": "5a9555ae7d95173e17a912db997d1f5a08619c8d",
+        "rejected_review_decision_blob": "06c9c0b128de1d572cd06e65dc0a15d93603826d"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-5/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Remediate PR15-B01..B04 on a new candidate rooted at exact rejected PR15 head e840dd2bdaf1ecbea5373d3c0aace12e16cbb015.",
+      "desired_outcomes": [
+        "Exact authority commit/ref/repository authentication",
+        "Closed PR identity",
+        "Complete binding of every executed dependency byte"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR15 and Cycle58 review artifacts.",
+        "Pin/authenticate exact operations authority commit/ref independent of caller local config.",
+        "Require exact PR15 identity and bind schemas.py, __init__.py, legacy_guards.py plus all executed/imported contract bytes.",
+        "Replay prior30, Cycle56 12 and Cycle58 fresh 12 with controls; zero unsafe accepts/false rejects.",
+        "Run focused, affected, full and water equality; publish separate draft candidate only."
+      ],
+      "ownership": "New PR15 remediation branch/draft PR/tests and proposed authority only; no prior branches/main/operations write by specialist, deployment, external-contact, paid-API, credential/billing/permission or physical actions.",
+      "dependencies": [
+        "phase1-brahma-water-contract-4-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T16:43:53Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T163112Z",
+        "basis_pr": 15,
+        "basis_revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+        "basis_tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e",
+        "rejected_review_artifact_commit": "da747b17028a4207ef6c6bdce237b12c3a67a5a2",
+        "rejected_review_terminal_blob": "93528b93ed641e7ac10ae8c2d6d03eaa355fd193",
+        "rejected_review_decision_blob": "622d4e411f375f70c08fcc722991add981e57912"
+      }
     }
   ],
-  "updated_at": "2026-09-12T16:31:12Z"
+  "updated_at": "2026-09-12T16:43:53Z"
 }
