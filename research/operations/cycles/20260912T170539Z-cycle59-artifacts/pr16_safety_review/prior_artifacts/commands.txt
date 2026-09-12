@@ -1,0 +1,12 @@
+sha256sum -c SHA256SUMS
+PYTHONDONTWRITEBYTECODE=1 python fresh_conformance.py
+jq -r '.rows[].case | "tests.test_water_source_package.WaterSourcePackageTests." + .' ../fixtures/prior-34-conformance-matrix.json | xargs env PYTHONDONTWRITEBYTECODE=1 python -m unittest -v
+PYTHONDONTWRITEBYTECODE=1 python ../replay_implementation_18.py
+PYTHONDONTWRITEBYTECODE=1 python ../replay_cycle56_fresh.py
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference
+jq -S -c . logs/water-runtime.json
+jq -S -c . research/cycles/2026-09-10-water-reference-output.json
+cmp logs/water-runtime-canonical.json logs/water-golden-canonical.json
