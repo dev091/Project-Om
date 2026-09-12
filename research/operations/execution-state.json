@@ -5954,15 +5954,64 @@
       ],
       "ownership": "Read-only reproducibility artifacts; no source/test edit, merge, deployment, main/other PR write, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T05:07:26.550Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T060617Z-pr1-semantics-metrology",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c46_pr1_metrology",
       "started_at": "2026-09-12T06:17:44.541Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
+      "finished_at": "2026-09-12T06:25:46.778Z",
+      "output": "# Cycle 46 — PR #1 manifest-v2 Metrology reproducibility review\n\n## Result\n\n`completed` for the bounded independent read-only reproducibility task against\nimmutable PR #1 revision `934fc0194b014b65588191f61ec698ffe1d864d0`\n(tree `43e679a004c91db861c7072438c6e3d86ceee677`). The implementation and\nSafety conformance results reproduce on the authenticated tree.\n\nReview disposition: **REPRODUCIBLE_WITH_BOUNDED_METADATA_DISSENT**. This is\nsoftware/schema reproducibility evidence only. It is not a scientific,\nsecurity, physical-execution, Vishnu, Mahesh, or final-freeze certification.\n\n## Authentication\n\n- The remote commit resolves to the expected tree, and **75/75 tracked Git\n  blobs** in the execution snapshot matched the remote recursive tree; zero\n  missing and zero mismatches.\n- All **3/3 Cycle 45 implementation artifacts** and **4/4 Cycle 46 Safety\n  artifacts** matched the immutable operations-branch Git blobs and recorded\n  SHA-256 digests.\n- Implementation evidence revision:\n  `69a45ff081e6d5ebecce1c2e0e70238c7473f670`.\n- Safety evidence revision:\n  `e37f5e8cfd198494a9026f40ffd20d73eb133b65`.\n\n## Independent double replay\n\nEach deterministic receipt was executed twice from the authenticated tree;\nboth exit codes were zero, and the two raw JSON outputs were byte-identical:\n\n- Stored Cycle 40 matrix: **55/55 expected**; 52 rejects, 3 bounded accepts,\n  zero unsafe acceptances/false rejections. Receipt SHA-256 both times:\n  `70faa3deb89196acffa48dec1b62473a30b23e6cb57a1fed5433c07357e33938`.\n- Cycle 45 semantics matrix: **23/23 expected**; 19 rejects, 4 bounded\n  accepts, zero unsafe acceptances/false rejections. Receipt SHA-256 both\n  times: `233155e13d4412fb02a0fd6f55c0069f4ddf54bae4fbfb7a22d44645ff871276`.\n- Cycle 46 Safety matrix: **24/24 expected**; 20 required rejects, 4 bounded\n  or informational accepts, zero unsafe acceptances/false rejections. Receipt\n  SHA-256 both times:\n  `2f5c17937d8071405f566451ee787bd159f00395100b10e39a79860172aed5fc`.\n\nCombined behavior evidence is **102/102 expected**, with 91 rejects and 11\nbounded/informational accepts. No command process or CI runner is counted as an\nindependent agent.\n\n## Direct-head verification\n\n- `python -m unittest tests.test_pna_contract -v`: **17/17 PASS**.\n- `python -m unittest tests.test_water_reference -v`: **13/13 PASS**.\n- `python -m unittest discover -s tests -p 'test_*.py' -v`: **99/99 PASS**.\n- Safe-water checked golden JSON exactly equals the invariant evaluator result;\n  golden SHA-256 is\n  `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`.\n- Associated GitHub Actions run `34674722081`, job `103502402299`, completed\n  successfully with **99/99 PASS**. The workflow metadata is pinned to feature\n  head `934fc019...`, but checkout used GitHub-generated merge commit\n  `349c268c3e0cea6efe084d4d75d6322737a1b4cd`. That merge commit has the same\n  tree `43e679a...` and parents main `9a6265a...` plus the feature head. CI is\n  therefore same-tree integration evidence, not a claim that the runner\n  checked out the feature commit object directly.\n\n## Semantics, boundaries, and dissent\n\n- `CLM:PNA:C46:MREPRO:001` — exact repository source/run revision, path,\n  identity, digest and bytes reproduced; changed or missing source bytes and\n  altered manifest/source/artifact identities fail closed. Grade: directly\n  executed software evidence for this exact tree.\n- `CLM:PNA:C46:MREPRO:002` — legacy `code_revision`, unbound\n  `source_review_revision`, caller flags and caller evidence promotion do not\n  yield authenticated provenance. Grade: directly executed schema behavior.\n- `CON:PNA:C46:MREPRO:001` — authenticated repository evidence-bundle bytes\n  do not authenticate unavailable external response bodies. External source\n  bodies remain `EXPLICITLY_UNAVAILABLE_UNVERIFIED`.\n- `DIS:PNA:C46:MREPRO:001` — Safety's bounded metadata dissent independently\n  persists: auxiliary `authority` fields for the operations artifact and\n  failed candidate are format-checked but not relationally bound by the\n  decoder. The compiled manifest digest prevents current-byte mutation and the\n  auxiliary fields do not issue provenance, but they should be relationally\n  bound or explicitly moved/labeled informational before final freeze.\n- `ASM:PNA:C46:MREPRO:001` — the 75/75 recursive tree comparison is the local\n  execution identity boundary; untracked reviewer artifacts are separately\n  authenticated as operations evidence.\n- `ASM:PNA:C46:MREPRO:002` — the water evaluator and matrices are analytical\n  software outputs, not measured physical production data.\n\nScientific boundaries remain conservative: isotope/sample identity\n`UNRESOLVED`; nuclide balance `NOT_EVALUATED`; minimum electricity and\nupstream energy `null`; equipment, yield, purity, kinetics and emissions\nunknown; `physical_execution=false`; Mahesh `DIGITAL_ONLY`.\n\n## Falsifiers and gates\n\n- `FAL:PNA:C46:MREPRO:001`: invalidate if the target commit/tree, any of its\n  75 tracked blobs, or any of the seven predecessor artifact blobs differs.\n- `FAL:PNA:C46:MREPRO:002`: invalidate if either replay ceases to be\n  byte-identical, any of 102 expectations regresses, or an unsafe acceptance or\n  false rejection appears.\n- `FAL:PNA:C46:MREPRO:003`: invalidate if changed/missing source-body evidence,\n  a legacy/unbound review field, caller authentication flag, or caller-requested\n  promotion can produce repository-authenticated provenance.\n- `FAL:PNA:C46:MREPRO:004`: metadata dissent becomes blocking for even this\n  bounded review if any auxiliary authority mutation changes a provenance\n  receipt or is represented as executing-code authentication.\n- `FAL:PNA:C46:MREPRO:005`: invalidate if the exact safe-water golden or direct\n  99-test suite regresses.\n\nScoped reproducibility gate: `PASS_WITH_BOUNDED_METADATA_DISSENT`. Vishnu and\nfinal contract freeze remain `REJECT`; Phase 1 remains `IN_PROGRESS` until all\nexplicit gates pass. Mahesh remains `DIGITAL_ONLY`.\n\n## Lifecycle\n\n- Task: `phase1-contract-semantics-review-1/metrology_verification::reproducibility_reviewer`\n- Run: `20260912T060617Z-pr1-semantics-metrology`\n- Runtime: `/root/c46_pr1_metrology`\n- Started: `2026-09-12T06:17:44.541Z`\n- Finished: `2026-09-12T06:25:46.778Z`\n- Operations parent: `e37f5e8cfd198494a9026f40ffd20d73eb133b65`\n- Parent state blob: `266dd4f5d39fd507ac1f19af77ae5ca2a8494187`\n- Start receipt blob: `fae08782deba4a98b55db059dc8bd6ce629f7786`\n\nNo repository source, tests, branch, PR, operations state, deployment,\npermission, credential, billing setting, external party, or physical system was\nmodified by this specialist.\n",
+      "output_sha256": "b66bdd26ca36f14075cccf86eabb8394bec0d5e880c152a79227a6e01a507b76",
+      "provenance": {
+        "cycle_id": "20260912T060617Z",
+        "run_id": "20260912T060617Z-pr1-semantics-metrology",
+        "started_at": "2026-09-12T06:17:44.541Z",
+        "finished_at": "2026-09-12T06:25:46.778Z",
+        "execution_reference": "/root/c46_pr1_metrology",
+        "operations_start_commit": "e37f5e8cfd198494a9026f40ffd20d73eb133b65",
+        "operations_start_state_blob": "266dd4f5d39fd507ac1f19af77ae5ca2a8494187",
+        "start_receipt_blob": "fae08782deba4a98b55db059dc8bd6ce629f7786",
+        "source_review_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "code_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "artifact_commit": "8ebf55e2e0930b821cba909854d4154198822c82",
+        "artifact_blobs": {
+          "terminal-report.md": "334e44dc188de13e863c1115e26dc2671b197ad6",
+          "run-manifest.json": "d2d1b99d01d2f10109e886e649fd4ec41669ce68",
+          "replay-receipt.json": "5bc9e1f63dd92ea5236378b93f3cc00433755510",
+          "metrology_double_replay.py": "314f87b98fddb1338be72d6494155e7f1c1fd4bb",
+          "expected-tree.tsv": "f606f7e3cf184b96073f463ca3eff8cfebc9b52a"
+        },
+        "artifact_sha256": {
+          "terminal-report.md": "b66bdd26ca36f14075cccf86eabb8394bec0d5e880c152a79227a6e01a507b76",
+          "run-manifest.json": "1eb4d30921cc194f349cb221cc774ffad13e1d1c815ca63800dacf2be780b372",
+          "replay-receipt.json": "167b9bff0f5a57f2f22f4349b65fd2d67433098ef51bf3eb3bc1c0a2cc2e474b",
+          "metrology_double_replay.py": "09e29de61df8589810c3237b7b3935030be7443485cc79790d9585442854b186",
+          "expected-tree.tsv": "0a95835c9febdf9812ca294bb0bd166207bab47ec76d5a84c59008a0383cc8d0"
+        },
+        "exact_head_ci_run_id": "34674722081",
+        "exact_head_ci_job_id": "103502402299",
+        "results": {
+          "exact_head_blobs": "75/75",
+          "predecessor_artifacts": "7/7",
+          "cycle40_replay_twice": "55/55 byte-identical",
+          "cycle45_replay_twice": "23/23 byte-identical",
+          "cycle46_safety_replay_twice": "24/24 byte-identical",
+          "combined": "102/102",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "pna_tests": "17/17",
+          "water_tests": "13/13",
+          "full_tests": "99/99",
+          "water_golden": "exact",
+          "decision": "REPRODUCIBLE_WITH_BOUNDED_METADATA_DISSENT"
+        },
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/8ebf55e2e0930b821cba909854d4154198822c82/research/operations/cycles/20260912T060617Z-cycle46-artifacts/pr1_metrology/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/934fc0194b014b65588191f61ec698ffe1d864d0",
+          "https://github.com/dev091/Project-Om/actions/runs/34674722081"
+        ]
+      },
       "error": null,
       "historical_failed_dependencies": [
         "phase1-contract-semantics-review-1/safety_ethics_governance::skeptic_red_team"
@@ -6170,6 +6219,6 @@
       "recovery_for": "phase1-workbench-remediation-review-1/ai_for_science::skeptic_red_team"
     }
   ],
-  "updated_at": "2026-09-12T06:17:44.541Z",
-  "manifest_revision": 17
+  "updated_at": "2026-09-12T06:28:22.804Z",
+  "manifest_revision": 18
 }
