@@ -6301,15 +6301,51 @@
       ],
       "ownership": "Source/tests only on PR #2 branch feat/measured-self-improvement-20260911; no PR #1/PR #3/main/operations writes, merge, deployment, external contact, paid API, credentials/billing/permissions or physical action.",
       "queued_at": "2026-09-12T07:14:00.001Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T070452Z-pr2-remediation-2",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c47_pr2_remediation2",
       "started_at": "2026-09-12T07:18:23.525Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
+      "finished_at": "2026-09-12T07:31:30.000Z",
+      "output": "# PR #2 authority-bound workbench remediation 2\n\n## Lifecycle and ownership\n\n- Cycle: `20260912T070452Z`\n- Task: `phase1-workbench-remediation-2/ai_for_science::computational_scientist`\n- Runtime identity: `/root/c47_pr2_remediation2`\n- Started: `2026-09-12T07:20:17.092Z`\n- Finished: `2026-09-12T07:31:30Z`\n- Immutable base: PR #2 `a6c9e07e0612852c67dfa97e5f89821c19ef9e69`\n- Main comparator: `9a6265a503dcaf2e56298927355859e9e8aa6b9c`\n- Operations input: `901ff9513ecef947c04d6d5c6a06fedadad37626`\n- Ownership: PR #2 source/tests only. PR #1, PR #3, PR #4, main and operations were not modified.\n\n## Prior failure reproduction\n\nThe exact-base Cycle 47 independent conformance receipt was authenticated and read\nbefore editing (`conformance-results.json` SHA-256\n`702cea2e62370db76203795bf76f8e2d10a5ee8d06fb201c67053244dff9f6bf`).\nIt reproduces the three blockers on `a6c9e07…`: caller-populated Candidate fields\nset `source_revision_authenticated=true`; checkpoint omission survives a\nself-consistent report rewrite; and an unlisted `python -c` task executes and\nverifies. The preserved receipt reports the overall new-variant result as 4/7.\n\n## Implemented recovery\n\n1. Candidate authentication now requires a process-local opaque proof minted by a\n   verified `RepositoryAuthority`. The proof binds authority, revision, source,\n   callable object, version, config and dependency identity. Public metadata and a\n   copied proof on a changed candidate both fail authentication.\n2. Verification derives the exact required artifact set from executed task rows and\n   requires set equality. Removing `checkpoint.json`, even with a recomputed unkeyed\n   report digest and rewritten `report.json`, fails.\n3. Every WorkTask must directly execute an authority-listed repository `.py` entry\n   point matching its declared `source_path`. Inline `-c`, module `-m`, unlisted,\n   escaping and mismatched entry points fail before the output directory is created.\n   Receipts carry the bound Git blob and SHA-256. The example uses the new reviewed\n   `examples/verified_task.py` entry point.\n\nThe public Euler/Heun fixture remains `development_candidate_only`. Validation\nhistory, append-only expected-head checks, per-case regression veto, baseline\nretention, time/output bounds, dependency blocking and failed-candidate retention\nwere not weakened. The command workbench remains trusted-code process control, not\na security sandbox or language-model backend.\n\n## Published candidate\n\n- Source commit: `2f22b6632f6fce64488b26790f9e9c1197dae50d`\n- Direct-script repair commit: `9bfe27edfd6d47d7098829dc5e57680ad540e010`\n- Exact PR #2 head: `620f0ae85f300702da2717efdfebe6fcfb7713f4`\n- Exact tree: `d82a495151da692f7f8b10ed0fac267bb60cf3f1`\n- Authority manifest: v2, Git blob `d04b63ff4eaf6bebea95c160ea845cb07f460d9f`, 13 authenticated files\n- Update: non-forced fast-forward; PR remains draft and unmerged.\n\nChanged paths: `examples/run_workbench.py`, `examples/self_improvement_cycle.py`,\n`examples/verified_task.py`, `research/operations/WORKBENCH.md`,\n`research/operations/evaluation-authority.json`, both workbench/self-improvement\nskills, three council modules and three regression test modules.\n\n## Execution evidence\n\n- Blocker regressions and affected modules: **84/84 PASS**.\n- Full local authority-matching source tree: **130/130 PASS**.\n- Original 14-case control set remains passing as a named subset of the affected run.\n- First bounded CLI attempt is retained as failed: compile succeeded; test/example\n  tasks failed because direct script execution lacked repository module resolution.\n  Failed report SHA-256: `2eab59190f5fc9ef5b36f29545229914d40920753043d88ac3faf4a0b9d61421`.\n- Corrected bounded CLI: **3/3 succeeded**, log/artifact verification true; report\n  SHA-256 `95540740424e7a2fe4d6a0dc2e9c11f1c81c8fb444a10cd145bcfddfe2ff5191`.\n- Exact-head GitHub Actions: run `34680842768`, job `103519078983`, success;\n  **130/130 PASS** on generated merge `4f4c1c82…`, explicitly pinning PR head\n  `620f0ae…` into unchanged main `9a6265a…`. This is CI software evidence, not a\n  merge or scientific capability certification.\n\n## Claims, dissent, unknowns and falsifiers\n\n- `CLM-WB-C47-001` (measured software output, grade A): all three preserved blocker\n  regression paths now fail closed on the candidate tree.\n- `CLM-WB-C47-002` (measured software output, grade A): exact-head CI passes 130\n  repository tests. This supports bounded software integration only.\n- `CON-WB-C47-004`: Python module privacy is a process-local integrity boundary,\n  not protection from malicious code running in the same interpreter. Only\n  inspected trusted code is in scope.\n- Unknown: no blinded/protected scientific workload or external evaluator exists;\n  no scientific nomination or production promotion is justified.\n- Unknown: commits are repository-object authenticated but not externally signed.\n- Falsifiers: any caller-only Candidate reports authenticated; any incomplete\n  required artifact set verifies; any inline/unlisted/mismatched command executes;\n  a prior control regresses; exact-head CI fails; or the PR head moves before review.\n\n## Gates and next dependency\n\nImplementation acceptance: **PASS as a reviewable candidate**. Independent skeptic\nreview and Metrology replay have not run against this head and remain required.\nVishnu/freeze remains rejected; Mahesh remains digital-only; Phase 1 remains\n`IN_PROGRESS`. PR #3 must not be refreshed until these reviews pass.\n",
+      "output_sha256": "2721d9af2345fbf0ca70b836c18c9a33e232efd8df08867b2e12619a9a44c5cc",
+      "provenance": {
+        "cycle_id": "20260912T070452Z",
+        "run_id": "20260912T070452Z-pr2-remediation-2",
+        "started_at": "2026-09-12T07:18:23.525Z",
+        "specialist_reported_started_at": "2026-09-12T07:20:17.092Z",
+        "finished_at": "2026-09-12T07:31:30.000Z",
+        "execution_reference": "/root/c47_pr2_remediation2",
+        "operations_start_commit": "facc19e0e5cf89101e5967d82afe5d96b4b2a701",
+        "operations_start_state_blob": "e73c9b7813ac46fc69e5062333460eeb21d315ad",
+        "start_receipt_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "source_review_revision": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+        "code_revision": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+        "code_tree": "d82a495151da692f7f8b10ed0fac267bb60cf3f1",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "artifact_commit": "48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba",
+        "artifact_terminal_blob": "0e321175b5da194782c797328eb2ac1c1fbdeefc",
+        "artifact_manifest_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "exact_head_ci_run_id": "34680842768",
+        "exact_head_ci_job_id": "103519078983",
+        "results": {
+          "closed_blockers": [
+            "CON-WB-C47-001",
+            "CON-WB-C47-002",
+            "CON-WB-C47-003"
+          ],
+          "affected_tests": "84/84",
+          "full_tests": "130/130",
+          "first_cli": "failed_preserved",
+          "corrected_cli": "3/3 verified",
+          "decision": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW"
+        },
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba/research/operations/cycles/20260912T070452Z-cycle47-artifacts/pr2_remediation2/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/620f0ae85f300702da2717efdfebe6fcfb7713f4",
+          "https://github.com/dev091/Project-Om/actions/runs/34680842768"
+        ]
+      },
       "error": null
     },
     {
@@ -6317,15 +6353,16 @@
       "agent_id": "ai_for_science::skeptic_red_team",
       "team_id": "ai_for_science",
       "role": "skeptic_red_team",
-      "question": "Independently verify the exact published PR #2 remediation-2 head against CON-WB-C47-001 through 003 and all earlier conformance controls.",
+      "question": "Independently verify PR #2 exact remediation-2 head 620f0ae85f300702da2717efdfebe6fcfb7713f4 against CON-WB-C47-001 through 003 and all earlier conformance controls.",
       "desired_outcomes": [
         "Independent exact-head conformance disposition after remediation-2",
         "Evidence package suitable for downstream Metrology replay"
       ],
       "acceptance_criteria": [
-        "Start only after remediation-2 implementation is published and durable.",
-        "Authenticate exact head and implementation artifacts; reproduce all prior and new controls with zero unsafe accepts/false rejects.",
-        "Require affected/full tests, exact-head CI, public-fixture development-only boundary and no source modifications."
+        "Authenticate exact head 620f0ae85f300702da2717efdfebe6fcfb7713f4 and Cycle 47 implementation artifacts before executing inspected trusted tests.",
+        "Reproduce the three Cycle 47 blockers plus all prior 14 controls; add narrow benign variants for minted candidate proof, checkpoint manifest inclusion and authority-bound Python entry points.",
+        "Require zero unsafe accepts/false rejects, affected/full tests and associated exact-head CI while preserving failed CLI evidence and public-fixture development-only status.",
+        "Do not modify source, merge, promote scientific capability or claim security certification."
       ],
       "dependencies": [
         "phase1-workbench-remediation-2/ai_for_science::computational_scientist"
@@ -6344,6 +6381,6 @@
       "error": null
     }
   ],
-  "updated_at": "2026-09-12T07:18:23.525Z",
-  "manifest_revision": 21
+  "updated_at": "2026-09-12T07:34:08.240Z",
+  "manifest_revision": 22
 }
