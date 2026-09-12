@@ -95,14 +95,14 @@ class WaterSourcePackageTests(unittest.TestCase):
             json.dumps(
                 {
                     "schema_version": "1.0",
-                    "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
+                    "task_id": "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
                     "agent_id": "safety_ethics_governance::skeptic_red_team",
                     "status": "failed",
                     "disposition": "REJECT",
                     "target": {
-                        "pr": 13,
-                        "revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
-                        "tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+                        "pr": 14,
+                        "revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+                        "tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
                     },
                     "test_fixture_only": True,
                 },
