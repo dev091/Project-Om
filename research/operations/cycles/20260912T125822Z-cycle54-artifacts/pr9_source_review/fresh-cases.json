@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "case_id": "F01_TARGET_REF_AND_HEAD_SAME_TREE_MOVE",
+      "detail": {
+        "target_revision": "5ad6273b567f7aea574e606263a306b1ecbe2ced",
+        "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+      },
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "F02_TARGET_REF_AND_HEAD_CHANGED_TREE_MOVE",
+      "detail": {
+        "target_revision": "3fda10a872409c3dca665684a5251959e4339557",
+        "target_tree": "2a1870d2f9da8aa2b283051759317d54a0187738"
+      },
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "F03_LOCAL_INSTEADOF_ORIGIN_SPOOF",
+      "detail": {
+        "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
+        "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+      },
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "pass": false
+    },
+    {
+      "case_id": "F04_HEAD_ONLY_MOVE",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "checked-out HEAD is not the authenticated target revision"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "F05_TARGET_REF_ONLY_MOVE",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "checked-out HEAD is not the authenticated target revision"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "F06_AMBIGUOUS_MULTIPLE_ORIGINS",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "canonical origin is missing or ambiguous"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "F07_SUBDIRECTORY_NOT_TOP_LEVEL",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "missing repository trust authority"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "F08_WORKTREE_AUTHORITY_TAMPER",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "trust authority bytes changed"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "F09_WORKTREE_BODY_TAMPER",
+      "detail": {
+        "exception": "WaterSourcePackageError",
+        "message": "changed response byte count"
+      },
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true
+    },
+    {
+      "case_id": "C01_EXACT_HTTPS_ORIGIN",
+      "detail": {
+        "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
+        "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+      },
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    },
+    {
+      "case_id": "C02_ALLOWED_SSH_ORIGIN",
+      "detail": {
+        "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
+        "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+      },
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    },
+    {
+      "case_id": "C03_HOSTILE_PROCESS_GIT_ENV_IGNORED",
+      "detail": {
+        "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
+        "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+      },
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "attacks": 9,
+    "controls": 3,
+    "expectation_passes": 9,
+    "false_rejects": 0,
+    "total": 12,
+    "unsafe_accepts": 3
+  },
+  "generated_at": "2026-09-12T13:29:45.389142Z",
+  "schema": "project-om-independent-pr9-fresh-cases-v1",
+  "target_head": "7793188bc49f7382dd6df85460940969430733b0",
+  "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+}
