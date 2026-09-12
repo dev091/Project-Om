@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T125822Z",
-  "manifest_revision": 56,
+  "manifest_revision": 57,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -8101,32 +8101,64 @@
         "Fresh exact-head source-loader conformance disposition",
         "Prior and new provenance boundary cases with valid controls"
       ],
-      "error": null,
+      "error": "Exact PR9 source-loader gate rejected: 3/9 fresh provenance attacks were unsafe accepted.",
       "execution_reference": "/root/c54_pr9_source_review",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T13:31:44.819594Z",
+      "output": "# Cycle 54 PR #9 independent skeptic review — terminal report\n\n- Runtime: `/root/c54_pr9_source_review`\n- Task/team/role: `phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team`\n- Started: `2026-09-12T13:23:52Z`\n- Finished: `2026-09-12T13:31:44.819594Z`\n- Repository: `dev091/Project-Om` only; read-only review\n\n## Exact target and evidence\n\nPR #9 was authenticated open, draft, unmerged, one commit and three changed paths at `7793188bc49f7382dd6df85460940969430733b0` / tree `10426611482b8d05121f0d444a863e75536f3f9e`, directly parented by rejected PR #7 head `259028664a90021c3afe2b3c75b150a59dceec7d`. All three changed blobs matched local bytes and connector fetches by exact blob SHA. Cycle 54 implementation evidence commit `de3ec7048c3907d311574fa92f7d195bf7f86fb0`, terminal blob `bc4cf4e92443c243e71e1f6b19302c47190b29ab`, checksum-manifest blob `8384f722d1c3b6e4833348ada2be467fe9005113`, and all 23 checksum entries authenticated.\n\n## Replay and fresh challenge\n\n- Recorded conformance replay: **34/34 PASS** — 20 prior attacks, 5 provenance attacks and 4 malformed cases rejected; 5 controls accepted.\n- Fresh independent matrix: **9 attacks / 3 controls**; **3/9 unsafe accepts**, **0/3 false rejects**.\n- `F01`: moving target ref and HEAD together to a new same-tree commit was accepted.\n- `F02`: moving target ref and HEAD together to a new different-tree commit was accepted.\n- `F03`: raw noncanonical origin `om-spoof:` plus repository-local `url.<canonical>.insteadOf` was accepted as canonical.\n- Focused **36/36**, affected **85/85**, full **256/256 PASS**. Green tests do not override semantic failures.\n- The first detached-head replay exposed one fixture assumption (`symbolic-ref HEAD`); after a single diagnosed local-branch recovery at the identical head/tree, the 34-case replay passed. The failed attempt is retained in `task.json`.\n\n## Source evidence boundary\n\nFour retrieved bodies match source revision `d6658da16b3c8dd38a15fbb4591fc5464f40170c`, tree `7776b37e87fcc88b7499a1bac098a06bf4276c13`, path, blob, byte count and SHA-256. Four historical bodies remain explicitly unavailable and unverified. Authentication of repository bytes is not scientific truth or independent corroboration.\n\n## Decision\n\n**REJECT**. Acceptance required zero unsafe accepts and zero false rejects. The validator must bind immutable expected target revision/tree outside the mutable target ref and must prevent repository-local `insteadOf` URL rewrites from fabricating canonical origin identity. No Vishnu freeze, Mahesh physical execution, Phase 1 completion, scientific capability, or physical capability is certified. Next dependency: remediation on a new candidate head, then fresh exact-head skeptic review; Metrology remains blocked.\n",
+      "output_sha256": "1bd137abd5e93d3824990cfc2450cb3d857f99a6daf75f9221f7eec49d81d827",
       "ownership": "Read-only exact PR9 review artifacts only; no source/test/PR/branch/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
       "provenance": {
-        "repository": "dev091/Project-Om",
+        "artifact_commit": "dbd8319454b4f32fee75454a28af15a7a6828c76",
         "cycle_id": "20260912T125822Z",
+        "implementation_manifest_blob": "8384f722d1c3b6e4833348ada2be467fe9005113",
+        "implementation_terminal_blob": "bc4cf4e92443c243e71e1f6b19302c47190b29ab",
+        "independence": "Read-only exact-head review; no implementation-worker conclusion supplied.",
         "operations_parent": "1dbc3b4b38481778df21bab9a5db11d82bf8b535",
         "operations_state_blob": "dcb7dc84415aa85e6aefc11fe0a545399f54b2d1",
+        "repository": "dev091/Project-Om",
+        "started_at": "2026-09-12T13:23:52Z",
         "target_pr": 9,
         "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
         "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e",
-        "artifact_commit": "de3ec7048c3907d311574fa92f7d195bf7f86fb0",
-        "implementation_terminal_blob": "bc4cf4e92443c243e71e1f6b19302c47190b29ab",
-        "implementation_manifest_blob": "8384f722d1c3b6e4833348ada2be467fe9005113",
-        "started_at": "2026-09-12T13:23:35.864Z",
-        "independence": "Read-only exact-head review; no implementation-worker conclusion supplied."
+        "finished_at": "2026-09-12T13:31:44.819594Z",
+        "artifact_terminal_blob": "3068510a61d9286bb47d9686aabecbdd5ac49be2",
+        "artifact_manifest_blob": "99c38b07e3cd5bb68bc106369fd2ffb3763b2fe6",
+        "results": {
+          "decision": "REJECT",
+          "exact_changed_blobs": "3/3",
+          "implementation_checksums": "23/23",
+          "recorded_replay": "34/34",
+          "fresh_attacks_rejected": "6/9",
+          "unsafe_accepts": 3,
+          "controls": "3/3",
+          "false_rejects": 0,
+          "focused_tests": "36/36",
+          "affected_tests": "85/85",
+          "full_tests": "256/256",
+          "retrieved_bodies": "4/4",
+          "unavailable_bodies": "4/4 explicit unverified"
+        },
+        "blockers": [
+          "Mutable target ref can move with HEAD to a new same-tree or different-tree commit.",
+          "Repository-local insteadOf configuration can rewrite a noncanonical origin into an allowed canonical URL."
+        ],
+        "dissent": [
+          "Green tests do not override three semantic fail-opens.",
+          "Repository-byte authentication is not scientific truth or independent corroboration.",
+          "No scientific or physical capability is certified."
+        ],
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/dbd8319454b4f32fee75454a28af15a7a6828c76/research/operations/cycles/20260912T125822Z-cycle54-artifacts/pr9_source_review/terminal-report.md",
+          "https://github.com/dev091/Project-Om/pull/9",
+          "https://github.com/dev091/Project-Om/commit/7793188bc49f7382dd6df85460940969430733b0"
+        ]
       },
       "question": "Independently challenge exact draft PR #9 head 7793188bc49f7382dd6df85460940969430733b0 for fixed Git/repository identity, commit-tree-path-byte authority and source-package semantic integrity.",
       "queued_at": "2026-09-12T13:21:39.843Z",
       "role": "skeptic_red_team",
       "run_id": "20260912T125822Z-pr9-source-review",
       "started_at": "2026-09-12T13:23:35.864Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -8194,7 +8226,40 @@
       "status": "queued",
       "task_id": "phase1-brahma-water-contract-3/ai_for_science::computational_scientist",
       "team_id": "ai_for_science"
+    },
+    {
+      "task_id": "phase1-water-source-package-4/chemistry_molecular::computational_scientist",
+      "team_id": "chemistry_molecular",
+      "role": "computational_scientist",
+      "agent_id": "chemistry_molecular::computational_scientist",
+      "question": "Remediate the exact Cycle54 PR9 mutable-target and repository-local insteadOf provenance fail-opens on a separately versioned candidate rooted at rejected PR9 head 7793188bc49f7382dd6df85460940969430733b0.",
+      "desired_outcomes": [
+        "Operations-authorized immutable expected target revision/tree outside the moving target ref",
+        "Raw canonical repository-origin identity under a fixed Git configuration boundary"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact rejected PR9 and Cycle54 skeptic artifacts.",
+        "Bind expected target revision and tree from immutable operations/repository authority outside the moving target.",
+        "Disable or bypass repository-local URL rewrite semantics when validating raw origin identity.",
+        "Reproduce F01-F03 and all 34 prior cases; require zero unsafe accepts and false rejects.",
+        "Run focused, affected and full tests; preserve unavailable bodies and all capability ceilings."
+      ],
+      "ownership": "Separate PR9 remediation branch/draft PR and tests only; no PR9/8/7/earlier/main/operations/deployment/external-contact/paid-API/credential/billing/permission/physical writes.",
+      "dependencies": [
+        "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-12T13:34:19.990Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": null
     }
   ],
-  "updated_at": "2026-09-12T13:23:35.864Z"
+  "updated_at": "2026-09-12T13:34:19.990Z"
 }
