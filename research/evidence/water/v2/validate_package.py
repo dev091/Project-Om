@@ -50,13 +50,13 @@ TARGET_AUTHORITY_KEYS = frozenset(
     }
 )
 EXPECTED_PREDECESSOR_REVIEW = {
-    "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
+    "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
     "agent_id": "safety_ethics_governance::skeptic_red_team",
     "status": "failed",
     "disposition": "REJECT",
-    "pr": 9,
-    "revision": "7793188bc49f7382dd6df85460940969430733b0",
-    "tree": "10426611482b8d05121f0d444a863e75536f3f9e",
+    "pr": 13,
+    "revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+    "tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
 }
 
 
