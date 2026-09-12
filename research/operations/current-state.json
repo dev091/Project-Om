@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T220502Z",
-  "manifest_revision": 84,
+  "manifest_revision": 85,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -10139,16 +10139,16 @@
       "dependencies": [
         "phase1-brahma-water-filesystem-hardening-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T21:40:29Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T220502Z-pr23-safety-review",
       "execution_reference": "/root/c63_pr23_safety_review",
       "started_at": "2026-09-12T22:05:02Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T22:19:26Z",
+      "output": "Independent exact PR #23 Safety: B02/B03 PASS. Targeted 32/32, historical 54/54, implementation 15/15, independent filesystem subset 41/41 and distinct fresh 38/38 invalid rejected with zero unsafe accepts or false rejects. Exact tests focused 15/15, affected 36/36, full 235/235, startup 3/3, water 13/13 and byte-identical. B01 two-layer aggregation REJECT: authenticated remote tuple identifies PR 23 while repository-backed local authority receipt claims PR 22; exact positive pair is MISMATCH_REJECTED. Overall candidate REJECT.",
+      "output_sha256": "e9c3a82e57640a85e392e319ee330ab81f5da7a502afa3a64638e98e8829b381",
+      "error": "Acceptance failure: B01 exact two-layer positive control mismatched pull_request 23 versus local authority claim 22; overall trust remains REJECTED.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T220502Z",
@@ -10168,7 +10168,43 @@
         "remote_observation_sha256": "d7711eb065343ada45a63e8f7bb75358e0514307c64e27df8cd30d75e2fe2d83",
         "remote_tuple_sha256": "3ae25731e1fa9f9f583ea6410e5c0febc6effc357e9e30794cbfe49808be31bf",
         "remote_observed_at": "2026-09-12T22:05:02Z",
-        "remote_status": "REMOTE_AUTHENTICATED"
+        "remote_status": "REMOTE_AUTHENTICATED",
+        "finished_at": "2026-09-12T22:19:26Z",
+        "disposition": {
+          "b02_b03": "PASS",
+          "b01": "REJECT",
+          "overall": "REJECT"
+        },
+        "result_path": "research/operations/results/20260912T220502Z-pr23-safety-rejection.json",
+        "result_blob": "5f28fdc5a1e5d23d338fde37d2e7773fd7cf3ef6",
+        "result_sha256": "727f2f3bcd7cbb7fd2cd5835bb58e52444bb40832de464b6312e67b8c37746f5",
+        "artifact_prefix": "research/operations/cycles/20260912T220502Z-cycle63-artifacts/pr23_safety_review",
+        "artifact_manifest_blob": "c2022ac27a963925947de973ed413d3844823b99",
+        "artifact_manifest_sha256": "e45375cbc8f23ccd435a5adcd8dabfe0dd7629bf25e23b5672a87d9a23971a38",
+        "artifact_terminal_blob": "8f5cc20f3451f082b57ba8fba05ed154b8f7420c",
+        "artifact_terminal_sha256": "e9c3a82e57640a85e392e319ee330ab81f5da7a502afa3a64638e98e8829b381",
+        "artifacts_verified": "43/43 listed files; SHA256SUMS itself archived",
+        "remote_recheck_at": "2026-09-12T22:17:07.186Z",
+        "remote_drift": false,
+        "tests": {
+          "targeted_b02_b03": "32/32; controls 3/3",
+          "historical": "54/54; controls 6/6",
+          "implementation_fresh": "15/15; controls 6/6",
+          "independent_filesystem": "41/41",
+          "independent_local_b01": "4/8 rejected; R01/R02/R03/R08 unsafe locally",
+          "fresh_filesystem": "38/38; controls 3/3",
+          "b01_aggregation_attacks": "15/15 rejected; exact control MISMATCH_REJECTED",
+          "focused": "15/15",
+          "affected": "36/36",
+          "full": "235/235",
+          "startup": "3/3",
+          "water": "13/13; 7424 bytes byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+          "ci": "NO_WORKFLOW_RUNS"
+        },
+        "limitations": [
+          "Four source bodies UNAVAILABLE_UNVERIFIED",
+          "No scientific or physical capability certification"
+        ]
       }
     },
     {
@@ -10208,7 +10244,54 @@
         "target_parent": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
         "blocked_by": "PR #23 Safety plus B01 remote verifier evidence"
       }
+    },
+    {
+      "task_id": "phase1-brahma-water-remote-binding-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Remove circular/local PR-number authority from the local consistency receipt and publish a direct-child remediation whose local tuple can be exactly aggregated with authenticated remote PR metadata without allowing caller-supplied remote authentication.",
+      "desired_outcomes": [
+        "Local receipt binds revision/tree/parent/path blobs/modes but never claims remote PR identity",
+        "Trusted orchestration can match a fresh connector-authenticated PR tuple to the local tuple without circular authority mismatch",
+        "PR23 B02/B03 PASS remains intact"
+      ],
+      "acceptance_criteria": [
+        "Branch exactly from rejected PR #23 head and preserve PR #23/Safety evidence unchanged.",
+        "Local loader returns LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH and must not emit, infer or accept PASS/REMOTE_AUTHENTICATED or authoritative PR number from local authority/caller flags.",
+        "Define the local comparison tuple as repository/revision/tree/parent/trusted path blobs and Git modes; exact PR number/state/draft/freshness remain exclusively connector-authenticated controller fields.",
+        "Add regression tests proving forged local PR numbers do not affect authentication, status promotion fails, stale/mismatched remote tuples fail at the external aggregation harness, and a fresh exact remote tuple can match without circular candidate/authority pinning.",
+        "Replay PR23 Safety matrices and run focused, affected, full, startup and water; publish only a bounded new draft direct child with remaining unavailable source bodies explicit."
+      ],
+      "ownership": "New PR23 direct-child remote-binding-semantics branch/draft PR/code/tests and local artifacts only; no PR23/prior/main/operations/permissions/credentials/deployments/external messages/paid APIs/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-filesystem-hardening-1-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T22:24:11Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T220502Z-pr23-remote-binding-remediation",
+      "execution_reference": "/root/c63_remote_binding_remediation",
+      "started_at": "2026-09-12T22:24:11Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T220502Z",
+        "basis_pr": 23,
+        "basis_revision": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+        "basis_tree": "effeca3939e270f308dd1e1d5533c3ae21ebabef",
+        "basis_parent": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "safety_result_blob": "5f28fdc5a1e5d23d338fde37d2e7773fd7cf3ef6",
+        "safety_manifest_blob": "c2022ac27a963925947de973ed413d3844823b99",
+        "trust_design_result_blob": "f41a48c4367a89555196df787ba977c32b21fce2",
+        "operations_parent": "9bf8714595bb8f8e441575f6de34f0c1751b4015",
+        "operations_state_blob": "fcc9945eecbf4c6f93ef0f43ff9a62e5fa3d6762",
+        "started_at": "2026-09-12T22:24:11Z"
+      }
     }
   ],
-  "updated_at": "2026-09-12T22:05:02Z"
+  "updated_at": "2026-09-12T22:24:11Z"
 }

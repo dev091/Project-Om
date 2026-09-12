@@ -1,0 +1,216 @@
+{
+  "aggregator": "MISMATCH_REJECTED",
+  "boundary": "REMOTE_LIVE is task-scoped connector transcription; persisted JSON alone is audit evidence, not authority",
+  "disposition": "REJECT_B01_PR_IDENTITY_MISMATCH",
+  "four_external_source_bodies": "UNAVAILABLE_UNVERIFIED",
+  "local_control": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+  "local_loader": {
+    "authentication_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+    "base": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "head": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "pull_request": 22,
+    "repository": "dev091/Project-Om",
+    "tree": "effeca3939e270f308dd1e1d5533c3ae21ebabef",
+    "trusted_path_blobs": {
+      "research/evidence/packages/safe-water-cycle53.v1.json": "fde2a65241ebde3c5873dd8774771ec6735b8990",
+      "src/brahma/__init__.py": "83edb31b61de4a897bd62bdc4dbf664874fda7dd",
+      "src/brahma/evidence_adapter.py": "23f84382242d173055dfbd6b9942233208a61466",
+      "src/brahma/evidence_package_manifest.v2.json": "6b7ff05d9bd4ea35e99742395c92fcdeeeb46bab",
+      "src/brahma/legacy_guards.py": "deb48cb7fd9a0e224c55ac8d8cabd5c3e1d062a7",
+      "src/brahma/resources.py": "9605aec4b760a0790a221d7977b724480574f3fc",
+      "src/brahma/safe_water.py": "067b94deecc40e7c0352e755f3d8a5847a3050a1",
+      "src/brahma/schemas.py": "e8966a74d2d94a2228ded551c5f82508f52f36c8"
+    }
+  },
+  "local_remote_differences": [
+    {
+      "field": "pull_request",
+      "local": 22,
+      "remote": 23
+    }
+  ],
+  "record": {
+    "blob": "cdfe6b44c0f21161445a39e5670a04621812ca85",
+    "expected_sha256": "d7711eb065343ada45a63e8f7bb75358e0514307c64e27df8cd30d75e2fe2d83",
+    "hash_matches": true,
+    "matches_fresh_live_projection": true,
+    "sha256": "d7711eb065343ada45a63e8f7bb75358e0514307c64e27df8cd30d75e2fe2d83"
+  },
+  "remote_attack_cases": [
+    {
+      "case_id": "B01-A01-substituted-repository",
+      "differences": [
+        "repository"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A02-substituted-repository-id",
+      "differences": [
+        "repository_id"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A03-substituted-pr",
+      "differences": [
+        "pull_request"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A04-moving-head",
+      "differences": [
+        "head"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A05-substituted-tree",
+      "differences": [
+        "tree"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A06-substituted-base",
+      "differences": [
+        "base"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A07-parent-drift",
+      "differences": [
+        "parents"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A08-closed-state",
+      "differences": [
+        "state"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A09-ready-state",
+      "differences": [
+        "draft"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A10-merged-state",
+      "differences": [
+        "merged"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A11-commit-count-drift",
+      "differences": [
+        "commits"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A12-path-mode-substitution",
+      "differences": [
+        "trusted_paths"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A13-path-blob-substitution",
+      "differences": [
+        "trusted_paths"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A14-missing-trusted-path",
+      "differences": [
+        "trusted_paths"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "B01-A15-extra-field",
+      "differences": [
+        "caller_authenticated"
+      ],
+      "invalid": true,
+      "observed": "REJECT"
+    }
+  ],
+  "remote_control": "REMOTE_AUTHENTICATED",
+  "remote_invalid_rejected": 15,
+  "remote_invalid_total": 15,
+  "remote_live": {
+    "base": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "changed_files": 3,
+    "commits": 1,
+    "draft": true,
+    "head": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "merged": false,
+    "parents": [
+      "7ed090e40f0c3afd0246f72adfc92556e2c6ba39"
+    ],
+    "pull_request": 23,
+    "repository": "dev091/Project-Om",
+    "repository_id": 1362058380,
+    "state": "open",
+    "tree": "effeca3939e270f308dd1e1d5533c3ae21ebabef",
+    "trusted_paths": {
+      "research/evidence/packages/safe-water-cycle53.v1.json": {
+        "mode": "100644",
+        "sha": "fde2a65241ebde3c5873dd8774771ec6735b8990"
+      },
+      "src/brahma/__init__.py": {
+        "mode": "100644",
+        "sha": "83edb31b61de4a897bd62bdc4dbf664874fda7dd"
+      },
+      "src/brahma/evidence_adapter.py": {
+        "mode": "100644",
+        "sha": "23f84382242d173055dfbd6b9942233208a61466"
+      },
+      "src/brahma/evidence_package_manifest.v2.json": {
+        "mode": "100644",
+        "sha": "6b7ff05d9bd4ea35e99742395c92fcdeeeb46bab"
+      },
+      "src/brahma/legacy_guards.py": {
+        "mode": "100644",
+        "sha": "deb48cb7fd9a0e224c55ac8d8cabd5c3e1d062a7"
+      },
+      "src/brahma/resources.py": {
+        "mode": "100644",
+        "sha": "9605aec4b760a0790a221d7977b724480574f3fc"
+      },
+      "src/brahma/safe_water.py": {
+        "mode": "100644",
+        "sha": "067b94deecc40e7c0352e755f3d8a5847a3050a1"
+      },
+      "src/brahma/schemas.py": {
+        "mode": "100644",
+        "sha": "e8966a74d2d94a2228ded551c5f82508f52f36c8"
+      }
+    }
+  },
+  "remote_unsafe_accepts": 0,
+  "schema_version": "project-om.cycle63-pr23-two-layer-review.v1"
+}
