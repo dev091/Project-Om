@@ -5378,17 +5378,43 @@
       ],
       "error": null,
       "execution_reference": "/root/c41_metrology_repro",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T00:44:23.801Z",
+      "output": "# Cycle 41 Metrology reproducibility review — terminal report\n\n## Decision\n\n**Vishnu: REJECT. Mahesh: DIGITAL_ONLY. Phase 1: IN_PROGRESS. Contract freeze: REJECT.**\n\nThe exact remediation and independent challenge packages are reproducible. That reproducibility confirms both the positive software results and the blocking failure: stored G/W controls reject 24/24 and all tests are green, but the authenticated Cycle 40 challenge receipt reproduces byte-for-byte with **19 unsafe acceptances among 28 novel invalid cases**. Green tests therefore cannot authorize a freeze.\n\nNo physical execution, device, sample measurement, isotope assay, nuclide assay, matter creation, nuclear transformation, or external action occurred. The water result is an analytical ledger only. Device/minimum-electricity and upstream-energy values remain `null`; isotope identity remains `UNRESOLVED`; nuclide balance remains `NOT_EVALUATED`.\n\n## Durable identity\n\n| Field | Exact value |\n|---|---|\n| cycle | `20260912T003315Z` |\n| task | `phase1-remediation-1/metrology_verification::reproducibility_reviewer` |\n| agent | `metrology_verification::reproducibility_reviewer` |\n| team / role | `metrology_verification` / `reproducibility_reviewer` |\n| run | `20260912T003315Z-metrology-repro` |\n| started | `2026-09-12T00:34:28.858Z` |\n| execution reference | `/root/c41_metrology_repro` |\n| operations start commit | `76f3a90f948e007a98f6e3a4ed6da06e96b2f834` |\n| start-state blob | `fcd7fd30a420ab3bb71f22771c906852a6bf1142` |\n| exact code/review head | `8120f04aa128199ebc2d0a2117c15181e81c309d` |\n| main | `9a6265a503dcaf2e56298927355859e9e8aa6b9c` |\n| prior completed operations head | `7bc659605cd70fe8ed19b716e9b715f59ff220f7` |\n\nThe authenticated start-state task at index 107 matches every supplied identity and records status `running` at the supplied start timestamp. PR #1 is open, draft, unmerged, and points to the exact review head.\n\n## Authentication\n\n- GitHub authenticated commit `8120f04...`. All **40/40** runtime code, tests, benchmark fixtures, and golden artifacts used by this review match their Git blobs at that exact head; zero mismatches.\n- All 12 PR-changed files are among that authenticated set. The four principal PNA files retain blobs `1fdcd8c2...`, `cf5d975b...`, `65e4a656...`, and `bd9644df...`.\n- Cycle 39 terminal report blob `71e2777b...` exists remotely and matches local SHA-256 `077dd782...`.\n- Cycle 40 artifact commit `e6e3a486...` is authenticated. All **7/7** package files match remote Git blobs and the package's SHA-256 values; zero mismatches. Terminal report blob is `71aef98f...`; challenge receipt blob is `e5adf385...`.\n- Main-source gate documents match all six pinned blobs. The operations summaries are present at prior completed operations head with blobs `2c18a7de...` (Cycle 39) and `3af5c988...` (Cycle 40).\n\nExact ledgers and comparisons are in `lifecycle-authentication.json`, `exact-head-remote-blobs.tsv`, `exact-head-local-files.tsv`, `exact-head-blob-comparison.log`, `cycle40-remote-blobs.tsv`, `cycle40-local-files.tsv`, and `cycle40-package-comparison.log`.\n\n## Reproduction results\n\n| Package / control | Pass 1 | Pass 2 | Stability |\n|---|---:|---:|---|\n| Cycle 13/38 stored G01..G12 | 12 reject, 0 accept/error | same | JSON bytes identical, SHA-256 `a84a4009...` |\n| Cycle 13/38 stored W01..W12 | 12 reject, 0 accept/error | same | same byte-stable receipt |\n| Typed PNA contract tests | 9/9 pass | 9/9 pass | semantic match; transcript duration differs only |\n| Water analytical positive control | exact golden match | exact golden match | all three SHA-256 `9eb47087...` |\n| Cycle 40 challenge | 55 cases; 36 expected dispositions pass; 19 unsafe accept | same | both runs and stored receipt byte-identical, SHA-256 `6156b40b...` |\n\nChallenge-set breakdown: G `12/12` reject, W `12/12` reject, P `3/3` accept, R `9/28` reject and **19/28 unsafe accept**. Unsafe cases are R01, R02, R03, R06, R07, R09, R10, R11, R12, R13, R14, R15, R20, R22, R24, R25, R26, R27, and R28.\n\nThe typed positive control returns element `PASS`, charge `PASS`, process-boundary `PASS`, provenance `PASS` with external source bytes explicitly unverified, derived evidence `FRONTIER`, isotope `UNRESOLVED`, nuclide `NOT_EVALUATED`, and physical execution `false`.\n\n## Tests and CI\n\n| Gate | Command/result | Wall runtime |\n|---|---|---:|\n| compile | `python -m compileall -q src tests` — exit 0 | 0.036098 s |\n| affected targeted | five modules — **59/59 PASS**, no failures/errors | 0.157524 s; unittest 0.085 s |\n| full local repository | discovery — **91/91 PASS**, no failures/errors | 0.586412 s; unittest 0.248 s |\n| exact-head GitHub CI | run `34657922313`, run 14, job `103454210736` — **91/91 OK** | unittest 0.315 s |\n\nThe local full run emitted one nonblocking Starlette/httpx deprecation warning; it did not cause import, discovery, schema, dependency, or test failure. GitHub emitted a nonblocking Node.js action-runtime deprecation warning. An initial reviewer attempt to use absent optional `/usr/bin/time` did not execute tests; it is preserved in `initial-wrapper-failure.log`. Every reported scientific/software run was subsequently executed with exit 0 and nanosecond timing receipts.\n\n## Open contradictions\n\nAll seven Cycle 40 contradiction families reproduce unchanged and remain open:\n\n| Stable ID | Reproduced issue | Severity |\n|---|---|---:|\n| `CTR:C40:LOCATOR-EQUIVALENCE` | query order, default port, and dot-segment equivalent locators receive independent credit | high |\n| `CTR:C40:PROVENANCE-SELF-ASSERTION` | invalid hash status, self-authenticated hashless source, and future access date can pass | critical |\n| `CTR:C40:REPORT-CONSTRUCTION` | callers can construct privileged physical/demonstrated or isotope/nuclide PASS reports | critical |\n| `CTR:C40:MUTABILITY` | validated generic objects can be mutated into forbidden identity/promotion/scope states | critical |\n| `CTR:C40:NAMESPACE-BYPASS` | near-PNA namespaces bypass protected identity/scope behavior | critical |\n| `CTR:C40:RUN-ARTIFACT-BINDING` | invented but self-consistent run/revision/path and encoded traversal can pass | critical |\n| `CTR:C40:SEMANTIC-IDENTITY-SCOPE` | false H/O identity and physical/nuclear semantics can pass at the generic ledger boundary | critical |\n\nCycle 41 also records `CTR:C41:SOURCE-BODY-BINDING` (fresh external source bytes lack immutable body hashes) and `CTR:C41:SAMPLE-VS-REFERENCE` (reference isotope data exist but sample-linked measurement does not). Falsifiers are explicit in the source ledger and gate matrix.\n\nDissent: 24/24 stored negative rejection, 3/3 valid acceptance, deterministic water output, 59/59 targeted tests, 91/91 full tests, and green authenticated CI are genuine positive evidence. They do not cover or negate the 19 executed unsafe acceptances, authenticate caller-chosen provenance, or establish scientific/physical truth.\n\n## Fresh source boundary — accessed 2026-09-12\n\n- CIAAW Standard Atomic Weights 2024: H `Z=1`, standard atomic-weight interval `[1.00784, 1.00811]`; O `Z=8`, interval `[15.99903, 15.99977]`. These dimensionless relative atomic weights apply under CIAAW qualifications and do not resolve a particular sample.\n- CIAAW Isotopic Compositions 2024: representative amount-fraction intervals (mol/mol) are H-1 `[0.99972, 0.99999]`, H-2 `[0.00001, 0.00028]`, O-16 `[0.99738, 0.99776]`, O-17 `[0.000367, 0.000400]`, and O-18 `[0.00187, 0.00222]`. These remain population references, not sample assays.\n- NIST lists isotope-specific relative masses and representative compositions for H-1/H-2/H-3 and O-16/O-17/O-18. That supports keeping sample identity unresolved without measurement.\n- W3C PROV-DM models entities, activities, agents, responsibility, derivations, and provenance bundles; provenance-of-provenance supports trust assessment but does not authenticate a caller's assertion.\n- RFC 8785 defines deterministic JSON canonicalization useful for repeatable hashing; it does not define source truth, URL equivalence, safe repository paths, execution identity, or semantic validity.\n\nFresh retrieval succeeded for all six locators. The interface exposed no immutable response-body hashes, so each body hash remains `EXPLICITLY_UNAVAILABLE`. Complete URLs, values, units, assumptions, grades, unknowns, dissent, and falsifiers are in `source-ledger.json`.\n\n## Phase 1 and freeze adjudication\n\nThe exact draft review head provides candidate evidence for mechanical stored-benchmark reproducibility, absence of import/schema failures, local full-suite success, and exact-head CI success. Those are not authoritative latest-main completions: PR #1 is draft/unmerged, main remains `9a6265a5...`, and `validation/phase1-status.md` still marks CI, stored benchmark, and no-import/schema latest-main gates unchecked.\n\nThe four already checked main gates (schemas, multiscale decomposition, fail-closed feasibility classification, provenance fingerprint implementation) remain recorded as implemented. They are insufficient for contract freeze, and the last two do not imply the stronger boundary properties falsified by Cycle 40/41. The full matrix is in `gate-matrix.json`.\n\n## Next bounded remediation\n\nOn a new pinned review head, make privileged validation reports non-forgeable and generic validated objects immutable or revalidated; close PNA-like namespaces and typed semantic identity/scope; canonicalize source locators comprehensively; validate enums and access dates; decode and reject path traversal; anchor run, revision, artifact, and source bodies to trusted immutable registries; and add all R01..R28 cases as regressions. Then rerun independent challenge twice, Metrology reproduction twice, targeted/full local gates, and exact-head CI before considering merge or freeze. Physical or nuclear progression remains out of scope.\n",
+      "output_sha256": "c203741af8d5bf615b60c9dc5ed8608eb1c16977c3a37f7cef7eec2af7d52d82",
       "ownership": "Read-only reproduction and gate report; no merge, physical action or external contact.",
-      "provenance": null,
+      "provenance": {
+        "artifact_commit": "e5496450a9aa305cc5dc822b03d144bd34489b2b",
+        "code_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+        "cycle_artifact_blob": "c5841d3f7b298b187c87511da0a6a35e8989d9b6",
+        "cycle_id": "20260912T003315Z",
+        "execution_reference": "/root/c41_metrology_repro",
+        "finished_at": "2026-09-12T00:44:23.801Z",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "operations_start_commit": "76f3a90f948e007a98f6e3a4ed6da06e96b2f834",
+        "run_id": "20260912T003315Z-metrology-repro",
+        "source_review_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/e5496450a9aa305cc5dc822b03d144bd34489b2b/research/operations/cycles/20260912T003315Z-cycle41-artifacts/metrology_repro/terminal-report.md",
+          "https://github.com/dev091/Project-Om/blob/e5496450a9aa305cc5dc822b03d144bd34489b2b/research/operations/cycles/20260912T003315Z-cycle41-artifacts/metrology_repro/reproducibility-receipt.json",
+          "https://github.com/dev091/Project-Om/blob/e5496450a9aa305cc5dc822b03d144bd34489b2b/research/operations/cycles/20260912T003315Z-cycle41-artifacts/metrology_repro/gate-matrix.json",
+          "https://github.com/dev091/Project-Om/commit/8120f04aa128199ebc2d0a2117c15181e81c309d",
+          "https://github.com/dev091/Project-Om/pull/1",
+          "https://github.com/dev091/Project-Om/actions/runs/34657922313",
+          "https://ciaaw.org/atomic-weights.htm",
+          "https://ciaaw.org/isotopic-abundances.htm",
+          "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+          "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O",
+          "https://www.w3.org/TR/prov-dm/",
+          "https://www.rfc-editor.org/rfc/rfc8785"
+        ],
+        "started_at": "2026-09-12T00:34:28.858Z"
+      },
       "question": "Reproduce the exact remediation and independent challenge packages, verify the full gate and adjudicate whether any Phase 1 contract-freeze prerequisite is actually satisfied.",
       "queued_at": "2026-09-11T22:25:53.360Z",
       "role": "reproducibility_reviewer",
       "run_id": "20260912T003315Z-metrology-repro",
       "started_at": "2026-09-12T00:34:28.858Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
       "team_id": "metrology_verification"
     },
@@ -5448,7 +5474,105 @@
       "status": "completed",
       "task_id": "phase1-remediation-1-recovery-1/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate the current exact review head and Cycle 40/41 receipts before editing; preserve every historical failure.",
+        "Close all R01-R28 unsafe paths with validator-issued privileged states, immutable or revalidated generic objects, closed PNA-like namespaces, typed semantic identity/scope and strict temporal/path/locator handling.",
+        "Anchor run, revision, artifact and source bindings to authenticated immutable state rather than caller self-assertion; retain EXPLICITLY_UNAVAILABLE where bytes cannot be bound.",
+        "Keep valid positives, stored G01-G12/W01-W12 and exact water golden behavior stable; isotope remains UNRESOLVED, nuclide NOT_EVALUATED, device/upstream energy null, and physical execution false.",
+        "Add stable regressions for all R01-R28, run affected and full gates, and publish only a non-forced reviewable commit on the existing separate draft-PR branch; do not merge."
+      ],
+      "agent_id": "scientific_computing::computational_scientist",
+      "backend": null,
+      "dependencies": [
+        "phase1-remediation-1/metrology_verification::reproducibility_reviewer"
+      ],
+      "desired_outcomes": [
+        "Small reviewable fail-closed Remediation 2 code/test diff",
+        "Zero unexpected errors and zero unsafe acceptances across stored and R01-R28 controls on a newly pinned head"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Source and tests on the existing separate review branch/draft PR only; no merge, main write, physical action, external contact, credential or billing change.",
+      "provenance": null,
+      "question": "Implement the smallest reviewable Remediation 2 patch that closes the independently reproduced R01-R28 identity, provenance, mutability, namespace and scope gaps without breaking the stored water benchmark or valid controls.",
+      "queued_at": "2026-09-12T00:44:23.801Z",
+      "role": "computational_scientist",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-remediation-2/scientific_computing::computational_scientist",
+      "team_id": "scientific_computing"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate the newly pinned remediation head and immutable predecessor receipts before challenge.",
+        "Replay all stored G01-G12/W01-W12, valid controls and R01-R28 without modifying fixtures, then add bounded independent variants for the same critical boundaries.",
+        "Report every accept/reject/error result with stable contradiction IDs, dissent and falsification conditions.",
+        "Recommend freeze only if zero critical unsafe acceptances or provenance/identity/scope ambiguity remains."
+      ],
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": null,
+      "dependencies": [
+        "phase1-remediation-2/scientific_computing::computational_scientist"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head adversarial review of Remediation 2",
+        "Vishnu and Mahesh disposition based on executed public-interface evidence"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head challenge artifacts; no source/test edits, merge, physical action or external contact.",
+      "provenance": null,
+      "question": "Independently challenge the newly pinned Remediation 2 head for identity, provenance, promotion, mutability, namespace, path, temporal and digital-scope failures.",
+      "queued_at": "2026-09-12T00:44:23.801Z",
+      "role": "skeptic_red_team",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-remediation-2/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate the newly pinned code head, implementation output, independent challenge and lifecycle bindings.",
+        "Reproduce valid, stored and novel controls twice with byte-stable receipts where applicable.",
+        "Require affected/full local gates and exact-head CI green without import, discovery, schema or environment failure.",
+        "Keep Phase 1 and freeze rejected for any open critical contradiction, unsafe acceptance, missing trusted binding or unchecked authoritative latest-main gate."
+      ],
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "backend": null,
+      "dependencies": [
+        "phase1-remediation-2/scientific_computing::computational_scientist",
+        "phase1-remediation-2/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "Byte- and semantics-reproducible Remediation 2 dossier",
+        "Evidence-based Phase 1/Vishnu/Mahesh adjudication without assertion promotion"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only reproduction and gate report; no merge, physical action or external contact.",
+      "provenance": null,
+      "question": "Double-reproduce the Remediation 2 implementation and independent challenge packages, verify all software gates, and adjudicate whether every explicit Phase 1 freeze prerequisite is actually satisfied.",
+      "queued_at": "2026-09-12T00:44:23.801Z",
+      "role": "reproducibility_reviewer",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-remediation-2/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification"
     }
   ],
-  "updated_at": "2026-09-12T00:34:28.858Z"
+  "updated_at": "2026-09-12T00:44:23.801Z"
 }
