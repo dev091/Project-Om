@@ -1,0 +1,338 @@
+diff --git a/research/evidence/water/v2/trust-authority.json b/research/evidence/water/v2/trust-authority.json
+index acad938..fbc088f 100644
+--- a/research/evidence/water/v2/trust-authority.json
++++ b/research/evidence/water/v2/trust-authority.json
+@@ -1,7 +1,12 @@
+ {
+-  "schema_version": "project-om-water-source-trust-authority-v1",
+-  "authority_id": "AUTH:WATER:SAFE-SOURCE:v2.1",
++  "schema_version": "project-om-water-source-trust-authority-v2",
++  "authority_id": "AUTH:WATER:SAFE-SOURCE:v3",
+   "repository": "dev091/Project-Om",
++  "repository_origins": [
++    "https://github.com/dev091/Project-Om.git",
++    "git@github.com:dev091/Project-Om.git"
++  ],
++  "target_ref": "refs/remotes/origin/feature/phase1-water-source-package-3-20260912t1304z",
+   "authority_scope": "Repository-backed identity and bounded transcription conformance only; not scientific truth or physical capability.",
+   "rejected_predecessor": {
+     "revision": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",
+@@ -13,6 +18,7 @@
+   "basis_revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
+   "basis_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+   "source_body_revision": "d6658da16b3c8dd38a15fbb4591fc5464f40170c",
++  "source_body_tree": "7776b37e87fcc88b7499a1bac098a06bf4276c13",
+   "package_path": "research/evidence/water/v2/source-package.json",
+   "package_sha256": "0adbfe35893490cf6cbf2ca9eed7d7fb4ae5de55fea1eefb07aafe0035d3a5ee",
+   "package_blob_sha1": "1e6f19c7d77d204178e05d76e725ae7349edaf54",
+diff --git a/research/evidence/water/v2/validate_package.py b/research/evidence/water/v2/validate_package.py
+index 4c6ae93..61f415a 100644
+--- a/research/evidence/water/v2/validate_package.py
++++ b/research/evidence/water/v2/validate_package.py
+@@ -17,7 +17,8 @@ from urllib.parse import urlsplit
+ PACKAGE_DIR = Path(__file__).resolve().parent
+ DEFAULT_PACKAGE = PACKAGE_DIR / "source-package.json"
+ AUTHORITY_PATH = "research/evidence/water/v2/trust-authority.json"
+-AUTHORITY_BLOB_SHA1 = "acad9388e45eee4c540cb540f689321977fd74c2"
++AUTHORITY_BLOB_SHA1 = "fbc088f99924ec511aa93f94fd67419b3f22e294"
++TRUSTED_GIT = Path("/usr/bin/git")
+ ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9_-]*:[A-Za-z0-9][A-Za-z0-9._-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$")
+ SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+ SHA1_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+@@ -41,8 +42,10 @@ def _require(condition: bool, message: str) -> None:
+ 
+ 
+ def _index(items: list[Mapping[str, Any]], field: str, prefix: str) -> dict[str, Mapping[str, Any]]:
++    _require(isinstance(items, list), f"{field} collection must be a list")
+     result: dict[str, Mapping[str, Any]] = {}
+     for item in items:
++        _require(isinstance(item, Mapping), f"{field} entry must be an object")
+         identifier = item.get(field)
+         _require(isinstance(identifier, str) and identifier.startswith(prefix + ":") and ID_PATTERN.fullmatch(identifier) is not None, f"invalid {field}")
+         _require(identifier not in result, f"duplicate {field}: {identifier}")
+@@ -64,19 +67,45 @@ def _git_blob_sha1(payload: bytes) -> str:
+     return sha1(f"blob {len(payload)}\0".encode("ascii") + payload).hexdigest()
+ 
+ 
+-def _tracked_blob(root: Path, path: str) -> str:
+-    """Resolve a path from the checked-out commit; caller data is never authority."""
+-
++def _git(root: Path, *arguments: str, binary: bool = False) -> subprocess.CompletedProcess:
++    """Run a fixed Git binary with an allowlisted environment."""
++
++    _require(TRUSTED_GIT.is_file(), "trusted Git executable is unavailable")
++    root = root.resolve(strict=True)
++    environment = {
++        "HOME": "/nonexistent",
++        "LANG": "C",
++        "LC_ALL": "C",
++        "PATH": "/usr/bin:/bin",
++        "GIT_CONFIG_NOSYSTEM": "1",
++        "GIT_CONFIG_GLOBAL": "/dev/null",
++        "GIT_NO_REPLACE_OBJECTS": "1",
++        "GIT_OPTIONAL_LOCKS": "0",
++    }
+     try:
+-        completed = subprocess.run(
+-            ["git", "-C", str(root), "ls-tree", "HEAD", "--", path],
++        return subprocess.run(
++            [str(TRUSTED_GIT), "-C", str(root), *arguments],
+             check=True,
+             capture_output=True,
+-            text=True,
++            text=not binary,
++            env=environment,
+             timeout=5,
+         )
+     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+         raise WaterSourcePackageError("repository authority is unavailable") from exc
++
++
++def _git_line(root: Path, *arguments: str) -> str:
++    completed = _git(root, *arguments)
++    lines = [line for line in completed.stdout.splitlines() if line]
++    _require(len(lines) == 1, "repository query did not return exactly one identity")
++    return lines[0]
++
++
++def _tracked_blob(root: Path, revision: str, path: str) -> str:
++    """Resolve one path from an authenticated commit, never from the index."""
++
++    completed = _git(root, "ls-tree", revision, "--", path)
+     rows = [line for line in completed.stdout.splitlines() if line]
+     _require(len(rows) == 1, "repository path is not uniquely committed")
+     fields = rows[0].split()
+@@ -84,19 +113,68 @@ def _tracked_blob(root: Path, path: str) -> str:
+     return fields[2]
+ 
+ 
+-def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
++def _commit_tree(root: Path, revision: str, expected_tree: str | None = None) -> str:
++    _git(root, "cat-file", "-e", f"{revision}^{{commit}}")
++    tree = _git_line(root, "rev-parse", f"{revision}^{{tree}}")
++    _require(SHA1_PATTERN.fullmatch(tree) is not None, "invalid repository tree identity")
++    if expected_tree is not None:
++        _require(tree == expected_tree, "commit does not resolve to the authoritative tree")
++    _git(root, "cat-file", "-e", f"{tree}^{{tree}}")
++    return tree
++
++
++def _bind_repository(root: Path, authority: Mapping[str, Any]) -> tuple[str, str]:
++    expected_repository = authority.get("repository")
++    _require(expected_repository == "dev091/Project-Om", "trust authority repository mismatch")
++    _require(_git_line(root, "rev-parse", "--is-inside-work-tree") == "true", "authority root is not a Git worktree")
++    top = Path(_git_line(root, "rev-parse", "--show-toplevel")).resolve(strict=True)
++    _require(top == root.resolve(strict=True), "authority root is not the repository top level")
++
++    origins = [line for line in _git(root, "remote", "get-url", "--all", "origin").stdout.splitlines() if line]
++    allowed_origins = authority.get("repository_origins")
++    _require(isinstance(allowed_origins, list) and origins and len(origins) == 1, "canonical origin is missing or ambiguous")
++    _require(origins[0] in allowed_origins, "origin does not identify the authoritative repository")
++
++    target_ref = authority.get("target_ref")
++    _require(isinstance(target_ref, str) and target_ref.startswith("refs/remotes/origin/feature/phase1-water-source-package-3-"), "unexpected target authority ref")
++    target_revision = _git_line(root, "rev-parse", f"{target_ref}^{{commit}}")
++    head_revision = _git_line(root, "rev-parse", "HEAD^{commit}")
++    _require(head_revision == target_revision, "checked-out HEAD is not the authenticated target revision")
++    target_tree = _commit_tree(root, target_revision)
++    _require(_git_line(root, "rev-parse", "HEAD^{tree}") == target_tree, "checked-out target tree mismatch")
++    return target_revision, target_tree
++
++
++def _committed_bytes(root: Path, revision: str, path: str) -> bytes:
++    _tracked_blob(root, revision, path)
++    return _git(root, "cat-file", "blob", f"{revision}:{path}", binary=True).stdout
++
++
++def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any], str, str]:
+     authority_path = root / AUTHORITY_PATH
+     _require(authority_path.is_file(), "missing repository trust authority")
+     authority_bytes = authority_path.read_bytes()
+     authority_blob = _git_blob_sha1(authority_bytes)
+     _require(authority_blob == AUTHORITY_BLOB_SHA1, "trust authority bytes changed")
+-    _require(_tracked_blob(root, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not repository-backed")
+     try:
+         authority = json.loads(authority_bytes)
+     except json.JSONDecodeError as exc:
+         raise WaterSourcePackageError("trust authority is invalid JSON") from exc
+-    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v1", "unknown trust authority")
+-    _require(authority.get("repository") == "dev091/Project-Om", "trust authority repository mismatch")
++    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v2", "unknown trust authority")
++    target_revision, target_tree = _bind_repository(root, authority)
++    _require(_tracked_blob(root, target_revision, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not bound to the target commit")
++    _require(_committed_bytes(root, target_revision, AUTHORITY_PATH) == authority_bytes, "working authority differs from target commit")
++
++    basis_revision = authority.get("basis_revision")
++    basis_tree = authority.get("basis_tree")
++    source_revision = authority.get("source_body_revision")
++    source_tree = authority.get("source_body_tree")
++    _require(SHA1_PATTERN.fullmatch(str(basis_revision)) is not None, "invalid authoritative basis revision")
++    _require(SHA1_PATTERN.fullmatch(str(basis_tree)) is not None, "invalid authoritative basis tree")
++    _require(SHA1_PATTERN.fullmatch(str(source_revision)) is not None, "invalid authoritative source revision")
++    _require(SHA1_PATTERN.fullmatch(str(source_tree)) is not None, "invalid authoritative source tree")
++    _commit_tree(root, str(basis_revision), str(basis_tree))
++    _commit_tree(root, str(source_revision), str(source_tree))
+ 
+     package_path = authority.get("package_path")
+     _require(package_path == "research/evidence/water/v2/source-package.json", "unexpected authoritative package path")
+@@ -105,12 +183,13 @@ def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
+     stored_bytes = stored_path.read_bytes()
+     _require(sha256(stored_bytes).hexdigest() == authority.get("package_sha256"), "authoritative package bytes changed")
+     _require(_git_blob_sha1(stored_bytes) == authority.get("package_blob_sha1"), "authoritative package blob changed")
+-    _require(_tracked_blob(root, package_path) == authority.get("package_blob_sha1"), "package is not repository-backed")
++    _require(_tracked_blob(root, target_revision, package_path) == authority.get("package_blob_sha1"), "package is not bound to the target commit")
++    _require(_committed_bytes(root, target_revision, package_path) == stored_bytes, "working package differs from target commit")
+     try:
+         stored_package = json.loads(stored_bytes)
+     except json.JSONDecodeError as exc:
+         raise WaterSourcePackageError("authoritative package is invalid JSON") from exc
+-    return authority, stored_package
++    return authority, stored_package, target_revision, target_tree
+ 
+ 
+ def _finite_decimal(value: Any, field: str) -> Decimal:
+@@ -144,7 +223,7 @@ def _safe_body_path(root: Path, value: str) -> Path:
+ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: datetime | None = None) -> dict[str, Any]:
+     """Authenticate bytes and validate the complete claim/source graph."""
+ 
+-    authority, stored_package = _load_authority(repository_root)
++    authority, stored_package, target_revision, target_tree = _load_authority(repository_root)
+     _require(package == stored_package, "caller package differs from repository-backed authority")
+     _require(package.get("schema_version") == "project-om-water-source-package-v2.0.0", "unknown schema version")
+     _require(package.get("repository") == "dev091/Project-Om", "repository authority mismatch")
+@@ -209,7 +288,8 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+             _require(retrieval.get("response_sha256") == expected.get("response_sha256"), "response digest is not authoritative")
+             _require(SHA1_PATTERN.fullmatch(str(retrieval.get("repository_blob_sha1", ""))) is not None and retrieval["repository_blob_sha1"] == _git_blob_sha1(payload), "changed repository blob identity")
+             _require(retrieval.get("repository_blob_sha1") == expected.get("repository_blob_sha1"), "repository blob is not authoritative")
+-            _require(_tracked_blob(repository_root, retrieval["repository_path"]) == expected.get("repository_blob_sha1"), "body path is not bound to the checked-out repository commit")
++            _require(_tracked_blob(repository_root, body_revision, retrieval["repository_path"]) == expected.get("repository_blob_sha1"), "body path is not bound to the source revision")
++            _require(_committed_bytes(repository_root, body_revision, retrieval["repository_path"]) == payload, "working body differs from immutable source revision")
+             _require(retrieval["repository_blob_sha1"] not in live_body_blobs, "same body cannot become independent corroboration")
+             live_body_blobs.add(retrieval["repository_blob_sha1"])
+             _require(retrieval.get("repository_revision") == body_revision, "source revision is not the immutable body revision")
+@@ -306,6 +386,8 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+         "assumptions": len(assumptions),
+         "contradictions": len(contradictions),
+         "authenticated": True,
++        "target_revision": target_revision,
++        "target_tree": target_tree,
+         "scientific_truth_certified": False,
+         "physical_capability_certified": False,
+     }
+diff --git a/tests/test_water_source_package.py b/tests/test_water_source_package.py
+index 7431f9a..317b0cb 100644
+--- a/tests/test_water_source_package.py
++++ b/tests/test_water_source_package.py
+@@ -6,7 +6,10 @@ import copy
+ from datetime import datetime, timezone
+ import importlib.util
+ import json
++import os
+ from pathlib import Path
++import shutil
++import subprocess
+ import tempfile
+ import unittest
+ 
+@@ -64,6 +67,24 @@ class WaterSourcePackageTests(unittest.TestCase):
+         with self.assertRaises(MODULE.WaterSourcePackageError):
+             MODULE.validate_package(package, repository_root=root, now=self.now)
+ 
++    def copy_repository(self, parent):
++        destination = Path(parent) / "repository"
++        shutil.copytree(
++            ROOT,
++            destination,
++            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
++        )
++        return destination
++
++    def run_git(self, root, *arguments):
++        return subprocess.run(
++            ["/usr/bin/git", "-C", str(root), *arguments],
++            check=True,
++            capture_output=True,
++            text=True,
++            timeout=5,
++        ).stdout.strip()
++
+     def test_control_exact_package(self):
+         summary = self.validate()
+         self.assertTrue(summary["authenticated"])
+@@ -245,6 +266,76 @@ class WaterSourcePackageTests(unittest.TestCase):
+         attacked["authority"] = {"authenticated": True}
+         self.assert_rejected(attacked)
+ 
++    def test_cycle53_attack_same_tree_different_head_rejected(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = self.copy_repository(directory)
++            tree = self.run_git(root, "rev-parse", "HEAD^{tree}")
++            different = self.run_git(root, "commit-tree", tree, "-p", "HEAD", "-m", "different local head")
++            active_branch = self.run_git(root, "symbolic-ref", "HEAD")
++            self.run_git(root, "update-ref", active_branch, different)
++            self.assert_rejected(copy.deepcopy(self.package), root=root)
++
++    def test_cycle53_attack_missing_source_revision_object_rejected(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = self.copy_repository(directory)
++            revision = "d6658da16b3c8dd38a15fbb4591fc5464f40170c"
++            (root / ".git/objects" / revision[:2] / revision[2:]).unlink()
++            self.assert_rejected(copy.deepcopy(self.package), root=root)
++
++    def test_cycle53_attack_missing_basis_commit_rejected(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = self.copy_repository(directory)
++            revision = "d2800e79b6cea92058e587e860553d44f3442fcf"
++            (root / ".git/objects" / revision[:2] / revision[2:]).unlink()
++            self.assert_rejected(copy.deepcopy(self.package), root=root)
++
++    def test_cycle53_attack_noncanonical_origin_rejected(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = self.copy_repository(directory)
++            self.run_git(root, "remote", "set-url", "origin", "/tmp/not-project-om")
++            self.assert_rejected(copy.deepcopy(self.package), root=root)
++
++    def test_cycle53_attack_path_git_in_non_repository_rejected(self):
++        with tempfile.TemporaryDirectory() as directory:
++            temp = Path(directory)
++            plain = temp / "plain"
++            bindir = temp / "bin"
++            plain.mkdir()
++            bindir.mkdir()
++            fake_git = bindir / "git"
++            fake_git.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
++            fake_git.chmod(0o755)
++            old_path = os.environ.get("PATH", "")
++            os.environ["PATH"] = str(bindir) + os.pathsep + old_path
++            try:
++                self.assert_rejected(copy.deepcopy(self.package), root=plain)
++            finally:
++                os.environ["PATH"] = old_path
++
++    def test_cycle53_malformed_sources_mapping_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["sources"] = {}
++        self.assert_rejected(attacked)
++
++    def test_cycle53_duplicate_claim_id_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["claims"].append(copy.deepcopy(attacked["claims"][0]))
++        self.assert_rejected(attacked)
++
++    def test_cycle53_negative_uncertainty_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "-0.040"
++        self.assert_rejected(attacked)
++
++    def test_cycle53_unavailable_byte_authority_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        historical = next(
++            source for source in attacked["sources"]
++            if source["retrieval"]["status"] == "EXPLICITLY_UNAVAILABLE"
++        )
++        historical["retrieval"]["repository_path"] = "unverified-body.txt"
++        self.assert_rejected(attacked)
++
+     def test_case_inventory_is_stable(self):
+         self.assertEqual(len(ATTACK_CASE_IDS), 20)
+         self.assertEqual(len(CONTROL_CASE_IDS), 5)
