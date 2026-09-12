@@ -56,17 +56,17 @@ class PNAContractTests(unittest.TestCase):
         "research/operations/cycles/20260912T000035Z-cycle40-artifacts/"
         "safety_review_recovery/sources.json"
     )
-    LOCAL_ARTIFACT_BYTE_SOURCE = (
-        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/review_harness.py"
+    FIXTURE_ARTIFACT_BYTE_SOURCE = (
+        REPOSITORY_ROOT / "tests/fixtures/pna/cycle40_review_harness.py"
     )
-    LOCAL_SOURCE_BYTE_SOURCE = (
-        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/sources.json"
+    FIXTURE_SOURCE_BYTE_SOURCE = (
+        REPOSITORY_ROOT / "tests/fixtures/pna/cycle40_sources.json"
     )
     LOCAL_CONTROL_ARTIFACT_PATH = (
         "research/operations/cycle40-agent-output/recovery/review_harness.py"
     )
-    ARTIFACT_PAYLOAD = LOCAL_ARTIFACT_BYTE_SOURCE.read_bytes()
-    SOURCE_PAYLOAD = LOCAL_SOURCE_BYTE_SOURCE.read_bytes()
+    ARTIFACT_PAYLOAD = FIXTURE_ARTIFACT_BYTE_SOURCE.read_bytes()
+    SOURCE_PAYLOAD = FIXTURE_SOURCE_BYTE_SOURCE.read_bytes()
 
     def valid_request(self) -> PNAValidationRequest:
         elements = (
@@ -243,6 +243,32 @@ class PNAContractTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "absent from authenticated state"):
             self.validate_valid(pr_head_source_substitution)
+
+    def test_checked_in_byte_sources_match_durable_manifest_bindings(self):
+        manifest = pna_trust.load_pna_trust_manifest()
+        repository_run = next(
+            item for item in manifest.run_artifacts
+            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+        )
+        repository_source = next(
+            item for item in manifest.sources
+            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+        )
+
+        self.assertEqual(repository_run.source_revision, self.OPERATIONS_REVISION)
+        self.assertEqual(repository_run.artifact_path, self.ARTIFACT_PATH)
+        self.assertEqual(repository_run.payload_sha256, sha256(self.ARTIFACT_PAYLOAD).hexdigest())
+        self.assertEqual(
+            repository_run.payload_git_blob_sha1,
+            "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+        )
+        self.assertEqual(repository_source.source_revision, self.OPERATIONS_REVISION)
+        self.assertEqual(repository_source.repository_path, self.SOURCE_PATH)
+        self.assertEqual(repository_source.payload_sha256, sha256(self.SOURCE_PAYLOAD).hexdigest())
+        self.assertEqual(
+            repository_source.payload_git_blob_sha1,
+            "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+        )
 
     def test_unsupported_run_and_unavailable_source_body_fail_closed(self):
         request = self.valid_request()
