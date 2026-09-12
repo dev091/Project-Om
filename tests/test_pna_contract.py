@@ -4,9 +4,11 @@ from copy import deepcopy
 from dataclasses import replace
 from fractions import Fraction
 from hashlib import sha256
+import json
 import operator
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from src.brahma import pna_trust
 from src.brahma.pna import (
@@ -187,11 +189,11 @@ class PNAContractTests(unittest.TestCase):
     def test_trust_root_loads_from_fixed_origin_and_detects_tampering(self):
         manifest = pna_trust.load_pna_trust_manifest()
         self.assertEqual(manifest.repository, "dev091/Project-Om")
-        self.assertTrue(manifest.origin.endswith("src/brahma/pna_trust_manifest.v1.json"))
+        self.assertTrue(manifest.origin.endswith("src/brahma/pna_trust_manifest.v2.json"))
         self.assertEqual(len(manifest.run_artifacts), 2)
         self.assertEqual(len(manifest.sources), 2)
         payload = (Path(pna_trust.__file__).with_name(
-            "pna_trust_manifest.v1.json"
+            "pna_trust_manifest.v2.json"
         )).read_bytes()
         with self.assertRaisesRegex(ValueError, "compiled trust root"):
             pna_trust._decode_manifest(payload + b"\n", origin="tampered")
@@ -199,6 +201,11 @@ class PNAContractTests(unittest.TestCase):
     def test_repository_trust_uses_durable_operations_revision_and_path(self):
         manifest = pna_trust.load_pna_trust_manifest()
         authority = dict(manifest.authority)
+        self.assertNotIn("code_revision", authority)
+        self.assertEqual(
+            authority["source_review_revision"],
+            "8120f04aa128199ebc2d0a2117c15181e81c309d",
+        )
         self.assertEqual(authority["operations_artifact_revision"], self.OPERATIONS_REVISION)
         repository_run = next(
             item for item in manifest.run_artifacts
@@ -243,6 +250,30 @@ class PNAContractTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "absent from authenticated state"):
             self.validate_valid(pr_head_source_substitution)
+
+    def test_manifest_rejects_legacy_or_unbound_review_revision(self):
+        manifest_path = Path(pna_trust.__file__).with_name(
+            "pna_trust_manifest.v2.json"
+        )
+        raw = json.loads(manifest_path.read_bytes())
+
+        legacy = deepcopy(raw)
+        legacy["authority"]["code_revision"] = legacy["authority"].pop(
+            "source_review_revision"
+        )
+        legacy_payload = json.dumps(legacy, indent=2).encode() + b"\n"
+        with patch.object(
+            pna_trust, "_MANIFEST_SHA256", sha256(legacy_payload).hexdigest()
+        ), self.assertRaisesRegex(ValueError, "unknown or missing fields"):
+            pna_trust._decode_manifest(legacy_payload, origin="legacy-control")
+
+        unbound = deepcopy(raw)
+        unbound["authority"]["source_review_revision"] = "0" * 40
+        unbound_payload = json.dumps(unbound, indent=2).encode() + b"\n"
+        with patch.object(
+            pna_trust, "_MANIFEST_SHA256", sha256(unbound_payload).hexdigest()
+        ), self.assertRaisesRegex(ValueError, "bounded historical review control"):
+            pna_trust._decode_manifest(unbound_payload, origin="unbound-control")
 
     def test_checked_in_byte_sources_match_durable_manifest_bindings(self):
         manifest = pna_trust.load_pna_trust_manifest()
