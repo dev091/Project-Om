@@ -137,6 +137,70 @@
       "result": "semantic golden MATCH; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
     }
   ],
+  "published_ci_and_clean_tree_correction": {
+    "external_ci_failure": {
+      "head": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+      "workflow_run_id": 34668003250,
+      "job_id": 103483753700,
+      "conclusion": "failure",
+      "tests_ran_before_collection_error": 83,
+      "error": "FileNotFoundError at tests/test_pna_contract.py:68 for research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "receipt": "logs/github-ci-run-34668003250-failure.json"
+    },
+    "clean_tree_method": {
+      "command": "tar-copy local candidate excluding ./research/operations/cycle40-agent-output, __pycache__, and *.pyc",
+      "excluded_path_absent": true,
+      "runtime_fetch": false,
+      "receipt": "logs/clean-tree-verification-summary.json"
+    },
+    "commands": [
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python -m py_compile src/brahma/pna_trust.py src/brahma/pna.py tests/test_pna_contract.py tests/fixtures/pna/cycle40_review_harness.py",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python -m compileall -q src tests",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python tests/fixtures/pna/cycle40_review_harness.py",
+        "exit_code": 0,
+        "result": "55/55 expected; G 12/12, W 12/12 and R 28/28 rejected; P 3/3 accepted; zero unsafe/false; stdout SHA-256 70faa3de..."
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -q tests.test_pna_contract tests.test_integrity_regressions tests.test_water_reference",
+        "exit_code": 0,
+        "result": "38/38 PASS"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -q",
+        "exit_code": 0,
+        "result": "98/98 PASS; one Starlette deprecation warning"
+      },
+      {
+        "command": "bounded repository-positive receipt from fixture bytes and manifest-pinned durable authority",
+        "exit_code": 0,
+        "result": "provenance PASS; isotope UNRESOLVED; nuclide NOT_EVALUATED; energy null; device/physical false"
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference",
+        "exit_code": 0,
+        "result": "semantic golden MATCH; stdout SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+      },
+      {
+        "command": "patch -p1 --dry-run -i parent-745c-ci-fix.diff",
+        "exit_code": 0,
+        "result": "review diff applies to reconstructed/authenticated 745c parent"
+      },
+      {
+        "command": "sha256sum -c SHA256SUMS and corrected Git-blob verification loop",
+        "exit_code": 0,
+        "result": "55/55 SHA-256 PASS and 55/55 Git blob PASS"
+      }
+    ]
+  },
   "preserved_nonfinal_attempts": [
     {
       "command": "/usr/bin/time ... python -m py_compile ...",
@@ -161,6 +225,26 @@
       "completed_at": "2026-09-12T02:16:58.090Z",
       "exit_code": 5,
       "classification": "mis-specified discovery root; 0 tests ran; corrected -s tests command passed 96 tests"
+    },
+    {
+      "command": "first clean-tree repository-positive summary probe",
+      "exit_code": 1,
+      "classification": "diagnostic probe referenced nonexistent PNAValidationReport.process_energy_accounting; no gate was run or counted"
+    },
+    {
+      "command": "second clean-tree repository-positive summary probe",
+      "exit_code": 1,
+      "classification": "diagnostic probe referenced nonexistent ProcessIdentity.device_energy_j; corrected probe read benchmark boundary fields and passed"
+    },
+    {
+      "command": "first artifact Git-blob verification awk loop",
+      "exit_code": 1,
+      "classification": "verifier retained a leading path space and attempted nonexistent paths; SHA-256 verification had passed; corrected read loop passed all blobs"
+    },
+    {
+      "command": "second artifact Git-blob verification read loop",
+      "exit_code": 2,
+      "classification": "trailing blank line was treated as an empty path; corrected loop skipped blank records and passed all blobs"
     }
   ]
 }

@@ -11,6 +11,22 @@
       "boundary": "Authenticates repository bytes and revision, not scientific truth or runtime freshness."
     },
     {
+      "source_id": "SRC:C43:REPO:PR1:PUBLISHED",
+      "url": "https://github.com/dev091/Project-Om/commit/745c056d76849ebbd7a77ffda0f52059b0fc328d",
+      "type": "primary_repository_commit",
+      "evidence_grade": "A",
+      "claim": "The first Cycle 43 recovery candidate was published at this exact draft-PR head; tests/test_pna_contract.py had blob 26891b3c... before the CI correction.",
+      "boundary": "Publication does not imply CI success, review acceptance, or merge."
+    },
+    {
+      "source_id": "SRC:C43:GITHUB:CI:34668003250",
+      "url": "https://github.com/dev091/Project-Om/actions/runs/34668003250/job/103483753700",
+      "type": "primary_ci_execution_log",
+      "evidence_grade": "A",
+      "claim": "CI at 745c056d failed because a clean checkout lacked the local-only Cycle 40 staging path read by tests/test_pna_contract.py; 83 tests otherwise ran.",
+      "boundary": "The failure diagnoses packaging/test portability; it does not falsify the separately pinned durable operations blobs."
+    },
+    {
       "source_id": "SRC:C43:OPS:C42",
       "url": "https://github.com/dev091/Project-Om/commit/954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
       "type": "primary_operations_commit",
@@ -73,6 +89,7 @@
     "Known synthetic P01 bytes remain a compatibility regression control and cannot authenticate CIAAW response bytes.",
     "Unsupported or future runs require a separately reviewed manifest update and fail closed until then.",
     "Repository provenance requires a revision/path pair that actually exists at that revision; identical local bytes alone are insufficient."
+    ,"Checked-in fixture copies are test byte sources only; authority remains the manifest-pinned operations revision/path/blob/SHA and no runtime network fetch occurs."
   ],
   "unknowns": [
     "Fresh CIAAW/NIST response-body bytes remain unavailable in the inherited evidence package.",
@@ -85,6 +102,12 @@
       "statement": "The first candidate associated local cycle40-agent-output paths with PR head 8120f04, but exact GitHub fetches at that revision/path returned 404.",
       "resolution": "Repository-positive entries now bind durable operations commit e6e3a486... and exact cycles/... paths; legacy old-path entries remain local controls only.",
       "status": "RESOLVED_BEFORE_PUBLICATION"
+    },
+    {
+      "contradiction_id": "CON:C43:CI-HIDDEN-PATH:002",
+      "statement": "The published 745c candidate passed in the shared workspace but CI could not import tests because test setup read a local-only operations staging path.",
+      "resolution": "Two exact durable-artifact byte copies were added under tests/fixtures/pna, their SHA-256 and Git blobs are asserted against the immutable manifest, and the full gate was rerun in a clean copy that excluded research/operations/cycle40-agent-output.",
+      "status": "RESOLVED_LOCALLY_PENDING_PUBLICATION_AND_CI"
     }
   ],
   "falsification_conditions": [
@@ -92,5 +115,6 @@
     "Any unsupported run/source tuple earns provenance PASS.",
     "Synthetic P01 bytes are represented as an authenticated CIAAW response.",
     "A payload passes while either its SHA-256 or Git blob ID differs from the pinned record."
+    ,"A clean checkout without research/operations/cycle40-agent-output cannot import or execute the tests."
   ]
 }

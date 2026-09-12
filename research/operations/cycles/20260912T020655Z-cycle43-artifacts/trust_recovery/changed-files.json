@@ -1,67 +1,51 @@
 {
-  "schema_version": "project-om-remediation-2-recovery-changed-files-v1",
-  "review_base": "failed Cycle 42 candidate preserved at operations commit 954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
-  "draft_pr_base_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "schema_version": "project-om-remediation-2-ci-correction-changed-files-v1",
+  "cycle_id": "20260912T020655Z",
+  "review_parent": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+  "parent_authentication": {
+    "tests/test_pna_contract.py": {
+      "remote_git_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
+      "local_before_git_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
+      "status": "MATCH"
+    }
+  },
   "files": [
     {
-      "path": "src/brahma/pna.py",
-      "before_git_blob": "f1148a35b35173803970e97d999e1455245c764e",
-      "after_git_blob": "5d9634a55c8331f20c21847ec138aa089d0b945a",
-      "after_sha256": "5fb046f09976a143c9718ea77f19d7061f9bf558f87f7340ddbb32da08c070e8",
-      "bytes": 24004
-    },
-    {
-      "path": "src/brahma/pna_trust.py",
-      "before_git_blob": null,
-      "after_git_blob": "69a7ae21bf983946c7695d27beb51f4adf19f476",
-      "after_sha256": "d92cd0cf135c9dc9e4899e9fe59660e553e18aa81e51a0fd6b5601227983238a",
-      "bytes": 10083
-    },
-    {
-      "path": "src/brahma/pna_trust_manifest.v1.json",
-      "before_git_blob": null,
-      "after_git_blob": "351f54aa9c4eed57bbce05e89439fa0c8e24e419",
-      "after_sha256": "998ed4f2121748fd916011801701e0277addfce7948af839dfb0ff5eb2e273f0",
-      "bytes": 3091
-    },
-    {
       "path": "tests/test_pna_contract.py",
-      "before_git_blob": "1f1f81bf3aa9eca0b112e01f14609665267c7b8b",
-      "after_git_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
-      "after_sha256": "963995bf8486251b3aa9ea0e1cf7801308c1c59145f5158803cb742a3e6ffdb5",
-      "bytes": 31013
+      "before_git_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
+      "after_git_blob": "b6360c96cff795a4f6897e603a97ce8b4ab2a18f",
+      "after_sha256": "a1a8c8cd4130e0abe6c6b17fe73fd1999b1f5e282b513e08bcf3414297fa18f0",
+      "bytes": 32241
+    },
+    {
+      "path": "tests/fixtures/pna/cycle40_review_harness.py",
+      "before_git_blob": null,
+      "after_git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "after_sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10",
+      "bytes": 24920,
+      "authority": "byte-source copy only; authoritative revision/path remains e6e3a486.../research/operations/cycles/.../review_harness.py"
+    },
+    {
+      "path": "tests/fixtures/pna/cycle40_sources.json",
+      "before_git_blob": null,
+      "after_git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "after_sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867",
+      "bytes": 8182,
+      "authority": "byte-source copy only; authoritative revision/path remains e6e3a486.../research/operations/cycles/.../sources.json"
     }
   ],
-  "unchanged_cycle42_candidate_files": [
-    "src/brahma/core.py",
-    "src/brahma/feasibility.py",
-    "src/brahma/provenance.py",
-    "src/brahma/schemas.py",
-    "src/council/evidence.py"
-  ],
-  "exact_pr1_changed_paths": [
-    "src/brahma/core.py",
-    "src/brahma/feasibility.py",
+  "unchanged_trust_authority_files": [
     "src/brahma/pna.py",
     "src/brahma/pna_trust.py",
-    "src/brahma/pna_trust_manifest.v1.json",
-    "src/brahma/provenance.py",
-    "src/brahma/schemas.py",
-    "src/council/evidence.py",
-    "tests/test_pna_contract.py"
+    "src/brahma/pna_trust_manifest.v1.json"
   ],
-  "recovery_diff": {
-    "path": "recovery.diff",
-    "sha256": "174ffb3bdf3ef972f558d0782a06a687d086781d21fb856910147384bea2b52a",
-    "git_blob": "1336ec162e41ba6d4fe0b2b36292e98a24c13b63",
-    "bytes": 30780
-  },
-  "exact_pr1_review_diff": {
-    "path": "review.diff",
-    "base_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
-    "baseline_reconstruction": "Cycle 42 diff was reversed and all seven reconstructed blobs matched the recorded exact-PR1 before blobs before comparison.",
-    "sha256": "e37caa70777341fe5aa5870a5286e378275efa057b265fb80e1c1d7a8bfb606f",
-    "git_blob": "dcf93142fe83c42180c4bc77f5336ffbf0bcf240",
-    "bytes": 67758
+  "review_diff": {
+    "path": "parent-745c-ci-fix.diff",
+    "base_head": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+    "dry_run_applies": true,
+    "sha256": "85f4b304098df1b61a12aac538985338de67152e0fe49379fabe0d57cb421825",
+    "git_blob": "a2078ca4f9d84f4e9f11cf45f9f5bc17cf9cd93e",
+    "bytes": 36670
   }
 }
+
