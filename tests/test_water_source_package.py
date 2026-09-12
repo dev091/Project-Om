@@ -91,7 +91,27 @@ class WaterSourcePackageTests(unittest.TestCase):
         cls.review_path = "research/operations/results/test-predecessor-review.json"
         review = cls.authority_root / cls.review_path
         review.parent.mkdir(parents=True)
-        review.write_text('{"disposition":"REJECT","test_fixture_only":true}\n', encoding="utf-8")
+        review.write_text(
+            json.dumps(
+                {
+                    "schema_version": "1.0",
+                    "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
+                    "agent_id": "safety_ethics_governance::skeptic_red_team",
+                    "status": "failed",
+                    "disposition": "REJECT",
+                    "target": {
+                        "pr": 9,
+                        "revision": "7793188bc49f7382dd6df85460940969430733b0",
+                        "tree": "10426611482b8d05121f0d444a863e75536f3f9e",
+                    },
+                    "test_fixture_only": True,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "add", cls.review_path], check=True)
         subprocess.run(
             ["/usr/bin/git", "-C", str(cls.authority_root), "commit", "-m", "test review checkpoint"],
@@ -123,6 +143,7 @@ class WaterSourcePackageTests(unittest.TestCase):
             "review_result_revision": operations_checkpoint,
             "review_result_path": cls.review_path,
             "review_result_blob": review_blob,
+            "authorization_status": "AUTHORIZED_TARGET_BINDING_FOR_INDEPENDENT_REVIEW",
         }
         path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "add", cls.authority_path], check=True)
@@ -138,12 +159,22 @@ class WaterSourcePackageTests(unittest.TestCase):
             ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", f"HEAD:{cls.authority_path}"],
             check=True, capture_output=True, text=True,
         ).stdout.strip()
+        cls.authority_revision = revision
+        cls.authority_tree = subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", "HEAD^{tree}"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        cls.authority_blob = blob
+        cls.authority_digest = sha256(path.read_bytes()).hexdigest()
         cls.target_authority = MODULE.load_target_authority(
             authority_repository_root=cls.authority_root,
             authority_repository_revision=revision,
+            authority_repository_tree=cls.authority_tree,
             authority_path=cls.authority_path,
             authority_blob_sha1=blob,
-            authority_bytes_sha256=sha256(path.read_bytes()).hexdigest(),
+            authority_bytes_sha256=cls.authority_digest,
         )
 
     @classmethod
@@ -188,6 +219,42 @@ class WaterSourcePackageTests(unittest.TestCase):
             text=True,
             timeout=5,
         ).stdout.strip()
+
+    def authority_copy(self, parent):
+        destination = Path(parent) / "operations"
+        subprocess.run(
+            ["/usr/bin/git", "clone", "--no-hardlinks", "-q", str(self.authority_root), str(destination)],
+            check=True,
+            capture_output=True,
+        )
+        return destination
+
+    def authority_ids(self, root):
+        revision = self.run_git(root, "rev-parse", "HEAD")
+        path = root / self.authority_path
+        return {
+            "authority_repository_root": root,
+            "authority_repository_revision": revision,
+            "authority_repository_tree": self.run_git(root, "rev-parse", "HEAD^{tree}"),
+            "authority_path": self.authority_path,
+            "authority_blob_sha1": self.run_git(root, "rev-parse", f"HEAD:{self.authority_path}"),
+            "authority_bytes_sha256": sha256(path.read_bytes()).hexdigest(),
+        }
+
+    def commit_fixture(self, root, message):
+        env = os.environ.copy()
+        env.update({
+            "GIT_AUTHOR_NAME": "Project Om test fixture",
+            "GIT_AUTHOR_EMAIL": "test@invalid.example",
+            "GIT_COMMITTER_NAME": "Project Om test fixture",
+            "GIT_COMMITTER_EMAIL": "test@invalid.example",
+        })
+        subprocess.run(
+            ["/usr/bin/git", "-C", str(root), "commit", "-m", message],
+            check=True,
+            capture_output=True,
+            env=env,
+        )
 
     def test_control_exact_package(self):
         summary = self.validate()
@@ -407,6 +474,84 @@ class WaterSourcePackageTests(unittest.TestCase):
             self.run_git(root, "config", "url.https://github.com/dev091/Project-Om.git.insteadOf", "om-spoof:")
             self.assertEqual(self.run_git(root, "remote", "get-url", "origin"), "https://github.com/dev091/Project-Om.git")
             self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle56_attack_canonical_origin_with_local_insteadof_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            self.run_git(root, "config", "url.https://attacker.invalid/repo.git.insteadOf", "https://github.com/dev091/Project-Om.git")
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle56_attack_wrong_selected_authority_tree_rejected(self):
+        with self.assertRaises(MODULE.WaterSourcePackageError):
+            MODULE.load_target_authority(
+                authority_repository_root=self.authority_root,
+                authority_repository_revision=self.authority_revision,
+                authority_repository_tree="0" * 40,
+                authority_path=self.authority_path,
+                authority_blob_sha1=self.authority_blob,
+                authority_bytes_sha256=self.authority_digest,
+            )
+
+    def test_cycle56_attack_unselected_same_tree_descendant_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.authority_copy(directory)
+            env = os.environ.copy()
+            env.update({
+                "GIT_AUTHOR_NAME": "Project Om test fixture",
+                "GIT_AUTHOR_EMAIL": "test@invalid.example",
+                "GIT_COMMITTER_NAME": "Project Om test fixture",
+                "GIT_COMMITTER_EMAIL": "test@invalid.example",
+            })
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(root), "commit", "--allow-empty", "-m", "unselected descendant"],
+                check=True,
+                capture_output=True,
+                env=env,
+            )
+            with self.assertRaises(MODULE.WaterSourcePackageError):
+                MODULE.load_target_authority(**self.authority_ids(root))
+
+    def test_cycle56_attack_authority_schema_or_status_rejected(self):
+        mutations = (
+            ("unknown field", lambda record: record.update({"unreviewed": True})),
+            ("revoked", lambda record: record.update({"authorization_status": "REVOKED"})),
+            ("missing status", lambda record: record.pop("authorization_status")),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
+                root = self.authority_copy(directory)
+                path = root / self.authority_path
+                record = json.loads(path.read_text(encoding="utf-8"))
+                mutate(record)
+                path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                self.run_git(root, "add", self.authority_path)
+                self.commit_fixture(root, label)
+                with self.assertRaises(MODULE.WaterSourcePackageError):
+                    MODULE.load_target_authority(**self.authority_ids(root))
+
+    def test_cycle56_attack_unrelated_predecessor_review_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.authority_copy(directory)
+            review = root / self.review_path
+            payload = json.loads(review.read_text(encoding="utf-8"))
+            payload.update({"task_id": "unrelated-task", "status": "completed", "disposition": "ACCEPT"})
+            review.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            self.run_git(root, "add", self.review_path)
+            self.commit_fixture(root, "unrelated predecessor")
+            checkpoint = self.run_git(root, "rev-parse", "HEAD")
+            review_blob = self.run_git(root, "rev-parse", f"HEAD:{self.review_path}")
+            authority = root / self.authority_path
+            record = json.loads(authority.read_text(encoding="utf-8"))
+            record.update({
+                "operations_checkpoint": checkpoint,
+                "review_result_revision": checkpoint,
+                "review_result_blob": review_blob,
+            })
+            authority.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            self.run_git(root, "add", self.authority_path)
+            self.commit_fixture(root, "reissue authority")
+            with self.assertRaises(MODULE.WaterSourcePackageError):
+                MODULE.load_target_authority(**self.authority_ids(root))
 
     def test_cycle54_attack_local_include_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
