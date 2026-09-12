@@ -22,7 +22,8 @@ The correction was published by a non-forced fast-forward to draft PR #1 as exac
 - Main remained `9a6265a503dcaf2e56298927355859e9e8aa6b9c` and was not written.
 - Draft PR #1 is open/draft/unmerged at `8d99f1dbeea805234e55cead1e66442d73bac401`.
 - Draft PR #2 was inspected at `c978898184b815655597715882f09d2bb0cb0c9c`; its `AGENTS.md`, Workbench skill and Workbench operations instructions were read. PR #2 code and runner were not imported or executed in this cycle.
-- GitHub recorded zero submitted reviews on PR #1 and zero on PR #2 at finalization time.
+- Draft PR #3 integration branch was rechecked and remained exactly `07f011de76cc9a02f1cf7ab83142d7873863e5be`. Its integration plan is stale by design at the old PR #1 input `8120f04...`; no integration update was attempted before the new trust head receives independent review.
+- GitHub recorded zero submitted reviews on PR #1, PR #2 and PR #3 at finalization time.
 - Command processes were not counted as independent agents.
 
 ## Gates and next dependency

@@ -5621,21 +5621,47 @@
       ],
       "error": null,
       "execution_reference": "/root/c43_rem2_trust_recovery",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T02:50:50.071Z",
+      "output": "# Cycle 43 root finalization\n\n## Outcome\n\nOne actual task-scoped Council execution, `scientific_computing::computational_scientist`, completed the Remediation 2 trust-recovery task. It replaced Cycle 42's bounded in-module trust maps with an immutable module-adjacent manifest and loader bound to exact repository/operations revisions, paths, SHA-256 values and Git blob IDs. Caller assertions, unsupported runs and sources whose bytes are `EXPLICITLY_UNAVAILABLE` cannot earn provenance `PASS`.\n\nThe first published candidate, `745c056d76849ebbd7a77ffda0f52059b0fc328d`, exposed a clean-checkout-only test defect in GitHub CI run `34668003250`: one test imported bytes from a local operations staging path absent from the PR tree. The failure is preserved. Under the same agent identity and lifecycle, the test was corrected to use checked-in byte-source copies whose SHA-256 and Git blob IDs equal the durable Cycle 40 operations artifacts. Authority remains the manifest-pinned operations commit and exact durable paths; the fixture copies are not a second authority and no runtime network fetch occurs.\n\nThe correction was published by a non-forced fast-forward to draft PR #1 as exact head `8d99f1dbeea805234e55cead1e66442d73bac401`. GitHub Research-99 Core CI run `34668760208`, job `103485943198`, completed successfully with **98/98 tests PASS**. The earlier failed run was not rerun or rewritten.\n\n## Executed evidence\n\n- Agent: `/root/c43_rem2_trust_recovery`; run `20260912T020655Z-rem2-trust-recovery`; started `2026-09-12T02:06:55.535Z`.\n- Immutable harness: **55/55** expected dispositions; G01-G12 **12/12 rejected**, W01-W12 **12/12 rejected**, R01-R28 **28/28 rejected**, P01-P03 **3/3 accepted**, zero unsafe accepts and zero false rejects.\n- Clean-tree affected tests: **38/38 PASS**. Clean-tree full suite: **98/98 PASS**.\n- Exact-head GitHub gate: compile PASS and **98/98 PASS** on `8d99f1d...`.\n- Water golden stayed byte-identical, SHA-256 `9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6`.\n- Scientific boundary stayed conservative: isotope `UNRESOLVED`; nuclide `NOT_EVALUATED`; device and physical execution false; minimum/upstream energy null.\n\n## Reconciliation and review state\n\n- Main remained `9a6265a503dcaf2e56298927355859e9e8aa6b9c` and was not written.\n- Draft PR #1 is open/draft/unmerged at `8d99f1dbeea805234e55cead1e66442d73bac401`.\n- Draft PR #2 was inspected at `c978898184b815655597715882f09d2bb0cb0c9c`; its `AGENTS.md`, Workbench skill and Workbench operations instructions were read. PR #2 code and runner were not imported or executed in this cycle.\n- Draft PR #3 integration branch was rechecked and remained exactly `07f011de76cc9a02f1cf7ab83142d7873863e5be`. Its integration plan is stale by design at the old PR #1 input `8120f04...`; no integration update was attempted before the new trust head receives independent review.\n- GitHub recorded zero submitted reviews on PR #1, PR #2 and PR #3 at finalization time.\n- Command processes were not counted as independent agents.\n\n## Gates and next dependency\n\nVishnu and contract freeze remain **REJECT_PENDING_INDEPENDENT_EXACT_HEAD_REVIEW**. Mahesh remains **DIGITAL_ONLY**. Phase 1 remains **IN_PROGRESS**. Green software tests authenticate bounded repository bytes and fail-closed behavior; they are not a physical experiment or proof of scientific truth.\n\nThe newly ready oldest queued task is `phase1-remediation-2/safety_ethics_governance::skeptic_red_team`, which must independently attack exact head `8d99f1d...`. The Metrology reproducibility task remains queued behind that review. No merge, deployment, external contact, paid service, credential/billing/permission change or physical activity occurred.\n",
+      "output_sha256": "59b3c6e9a2a6abd7688a96d17edcff14cea311fb574325de08796d9ac1c26c0a",
       "ownership": "Source and tests on the existing separate draft-PR branch plus task-scoped evidence only; no merge, main write, physical action, external contact, credential or billing change.",
-      "provenance": null,
+      "provenance": {
+        "cycle_id": "20260912T020655Z",
+        "run_id": "20260912T020655Z-rem2-trust-recovery",
+        "started_at": "2026-09-12T02:06:55.535Z",
+        "finished_at": "2026-09-12T02:50:50.071Z",
+        "execution_reference": "/root/c43_rem2_trust_recovery",
+        "operations_start_commit": "ca04b4b2079a7bd29115e1433769ac1577b9461c",
+        "operations_start_state_blob": "1b356e652788fb2d43f10d08d67c51d251a98690",
+        "artifact_commit": "a1be54b99c6eeaa6c7f5a498bf452847a381bf24",
+        "cycle_artifact_blob": "c506d282624dfe5d499ea01f62a84db156fa2fd1",
+        "source_review_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+        "first_published_revision": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+        "code_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "exact_head_ci_run_id": "34668760208",
+        "exact_head_ci_job_id": "103485943198",
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/a1be54b99c6eeaa6c7f5a498bf452847a381bf24/research/operations/cycles/20260912T020655Z-cycle43-artifacts/trust_recovery/terminal-report.md",
+          "https://github.com/dev091/Project-Om/blob/a1be54b99c6eeaa6c7f5a498bf452847a381bf24/research/operations/cycles/20260912T020655Z-cycle43-root-finalization/finalization.md",
+          "https://github.com/dev091/Project-Om/commit/745c056d76849ebbd7a77ffda0f52059b0fc328d",
+          "https://github.com/dev091/Project-Om/commit/8d99f1dbeea805234e55cead1e66442d73bac401",
+          "https://github.com/dev091/Project-Om/pull/1",
+          "https://github.com/dev091/Project-Om/actions/runs/34668003250",
+          "https://github.com/dev091/Project-Om/actions/runs/34668760208",
+          "https://github.com/dev091/Project-Om/commit/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
+        ]
+      },
       "question": "Replace the blocked bounded trust fixtures with a repository/operations-backed immutable authentication integration, then close R01-R28 without caller self-assertion or falsely authenticated source bytes.",
       "queued_at": "2026-09-12T01:32:13.301Z",
       "recovery_for": "phase1-remediation-2/scientific_computing::computational_scientist",
       "role": "computational_scientist",
       "run_id": "20260912T020655Z-rem2-trust-recovery",
       "started_at": "2026-09-12T02:06:55.535Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-remediation-2-recovery-1/scientific_computing::computational_scientist",
       "team_id": "scientific_computing"
     }
   ],
-  "updated_at": "2026-09-12T02:06:55.535Z"
+  "updated_at": "2026-09-12T02:50:50.071Z"
 }
