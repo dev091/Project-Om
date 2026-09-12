@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260912T135846Z",
+  "task_id": "phase1-water-source-package-4-review/safety_ethics_governance::skeptic_red_team",
+  "run_id": "20260912T135846Z-pr10-authority-review",
+  "agent_id": "safety_ethics_governance::skeptic_red_team",
+  "execution_reference": "/root/c55_pr10_authority_review",
+  "status": "failed",
+  "started_at": "2026-09-12T14:19:16Z",
+  "finished_at": "2026-09-12T14:31:39Z",
+  "target": {
+    "pr": 10,
+    "revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+    "tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea"
+  },
+  "authority": {
+    "commit": "cdf7a897ee1c746ecd8ba9b9baf2743c4a48737b",
+    "tree": "03e1b5b82e5a741bdc7be614b6e82821ca9b9b03",
+    "path": "research/operations/authorities/20260912T135551Z-pr10-water-target.json",
+    "blob": "d0118a52cdf4026f36c6065928f7874b4b95337c",
+    "sha256": "45691aa2be38d41f01a0f76df3dbe289bd7368c729094e57543fcbc782c78ffd"
+  },
+  "tests": {
+    "implementation_manifest": "13/13",
+    "focused_initial": "40 pass, 1 fixture error",
+    "focused_retry": "41/41",
+    "affected": "90/90",
+    "full": "261/261",
+    "fresh": "12 safe, 6 unsafe accepts, 0 false rejects"
+  },
+  "blockers": [
+    "PR10-B01: unselected descendant authority revision accepted.",
+    "PR10-B02: unknown authority field and REVOKED/missing authorization_status accepted.",
+    "PR10-B03: unrelated ACCEPT predecessor review accepted.",
+    "PR10-B04: canonical raw origin plus repository-local insteadOf accepted."
+  ],
+  "limitations": [
+    "Private Git object packs unavailable in review runtime; exact remote tree authenticated via connector, execution used separately built authority repositories.",
+    "Four historical source bodies remain unavailable and unverified."
+  ],
+  "evidence": {
+    "artifact_commit": "0780607e9cc9a0ff97ebd9dff2b5a6986e1be75e",
+    "terminal_blob": "d342f8c050d7b9cfe88feee3ecec47a1332caaad",
+    "manifest_blob": "1849ebd047a059cb6b31a65fd3337a793a5f764f",
+    "terminal_sha256": "2debc19c7fa68668b26ef7daec154527483b7601fd216b5b5f2c3da40d31e483",
+    "manifest_sha256": "074a38c462fa876ab221f604790ad148b3847bb2eee52fca0e8117d4cd14ad8c"
+  },
+  "disposition": "REJECT",
+  "next": "phase1-water-source-package-5/chemistry_molecular::computational_scientist",
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  }
+}
