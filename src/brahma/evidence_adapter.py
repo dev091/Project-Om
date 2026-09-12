@@ -15,8 +15,26 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_OPERATIONS_AUTHORITY_COMMIT = "e23c4f6648775981c1f74f57e9b9e8a26ff258f6"
-_AUTHORIZED_BASIS_REVISION = "56a90f32a3c31e1f2178a5e3daa1f0e0f4e8f2a1"
+_AUTHORIZED_BASIS_REVISION = "64884c229a1bbe46a81e64120507140c36a79b4c"
+_LIFECYCLE_START_CHECKPOINT = "e5da033de28681c33ee2e4d696d4fa9ae1bb2fe1"
+_AUTHORITY_PATH = (
+    "research/operations/authorities/"
+    "20260912T155925Z-pr12-b01-b05-remediation.json"
+)
+_AUTHORITY_KEYS = {
+    "authority_branch", "disposition", "issued_from_checkpoint", "repository",
+    "schema_version", "status", "target", "task_id",
+}
+_AUTHORITY_TARGET_KEYS = {
+    "parent", "pull_request", "revision", "tree", "trusted_path_blobs",
+}
+_TRUSTED_TARGET_PATHS = {
+    "research/evidence/packages/safe-water-cycle53.v1.json",
+    "src/brahma/evidence_adapter.py",
+    "src/brahma/evidence_package_manifest.v2.json",
+    "src/brahma/resources.py",
+    "src/brahma/safe_water.py",
+}
 _EXPECTED_RECORD_IDENTITIES = {
     "assumption_ids": ["ASM:WAT:EXISTING_FEEDSTOCK:v1"],
     "claim_ids": ["CLM:WAT:ANALYTICAL:v1"],
@@ -85,9 +103,17 @@ def _safe_path(value: object, name: str) -> str:
 
 
 def _load_json(raw: bytes, name: str) -> dict[str, object]:
+    def reject_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result: dict[str, object] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"{name} contains duplicate JSON key {key!r}")
+            result[key] = value
+        return result
+
     try:
-        value = json.loads(raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        value = json.loads(raw, object_pairs_hook=reject_duplicates)
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         raise ValueError(f"{name} must be canonical JSON") from exc
     if not isinstance(value, dict) or _canonical(value) != raw:
         raise ValueError(f"{name} must be canonical JSON with one trailing newline")
@@ -99,7 +125,10 @@ class EvidencePackageReceipt:
 
     __slots__ = (
         "repository", "canonical_repository_origin", "repository_root",
-        "operations_authority_commit", "authorized_basis_revision",
+        "operations_authority_commit", "operations_authority_path",
+        "operations_authority_blob", "operations_authority_sha256",
+        "authorized_basis_revision", "authorized_target_tree",
+        "authority_repository_root",
         "manifest_path", "manifest_revision",
         "manifest_blob", "manifest_sha256", "package_id", "package_path",
         "package_blob", "package_sha256", "source_revision", "code_revision",
@@ -129,11 +158,83 @@ def _issue(values: dict[str, object]) -> EvidencePackageReceipt:
     return receipt
 
 
-def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt:
+def _load_operations_authority(
+    target_root: Path,
+    authority_repository_root: str | Path,
+) -> dict[str, object]:
+    authority_root = Path(authority_repository_root).resolve()
+    if _repository_origin(authority_root) != _CANONICAL_ORIGIN:
+        raise ValueError("operations authority repository origin mismatch")
+    authority_head = _git(authority_root, "rev-parse", "HEAD").decode().strip()
+    if not _REVISION.fullmatch(authority_head):
+        raise ValueError("operations authority HEAD must be an exact commit")
+    authority_bytes = _git(authority_root, "show", f"{authority_head}:{_AUTHORITY_PATH}")
+    if (authority_root / _AUTHORITY_PATH).read_bytes() != authority_bytes:
+        raise ValueError("working operations authority differs from exact HEAD")
+    authority_blob = _git(
+        authority_root, "rev-parse", f"{authority_head}:{_AUTHORITY_PATH}"
+    ).decode().strip()
+    authority = _load_json(authority_bytes, "operations authority")
+    _require_keys(authority, _AUTHORITY_KEYS, "operations authority")
+    if authority.get("schema_version") != "project-om.brahma-water-authority.v1":
+        raise ValueError("unsupported operations authority schema")
+    expected_top = {
+        "repository": "dev091/Project-Om",
+        "authority_branch": "om-research-operations",
+        "issued_from_checkpoint": _LIFECYCLE_START_CHECKPOINT,
+        "task_id": "phase1-brahma-water-contract-4/ai_for_science::computational_scientist",
+        "status": "AUTHORIZED_FOR_INDEPENDENT_REVIEW",
+        "disposition": "CANDIDATE_ONLY",
+    }
+    if any(authority.get(key) != value for key, value in expected_top.items()):
+        raise ValueError("operations authority policy fields mismatch")
+    target = authority.get("target")
+    if not isinstance(target, dict):
+        raise ValueError("operations authority target must be a closed object")
+    _require_keys(target, _AUTHORITY_TARGET_KEYS, "operations authority target")
+    target_head = _git(target_root, "rev-parse", "HEAD").decode().strip()
+    target_tree = _git(target_root, "rev-parse", "HEAD^{tree}").decode().strip()
+    target_parent = _git(target_root, "rev-parse", "HEAD^").decode().strip()
+    if (
+        target.get("revision") != target_head
+        or target.get("tree") != target_tree
+        or target.get("parent") != target_parent
+        or target_parent != _AUTHORIZED_BASIS_REVISION
+    ):
+        raise ValueError("operations authority does not select this exact candidate")
+    pull_request = target.get("pull_request")
+    if not isinstance(pull_request, int) or isinstance(pull_request, bool) or pull_request <= 0:
+        raise ValueError("operations authority requires a positive pull-request number")
+    trusted = target.get("trusted_path_blobs")
+    if not isinstance(trusted, dict) or set(trusted) != _TRUSTED_TARGET_PATHS:
+        raise ValueError("operations authority trusted path cardinality mismatch")
+    for path, expected_blob in trusted.items():
+        if not isinstance(expected_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_blob):
+            raise ValueError("operations authority target blob must be exact")
+        actual_blob = _git(target_root, "rev-parse", f"{target_head}:{path}").decode().strip()
+        if actual_blob != expected_blob:
+            raise ValueError("operations authority target path/blob mismatch")
+    return {
+        "payload": authority,
+        "revision": authority_head,
+        "path": _AUTHORITY_PATH,
+        "blob": authority_blob,
+        "sha256": sha256(authority_bytes).hexdigest(),
+        "repository_root": str(authority_root),
+        "target_tree": target_tree,
+    }
+
+
+def load_evidence_package(
+    repository_root: str | Path,
+    *,
+    authority_repository_root: str | Path,
+) -> EvidencePackageReceipt:
     """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
 
     root = Path(repository_root).resolve()
     canonical_origin = _repository_origin(root)
+    operations_authority = _load_operations_authority(root, authority_repository_root)
     manifest_bytes = (root / _MANIFEST_PATH).read_bytes()
     head = _git(root, "rev-parse", "HEAD").decode().strip()
     if not _REVISION.fullmatch(head):
@@ -154,9 +255,9 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
         raise ValueError("repository HEAD is not a direct descendant of the authorized basis")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
-        "operations_authority_commit": _OPERATIONS_AUTHORITY_COMMIT,
+        "authority_path": _AUTHORITY_PATH,
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
-        "candidate_policy": "DIRECT_SEPARATELY_VERSIONED_DESCENDANT",
+        "candidate_policy": "EXACT_OPERATIONS_SELECTED_CANDIDATE",
     }
     if manifest.get("authority") != expected_authority or canonical_origin != _CANONICAL_ORIGIN:
         raise ValueError("manifest lacks the fixed operations-backed repository authority")
@@ -233,8 +334,13 @@ def load_evidence_package(repository_root: str | Path) -> EvidencePackageReceipt
     values: dict[str, object] = {
         "repository": "dev091/Project-Om", "canonical_repository_origin": canonical_origin,
         "repository_root": str(root),
-        "operations_authority_commit": _OPERATIONS_AUTHORITY_COMMIT,
+        "operations_authority_commit": operations_authority["revision"],
+        "operations_authority_path": operations_authority["path"],
+        "operations_authority_blob": operations_authority["blob"],
+        "operations_authority_sha256": operations_authority["sha256"],
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
+        "authorized_target_tree": operations_authority["target_tree"],
+        "authority_repository_root": operations_authority["repository_root"],
         "manifest_path": _MANIFEST_PATH, "manifest_revision": head,
         "manifest_blob": manifest_blob, "manifest_sha256": sha256(manifest_bytes).hexdigest(),
         "package_id": package_id, "package_path": package_path, "package_blob": package_blob,
@@ -258,7 +364,10 @@ def verify_evidence_receipt(receipt: EvidencePackageReceipt) -> None:
         raise ValueError("evidence receipt state was mutated or promoted")
     if sha256(_canonical(_receipt_payload(receipt))).hexdigest() != receipt.receipt_sha256:
         raise ValueError("evidence receipt integrity mismatch")
-    current = load_evidence_package(receipt.repository_root)
+    current = load_evidence_package(
+        receipt.repository_root,
+        authority_repository_root=receipt.authority_repository_root,
+    )
     if current.receipt_sha256 != receipt.receipt_sha256:
         raise ValueError("evidence receipt is stale, rebound, or unauthenticated")
 

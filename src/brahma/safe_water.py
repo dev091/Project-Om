@@ -19,6 +19,7 @@ from .schemas import AllowedScope, BrahmaResearchRequest, EvidenceState
 
 _ID = re.compile(r"^[A-Z][A-Z0-9_]*:[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(?::[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)*$")
 _DIGEST = re.compile(r"(?!0{64})[0-9a-f]{64}")
+_REQUEST_INTENT = "Build a digital analytical blueprint for one mole of liquid water"
 
 
 class ScaleLevel(str, Enum):
@@ -60,9 +61,9 @@ class SafeWaterRequest:
 
     def __post_init__(self) -> None:
         _stable(self.request_id, "REQ", "request_id")
-        if not isinstance(self.intent, str) or not self.intent.strip():
-            raise ValueError("intent must be nonblank")
-        if self.target_name.lower() != "water" or self.formula != "H2O" or self.phase != "liquid":
+        if self.intent != _REQUEST_INTENT:
+            raise ValueError("request intent is outside the closed digital analytical semantics")
+        if self.target_name != "water" or self.formula != "H2O" or self.phase != "liquid":
             raise ValueError("safe-water request is closed to liquid H2O")
         for name in ("amount_mol", "temperature_k", "pressure_bar"):
             value = getattr(self, name)
@@ -72,9 +73,8 @@ class SafeWaterRequest:
             raise ValueError("Phase 1 safe-water contract is bounded to one mole")
         if self.temperature_k != Decimal("298.15") or self.pressure_bar != Decimal("1"):
             raise ValueError("safe-water reference boundary is 298.15 K and 1 bar")
-        if tuple(self.feedstocks) != ("H2", "O2"):
+        if not isinstance(self.feedstocks, tuple) or self.feedstocks != ("H2", "O2"):
             raise ValueError("safe-water request requires explicit existing H2 and O2 feedstock")
-        object.__setattr__(self, "feedstocks", tuple(self.feedstocks))
         if self.isotope_status != "UNRESOLVED":
             raise ValueError("isotope/sample identity remains UNRESOLVED")
         if not isinstance(self.physical_execution, bool) or self.physical_execution:
@@ -116,8 +116,19 @@ class SafeWaterNode:
             raise ValueError("node level and applicability must be typed") from exc
         object.__setattr__(self, "level", level)
         object.__setattr__(self, "applicability", applicability)
-        if not isinstance(self.name, str) or not self.name.strip():
-            raise ValueError("node name must be nonblank")
+        expected_names = {
+            ScaleLevel.PRODUCT: "one mole liquid water analytical target",
+            ScaleLevel.SYSTEM: "no physical system",
+            ScaleLevel.COMPONENT: "no fabricated device or component",
+            ScaleLevel.MATERIAL: "liquid water reference material",
+            ScaleLevel.MOLECULAR: "neutral H2O molecular identity",
+            ScaleLevel.ELEMENTAL: "hydrogen and oxygen inventory",
+            ScaleLevel.ATOMIC: "typed H/O atomic-number identities",
+            ScaleLevel.QUANTUM_PHYSICAL_MODEL: "quantum/kinetic/dynamic solver unknown",
+        }
+        expected_node_id = f"NODE:WAT:{level.value.upper()}:v1"
+        if self.node_id != expected_node_id or self.name != expected_names[level]:
+            raise ValueError("node identity/name differs from the closed scale semantics")
         if self.parent_id is not None:
             _stable(self.parent_id, "NODE", "parent_id")
         for values, prefix, name in (
@@ -125,6 +136,8 @@ class SafeWaterNode:
             (self.assumption_ids, "ASM", "assumption_ids"),
             (self.contradiction_ids, "CTR", "contradiction_ids"),
         ):
+            if not isinstance(values, tuple):
+                raise TypeError(f"{name} must be an immutable tuple")
             if not values or len(values) != len(set(values)):
                 raise ValueError(f"{name} must be nonempty and unique")
             for value in values:
@@ -186,15 +199,21 @@ class SafeWaterPathway:
         self.resource_ledger.__post_init__()
         if self.resource_ledger.evidence_receipt_sha256 != self.evidence_receipt.receipt_sha256:
             raise ValueError("pathway resource and evidence receipts disagree")
+        if self.pathway_id != "PATH:WAT:EXISTING_FEEDSTOCK:v1":
+            raise ValueError("pathway identity differs from the closed safe-water pathway")
         if not isinstance(self.required_inputs, tuple) or self.required_inputs != ("1 mol H2", "0.5 mol O2"):
             raise ValueError("pathway required_inputs must retain exact one-mole stoichiometry")
-        required_blockers = {"external source bodies unverified", "isotope/sample state unresolved",
-                             "minimum electricity/upstream resources unknown", "solver absent",
-                             "Vishnu rejected; Mahesh digital-only"}
-        if not isinstance(self.blockers, tuple) or set(self.blockers) != required_blockers:
+        required_blockers = (
+            "external source bodies unverified", "isotope/sample state unresolved",
+            "minimum electricity/upstream resources unknown", "solver absent",
+            "Vishnu rejected; Mahesh digital-only",
+        )
+        if not isinstance(self.blockers, tuple) or self.blockers != required_blockers:
             raise ValueError("pathway blockers must preserve all bounded unknowns")
-        if not self.name.strip() or not self.description.strip():
-            raise ValueError("pathway name and description must be nonblank")
+        if self.name != "digital analytical endpoint" or self.description != (
+            "Stoichiometric/reference accounting only; no kinetics, apparatus, or physical route"
+        ):
+            raise ValueError("pathway prose is outside the closed digital analytical semantics")
         if not isinstance(self.physical_execution, bool) or self.physical_execution:
             raise ValueError("safe-water pathway is analytical/digital only")
         state = self.evidence_receipt.derived_evidence_state
@@ -249,17 +268,21 @@ class SafeWaterBlueprint:
                 raise ValueError("each scale node must link to its preceding parent")
         if any(node.authority_receipt is not self.evidence_receipt for node in self.decomposition_graph):
             raise ValueError("every node must share the exact authenticated evidence receipt")
-        if not self.pathways or any(p.evidence_receipt is not self.evidence_receipt for p in self.pathways):
+        if len(self.pathways) != 1 or any(
+            p.evidence_receipt is not self.evidence_receipt for p in self.pathways
+        ):
             raise ValueError("blueprint pathways must bind the same immutable evidence receipt")
         if any(path.resource_ledger is not self.resource_ledger for path in self.pathways):
             raise ValueError("all pathways and blueprint must share the exact resource ledger")
         if any(tuple(q.authorized_source_ids) != self.evidence_receipt.source_ids
                    for q in self.resource_ledger.quantities):
             raise ValueError("resource ledger source identities differ from the evidence receipt")
-        required_missing = {"immutable external source bodies", "sample isotope composition",
-                            "minimum electricity and upstream resources", "validated solver",
-                            "independent Vishnu and Mahesh receipts"}
-        if not isinstance(self.missing_knowledge, tuple) or set(self.missing_knowledge) != required_missing:
+        required_missing = (
+            "immutable external source bodies", "sample isotope composition",
+            "minimum electricity and upstream resources", "validated solver",
+            "independent Vishnu and Mahesh receipts",
+        )
+        if not isinstance(self.missing_knowledge, tuple) or self.missing_knowledge != required_missing:
             raise ValueError("unresolved source/isotope/energy/solver knowledge must remain explicit")
         if not _DIGEST.fullmatch(self.provenance_fingerprint):
             raise ValueError("provenance fingerprint must be a nonzero SHA-256 digest")
