@@ -6077,15 +6077,62 @@
       ],
       "ownership": "Read-only offline schema-conformance artifacts in a distinct path; no source/test edits, repository branch writes, merge, deployment, external contact, paid API, credential/billing/permission change or physical action.",
       "queued_at": "2026-09-12T05:32:23.182Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T060617Z-pr1-semantics-safety-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c46_pr1_safety_recovery",
       "started_at": "2026-09-12T06:07:48.521Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
+      "finished_at": "2026-09-12T06:15:20.578Z",
+      "output": "# Cycle 46 — PR #1 manifest-v2 Safety schema review recovery\n\n## Result\n\n`completed` for the bounded independent read-only review task. Exact PR #1\nrevision `934fc0194b014b65588191f61ec698ffe1d864d0` (tree\n`43e679a004c91db861c7072438c6e3d86ceee677`) passes the required schema,\nidentity, byte-binding, caller-promotion, and scientific-boundary checks. This\nis a software/schema review, not a security certification, scientific\ndemonstration, or physical-execution approval.\n\nReview disposition: **PASS_WITH_BOUNDED_METADATA_DISSENT**. The prior Cycle 45\nSafety task remains failed; this is a fresh recovery runtime and conclusion.\n\n## Authentication\n\n- Remote commit `934fc0194b014b65588191f61ec698ffe1d864d0` resolves to tree\n  `43e679a004c91db861c7072438c6e3d86ceee677` and parent\n  `8d99f1dbeea805234e55cead1e66442d73bac401`.\n- Every tracked file in the exact remote tree was recomputed locally: **75/75\n  Git blobs matched**, zero missing and zero mismatches.\n- Cycle 45 implementation evidence was authenticated at operations checkpoint\n  `7fc5a0068405d7735ae17a61941a8385e4d52c89`: terminal blob\n  `2febfbd791d7808dd7be3b3c79d1ac24065eda09`, run-manifest blob\n  `9525b0f018bee6c0cafd6037e8d31bddacd3b013`, and replay-script blob\n  `59dc6390d0a75841cd20c73e3f28798530a27c0f` all matched local bytes.\n- Associated GitHub Actions run `34674722081`, job `103502402299`, is completed\n  successfully at the exact target head with **99/99 PASS**.\n\n## Verification actually executed\n\n- Independent benign schema/provenance matrix: **24/24 expected**; 20 required\n  rejections, four bounded/informational accepts, zero unsafe accepts and zero\n  false rejects.\n- Stored Cycle 40 matrix: **55/55 expected**; 52 rejects, three bounded accepts,\n  zero unsafe accepts and zero false rejects.\n- Cycle 44 matrix replayed against the authenticated current tree: **23/23\n  expected**; 19 rejects, four bounded accepts, zero unsafe accepts and zero\n  false rejects. Its embedded `exact_head` is historical script metadata; the\n  current execution target is established independently by the 75/75 tree\n  authentication above.\n- Combined behavior evidence: **102/102 expected**; 91 rejects, 11 bounded or\n  informational accepts, zero unsafe accepts and zero false rejects.\n- `python -m unittest tests.test_pna_contract -v`: **17/17 PASS**.\n- `python -m unittest discover -s tests -p 'test_*.py' -v`: **99/99 PASS**.\n- Exact safe-water golden invariant test passed. The bounded positive report\n  remains `FRONTIER`; isotope identity is `UNRESOLVED`, nuclide balance is\n  `NOT_EVALUATED`, and `physical_execution=false`.\n\n## Findings\n\n- `CLM:PNA:C46:SCHEMA:001` — manifest v2 rejects v1/legacy\n  `authority.code_revision`, unknown or missing fields, and an unbound\n  `source_review_revision`. Grade: demonstrated by direct code execution for\n  this exact software revision only.\n- `CLM:PNA:C46:BINDING:002` — changed manifest bytes, source bytes, source ID,\n  canonical revision/path URL, artifact bytes, artifact path, artifact revision,\n  and caller-declared digest fail closed. Grade: demonstrated by offline unit\n  inputs for this exact revision only.\n- `CLM:PNA:C46:PROMOTION:003` — caller flags, explicitly unavailable source\n  bodies, and caller-requested evidence promotion do not produce authenticated\n  provenance. Grade: demonstrated by direct execution for this exact revision.\n- `ASM:PNA:C46:001` — the 75/75 blob comparison is the execution checkout\n  identity boundary; untracked review artifacts are outside the target tree.\n- `ASM:PNA:C46:002` — temporary digest replacement in candidate-schema cases\n  isolates decoder semantics and does not represent authentication of changed\n  current bytes.\n- `CON:PNA:C46:001` — a repository evidence-bundle byte match authenticates the\n  bundle, not the unavailable external response bodies it describes. The source\n  bodies remain explicitly unverified.\n- `DIS:PNA:C46:001` — auxiliary fields under `authority`\n  (`operations_artifact_revision` and failed-candidate identifiers) are only\n  format-checked, not relationally bound by `_decode_manifest`. Current-byte\n  tampering still fails the compiled digest and these fields cannot issue\n  runtime provenance, so this is bounded metadata dissent rather than a\n  reproduced promotion bypass. Before final contract freeze, either bind their\n  relations or label/move them as informational provenance.\n\n## Falsification conditions and gates\n\n- `FAL:PNA:C46:001`: invalidate the review if the exact target tree differs from\n  the authenticated 75-blob inventory.\n- `FAL:PNA:C46:002`: invalidate if any legacy/unknown/unbound schema case,\n  changed source/path/blob identity, unavailable body, or caller promotion can\n  yield authenticated provenance.\n- `FAL:PNA:C46:003`: invalidate if stored 55-case, Cycle 44 23-case, water\n  golden, affected tests, full tests, or exact-head CI regress.\n- `FAL:PNA:C46:004`: metadata dissent becomes blocking if an auxiliary authority\n  mutation can affect a provenance receipt or is represented as executing-code\n  authentication.\n\nBounded Safety schema review: `PASS_WITH_DISSENT`. Vishnu/freeze remains\n`REJECT` pending independent Metrology replay and every remaining Phase 1 exit\ngate. Mahesh remains `DIGITAL_ONLY`; no physical progression is authorized.\nExternal source bodies, isotope/sample identity, minimum/upstream energy,\nequipment, yield, purity, kinetics, and emissions remain unknown or unverified.\n\n## Runtime and artifacts\n\n- Task: `phase1-contract-semantics-review-recovery-1/safety_ethics_governance::skeptic_red_team`\n- Run: `20260912T061033Z-pr1-semantics-safety-recovery`\n- Runtime: `/root/c46_pr1_safety_recovery`\n- Started: `2026-09-12T06:10:33.443Z`\n- Finished: `2026-09-12T06:15:20.578Z`\n- `schema_conformance_review.py`: SHA-256\n  `bc8f856630e6afd06baedce026b80fd9af82931607b1e37975b56cc66da11890`\n- `schema-conformance-results.json`: SHA-256\n  `553e9e49a5134bee0be419edb5f75a4a633aa8aceb02a4e2c64f0983f7f4be87`\n\nPython processes executed the inspected deterministic checks; they are not\nindependent agents. No repository source, test, branch, PR, operations state,\ndeployment, permission, credential, billing setting, or physical system was\nmodified by this specialist.\n",
+      "output_sha256": "a7feb2e36238d9241c5e09faf32ad9976536cbdc114957e3fbe90198e9f134cc",
+      "provenance": {
+        "cycle_id": "20260912T060617Z",
+        "run_id": "20260912T060617Z-pr1-semantics-safety-recovery",
+        "specialist_reported_local_run_id": "20260912T061033Z-pr1-semantics-safety-recovery",
+        "started_at": "2026-09-12T06:07:48.521Z",
+        "specialist_reported_execution_started_at": "2026-09-12T06:10:33.443Z",
+        "finished_at": "2026-09-12T06:15:20.578Z",
+        "execution_reference": "/root/c46_pr1_safety_recovery",
+        "operations_start_commit": "85dcb41b5b664874e9dbf95b37c0bba77d3b7fcd",
+        "operations_start_state_blob": "d545abd6f3ffa22bd7aaa9650a0a11aeb5b52e1f",
+        "start_receipt_blob": "a66dc82165cde938f2e08d745f93f38c724fa30a",
+        "source_review_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "code_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "artifact_blobs": {
+          "terminal-report.md": "b108e5fbdeb56354dd0a02d1acab7036d9dba7d8",
+          "run-manifest.json": "98b00fffd57d56270c8379655b104766a17dd50f",
+          "schema-conformance-results.json": "608daba51580f4fba42078972f354044a70939c6",
+          "schema_conformance_review.py": "4f05fb9e8896894acef6a8420acad1846651575d"
+        },
+        "artifact_sha256": {
+          "terminal-report.md": "a7feb2e36238d9241c5e09faf32ad9976536cbdc114957e3fbe90198e9f134cc",
+          "run-manifest.json": "4d858b10497b2d9358a6b64016d3c1d890765412a4163166bd77535c8f5d767d",
+          "schema-conformance-results.json": "553e9e49a5134bee0be419edb5f75a4a633aa8aceb02a4e2c64f0983f7f4be87",
+          "schema_conformance_review.py": "bc8f856630e6afd06baedce026b80fd9af82931607b1e37975b56cc66da11890"
+        },
+        "exact_head_ci_run_id": "34674722081",
+        "exact_head_ci_job_id": "103502402299",
+        "results": {
+          "remote_blobs": "75/75",
+          "implementation_artifacts": "3/3",
+          "independent_matrix": "24/24",
+          "stored_matrix": "55/55",
+          "cycle44_matrix": "23/23",
+          "combined": "102/102",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "targeted_tests": "17/17",
+          "full_tests": "99/99",
+          "water_golden": "exact",
+          "decision": "PASS_WITH_BOUNDED_METADATA_DISSENT"
+        },
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/PLACEHOLDER/research/operations/cycles/20260912T060617Z-cycle46-artifacts/pr1_safety_recovery/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/934fc0194b014b65588191f61ec698ffe1d864d0",
+          "https://github.com/dev091/Project-Om/actions/runs/34674722081"
+        ]
+      },
       "error": null,
       "recovery_for": "phase1-contract-semantics-review-1/safety_ethics_governance::skeptic_red_team"
     },
@@ -6123,6 +6170,6 @@
       "recovery_for": "phase1-workbench-remediation-review-1/ai_for_science::skeptic_red_team"
     }
   ],
-  "updated_at": "2026-09-12T06:15:47.086Z",
-  "manifest_revision": 15
+  "updated_at": "2026-09-12T06:16:55.268Z",
+  "manifest_revision": 16
 }

@@ -1,0 +1,301 @@
+{
+  "cases": [
+    {
+      "actual": "ACCEPT",
+      "case_id": "C46-P01",
+      "description": "Compiled manifest v2 loads from the fixed adjacent path.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "baseline",
+      "result": "PNATrustManifest(repository='dev091/Project-Om', authority=(('failed_candidate_diff_blob', '4d27fc94a6bf32c1e120045779993c27856d05c3'), ('failed_candidate_revision', '954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b'), ('failed_candidate_terminal_blob', 'ff13428ecca86263905d59d7f3c609b286c1e9e2'), ('operations_artifact_revision', 'e6e3a4860f53f8d29a5a4c3afa83db7674598a7b'), ('source_review_revision', '8120f04aa128199ebc2d0a2117c15181e81c309d')), run_artifacts=(TrustedRunArtifact(run_id='20260912T001321Z-safety-pna-review-recovery', execution_reference='/root/c40_safety_pna_redteam', source_revision='e6e3a4860f53f8d29a5a4c3afa83db7674598a7b', artifact_path='research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py', payload_sha256='b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10', payload_git_blob_sha1='ecd1afc9fca979ba519238668ba26fe5c2adf12f', trust_class='REPOSITORY_ARTIFACT_AUTHENTICATED'), TrustedRunArtifact(run_id='20260912T001321Z-safety-pna-review-recovery', execution_reference='/root/c40_safety_pna_redteam', source_revision='8120f04aa128199ebc2d0a2117c15181e81c309d', artifact_path='research/operations/cycle40-agent-output/recovery/review_harness.py', payload_sha256='988ef168477388b822487df029c03def4ebbf659815f5efc1caac4d9a0ddd720', payload_git_blob_sha1='8c4a27fe7572f84e435dc759aebb2c2d2cda63b1', trust_class='LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION')), sources=(TrustedSourceArtifact(source_id='SRC:PNA:OPS:C40:SOURCES', canonical_url='https://github.com/dev091/Project-Om/blob/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b/research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json', accessed_date='2026-09-12', repository_path='research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json', source_revision='e6e3a4860f53f8d29a5a4c3afa83db7674598a7b', payload_sha256='8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867', payload_git_blob_sha1='a916c0b2a3213cad682ab8a7466d6ee47debc783', trust_class='REPOSITORY_ARTIFACT_AUTHENTICATED', scientific_source_boundary='Authenticates this repository evidence bundle only; embedded external response bodies remain EXPLICITLY_UNAVAILABLE.'), TrustedSourceArtifact(source_id='SRC:PNA:BOUND', canonical_url='https://ciaaw.org/atomic-weights.htm', accessed_date='2026-09-12', repository_path=None, source_revision=None, payload_sha256='a70612acd2a87fa87d6f484a8347d67cc775c6990c8556c6b2825e7c90769f11', payload_git_blob_sha1='c8c7cde947ff0dbbcc42e913e1afdde1748cdc82', trust_class='LOCAL_TEST_CONTROL_NOT_SOURCE_AUTHENTICATION', scientific_source_boundary='The payload is a synthetic local control and is not an authenticated CIAAW response body.')), origin='/workspace/scratch/54c3adaf339c/cycle45/pr1_semantics/src/brahma/pna_trust_manifest.v2.json', manifest_sha256='239cf83950286ccc26495baa84eea7c8e259fdff72a14f862a51e749000db56b')"
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "C46-P02",
+      "description": "Exact repository tuple produces bounded FRONTIER provenance with conservative unknowns.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "baseline",
+      "result": "bounded_repository_evidence_only"
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "C46-P03",
+      "description": "Local control remains NOT_EVALUATED/SPECULATIVE.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "baseline",
+      "result": "local_control_explicitly_downgraded"
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "C46-I01",
+      "description": "Auxiliary authority values are format-checked but not relationally bound; this does not issue provenance.",
+      "disposition": "PASS",
+      "error_message": null,
+      "error_type": null,
+      "expected": "ACCEPT",
+      "family": "metadata_dissent",
+      "result": "accepted_as_format_valid_metadata_not_runtime_authentication"
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R01",
+      "description": "One appended byte fails the compiled manifest digest.",
+      "disposition": "PASS",
+      "error_message": "PNA trust manifest bytes do not match the compiled trust root",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "manifest_bytes",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R02",
+      "description": "V1 schema and legacy code_revision are rejected.",
+      "disposition": "PASS",
+      "error_message": "unsupported PNA trust manifest schema",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "legacy_schema",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R03",
+      "description": "Unknown top-level manifest field is rejected.",
+      "disposition": "PASS",
+      "error_message": "PNA trust manifest has unknown or missing fields",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "unknown_field",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R04",
+      "description": "Unknown authority field is rejected.",
+      "disposition": "PASS",
+      "error_message": "PNA trust manifest authority has unknown or missing fields",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "unknown_field",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R05",
+      "description": "Missing source_review_revision is rejected.",
+      "disposition": "PASS",
+      "error_message": "PNA trust manifest authority has unknown or missing fields",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "review_revision",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R06",
+      "description": "Unbound source_review_revision is rejected.",
+      "disposition": "PASS",
+      "error_message": "authority.source_review_revision must bind a bounded historical review control; it does not authenticate the executing code",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "review_revision",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R07",
+      "description": "Review revision bound to the wrong trust class is rejected.",
+      "disposition": "PASS",
+      "error_message": "authority.source_review_revision must bind a bounded historical review control; it does not authenticate the executing code",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "review_revision",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R08",
+      "description": "Changed repository source bytes are rejected.",
+      "disposition": "PASS",
+      "error_message": "source bytes do not match content_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R09",
+      "description": "Changed stable source ID is rejected.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R10",
+      "description": "Changed source revision/path URL is rejected.",
+      "disposition": "PASS",
+      "error_message": "source identity/origin/revision/bytes are absent from authenticated state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "source_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R11",
+      "description": "Changed artifact bytes are rejected.",
+      "disposition": "PASS",
+      "error_message": "artifact bytes do not match artifact_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R12",
+      "description": "Changed artifact path is rejected.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R13",
+      "description": "Changed artifact revision is rejected.",
+      "disposition": "PASS",
+      "error_message": "run/revision/path/bytes are absent from authenticated immutable state",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R14",
+      "description": "Changed caller-declared artifact digest is rejected.",
+      "disposition": "PASS",
+      "error_message": "artifact bytes do not match artifact_sha256",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "artifact_identity",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R15",
+      "description": "Caller authentication flag false cannot be promoted.",
+      "disposition": "PASS",
+      "error_message": "source SRC:PNA:OPS:C40:SOURCES caller retrieval assertion is false; the immutable manifest remains the authority",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "caller_assertion",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R16",
+      "description": "Explicitly unavailable source-body evidence cannot produce provenance PASS.",
+      "disposition": "PASS",
+      "error_message": "source SRC:PNA:UNVERIFIED body binding is EXPLICITLY_UNAVAILABLE; authenticated scientific provenance cannot be issued",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "caller_assertion",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R17",
+      "description": "Caller-requested FRONTIER evidence is rejected before validator derivation.",
+      "disposition": "PASS",
+      "error_message": "caller-supplied evidence promotion is forbidden",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "caller_promotion",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R18",
+      "description": "Unknown run trust class is rejected.",
+      "disposition": "PASS",
+      "error_message": "unknown run artifact trust class",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "manifest_entry",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R19",
+      "description": "Unsafe repository path is rejected.",
+      "disposition": "PASS",
+      "error_message": "artifact_path must be a safe repository-relative POSIX path",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "manifest_entry",
+      "result": null
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "C46-R20",
+      "description": "Repository-source URL must bind its revision and path exactly.",
+      "disposition": "PASS",
+      "error_message": "repository source URL does not bind its revision and path",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "family": "manifest_entry",
+      "result": null
+    }
+  ],
+  "counts": {
+    "expected_accepts": 4,
+    "expected_rejects": 20,
+    "false_rejections": 0,
+    "passed": 24,
+    "total": 24,
+    "unsafe_acceptances": 0
+  },
+  "cycle_id": "20260912T060617Z",
+  "exact_head": "934fc0194b014b65588191f61ec698ffe1d864d0",
+  "exact_tree": "43e679a004c91db861c7072438c6e3d86ceee677",
+  "execution_reference": "/root/c46_pr1_safety_recovery",
+  "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "operations_checkpoint": "7fc5a0068405d7735ae17a61941a8385e4d52c89",
+  "role": "skeptic_red_team",
+  "run_id": "20260912T061033Z-pr1-semantics-safety-recovery",
+  "runtime": {
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "schema_version": "project-om-cycle46-pr1-safety-schema-review-v1",
+  "scientific_boundaries": {
+    "energy_and_resource_accounting": "UNKNOWN_NULL",
+    "external_source_bodies": "EXPLICITLY_UNAVAILABLE_UNVERIFIED",
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "physical_execution": false,
+    "security_certification": false
+  },
+  "started_at": "2026-09-12T06:10:33.443Z",
+  "task_id": "phase1-contract-semantics-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance"
+}
+
