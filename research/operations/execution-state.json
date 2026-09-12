@@ -6648,7 +6648,9 @@
       ],
       "dependencies": [
         "phase1-workbench-remediation-3/ai_for_science::computational_scientist",
-        "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
+        "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team",
+        "phase1-workbench-remediation-4/ai_for_science::computational_scientist",
+        "phase1-workbench-remediation-4-review/ai_for_science::skeptic_red_team"
       ],
       "ownership": "Read-only PR #2 reproducibility artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
       "queued_at": "2026-09-12T08:39:55.038Z",
@@ -6665,6 +6667,10 @@
       "recovery_for": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer",
       "historical_failed_dependencies": [
         "phase1-workbench-remediation-3-review/ai_for_science::skeptic_red_team"
+      ],
+      "blocked_reason": "Cycle 49 independent conformance review rejected six cross-artifact semantic false accepts; wait for remediation-4 implementation and accepted exact-head review.",
+      "historical_rejected_dependencies": [
+        "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
       ]
     },
     {
@@ -6689,14 +6695,14 @@
       ],
       "ownership": "Read-only benign offline conformance artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
       "queued_at": "2026-09-12T08:51:28.900Z",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260912T085620Z-pr2-benign-conformance-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c49_pr2_recovery_review",
       "started_at": "2026-09-12T08:59:20.014Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-12T09:09:12.146725Z",
+      "output": "# Cycle 49 PR #2 benign conformance review\n\n## Terminal disposition\n\n`REJECT`\n\nTask `phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team` ran as a real, read-only `ai_for_science::skeptic_red_team` specialist against immutable PR #2 head `dbe204a81e294fb41a68ef8295350970e5a34e38`, tree `5851c2ccdc80253f58dae011f5c6f1296bb14c83`, based on main `9a6265a503dcaf2e56298927355859e9e8aa6b9c`. Start authority is operations commit `742b2c208b78161ed03033760ba8a364434c7b34`. Review execution ran from `2026-09-12T09:03:15.553158Z` through `2026-09-12T09:03:42.854833Z`; evidence was finalized at `2026-09-12T09:07:49.602915845Z`.\n\nThe candidate passes completeness and ordinary regression checks, but its standalone report verifier accepts six consistently re-bound packages whose retained evaluation or ledger identities contradict one another. Independent acceptance is therefore withheld.\n\n## Source and evidence authentication\n\n- Connected GitHub reads confirmed PR #2 is open, draft, unmerged, and still points to the exact requested head/base.\n- The 87-blob checkout was reconstructed from authenticated Git blob identities. Its generated tree and commit object reproduce the exact requested tree and commit.\n- Remediation artifact commit `d1f6f05c06359f5051168589cf1f494b4f4c305e` is an added-only 34-path commit. Local preserved bytes match all 34 connector-observed Git blob IDs; its nested SHA-256 manifest also verifies 33/33 payloads.\n- Preserved filter-failure commit `20072241c4572061377092f0f22b47edde5c1217` is an added-only 21-path commit. All 21 local/fetched records match connector-observed Git blob IDs. Its manifest keeps the prior run `failed` with no review conclusion; this review does not relabel it.\n- GitHub Actions run `34683742212`, job `103526942000`, is completed `success`, pins the exact PR head and main base, and reports 138/138 tests passed.\n\n## Replays and positive controls\n\n- Prior published controls: 14/14 passed in each of two independent process replays, 28/28 total.\n- Cycle 47 variants: 6/6 passed in each replay, 12/12 total.\n- Fresh complete package: accepted; failed complete package: accepted.\n- Fresh successful package contains and verifies 11/11 declared artifacts.\n- Fourteen semantic continuity checks pass, including identical ledger-entry/ledger bytes, evaluation payload equality, ledger row/head equality, shared run ID, candidate/baseline identities, workload digests, source revision, authority ID, authority-manifest blob, and evaluation report hash.\n- Public numerical fixture remains `development_candidate_only`: 168 prediction calls, relative-error reduction `0.9844323662347033`, 30 validation wins, zero per-case regressions, and no production promotion.\n\n## Benign fail-closed mutations\n\nNineteen of 25 cases behaved as required; six were falsely accepted and zero valid controls were falsely rejected.\n\nPassing rejection cases include removal of each direct failed-run artifact (7/7), removal of each required successful nested artifact (4/4, including the full evaluation), a byte/hash mismatch, an existing final directory, nonconforming path forms, duplicate paths, and parent/child output collision.\n\nThe verifier falsely accepted six internally contradictory but consistently hash-rebound packages:\n\n1. evaluation run ID differs from the retained ledger row/head;\n2. candidate identity differs from the retained ledger row/head;\n3. validation workload digest differs from the retained ledger row/head;\n4. authority identity differs from the retained ledger row/head;\n5. ledger JSONL bytes differ from the retained exact ledger-entry bytes;\n6. retained ledger head differs from the ledger row hash.\n\nThe ordinary package hashes, receipt, checkpoint, and report digest were recomputed in each case. Acceptance therefore shows that `verify_batch_report` checks package-byte consistency without enforcing all required cross-artifact semantic equalities.\n\n## Test evidence\n\n- Affected exact-checkout suite: 92/92 passed in 3.720 seconds.\n- Full exact-checkout suite: 138/138 passed in 3.833 seconds.\n- Fresh bounded CLI: all three tasks succeeded and report verification passed.\n- Exact-head CI: 138/138 passed.\n- One initial review-harness error is preserved separately. The harness read a superseded nested counter name; candidate tests and the fresh package were already passing. One field correction and one retry were used. The error is not reclassified as a candidate failure.\n\n## Dissent, uncertainty, and falsifiers\n\n- Dissent: atomic staging, artifact completeness, ordinary deterministic controls, time/output behavior, and published CI are supported by this review. Rejection is narrowly about missing cross-artifact semantic enforcement in the public verifier.\n- The exact historical missing bytes from the earlier incomplete packages remain unavailable and continue to count as failed evidence; this review did not reconstruct them.\n- The public numerical fixture is not protected or blinded and supports no scientific, institutional, model, production, or physical capability conclusion.\n- This result is falsified by a new exact-head implementation that rejects all six contradictory rebindings while preserving both valid controls, then passes the affected/full suites, exact-head CI, and fresh independent replay.\n\nRecommended next task: implement explicit semantic cross-checks among evaluation, ledger entry, ledger JSONL bytes, and ledger-head receipt on a new PR #2 head; then obtain a fresh independent review before Metrology replay or PR #3 integration.\n",
+      "output_sha256": "9016a44b2f50dd10ac939d88eace816d93498f78ee10c519e1f6b2a12b1c98cd",
       "provenance": {
         "cycle_id": "20260912T085620Z",
         "run_id": "20260912T085620Z-pr2-benign-conformance-recovery",
@@ -6706,12 +6712,80 @@
         "code_tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83",
         "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
         "implementation_artifact_commit": "d1f6f05c06359f5051168589cf1f494b4f4c305e",
-        "preserved_filter_failure_commit": "20072241c4572061377092f0f22b47edde5c1217"
+        "preserved_filter_failure_commit": "20072241c4572061377092f0f22b47edde5c1217",
+        "finished_at": "2026-09-12T09:09:12.146725Z",
+        "operations_start_commit": "742b2c208b78161ed03033760ba8a364434c7b34",
+        "operations_start_state_blob": "2902a1d2f54b4c32e9fb846080e79453d5947ca5",
+        "start_receipt_blob": "caf18fe34708926b0e194e3b00475ba1d8907357",
+        "artifact_commit": "7d16ca8990ae1c5d378a6e8578de2e452b9373f0",
+        "artifact_terminal_blob": "87ed19deab43185a18365f7f6c4b1c139d0de6a8",
+        "artifact_manifest_blob": "47bf35bad494e70e46d914a45be7c467761e04ba",
+        "results": {
+          "remediation_artifact_git_blobs": "34/34",
+          "remediation_artifact_sha256": "33/33",
+          "preserved_filter_failure_git_blobs": "21/21",
+          "prior_controls_double_replay": "28/28",
+          "cycle47_variants_double_replay": "12/12",
+          "fresh_package_artifacts": "11/11",
+          "fresh_positive_semantic_links": "14/14",
+          "benign_mutations": "19/25",
+          "unsafe_accepts": 6,
+          "false_rejects": 0,
+          "affected_tests": "92/92",
+          "full_tests": "138/138",
+          "exact_head_ci": "138/138",
+          "decision": "REJECT"
+        },
+        "dissent": [
+          "Package completeness, atomic publication, ordinary deterministic controls and CI passed; rejection is limited to missing cross-artifact semantic enforcement.",
+          "Historical missing bytes remain failed evidence and were not reconstructed.",
+          "Public workload remains development-only; no scientific, institutional, production or physical capability claim."
+        ],
+        "sources": [
+          "https://github.com/dev091/Project-Om/blob/7d16ca8990ae1c5d378a6e8578de2e452b9373f0/research/operations/cycles/20260912T085620Z-cycle49-artifacts/pr2_recovery_review/terminal-report.md",
+          "https://github.com/dev091/Project-Om/commit/dbe204a81e294fb41a68ef8295350970e5a34e38",
+          "https://github.com/dev091/Project-Om/actions/runs/34683742212"
+        ]
       },
       "error": null,
       "recovery_for": "phase1-workbench-remediation-3-review/ai_for_science::skeptic_red_team"
+    },
+    {
+      "task_id": "phase1-workbench-remediation-4/ai_for_science::computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "question": "Implement a bounded PR #2 semantic-verifier remediation from exact rejected head dbe204a81e294fb41a68ef8295350970e5a34e38 so evaluation, ledger-entry, ledger JSONL and ledger-head identities cannot be coherently rebound into contradictory packages.",
+      "desired_outcomes": [
+        "Explicit cross-artifact semantic verification for the six independently reproduced contradiction classes",
+        "Reviewable exact-head candidate that preserves complete atomic evidence packages and development-only evaluation semantics"
+      ],
+      "acceptance_criteria": [
+        "Preserve Cycle 49 rejection and reproduce all six false accepts before editing.",
+        "Verify semantic equality across evaluation, ledger-entry payload, ledger JSONL bytes, ledger-head receipt, report and authority for run ID, candidate/baseline identities, workload digests, authority identity and ledger hash.",
+        "Reject each consistently hash/size-rebound contradiction while preserving both valid complete-package controls and all prior 14 controls/Cycle 47 variants.",
+        "Add regression tests for all six contradiction classes without weakening completeness, atomic publication, time/output, protected-reference, per-case veto, failed-candidate, champion or 1% relative-error rules.",
+        "Run affected/full tests and exact-head CI; public Euler/Heun workload remains development-only and historical missing bytes remain failed evidence.",
+        "Publish only a non-forced PR #2 feature-branch commit; no merge or unrelated changes."
+      ],
+      "dependencies": [
+        "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
+      ],
+      "ownership": "Source/tests only on PR #2 branch feat/measured-self-improvement-20260911; no PR #1/PR #3/main/operations writes, merge, deployment, external contact, paid API, credentials/billing/permissions or physical action.",
+      "queued_at": "2026-09-12T09:11:38.414Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null,
+      "recovery_for": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
     }
   ],
-  "updated_at": "2026-09-12T08:59:20.014Z",
-  "manifest_revision": 30
+  "updated_at": "2026-09-12T09:11:38.414Z",
+  "manifest_revision": 31
 }
