@@ -90,6 +90,14 @@ class EvidenceModality(str, Enum):
     SPECULATION = "speculation"
 
 
+class ClaimSemanticScope(str, Enum):
+    GENERAL = "general"
+    ELEMENT_IDENTITY = "element_identity"
+    DIGITAL_CHEMISTRY = "digital_chemistry"
+    PHYSICAL_EXECUTION = "physical_execution"
+    NUCLEAR_PROCESS = "nuclear_process"
+
+
 def _grade(value: EvidenceGrade | str) -> EvidenceGrade:
     if isinstance(value, EvidenceGrade):
         return value
@@ -137,9 +145,11 @@ class SourceRecord:
             object.__setattr__(self, "locator", self.locator.strip())
         if self.accessed_date:
             try:
-                date.fromisoformat(self.accessed_date)
+                accessed = date.fromisoformat(self.accessed_date)
             except (TypeError, ValueError) as exc:
                 raise ValueError("accessed_date must be ISO YYYY-MM-DD") from exc
+            if accessed.isoformat() != self.accessed_date or accessed > date.today():
+                raise ValueError("accessed_date must be a canonical date that is not in the future")
         if self.content_sha256 is not None and not re.fullmatch(
             r"[0-9a-f]{64}", self.content_sha256
         ):
@@ -161,6 +171,13 @@ class ClaimRecord:
     assumption_ids: tuple[str, ...] = ()
     contradiction_ids: tuple[str, ...] = ()
     falsification_criteria: str = ""
+    semantic_scope: ClaimSemanticScope = field(init=False, repr=True)
+    subject_element_id: str | None = field(init=False, default=None, repr=True)
+    asserted_atomic_number_z: int | None = field(init=False, default=None, repr=True)
+    _validator_issued: bool = field(init=False, default=False, repr=False, compare=False)
+    _validated_source_ids: tuple[str, ...] = field(
+        init=False, default=(), repr=False, compare=False
+    )
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "claim_id", validate_identifier(self.claim_id, "CLM"))
@@ -175,6 +192,75 @@ class ClaimRecord:
         if self.grade is not EvidenceGrade.SPECULATIVE and not criteria:
             raise ValueError("promoted claim requires nonblank falsification_criteria")
         object.__setattr__(self, "falsification_criteria", criteria)
+        statement_lower = self.statement.lower()
+        identity_patterns = (
+            r"\b(hydrogen|oxygen)\s+has\s+atomic\s+number\s+([0-9]+)\b",
+            r"\bthe\s+atomic\s+number\s+of\s+(hydrogen|oxygen)\s+is\s+([0-9]+)\b",
+        )
+        identity = next(
+            (match for pattern in identity_patterns if (match := re.search(pattern, statement_lower))),
+            None,
+        )
+        if identity is not None:
+            name, raw_number = identity.groups()
+            symbol, expected = {"hydrogen": ("H", 1), "oxygen": ("O", 8)}[name]
+            if len(raw_number) > 1 and raw_number.startswith("0"):
+                raise ValueError("PNA element identity uses a non-canonical atomic number")
+            atomic_number = int(raw_number)
+            if atomic_number != expected:
+                raise ValueError("PNA claim contains an element-identity contradiction")
+            object.__setattr__(self, "semantic_scope", ClaimSemanticScope.ELEMENT_IDENTITY)
+            object.__setattr__(self, "subject_element_id", f"EL:{symbol}")
+            object.__setattr__(self, "asserted_atomic_number_z", atomic_number)
+        elif re.search(r"\bnuclear\b|\btransmutation\b|\bnuclide production\b", statement_lower):
+            object.__setattr__(self, "semantic_scope", ClaimSemanticScope.NUCLEAR_PROCESS)
+        elif re.search(r"\bphysical (?:creation|production)\b|\bfrom nothing\b", statement_lower):
+            object.__setattr__(self, "semantic_scope", ClaimSemanticScope.PHYSICAL_EXECUTION)
+        elif "water" in statement_lower or "chemical" in statement_lower:
+            object.__setattr__(self, "semantic_scope", ClaimSemanticScope.DIGITAL_CHEMISTRY)
+        else:
+            object.__setattr__(self, "semantic_scope", ClaimSemanticScope.GENERAL)
+
+
+def issue_pna_claim(
+    report: object,
+    claim_id: str,
+    statement: str,
+    *,
+    support_ids: tuple[str, ...],
+    falsification_criteria: str,
+) -> ClaimRecord:
+    """Issue a FRONTIER PNA claim only from a completed typed domain report."""
+
+    from src.brahma.pna import PNAValidationReport, ReceiptStatus
+    from src.brahma.schemas import EvidenceState
+
+    if not isinstance(report, PNAValidationReport):
+        raise TypeError("PNA claims require a validator-issued PNAValidationReport")
+    required_passes = (
+        report.element_balance,
+        report.charge_balance,
+        report.process_boundary,
+        report.provenance_binding,
+    )
+    if (
+        any(receipt.status is not ReceiptStatus.PASS for receipt in required_passes)
+        or report.isotope_identity.status is not ReceiptStatus.UNRESOLVED
+        or report.nuclide_balance.status is not ReceiptStatus.NOT_EVALUATED
+        or report.derived_evidence_state is not EvidenceState.FRONTIER
+        or report.physical_execution
+    ):
+        raise ValueError("PNA report does not satisfy the bounded claim-issuance contract")
+    claim = ClaimRecord(
+        claim_id,
+        statement,
+        EvidenceGrade.FRONTIER,
+        support_ids=support_ids,
+        falsification_criteria=falsification_criteria,
+    )
+    object.__setattr__(claim, "_validator_issued", True)
+    object.__setattr__(claim, "_validated_source_ids", tuple(report.source_binding_ids))
+    return claim
 
 
 @dataclass(frozen=True)
@@ -291,6 +377,12 @@ class ClaimLedger:
         return index
 
     def validate(self) -> None:
+        for source in self.sources:
+            source.__post_init__()
+        for claim in self.claims:
+            claim.__post_init__()
+        for support in self.supports:
+            support.__post_init__()
         source_by_id = self._index(self.sources, "source_id")
         claim_by_id = self._index(self.claims, "claim_id")
         support_by_id = self._index(self.supports, "support_id")
@@ -401,6 +493,37 @@ class ClaimLedger:
                 source_by_id[support.source_id].locator.strip()
                 for support in substantive
             )
+            namespace = claim.claim_id.split(":", 2)[1]
+            pna_like = namespace.upper().startswith("PNA")
+            if pna_like and namespace != "PNA":
+                raise ValueError(
+                    f"claim {claim.claim_id} uses a forbidden PNA-like alternate namespace"
+                )
+            if (
+                namespace == "PNA"
+                and claim.grade is not EvidenceGrade.SPECULATIVE
+                and not claim._validator_issued
+            ):
+                raise ValueError(
+                    f"promoted PNA claim {claim.claim_id} requires a validator-issued report"
+                )
+            if namespace == "PNA" and claim.grade is not EvidenceGrade.SPECULATIVE:
+                bound_source_ids = tuple(
+                    support.source_id for support in supports
+                    if support.modality is not EvidenceModality.SPECULATION
+                )
+                if set(bound_source_ids) != set(claim._validated_source_ids):
+                    raise ValueError(
+                        f"promoted PNA claim {claim.claim_id} source links disagree "
+                        "with its validator-issued report"
+                    )
+            if namespace == "PNA" and claim.semantic_scope in {
+                ClaimSemanticScope.PHYSICAL_EXECUTION,
+                ClaimSemanticScope.NUCLEAR_PROCESS,
+            }:
+                raise ValueError(
+                    f"PNA claim {claim.claim_id} exceeds the digital chemical scope"
+                )
             if claim.claim_id.startswith("CLM:PNA:") and claim.grade is not EvidenceGrade.SPECULATIVE:
                 from src.brahma.pna import canonical_source_locator
 
@@ -423,15 +546,6 @@ class ClaimLedger:
                             f"promoted PNA claim {claim.claim_id} requires authenticated source provenance"
                         )
                     canonical_source_locator(source.locator)
-                statement = claim.statement.lower()
-                contradictions = (
-                    ("hydrogen has atomic number 8" in statement),
-                    ("oxygen has atomic number 1" in statement),
-                )
-                if any(contradictions):
-                    raise ValueError(
-                        f"promoted PNA claim {claim.claim_id} contains an element-identity contradiction"
-                    )
             if claim.claim_id.startswith("CLM:PNA:"):
                 from src.brahma.pna import canonical_source_locator
 

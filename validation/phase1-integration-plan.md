@@ -2,42 +2,46 @@
 
 ## Pinned inputs and purpose
 
-- Main: `9a6265a503dcaf2e56298927355859e9e8aa6b9c`
-- PR #1: `8120f04aa128199ebc2d0a2117c15181e81c309d` (12 changed paths)
-- PR #2: `c978898184b815655597715882f09d2bb0cb0c9c` (18 changed paths)
-- Authenticated GitHub comparisons found a shared main merge base and no overlapping changed paths. This integration candidate retains the exact existing blob objects from both PRs; it is not a merge into main and does not supersede their reviews.
-- Latest inspected operations report: `20260912T005716Z-remediation-2-implementation-blocker-cycle.md` (Cycle 42). The proposed fixture-based trust patch was withheld. Source/run authority recovery remains open. Preserve its negative findings.
+- Main: `9a6265a503dcaf2e56298927355859e9e8aa6b9c` (unchanged).
+- Prior integration: `07f011de76cc9a02f1cf7ab83142d7873863e5be`.
+- PR #1 refreshed to: `8d99f1dbeea805234e55cead1e66442d73bac401`.
+- PR #2 retained at: `c978898184b815655597715882f09d2bb0cb0c9c`.
+- PR #4 parallel foundation included at: `65b6cad8bc8cd50d7349747c491cd2b8598fd202`.
+- Authenticated GitHub comparisons show that PR #1's two new commits change 11 paths, none overlapping the 20 integration changes since their shared `8120f04` ancestor. The three new PR #4 paths also do not overlap. Existing source and test blobs are reused unchanged; all source histories are retained through commit parents.
+- The latest trust implementation is a candidate, not an independently accepted scientific result. Historical Cycle 42 negative findings remain in the operations branch; this integration update does not alter that branch or complete any queued specialist task.
 
-The immediate deliverable is a combined SOFTWARE regression test, not a new orchestration mode, claimed expert fleet, or scientific completion rating.
+The deliverable is combined SOFTWARE validation. It is not a global ChatGPT upgrade, model backend activation, independent expert fleet or scientific completion claim.
 
 ## Dependency-ordered task packet
 
-Role names below allocate responsibilities; they do NOT claim anyone was invoked.
+Role names allocate responsibilities; they do NOT claim anyone was invoked.
 
 | ID | Work and accountable role | Prerequisites | Acceptance evidence |
 |---|---|---|---|
-| P1-I01 | Lead integration: combine pinned PRs in isolated branch; run existing gate plus cross-stack tests | Pinned heads and disjoint-path verification | Exact-head CI/log, golden unchanged, no source branch modified |
-| P1-T01 | scientific_computing / computational_scientist: replace Cycle 42 fixture authority with repository-backed immutable source/run trust bindings | Latest Cycle 40-42 findings; exclusive code-path ownership | Authenticated repository revision and bytes, replayable attack tests, unknown source bodies stay unverified |
-| P1-S01 | safety_ethics_governance / skeptic_red_team: independently attack T01 | Published exact T01 head, actual independent execution capability | Fresh attacks and execution receipts; no metadata-only scientific promotion |
-| P1-M01 | metrology_verification / reproducibility_reviewer: independently replay T01 | Published exact T01 head, actual independent execution capability | Artifact/hash reconstruction, negative controls, independent rerun and uncertainty |
-| P1-W01 | ai_for_science + scientific_computing / skeptic_red_team: review PR #2 evaluator/workbench | Pinned current PR #2 head | Review real code/limits, validation leakage, provenance, termination; preserve failures |
-| P1-I02 | Lead integration: incorporate reviewed changes and rerun combined gate | T01, S01, M01, W01 accepted on exact heads | Full regression evidence on combined revision; no auto-merge |
-| P1-E01 | Chemistry + thermodynamics + verification: connect one evidence-backed Brahma blueprint | I02; verified Vishnu/Mahesh integration | Complete request-to-blueprint example, resource/energy unknowns explicit, reproducible output |
+| P1-I01 | Lead integration: combine pinned candidates in isolated branch and execute full gate | Exact heads and disjoint-path verification | Exact-head CI/logs, golden unchanged, original branches untouched |
+| P1-T01 | scientific_computing / computational_scientist: repository-backed immutable source/run trust candidate | Existing Cycle 40-42 negative findings | Candidate is present at PR #1's pinned head; acceptance still requires S01/M01 |
+| P1-S01 | safety_ethics_governance / skeptic_red_team: independent exact-head challenge | Published T01 head and actual independent execution capability | Fresh attacks and genuine execution receipts; no metadata-only promotion |
+| P1-M01 | metrology_verification / reproducibility_reviewer: independent exact-head replay | Accepted Safety challenge and published T01 head | Reconstructed bytes/hashes, negative controls and independent uncertainty assessment |
+| P1-W01 | ai_for_science + scientific_computing / skeptic_red_team: review evaluator and execution limits | Pinned PR #2 and PR #4 heads | Leakage, provenance, termination, failure preservation and capability-label review |
+| P1-I02 | Lead integration: acceptance candidate and full regression rerun | T01, S01, M01 and W01 accepted | Full evidence on the combined revision; no automatic main merge |
+| P1-E01 | Chemistry + thermodynamics + verification: evidence-backed Brahma blueprint | I02 and verified Vishnu/Mahesh integration | Reproducible request-to-blueprint example with energy/resource unknowns explicit |
 
-These are critical-path packets layered over the existing backlog, not a reset of the 104-role history. Check latest queue and head before selecting work. A failed acceptance creates a remediation task with a new run identity; it is not a successful review.
+This is not a reset of the 104-role history. Read live queue state before future research cycles. Failed acceptance produces a new remediation run, never an invented successful review.
 
 ## Execution and continuity controls
 
-Use only tools actually exposed in the current run. Delegate up to three distinct ready tasks when independent-agent tools exist; record returned runtime IDs and outputs. Otherwise do useful lead-assistant work separately and leave specialist reviews pending. Do not mark a role complete because a plan, process ID or test fixture exists.
+Use only tools actually exposed in the current run. Delegate distinct ready assignments only when an independent-agent runtime is available, retaining actual invocation IDs and returned outputs. Otherwise record useful lead-assistant work separately. A role, local UUID, worker thread or CI process is not an independent language-model agent.
 
-Respect dependencies and exclusive path ownership. One blocked branch must not stop unrelated ready work; never bypass the blocked acceptance gate. Save actual errors and next actions, not repeated progress prose. Retry transient execution errors at most once per cycle after inspection; never loop indefinitely. Preserve existing hourly scheduling and end date, without duplicate tasks, paid services, physical equipment, external model APIs or permission changes.
+Preserve dependencies, exclusive path ownership, failed records, existing scheduling and end date. No new paid model calls, deployment, physical equipment, permission changes, forced ref updates or source-branch/main merges are part of this work. This interactive increment does not claim persistent background work.
 
-## New combined tests
+## Acceptance tests
 
-`tests/test_phase1_combined.py` checks registry/improvement coexistence; equality with PR #1's water golden; numerical candidate nomination without upgrading water evidence; execution of both CLIs under the bounded command workbench; and a deliberately failed prerequisite blocking a dependent release command. The review fixture is not an actual scientific review.
+The five existing `tests/test_phase1_combined.py` checks remain unchanged: registry/improvement coexistence, exact water golden, no scientific promotion from numerical nomination, both bounded CLI executions and failed-prerequisite blocking.
 
-Local pre-publication checks in this turn: new test source compiled; extracted PR #2 tests passed 30/30 workbench and 43/43 self-improvement. The combined source snapshot was not available as a full local checkout. Its full suite must be executed by the existing GitHub PR CI before reporting integration passed. Read actual job logs; a commit or queued CI is not a pass.
+The 16 original PR #4 tests are included unchanged. Two new `tests/test_phase1_parallel_combined.py` checks verify 15 pinned source blob identities and actually overlap two deterministic analytical replays through the parallel executor while preserving the water golden, unresolved energy outputs, loaded self-improvement skill and zero configured model workers. These are Python software checks, not independent AI reviews.
 
-## Gates that remain CLOSED
+Before publication in this turn, the new test source compiled locally. No full local checkout or local full-suite execution is claimed. Publication triggers the existing PR CI; only the returned exact-revision job/log can establish PASS. The new test source's expected Git blob ID is `b54041a5af9ee136b66c8fc48de0dc9767b671ff`.
 
-Phase 1 remains IN_PROGRESS. Vishnu/contract freeze remains rejected per the inspected Cycle 42 report; Mahesh remains DIGITAL_ONLY. Green integration tests do not authenticate source content, establish independent reviewer execution, supply a physical solver, or demonstrate matter creation. No automatic production promotion or main merge is authorized by this packet.
+## Gates that remain closed
+
+Phase 1 remains IN_PROGRESS. Vishnu/contract freeze is not approved; Mahesh remains DIGITAL_ONLY. Software CI cannot close independent Safety/Metrology acceptance, authenticate unavailable source-body bytes, supply a physical solver or demonstrate matter creation. A secure API-key widget alone is not credential provisioning, a model invocation or universal chat activation. Original PRs remain separate and main is unchanged.

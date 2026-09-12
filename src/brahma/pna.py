@@ -13,10 +13,12 @@ from enum import Enum
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import PurePosixPath
+import posixpath
 import re
 from typing import Mapping
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
+from .pna_trust import authenticate_run_artifact, authenticate_source_artifact
 from .schemas import EvidenceState
 
 
@@ -25,6 +27,9 @@ _HEX_64 = re.compile(r"^[0-9a-f]{64}$")
 _STABLE_ID = re.compile(r"^[A-Z][A-Z0-9_-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$")
 _FORMULA_TOKEN = re.compile(r"([A-Z][a-z]?)([1-9][0-9]*)?")
 _ELEMENTS = {"H": ("hydrogen", 1), "O": ("oxygen", 8)}
+_UNRESERVED = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+)
 
 
 def _nonblank(value: str, field_name: str) -> str:
@@ -40,20 +45,56 @@ def _stable_id(value: str, field_name: str) -> str:
     return value
 
 
+def _normalize_percent_encoding(value: str, field_name: str) -> str:
+    """Decode RFC 3986 unreserved octets and uppercase all remaining escapes."""
+
+    result: list[str] = []
+    position = 0
+    while position < len(value):
+        character = value[position]
+        if character != "%":
+            result.append(character)
+            position += 1
+            continue
+        escape = value[position + 1 : position + 3]
+        if len(escape) != 2 or not re.fullmatch(r"[0-9A-Fa-f]{2}", escape):
+            raise ValueError(f"{field_name} contains invalid percent encoding")
+        decoded = chr(int(escape, 16))
+        result.append(decoded if decoded in _UNRESERVED else f"%{escape.upper()}")
+        position += 3
+    return "".join(result)
+
+
 def canonical_source_locator(locator: str) -> str:
-    """Return an HTTPS source identity, excluding known presentation aliases."""
+    """Return one canonical RFC 3986 identity for an HTTPS source."""
 
     value = _nonblank(locator, "canonical_url")
     parsed = urlsplit(value)
-    if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+    if parsed.scheme.lower() != "https" or not parsed.netloc or parsed.username or parsed.password:
         raise ValueError("canonical_url must be an unauthenticated-user-free HTTPS URL")
     if parsed.fragment:
         raise ValueError("canonical_url must not contain a fragment alias")
-    query = parse_qsl(parsed.query, keep_blank_values=True)
+    if parsed.hostname is None:
+        raise ValueError("canonical_url must contain a valid hostname")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("canonical_url contains an invalid port") from exc
+    hostname = parsed.hostname.lower()
+    if ":" in hostname and not hostname.startswith("["):
+        hostname = f"[{hostname}]"
+    netloc = hostname if port in (None, 443) else f"{hostname}:{port}"
+
+    normalized_query = _normalize_percent_encoding(parsed.query, "canonical_url query")
+    query = sorted(parse_qsl(normalized_query, keep_blank_values=True, strict_parsing=False))
     if any(key.lower() in {"alias", "utm_source", "utm_medium", "utm_campaign"} for key, _ in query):
         raise ValueError("canonical_url contains a source alias/tracking parameter")
-    normalized_path = parsed.path.rstrip("/") or "/"
-    return urlunsplit((parsed.scheme, parsed.netloc.lower(), normalized_path, urlencode(query), ""))
+    path = _normalize_percent_encoding(parsed.path or "/", "canonical_url path")
+    normalized_path = posixpath.normpath(path)
+    if not normalized_path.startswith("/"):
+        normalized_path = f"/{normalized_path}"
+    normalized_path = normalized_path.rstrip("/") or "/"
+    return urlunsplit(("https", netloc, normalized_path, urlencode(query, doseq=True), ""))
 
 
 class IsotopeStatus(str, Enum):
@@ -100,12 +141,16 @@ class SourceBinding:
         object.__setattr__(self, "source_id", _stable_id(self.source_id, "source_id"))
         object.__setattr__(self, "canonical_url", canonical_source_locator(self.canonical_url))
         try:
-            date.fromisoformat(self.accessed_date)
+            accessed = date.fromisoformat(self.accessed_date)
         except (TypeError, ValueError) as exc:
             raise ValueError("accessed_date must be ISO YYYY-MM-DD") from exc
+        if accessed.isoformat() != self.accessed_date or accessed > date.today():
+            raise ValueError("accessed_date must be a canonical date that is not in the future")
         digest = self.content_sha256
+        if self.content_hash_status not in (None, "EXPLICITLY_UNAVAILABLE"):
+            raise ValueError("content_hash_status must be EXPLICITLY_UNAVAILABLE when present")
         unavailable = self.content_hash_status == "EXPLICITLY_UNAVAILABLE"
-        if (digest is None) == (not unavailable):
+        if (digest is None) == (not unavailable) or (digest is not None and unavailable):
             raise ValueError(
                 "provide exactly one of content_sha256 or EXPLICITLY_UNAVAILABLE content_hash_status"
             )
@@ -128,8 +173,23 @@ class RunArtifactBinding:
         object.__setattr__(
             self, "execution_reference", _nonblank(self.execution_reference, "execution_reference")
         )
-        path = PurePosixPath(_nonblank(self.artifact_path, "artifact_path"))
-        if path.is_absolute() or ".." in path.parts:
+        raw_path = _nonblank(self.artifact_path, "artifact_path")
+        if "\\" in raw_path or "\x00" in raw_path:
+            raise ValueError("artifact_path must use safe POSIX repository syntax")
+        decoded_path = raw_path
+        for _ in range(3):
+            decoded = unquote(decoded_path)
+            if decoded == decoded_path:
+                break
+            decoded_path = decoded
+        decoded = PurePosixPath(decoded_path)
+        path = PurePosixPath(raw_path)
+        if (
+            path.is_absolute()
+            or decoded.is_absolute()
+            or ".." in path.parts
+            or ".." in decoded.parts
+        ):
             raise ValueError("artifact_path must be a repository-relative path")
         object.__setattr__(self, "artifact_path", str(path))
         if not _HEX_64.fullmatch(self.artifact_sha256):
@@ -306,6 +366,22 @@ class PNAValidationRequest:
             if not value:
                 raise ValueError(f"{name} must be nonempty")
             object.__setattr__(self, name, value)
+        if any(not isinstance(item, ElementIdentity) for item in self.elements):
+            raise ValueError("elements must contain typed ElementIdentity values")
+        if any(not isinstance(item, SpeciesIdentity) for item in self.species):
+            raise ValueError("species must contain typed SpeciesIdentity values")
+        if any(not isinstance(item, SourceBinding) for item in self.sources):
+            raise ValueError("sources must contain typed SourceBinding values")
+        for item in self.elements:
+            item.__post_init__()
+        for item in self.species:
+            item.__post_init__()
+            for amount in item.elements:
+                if not isinstance(amount, ElementAmount):
+                    raise ValueError("species elements must contain typed ElementAmount values")
+                amount.__post_init__()
+        for item in self.sources:
+            item.__post_init__()
         if len({item.element_id for item in self.elements}) != len(self.elements):
             raise ValueError("duplicate element identity")
         if len({item.species_id for item in self.species}) != len(self.species):
@@ -316,8 +392,11 @@ class PNAValidationRequest:
             raise ValueError("isotope_state must be a typed IsotopeState")
         if not isinstance(self.process, ProcessIdentity):
             raise ValueError("process must be a typed ProcessIdentity")
+        self.isotope_state.__post_init__()
+        self.process.__post_init__()
         if not isinstance(self.artifact, RunArtifactBinding):
             raise ValueError("artifact must be a typed RunArtifactBinding")
+        self.artifact.__post_init__()
         locators = [item.canonical_url for item in self.sources]
         if len(locators) != len(set(locators)):
             raise ValueError("source aliases do not establish independent provenance")
@@ -337,7 +416,20 @@ class PNAValidationReport:
     process_boundary: ValidationReceipt
     provenance_binding: ValidationReceipt
     derived_evidence_state: EvidenceState
+    source_binding_ids: tuple[str, ...]
     physical_execution: bool = False
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        raise TypeError("PNAValidationReport is validator-issued and cannot be constructed directly")
+
+
+def _issue_report(**fields: object) -> PNAValidationReport:
+    """Construct a report only after the validator has completed every gate."""
+
+    report = object.__new__(PNAValidationReport)
+    for name in PNAValidationReport.__dataclass_fields__:
+        object.__setattr__(report, name, fields.get(name, False))
+    return report
 
 
 def validate_pna_request(
@@ -348,20 +440,30 @@ def validate_pna_request(
 ) -> PNAValidationReport:
     """Validate one typed analytical declaration and derive non-physical receipts."""
 
+    request.__post_init__()
     verify_artifact_bytes(request.artifact, artifact_payload)
+    run_trust_class = authenticate_run_artifact(request.artifact, artifact_payload)
     payloads = source_payloads or {}
-    hash_unavailable = []
+    source_trust = []
     for source in request.sources:
         if not source.retrieval_authenticated:
-            raise ValueError(f"source {source.source_id} retrieval is not authenticated")
+            raise ValueError(
+                f"source {source.source_id} caller retrieval assertion is false; "
+                "the immutable manifest remains the authority"
+            )
+        source.__post_init__()
         if source.content_sha256 is None:
-            hash_unavailable.append(source.source_id)
-        else:
-            if source.source_id not in payloads:
-                raise ValueError(
-                    f"source {source.source_id} content bytes are required for digest verification"
-                )
-            verify_source_bytes(source, payloads[source.source_id])
+            raise ValueError(
+                f"source {source.source_id} body binding is EXPLICITLY_UNAVAILABLE; "
+                "authenticated scientific provenance cannot be issued"
+            )
+        if source.source_id not in payloads:
+            raise ValueError(
+                f"source {source.source_id} content bytes are required for manifest verification"
+            )
+        source_payload = payloads[source.source_id]
+        verify_source_bytes(source, source_payload)
+        source_trust.append(authenticate_source_artifact(source, source_payload))
 
     element_by_id = {element.element_id: element for element in request.elements}
     balance = {element_id: Fraction(0) for element_id in element_by_id}
@@ -402,7 +504,29 @@ def validate_pna_request(
         raise ValueError("species set does not match the bounded 1 mol water benchmark")
     if request.isotope_state.status is not IsotopeStatus.UNRESOLVED:
         raise ValueError("isotope identity cannot be resolved by this contract")
-    return PNAValidationReport(
+    repository_authenticated = (
+        run_trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+        and all(
+            item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
+            for item in source_trust
+        )
+    )
+    if repository_authenticated:
+        provenance_status = ReceiptStatus.PASS
+        provenance_basis = (
+            "run artifact and repository evidence-bundle bytes authenticated against the "
+            "module-adjacent immutable trust manifest; embedded external response bodies "
+            "are not claimed as authenticated"
+        )
+        derived_evidence_state = EvidenceState.FRONTIER
+    else:
+        provenance_status = ReceiptStatus.NOT_EVALUATED
+        provenance_basis = (
+            "accepted only as a pinned local regression control; its synthetic bytes are "
+            "not an authenticated runtime artifact or external scientific-source response"
+        )
+        derived_evidence_state = EvidenceState.SPECULATIVE
+    return _issue_report(
         benchmark_id=request.benchmark_id,
         element_balance=ValidationReceipt(ReceiptStatus.PASS, "exact rational element ledger"),
         charge_balance=ValidationReceipt(ReceiptStatus.PASS, "typed whole-species charge ledger"),
@@ -410,13 +534,9 @@ def validate_pna_request(
         nuclide_balance=ValidationReceipt(ReceiptStatus.NOT_EVALUATED, "nuclides are unresolved"),
         process_boundary=ValidationReceipt(ReceiptStatus.PASS, "digital chemical rearrangement only"),
         provenance_binding=ValidationReceipt(
-            ReceiptStatus.PASS,
-            (
-                "artifact bytes verified; source retrieval authenticated; source body hashes "
-                f"explicitly unavailable/unverified for {','.join(hash_unavailable)}"
-                if hash_unavailable
-                else "artifact and authenticated source bytes verified against SHA-256"
-            ),
+            provenance_status,
+            provenance_basis,
         ),
-        derived_evidence_state=EvidenceState.FRONTIER,
+        derived_evidence_state=derived_evidence_state,
+        source_binding_ids=tuple(source.source_id for source in request.sources),
     )

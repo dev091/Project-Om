@@ -4,7 +4,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from hashlib import sha256
 import re
-from typing import Any
+from types import MappingProxyType
+from typing import Any, Mapping
 
 
 _ID_SEGMENT = r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?"
@@ -38,11 +39,25 @@ def _compatibility_id(prefix: str, *parts: str) -> str:
     return f"{prefix}:AUTO:{digest}"
 
 
+def _freeze(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return MappingProxyType({key: _freeze(item) for key, item in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(item) for item in value)
+    if isinstance(value, set):
+        return frozenset(_freeze(item) for item in value)
+    return value
+
+
 class EvidenceState(str, Enum):
     DEMONSTRATED = "DEMONSTRATED"
     ENGINEERING_FEASIBLE = "ENGINEERING-FEASIBLE"
     FRONTIER = "FRONTIER"
     SPECULATIVE = "SPECULATIVE"
+
+
+class AllowedScope(str, Enum):
+    SAFE_LEGAL_NONWEAPON_NONHUMAN = "safe_legal_nonweapon_nonhuman"
 
 
 class ContradictionStatus(str, Enum):
@@ -158,7 +173,7 @@ class DecompositionNode:
     level: str
     name: str
     parent_id: str | None = None
-    properties: dict[str, Any] = field(default_factory=dict)
+    properties: Mapping[str, Any] = field(default_factory=dict)
     evidence_state: EvidenceState = EvidenceState.SPECULATIVE
 
     def __post_init__(self) -> None:
@@ -168,6 +183,9 @@ class DecompositionNode:
             else EvidenceState(self.evidence_state)
         )
         object.__setattr__(self, "evidence_state", state)
+        if not isinstance(self.properties, Mapping):
+            raise ValueError("properties must be a mapping")
+        object.__setattr__(self, "properties", _freeze(self.properties))
         if state is EvidenceState.DEMONSTRATED:
             raise ValueError("caller-supplied DEMONSTRATED node lacks an evidence receipt")
         charge = self.properties.get("net_charge_e")
@@ -175,20 +193,26 @@ class DecompositionNode:
             raise ValueError("neutral species must declare net_charge_e = 0")
 
 
-@dataclass
+@dataclass(frozen=True)
 class BrahmaResearchRequest:
     intent: str
     target_name: str
-    required_properties: dict[str, Any] = field(default_factory=dict)
-    constraints: dict[str, Any] = field(default_factory=dict)
-    allowed_scope: str = "safe_legal_nonweapon_nonhuman"
+    required_properties: Mapping[str, Any] = field(default_factory=dict)
+    constraints: Mapping[str, Any] = field(default_factory=dict)
+    allowed_scope: AllowedScope | str = AllowedScope.SAFE_LEGAL_NONWEAPON_NONHUMAN
 
     def __post_init__(self) -> None:
-        self.intent = _nonblank(self.intent, "intent")
-        self.target_name = _nonblank(self.target_name, "target_name")
-        if not isinstance(self.required_properties, dict) or not isinstance(self.constraints, dict):
-            raise ValueError("required_properties and constraints must be dictionaries")
-        self.allowed_scope = _nonblank(self.allowed_scope, "allowed_scope")
+        object.__setattr__(self, "intent", _nonblank(self.intent, "intent"))
+        object.__setattr__(self, "target_name", _nonblank(self.target_name, "target_name"))
+        if not isinstance(self.required_properties, Mapping) or not isinstance(self.constraints, Mapping):
+            raise ValueError("required_properties and constraints must be mappings")
+        try:
+            scope = AllowedScope(self.allowed_scope)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("allowed_scope is outside the closed safe analytical namespace") from exc
+        object.__setattr__(self, "allowed_scope", scope)
+        object.__setattr__(self, "required_properties", _freeze(self.required_properties))
+        object.__setattr__(self, "constraints", _freeze(self.constraints))
         properties = self.required_properties
         constraints = self.constraints
         known = {"hydrogen": 1, "oxygen": 8, "H": 1, "O": 8}
@@ -219,25 +243,27 @@ class BrahmaResearchRequest:
             )
 
 
-@dataclass
+@dataclass(frozen=True)
 class CandidatePathway:
     pathway_id: str
     name: str
     description: str
     evidence_state: EvidenceState
-    required_inputs: list[str] = field(default_factory=list)
+    required_inputs: tuple[str, ...] = field(default_factory=tuple)
     estimated_energy_j: float | None = None
     estimated_cost_usd: float | None = None
-    equipment: list[str] = field(default_factory=list)
-    assumptions: list[ResearchAssumption] = field(default_factory=list)
-    uncertainties: list[ResearchUncertainty] = field(default_factory=list)
-    blockers: list[str] = field(default_factory=list)
+    equipment: tuple[str, ...] = field(default_factory=tuple)
+    assumptions: tuple[ResearchAssumption, ...] = field(default_factory=tuple)
+    uncertainties: tuple[ResearchUncertainty, ...] = field(default_factory=tuple)
+    blockers: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
         if not isinstance(self.evidence_state, EvidenceState):
-            self.evidence_state = EvidenceState(self.evidence_state)
+            object.__setattr__(self, "evidence_state", EvidenceState(self.evidence_state))
         if self.evidence_state is EvidenceState.DEMONSTRATED:
             raise ValueError("caller-supplied DEMONSTRATED pathway lacks an evidence receipt")
+        for name in ("required_inputs", "equipment", "assumptions", "uncertainties", "blockers"):
+            object.__setattr__(self, name, tuple(getattr(self, name)))
 
 
 @dataclass
