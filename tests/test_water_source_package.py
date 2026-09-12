@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 from datetime import datetime, timezone
 import importlib.util
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -56,16 +57,101 @@ CONTROL_CASE_IDS = (
 class WaterSourcePackageTests(unittest.TestCase):
     maxDiff = None
 
+    @classmethod
+    def setUpClass(cls):
+        """Build a separate Git-backed authority fixture for loader mechanics.
+
+        This is a test control, not production authorization. Real use must pin
+        an operations-created record by exact commit/path/blob/digest.
+        """
+
+        cls.authority_temp = tempfile.TemporaryDirectory()
+        cls.authority_root = Path(cls.authority_temp.name) / "operations"
+        cls.authority_root.mkdir()
+        subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "init"], check=True, capture_output=True)
+        subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "remote", "add", "origin", "https://github.com/dev091/Project-Om.git"],
+            check=True,
+        )
+        target_revision = subprocess.run(
+            ["/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD^{commit}"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        target_tree = subprocess.run(
+            ["/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        cls.authority_path = "research/operations/authorities/test-water-target.json"
+        path = cls.authority_root / cls.authority_path
+        path.parent.mkdir(parents=True)
+        record = {
+            "schema_version": "project-om-external-target-authority-v1",
+            "authority_repository": "dev091/Project-Om",
+            "operations_checkpoint": "e23c4f6648775981c1f74f57e9b9e8a26ff258f6",
+            "authority_path": cls.authority_path,
+            "target_repository": "dev091/Project-Om",
+            "target_revision": target_revision,
+            "target_tree": target_tree,
+            "allowed_raw_origins": [
+                "https://github.com/dev091/Project-Om.git",
+                "git@github.com:dev091/Project-Om.git",
+            ],
+            "review_result_blob": "e4308732ba4c86c65431811fb58e7eb73930334e",
+            "test_fixture_only": True,
+        }
+        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        subprocess.run(["/usr/bin/git", "-C", str(cls.authority_root), "add", cls.authority_path], check=True)
+        env = os.environ.copy()
+        env.update({
+            "GIT_AUTHOR_NAME": "Project Om test fixture",
+            "GIT_AUTHOR_EMAIL": "test@invalid.example",
+            "GIT_COMMITTER_NAME": "Project Om test fixture",
+            "GIT_COMMITTER_EMAIL": "test@invalid.example",
+        })
+        subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "commit", "-m", "test authority"],
+            check=True, capture_output=True, env=env,
+        )
+        revision = subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        blob = subprocess.run(
+            ["/usr/bin/git", "-C", str(cls.authority_root), "rev-parse", f"HEAD:{cls.authority_path}"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        cls.target_authority = MODULE.load_target_authority(
+            authority_repository_root=cls.authority_root,
+            authority_repository_revision=revision,
+            authority_path=cls.authority_path,
+            authority_blob_sha1=blob,
+            authority_bytes_sha256=sha256(path.read_bytes()).hexdigest(),
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.authority_temp.cleanup()
+
     def setUp(self):
         self.package = json.loads(PACKAGE_PATH.read_text(encoding="utf-8"))
         self.now = datetime(2026, 9, 12, 11, 40, tzinfo=timezone.utc)
 
     def validate(self, package=None, root=ROOT):
-        return MODULE.validate_package(package or self.package, repository_root=root, now=self.now)
+        return MODULE.validate_package(
+            package or self.package,
+            repository_root=root,
+            target_authority=self.target_authority,
+            now=self.now,
+        )
 
     def assert_rejected(self, package, root=ROOT):
         with self.assertRaises(MODULE.WaterSourcePackageError):
-            MODULE.validate_package(package, repository_root=root, now=self.now)
+            MODULE.validate_package(
+                package,
+                repository_root=root,
+                target_authority=self.target_authority,
+                now=self.now,
+            )
 
     def copy_repository(self, parent):
         destination = Path(parent) / "repository"
@@ -274,6 +360,50 @@ class WaterSourcePackageTests(unittest.TestCase):
             active_branch = self.run_git(root, "symbolic-ref", "HEAD")
             self.run_git(root, "update-ref", active_branch, different)
             self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle54_attack_target_ref_and_head_same_tree_move_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            tree = self.run_git(root, "rev-parse", "HEAD^{tree}")
+            different = self.run_git(root, "commit-tree", tree, "-p", "HEAD", "-m", "same tree moved target")
+            self.run_git(root, "update-ref", "refs/remotes/origin/feature/phase1-water-source-package-3-20260912t1304z", different)
+            self.run_git(root, "checkout", "--detach", different)
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle54_attack_target_ref_and_head_different_tree_move_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            payload = root / "unrelated.txt"
+            payload.write_text("different tree\n", encoding="utf-8")
+            self.run_git(root, "add", "unrelated.txt")
+            tree = self.run_git(root, "write-tree")
+            different = self.run_git(root, "commit-tree", tree, "-p", "HEAD", "-m", "different tree moved target")
+            self.run_git(root, "update-ref", "refs/remotes/origin/feature/phase1-water-source-package-3-20260912t1304z", different)
+            self.run_git(root, "checkout", "--detach", different)
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle54_attack_local_insteadof_origin_spoof_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            self.run_git(root, "remote", "set-url", "origin", "om-spoof:")
+            self.run_git(root, "config", "url.https://github.com/dev091/Project-Om.git.insteadOf", "om-spoof:")
+            self.assertEqual(self.run_git(root, "remote", "get-url", "origin"), "https://github.com/dev091/Project-Om.git")
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle54_attack_local_include_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.copy_repository(directory)
+            self.run_git(root, "config", "include.path", "/tmp/attacker-gitconfig")
+            self.assert_rejected(copy.deepcopy(self.package), root=root)
+
+    def test_cycle54_attack_missing_external_authority_rejected(self):
+        with self.assertRaises(MODULE.WaterSourcePackageError):
+            MODULE.validate_package(
+                copy.deepcopy(self.package),
+                repository_root=ROOT,
+                target_authority=None,
+                now=self.now,
+            )
 
     def test_cycle53_attack_missing_source_revision_object_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
