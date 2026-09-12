@@ -6598,16 +6598,36 @@
       ],
       "ownership": "Read-only exact-head challenge artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
       "queued_at": "2026-09-12T08:39:55.037Z",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260912T080236Z-pr2-remediation3-review",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/c48_pr2_review3",
       "started_at": "2026-09-12T08:42:09.512Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "provenance": null,
-      "error": null
+      "finished_at": "2026-09-12T08:51:28.899Z",
+      "output": "Agent errored: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. To get authorized for security work, join the Trusted Access for Cyber program: https://chatgpt.com/cyber",
+      "output_sha256": "90f697c0d191579def1147a7a2163d0550d059223f6c107fb86a5f222b992781",
+      "provenance": {
+        "cycle_id": "20260912T080236Z",
+        "run_id": "20260912T080236Z-pr2-remediation3-review",
+        "started_at": "2026-09-12T08:42:09.512Z",
+        "finished_at": "2026-09-12T08:51:28.899Z",
+        "execution_reference": "/root/c48_pr2_review3",
+        "operations_start_commit": "67b6f08765794001201898aff5fa55ad441d5544",
+        "operations_start_state_blob": "f7169b25ab5dfb7cbcc01bc4774644a7111cc5fc",
+        "start_receipt_blob": "5f824ad16948b8b0aa9a8a4aadc9198f28d6a54b",
+        "source_review_revision": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+        "code_tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83",
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "implementation_artifact_commit": "d1f6f05c06359f5051168589cf1f494b4f4c305e",
+        "partial_artifact_commit": "20072241c4572061377092f0f22b47edde5c1217",
+        "partial_manifest_blob": "e7e91ebc84908cc8fb47c7aa95b19915873755d9",
+        "result": "ERROR_NO_REVIEW_DECISION",
+        "note": "Partial tool outputs are preserved but cannot be counted as an accepted review result."
+      },
+      "error": {
+        "code": "CONTENT_POLICY_FILTER",
+        "message": "Agent errored: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. To get authorized for security work, join the Trusted Access for Cyber program: https://chatgpt.com/cyber"
+      }
     },
     {
       "task_id": "phase1-workbench-remediation-3-review/metrology_verification::reproducibility_reviewer",
@@ -6628,7 +6648,7 @@
       ],
       "dependencies": [
         "phase1-workbench-remediation-3/ai_for_science::computational_scientist",
-        "phase1-workbench-remediation-3-review/ai_for_science::skeptic_red_team"
+        "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team"
       ],
       "ownership": "Read-only PR #2 reproducibility artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
       "queued_at": "2026-09-12T08:39:55.038Z",
@@ -6642,9 +6662,46 @@
       "output_sha256": null,
       "provenance": null,
       "error": null,
-      "recovery_for": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer"
+      "recovery_for": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer",
+      "historical_failed_dependencies": [
+        "phase1-workbench-remediation-3-review/ai_for_science::skeptic_red_team"
+      ]
+    },
+    {
+      "task_id": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team",
+      "agent_id": "ai_for_science::skeptic_red_team",
+      "team_id": "ai_for_science",
+      "role": "skeptic_red_team",
+      "question": "Perform a benign offline conformance review of exact PR #2 head dbe204a81e294fb41a68ef8295350970e5a34e38: verify required evidence-package completeness, exact evaluation retention, ledger identity continuity and prior deterministic controls without security exploitation language.",
+      "desired_outcomes": [
+        "Independent exact-head software-conformance disposition after the filtered review",
+        "Authenticated deterministic artifact suitable for downstream Metrology replay"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR #2 head/tree, remediation-3 artifact package and preserved policy-filter failure before testing.",
+        "Use only benign structured mutations: remove one required artifact, alter one hash/identity, omit evaluation, mismatch ledger row/head, or target an existing final directory; confirm fail-closed behavior.",
+        "Replay the prior 14 controls and Cycle 47 variants; require zero unsafe accepts/false rejects under their documented semantics.",
+        "Run affected/full tests and verify exact-head CI; keep the public workload development-only and preserve historical missing bytes as failures.",
+        "Do not claim a security assessment, scientific capability, institutional rating, production promotion or physical execution."
+      ],
+      "dependencies": [
+        "phase1-workbench-remediation-3/ai_for_science::computational_scientist"
+      ],
+      "ownership": "Read-only benign offline conformance artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
+      "queued_at": "2026-09-12T08:51:28.900Z",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "provenance": null,
+      "error": null,
+      "recovery_for": "phase1-workbench-remediation-3-review/ai_for_science::skeptic_red_team"
     }
   ],
-  "updated_at": "2026-09-12T08:42:09.512Z",
-  "manifest_revision": 28
+  "updated_at": "2026-09-12T08:52:00.000Z",
+  "manifest_revision": 29
 }
