@@ -14,6 +14,9 @@ import os
 from .self_improvement import canonical, digest, verify_report
 
 
+EMPTY_LEDGER_HEAD = "0" * 64
+
+
 @contextmanager
 def _lock(path: Path) -> Iterator[None]:
     lock = path.with_name(path.name + ".lock")
@@ -44,21 +47,32 @@ def read_ledger(path: str | Path, expected_head: str | None = None) -> list[dict
     return rows
 
 
-def used_validation_digests(path: str | Path) -> tuple[str, ...]:
-    return tuple(row["payload"]["validation_digest"] for row in read_ledger(path)
+def used_validation_digests(path: str | Path, *, expected_head: str) -> tuple[str, ...]:
+    """Read history only when its separately retained head is supplied and matches."""
+    if not isinstance(expected_head, str) or len(expected_head) != 64:
+        raise ValueError("an authenticated expected ledger head is mandatory")
+    path = Path(path)
+    if not path.exists() and expected_head != EMPTY_LEDGER_HEAD:
+        raise ValueError("ledger missing for nonempty authenticated head")
+    return tuple(row["payload"]["validation_digest"] for row in read_ledger(path, expected_head)
                  if row["kind"] == "evaluation" and row["payload"].get("validation_consumed"))
 
 
-def record_cycle(path: str | Path, report: dict[str, Any], lessons: list[str]) -> str:
+def record_cycle(path: str | Path, report: dict[str, Any], lessons: list[str], *,
+                 expected_head: str) -> str:
     """Archive measured successes AND failures. Never marks production promoted."""
     if not verify_report(report):
         raise ValueError("invalid evaluation report digest")
     if not isinstance(lessons, list) or not lessons or any(not isinstance(x, str) or not x.strip() for x in lessons):
         raise ValueError("at least one nonempty lesson is required")
+    if not isinstance(expected_head, str) or len(expected_head) != 64:
+        raise ValueError("an authenticated expected ledger head is mandatory")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with _lock(path):
-        rows = read_ledger(path)
+        if not path.exists() and expected_head != EMPTY_LEDGER_HEAD:
+            raise ValueError("ledger missing for nonempty authenticated head")
+        rows = read_ledger(path, expected_head)
         if any(r["payload"].get("report_sha256") == report["report_sha256"] for r in rows):
             raise ValueError("duplicate cycle report")
         if report.get("validation_consumed") and any(
@@ -74,4 +88,14 @@ def record_cycle(path: str | Path, report: dict[str, Any], lessons: list[str]) -
             stream.write(canonical(row) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
+        # Best-effort directory durability on POSIX. The returned head must still
+        # be committed to an independent operations record before the next run.
+        try:
+            directory_fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+        except OSError:
+            pass
         return row["entry_sha256"]

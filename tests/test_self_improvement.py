@@ -8,7 +8,7 @@ import unittest
 from src.council.self_improvement import (
     Candidate, ImprovementPolicy, NumericalCase, canonical, digest, run_cycle, verify_report,
 )
-from src.council.improvement_ledger import record_cycle, read_ledger, used_validation_digests
+from src.council.improvement_ledger import EMPTY_LEDGER_HEAD, record_cycle, read_ledger, used_validation_digests
 from src.council.quality import DIMENSIONS, assess_quality
 
 
@@ -27,18 +27,34 @@ def val_cases():
 def measured_cycle(**overrides):
     values = dict(baseline=candidate("base", lambda x: x + 1),
                   candidates=[candidate("better", lambda x: x + 0.5)],
-                  development=dev_cases(), validation=val_cases(), source_revision="test-fixture")
+                  development=dev_cases(), validation=val_cases(), source_revision="test-fixture",
+                  previously_used_validation_digests=())
     values.update(overrides)
     return run_cycle(**values)
 
 
 class SelfImprovementTests(unittest.TestCase):
+    def test_public_identity_fields_cannot_authenticate_revision(self):
+        forged = Candidate(
+            "forged", "0" * 64, lambda x: x,
+            authority_id="caller", repository_revision="a" * 40,
+            identity_sha256="1" * 64, source_path="caller.py",
+            callable_qualname="predict", config_sha256="2" * 64,
+            dependencies_sha256="3" * 64,
+        )
+        report = measured_cycle(
+            baseline=forged,
+            candidates=[replace(forged, version="forged-2", predict=lambda x: x)],
+            source_revision="a" * 40,
+        )
+        self.assertFalse(report["source_revision_authenticated"])
+
     def test_actual_callbacks_are_executed_and_counted(self):
         calls = []
         result = measured_cycle(candidates=[candidate("better", lambda x: calls.append(x) or x + 0.5)])
         self.assertEqual(len(calls), 70)
         self.assertEqual(result["prediction_calls"], 140)
-        self.assertEqual(result["decision"], "candidate_for_review")
+        self.assertEqual(result["decision"], "development_candidate_only")
         self.assertAlmostEqual(result["relative_error_reduction"], 0.5)
         self.assertEqual(result["validation_wins"], 30)
         self.assertEqual(result["independent_model_runs"], 0)
@@ -155,6 +171,24 @@ class SelfImprovementTests(unittest.TestCase):
             with self.subTest(order=vals[0].case_id), self.assertRaises(ValueError):
                 measured_cycle(validation=vals, previously_used_validation_digests=[r["validation_digest"]])
 
+    def test_validation_history_argument_is_mandatory(self):
+        with self.assertRaises(TypeError):
+            run_cycle(candidate("base", lambda x: x + 1),
+                      [candidate("better", lambda x: x)], dev_cases(), val_cases(),
+                      source_revision="caller-only")
+
+    def test_run_and_authority_identity_are_paired_and_fail_closed(self):
+        with self.assertRaises(ValueError):
+            measured_cycle(run_id='run-only')
+        with self.assertRaises(ValueError):
+            measured_cycle(repository_authority={})
+        with self.assertRaises(ValueError):
+            measured_cycle(run_id='forged', repository_authority={
+                'authority_id': 'forged', 'source_revision': 'test-fixture',
+                'manifest_path': 'authority.json', 'manifest_git_blob_sha': 'a' * 40,
+                'manifest_sha256': 'b' * 64, 'policy_sha256': 'c' * 64,
+            })
+
     def test_report_checksum_detects_mutation(self):
         r = measured_cycle()
         self.assertTrue(verify_report(r))
@@ -173,7 +207,8 @@ class SelfImprovementTests(unittest.TestCase):
     def test_policy_validation(self):
         for kwargs in [dict(repetitions=1), dict(repetitions=True), dict(maximum_candidates=0),
                        dict(significance_level=1), dict(significance_level=float("nan")),
-                       dict(target_relative_error_reduction=0), dict(replay_tolerance=-1)]:
+                       dict(target_relative_error_reduction=0), dict(replay_tolerance=-1),
+                       dict(replay_tolerance=1e-11)]:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError): ImprovementPolicy(**kwargs)
         with self.assertRaises(TypeError): ImprovementPolicy.from_mapping({"silent_typo": 3})
 
@@ -187,54 +222,75 @@ class LearningLedgerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "ledger.jsonl"
+        self.head = EMPTY_LEDGER_HEAD
+
+    def record(self, report, lessons):
+        self.head = record_cycle(self.path, report, lessons, expected_head=self.head)
+        return self.head
 
     def test_archive_and_recover_learning(self):
         r = measured_cycle()
-        head = record_cycle(self.path, r, ["test lesson"])
+        head = self.record(r, ["test lesson"])
         rows = read_ledger(self.path, head)
         self.assertEqual(rows[0]["lessons"], ["test lesson"])
-        self.assertEqual(used_validation_digests(self.path), (r["validation_digest"],))
+        self.assertEqual(used_validation_digests(self.path, expected_head=head), (r["validation_digest"],))
+        self.assertIn('run_id', rows[0]['payload'])
 
     def test_negative_results_are_kept(self):
         r = measured_cycle(candidates=[candidate("worse", lambda x: x + 2)])
-        record_cycle(self.path, r, ["rejected regression"])
+        self.record(r, ["rejected regression"])
         self.assertEqual(read_ledger(self.path)[0]["payload"]["decision"], "hold_baseline")
 
     def test_duplicate_report_rejected(self):
-        r = measured_cycle(); record_cycle(self.path, r, ["lesson"])
-        with self.assertRaises(ValueError): record_cycle(self.path, r, ["duplicate"])
+        r = measured_cycle(); self.record(r, ["lesson"])
+        with self.assertRaises(ValueError):
+            record_cycle(self.path, r, ["duplicate"], expected_head=self.head)
 
     def test_new_report_cannot_reuse_same_validation(self):
-        record_cycle(self.path, measured_cycle(), ["lesson"])
+        self.record(measured_cycle(), ["lesson"])
         r = measured_cycle(candidates=[candidate("new-candidate", lambda x: x)])
-        with self.assertRaises(ValueError): record_cycle(self.path, r, ["reuse"])
+        with self.assertRaises(ValueError):
+            record_cycle(self.path, r, ["reuse"], expected_head=self.head)
 
     def test_corrupt_report_rejected(self):
         r = measured_cycle(); r["decision"] = "promote"
-        with self.assertRaises(ValueError): record_cycle(self.path, r, ["lesson"])
+        with self.assertRaises(ValueError):
+            record_cycle(self.path, r, ["lesson"], expected_head=self.head)
 
     def test_tamper_detected(self):
-        record_cycle(self.path, measured_cycle(), ["lesson"])
+        self.record(measured_cycle(), ["lesson"])
         data = self.path.read_text().replace('"lesson"', '"tampered"')
         self.path.write_text(data)
         with self.assertRaises(ValueError): read_ledger(self.path)
 
     def test_truncation_detected_against_stored_head(self):
-        head = record_cycle(self.path, measured_cycle(), ["lesson"])
+        head = self.record(measured_cycle(), ["lesson"])
         self.path.write_text("")
         with self.assertRaises(ValueError): read_ledger(self.path, head)
 
     def test_concurrent_writer_lock(self):
         lock = self.path.with_name(self.path.name + ".lock"); lock.touch()
-        with self.assertRaises(FileExistsError): record_cycle(self.path, measured_cycle(), ["lesson"])
+        with self.assertRaises(FileExistsError):
+            record_cycle(self.path, measured_cycle(), ["lesson"], expected_head=self.head)
         self.assertTrue(lock.exists())
 
     def test_empty_lesson_rejected(self):
-        with self.assertRaises(ValueError): record_cycle(self.path, measured_cycle(), [])
+        with self.assertRaises(ValueError):
+            record_cycle(self.path, measured_cycle(), [], expected_head=self.head)
 
     def test_blank_record_rejected(self):
         self.path.write_text("\n")
         with self.assertRaises(ValueError): read_ledger(self.path)
+
+    def test_missing_or_wrong_expected_head_fails_closed(self):
+        with self.assertRaises(TypeError):
+            used_validation_digests(self.path)
+        with self.assertRaises(ValueError):
+            used_validation_digests(self.path, expected_head="f" * 64)
+        self.record(measured_cycle(), ["lesson"])
+        with self.assertRaises(ValueError):
+            record_cycle(self.path, measured_cycle(candidates=[candidate("fresh", lambda x: x)]),
+                         ["wrong head"], expected_head=EMPTY_LEDGER_HEAD)
 
 
 class QualityRegressionTests(unittest.TestCase):

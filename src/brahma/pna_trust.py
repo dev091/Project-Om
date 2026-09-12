@@ -16,8 +16,8 @@ import re
 from typing import Any
 
 
-_MANIFEST_NAME = "pna_trust_manifest.v1.json"
-_MANIFEST_SHA256 = "998ed4f2121748fd916011801701e0277addfce7948af839dfb0ff5eb2e273f0"
+_MANIFEST_NAME = "pna_trust_manifest.v2.json"
+_MANIFEST_SHA256 = "239cf83950286ccc26495baa84eea7c8e259fdff72a14f862a51e749000db56b"
 _REPOSITORY = "dev091/Project-Om"
 _HEX_40 = re.compile(r"^[0-9a-f]{40}$")
 _HEX_64 = re.compile(r"^[0-9a-f]{64}$")
@@ -104,14 +104,14 @@ def _decode_manifest(payload: bytes, *, origin: str) -> PNATrustManifest:
         {"schema_version", "repository", "authority", "run_artifacts", "sources"},
         "PNA trust manifest",
     )
-    if raw["schema_version"] != "project-om-pna-trust-manifest-v1":
+    if raw["schema_version"] != "project-om-pna-trust-manifest-v2":
         raise ValueError("unsupported PNA trust manifest schema")
     if raw["repository"] != _REPOSITORY:
         raise ValueError("PNA trust manifest repository authority mismatch")
     authority = _exact_keys(
         raw["authority"],
         {
-            "code_revision",
+            "source_review_revision",
             "operations_artifact_revision",
             "failed_candidate_revision",
             "failed_candidate_terminal_blob",
@@ -190,6 +190,21 @@ def _decode_manifest(payload: bytes, *, origin: str) -> PNATrustManifest:
     }
     if len(run_identities) != len(run_artifacts) or len(source_identities) != len(sources):
         raise ValueError("duplicate immutable trust-manifest identity")
+    # This is historical review provenance, not an assertion that the manifest
+    # authenticates the code currently importing it.  Require it to name the
+    # exact revision attached to a bounded, explicitly non-runtime-authenticating
+    # review control so the field cannot drift into an unused self-attestation.
+    source_review_revision = authority["source_review_revision"]
+    bounded_review_revisions = {
+        item.source_revision
+        for item in run_artifacts
+        if item.trust_class == "LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION"
+    }
+    if source_review_revision not in bounded_review_revisions:
+        raise ValueError(
+            "authority.source_review_revision must bind a bounded historical "
+            "review control; it does not authenticate the executing code"
+        )
     return PNATrustManifest(
         repository=raw["repository"],
         authority=tuple(sorted(authority.items())),
@@ -201,7 +216,12 @@ def _decode_manifest(payload: bytes, *, origin: str) -> PNATrustManifest:
 
 
 def load_pna_trust_manifest() -> PNATrustManifest:
-    """Load the sole module-adjacent manifest and verify its exact bytes."""
+    """Load and authenticate the sole module-adjacent manifest.
+
+    ``authority.source_review_revision`` identifies the historical source
+    revision used by the bounded review control.  It never authenticates this
+    loader, the importing checkout, or caller-supplied provenance.
+    """
 
     path = Path(__file__).with_name(_MANIFEST_NAME)
     if path.is_symlink() or path.name != _MANIFEST_NAME:
