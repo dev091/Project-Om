@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260912T205737Z",
-  "manifest_revision": 80,
+  "manifest_revision": 81,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -9864,16 +9864,16 @@
       "dependencies": [
         "phase1-brahma-water-contract-7-review/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-12T20:18:02Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260912T205737Z-pr22-b01-b03-remediation",
       "execution_reference": "/root/c62_pr22_remediation",
       "started_at": "2026-09-12T20:57:37Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-12T21:04:42Z",
+      "output": "Exact PR #22 and Cycle61 rejection authenticated. Independent fresh attacks remained 33/49 rejected with 16 unsafe accepts; controls 8/8 and zero false rejects. Historical 54/54 and implementation 15/15 invalid rejected; focused 13/13, affected 49/49, full 233/233 after preserving one initial zero-test discovery failure and one diagnosed command correction, startup 3/3 PASS; water 7,424 bytes byte-identical. No candidate published because local Git commits/refs/ancestry/origin cannot authenticate remote GitHub publication or exact PR identity.",
+      "output_sha256": "20e37e6ee01ad395727b3e1bf3bc0162cea6c388efaa1a513cb4ed237372cb36",
+      "error": "BLOCKED: loader lacks authenticated GitHub PR metadata and lacks a previously pinned attestation verification key; publishing B02/B03-only changes would knowingly leave PR22-B01 unsafe.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260912T205737Z",
@@ -9895,6 +9895,39 @@
           "PR22-B01",
           "PR22-B02",
           "PR22-B03"
+        ],
+        "finished_at": "2026-09-12T21:04:42Z",
+        "disposition": "BLOCKED",
+        "candidate": null,
+        "result_path": "research/operations/results/20260912T205737Z-pr22-remediation-blocked.json",
+        "result_blob": "f79e1ea2e0de276b1059eddefd093ddc0bf804db",
+        "result_sha256": "2f686147dac51631904a5486b9bdcc8b430d8801501663fdcf2eced7a7a63721",
+        "artifact_prefix": "research/operations/cycles/20260912T205737Z-cycle62-artifacts/pr22_remediation",
+        "artifact_manifest_blob": "bd8b21e9b9f2e9b56a5619c26b5d4bdd3dbdc452",
+        "artifact_manifest_sha256": "5c23206b84637f7dca62d343e3f38772dc9784189460f3cf2e192473a3a6b994",
+        "artifact_terminal_blob": "59db62e334d387297a76f8b8ba078140fb7097ea",
+        "artifact_terminal_sha256": "20e37e6ee01ad395727b3e1bf3bc0162cea6c388efaa1a513cb4ed237372cb36",
+        "artifacts_verified": "27/27 listed files; SHA256SUMS itself archived",
+        "tests": {
+          "historical": "54/54 invalid rejected",
+          "implementation_fresh": "15/15 invalid rejected; controls 6/6",
+          "independent_fresh": "33/49 invalid rejected; 16 unsafe accepts; controls 8/8; 0 false rejects",
+          "focused": "13/13",
+          "affected": "49/49",
+          "full": "233/233 after one diagnosed discovery-command correction; initial 0-test run preserved",
+          "startup": "3/3",
+          "water": "7424 bytes; byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+          "ci": "NO_RUNS_FOR_EXACT_HEAD"
+        },
+        "blockers": [
+          "PR22-B01 local Git facts cannot authenticate remote GitHub publication/exact PR identity",
+          "Candidate pinning authority while authority names candidate creates a cryptographic hash cycle",
+          "No authenticated remote verifier or pre-pinned attestation key is available",
+          "PR22-B02/B03 descriptor and mode fixes are insufficient alone while B01 remains unsafe"
+        ],
+        "limitations": [
+          "Four external source bodies remain UNAVAILABLE_UNVERIFIED",
+          "No CI, scientific capability or physical execution claim"
         ]
       }
     },
@@ -9935,7 +9968,54 @@
         "authority_revision": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
         "blocked_by": "PR22 Safety REJECT"
       }
+    },
+    {
+      "task_id": "phase1-brahma-water-trust-boundary-1/ai_for_science::principal_investigator",
+      "team_id": "ai_for_science",
+      "role": "principal_investigator",
+      "agent_id": "ai_for_science::principal_investigator",
+      "question": "Define a fail-closed, no-new-credential trusted verifier interface for exact GitHub PR publication/identity, or formally bound why no available mechanism satisfies PR22-B01 without weakening provenance.",
+      "desired_outcomes": [
+        "Reviewable trust-boundary architecture decision",
+        "Exact interface/schema and falsification tests",
+        "Explicit authorization/access prerequisites and residual blockers"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR #22, Cycle61 Safety rejection and Cycle62 blocked result.",
+        "Compare authenticated live GitHub PR metadata, detached attestation with pre-pinned key, GitHub artifact attestation/OIDC, and two-layer external review semantics against the current constraints.",
+        "Specify exact repository/PR/revision/tree/parent/path-blob/path-mode bindings, replay/freshness rules and fail-closed status vocabulary.",
+        "Do not treat local refs/origins/bytes/caller flags as remote authentication; do not introduce credentials, deployment, or capability claims.",
+        "Produce a bounded architecture decision and test plan; publish no source candidate unless the interface is actually satisfiable with current authorized capabilities."
+      ],
+      "ownership": "Read-only repository/operations analysis and local Cycle62 design artifacts only; no code branch/PR/operations/main/permissions/credentials/deployments/external messages/paid APIs/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-contract-8/ai_for_science::computational_scientist"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-12T21:09:09Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260912T205737Z-pr22-trust-boundary-design",
+      "execution_reference": "/root/c62_trust_boundary_design",
+      "started_at": "2026-09-12T21:09:09Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260912T205737Z",
+        "basis_pr": 22,
+        "basis_revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "basis_tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+        "basis_parent": "c60e3c73caf693f6698973698999481d97a4a042",
+        "cycle61_rejection_commit": "02b4502b19d63bdf5fd4a3b3946dd83591afec8d",
+        "cycle62_start_commit": "afa057a9ecaacf7cb7e82d5a2ee598307fee51b0",
+        "cycle62_blocked_result_blob": "f79e1ea2e0de276b1059eddefd093ddc0bf804db",
+        "operations_parent": "afa057a9ecaacf7cb7e82d5a2ee598307fee51b0",
+        "operations_state_blob": "33021e46fd21eb20b009a615663bafdcd7ec7982",
+        "started_at": "2026-09-12T21:09:09Z"
+      }
     }
   ],
-  "updated_at": "2026-09-12T20:57:37Z"
+  "updated_at": "2026-09-12T21:09:09Z"
 }
