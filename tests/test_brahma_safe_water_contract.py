@@ -4,11 +4,13 @@ from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from src.brahma.evidence_adapter import (
     EvidencePackageReceipt, load_evidence_package, validate_evidence_package,
@@ -319,6 +321,113 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
 
         verify_evidence_receipt(self.receipt)
 
+    def test_cycle62_descriptor_relative_target_and_authority_paths_reject(self):
+        def must_reject():
+            with self.assertRaises(ValueError):
+                load_evidence_package(ROOT, authority_repository_root=self.authority_root)
+
+        target = ROOT / "src/brahma/resources.py"
+        target_mode = target.stat().st_mode
+        try:
+            target.chmod(target_mode | 0o111)
+            must_reject()
+        finally:
+            target.chmod(target_mode)
+
+        authority = self.authority_root / AUTHORITY_REL
+        authority_mode = authority.stat().st_mode
+        try:
+            authority.chmod(authority_mode | 0o111)
+            must_reject()
+        finally:
+            authority.chmod(authority_mode)
+
+        target_backup = target.with_name("resources.py.cycle62-real")
+        target.rename(target_backup)
+        target.symlink_to(target_backup.name)
+        try:
+            must_reject()
+        finally:
+            target.unlink()
+            target_backup.rename(target)
+
+        package_parent = ROOT / "research/evidence/packages"
+        package_backup = package_parent.with_name("packages.cycle62-real")
+        package_parent.rename(package_backup)
+        package_parent.symlink_to(package_backup.name, target_is_directory=True)
+        try:
+            must_reject()
+        finally:
+            package_parent.unlink()
+            package_backup.rename(package_parent)
+
+        authority_parent = authority.parent
+        authority_backup = authority_parent.with_name("authorities.cycle62-real")
+        authority_parent.rename(authority_backup)
+        authority_parent.symlink_to(authority_backup.name, target_is_directory=True)
+        try:
+            must_reject()
+        finally:
+            authority_parent.unlink()
+            authority_backup.rename(authority_parent)
+
+        manifest = ROOT / "src/brahma/evidence_package_manifest.v2.json"
+        manifest_backup = manifest.with_name("evidence_package_manifest.v2.json.cycle62-real")
+        manifest.rename(manifest_backup)
+        manifest.mkdir()
+        try:
+            must_reject()
+        finally:
+            manifest.rmdir()
+            manifest_backup.rename(manifest)
+
+        with tempfile.TemporaryDirectory(prefix="project-om-c62-root-link-") as tmp:
+            linked_root = Path(tmp) / "linked-root"
+            linked_root.symlink_to(ROOT, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                load_evidence_package(
+                    linked_root, authority_repository_root=self.authority_root
+                )
+
+        self.assertEqual(
+            self.receipt.authentication_state,
+            "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+        )
+        self.assertNotIn("REMOTE_AUTHENTICATED", self.receipt.authentication_state)
+        self.assertNotEqual(self.receipt.authentication_state, "PASS")
+        verify_evidence_receipt(self.receipt)
+
+    def test_cycle62_open_descriptor_detects_path_swap(self):
+        manifest = ROOT / "src/brahma/evidence_package_manifest.v2.json"
+        moved = manifest.with_name("evidence_package_manifest.v2.json.cycle62-open")
+        original_read = os.read
+        swapped = False
+
+        def swap_after_open(descriptor, size):
+            nonlocal swapped
+            data = original_read(descriptor, size)
+            try:
+                opened_path = os.readlink(f"/proc/self/fd/{descriptor}")
+            except OSError:
+                opened_path = ""
+            if not swapped and opened_path == str(manifest):
+                manifest.rename(moved)
+                manifest.write_bytes(moved.read_bytes())
+                swapped = True
+            return data
+
+        try:
+            with patch("src.brahma.evidence_adapter.os.read", side_effect=swap_after_open):
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    load_evidence_package(
+                        ROOT, authority_repository_root=self.authority_root
+                    )
+            self.assertTrue(swapped)
+        finally:
+            if moved.exists():
+                manifest.unlink(missing_ok=True)
+                moved.rename(manifest)
+
     def _forge_repository(self, *, physical_scope=False, extra_manifest=False,
                           arbitrary_records=False):
         with tempfile.TemporaryDirectory(prefix="project-om-contract-regression-") as tmp:
@@ -387,7 +496,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ).stdout.strip(),
         )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "c60e3c73caf693f6698973698999481d97a4a042")
+                         "7ed090e40f0c3afd0246f72adfc92556e2c6ba39")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
                              ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),
