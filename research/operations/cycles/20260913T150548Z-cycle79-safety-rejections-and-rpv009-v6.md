@@ -4,7 +4,7 @@
 
 Three task-scoped ChatGPT specialists executed:
 
-1. `20260913T150548Z-rpv009-v5-safety-recovery` — `safety_ethics_governance::skeptic_red_team Blackjack.`
+1. `20260913T150548Z-rpv009-v5-safety-recovery` — `safety_ethics_governance::skeptic_red_team`.
 2. `20260913T150548Z-source-body-v3-safety` — `safety_ethics_governance::skeptic_red_team`.
 3. `20260913T151753Z-rpv009-v6` — `scientific_computing::computational_scientist`.
 
