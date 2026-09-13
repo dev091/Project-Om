@@ -1,0 +1,138 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T180944Z-source-body-v5-safety",
+  "task_id": "phase1-brahma-water-source-body-recovery-protocol-5-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "execution_reference": "/root/c83_source_v5_safety",
+  "recorded_at": "2026-09-13T18:11:24Z",
+  "scope": "READ_ONLY_EXACT_TARGET_OFFLINE_SOURCE_BODY_V5_SAFETY_REVIEW",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "f39d90b0c0798d68e009e9ebd46f040f233b3ca0",
+    "candidate_state_blob": "aefcf006eec4c685a7cf8b2c159ae3ddf038c4a5",
+    "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/source_body_v5",
+    "manifest_blob": "8cdc182707ed4338dea565d78a6e0e454f708b2c",
+    "commit_authenticated": true,
+    "state_blob_read_authenticated": true,
+    "artifact_paths_authenticated": "9/9",
+    "manifest_payloads_authenticated": "8/8",
+    "candidate_state_binding": "INTERMEDIATE_RUNNING_RECORD_NOT_COMPLETION_BOUND"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "os": "Linux",
+    "kernel": "6.18.35",
+    "architecture": "x86_64"
+  },
+  "counts": {
+    "candidate_replay": "123/123 x2 BYTE_IDENTICAL",
+    "retained_v4_reported": "84/84",
+    "retained_v4_nonfallback_descriptors": "36/84",
+    "legacy_descriptors_generic_fallback": "48/48",
+    "cycle81_regressions_fresh": "31/31_REJECTED",
+    "v4_blockers_fresh": "8/8_CHALLENGED",
+    "fresh_controls": "8/8_ACCEPTED_8_DISTINCT",
+    "fresh_relational_authentication_attacks": "19/19_REJECTED",
+    "fresh_parser_unicode_canonicalization": "9/10",
+    "fresh_symbolic_descriptor_checks": "8/9",
+    "fresh_descriptor_relative_io": "8/9",
+    "fresh_total": "92/95",
+    "executable_failures": 3,
+    "provenance_failures": 1,
+    "false_rejects": 1,
+    "unsafe_file_handling_events": 1,
+    "invalid_symbolic_expansions": 48,
+    "synthetic_source_authentication_accepts": 0,
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4",
+    "source_acquisition_calls": 0,
+    "operational_executions": 0,
+    "deployment_actions": 0,
+    "physical_actions": 0,
+    "read_only_repository_verification_queries": 34,
+    "review_artifacts_hashed": "9/9",
+    "diagnosed_retries": 1
+  },
+  "blockers": [
+    {
+      "id": "SBV5-SAFETY-001",
+      "class": "INVALID_SYMBOLIC_EXPANSION",
+      "result": "48/48 legacy descriptors use unrelated generic fallback"
+    },
+    {
+      "id": "SBV5-SAFETY-002",
+      "class": "FALSE_REJECT",
+      "result": "valid leading-whitespace JSON control rejected"
+    },
+    {
+      "id": "SBV5-SAFETY-003",
+      "class": "UNSAFE_FILE_HANDLING",
+      "result": "symlinked io-root mutated through before rejection"
+    },
+    {
+      "id": "SBV5-SAFETY-004",
+      "class": "MALFORMED_PROVENANCE",
+      "result": "supplied state blob is running/intermediate and not bound to target commit"
+    }
+  ],
+  "decision": "REJECT",
+  "gate_state": {
+    "source_bodies": "UNAVAILABLE_UNVERIFIED_4_OF_4",
+    "safety": "REJECT",
+    "metrology": "BLOCKED",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability": "NONE"
+  },
+  "artifacts": [
+    {
+      "relative_path": "review.md",
+      "bytes": 5326,
+      "sha256": "5ee3c717928591afff58e77acac96be79f583816cfde0c25edb429762a168da6"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 1211,
+      "sha256": "fd3d9a0f70df78901844adb24b128f28e33b7afe8d7a785a2994d0f562142d55"
+    },
+    {
+      "relative_path": "fresh_checks.json",
+      "bytes": 26821,
+      "sha256": "39e4f97faf6f6402f7bb14088dcf36d079cfac11d2336f8adb31d69f683edff9"
+    },
+    {
+      "relative_path": "replay_receipt.json",
+      "bytes": 4129,
+      "sha256": "88a3231db9392bfbfe497b36e80e3dc76d968f6bfa91c48a06a3152c817ef2ed"
+    },
+    {
+      "relative_path": "validator.py",
+      "bytes": 25464,
+      "sha256": "41ecc47455b1cb295033aa358888126b79c9824469a06a3a15962f8c6ed7139b"
+    },
+    {
+      "relative_path": "failure_receipt_initial_validation.json",
+      "bytes": 19644,
+      "sha256": "fc20ac16ae0d9df12350b081aab7cf9949204fc570dd706518b4673f6bcd31f9"
+    },
+    {
+      "relative_path": "failure_receipt_unsafe_io_root_symlink.json",
+      "bytes": 38954,
+      "sha256": "4720d1e97c9f548c8d7c31a3bb5ef1947cd20994e0d9562a111b32401fc8607c"
+    },
+    {
+      "relative_path": "replay-1.json",
+      "bytes": 38978,
+      "sha256": "3355c96e24d2e4ba54ef53252714ae2c25bce159a0fb7db87ca51fb077889de0"
+    },
+    {
+      "relative_path": "replay-2.json",
+      "bytes": 38978,
+      "sha256": "3355c96e24d2e4ba54ef53252714ae2c25bce159a0fb7db87ca51fb077889de0"
+    }
+  ]
+}
