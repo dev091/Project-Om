@@ -14,8 +14,9 @@ import unittest
 from unittest.mock import patch
 
 from src.brahma.evidence_adapter import (
-    AuthenticatedEvidencePackage, load_authenticated_evidence_package,
-    load_evidence_package, verify_authenticated_evidence_package,
+    AuthenticatedEvidencePackage, _authenticated_payload,
+    load_authenticated_evidence_package, load_evidence_package,
+    verify_authenticated_evidence_package,
 )
 from src.brahma.safe_water import SafeWaterBrahmaEngine, SafeWaterRequest
 import src.council.trusted_pr_observation as tpo
@@ -24,7 +25,7 @@ import tests.test_brahma_safe_water_contract as btc
 
 ROOT = Path(__file__).resolve().parents[1]
 ANCHOR_FIXTURE = (
-    ROOT / "tests/fixtures/controller/cycle65-pr26-source-provenance.json"
+    ROOT / "tests/fixtures/controller/cycle67-pr27-safety-provenance.json"
 )
 
 
@@ -74,15 +75,15 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
             raise RuntimeError("fixed controller test paths already exist; refusing overwrite")
         tpo.CONTROLLER_ROOT.mkdir(parents=True, mode=0o700)
         tpo.PRODUCTION_STATE_ROOT.mkdir(parents=True, mode=0o700)
-        anchor = ANCHOR_FIXTURE.read_bytes() + b"\n"
+        anchor = ANCHOR_FIXTURE.read_bytes()
         if len(anchor) != tpo.ANCHOR_BYTES or sha256(anchor).hexdigest() != tpo.ANCHOR_SHA256:
-            raise RuntimeError("Cycle65 operations anchor fixture bytes mismatch")
+            raise RuntimeError("Cycle67 Safety anchor fixture bytes mismatch")
         tpo.CONTROLLER_ANCHOR_FILE.write_bytes(anchor)
         tpo.CONTROLLER_ANCHOR_FILE.chmod(0o600)
         cls.service = ExternalMonotonicFixture()
 
         cls._authority_tmp = btc.tempfile.TemporaryDirectory(
-            prefix="project-om-c66-authority-"
+            prefix="project-om-c67-authority-"
         )
         cls.authority_root = Path(cls._authority_tmp.name)
         original = getattr(btc.BrahmaSafeWaterContractTests, "authority_root", None)
@@ -146,7 +147,7 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         self.assertEqual(package.observation.head, tpo.HEAD_REVISION)
         blueprint = SafeWaterBrahmaEngine(
             code_revision=self.evidence.code_revision
-        ).plan_authenticated(SafeWaterRequest("REQ:WAT:C66:CONTROL"), package)
+        ).plan_authenticated(SafeWaterRequest("REQ:WAT:C67:CONTROL"), package)
         self.assertEqual(blueprint.vishnu_status, "REJECTED")
         self.assertEqual(blueprint.mahesh_status, "DIGITAL_ONLY")
         self.assertFalse(blueprint.physical_execution)
@@ -203,7 +204,7 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaises((TypeError, ValueError)):
             self.load(test_authority=True)
 
-    def test_pr26_m01_coordinated_journal_and_seal_rollback_rejects(self):
+    def test_pr27_retained_coordinated_journal_and_seal_rollback_rejects(self):
         journal0 = (tpo.PRODUCTION_STATE_ROOT / "journal.json").read_bytes()
         seal0 = (tpo.PRODUCTION_STATE_ROOT / "seal.json").read_bytes()
         self.load(test_authority=True)
@@ -225,8 +226,8 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "did not atomically advance"):
             self.load(test_authority=True)
 
-    def test_pr26_m02_alternate_state_root_and_public_bootstrap_reject(self):
-        other = Path("/tmp/project-om-c66-attacker-state")
+    def test_pr27_retained_alternate_state_root_and_public_bootstrap_reject(self):
+        other = Path("/tmp/project-om-c67-unprovisioned-state")
         with self.assertRaises(TypeError):
             tpo.TrustedPrObservationVerifier(
                 anchor=tpo.load_controller_anchor(), state_root=other
@@ -263,7 +264,51 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires authenticated"):
             SafeWaterBrahmaEngine(
                 code_revision=self.evidence.code_revision
-            ).plan(SafeWaterRequest("REQ:WAT:C66:BYPASS"), self.evidence)
+            ).plan(SafeWaterRequest("REQ:WAT:C67:BYPASS"), self.evidence)
+
+    def test_cycle67_all_observation_authority_fields_are_issuance_bound(self):
+        package = self.load(test_authority=True)
+        replacements = {
+            "tree": "1" * 40,
+            "base": "2" * 40,
+            "pull_request": 999,
+            "repository_id": 1,
+            "content_sha256": "3" * 64,
+            "anchor_sha256": "4" * 64,
+            "operations_commit": "5" * 40,
+            "replay_generation": 999,
+            "observed_at": "2000-01-01T00:00:00Z",
+        }
+        rejected = 0
+        for field, replacement in replacements.items():
+            with self.subTest(field=field):
+                original = getattr(package.observation, field)
+                original_digest = package.receipt_sha256
+                object.__setattr__(package.observation, field, replacement)
+                object.__setattr__(
+                    package, "receipt_sha256",
+                    sha256(canonical(_authenticated_payload(package))).hexdigest(),
+                )
+                with self.assertRaisesRegex(ValueError, "not controller-issued"):
+                    verify_authenticated_evidence_package(package)
+                rejected += 1
+                object.__setattr__(package.observation, field, original)
+                object.__setattr__(package, "receipt_sha256", original_digest)
+        self.assertEqual(rejected, 9)
+        verify_authenticated_evidence_package(package)
+
+    def test_cycle67_fresh_package_wrapper_is_not_controller_issued(self):
+        package = self.load(test_authority=True)
+        wrapper = object.__new__(AuthenticatedEvidencePackage)
+        object.__setattr__(wrapper, "evidence", package.evidence)
+        object.__setattr__(wrapper, "observation", package.observation)
+        object.__setattr__(
+            wrapper, "receipt_sha256",
+            sha256(canonical(_authenticated_payload(wrapper))).hexdigest(),
+        )
+        with self.assertRaisesRegex(ValueError, "not controller-issued"):
+            verify_authenticated_evidence_package(wrapper)
+        verify_authenticated_evidence_package(package)
 
     def test_retained_schema_and_identity_drift_matrix_rejects(self):
         mutations = [
