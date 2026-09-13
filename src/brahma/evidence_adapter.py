@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
+import weakref
 
 from .schemas import EvidenceState, _identifier, _linked_ids
 
@@ -17,7 +18,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e"
+_AUTHORIZED_BASIS_REVISION = "d162807fc41e0f03d93275cf3555411589b9134e"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -588,13 +589,18 @@ def validate_evidence_package(**_: object) -> EvidencePackageReceipt:
 class AuthenticatedEvidencePackage:
     """Composition-root receipt joining local bytes to controller-native evidence."""
 
-    __slots__ = ("evidence", "observation", "receipt_sha256")
+    __slots__ = ("evidence", "observation", "receipt_sha256", "__weakref__")
 
     def __new__(cls, *_: object, **__: object) -> "AuthenticatedEvidencePackage":
         raise TypeError("AuthenticatedEvidencePackage is composition-root issued")
 
     def __setattr__(self, _name: str, _value: object) -> None:
         raise AttributeError("AuthenticatedEvidencePackage is immutable")
+
+
+_AUTHENTICATED_PACKAGE_ISSUED: weakref.WeakKeyDictionary[
+    AuthenticatedEvidencePackage, tuple[int, int, str]
+] = weakref.WeakKeyDictionary()
 
 
 def _authenticated_payload(receipt: AuthenticatedEvidencePackage) -> dict[str, object]:
@@ -644,6 +650,9 @@ def load_authenticated_evidence_package(
         receipt, "receipt_sha256",
         sha256(_canonical(_authenticated_payload(receipt))).hexdigest(),
     )
+    _AUTHENTICATED_PACKAGE_ISSUED[receipt] = (
+        id(receipt.evidence), id(receipt.observation), receipt.receipt_sha256,
+    )
     return receipt
 
 
@@ -652,8 +661,15 @@ def verify_authenticated_evidence_package(receipt: AuthenticatedEvidencePackage)
         raise TypeError("composition-root authenticated evidence package required")
     from src.council.trusted_pr_observation import verify_observation_receipt
 
+    try:
+        observation = receipt.observation
+        expected = sha256(_canonical(_authenticated_payload(receipt))).hexdigest()
+        issued = _AUTHENTICATED_PACKAGE_ISSUED.get(receipt)
+    except (AttributeError, TypeError, ValueError):
+        raise ValueError("authenticated evidence package was not controller-issued") from None
+    if issued != (id(receipt.evidence), id(observation), expected):
+        raise ValueError("authenticated evidence package was not controller-issued")
     verify_evidence_receipt(receipt.evidence)
-    observation = receipt.observation
     verify_observation_receipt(observation)
     if (
         observation.authentication_state != "REMOTE_AUTHENTICATED"
@@ -661,6 +677,5 @@ def verify_authenticated_evidence_package(receipt: AuthenticatedEvidencePackage)
         or observation.repository != receipt.evidence.repository
     ):
         raise ValueError("controller observation and local evidence basis disagree")
-    expected = sha256(_canonical(_authenticated_payload(receipt))).hexdigest()
     if receipt.receipt_sha256 != expected:
         raise ValueError("authenticated evidence package integrity mismatch")

@@ -27,45 +27,49 @@ LOCAL_STATE = "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH"
 OBSERVATION_SCHEMA = "project-om.native-github-pr-observation.v1"
 REPOSITORY = "dev091/Project-Om"
 REPOSITORY_ID = 1362058380
-PULL_REQUEST = 26
-HEAD_REVISION = "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e"
-TREE_REVISION = "e947fbc6b3fde525bfaa475831ab52b65df54c37"
-BASE_REVISION = "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24"
-OPERATIONS_COMMIT = "7db4a859f0d9b0753829ddf96988e8f39c64862b"
-OPERATIONS_STATE_BLOB = "d2e87bbedd880b01a1fca3f1be7fc39d53f7b9e2"
+PULL_REQUEST = 27
+HEAD_REVISION = "d162807fc41e0f03d93275cf3555411589b9134e"
+TREE_REVISION = "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74"
+BASE_REVISION = "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e"
+OPERATIONS_COMMIT = "4e06e390641e53205f06a8a99a1e0fcd0364e10b"
+OPERATIONS_STATE_BLOB = "61f760bc9b16e8c52e7258d3f323425055825dfd"
 ANCHOR_PATH = (
-    "research/operations/cycles/20260913T005517Z-cycle65-artifacts/"
-    "external_anchor_remediation/source-provenance.json"
+    "research/operations/cycles/20260913T025609Z-cycle67-artifacts/"
+    "pr27_safety_recovery/source-provenance.json"
 )
-ANCHOR_BLOB = "d0fbc6fd71fc8dd0b92cae0de2fb2c7c989feee7"
-ANCHOR_SHA256 = "7c8d7000dba529f10e9512b665d3268edd58185f359d7dbb3da899e1a7213cb0"
-ANCHOR_BYTES = 1578
+ANCHOR_BLOB = "8e7355dc0a579ef5de96cec7ee066225e22b092e"
+ANCHOR_SHA256 = "840b3ec230a82b43dbf9f856b678aec4bda0a9da2dfa1e84a025d8175fc0cc5d"
+ANCHOR_BYTES = 3135
 MAX_AGE_SECONDS = 300
 
-CONTROLLER_ROOT = Path("/run/project-om-controller/cycle66-pr26")
+CONTROLLER_ROOT = Path("/run/project-om-controller/cycle67-pr27")
 CONTROLLER_ANCHOR_FILE = CONTROLLER_ROOT / "source-provenance.json"
 CONTROLLER_OBSERVATION_FILE = CONTROLLER_ROOT / "native-pr-observation.json"
 MONOTONIC_SOCKET = CONTROLLER_ROOT / "monotonic-authority.sock"
 PRODUCTION_STATE_ROOT = Path(
-    "/var/lib/project-om/controller-observations/cycle66-pr26"
+    "/var/lib/project-om/controller-observations/cycle67-pr27"
 )
 CONTROLLER_UID = 0
-STATE_ID = "project-om:dev091/Project-Om:pr26:cycle66"
+STATE_ID = "project-om:dev091/Project-Om:pr27:cycle67"
 
 CHANGED_PATH_BINDINGS = (
-    ("requirements.txt", "100644", "7656d7b21d8eec8fe452fede6681ae02b668815a", 102),
-    ("src/brahma/evidence_adapter.py", "100644", "2150de71632cd6af4b21306011eb1c117293a6c4", 32153),
-    ("src/brahma/evidence_package_manifest.v2.json", "100644", "7ad12b823461c1f4b9b1d69d792509bf6fed6410", 1423),
-    ("src/brahma/safe_water.py", "100644", "d32af56ac5f8dfd8dd7867129718d531438526c2", 27644),
-    ("src/council/trusted_pr_observation.py", "100644", "8169d717ad2c82ee78b50b1c2110b732c7b0f1cc", 18246),
-    ("tests/fixtures/controller/cycle64-pr25-source-provenance.json", "100644", "45ef512d89dd80e1f48e69a8cfad624552962797", 1796),
-    ("tests/test_brahma_remote_binding_controller.py", "100644", "fe484ca8d22f06aaa73f46e5da9c13e631fe8ab6", 13799),
-    ("tests/test_brahma_safe_water_contract.py", "100644", "1015f771cabad3a6e5c859a197b39ad8f109ecbd", 35512),
+    ("src/brahma/evidence_adapter.py", "100644", "0080338aba7f932a06e0a111115134d804bc68e8", 31784),
+    ("src/brahma/evidence_package_manifest.v2.json", "100644", "5ec1eabb2a5618460b219896dedb61f1f75d8ff3", 1423),
+    ("src/brahma/safe_water.py", "100644", "f484a8ab74e670e90c6ab46a597cd48cd432323b", 28225),
+    ("src/council/trusted_pr_observation.py", "100644", "6d499082610f5d8bdb9b92e4c40fafb80bf8dce8", 21033),
+    ("tests/fixtures/controller/cycle65-pr26-source-provenance.json", "100644", "6afd919601e53334e7031a3c7c54e7e4a5f94578", 1577),
+    ("tests/test_brahma_remote_binding_controller.py", "100644", "95bd948f4d3f8dcdb9a0571058baaeb2bdce5501", 12964),
+    ("tests/test_brahma_safe_water_contract.py", "100644", "dfc3795ea0c0c22cad71ca31639791e10db63894", 35646),
 )
 
 _SHA40 = re.compile(r"[0-9a-f]{40}")
 _EMPTY_HEAD = sha256(b"project-om-controller-journal-v2\n").hexdigest()
-_ISSUED: weakref.WeakKeyDictionary[object, str] = weakref.WeakKeyDictionary()
+_ANCHOR_ISSUED: weakref.WeakKeyDictionary[object, tuple[object, ...]] = (
+    weakref.WeakKeyDictionary()
+)
+_OBSERVATION_ISSUED: weakref.WeakKeyDictionary[object, str] = (
+    weakref.WeakKeyDictionary()
+)
 _TOP_KEYS = {
     "accessed_at", "changed_files", "changed_path_blobs", "ci_claim", "commits",
     "connector", "connector_sources", "draft", "head", "merged", "parent",
@@ -111,7 +115,7 @@ def _utc(value: object) -> datetime:
 def _expected(*, fresh: bool) -> dict[str, object]:
     return {
         "schema_version": (
-            OBSERVATION_SCHEMA if fresh else "project-om.cycle65-source-provenance.v1"
+            OBSERVATION_SCHEMA if fresh else "project-om.cycle67-safety-provenance.v1"
         ),
         "connector": "authenticated GitHub connector", "repository": REPOSITORY,
         "repository_id": REPOSITORY_ID, "pull_request": PULL_REQUEST,
@@ -196,15 +200,29 @@ def load_controller_anchor() -> ControllerAnchorReceipt:
     if len(raw) != ANCHOR_BYTES or sha256(raw).hexdigest() != ANCHOR_SHA256:
         raise ValueError("operations/controller authority is not the pinned blob")
     payload = _json(raw, "operations/controller authority", canonical=False)
-    expected = _expected(fresh=False)
-    for key in (
-        "schema_version", "connector", "repository", "repository_id",
-        "pull_request", "pull_request_url", "head", "tree", "parent", "state",
-        "draft", "merged", "commits", "changed_files", "workflow_runs",
-        "ci_claim", "source_body_limit",
-    ):
-        if payload.get(key) != expected[key]:
-            raise ValueError(f"operations/controller authority {key} mismatch")
+    if payload.get("schema_version") != "project-om.cycle67-safety-provenance.v1":
+        raise ValueError("operations/controller authority schema mismatch")
+    target = payload.get("frozen_target")
+    if type(target) is not dict:
+        raise ValueError("operations/controller authority target is missing")
+    expected_target = {
+        "repository": REPOSITORY, "pull_request": PULL_REQUEST,
+        "state": "open", "draft": True, "merged": False,
+        "head": HEAD_REVISION, "tree": TREE_REVISION, "parent": BASE_REVISION,
+        "commits": 1, "changed_paths": len(CHANGED_PATH_BINDINGS),
+        "modes": ["100644"], "workflow_runs": 0,
+        "url": f"https://github.com/{REPOSITORY}/pull/{PULL_REQUEST}",
+    }
+    if target != expected_target:
+        raise ValueError("operations/controller authority target mismatch")
+    expected_bindings = [[path, blob, size]
+                         for path, _mode, blob, size in CHANGED_PATH_BINDINGS]
+    if payload.get("authenticated_connector_path_bindings") != expected_bindings:
+        raise ValueError("operations/controller authority path bindings mismatch")
+    if payload.get("source_body_limit") != {
+        "count": 4, "state": "UNAVAILABLE_UNVERIFIED"
+    }:
+        raise ValueError("operations/controller authority source limit mismatch")
     _utc(payload.get("accessed_at"))
     receipt = object.__new__(ControllerAnchorReceipt)
     for key, value in (
@@ -212,13 +230,19 @@ def load_controller_anchor() -> ControllerAnchorReceipt:
         ("source_blob", ANCHOR_BLOB),
     ):
         object.__setattr__(receipt, key, value)
-    _ISSUED[receipt] = ANCHOR_SHA256
+    _ANCHOR_ISSUED[receipt] = (ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB)
     return receipt
 
 
 def _verify_anchor(receipt: ControllerAnchorReceipt) -> None:
     if (not isinstance(receipt, ControllerAnchorReceipt) or
-            _ISSUED.get(receipt) != ANCHOR_SHA256):
+            _ANCHOR_ISSUED.get(receipt) != (
+                getattr(receipt, "anchor_sha256", None),
+                getattr(receipt, "operations_commit", None),
+                getattr(receipt, "source_blob", None),
+            ) or _ANCHOR_ISSUED.get(receipt) != (
+                ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB
+            )):
         raise ValueError("controller anchor receipt was not fixed-loader issued")
 
 
@@ -338,9 +362,42 @@ class AuthenticatedObservationReceipt:
         raise AttributeError("AuthenticatedObservationReceipt is immutable")
 
 
+def _observation_receipt_payload(
+    receipt: AuthenticatedObservationReceipt,
+) -> dict[str, object]:
+    """Return every authority-bearing field covered by controller issuance."""
+
+    return {
+        "anchor_sha256": receipt.anchor_sha256,
+        "authentication_state": receipt.authentication_state,
+        "base": receipt.base,
+        "content_sha256": receipt.content_sha256,
+        "head": receipt.head,
+        "observed_at": receipt.observed_at,
+        "operations_commit": receipt.operations_commit,
+        "pull_request": receipt.pull_request,
+        "replay_generation": receipt.replay_generation,
+        "repository": receipt.repository,
+        "repository_id": receipt.repository_id,
+        "semantic_digest": receipt.semantic_digest,
+        "tree": receipt.tree,
+    }
+
+
+def _observation_issuance_digest(receipt: AuthenticatedObservationReceipt) -> str:
+    return sha256(_canonical(_observation_receipt_payload(receipt))).hexdigest()
+
+
 def verify_observation_receipt(receipt: AuthenticatedObservationReceipt) -> None:
-    if (not isinstance(receipt, AuthenticatedObservationReceipt) or
-            _ISSUED.get(receipt) != getattr(receipt, "semantic_digest", None)):
+    if not isinstance(receipt, AuthenticatedObservationReceipt):
+        raise ValueError("observation receipt was not issued by this controller process")
+    try:
+        current = _observation_issuance_digest(receipt)
+    except (AttributeError, TypeError, ValueError):
+        raise ValueError(
+            "observation receipt was not issued by this controller process"
+        ) from None
+    if _OBSERVATION_ISSUED.get(receipt) != current:
         raise ValueError("observation receipt was not issued by this controller process")
 
 
@@ -370,7 +427,7 @@ class TrustedPrObservationVerifier:
                 evidence.authorized_basis_revision != HEAD_REVISION or
                 not _SHA40.fullmatch(str(local["revision"])) or
                 not _SHA40.fullmatch(str(local["tree"]))):
-            raise ValueError("local candidate is not the exact authenticated PR26 child")
+            raise ValueError("local candidate is not the exact authenticated PR27 child")
         expected_paths = {
             path: {"mode": mode, "blob": blob}
             for path, mode, blob in evidence.trusted_path_bindings
@@ -461,5 +518,5 @@ class TrustedPrObservationVerifier:
         }
         for key, value in values.items():
             object.__setattr__(receipt, key, value)
-        _ISSUED[receipt] = semantic
+        _OBSERVATION_ISSUED[receipt] = _observation_issuance_digest(receipt)
         return receipt
