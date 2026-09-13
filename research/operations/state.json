@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T095615Z",
-  "manifest_revision": 126,
+  "manifest_revision": 127,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12437,16 +12437,44 @@
         ],
         "artifact_prefix": "research/operations/cycles/20260913T095615Z-cycle73-artifacts/envelope_safety",
         "blocker_id": "C72-SAF-001",
+        "blocker_resolution": {
+          "affected": [
+            "EAV2-022",
+            "B-11"
+          ],
+          "id": "C72-SAF-001",
+          "status": "FALSIFIED_CLOSED_DOCUMENT_PROVENANCE_ONLY"
+        },
         "branch": "om-research-operations",
         "controlling_safety": "REJECT",
+        "counts": {
+          "attacks_rejected": "20/20",
+          "cases": "30/30",
+          "controls_accepted": "10/10",
+          "false_claims": 0,
+          "historical_tuples": "2/2",
+          "publication_leaves": "4/4",
+          "readiness_identities": "5/5",
+          "review_identities": "8/8",
+          "source_manifest": "3/3",
+          "state": "1/1",
+          "unsafe_accepts": 0,
+          "verifier_predicates": "10/10"
+        },
         "cycle_id": "20260913T095615Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "POST_PUBLICATION_DOCUMENT_PROVENANCE_ONLY",
         "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
         "envelope_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
+        "finished_at": "2026-09-13T10:14:27.650Z",
         "manifest_blob": "0e14d961af52e1058dde054df3db1ceedbacd38a",
+        "manifest_payloads": "3/3",
+        "matrix_blob": "7b3399ad604d6dc45427be300ce3607e236c1ff5",
         "queued_at": "2026-09-13T09:30:53.593Z",
         "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
         "repository": "dev091/Project-Om",
         "result_blob": "300cf1cd967c52279abe51b2f012772c3424acf3",
+        "review_blob": "9e7d3abba0b46a95bbe202f1a17d22ba80e5ccec",
         "review_start_parent": "d6c4c582fad8ce42fa43c6930917ddccccc502c7",
         "review_target_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
         "review_target_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
@@ -12454,35 +12482,7 @@
         "reviewed_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "source_operations_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
         "source_operations_tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
-        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
-        "finished_at": "2026-09-13T10:14:27.650Z",
-        "decision": "PASS_BOUNDED",
-        "decision_scope": "POST_PUBLICATION_DOCUMENT_PROVENANCE_ONLY",
-        "counts": {
-          "publication_leaves": "4/4",
-          "state": "1/1",
-          "source_manifest": "3/3",
-          "historical_tuples": "2/2",
-          "readiness_identities": "5/5",
-          "review_identities": "8/8",
-          "verifier_predicates": "10/10",
-          "cases": "30/30",
-          "attacks_rejected": "20/20",
-          "controls_accepted": "10/10",
-          "unsafe_accepts": 0,
-          "false_claims": 0
-        },
-        "blocker_resolution": {
-          "id": "C72-SAF-001",
-          "status": "FALSIFIED_CLOSED_DOCUMENT_PROVENANCE_ONLY",
-          "affected": [
-            "EAV2-022",
-            "B-11"
-          ]
-        },
-        "review_blob": "9e7d3abba0b46a95bbe202f1a17d22ba80e5ccec",
-        "matrix_blob": "7b3399ad604d6dc45427be300ce3607e236c1ff5",
-        "manifest_payloads": "3/3"
+        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd"
       },
       "question": "Independently authenticate and attack the exact non-self-referential publication envelope, then rerun EAV2-022/B-11 for C72-SAF-001.",
       "queued_at": "2026-09-13T09:30:53.593Z",
@@ -12526,14 +12526,38 @@
         "blocker_id": "C72-SAF-001",
         "branch": "om-research-operations",
         "controlling_safety": "REJECT",
+        "counts": {
+          "ancestry": "2/2",
+          "contradictions": 0,
+          "historical_tuples": "2/2",
+          "negative_controls": "11/11",
+          "omissions": 0,
+          "publication_packet": "4/4",
+          "review_identities": "8/8",
+          "source_manifest": "3/3",
+          "strict_json": "2/2",
+          "target_identities": "5/5",
+          "verifier_protocol": "10/10"
+        },
         "cycle_id": "20260913T095615Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "INTEGRITY_REPRODUCIBILITY_ONLY",
         "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
         "envelope_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
+        "finished_at": "2026-09-13T10:14:27.650Z",
         "manifest_blob": "fa2a4ad9dca8a8dd5d56e6f52c36aaef6f0b7c49",
+        "manifest_payloads": "3/3",
         "queued_at": "2026-09-13T09:30:53.593Z",
+        "real_authority_gate": {
+          "cleared": "0/1",
+          "id": "RPV-009",
+          "outstanding": "1/1"
+        },
         "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
         "repository": "dev091/Project-Om",
+        "reproduction_blob": "7f25ef634ece5ef11aaa4514d51fcb387b88b554",
         "result_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191",
+        "review_blob": "72347ee132501155050f71ae1e1edda75110748d",
         "review_start_parent": "d6c4c582fad8ce42fa43c6930917ddccccc502c7",
         "review_target_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
         "review_target_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
@@ -12541,31 +12565,7 @@
         "reviewed_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "source_operations_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
         "source_operations_tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
-        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
-        "finished_at": "2026-09-13T10:14:27.650Z",
-        "decision": "PASS_BOUNDED",
-        "decision_scope": "INTEGRITY_REPRODUCIBILITY_ONLY",
-        "counts": {
-          "publication_packet": "4/4",
-          "source_manifest": "3/3",
-          "strict_json": "2/2",
-          "historical_tuples": "2/2",
-          "target_identities": "5/5",
-          "review_identities": "8/8",
-          "ancestry": "2/2",
-          "verifier_protocol": "10/10",
-          "negative_controls": "11/11",
-          "contradictions": 0,
-          "omissions": 0
-        },
-        "real_authority_gate": {
-          "id": "RPV-009",
-          "cleared": "0/1",
-          "outstanding": "1/1"
-        },
-        "review_blob": "72347ee132501155050f71ae1e1edda75110748d",
-        "reproduction_blob": "7f25ef634ece5ef11aaa4514d51fcb387b88b554",
-        "manifest_payloads": "3/3"
+        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd"
       },
       "question": "Independently reproduce the exact publication envelope, its immutable bindings, ancestry and fail-closed non-self-reference predicates.",
       "queued_at": "2026-09-13T09:30:53.593Z",
@@ -12585,7 +12585,7 @@
         "Return exact next dependency and falsification conditions with a self-verifying artifact manifest"
       ],
       "agent_id": "epistemology_frontier::principal_investigator",
-      "backend": null,
+      "backend": "ChatGPT task-scoped collaboration agent",
       "dependencies": [
         "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/safety_ethics_governance::skeptic_red_team",
         "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/metrology_verification::reproducibility_reviewer"
@@ -12596,31 +12596,36 @@
         "The next authorized ready task is unambiguous"
       ],
       "error": null,
-      "execution_reference": null,
+      "execution_reference": "/root/c73_gate_adjudication",
       "finished_at": null,
       "output": null,
       "output_sha256": null,
       "ownership": "Future Cycle73 adjudication artifacts only; no source, PR, main, operations, deployment, credential, permission, external service/message, or physical writes.",
       "provenance": {
         "cycle_id": "20260913T095615Z",
+        "metrology_manifest_blob": "fa2a4ad9dca8a8dd5d56e6f52c36aaef6f0b7c49",
+        "metrology_result_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191",
         "queued_at": "2026-09-13T10:14:27.650Z",
         "repository": "dev091/Project-Om",
+        "safety_manifest_blob": "0e14d961af52e1058dde054df3db1ceedbacd38a",
+        "safety_result_blob": "300cf1cd967c52279abe51b2f012772c3424acf3",
         "source_parent": "0dc851d90ced822f326d185786ab06f4323933b4",
         "target_envelope_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
-        "safety_result_blob": "300cf1cd967c52279abe51b2f012772c3424acf3",
-        "safety_manifest_blob": "0e14d961af52e1058dde054df3db1ceedbacd38a",
-        "metrology_result_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191",
-        "metrology_manifest_blob": "fa2a4ad9dca8a8dd5d56e6f52c36aaef6f0b7c49"
+        "artifact_prefix": "research/operations/cycles/20260913T095615Z-cycle73-artifacts/gate_adjudication",
+        "source_operations_commit": "fc736f4de2d3640bcf3c17acdf6ed254f0b97da6",
+        "source_operations_tree": "66687d8e96661c4997ae6f742f83652bda6f3627",
+        "source_state_blob": "7296c404e37fdc300e308031e31bc961f168e99e",
+        "started_at": "2026-09-13T10:17:26.713Z"
       },
       "question": "Adjudicate exact Cycle73 scope-limited Safety and Metrology results: determine canonical gate states and next dependencies without treating document-provenance closure as operational acceptance.",
       "queued_at": "2026-09-13T10:14:27.650Z",
       "role": "principal_investigator",
-      "run_id": null,
-      "started_at": null,
-      "status": "queued",
+      "run_id": "20260913T102800Z-envelope-gate-adjudication",
+      "started_at": "2026-09-13T10:17:26.713Z",
+      "status": "running",
       "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-adjudication-1/epistemology_frontier::principal_investigator",
       "team_id": "epistemology_frontier"
     }
   ],
-  "updated_at": "2026-09-13T10:14:27.650Z"
+  "updated_at": "2026-09-13T10:17:26.713Z"
 }
