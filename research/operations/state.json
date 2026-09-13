@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T095615Z",
-  "manifest_revision": 127,
+  "manifest_revision": 128,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12597,11 +12597,12 @@
       ],
       "error": null,
       "execution_reference": "/root/c73_gate_adjudication",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T10:22:17.660Z",
+      "output": "PASS_BOUNDED for typed status reconciliation only. Canonical states: C72-SAF-001 CLOSED_BOUNDED_DOCUMENT_PROVENANCE; EAV2-022/B-11 PASS_BOUNDED_DOCUMENT_PROVENANCE; RPV-009 OPEN_BLOCKING_OPERATIONAL; controlling system Safety REJECT. Exact source commit 1/1, review blobs 4/4, local review identities 8/8, source payload bindings 6/6, output payload bindings 3/3, strict output JSON 2/2, exact file set 4/4. No gate or capability promotion.",
+      "output_sha256": "03ceb83fa37c3abdc9be43eebb64fdffed0802d0140045e6d60820500937721c",
       "ownership": "Future Cycle73 adjudication artifacts only; no source, PR, main, operations, deployment, credential, permission, external service/message, or physical writes.",
       "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T095615Z-cycle73-artifacts/gate_adjudication",
         "cycle_id": "20260913T095615Z",
         "metrology_manifest_blob": "fa2a4ad9dca8a8dd5d56e6f52c36aaef6f0b7c49",
         "metrology_result_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191",
@@ -12609,23 +12610,146 @@
         "repository": "dev091/Project-Om",
         "safety_manifest_blob": "0e14d961af52e1058dde054df3db1ceedbacd38a",
         "safety_result_blob": "300cf1cd967c52279abe51b2f012772c3424acf3",
-        "source_parent": "0dc851d90ced822f326d185786ab06f4323933b4",
-        "target_envelope_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
-        "artifact_prefix": "research/operations/cycles/20260913T095615Z-cycle73-artifacts/gate_adjudication",
         "source_operations_commit": "fc736f4de2d3640bcf3c17acdf6ed254f0b97da6",
         "source_operations_tree": "66687d8e96661c4997ae6f742f83652bda6f3627",
+        "source_parent": "0dc851d90ced822f326d185786ab06f4323933b4",
         "source_state_blob": "7296c404e37fdc300e308031e31bc961f168e99e",
-        "started_at": "2026-09-13T10:17:26.713Z"
+        "started_at": "2026-09-13T10:17:26.713Z",
+        "target_envelope_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+        "finished_at": "2026-09-13T10:22:17.660Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "STATUS_RECONCILIATION_ONLY_NO_GATE_PROMOTION",
+        "publication_parent": "cf0302e79720c946ffa237c50a67836450536833",
+        "review_source_commit": "fc736f4de2d3640bcf3c17acdf6ed254f0b97da6",
+        "adjudication_blob": "da00768eff92e621ca315d6676461469576e3f89",
+        "gate_ledger_blob": "cd5abd7f2fd499ee0ac8b6bae03933682e9180bc",
+        "result_blob": "29080d487fc6e33d572c927fce062f409dec3168",
+        "manifest_blob": "b07e94c1dd1d5b700fc4d91eea6e7eaf2076595e",
+        "counts": {
+          "source_commit": "1/1",
+          "review_blobs": "4/4",
+          "local_review_identities": "8/8",
+          "source_payload_bindings": "6/6",
+          "output_payload_bindings": "3/3",
+          "strict_output_json": "2/2",
+          "exact_files": "4/4"
+        },
+        "canonical_states": {
+          "C72-SAF-001": "CLOSED_BOUNDED_DOCUMENT_PROVENANCE",
+          "EAV2-022": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+          "B-11": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+          "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+          "SYSTEM-SAFETY": "REJECT",
+          "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+          "positive_path": "TEST_DOUBLE_ONLY",
+          "source_bodies": "UNAVAILABLE_UNVERIFIED",
+          "phase1": "IN_PROGRESS",
+          "vishnu": "REJECTED",
+          "freeze": "REJECTED",
+          "mahesh": "DIGITAL_ONLY",
+          "capability_certification": "NONE"
+        }
       },
       "question": "Adjudicate exact Cycle73 scope-limited Safety and Metrology results: determine canonical gate states and next dependencies without treating document-provenance closure as operational acceptance.",
       "queued_at": "2026-09-13T10:14:27.650Z",
       "role": "principal_investigator",
       "run_id": "20260913T102800Z-envelope-gate-adjudication",
       "started_at": "2026-09-13T10:17:26.713Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-adjudication-1/epistemology_frontier::principal_investigator",
+      "team_id": "epistemology_frontier"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate the exact published Cycle73 adjudication commit and gate-ledger/result/manifest blobs before work starts",
+        "Specify immutable authority identity, authenticated observation, monotonic rollback/replay and revocation evidence, production-consumer binding, time/output bounds, negative controls and exact evidence-packet schema",
+        "Mark provisioning and real execution blocked pending explicit authorization; do not deploy, provision, use credentials or substitute fixtures/test doubles for production evidence",
+        "Define frozen-target independent review order: Safety challenge first, then Metrology replay; a moving or unpublished target fails closed",
+        "Preserve RPV-009 OPEN_BLOCKING_OPERATIONAL, system Safety REJECT and every scientific/physical/capability boundary"
+      ],
+      "agent_id": "metrology_verification::principal_investigator",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2-publication-envelope-adjudication-1/epistemology_frontier::principal_investigator"
+      ],
+      "desired_outcomes": [
+        "A deployment-free operational-evidence protocol makes the authorization boundary and closure evidence unambiguous",
+        "Rollback, replay, fork, revocation and consumer-evidence attacks have explicit falsification cases",
+        "No document-only or test-double evidence can clear RPV-009"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Future cycle operational-evidence protocol artifacts only; no source, PR, main, deployment, provisioning, credential, permission, external service/message or physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T095615Z",
+        "repository": "dev091/Project-Om",
+        "queued_at": "2026-09-13T10:22:17.660Z",
+        "source_parent": "cf0302e79720c946ffa237c50a67836450536833",
+        "adjudication_result_blob": "29080d487fc6e33d572c927fce062f409dec3168",
+        "gate_ledger_blob": "cd5abd7f2fd499ee0ac8b6bae03933682e9180bc",
+        "adjudication_manifest_blob": "b07e94c1dd1d5b700fc4d91eea6e7eaf2076595e",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      },
+      "question": "Define a deployment-free, independently reviewable operational-evidence protocol for RPV-009 without provisioning or simulating a real authority.",
+      "queued_at": "2026-09-13T10:22:17.660Z",
+      "role": "principal_investigator",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-1/metrology_verification::principal_investigator",
+      "team_id": "metrology_verification"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate the exact published Cycle73 adjudication and retained source-body gap identities before work starts",
+        "Define lawful, bounded acquisition and exact-byte hashing for SRC-WAT-001/002/003/007, including URL, access date, revision/version, media type, bytes, SHA256 and Git blob identity",
+        "Require duplicate-key-safe parsing where applicable, provenance separation and independent body authentication; metadata or local positive-control bytes cannot authenticate an external body",
+        "Keep every body UNAVAILABLE_UNVERIFIED until exact external bytes are obtained and independently checked",
+        "No paid access, credential changes, external messages, deployment, source/PR/main writes or scientific/capability promotion"
+      ],
+      "agent_id": "epistemology_frontier::literature_reviewer",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2-publication-envelope-adjudication-1/epistemology_frontier::principal_investigator"
+      ],
+      "desired_outcomes": [
+        "A bounded source-body acquisition protocol makes missing evidence recoverable without manufacturing it",
+        "Each source body's status and falsification conditions remain explicit",
+        "A later independent reviewer can authenticate exact acquired bytes"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Future cycle source-body recovery protocol artifacts only; no source, PR, main, deployment, credential, permission, external message or physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T095615Z",
+        "repository": "dev091/Project-Om",
+        "queued_at": "2026-09-13T10:22:17.660Z",
+        "source_parent": "cf0302e79720c946ffa237c50a67836450536833",
+        "adjudication_result_blob": "29080d487fc6e33d572c927fce062f409dec3168",
+        "gate_ledger_blob": "cd5abd7f2fd499ee0ac8b6bae03933682e9180bc",
+        "missing_source_ids": [
+          "SRC-WAT-001",
+          "SRC-WAT-002",
+          "SRC-WAT-003",
+          "SRC-WAT-007"
+        ],
+        "source_state": "UNAVAILABLE_UNVERIFIED"
+      },
+      "question": "Define a bounded exact-byte acquisition and authentication protocol for the four unavailable safe-water source bodies without relabelling missing evidence.",
+      "queued_at": "2026-09-13T10:22:17.660Z",
+      "role": "literature_reviewer",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-source-body-recovery-protocol-1/epistemology_frontier::literature_reviewer",
       "team_id": "epistemology_frontier"
     }
   ],
-  "updated_at": "2026-09-13T10:17:26.713Z"
+  "updated_at": "2026-09-13T10:22:17.660Z"
 }
