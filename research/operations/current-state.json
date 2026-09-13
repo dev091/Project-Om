@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 178,
-    "failed": 63,
-    "queued": 13
+    "failed": 64,
+    "queued": 14
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T215723Z",
-  "manifest_revision": 185,
+  "manifest_revision": 186,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15562,19 +15562,16 @@
       "team_id": "scientific_computing"
     },
     {
-      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-review/safety_ethics_governance::skeptic_red_team",
-      "team_id": "safety_ethics_governance",
-      "role": "skeptic_red_team",
+      "acceptance_criteria": [
+        "Authenticate completion commit 9453bb7c74775faae23a36019141f53db148a054 and state blob bd72815442ba4a1c9cdc1b0325824432d016b9fd",
+        "Verify 51 published files, manifest 48/48 and dual stable receipts",
+        "Replay retained 120/120 twice byte-identically and v11 fresh 17/17",
+        "Add distinct fresh adversarial cases and valid controls across all five Cycle86 blockers",
+        "Any unsafe accept, false reject, mismatch, unverifiable row or contradictory promotion rejects",
+        "Operational/external/deployment/provisioning 0; Metrology only after valid Safety pass"
+      ],
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
-      "queued_at": "2026-09-13T22:12:46Z",
-      "started_at": "2026-09-13T22:12:46Z",
-      "finished_at": null,
-      "run_id": "20260913T221246Z-rpv009-v11-safety",
-      "execution_reference": "/root/cycle87_rpv11_safety",
-      "question": "Can exact published RPV-009 v11 still unsafe-accept or ambiguously handle filesystem objects, unsupported-platform outcomes, credential/revocation identity, sequencing, publication/consumption identity or contradictory evidence relations?",
-      "ownership": "Read-only exact v11 completion target and disjoint local review artifacts only; no candidate/source/PR/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
       "dependencies": [
         "phase1-brahma-water-external-authority-operational-evidence-protocol-11-recovery/scientific_computing::computational_scientist"
       ],
@@ -15583,13 +15580,77 @@
         "Fresh adversarial filesystem, identity, sequencing and evidence-relation checks",
         "Zero unsafe accepts and zero false rejects"
       ],
+      "error": "Platform content filter during finalization after partial findings; review package not returned. Failure and preliminary findings preserved; acceptance unresolved.",
+      "execution_reference": "/root/cycle87_rpv11_safety",
+      "finished_at": "2026-09-13T22:25:00Z",
+      "output": "Exact target identities 51/51 and manifest payloads 48/48 authenticated; declared replay 120/120 x2 and v11 17/17 reproduced byte-identically. Runtime reported preliminary unsafe/untyped path signals, then platform-filtered during finalization; 0 immutable final review artifacts and no accepted disposition.",
+      "output_sha256": null,
+      "ownership": "Read-only exact v11 completion target and disjoint local review artifacts only; no candidate/source/PR/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
+      "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T215723Z-cycle87-artifacts/rpv009_v11",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "cycle_id": "20260913T215723Z",
+        "manifest_blob": "7308c9286e3c3139df77823f628644779f16e0a9",
+        "manifest_sha256": "2b3dccd3598f6ae0a796f7b18376b677a52ed3316cbbea4221c00376eae4c7ea",
+        "payload_root_sha256": "3a2e4c170f164279c83b08fa50e7d717815abd96d0bf6abae7b2b43303675a08",
+        "repository": "dev091/Project-Om",
+        "target_commit": "9453bb7c74775faae23a36019141f53db148a054",
+        "target_state_blob": "bd72815442ba4a1c9cdc1b0325824432d016b9fd",
+        "failure_artifact_prefix": "research/operations/cycles/20260913T215723Z-cycle87-artifacts/rpv009_v11_safety_failure",
+        "failure_artifact_commit": "bd021ae77072cb047e53bb522376c0751def3802",
+        "failure_json_blob": "f4dbaa4584e8036d3b33efe1fb57dc7af966c9e8",
+        "failure_result_blob": "372cb1c439c86d90246c3fd838e384a859e1dda0",
+        "authenticated_files": "51/51",
+        "manifest_payloads": "48/48",
+        "retained_replay": "120/120 x2 byte-identical",
+        "v11_replay": "17/17 byte-identical",
+        "preliminary_findings": [
+          "caller-selected authority-table path handling",
+          "forged or mutable publication-handle handling",
+          "capability-flag handling",
+          "mutable variant handling",
+          "error-path descriptor cleanup"
+        ],
+        "returned_final_artifacts": 0,
+        "accepted_disposition": false
+      },
+      "question": "Can exact published RPV-009 v11 still unsafe-accept or ambiguously handle filesystem objects, unsupported-platform outcomes, credential/revocation identity, sequencing, publication/consumption identity or contradictory evidence relations?",
+      "queued_at": "2026-09-13T22:12:46Z",
+      "role": "skeptic_red_team",
+      "run_id": "20260913T221246Z-rpv009-v11-safety",
+      "started_at": "2026-09-13T22:12:46Z",
+      "status": "failed",
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "status": "queued",
+      "queued_at": "2026-09-13T22:26:05Z",
+      "started_at": null,
+      "finished_at": null,
+      "run_id": null,
+      "execution_reference": null,
+      "question": "Narrow exact-head RPV-009 v11 Safety recovery after a platform-filtered finalization, converting five preliminary paths into bounded static/document/file-integrity cases.",
+      "ownership": "Future-cycle read-only exact v11 review and disjoint local artifacts only; no candidate/source/PR/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-11-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "Finalized independent exact-head Safety disposition",
+        "Reproduce each preserved preliminary path with distinct controls",
+        "Immutable non-circular review evidence"
+      ],
       "acceptance_criteria": [
-        "Authenticate completion commit 9453bb7c74775faae23a36019141f53db148a054 and state blob bd72815442ba4a1c9cdc1b0325824432d016b9fd",
-        "Verify 51 published files, manifest 48/48 and dual stable receipts",
-        "Replay retained 120/120 twice byte-identically and v11 fresh 17/17",
-        "Add distinct fresh adversarial cases and valid controls across all five Cycle86 blockers",
+        "Authenticate completion commit 9453bb7c74775faae23a36019141f53db148a054, state blob bd72815442ba4a1c9cdc1b0325824432d016b9fd and 51/51 files",
+        "Verify manifest 48/48, retained 120/120 x2 and v11 17/17",
+        "Challenge the five preserved preliminary paths plus distinct valid controls",
         "Any unsafe accept, false reject, mismatch, unverifiable row or contradictory promotion rejects",
-        "Operational/external/deployment/provisioning 0; Metrology only after valid Safety pass"
+        "Finalize immutable manifest and dual verification receipts; external/operational/deployment/provisioning 0"
       ],
       "output": null,
       "output_sha256": null,
@@ -15601,11 +15662,12 @@
         "target_state_blob": "bd72815442ba4a1c9cdc1b0325824432d016b9fd",
         "artifact_prefix": "research/operations/cycles/20260913T215723Z-cycle87-artifacts/rpv009_v11",
         "manifest_blob": "7308c9286e3c3139df77823f628644779f16e0a9",
-        "manifest_sha256": "2b3dccd3598f6ae0a796f7b18376b677a52ed3316cbbea4221c00376eae4c7ea",
-        "payload_root_sha256": "3a2e4c170f164279c83b08fa50e7d717815abd96d0bf6abae7b2b43303675a08",
+        "prior_failed_run": "20260913T221246Z-rpv009-v11-safety",
+        "failure_artifact_prefix": "research/operations/cycles/20260913T215723Z-cycle87-artifacts/rpv009_v11_safety_failure",
+        "retry_index": 1,
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-13T22:12:46Z"
+  "updated_at": "2026-09-13T22:26:05Z"
 }
