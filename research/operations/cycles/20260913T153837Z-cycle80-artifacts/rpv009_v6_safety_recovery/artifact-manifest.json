@@ -1,0 +1,87 @@
+{
+  "schema_version": "project-om.independent-safety-review-manifest.v1",
+  "runtime_id": "20260913T154659Z-rpv009-v6-safety-recovery",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "started_at": "2026-09-13T15:46:59Z",
+  "finished_at": "2026-09-13T15:51:17Z",
+  "scope": "OFFLINE_DETERMINISTIC_SYNTHETIC_DATA_VALIDATION_ONLY",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "f5ae765a5edaeeaec10c274b38750e58f86e2453",
+    "tree": "749fb3d109fce464885666d9192377e43799a528",
+    "state_blob": "ba6928977becd5f1b0679e3d875200a27324ed8b",
+    "prefix": "research/operations/cycles/20260913T150548Z-cycle79-artifacts/rpv009_v6",
+    "manifest_blob": "e8949b55095ce358617d85a39871b3a56266589b"
+  },
+  "target_authentication": {
+    "commit_identity": "PASS",
+    "path_to_blob": "9/9",
+    "manifest_payload_bytes_sha256_git_blob": "8/8",
+    "manifest_blob_reproduced": true,
+    "target_artifact_blobs": {
+      "artifact-manifest.json": "e8949b55095ce358617d85a39871b3a56266589b",
+      "execution-log.txt": "5d79211ea9043e9a572834bce6b6972b6ee19f4d",
+      "execution-receipt.v6.json": "7861e3cee4f469bfec945a27964743262754e19f",
+      "fixture-matrix.v6.json": "4ec0681bf5b2d87f222ebdcb90c642b64a526a29",
+      "operational-evidence-protocol.v6.md": "f4ad78deb7bcaddf91bedc2d4fd5b915fb2c360e",
+      "operational-evidence-schema.v6.json": "b05f99e7af59dd3ca2bf0409f5b8223e4dcfa519",
+      "result.md": "0874d7970f8845aa949d22ab27391e1a583ec855",
+      "v5-safety-closure-map.json": "3b6f9304d61fd7326039032d3d2a0643d49d3ba6",
+      "verify_rpv009_v6.py": "e9a7169cd0c8a12550fd53533b6f8d9d535b76be"
+    }
+  },
+  "declared_replay": {
+    "run_1": "61/61 PASS",
+    "run_2": "61/61 PASS",
+    "controls": "12/12",
+    "declared_attacks": "40/40",
+    "parser_negatives": "8/8",
+    "io_negatives": "1/1",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "receipts_byte_identical": true,
+    "receipt_sha256": "b9d0c9821e449b8c79b8b679f53d2e42742c8c71c94aad361f3201e6cd7e644b"
+  },
+  "independent_validation": {
+    "controls": "12/12",
+    "fresh_cases": 24,
+    "fresh_rejected": 5,
+    "unsafe_accepts": 19,
+    "false_rejects": 0,
+    "blocking_findings": 8
+  },
+  "decision": "REJECT",
+  "decision_reason": "Nineteen of twenty-four fresh contradictory packets were accepted; retained-regression success is insufficient.",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "capability_certification": "NONE"
+  },
+  "actions": {
+    "external_calls": 0,
+    "operational_executions": 0,
+    "deployments": 0,
+    "provisioning": 0,
+    "github_writes": 0,
+    "physical_actions": 0
+  },
+  "artifacts": [
+    {"path":"review.md","bytes":5653,"sha256":"242f3a9a54b423bbe62ba52e744c6c542be630b76eab5c94a1661778d84cd7c5","git_blob":"d32e47a87c680792a6ee0e21c843f875e4fbb063"},
+    {"path":"result.md","bytes":1019,"sha256":"5347c99b1d809bd1dc0e696b6400bf87673e9cddd54b39575375f2afeb14cd58","git_blob":"0ef852ab662e295db8422a3cced2d50394bd0fa6"},
+    {"path":"fresh-checks.json","bytes":5320,"sha256":"356c882b325c45474fb69740a4956b8f630bd972b9fd5a9ecfecae080d7f957c","git_blob":"e0c81e5267d73c42cae30e51f68e9c43b189ca9b"},
+    {"path":"fresh_validation.py","bytes":13368,"sha256":"0a2b5a46826ecfc90f61acb0962d215cab722cdb4802e9b6e2c2c2936b71606c","git_blob":"05c98755392baa64cdc2d9241ebd86bbcc4c6c2f"},
+    {"path":"replay_1/receipt.json","bytes":11620,"sha256":"b9d0c9821e449b8c79b8b679f53d2e42742c8c71c94aad361f3201e6cd7e644b","git_blob":"7861e3cee4f469bfec945a27964743262754e19f"},
+    {"path":"replay_2/receipt.json","bytes":11620,"sha256":"b9d0c9821e449b8c79b8b679f53d2e42742c8c71c94aad361f3201e6cd7e644b","git_blob":"7861e3cee4f469bfec945a27964743262754e19f"}
+  ],
+  "artifact_count": 6,
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}
