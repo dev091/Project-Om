@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T050446Z",
-  "manifest_revision": 107,
+  "manifest_revision": 108,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11638,16 +11638,16 @@
       "dependencies": [
         "phase1-brahma-water-process-boundary-1-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T05:24:09.703Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T051716Z-pr29-metrology",
       "execution_reference": "/root/c69_pr29_metrology",
       "started_at": "2026-09-13T05:24:09.703Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T05:39:06.967710647Z",
+      "output": "Metrology REJECT on evidence publication provenance only. Two clean software replays were identical: each retained 32/32 invalid rejected with controls 3/3, fresh 17/17 invalid rejected with controls 9/9, suites 18/18 focused, 35/35 affected, 255/255 full, 3/3 startup, 17/17 safe-water, 13/13 reference; all four water outputs 7424 bytes and reference-identical. Claimed Safety artifact-manifest.json was absent from source operations commit f78c6b498bd03d0e6985eed8d06f96fdd467bfb5.",
+      "output_sha256": "0d8446e9ba9b10fe416a506e6c2ee474031580e75543f480403111d6222a073a",
+      "error": "Acceptance failure: Safety artifact manifest path/blob was not published in the immutable operations source commit.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T050446Z",
@@ -11662,9 +11662,63 @@
         "source_operations_parent": "f78c6b498bd03d0e6985eed8d06f96fdd467bfb5",
         "source_state_blob": "4ff63da68360a368ff5ca9f20d2f1452a3b5d132",
         "artifact_prefix": "research/operations/cycles/20260913T050446Z-cycle69-artifacts/pr29_metrology",
-        "started_at": "2026-09-13T05:24:09.703Z"
+        "started_at": "2026-09-13T05:24:09.703Z",
+        "result_blob": "8cbc524831ed489a1ba891e70e4825954baad6ac",
+        "result_sha256": "0d8446e9ba9b10fe416a506e6c2ee474031580e75543f480403111d6222a073a",
+        "result_bytes": 7938,
+        "artifact_manifest_blob": "dd0222edc9319163b9c13e8dd5b9ead660e2e6ea",
+        "artifact_manifest_sha256": "facce16223a88795ae00fe207998ee57c45491142f18561cffbb832ea3ef1b51",
+        "artifact_manifest_bytes": 8425,
+        "artifacts_verified": "38/38",
+        "decision": "REJECT_SAFETY_MANIFEST_NOT_PUBLISHED",
+        "software_replays": "2/2 PASS_BOUNDED_IDENTICAL",
+        "finished_at": "2026-09-13T05:39:06.967710647Z"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-process-boundary-1-review-1-recovery-1/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Re-run exact PR29 reproducibility review after the missing Safety artifact manifest is published in a new immutable operations commit.",
+      "desired_outcomes": [
+        "Authenticate corrected GitHub-backed Safety manifest path/blob",
+        "Confirm two-replay software evidence remains identical",
+        "Return bounded exact-head disposition"
+      ],
+      "acceptance_criteria": [
+        "Bind review to the correction commit without relabeling the prior Metrology rejection.",
+        "Verify Safety manifest itself plus all 31 declared entries from GitHub.",
+        "Repeat or validate clean exact-head replays with bounded evidence.",
+        "PASS only if publication and replay bindings both hold."
+      ],
+      "ownership": "Future read-only exact-head recovery review and distinct artifacts only; no source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-process-boundary-1-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-13T05:42:41.543Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T050446Z",
+        "pull_request": 29,
+        "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+        "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+        "failed_runtime_id": "20260913T051716Z-pr29-metrology",
+        "failed_result_blob": "8cbc524831ed489a1ba891e70e4825954baad6ac",
+        "missing_manifest_blob": "e9796e1c602798c24cc71817d975c6321177ad9c",
+        "queued_at": "2026-09-13T05:42:41.543Z"
       }
     }
   ],
-  "updated_at": "2026-09-13T05:24:09.703Z"
+  "updated_at": "2026-09-13T05:42:41.543Z"
 }

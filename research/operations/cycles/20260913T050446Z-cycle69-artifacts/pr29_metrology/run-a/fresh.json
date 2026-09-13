@@ -1,0 +1,193 @@
+{
+  "checks": {
+    "at_fork_absent_pid_fallback": {
+      "child": {
+        "child_pid": 2027,
+        "issuer_pid": 1807,
+        "observation": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "package": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        }
+      },
+      "child_status": 0,
+      "parent_control": {
+        "detail": "accepted",
+        "rejected": false
+      },
+      "register_at_fork_present_at_import": false
+    },
+    "external_authority_absent": {
+      "detail": "ValueError: external monotonic authority is unavailable",
+      "rejected": true
+    },
+    "parent_child_nested_separation": {
+      "child_local_after_grandchild": {
+        "detail": "accepted",
+        "rejected": false
+      },
+      "child_local_package": {
+        "detail": "accepted",
+        "rejected": false
+      },
+      "child_status": 0,
+      "grandchild": {
+        "child_observation_in_grandchild": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "child_package_in_grandchild": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        },
+        "child_pid": 1414,
+        "grandchild_pid": 1571
+      },
+      "grandchild_status": 0,
+      "parent_observation_in_child": {
+        "detail": "ValueError: observation receipt was not issued by this controller process",
+        "rejected": true
+      },
+      "parent_package_in_child": {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "rejected": true
+      }
+    },
+    "parent_still_valid_after_children": {
+      "detail": "accepted",
+      "rejected": false
+    },
+    "pid_epoch_consistency": {
+      "current_pid": 1150,
+      "observation_epoch_matches": true,
+      "observation_pid_matches": true,
+      "package_epoch_matches": true,
+      "package_pid_matches": true
+    },
+    "pid_reuse_epoch_rotation_model": {
+      "after": {
+        "observation": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "observation_epoch": 140400562474624,
+        "observation_registry_size": 0,
+        "package": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        },
+        "package_epoch": 140400562473984,
+        "package_registry_size": 0
+      },
+      "before": {
+        "control": {
+          "detail": "accepted",
+          "rejected": false
+        },
+        "observation_epoch": 140400562473984,
+        "package_epoch": 140400562474592,
+        "pid": 1611
+      },
+      "status": 0
+    },
+    "repeated_fork_children": [
+      {
+        "child_pid": 1411,
+        "fork_index": 0,
+        "observation": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "package": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        },
+        "status": 0
+      },
+      {
+        "child_pid": 1412,
+        "fork_index": 1,
+        "observation": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "package": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        },
+        "status": 0
+      },
+      {
+        "child_pid": 1413,
+        "fork_index": 2,
+        "observation": {
+          "detail": "ValueError: observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        "package": {
+          "detail": "ValueError: authenticated evidence package was not controller-issued",
+          "rejected": true
+        },
+        "status": 0
+      }
+    ],
+    "same_pid_module_restart_model": {
+      "observation": {
+        "detail": "ValueError: observation receipt was not issued by this controller process",
+        "rejected": true
+      },
+      "package": {
+        "detail": "TypeError: composition-root authenticated evidence package required",
+        "rejected": true
+      },
+      "package_epoch_changed": true,
+      "pre_reload": {
+        "detail": "accepted",
+        "rejected": false
+      },
+      "tpo_epoch_changed": true
+    },
+    "same_process_controls": [
+      {
+        "case": "observation",
+        "detail": "accepted",
+        "rejected": false
+      },
+      {
+        "case": "package",
+        "detail": "accepted",
+        "rejected": false
+      },
+      {
+        "case": "package_reuse",
+        "detail": "accepted",
+        "rejected": false
+      }
+    ]
+  },
+  "classification": {
+    "false_rejects": 0,
+    "invalid_cases": 17,
+    "rejected": 17,
+    "unsafe_accepts": 0,
+    "valid_controls": 9,
+    "valid_controls_accepted": 9
+  },
+  "completed_at": "2026-09-13T05:30:39.912722Z",
+  "decision": "PASS_BOUNDED",
+  "external_service_instantiated": false,
+  "runtime_id": "20260913T050446Z-pr29-safety-recovery",
+  "schema_version": "project-om.cycle69-fresh-process-lifecycle.v1",
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "started_at": "2026-09-13T05:30:38.347348Z",
+  "target": {
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906"
+  }
+}
