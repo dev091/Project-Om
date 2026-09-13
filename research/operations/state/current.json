@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T015650Z",
-  "manifest_revision": 94,
+  "manifest_revision": 95,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -10964,15 +10964,15 @@
       "dependencies": [
         "phase1-brahma-water-external-anchor-1-review/metrology_verification::reproducibility_reviewer"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-13T01:46:36Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T015650Z-pr26-fixed-state-hardening",
       "execution_reference": "/root/c66_fixed_state_hardening",
       "started_at": "2026-09-13T01:56:50Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T02:25:00Z",
+      "output": "Published open draft PR #27 at exact head d162807fc41e0f03d93275cf3555411589b9134e, tree f57eb56851d19b700ebcd97c8c4d8d2b5f042e74, one-commit/seven-path direct child of rejected PR #26. Candidate fixes verifier-owned root/path/state identity and fails closed when the external atomic compare-and-advance authority is absent. Exact-head focused 13/13, safe-water 17/17, water-reference 13/13, startup 3/3 and full 250/250 passed; water 2x7424 bytes identical. External monotonic authority remains uninstantiated; candidate only.",
+      "output_sha256": "279e730df9a1793b71255ead929fa014cef548245ea104bc71fca0a5328c06be",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -10992,9 +10992,148 @@
           "fresh exact-head Safety review",
           "Metrology replay only after Safety passes"
         ],
-        "started_at": "2026-09-13T01:56:50Z"
+        "started_at": "2026-09-13T01:56:50Z",
+        "finished_at": "2026-09-13T02:25:00Z",
+        "disposition": "FAIL_CLOSED_CANDIDATE_ONLY",
+        "pull_request": 27,
+        "branch": "feature/phase1-brahma-water-fixed-state-20260913t015650z",
+        "head": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+        "parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+        "commits": 1,
+        "changed_paths": 7,
+        "modes": [
+          "100644"
+        ],
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "workflow_runs": 0,
+        "result_path": "research/operations/results/20260913T015650Z-pr27-fixed-state-candidate.json",
+        "result_blob": "d661f9c72030514933bdee5bd7aad04ac1793236",
+        "result_sha256": "f4c41fad8c399bff27302d4a42b3d08d57d810acc0a87c5fd34d5a8eb629931c",
+        "artifact_prefix": "research/operations/cycles/20260913T015650Z-cycle66-artifacts/fixed_state_hardening",
+        "artifact_manifest_blob": "a98fdf9566d8db2158591439e68343a1bf1454f6",
+        "artifact_manifest_sha256": "a1655451fb87020fdfc122d1e1a2baf00f8e07ad962ad8b4fc7f082889e70af0",
+        "artifact_sha256sums_blob": "a2fec407874f9f3118d472700f01861f77431a9a",
+        "artifact_sha256sums_sha256": "381db57590584f46dace4ff6e5ba844221ec06d3a6892159247ac33982019676",
+        "tests": {
+          "focused": "13/13",
+          "safe_water": "17/17",
+          "water_reference": "13/13",
+          "startup": "3/3",
+          "full": "250/250",
+          "water": "2x7424 byte-identical sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+        },
+        "failures_preserved": [
+          "AF_UNIX server creation denied by host errno 1",
+          "plain-host full: 247 tests passed plus one missing-fastapi import error; dependency-complete rerun passed",
+          "parallel repository-mutating suite invalidated and rerun serialized"
+        ],
+        "external_monotonic_authority_instantiated": false,
+        "limitation": "Production requires fixed external atomic compare-and-advance authority and fails closed while absent; independent review required."
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-fixed-state-1-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently review exact PR #27 contract conformance, repository integrity, production wiring and fail-closed behavior without relying on implementation conclusions.",
+      "desired_outcomes": [
+        "Exact-head independent Safety disposition",
+        "Retained and fresh integrity/conformance classifications",
+        "Zero invalid accepts and zero valid false rejects"
+      ],
+      "acceptance_criteria": [
+        "Re-authenticate exact PR #27 and stop on drift.",
+        "Replay retained F01-F21 classes and PR26-M01/M02; add fresh fixed-root/path/state/external-authority/rollback/restart/race/revocation/wiring checks.",
+        "Require absent external authority to fail closed and no artifact to claim a deployed service.",
+        "Run focused, affected, full, startup and water; preserve failures and four unavailable source bodies.",
+        "No CI/capability/physical/Vishnu/Mahesh/freeze/Phase1 claims."
+      ],
+      "ownership": "Independent Safety artifacts only under cycle66/pr27_safety_conformance; no source/PR/main/operations/credential/permission/deployment/external-message/paid-API/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-anchor-hardening-1/ai_for_science::computational_scientist"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-13T02:30:33Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260913T015650Z-pr27-safety-conformance",
+      "execution_reference": "/root/c66_pr27_safety_conformance",
+      "started_at": "2026-09-13T02:30:33Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T015650Z",
+        "target_pr": 27,
+        "target_head": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "target_tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+        "target_parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+        "target_commits": 1,
+        "target_changed_paths": 7,
+        "target_draft": true,
+        "target_state": "open",
+        "implementation_result_blob": "d661f9c72030514933bdee5bd7aad04ac1793236",
+        "source_operations_commit": "be9252fbe1c296825d01a801bec06bc16a9a883f",
+        "started_at": "2026-09-13T02:30:33Z",
+        "review_kind": "independent_safety_conformance",
+        "output_path": "/workspace/scratch/54c3adaf339c/cycle66/pr27_safety_conformance"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-fixed-state-1-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Independently reproduce exact PR #27 code, fixed-state behavior, tests and water bytes twice without relying on Safety conclusions.",
+      "desired_outcomes": [
+        "Exact-head double replay",
+        "Artifact/hash/source/run provenance verification",
+        "Bounded reproducibility disposition separated from capability acceptance"
+      ],
+      "acceptance_criteria": [
+        "Re-authenticate exact PR #27 and independently isolate exact head twice.",
+        "Verify seven path/blob/mode/byte bindings and implementation artifact hashes.",
+        "Replay retained classifications and PR26-M01/M02 twice; verify absent external authority fails closed without claiming a service exists.",
+        "Run focused, affected, full, startup and water twice; preserve failures and compare classifications/logs/bytes.",
+        "Keep four source bodies UNAVAILABLE_UNVERIFIED and no CI/capability/physical/Vishnu/Mahesh/freeze/Phase1 claims."
+      ],
+      "ownership": "Independent Metrology artifacts only under cycle66/pr27_metrology_replay; no source/PR/main/operations/credential/permission/deployment/external-message/paid-API/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-anchor-hardening-1/ai_for_science::computational_scientist"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-13T02:30:33Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260913T015650Z-pr27-metrology-replay",
+      "execution_reference": "/root/c66_pr27_metrology_replay",
+      "started_at": "2026-09-13T02:30:33Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T015650Z",
+        "target_pr": 27,
+        "target_head": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "target_tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+        "target_parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+        "target_commits": 1,
+        "target_changed_paths": 7,
+        "target_draft": true,
+        "target_state": "open",
+        "implementation_result_blob": "d661f9c72030514933bdee5bd7aad04ac1793236",
+        "source_operations_commit": "be9252fbe1c296825d01a801bec06bc16a9a883f",
+        "started_at": "2026-09-13T02:30:33Z",
+        "review_kind": "independent_reproducibility",
+        "output_path": "/workspace/scratch/54c3adaf339c/cycle66/pr27_metrology_replay"
       }
     }
   ],
-  "updated_at": "2026-09-13T01:56:50Z"
+  "updated_at": "2026-09-13T02:30:33Z"
 }
