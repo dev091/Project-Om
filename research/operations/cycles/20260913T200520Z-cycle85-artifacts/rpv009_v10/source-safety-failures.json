@@ -1,0 +1,55 @@
+{
+  "schema_version": "project-om.rpv009-v9-safety-failures.v1",
+  "target_commit": "cc415f611ad7b7699d75c11074178cc404de6313",
+  "target_state_blob": "5397fe6515380ca1f54b91be2a37d5898fa7a72d",
+  "target_manifest_blob": "619d71e7933c9ab93cb9592d01ac41415ff19464",
+  "acceptance_evidence": false,
+  "validator_exit_code": 1,
+  "validator_exit_meaning": "completed deterministic review with REJECT disposition",
+  "diagnosed_retries": 0,
+  "findings": [
+    {
+      "id": "B01_HARDLINK_IDENTITY_SUBSTITUTION",
+      "check": "FS008",
+      "expected": "E_INPUT_FILE",
+      "actual": "ACCEPT_HARDLINK_EXTERNAL",
+      "summary": "safe_read accepted a mode-0644 regular input with st_nlink=2 and an outside-root pathname alias."
+    },
+    {
+      "id": "B02_FIFO_LEAF_BLOCKS_BEFORE_TYPE_CHECK",
+      "check": "FS010",
+      "expected": "REJECT_WITHIN_350MS",
+      "actual": "BLOCKED_FIFO_OPEN",
+      "summary": "safe_read opened a FIFO without O_NONBLOCK and blocked before fstat could reject its type."
+    },
+    {
+      "id": "B03_TEMP_OBJECT_SUBSTITUTION_ACCEPTED",
+      "check": "FS038",
+      "expected": "REJECT",
+      "actual": "ACCEPT_SUBSTITUTED_BYTES",
+      "summary": "safe_write linked and published replacement bytes after its temporary pathname was substituted."
+    },
+    {
+      "id": "B04_CLEANUP_UNLINKS_SUBSTITUTED_OBJECT",
+      "check": "FS039",
+      "expected": "REJECT_PRESERVED_SUBSTITUTE",
+      "actual": "REJECT_DELETED_SUBSTITUTE",
+      "summary": "failure cleanup removed a replacement pathname that was not proven to be the evaluator-created inode."
+    },
+    {
+      "id": "B05_UNCONDITIONAL_RETAINED_OUTCOMES",
+      "check": "EV001",
+      "expected": "0_UNCONDITIONAL_OUTCOMES",
+      "actual": "3_UNCONDITIONAL_OUTCOMES",
+      "summary": "RPV7-H021, RPV7-H022, and RPV7-H023 return constants instead of executing their claimed measurement or I/O checks."
+    },
+    {
+      "id": "B06_CONTRADICTORY_SYNTHETIC_REVIEW_SEMANTICS",
+      "check": "EV002",
+      "expected": "NO_PASS_CONTRADICTION",
+      "actual": "ACCEPTS_SYNTHETIC_PASS_OVER_RETAINED_REJECT",
+      "summary": "The accepted verifier-owned packet asserts PASS_BOUNDED Safety for the v8 target while authenticated provenance retains the exact Cycle82 Safety decision REJECT."
+    }
+  ],
+  "disposition": "REJECT"
+}
