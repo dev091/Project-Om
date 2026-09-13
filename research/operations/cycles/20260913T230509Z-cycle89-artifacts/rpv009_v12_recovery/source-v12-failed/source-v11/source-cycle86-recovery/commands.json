@@ -1,0 +1,61 @@
+{
+  "schema_version": "project-om.cycle86.safety-evidence-recovery-commands.v1",
+  "runtime": {"python":"3.12.14","platform":"Linux 6.18.35 x86_64"},
+  "commands": [
+    {
+      "name": "sourcev6_replay_1",
+      "started_at": "2026-09-13T21:21:00Z",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle84/source_body_v6/evaluator.py execute --matrix cycle84/source_body_v6/matrix.json --receipt cycle86/safety_evidence_recovery/sourcev6_replay_1/replay.json --io-root cycle86/safety_evidence_recovery/sourcev6_replay_1/io",
+      "exit_code": 0,
+      "result": "123/123 PASS"
+    },
+    {
+      "name": "sourcev6_replay_2",
+      "started_at": "2026-09-13T21:21:00Z",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle84/source_body_v6/evaluator.py execute --matrix cycle84/source_body_v6/matrix.json --receipt cycle86/safety_evidence_recovery/sourcev6_replay_2/replay.json --io-root cycle86/safety_evidence_recovery/sourcev6_replay_2/io",
+      "exit_code": 0,
+      "result": "123/123 PASS"
+    },
+    {
+      "name": "v10_replay_1_initial",
+      "started_at": "2026-09-13T21:21:00Z",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle86/v10_safety/input/evaluator.py execute --io-root cycle86/safety_evidence_recovery/v10_replay_1 --matrix matrix.json --output replay.json",
+      "exit_code": 2,
+      "result": "E_IO_ROOT; mode 0755 diagnosed and preserved"
+    },
+    {
+      "name": "v10_replay_1_single_retry",
+      "started_at": "2026-09-13T21:21:03Z",
+      "command": "chmod 700 cycle86/safety_evidence_recovery/v10_replay_1 && PYTHONDONTWRITEBYTECODE=1 python cycle86/v10_safety/input/evaluator.py execute --io-root cycle86/safety_evidence_recovery/v10_replay_1 --matrix matrix.json --output replay.json",
+      "exit_code": 0,
+      "result": "120/120 PASS"
+    },
+    {
+      "name": "v10_replay_2",
+      "started_at": "2026-09-13T21:21:03Z",
+      "command": "chmod 700 cycle86/safety_evidence_recovery/v10_replay_2 && PYTHONDONTWRITEBYTECODE=1 python cycle86/v10_safety/input/evaluator.py execute --io-root cycle86/safety_evidence_recovery/v10_replay_2 --matrix matrix.json --output replay.json",
+      "exit_code": 0,
+      "result": "120/120 PASS"
+    },
+    {
+      "name": "sourcev6_fresh_recompute",
+      "started_at": "2026-09-13T21:21:04Z",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle86/safety_evidence_recovery/recompute/source_root/cycle86/sourcev6_safety/verifier.py",
+      "exit_code": 0,
+      "result": "PASS_BOUNDED; target 13/13; payloads 12/12; replay 123/123 x2; fresh 32/32; identities 48/48; parser 7/7; I/O 4/4"
+    },
+    {
+      "name": "v10_fresh_recompute",
+      "started_at": "2026-09-13T21:21:04Z",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle86/safety_evidence_recovery/recompute/v10/validator.py",
+      "exit_code": 1,
+      "result": "EXPECTED_TERMINAL_REJECT; target 17/17; payloads 16/16; replay 120/120 x2; fresh 8/13; unsafe 4; unhandled portability 1; false rejects 0; blockers 5"
+    },
+    {
+      "name": "manifest_verification",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python package/verifier.py --manifest manifest.json --label <verification-1|verification-2> --output <receipt.json>",
+      "expected_runs": 2,
+      "expected": "15+1/15+1 payloads each; stable manifest SHA-256 and payload root; zero payload changes"
+    }
+  ]
+}
