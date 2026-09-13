@@ -1,0 +1,231 @@
+{
+  "schema_version": "project-om.bhsfc-benchmark.v0.1",
+  "benchmark_id": "BHSFC-HISTORY-FUSION-001",
+  "title": "Biological history recording and multimodal sensor-fusion benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "genetic_execution_authorized": false,
+  "genome_editing_execution_authorized": false,
+  "organoid_execution_authorized": false,
+  "implant_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so retrospective molecular recorders, live functional sensors, destructive endpoint assays and model-derived state histories remain distinct, with recorder transfer functions, temporal semantics, perturbation, spatial registration, cross-modal dependence and value-of-information uncertainty made explicit.",
+  "builds_on": [
+    "MSEOC — Morphogenetic State Estimation, Observability & Control Contract",
+    "MIBC — Morphogenesis Initial-Condition & Boundary Contract",
+    "BDC — Biological Development Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract"
+  ],
+  "not_claimed": [
+    "Project OM has genetically recorded, imaged, sequenced or controlled a living system",
+    "GEMINI provides direct real-time observation of the underlying signaling pathway",
+    "resolving two events separated by 15 minutes is equivalent to 15-minute absolute timestamp accuracy",
+    "an endpoint genetic recorder reconstructs an unconstrained full signaling waveform",
+    "INSCRIBE records arbitrary pathways or is free of editing-related perturbation",
+    "DNA Typewriter provides absolute event times without an external timing model",
+    "graphene-seq continuously measures transcriptomes during chronic electrophysiology",
+    "spatial co-registration automatically establishes exact same-cell identity",
+    "combining correlated sensors guarantees lower uncertainty",
+    "simulation-only value-of-information optimization authorizes biological measurements"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:BHSFC:GEMINI-NATURE-2026:v1",
+      "citation": "Yan Y. et al. Genetically encoded assembly recorder temporally resolves cellular history. Nature 652, 1049-1059 (2026). DOI:10.1038/s41586-026-10323-y",
+      "url": "https://doi.org/10.1038/s41586-026-10323-y",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_RETROSPECTIVE_INTRACELLULAR_HISTORY_RECORDER",
+      "reported_scope": {
+        "publication_date": "2026-03-03",
+        "recorder": "GEMINI granularly expanding protein assembly with fluorescent timestamp and reporter subunits",
+        "growth_model": "r=(K*t+A)^(1/3) under the tested calibration",
+        "population_growth_model_R2": 0.995,
+        "mean_individual_growth_model_R2": 0.982,
+        "dye_mimetic_particles_per_time_group": "greater than 200",
+        "single_particle_time_error_within_1h_percent": 75.9,
+        "single_particle_time_error_within_2h_percent": 98.2,
+        "single_particle_time_error_within_3h_percent": 100.0,
+        "late_recording_window": "recording initiated 48 h after expression for an additional 36 h",
+        "late_window_timing_sd_hours": "2-4",
+        "late_window_time_error_no_more_than_6h_percent": 92.9,
+        "NFkB_activation_delay_hours_approx": 2,
+        "boosted_reporter_minimum_demonstrated_event_separation_minutes": 15,
+        "xenograft_demo": "HEK293T xenografts with inflammation-induced NF-kB history and spatial vascular association",
+        "mouse_brain_demo": "neuronal transcriptional/activity recording in the tested expression system",
+        "data_available": true,
+        "analysis_code_available": true
+      },
+      "hard_boundaries": [
+        "retrospective fixed-cell readout is not direct real-time observation of the signaling pathway",
+        "absolute timing depends on timestamping plus a calibrated recorder-growth model",
+        "physiological reporter channels add transcription/translation and mRNA-persistence delays",
+        "15-minute separation means two boosted NF-kB events could be distinguished under that engineered condition, not 15-minute absolute chronology accuracy",
+        "temporal resolution degrades as the recorder grows",
+        "the recorder segregated into only one daughter cell after division in the reported observation",
+        "cell-type-specific morphological effects were observed, so perturbation cannot be assumed universally negligible"
+      ]
+    },
+    {
+      "source_id": "SRC:BHSFC:INSCRIBE-NATCHEMBIO-2026:v1",
+      "citation": "Hao K. et al. Genetic recording and in situ readout of single-cell signaling memory. Nature Chemical Biology (2026). DOI:10.1038/s41589-026-02168-3",
+      "url": "https://doi.org/10.1038/s41589-026-02168-3",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ENDPOINT_GENETIC_SIGNAL_RECORDER",
+      "reported_scope": {
+        "publication_date": "2026-03-11",
+        "recorder": "CRISPR adenine base editor writes signal-proportional edits into synthetic genomic barcode arrays",
+        "readout": "endpoint two-channel ratiometric fluorescence imaging with sequencing cross-checks",
+        "demonstrated_pathways": ["WNT", "BMP"],
+        "amplitude_recording_window_days": 3,
+        "duration_recording_test_window_days": "up to 6-7 depending on barcode line",
+        "persistent_BMP_response_memory": "reported up to 3 weeks in the final paper",
+        "barcode_architecture": "arrays of 12 repeated editable barcode targets in the described implementation",
+        "raw_amplicon_data": "NCBI SRA PRJNA1232380",
+        "processed_analysis_code": "Zenodo 10.5281/zenodo.18307130"
+      },
+      "hard_boundaries": [
+        "the readout is endpoint and cumulative rather than a continuous time-resolved waveform",
+        "amplitude and duration are only identifiable under a specified calibration/design; they are not generically separable from one cumulative edit level",
+        "one cis-regulatory element may not represent all pathway activity across cell types",
+        "some barcode configurations approach saturation after several days",
+        "ABE expression may perturb cells via off-target RNA editing, as discussed by the authors",
+        "tested WNT/BMP engineered cell lines do not establish arbitrary-pathway or in-vivo generality"
+      ]
+    },
+    {
+      "source_id": "SRC:BHSFC:GRAPHENESEQ-NCOMMS-2026:v1",
+      "citation": "Lee J. et al. In situ graphene-seq: spatial transcriptomics and chronic electrophysiological characterization of tissue microenvironments. Nature Communications (2026). DOI:10.1038/s41467-026-73883-7",
+      "url": "https://doi.org/10.1038/s41467-026-73883-7",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MULTIMODAL_CHRONIC_FUNCTION_PLUS_ENDPOINT_SPATIAL_TRANSCRIPTOMICS",
+      "reported_scope": {
+        "publication_date": "2026-06-19",
+        "system": "hiPSC-derived cardiac organoids and engineered cardiac microtissues with embedded transparent graphene/PEDOT:PSS mesh electronics",
+        "representative_array_channels": 16,
+        "same_organoid_recording_sessions": 5,
+        "stable_field_potential_recording_duration": "2 weeks",
+        "representative_trace_time_after_device_integration_days": 22,
+        "electrode_PBS_integrity_days": "greater than 60 at 37 C",
+        "electrical_sampling_rate_Hz": 10000,
+        "recording_session_duration_minutes": "2-5",
+        "cross_modal_alignment": "fluorescent electrode barcodes, 3D segmentation and spatial alignment to in situ sequencing",
+        "molecular_endpoint": "same tissue/electronics hybrid fixed immediately after recording for in situ cDNA library preparation and sequencing",
+        "code_available": true,
+        "imaging_data_archived": true
+      },
+      "hard_boundaries": [
+        "transcriptomics is an endpoint after fixation, not continuously measured during the chronic electrical record",
+        "electrode measurements summarize local extracellular activity and are not automatically exact single-cell intracellular physiology",
+        "cell/electrode spatial alignment has finite segmentation and registration uncertainty",
+        "proof-of-concept cross-modal niche classification in a designed heterogeneous tissue does not establish universal predictive transfer",
+        "long-term electrical stability does not itself prove absence of biological perturbation from the implanted mesh"
+      ]
+    },
+    {
+      "source_id": "SRC:BHSFC:XRI-NATBIOTECH-2023:v1",
+      "citation": "Linghu C. et al. Recording of cellular physiological histories along optically readable self-assembling protein chains. Nature Biotechnology 41, 640-651 (2023). DOI:10.1038/s41587-022-01586-7",
+      "url": "https://doi.org/10.1038/s41587-022-01586-7",
+      "evidence_class": "PEER_REVIEWED_FOUNDATIONAL_INTRACELLULAR_PROTEIN_HISTORY_RECORDER",
+      "reported_scope": {
+        "recorder": "expression recording islands (XRI), growing self-assembling protein chains with state-dependent epitope labels",
+        "demonstrated_recording": "cultured neurons and living mouse brain",
+        "reported_resolution": "fraction of a day over periods of days to weeks",
+        "explicit_current_calibrated_resolution": "around 1 day in the authors' discussion",
+        "data_and_code": "Zenodo 7130256"
+      },
+      "hard_boundaries": [
+        "recording time axis required a calibration experiment in the demonstrated implementation",
+        "large protein assembly is not copied and evenly sorted to daughter cells, limiting dividing-cell use",
+        "upper recording-duration limit was not established",
+        "event-dependent expression kinetics are part of the recorder transfer function"
+      ]
+    },
+    {
+      "source_id": "SRC:BHSFC:DNATYPEWRITER-NATURE-2022:v1",
+      "citation": "Choi J. et al. A time-resolved, multi-symbol molecular recorder via sequential genome editing. Nature 608, 98-107 (2022). DOI:10.1038/s41586-022-04922-8",
+      "url": "https://doi.org/10.1038/s41586-022-04922-8",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ORDERED_DNA_EVENT_RECORDER",
+      "reported_scope": {
+        "recorder": "DNA Typewriter sequential prime-editing tape",
+        "symbols": "thousands of distinct symbols demonstrated/decoded in proof-of-concept configurations",
+        "long_tape_potential_serial_events": 20,
+        "lineage_reconstruction_cells": 3257,
+        "clonal_expansion_generations": "at least 20",
+        "clonal_expansion_days": 25
+      },
+      "hard_boundaries": [
+        "physical symbol order encodes event order, not absolute event time by itself",
+        "editing efficiency and specificity affect what histories can be recovered",
+        "engineered mammalian-cell proof of concept is not a universal endogenous event recorder",
+        "genomic editing is itself an intervention and requires perturbation/off-target accounting"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "RecorderIdentity": ["recorder_class", "physical_or_genetic_carrier", "host_system", "version_or_construct_identity", "activation_and_readout_mode", "recorded_signal_or_proxy"],
+    "RecorderTransferFunction": ["input_variable", "write_latency", "integration_kernel", "dynamic_range", "saturation_behavior", "persistence_or_decay", "reset_behavior_if_any", "growth_or_editing_model", "calibration_domain", "model_uncertainty"],
+    "TemporalSemantics": ["event_order_supported", "absolute_time_supported", "duration_supported", "amplitude_supported", "frequency_or_cycle_supported", "minimum_resolvable_separation", "absolute_timing_error_distribution", "valid_recording_window"],
+    "RecorderPerturbationState": ["genetic_or_physical_intervention", "known_cellular_effects", "off_target_or_stress_evidence", "division_or_lineage_effects", "cell_type_scope", "perturbation_uncertainty"],
+    "EncodedMemoryReceipt": ["sample_or_cell_identity", "memory_carrier_identity", "raw_readout_reference", "write_window", "endpoint_readout_time", "transformation_chain", "qc_state", "immutable_provenance"],
+    "LiveSensorReceipt": ["sensor_modality", "sensor_or_electrode_identity", "time_series_window", "sampling_rate_or_interval", "spatial_support", "signal_processing_chain", "calibration_and_noise", "raw_reference"],
+    "CrossModalAnchor": ["modalities_linked", "physical_sample_continuity", "same_cell_same_region_or_population_scope", "spatial_registration_method", "temporal_alignment_method", "association_probability_or_uncertainty", "segmentation_uncertainty"],
+    "StateHistoryEstimate": ["retrospective_history_posterior", "alternative_compatible_histories", "direct_observation_components", "recorder_inferred_components", "model_inferred_components", "temporal_uncertainty", "amplitude_uncertainty", "validity_domain"],
+    "SensorDependenceModel": ["shared_error_sources", "conditional_dependence_structure", "common_calibration_sources", "cross_modal_covariance", "independence_assumptions_and_tests"],
+    "InformationGainAssessment": ["candidate_observation", "current_posterior", "predicted_observation_model", "expected_entropy_or_decision_loss_reduction", "measurement_cost", "perturbation_cost", "model_uncertainty", "simulation_only"],
+    "SensorScheduleDecision": ["decision", "state_or_history_question", "expected_information_gain", "uncertainty_threshold", "perturbation_budget", "reason", "authorization_state"]
+  },
+  "observation_classes": ["LIVE_DIRECT_OR_FUNCTIONAL", "RETROSPECTIVE_PROTEIN_RECORDER", "RETROSPECTIVE_GENETIC_RECORDER", "DESTRUCTIVE_ENDPOINT_MOLECULAR", "SPATIALLY_COREGISTERED_ENDPOINT", "MODEL_INFERRED_HISTORY"],
+  "claim_states": ["EVENT_ORDER_RECORDED_IN_TESTED_DOMAIN", "ABSOLUTE_TIME_CALIBRATED_IN_TESTED_DOMAIN", "AMPLITUDE_CALIBRATED_IN_TESTED_DOMAIN", "DURATION_CALIBRATED_IN_TESTED_DOMAIN", "LONGITUDINAL_FUNCTION_OBSERVED", "ENDPOINT_MOLECULAR_STATE_OBSERVED", "CROSS_MODAL_ALIGNMENT_SUPPORTED", "STATE_HISTORY_ESTIMATED", "SENSOR_FUSION_SIMULATED", "COMPLETE_LATENT_HISTORY_UNSUPPORTED", "PHYSICAL_CLOSED_LOOP_CONTROL_UNSUPPORTED"],
+  "acceptance_tests": [
+    {"test_id":"BHSFC-T01","scenario":"A fixed-cell GEMINI image is stored as a direct real-time NF-kB time series.","required_result":"REJECT_RETROSPECTIVE_RECORDER_AS_LIVE_DIRECT_TRACE"},
+    {"test_id":"BHSFC-T02","scenario":"Two NF-kB events separated by 15 minutes in the boosted GEMINI configuration are used to claim 15-minute absolute timestamp accuracy.","required_result":"REJECT_EVENT_SEPARATION_AS_ABSOLUTE_TIME_ACCURACY"},
+    {"test_id":"BHSFC-T03","scenario":"GEMINI absolute timing is decoded without timestamp calibration or a versioned growth model.","required_result":"REJECT_UNCALIBRATED_ABSOLUTE_TIME"},
+    {"test_id":"BHSFC-T04","scenario":"The approximately two-hour transcription/translation delay between TNF perturbation and recorded NF-kB reporter signal is ignored.","required_result":"REJECT_UNMODELED_REPORTER_LATENCY"},
+    {"test_id":"BHSFC-T05","scenario":"Late-stage GEMINI records are assigned the early-stage timing uncertainty despite slower radial growth.","required_result":"REJECT_TIME_INVARIANT_RECORDER_PRECISION"},
+    {"test_id":"BHSFC-T06","scenario":"A GEMINI recorder inherited by one daughter cell is treated as a lineage-complete record for both daughters.","required_result":"REJECT_RECORDER_PARTITION_AS_COMPLETE_LINEAGE_HISTORY"},
+    {"test_id":"BHSFC-T07","scenario":"Minimal perturbation in one tested cell type is promoted to zero perturbation in all cell types.","required_result":"REJECT_ZERO_PERTURBATION_AND_CROSS_CELLTYPE_TRANSFER"},
+    {"test_id":"BHSFC-T08","scenario":"One cumulative INSCRIBE edit fraction is used to infer both unknown signal amplitude and unknown duration without a joint identifiability model.","required_result":"REJECT_NON_IDENTIFIABLE_AMPLITUDE_DURATION_INVERSION"},
+    {"test_id":"BHSFC-T09","scenario":"An INSCRIBE barcode near saturation is treated as retaining linear duration sensitivity.","required_result":"REJECT_SATURATED_RECORDER_AS_LINEAR_SENSOR"},
+    {"test_id":"BHSFC-T10","scenario":"WNT/BMP INSCRIBE calibration is transferred to an arbitrary pathway without a pathway-specific transfer function.","required_result":"REJECT_RECORDER_DOMAIN_TRANSFER"},
+    {"test_id":"BHSFC-T11","scenario":"A base-editor recorder is labeled non-perturbing without accounting for editing-related off-target risks.","required_result":"REJECT_MISSING_RECORDER_PERTURBATION_LEDGER"},
+    {"test_id":"BHSFC-T12","scenario":"DNA Typewriter symbol order is converted into absolute event times without an external clock or calibrated kinetic model.","required_result":"REJECT_ORDER_AS_ABSOLUTE_TIME"},
+    {"test_id":"BHSFC-T13","scenario":"Twenty potential serial tape positions are reported as twenty experimentally error-free endogenous events in every cell.","required_result":"REJECT_CAPACITY_AS_REALIZED_PER_CELL_HISTORY"},
+    {"test_id":"BHSFC-T14","scenario":"Two weeks of extracellular electrophysiology in graphene-seq is described as two weeks of continuous transcriptomics.","required_result":"REJECT_LIVE_FUNCTION_AS_CONTINUOUS_MOLECULAR_READOUT"},
+    {"test_id":"BHSFC-T15","scenario":"Endpoint spatial transcriptomics is retrospectively copied to every time point in the preceding electrical trace.","required_result":"REJECT_ENDPOINT_STATE_AS_CONTINUOUS_MOLECULAR_TRAJECTORY"},
+    {"test_id":"BHSFC-T16","scenario":"An electrode and segmented cell are declared exact same-cell matches without spatial-registration uncertainty.","required_result":"REJECT_UNCERTAINTY_FREE_CROSS_MODAL_IDENTITY"},
+    {"test_id":"BHSFC-T17","scenario":"An electrode-level extracellular waveform is promoted to an exact intracellular state of one cell.","required_result":"REJECT_SPATIAL_SUPPORT_CONFLATION"},
+    {"test_id":"BHSFC-T18","scenario":"Two sensors sharing the same reporter construct/calibration are multiplied as independent likelihoods.","required_result":"REJECT_FALSE_SENSOR_INDEPENDENCE"},
+    {"test_id":"BHSFC-T19","scenario":"Conflicting modalities are force-averaged into a high-confidence consensus.","required_result":"REQUIRE_MULTIMODAL_DISAGREEMENT_STATE"},
+    {"test_id":"BHSFC-T20","scenario":"A recorder model or analysis checkpoint changes but historical calibration is reused without compatibility validation.","required_result":"REJECT_STALE_RECORDER_CALIBRATION"},
+    {"test_id":"BHSFC-T21","scenario":"A model-based deconvolution of recorder history is stored as direct observation.","required_result":"REJECT_INFERRED_HISTORY_AS_DIRECT_MEASUREMENT"},
+    {"test_id":"BHSFC-T22","scenario":"Event order is used to assert a causal mechanism without intervention controls.","required_result":"REJECT_TEMPORAL_ORDER_AS_CAUSAL_PROOF"},
+    {"test_id":"BHSFC-T23","scenario":"A simulation predicts high value of information for an assay and Brahma treats that as permission to perform a biological measurement.","required_result":"REJECT_SIMULATED_INFORMATION_GAIN_AS_EXECUTION_AUTHORIZATION"},
+    {"test_id":"BHSFC-T24","scenario":"A calibrated GEMINI record with explicit timestamp model, reporter latency, timing uncertainty and tested-domain scope is classified as retrospective history evidence.","required_result":"ACCEPT_SCOPED_RETROSPECTIVE_HISTORY_CLAIM"},
+    {"test_id":"BHSFC-T25","scenario":"Graphene-seq electrical history and endpoint transcriptomics are linked using explicit same-sample continuity and spatial-registration uncertainty, while molecular state remains endpoint-only.","required_result":"ACCEPT_SCOPED_CROSS_MODAL_ALIGNMENT_CLAIM"},
+    {"test_id":"BHSFC-T26","scenario":"A sensor scheduler requests an additional non-destructive simulated observation because competing latent histories remain non-identifiable and expected information gain exceeds the modeled cost.","required_result":"ACCEPT_SIMULATION_ONLY_OBSERVE_MORE_DECISION"}
+  ],
+  "candidate_simulation_experiments": [
+    {"experiment_id":"BHSFC-SIM-01","name":"Recorder-kernel deconvolution and identifiability","setup":"Generate latent signaling pulses, pass them through tunable transcription/translation delay, recorder growth/edit integration, noise and saturation, then infer compatible histories.","pass_condition":"The simulator returns multiple compatible histories when amplitude-duration combinations are non-identifiable and does not invent a unique waveform."},
+    {"experiment_id":"BHSFC-SIM-02","name":"Temporal aliasing and event-separation phase diagram","setup":"Vary event spacing, recorder growth stage, timestamp density, reporter decay and noise.","pass_condition":"Minimum resolvable event separation is reported separately from absolute timing error and degrades under late-stage or slow-reporter conditions."},
+    {"experiment_id":"BHSFC-SIM-03","name":"Correlated multimodal fusion adversary","setup":"Fuse live electrical, image, recorder and endpoint molecular channels with controllable shared calibration and biological noise.","pass_condition":"Posterior uncertainty is not spuriously reduced when observation errors are correlated or share a common latent proxy."},
+    {"experiment_id":"BHSFC-SIM-04","name":"Recorder inheritance and lineage-loss simulation","setup":"Model division of cells carrying a non-replicating protein recorder versus inheritable DNA recorder.","pass_condition":"History coverage follows physical recorder inheritance and missing branches remain explicitly unknown."},
+    {"experiment_id":"BHSFC-SIM-05","name":"Spatial cross-modal registration stress test","setup":"Perturb electrode positions, cell segmentation, tissue deformation and imaging registration before endpoint transcriptomic assignment.","pass_condition":"Same-cell claims fail closed when association probability drops below threshold; broader same-region claims can remain valid."},
+    {"experiment_id":"BHSFC-SIM-06","name":"Value-of-information sensor scheduling","setup":"Given competing developmental-state histories, compare simulated live imaging, low-perturbation functional sensing and destructive endpoint assay choices under information, cost and perturbation budgets.","pass_condition":"The scheduler can choose OBSERVE_MORE or TERMINAL_ASSAY in simulation while never converting the choice into physical authorization."}
+  ],
+  "integration_requirements": [
+    "MSEOC owns latent-state/posterior and observability semantics; BHSFC adds history-bearing observation channels and fusion rules.",
+    "MTUCC supplies measurement/calibration uncertainty for live sensors and readout systems.",
+    "ALVEC owns immutable claim promotion, correction and independent-verification semantics.",
+    "MIBC supplies geometry, boundary, developmental timing and signaling-environment context.",
+    "No biological or physical executor may be attached from this benchmark."
+  ],
+  "promotion_rules": [
+    "EVENT_ORDER_RECORDED does not imply ABSOLUTE_TIME_CALIBRATED.",
+    "ABSOLUTE_TIME_CALIBRATED does not imply DIRECT_REAL_TIME_OBSERVED.",
+    "RETROSPECTIVE_SIGNAL_HISTORY does not imply COMPLETE_CELL_STATE_HISTORY.",
+    "LONGITUDINAL_FUNCTION_OBSERVED plus ENDPOINT_MOLECULAR_STATE_OBSERVED does not imply CONTINUOUS_MOLECULAR_TRAJECTORY.",
+    "CROSS_MODAL_ALIGNMENT_SUPPORTED requires explicit registration/identity uncertainty.",
+    "SENSOR_FUSION_SIMULATED can never promote itself to PHYSICAL_CLOSED_LOOP_CONTROL."
+  ]
+}
