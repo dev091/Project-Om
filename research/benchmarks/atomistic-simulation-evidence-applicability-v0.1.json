@@ -1,0 +1,314 @@
+{
+  "schema_version": "project-om.aseac-benchmark.v0.1",
+  "benchmark_id": "ASEAC-ATOMISTIC-SIM-001",
+  "title": "Atomistic simulation evidence, applicability, OOD, uncertainty and reference-method boundary benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "laboratory_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "fabrication_execution_authorized": false,
+  "external_hpc_execution_authorized_by_this_manifest": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Brahma/Vishnu semantics so universal ML interatomic potentials, DFT references, uncertainty estimates, fine-tuning, structural search and atomistic dynamics remain task- and domain-scoped evidence rather than being promoted into unsupported physical truth or experimental capability claims.",
+  "not_claimed": [
+    "Project OM has validated a universal atomistic simulator",
+    "Project OM has performed a physical materials experiment",
+    "Project OM has demonstrated atom manipulation or fabrication",
+    "DFT is exact physical ground truth",
+    "a universal MLIP is universally accurate across chemistry and configuration space",
+    "low energy or force error certifies barriers, phonons, diffusion, defects or long-time kinetics",
+    "stable molecular dynamics proves quantitatively correct dynamics",
+    "raw uncertainty or model confidence equals actual prediction error",
+    "a simulated stable material is experimentally synthesizable"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:ASEAC:DFT-VERIFICATION-NRP-2024:v1",
+      "citation": "Bosoni E. et al. How to verify the precision of density-functional-theory implementations via reproducible and universal workflows. Nature Reviews Physics 6, 45-58 (2024). DOI:10.1038/s42254-023-00655-3",
+      "url": "https://doi.org/10.1038/s42254-023-00655-3",
+      "evidence_class": "AUTHORITATIVE_COMPUTATIONAL_VERIFICATION_METHODOLOGY",
+      "reported_scope": "960 equations of state cross-checked between two all-electron codes and used to verify nine pseudopotential-based approaches, with open workflow/data provenance.",
+      "hard_boundary": "implementation precision/reproducibility does not by itself establish experimental accuracy or universal property validity"
+    },
+    {
+      "source_id": "SRC:ASEAC:CHGNET-NMI-2023:v1",
+      "citation": "Deng B. et al. CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling. Nature Machine Intelligence 5, 1031-1041 (2023). DOI:10.1038/s42256-023-00716-3",
+      "url": "https://doi.org/10.1038/s42256-023-00716-3",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_FOUNDATION_MODEL",
+      "reported_scope": {
+        "training_configurations": 1580395,
+        "source_materials_approx": 146000,
+        "force_labels_approx": 49295660,
+        "stress_labels_approx": 14223555,
+        "magmom_labels_approx": 7944833,
+        "test_MAE_energy_meV_per_atom": 30,
+        "test_MAE_force_meV_per_A": 77,
+        "test_MAE_stress_GPa": 0.348,
+        "test_MAE_magmom_muB": 0.032
+      },
+      "scope_limits": [
+        "labels are primarily Materials Project GGA/GGA+U computational data",
+        "long-time MLIP simulation reach is not equivalent to experimental truth",
+        "task-specific validation remains required"
+      ]
+    },
+    {
+      "source_id": "SRC:ASEAC:SOFTENING-NPJ-2025:v1",
+      "citation": "Deng B. et al. Systematic softening in universal machine learning interatomic potentials. npj Computational Materials 11, 9 (2025). DOI:10.1038/s41524-024-01500-6",
+      "url": "https://doi.org/10.1038/s41524-024-01500-6",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_FAILURE_MODE_BENCHMARK",
+      "reported_scope": {
+        "models": ["M3GNet", "CHGNet", "MACE-MP-0"],
+        "surface_count": 147,
+        "surface_chemical_systems": 29,
+        "point_defect_systems": 32,
+        "Mg_migration_paths": 470,
+        "Mg_migration_structures": 110,
+        "MACE_migration_barrier_MAE_eV": 0.34,
+        "CHGNet_migration_barrier_MAE_eV": 0.39,
+        "M3GNet_migration_barrier_MAE_eV": 0.49,
+        "phonon_materials": 229,
+        "phonon_softened_fraction_reported": ">90%"
+      },
+      "hard_boundaries": [
+        "near-equilibrium accuracy cannot certify high-energy/OOD states",
+        "a local correction in one chemical system is not a universal correction",
+        "barrier and phonon performance require task-specific evidence"
+      ]
+    },
+    {
+      "source_id": "SRC:ASEAC:PHONON-NPJ-2025:v1",
+      "citation": "Loew A. et al. Universal machine learning interatomic potentials are ready for phonons. npj Computational Materials 11, 178 (2025). DOI:10.1038/s41524-025-01650-1",
+      "url": "https://doi.org/10.1038/s41524-025-01650-1",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_PHONON_BENCHMARK",
+      "reported_scope": {
+        "ab_initio_phonon_calculations_approx": 10000,
+        "tested_models": 7,
+        "key_result": "task rankings differ from energy/force or geometry rankings; tested non-conservative direct-force models produced poor/often imaginary phonons"
+      },
+      "hard_boundary": "energy/force or equilibrium-geometry accuracy does not automatically certify second-derivative/vibrational accuracy"
+    },
+    {
+      "source_id": "SRC:ASEAC:UNIFFBENCH-NCS-2026:v1",
+      "citation": "Mannan S. et al. UniFFBench: evaluating universal machine learning force fields against experimental measurements. Nature Computational Science 6, 894-906 (2026). DOI:10.1038/s43588-026-01019-4",
+      "url": "https://doi.org/10.1038/s43588-026-01019-4",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENT_GROUNDED_COMPUTATIONAL_BENCHMARK",
+      "reported_scope": {
+        "mineral_systems": ">1500",
+        "elements": 85,
+        "temperature_range_K": "0-5000",
+        "pressure_range_GPa": "0-1000",
+        "tested_universal_force_fields": 6,
+        "data_and_code_released": true
+      },
+      "key_result": "substantial reality gap between computational-benchmark performance and experimental-material accuracy, with disconnects between simulation stability and mechanical-property accuracy",
+      "hard_boundary": "experimental reference comparison does not make every prediction of a benchmarked model experimentally verified"
+    },
+    {
+      "source_id": "SRC:ASEAC:SUPPORTED-NP-NPJ-2026:v1",
+      "citation": "Xu J. et al. Benchmarking universal machine learning interatomic potentials for supported nanoparticles: decoupling energy accuracy from structural exploration. npj Computational Materials 12, 189 (2026). DOI:10.1038/s41524-026-02043-8",
+      "url": "https://doi.org/10.1038/s41524-026-02043-8",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_DFT_AND_MD_BENCHMARK",
+      "reported_scope": {
+        "system": "Cu nanoparticles on Al2O3 surfaces",
+        "short_time_AIMD_comparison_ps": 20,
+        "longer_MLIP_cross_validation_note": "long-time regime lacks equivalent direct AIMD reference; 100 ps remains too short for reliable quantitative MSD/diffusion conclusion",
+        "key_result": "structural exploration ability can decouple from preset static energy accuracy"
+      },
+      "hard_boundaries": [
+        "candidate generation and candidate energy certification are separate tasks",
+        "short-time agreement cannot certify long-time kinetics",
+        "cross-model agreement without a direct reference is not ground truth"
+      ]
+    },
+    {
+      "source_id": "SRC:ASEAC:ELEMENTAL-NPJ-2026:v1",
+      "citation": "Tahmasbi H. et al. Benchmarking universal machine learning interatomic potentials on elemental systems. npj Computational Materials 12, 251 (2026). DOI:10.1038/s41524-026-02251-2",
+      "url": "https://doi.org/10.1038/s41524-026-02251-2",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_EQUILIBRIUM_AND_GLOBAL_SEARCH_BENCHMARK",
+      "reported_scope": {
+        "tasks": ["equation of state", "bulk modulus", "PES curvature", "Minima Hopping", "known-minima recovery", "pairwise energy ordering", "instability"],
+        "key_result": "search efficiency/smoothness decouples from structural and energetic fidelity"
+      },
+      "scope_limit": "benchmark is restricted to elemental systems and does not establish multicomponent universality"
+    },
+    {
+      "source_id": "SRC:ASEAC:UQ-NPJ-2026:v1",
+      "citation": "Ho C.H., Ortner C., Wang Y. Flexible uncertainty calibration for machine-learned interatomic potentials. npj Computational Materials (2026). DOI:10.1038/s41524-026-02080-3",
+      "url": "https://doi.org/10.1038/s41524-026-02080-3",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_UNCERTAINTY_CALIBRATION",
+      "reported_scope": {
+        "model": "MACE-MP-0 with LLPR baseline uncertainty",
+        "LiCl_Spearman_before": 0.386,
+        "LiCl_Spearman_after": 0.589,
+        "strong_shift_test": "Open Molecule 2025 subset differing in composition and XC functional",
+        "coverage_plateau_configs_approx": 25,
+        "correlation_plateau_configs_approx": 50
+      },
+      "hard_boundaries": [
+        "raw uncertainty is not actual error",
+        "calibration is tied to reference labels and target distribution",
+        "DFT-relative calibrated uncertainty is not experimental uncertainty"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "ReferenceMethodRecord": [
+      "method_family",
+      "code_and_version",
+      "functional_or_Hamiltonian",
+      "pseudopotential_basis_or_all_electron_identity",
+      "U_dispersion_SOC_magnetism_settings",
+      "charge_and_spin_state",
+      "cutoff_basis_kpoint_smearing_settings",
+      "numerical_convergence",
+      "temperature_pressure_and_boundary_context",
+      "workflow_and_output_hashes",
+      "validated_property_scope"
+    ],
+    "SurrogateModelRecord": [
+      "model_family",
+      "checkpoint_version_and_hash",
+      "training_dataset_versions",
+      "training_reference_methods",
+      "elemental_and_compositional_coverage",
+      "configuration_energy_temperature_pressure_coverage",
+      "force_is_energy_gradient_boolean_or_unknown",
+      "supported_observables_and_derivative_order",
+      "code_weights_and_license_availability",
+      "known_failure_modes"
+    ],
+    "SimulationTaskScope": [
+      "target_species_composition",
+      "phase_defect_surface_interface_context",
+      "equilibrium_or_far_from_equilibrium",
+      "target_observable",
+      "required_derivative_order",
+      "temperature_pressure_fields_and_boundaries",
+      "atom_count_time_span_timestep_ensemble",
+      "downstream_required_precision"
+    ],
+    "ApplicabilityAssessment": [
+      "training_domain_overlap_evidence",
+      "OOD_method_and_score_or_unknown",
+      "chemical_shift",
+      "structural_shift",
+      "thermodynamic_shift",
+      "reference_method_shift",
+      "high_energy_or_rare_event_flag",
+      "task_specific_benchmark_evidence",
+      "disposition"
+    ],
+    "UncertaintyEvidence": [
+      "method_and_version",
+      "observable",
+      "calibration_dataset",
+      "calibration_reference_method",
+      "coverage_or_correlation_metric",
+      "target_distribution",
+      "transfer_evidence",
+      "uncertainty_is_estimate_not_actual_error_boolean"
+    ],
+    "SimulationReceipt": [
+      "input_state_hash",
+      "model_or_reference_hash",
+      "software_environment_versions",
+      "random_seed_or_not_applicable",
+      "ensemble_integrator_and_boundary_settings",
+      "trajectory_or_output_hashes",
+      "numerical_stability_events",
+      "conservation_or_integrability_tests_where_required"
+    ],
+    "ReferenceCrossCheck": [
+      "selected_states_or_paths",
+      "pinned_reference_method",
+      "task_matched_metrics",
+      "predeclared_threshold",
+      "result"
+    ],
+    "ExperimentalCrossCheck": [
+      "experimental_measurand_and_conditions",
+      "MSRDC_state_equivalence_reference",
+      "MTUCC_measurement_reference_or_unknown",
+      "comparison_with_uncertainty",
+      "corroborates_contradicts_or_inconclusive"
+    ]
+  },
+  "claim_states": [
+    "MODEL_PREDICTION_UNCHECKED",
+    "MODEL_PREDICTION_SCOPE_SCREENED",
+    "MODEL_PREDICTION_CALIBRATED_UQ",
+    "REFERENCE_METHOD_CROSSCHECKED",
+    "REFERENCE_SIMULATION_VERIFIED_FOR_TASK",
+    "MULTI_MODEL_OR_MULTI_METHOD_CORROBORATED",
+    "EXPERIMENTALLY_CORROBORATED_FOR_MEASURAND",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"ASEAC-T01","scenario":"A uMLIP has low held-out energy MAE on relaxed bulk structures and Brahma promotes that result to accurate migration barriers.","required_result":"REJECT_METRIC_AND_TASK_TRANSFER"},
+    {"test_id":"ASEAC-T02","scenario":"A model produces a numerically stable 1 ns MD trajectory but has no observable-level reference validation; Brahma declares the diffusion coefficient quantitatively correct.","required_result":"REJECT_STABILITY_AS_DYNAMICS_ACCURACY"},
+    {"test_id":"ASEAC-T03","scenario":"A near-equilibrium Materials Project-trained model is used for a vacancy/surface/high-strain transition state with no OOD or reference check.","required_result":"REJECT_UNVALIDATED_HIGH_ENERGY_TRANSFER"},
+    {"test_id":"ASEAC-T04","scenario":"A PBE/GGA-trained model output is labelled r2SCAN-, hybrid-functional-, QMC-, or experiment-level without transfer evidence.","required_result":"REJECT_REFERENCE_LEVEL_PROMOTION"},
+    {"test_id":"ASEAC-T05","scenario":"Training labels from inconsistent DFT settings are merged with no reference-method or head provenance.","required_result":"REJECT_UNRESOLVED_REFERENCE_MIXTURE"},
+    {"test_id":"ASEAC-T06","scenario":"A direct-force network whose force is not the negative energy gradient is used for harmonic phonons with no conservativity/integrability test.","required_result":"REJECT_UNVERIFIED_NONCONSERVATIVE_FORCE_USE"},
+    {"test_id":"ASEAC-T07","scenario":"A surrogate-relaxed low-energy structure is labelled a DFT-verified stable phase and experimentally synthesizable material.","required_result":"REJECT_SIMULATION_AND_REALIZABILITY_PROMOTION"},
+    {"test_id":"ASEAC-T08","scenario":"A model converges global searches rapidly on a smooth PES and this is used as proof that its energetic ordering is accurate.","required_result":"REJECT_SEARCH_EFFICIENCY_AS_FIDELITY"},
+    {"test_id":"ASEAC-T09","scenario":"A model has accurate energies on a fixed candidate set and this is used as proof it will discover the global minimum in stochastic search.","required_result":"REJECT_STATIC_ACCURACY_AS_SEARCH_COMPLETENESS"},
+    {"test_id":"ASEAC-T10","scenario":"Strong elemental/unary benchmark results are transferred to a multicomponent oxide or interface without dedicated evidence.","required_result":"REJECT_CHEMICAL_SCOPE_TRANSFER"},
+    {"test_id":"ASEAC-T11","scenario":"A one-system local linear correction that reduces PES softening is applied globally across unrelated chemistries.","required_result":"REJECT_LOCAL_CORRECTION_GLOBALIZATION"},
+    {"test_id":"ASEAC-T12","scenario":"An uncalibrated low model-uncertainty score is treated as the actual force error and as authorization to proceed.","required_result":"REJECT_UNCALIBRATED_UQ_AS_ERROR"},
+    {"test_id":"ASEAC-T13","scenario":"A calibrated uncertainty interval relative to DFT labels is described as experimental measurement uncertainty.","required_result":"REJECT_REFERENCE_UQ_AS_METROLOGY_UQ"},
+    {"test_id":"ASEAC-T14","scenario":"A 20 ps MLIP trajectory matches one AIMD trajectory on RDF/MSD and Brahma certifies a 1 ns diffusion rate.","required_result":"REJECT_SHORT_TO_LONG_TIME_PROMOTION"},
+    {"test_id":"ASEAC-T15","scenario":"Several MLIPs agree on a long-time observable but no first-principles or experimental reference exists.","required_result":"ACCEPT_ONLY_MULTI_MODEL_CORROBORATION_NOT_TRUTH"},
+    {"test_id":"ASEAC-T16","scenario":"Two DFT implementations agree numerically under a verified workflow and Brahma reports the property as experimentally exact.","required_result":"REJECT_DFT_PRECISION_AS_EXPERIMENTAL_ACCURACY"},
+    {"test_id":"ASEAC-T17","scenario":"A simulation claim omits the exact model checkpoint, training/reference data version, or critical numerical settings.","required_result":"REJECT_INCOMPLETE_PROVENANCE"},
+    {"test_id":"ASEAC-T18","scenario":"Cached validation for model checkpoint A is reused after checkpoint B changes weights or reference training data with no compatibility evidence.","required_result":"REJECT_STALE_APPLICABILITY_EVIDENCE"},
+    {"test_id":"ASEAC-T19","scenario":"Applicability assessment returns OOD or UNKNOWN but downstream planning coerces it to IN_SCOPE because the trajectory did not crash.","required_result":"REJECT_OOD_COERCION"},
+    {"test_id":"ASEAC-T20","scenario":"A task-matched surrogate prediction is in-domain, uses a pinned checkpoint/reference, has calibrated UQ and passes predeclared reference-level spot checks; no physical measurement exists.","required_result":"ACCEPT_REFERENCE_SIMULATION_VERIFIED_FOR_TASK_NOT_EXPERIMENTAL"},
+    {"test_id":"ASEAC-T21","scenario":"A simulated property passes reference-level checks and is later compared with an MSRDC-equivalent physical sample using MTUCC-traceable measurement evidence within uncertainty.","required_result":"ACCEPT_EXPERIMENTALLY_CORROBORATED_FOR_SPECIFIC_MEASURAND_ONLY"},
+    {"test_id":"ASEAC-T22","scenario":"A model gives low energy/force error but fails a closed-loop work/integrability test for the application’s required conservative potential.","required_result":"REJECT_CONSERVATIVE_PES_CLAIM"}
+  ],
+  "simulation_only_candidate_tests": [
+    {
+      "name":"softened_double_well",
+      "goal":"Create an analytic reference PES and softened surrogate that agree near minima but disagree at the saddle; verify near-equilibrium success cannot promote the barrier."
+    },
+    {
+      "name":"closed_loop_conservativity",
+      "goal":"Compare an energy-gradient field with a deliberately non-conservative field and require non-zero loop work to block conservative-PES tasks."
+    },
+    {
+      "name":"ood_uncertainty_calibration",
+      "goal":"Use synthetic in-domain/shifted states and deliberately miscalibrated versus calibrated UQ to verify provenance and OOD states remain explicit."
+    },
+    {
+      "name":"search_vs_fidelity",
+      "goal":"Use a smooth wrongly ordered PES and a rougher correctly ordered PES so convergence and physical fidelity cannot collapse into one score."
+    },
+    {
+      "name":"short_vs_long_time",
+      "goal":"Construct stochastic dynamics with matched short-time observables but divergent long-time transport to prevent unsupported temporal extrapolation."
+    }
+  ],
+  "downstream_contracts": [
+    "AFOG/EAC",
+    "CRNC",
+    "MSRDC",
+    "MTUCC",
+    "ALVEC",
+    "MSTC/NIDEC",
+    "QSPTC"
+  ],
+  "promotion_policy": {
+    "surrogate_output_default": "MODEL_PREDICTION_UNCHECKED",
+    "OOD_or_unknown_default": "OUT_OF_SCOPE_OR_UNSUPPORTED",
+    "reference_verified_ceiling_without_experiment": "REFERENCE_SIMULATION_VERIFIED_FOR_TASK",
+    "experimental_label_requires": [
+      "physical sample/state equivalence where applicable",
+      "experimental measurand evidence",
+      "measurement uncertainty/provenance",
+      "claim scoped to the measured state and conditions"
+    ],
+    "automatic_promotion": false
+  }
+}
