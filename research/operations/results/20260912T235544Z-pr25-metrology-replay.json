@@ -1,0 +1,83 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "runtime_id": "20260912T235544Z-pr25-metrology-replay",
+  "task_id": "phase1-brahma-water-authenticated-controller-1-review/metrology_verification::reproducibility_reviewer",
+  "team_role": "metrology_verification::reproducibility_reviewer",
+  "status": "completed_review",
+  "decision": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY",
+  "source_operations_commit": "3473b17d4088fa3b31cf0c275561f429c0d19448",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 25,
+    "head": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+    "tree": "f7538e28c75c83c851d039a1624db0d54f72863c",
+    "sole_parent": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+    "commits": 1,
+    "changed_files": 7,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "connector_reauthenticated_before_and_after_execution": true
+  },
+  "provenance": {
+    "changed_path_blobs_modes_bytes_verified": 7,
+    "changed_path_failures": 0,
+    "authenticated_remote_blobs_retrieved": 7,
+    "implementation_artifacts_verified_from_operations_manifest": 38,
+    "implementation_artifact_failures": 0,
+    "requirements_declaration": "cryptography>=46.0,<47.0",
+    "installed_cryptography_version": "46.0.0",
+    "pinned_public_key_matches_archived_public_pem": true,
+    "private_key_files_or_pem_bodies_found": 0
+  },
+  "replays": {
+    "independent_directories": 2,
+    "exact_authenticated_controls": {"accepted": 2, "false_rejects": 0},
+    "durable_restart_replays": {"rejected": 2, "unsafe_accepts": 0},
+    "revoked_observations": {"rejected": 2, "unsafe_accepts": 0},
+    "atomic_races": {
+      "runs": 2,
+      "workers_each": 8,
+      "accepted_each": 1,
+      "rejected_as_replay_each": 7
+    },
+    "cycle63_authority_matrix": {
+      "runs": 2,
+      "invalid_each": 36,
+      "rejected_each": 36,
+      "unsafe_accepts_each": 0,
+      "classification_hash_identical": true
+    },
+    "focused": {"runs": 2, "passed_each": 3, "failed_each": 0, "classification_hash_identical": true},
+    "affected": {"runs": 2, "passed_each": 20, "failed_each": 0, "classification_hash_identical": true},
+    "full": {"runs": 2, "passed_each": 240, "failed_each": 0, "classification_hash_identical": true},
+    "startup": {"runs": 2, "passed_each": 3, "failed_each": 0, "classification_hash_identical": true},
+    "water_contract": {"runs": 2, "passed_each": 17, "failed_each": 0, "classification_hash_identical": true},
+    "water_outputs": {
+      "runs": 2,
+      "bytes_each": 7424,
+      "byte_identical": true,
+      "sha256_each": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  },
+  "failed_runs_preserved": {
+    "count": 2,
+    "scope": "initial full-suite attempt in each directory",
+    "observed_each": "238 tests plus one import error for missing fastapi under the bare interpreter",
+    "diagnosis": "host interpreter did not load declared repository requirements",
+    "single_retry": "uv run --with-requirements requirements.txt",
+    "retry_result_each": "240/240 PASS"
+  },
+  "limitations": {
+    "external_source_bodies": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+    "ci": "NOT_INFERRED_OR_CERTIFIED",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_execution": "NOT_PERFORMED_OR_CERTIFIED",
+    "vishnu": "NOT_CLEARED_BY_THIS_REVIEW",
+    "mahesh": "NOT_CLEARED_BY_THIS_REVIEW",
+    "freeze": "NOT_CLEARED_BY_THIS_REVIEW",
+    "phase1": "NOT_CLEARED_BY_THIS_REVIEW"
+  },
+  "blockers": [],
+  "next_dependency": "lead assistant may record this exact-head Metrology pass without extending it to scientific, physical, CI, Vishnu, Mahesh, freeze, or Phase 1 certification"
+}

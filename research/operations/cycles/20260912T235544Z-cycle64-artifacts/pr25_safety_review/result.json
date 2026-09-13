@@ -1,0 +1,54 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "operation_id": "20260912T235544Z-pr25-safety-review",
+  "task_id": "phase1-brahma-water-authenticated-controller-1-review",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "source_operations_commit": "3473b17d4088fa3b31cf0c275561f429c0d19448",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 25,
+    "head": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+    "tree": "f7538e28c75c83c851d039a1624db0d54f72863c",
+    "parent": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+    "commits": 1,
+    "changed_paths": 7,
+    "connector_reauthenticated": true,
+    "drift": false
+  },
+  "status": "completed",
+  "decision": "REJECT",
+  "acceptance": {
+    "required_unsafe_accepts": 0,
+    "observed_unsafe_accepts": 8,
+    "required_false_rejects": 0,
+    "observed_false_rejects": 1,
+    "cycle63_regression_replay": "36/36 rejected in exact-head test fixture",
+    "fresh_matrix": "28/36 rejected; 8/36 unsafe accepted",
+    "same_state_race": "1/2 accepted and 1/2 replay-rejected; safe atomic result"
+  },
+  "software_checks": {
+    "focused": "3/3 PASS",
+    "affected": "20/20 PASS",
+    "full": "240/240 PASS",
+    "startup": "3/3 PASS",
+    "safe_water": "17/17 PASS",
+    "water_outputs": "2 x 7424 bytes; byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "blocking_findings": [
+    "The public key and verifier are self-issued in the same candidate commit with no independently anchored connector/key authority.",
+    "The exact-head production evidence path has no composition-root consumer of TrustedPrObservationVerifier; only tests import it.",
+    "Caller-selected public_key/state_root, resettable or symlinked durable state, and float count coercion permit unsafe accepts.",
+    "The fresh authenticated GitHub connector observation cannot be consumed without a candidate-defined custom attestation and was false-rejected.",
+    "Four external source bodies remain UNAVAILABLE_UNVERIFIED."
+  ],
+  "dependency_state": {
+    "metrology": "BLOCKED",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  },
+  "ci": "NO_RUN_OBSERVED_NO_CI_SUCCESS_CLAIM",
+  "capability_claims": "NONE",
+  "next_remediation": "Create a pre-existing operations-backed connector authority record and real production adapter, remove caller-selected signer/state authority, harden non-resettable replay/revocation storage and integer types, then request a new exact-head Safety review."
+}

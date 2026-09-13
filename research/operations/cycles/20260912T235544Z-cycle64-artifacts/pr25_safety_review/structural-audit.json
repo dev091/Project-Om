@@ -1,0 +1,43 @@
+{
+  "schema_version": "project-om.cycle64-pr25-structural-audit.v1",
+  "target_head": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+  "findings": [
+    {
+      "id": "B01-CIRCULAR-KEY-AUTHORITY",
+      "severity": "BLOCKING",
+      "observation": "The Ed25519 public-key value, key ID, repository/PR policy and verifier are introduced together in src/council/trusted_pr_observation.py at the candidate commit; the parent commit has no such path.",
+      "impact": "The repository candidate self-asserts which key is authoritative. No immutable pre-existing repository/operations record or connector-native signature independently binds this key to the authenticated GitHub connector."
+    },
+    {
+      "id": "B02-NO-PRODUCTION-COMPOSITION-ROOT",
+      "severity": "BLOCKING",
+      "observation": "Search of exact-head src and examples finds no consumer of TrustedPrObservationVerifier outside its defining module. Other references are tests and a test compatibility re-export.",
+      "impact": "The research/evidence execution path remains local-consistency-only; the verifier is not wired to an authenticated connector boundary."
+    },
+    {
+      "id": "B03-CALLER-CONTROLLED-AUTHORITY",
+      "severity": "BLOCKING",
+      "observation": "The public constructor accepts public_key and state_root, while production() accepts PROJECT_OM_CONTROLLER_STATE_ROOT from the environment.",
+      "impact": "A caller can instantiate a verifier with a self-issued key, or switch/delete replay and revocation state, and obtain REMOTE_AUTHENTICATED."
+    },
+    {
+      "id": "B04-NUMERIC-TYPE-COERCION",
+      "severity": "HIGH",
+      "observation": "commits=1.0 and changed_files=7.0 compare equal to integer policy values and are accepted; only booleans are explicitly excluded.",
+      "impact": "Canonical-but-type-drifted remote identity records can pass semantic validation."
+    },
+    {
+      "id": "B05-EXTERNAL-SOURCE-BODIES",
+      "severity": "CARRIED-BLOCKER",
+      "observation": "Four external source bodies remain UNAVAILABLE_UNVERIFIED.",
+      "impact": "Source-body evidence cannot be promoted to authenticated transcription."
+    }
+  ],
+  "falsification_conditions": [
+    "Provide an immutable pre-existing operations/repository authority record that binds the connector identity and public key independently of the candidate commit.",
+    "Wire an actual authenticated connector adapter into the production evidence path without caller-supplied authentication state or signing authority.",
+    "Use controller-owned non-resettable durable replay/revocation storage, reject ancestor symlinks, and demonstrate restart/deletion/reset attacks fail closed.",
+    "Require exact integer types for all count and numeric identity fields.",
+    "Pass a new independent matrix with zero unsafe accepts and accept one fresh connector-native exact control without candidate-generated authentication material."
+  ]
+}

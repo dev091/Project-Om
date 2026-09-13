@@ -1,0 +1,45 @@
+{
+  "schema_version": "project-om.pr25-metrology-matrix-replays.v1",
+  "target_head": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+  "source_test": "tests.test_brahma_remote_binding_controller.BrahmaRemoteBindingControllerTests.test_cycle63_36_authority_attacks_all_reject",
+  "runs": [
+    {
+      "run": 1,
+      "checkout": "run1/_work",
+      "invalid_total": 36,
+      "invalid_rejected": 36,
+      "unsafe_accepts": 0,
+      "test_status": "PASS",
+      "focused_classification_sha256": "7105d828d8d6f3154c9b050f4a96a6827ee7d07bd2fad879d653f126d28af411"
+    },
+    {
+      "run": 2,
+      "checkout": "run2/_work",
+      "invalid_total": 36,
+      "invalid_rejected": 36,
+      "unsafe_accepts": 0,
+      "test_status": "PASS",
+      "focused_classification_sha256": "7105d828d8d6f3154c9b050f4a96a6827ee7d07bd2fad879d653f126d28af411"
+    }
+  ],
+  "case_classes": [
+    "invalid signature/caller flags",
+    "wrong, zero, negative, huge, boolean, and string PR/repository identities",
+    "cycle/controller/status substitutions",
+    "durable replay after verifier reconstruction",
+    "duplicate JSON keys and schema drift",
+    "local status promotion",
+    "closed/non-draft/merged state",
+    "repository/head/tree/base/path-mode/path-blob substitutions",
+    "stale/future observations",
+    "extra/missing fields",
+    "revoked observation"
+  ],
+  "classifications_identical": true,
+  "evidence": [
+    "run1/focused.txt",
+    "run2/focused.txt",
+    "run1/harness/harness-result.json",
+    "run2/harness/harness-result.json"
+  ]
+}

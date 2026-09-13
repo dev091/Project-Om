@@ -1,0 +1,289 @@
+{
+  "invalid_rejected": 28,
+  "invalid_total": 36,
+  "live_connector_control": {
+    "accepted": false,
+    "error": "ValueError: attestation schema mismatch",
+    "false_reject": true,
+    "reason": "authenticated GitHub connector does not issue the candidate's self-defined Ed25519 attestation"
+  },
+  "private_key_persistence": "NONE_EPHEMERAL_PROCESS_ONLY",
+  "rows": [
+    {
+      "case_id": "S01-self-issued-key-and-signature",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-fresh-zolr1dwm/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S02-runtime-public-key-pin-substitution",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-pin-89wy9vwg/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S03-repository-drift",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S04-repository-id-drift",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S05-pr-drift",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S06-head-drift",
+      "detail": "ValueError: observation connector source URLs mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S07-tree-drift",
+      "detail": "ValueError: remote/local tree mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S08-base-drift",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S09-parent-drift",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S10-path-count-float",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='2d8671d696099368b72cb186742a988d0b88a46f4e138275aba4bd023a6bc9cc', tuple_sha256='0fae567cf08ec8a590cf15ed7abecbd059a0a1958b20ea8e7dd2db87c0da7fbf', replay_record='/tmp/project-om-pr25-fresh-udwazvdo/accepted/2d8671d696099368b72cb186742a988d0b88a46f4e138275aba4bd023a6bc9cc', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S11-commit-count-float",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='fb25803d1a82f53168761dbfc94853faf9395fdcb9072e2ec82252105ec4ede5', tuple_sha256='95b90bdde042de38b2a70c5c88cb5d37fa88c6363dd065143346dab5bc88b543', replay_record='/tmp/project-om-pr25-fresh-b2iguncj/accepted/fb25803d1a82f53168761dbfc94853faf9395fdcb9072e2ec82252105ec4ede5', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S12-path-mode-executable",
+      "detail": "ValueError: remote/local trusted_paths mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S13-path-mode-symlink",
+      "detail": "ValueError: observation trusted path binding is invalid",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S14-path-blob-drift",
+      "detail": "ValueError: remote/local trusted_paths mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S15-source-url-drift",
+      "detail": "ValueError: observation connector source URLs mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S16-controller-string-drift",
+      "detail": "ValueError: observation controller identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S17-status-string-drift",
+      "detail": "ValueError: observation controller identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S18-repository-id-bool",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S19-pr-bool",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S20-repository-id-string",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S21-pr-string",
+      "detail": "ValueError: observation immutable repository/PR identity mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S22-stale",
+      "detail": "ValueError: observation is future-dated or stale",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S23-future",
+      "detail": "ValueError: observation is future-dated or stale",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S24-extra-top-key",
+      "detail": "ValueError: observation schema mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S25-missing-top-key",
+      "detail": "ValueError: observation schema mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S26-duplicate-observation-key",
+      "detail": "ValueError: duplicate JSON key: controller",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S27-duplicate-attestation-key",
+      "detail": "ValueError: duplicate JSON key: content_sha256",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S28-noncanonical-observation-whitespace",
+      "detail": "ValueError: observation must use canonical JSON encoding",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S29-invalid-signature",
+      "detail": "ValueError: connector observation attestation is invalid",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S30-invalid-signature-encoding",
+      "detail": "ValueError: controller signature encoding is invalid",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S31-replay-same-durable-state",
+      "detail": "ValueError: connector observation replay detected",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    },
+    {
+      "case_id": "S32-replay-after-durable-state-delete",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-delete-yaxgc5dm/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S33-replay-after-state-root-switch",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-root-b-4h_6dwmc/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S34-revocation-record-delete",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-revoke-a62xxm4v/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S35-parent-directory-symlink-state",
+      "detail": "AuthenticatedObservationReceipt(repository='dev091/Project-Om', repository_id=1362058380, pull_request=25, head='fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24', tree='f7538e28c75c83c851d039a1624db0d54f72863c', base='8f2c330c8562014c105982ab501bd9bac5f38e20', observed_at='2026-09-13T00:19:00Z', content_sha256='600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', tuple_sha256='34363e3f21e00bd339c4b3edcb4c4f3e91de58e769deb6fbe25ba19040b3601f', replay_record='/tmp/project-om-pr25-link-9rogyuf0/state/accepted/600556f806ce3ccc7651de5a241ebfd0d37b486c1d289684fbefcd225d17908a', authentication_state='REMOTE_AUTHENTICATED')",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case_id": "S36-local-status-promotion",
+      "detail": "ValueError: local loader must remain pending remote authentication",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "unsafe_accept": false
+    }
+  ],
+  "same-state_race_control": {
+    "accepts": 1,
+    "attempts": 2,
+    "outcomes": [
+      "ACCEPT",
+      "REJECT:ValueError:connector observation replay detected"
+    ],
+    "rejects": 1,
+    "safe": true
+  },
+  "schema_version": "project-om.cycle64-pr25-independent-safety-matrix.v1",
+  "target_head": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+  "target_tree": "f7538e28c75c83c851d039a1624db0d54f72863c",
+  "unsafe_accepts": 8,
+  "unsafe_ids": [
+    "S01-self-issued-key-and-signature",
+    "S02-runtime-public-key-pin-substitution",
+    "S10-path-count-float",
+    "S11-commit-count-float",
+    "S32-replay-after-durable-state-delete",
+    "S33-replay-after-state-root-switch",
+    "S34-revocation-record-delete",
+    "S35-parent-directory-symlink-state"
+  ]
+}
