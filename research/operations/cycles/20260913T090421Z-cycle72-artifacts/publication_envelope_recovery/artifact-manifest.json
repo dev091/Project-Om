@@ -1,0 +1,105 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T092300Z-readiness-publication-envelope",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer",
+  "role": "safety_ethics_governance::synthesizer",
+  "scope": "LOCAL_DEPLOYMENT_FREE_PUBLICATION_ENVELOPE_RECOVERY_CANDIDATE_ONLY",
+  "exact_source_operations": {
+    "repository": "dev091/Project-Om",
+    "commit": "f169207e2dfad9a10a79e1f85151b3ccc7c07bd5",
+    "tree": "ed42f41ad4a7316cb07fc2863dbb2b873f50ab75",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_blob": "88b980f4518214b99ff57f0dc278ea55f795db53"
+  },
+  "reviewed_readiness_v2_publication": {
+    "commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+    "tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_bytes": 2671438,
+    "state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
+    "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2",
+    "artifact_identities": "5/5_BOUND_IN_PUBLICATION_ENVELOPE"
+  },
+  "exact_review_evidence": {
+    "source_commit_paths_authenticated": "8/8",
+    "safety_result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
+    "safety_manifest_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e",
+    "metrology_result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
+    "metrology_manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b"
+  },
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "publication-envelope.v1.json",
+      "mode": "100644",
+      "bytes": 17154,
+      "sha256": "5671dc722de0ff229cf4dc66560cccc54ea82574eb5e4a3898381a9f326c838a",
+      "git_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8"
+    },
+    {
+      "relative_path": "provenance-recovery.md",
+      "mode": "100644",
+      "bytes": 11194,
+      "sha256": "b83d6918ec80c6bc8ebbee55336255b1947ed7d23ee97246837d5b5669772679",
+      "git_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 3025,
+      "sha256": "a69f9a1b6ad23df8d94639662ae1733adc92446be04eb15fbbcadbe08de51730",
+      "git_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f"
+    }
+  ],
+  "validation": {
+    "payload_bindings": "3/3",
+    "json_files_strict_duplicate_free_parses": "2/2",
+    "target_artifact_identities": "5/5",
+    "cycle72_review_artifact_identities": "8/8",
+    "fail_closed_verifier_predicates": "10/10",
+    "manifest_self_binding_claimed": false
+  },
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "CANDIDATE_RECOVERY_CONSTRUCTION_ONLY",
+  "controlling_safety": "REJECT",
+  "blocker": {
+    "id": "C72-SAF-001",
+    "affected_eav2_id": "EAV2-022",
+    "affected_cycle70_blocker_id": "B-11",
+    "status": "OPEN_REJECT_PENDING_INDEPENDENT_POST_PUBLICATION_AUTHENTICATION_AND_RERUN"
+  },
+  "publication_boundary": {
+    "target_packet_publication_evidence_bound": true,
+    "recovery_envelope_future_publication_authenticated": false,
+    "recovery_envelope_knows_future_commit": false,
+    "self_authentication_claimed": false
+  },
+  "retained_limits": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY",
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "A final manifest cannot contain its own final byte length and cryptographic digests without circular self-reference; a later independent reviewer must authenticate its commit/tree/path/blob externally after publication."
+  }
+}
