@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 179,
-    "failed": 67,
-    "queued": 13
+    "failed": 68,
+    "queued": 14
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T230509Z",
-  "manifest_revision": 195,
+  "manifest_revision": 196,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15907,11 +15907,11 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle89_rpv12_safety_recovery",
-      "status": "running",
-      "run_id": "20260913T233100Z-rpv009-v12-safety-recovery",
+      "status": "failed",
+      "run_id": "20260913T233104Z-rpv009-v12-safety-recovery-1",
       "queued_at": "2026-09-13T23:30:30Z",
-      "started_at": "2026-09-13T23:31:00Z",
-      "finished_at": null,
+      "started_at": "2026-09-13T23:31:04Z",
+      "finished_at": "2026-09-13T23:34:43Z",
       "question": "Does the fixed v12 recovery evidence package satisfy strict offline schema, identity, typed-error, cleanup and contradiction rules under a bounded independent QA matrix?",
       "ownership": "Read-only exact target and disjoint local review artifacts only; no candidate/source/PR/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
       "dependencies": [
@@ -15929,9 +15929,9 @@
         "Strict typed and identity validation",
         "Preserved prior failures and zero gate inflation"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "REJECT: target 98/98 authenticated; declared v12 23/23, retained v10 120/120 x2 and v11 17/17 x2 reproduced byte-identically. Fresh 21/26: 15 attacks, 11 controls, 5 unsafe/untyped failures, 0 false rejects. Blockers: missing artifact sha256 accepted; boolean bytes accepted; duplicate paths accepted; false computed payload root accepted; malformed capability tuple escaped as untyped ValueError. Metrology blocked.",
+      "output_sha256": "5f71f2edfa39bbd230d3ceab2fee06962ca59ef170570ffe01449846d700ee74",
+      "error": "Independent Safety REJECT: fresh review 21/26 with five unsafe or untyped failures.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T230509Z",
@@ -15941,12 +15941,84 @@
         "target_publication_commit": "0ac61b0432ba76070af6035d6a26843831726657",
         "target_completion_commit": "2a286babd6cc10bcab27a4de2db246be82412a39",
         "target_state_blob": "5c8a8ecf7d739ed7f83a4d38c1383d67e04936d1",
-        "manifest_blob": "e0678da23ca47259608736f7f2106b53c8db8883",
-        "manifest_sha256": "8649728b71a13fe9fa839f860219f43cac2715bb552904cc8eb0a4cbf7f6a418",
+        "manifest_blob": "7cec36aba64a2db288eff1df27780ffda56a2b4c",
+        "manifest_sha256": "d4183e4173ad68ebb169fbacb3269dd7a2ac52ede62bed642f81b9472b78f657",
         "target_files": "98/98",
-        "contlishing_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+        "accepted_disposition": true,
+        "decision": "REJECT",
+        "publication_commit": "c5a4d45d2799a34a8f165c29f5e844466443b7b4",
+        "artifact_prefix": "research/operations/cycles/20260913T230509Z-cycle89-artifacts/rpv009_v12_safety_recovery",
+        "payload_root_sha256": "049a5e81b405d8391c4d32d2ff210fcaff6882f0aa6b7b2519ff22cf07060b96",
+        "result_blob": "79e627ebad06254ac02c08c78f8283d1b9b66b5a",
+        "published_files": "11/11 exact readback",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "gate_changes": 0,
+        "metrology_started": false,
+        "tests": {
+          "target_files": "98/98",
+          "declared_v12": "23/23 x2 byte-identical",
+          "retained_v10": "120/120 x2",
+          "retained_v11": "17/17 x2",
+          "fresh": "21/26",
+          "attacks": 15,
+          "controls": "11/11",
+          "unsafe_or_untyped": 5,
+          "false_rejects": 0
+        },
+        "blockers": [
+          "C89-SAF-001",
+          "C89-SAF-002",
+          "C89-SAF-003",
+          "C89-SAF-004",
+          "C89-SAF-005"
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-13-recovery/scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": null,
+      "status": "queued",
+      "run_id": null,
+      "queued_at": "2026-09-13T23:36:00Z",
+      "started_at": null,
+      "finished_at": null,
+      "question": "Construct separately versioned RPV-009 v13 closing all five independently confirmed Cycle89 v12 Safety blockers.",
+      "strawman": null,
+      "ownership": "Future-cycle offline synthetic v13 protocol/evaluator artifacts only; no prior/candidate/PR/main/operations/deployment/external/credential/permission/message/paid-service/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-12-recovery-1-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact v12 recovery candidate and Cycle89 Safety REJECT package",
+        "Reject missing sha256, bool bytes, duplicate paths and false computed payload root",
+        "Convert malformed capability tuple to typed E_CAPABILITY_SCHEMA",
+        "Retain all prior replays; add exact regressions and distinct valid controls",
+        "Twice byte-identical with zero unsafe accepts/false rejects; preserve failure on any mismatch",
+        "Operational/external/deployment/provisioning 0; independent exact-head Safety required after publication"
+      ],
+      "desired_outcomes": [
+        "Strict manifest schema and identity uniqueness",
+        "Internally computed payload root binding",
+        "Typed capability tuple validation"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T230509Z",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "source_candidate_commit": "0ac61b0432ba76070af6035d6a26843831726657",
+        "source_candidate_state_blob": "5c8a8ecf7d739ed7f83a4d38c1383d67e04936d1",
+        "safety_publication_commit": "c5a4d45d2799a34a8f165c29f5e844466443b7b4",
+        "safety_manifest_blob": "7cec36aba64a2db288eff1df27780ffda56a2b4c",
+        "reported_blockers": 5
       }
     }
   ],
-  "updated_at": "2026-09-13T23:31:00Z"
+  "updated_at": "2026-09-13T23:36:00Z"
 }
