@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T025609Z",
-  "manifest_revision": 99,
+  "manifest_revision": 100,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11331,16 +11331,16 @@
       "dependencies": [
         "phase1-brahma-water-issuance-binding-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T03:33:48.863Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T032836Z-pr28-safety-review",
       "execution_reference": "/root/c67_pr28_safety_review",
       "started_at": "2026-09-13T03:33:48.863Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T03:42:15Z",
+      "output": "Runtime failed at platform policy filter before any tests, findings or independent disposition were returned. No retry was attempted in this cycle.",
+      "output_sha256": "a33f85717c29378336eb79d8760f1ff55a7d36d568df77305c283f680684b701",
+      "error": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. To get authorized for security work, join the Trusted Access for Cyber program: https://chatgpt.com/cyber",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T025609Z",
@@ -11354,9 +11354,66 @@
         "source_operations_parent": "d9894b5e522ee143ae18765830befdc229f63f13",
         "source_state_blob": "21ecd285efee6ccd22d98f0956fe5d67e3c33922",
         "artifact_prefix": "research/operations/cycles/20260913T025609Z-cycle67-artifacts/pr28_safety_review",
-        "started_at": "2026-09-13T03:33:48.863Z"
+        "started_at": "2026-09-13T03:33:48.863Z",
+        "failure_result_path": "research/operations/results/20260913T032836Z-pr28-safety-failure.json",
+        "failure_result_blob": "b7af27c1b72ee353c31d5785fab84fa2062ff355",
+        "failure_result_sha256": "5b7251f2bcb4c190b7785395bd62e0a889b04a5ac6cc9bdad10cf3efba727230",
+        "artifact_manifest_blob": "ee18f3813ba1a38dc0adef0efcc01e26481b373c",
+        "artifact_manifest_sha256": "f5d65c90060ce4f54c2224d2042ac137fdae5d463c7931df6656535d752b163a",
+        "terminal_blob": "9ef8fab09573e4923c71b7531c7ed6757637c9e3",
+        "terminal_sha256": "a33f85717c29378336eb79d8760f1ff55a7d36d568df77305c283f680684b701",
+        "sums_blob": "7ef163f4d0424a4be7ce99c1dde7aa3edb535d83",
+        "tests_executed": 0,
+        "findings_returned": 0,
+        "independent_disposition": false,
+        "retry_in_cycle": false,
+        "finished_at": "2026-09-13T03:42:15Z"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-issuance-binding-1-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Perform a new-ID independent exact-head contract-conformance review of PR #28's complete issued-observation and package-wrapper binding using narrowly scoped repository-integrity terminology.",
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Zero unsafe accepts and zero false rejects across retained and fresh conformance cases"
+      ],
+      "acceptance_criteria": [
+        "Re-authenticate PR #28 open draft identity, exact head/tree/parent and six exact path/blob/mode/byte bindings.",
+        "Verify Cycle67 implementation and prior Safety evidence manifests before testing.",
+        "Replay the retained 19 invalid cases and add bounded object-copy, tuple-substitution, component-swap, registry lifecycle/restart and public-constructor/checksum cases.",
+        "Run focused, affected, full dependency-complete, startup and water/reference suites with byte equality.",
+        "Do not start Metrology or claim acceptance unless this exact head passes; preserve external-authority and source-body limitations."
+      ],
+      "ownership": "Read-only exact PR28 review and a new distinct artifact path only; no code/branch/PR/main/deployment/external/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-issuance-binding-1/ai_for_science::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-13T03:42:15Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T025609Z",
+        "target_pr": 28,
+        "target_head": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+        "target_tree": "481c2dff74f42bda8e4f5a45eff5e9aa46ba8f29",
+        "target_parent": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "implementation_evidence_commit": "d9894b5e522ee143ae18765830befdc229f63f13",
+        "implementation_result_blob": "9c9895a9d00587cadbe204ed71bf41bb3dcc131b",
+        "prior_review_failure_result_blob": "b7af27c1b72ee353c31d5785fab84fa2062ff355",
+        "blocked_by": "Previous exact-head Safety runtime platform-filtered before tests; independent disposition unresolved"
       }
     }
   ],
-  "updated_at": "2026-09-13T03:33:48.863Z"
+  "updated_at": "2026-09-13T03:42:15Z"
 }
