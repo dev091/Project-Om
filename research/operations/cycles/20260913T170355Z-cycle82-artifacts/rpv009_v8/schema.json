@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-om.rpv009-operational-packet.v8",
+  "title": "Project Om RPV-009 v8 synthetic packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_record_ids", "mode", "production_acceptance", "records", "schema_version", "target", "variant"],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv009-operational-packet.v8"},
+    "mode": {"const": "SYNTHETIC_TEST_ONLY"},
+    "production_acceptance": {"type": "boolean", "const": false},
+    "variant": {"type": "integer", "minimum": 1, "maximum": 16},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blob", "bytes", "mode", "path", "repository", "revision"],
+      "properties": {
+        "repository": {"const": "dev091/Project-Om"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "path": {"type": "string", "minLength": 1},
+        "mode": {"const": "100644"},
+        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "bytes": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"}
+      }
+    },
+    "manifest_record_ids": {
+      "type": "array", "minItems": 33, "maxItems": 33, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"}
+    },
+    "records": {
+      "type": "array", "minItems": 33, "maxItems": 33,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "payload", "payload_sha256", "signature_b64u", "signer_id"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"},
+          "kind": {"enum": ["AUTHORITY_ROOT", "CREDENTIAL", "OPERATION_START", "RUNTIME_OBSERVATION", "OPERATION_RESULT", "REPLAY_TRANSITION", "PROOF", "RAW_EVIDENCE", "REVALIDATION", "REVIEW_START", "REVIEW_RESULT", "REVIEW_PUBLICATION", "SUPERSESSION_STATE", "SIGNED_OPERATION"]},
+          "signer_id": {"enum": ["fixture-root", "fixture-leaf", "fixture-safety", "fixture-metrology"]},
+          "payload": {"type": "object"},
+          "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "signature_b64u": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"}
+        }
+      }
+    }
+  },
+  "x-project-om-invariants": [
+    "The evaluator enforces exact payload schemas, JSON scalar types, canonical bytes, and cross-record joins.",
+    "Boolean, integer, and floating-point values are never accepted interchangeably.",
+    "Escaped or literal lone surrogate code points are rejected recursively before semantic use.",
+    "Fixture evidence cannot certify an operational external authority."
+  ]
+}
