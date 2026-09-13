@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T110330Z",
-  "manifest_revision": 131,
+  "manifest_revision": 132,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12816,37 +12816,160 @@
         "No candidate-controlled evidence can impersonate external authority",
         "Exact blockers and remediation are preserved if rejected"
       ],
-      "error": null,
+      "error": "Independent static Safety review REJECTED protocol adequacy: 18 fresh blocking specification paths across 13 grouped categories; zero unsafe acceptance paths could not be established. This is not an operational execution result.",
       "execution_reference": "/root/c74_rpv009_safety",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T11:24:50.164Z",
+      "output": "REJECT for protocol adequacy on exact publication commit 95153b3cfdcc1176d1d0352bdcae177bce9ce2ce. Exact state 1/1, target artifacts 5/5, local identities 5/5, manifest payloads 4/4, strict JSON 3/3, duplicate injections 3/3 rejected, nonfinite injections 3/3 rejected. Reviewed 40/40 specified cases as requirements; executed 0/40. Fresh static challenge 28/28 found 18 blocking specification paths and 10 covered cases. Metrology remains blocked.",
+      "output_sha256": "bcb4f63a6a540513122579c17f74387d7efb8a2a34640c6cc1abd29a46d867fb",
       "ownership": "Read-only exact-head protocol Safety review and future-cycle artifacts only; no target/source/PR/main/operations/deployment/provisioning/credential/permission/external-message/physical writes.",
       "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T110330Z-cycle74-artifacts/rpv009_protocol_safety",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "cycle_id": "20260913T110330Z",
-        "manifest_blob": "b53ccd3432871524b482fc08ad75933558800d52",
+        "manifest_blob": "daf7b2b04f537bc191d9e223e49a7c38566ca038",
         "matrix_blob": "f057eacf6ffab985bb6601d180f6e54b72434c14",
         "protocol_blob": "b36251f39e40c04603ab5cd9ef7006f26e9b95c7",
         "queued_at": "2026-09-13T11:14:49.506Z",
         "repository": "dev091/Project-Om",
-        "result_blob": "b68ca5463d135a5eb130f639bf9327f24bcd5572",
+        "result_blob": "b5a5196592ba8715968a38d055fe71e77d71755a",
         "schema_blob": "9a49a9a398d57ccff58303ab6a212032917d3d11",
+        "started_at": "2026-09-13T11:15:39.280Z",
         "target_commit": "95153b3cfdcc1176d1d0352bdcae177bce9ce2ce",
-        "target_tree": "7b54aa6a37ed5a90c53072d998f9d15362aef599",
         "target_state_blob": "1b2a759d0c271755cff16130d379340b5e13eac7",
-        "artifact_prefix": "research/operations/cycles/20260913T110330Z-cycle74-artifacts/rpv009_protocol_safety",
-        "started_at": "2026-09-13T11:15:39.280Z"
+        "target_tree": "7b54aa6a37ed5a90c53072d998f9d15362aef599",
+        "finished_at": "2026-09-13T11:24:50.164Z",
+        "decision": "REJECT",
+        "decision_scope": "PROTOCOL_ADEQUACY_REJECTION_NOT_OPERATIONAL_EXECUTION",
+        "safety_review_blob": "547e1705e6c7fc707b304ad1a6169031d0fd62a9",
+        "fresh_attacks_blob": "a977cdf224c4283e69b03127abaa66be3c3463c8",
+        "counts": {
+          "target_artifacts": "5/5",
+          "manifest_payloads": "4/4",
+          "strict_json": "3/3",
+          "duplicate_negatives": "3/3",
+          "nonfinite_negatives": "3/3",
+          "specified_cases_reviewed": "40/40",
+          "specified_cases_executed": "0/40",
+          "fresh_cases": "28/28",
+          "fresh_blocking_paths": 18,
+          "fresh_covered": 10,
+          "external_authority_executions": 0
+        },
+        "blocking_groups": [
+          "SIGNATURE_AND_SIGNED_BYTE_SEMANTICS",
+          "TYPED_EXTERNAL_PROOF_SEMANTICS",
+          "INTEGER_PRECISION_BOUND",
+          "AUTHENTICATED_AUTHORIZATION_AND_EXECUTOR_ATTESTATION",
+          "RACE_RESISTANT_LOADED_BYTE_BINDING",
+          "ATOMIC_DURABLE_REPLAY_STATE",
+          "SPLIT_VIEW_RESISTANCE",
+          "EXACT_CONTROL_IDENTITY",
+          "MANIFEST_AND_OBSERVATION_COMPLETENESS",
+          "REVOCATION_BRACKET_AND_CHAIN_SEMANTICS",
+          "CANONICAL_PATHS_AND_BOUNDED_DECODING",
+          "ACTUAL_REVIEW_RUNTIME_PROVENANCE",
+          "UNAMBIGUOUS_REVALIDATION_VERSUS_NEW_RUN_REPLAY"
+        ],
+        "jsonschema_metaschema": "NOT_RUN_DEPENDENCY_UNAVAILABLE"
       },
       "question": "Can candidate-controlled trust, parser ambiguity, missing attack classes, review-order bypass or evidence-kind relabeling let a plan or test double clear RPV-009?",
       "queued_at": "2026-09-13T11:14:49.506Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T113000Z-rpv009-protocol-safety",
       "started_at": "2026-09-13T11:15:39.280Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-1-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate exact Cycle74 v1 protocol publication and exact independent Safety rejection artifacts before editing",
+        "Produce a separately versioned v2 protocol/schema/matrix addressing all 18 blocking paths and 13 grouped categories without weakening retained gates",
+        "Bind signature algorithm and signed bytes, typed proofs, bounded integers/decoding, authenticated authorization/executor, TOCTOU-resistant loaded bytes, atomic durable replay state, split-view resistance, exact control IDs, bijection/cardinality, revocation chain/timing, canonical paths, runtime provenance and replay semantics",
+        "Run strict duplicate/nonfinite parsing and available structural/schema validation; unavailable validators remain explicit rather than claimed",
+        "No external authority execution, deployment or gate promotion; publish candidate before new-ID Safety review"
+      ],
+      "agent_id": "metrology_verification::principal_investigator",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-1-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "All Safety findings are mapped to exact normative clauses and tests",
+        "v2 is reviewable and fail-closed",
+        "RPV-009 remains open pending real execution"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Future-cycle v2 protocol artifacts only; no PR/main/source/deployment/provisioning/credential/permission/external-message/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T110330Z",
+        "repository": "dev091/Project-Om",
+        "queued_at": "2026-09-13T11:24:50.164Z",
+        "safety_result_blob": "b5a5196592ba8715968a38d055fe71e77d71755a",
+        "safety_manifest_blob": "daf7b2b04f537bc191d9e223e49a7c38566ca038",
+        "v1_publication_commit": "95153b3cfdcc1176d1d0352bdcae177bce9ce2ce",
+        "blocking_paths": 18,
+        "blocking_groups": 13,
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      },
+      "question": "Construct a separately versioned RPV-009 operational-evidence protocol v2 that closes all 18 Cycle74 Safety specification gaps without claiming external execution.",
+      "queued_at": "2026-09-13T11:24:50.164Z",
+      "role": "principal_investigator",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-2/metrology_verification::principal_investigator",
+      "team_id": "metrology_verification"
+    },
+    {
+      "acceptance_criteria": [
+        "Start only against the exact published source-body protocol bundle; authenticate publication commit/tree/state and all five artifact identities",
+        "Challenge all 20 requirements and 16 specified negative controls plus fresh redirect, encoding, license, metadata/body substitution, independence and status-promotion cases",
+        "Keep all source bodies UNAVAILABLE_UNVERIFIED unless exact external bytes are actually acquired and independently authenticated; protocol adequacy cannot promote source status",
+        "Separate protocol review from acquisition execution and retain missing evidence",
+        "Return exact blockers/remediation; Metrology follows only after exact Safety pass publication"
+      ],
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-recovery-protocol-1/epistemology_frontier::literature_reviewer"
+      ],
+      "desired_outcomes": [
+        "Source-body acquisition protocol is independently challenged",
+        "No metadata or local fixture can authenticate an external body",
+        "Missing evidence remains explicit"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head source-body protocol review and future-cycle artifacts only; no target/source/PR/main/operations/deployment/credential/permission/external-message/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T110330Z",
+        "repository": "dev091/Project-Om",
+        "queued_at": "2026-09-13T11:24:50.164Z",
+        "source_protocol_publication_commit": "95153b3cfdcc1176d1d0352bdcae177bce9ce2ce",
+        "protocol_blob": "b03e76773f3cde236bbd2da6a56097e46f1a4230",
+        "ledger_blob": "89d7827427842277ee58f5334ec1623de701e749",
+        "matrix_blob": "66152649f65f7cc5dd7e568bdd7b8b26e7e3404c",
+        "result_blob": "c66c1df57e97e5432a638de766b0faf3f6e4cddd",
+        "manifest_blob": "302820c6a58bb5a399754df883255de94ca0decf",
+        "source_state": "UNAVAILABLE_UNVERIFIED_4_OF_4"
+      },
+      "question": "Can the exact source-body recovery protocol unsafe-promote metadata, citation strings or local fixture bytes into authenticated external source bodies?",
+      "queued_at": "2026-09-13T11:24:50.164Z",
+      "role": "skeptic_red_team",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-source-body-recovery-protocol-1-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     }
   ],
-  "updated_at": "2026-09-13T11:15:39.280Z"
+  "updated_at": "2026-09-13T11:24:50.164Z"
 }
