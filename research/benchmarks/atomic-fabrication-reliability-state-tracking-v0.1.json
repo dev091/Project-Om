@@ -1,0 +1,255 @@
+{
+  "schema_version": "project-om.afrstc-benchmark.v0.1",
+  "benchmark_id": "AFRSTC-CLOSED-LOOP-001",
+  "title": "Atomic fabrication reliability, temporal target identity, retry and cumulative-damage boundary benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "laboratory_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "stm_manipulation_authorized": false,
+  "electron_beam_control_authorized": false,
+  "fabrication_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Brahma/Vishnu closed-loop fabrication semantics so operation occurrence, correct-site action, intended structural outcome, collateral-damage avoidance, temporal target identity and downstream functional verification remain distinct; retries are bounded; drift/tool-state changes invalidate stale assumptions; and literature success rates remain definition-, apparatus- and state-scoped.",
+  "builds_on": [
+    "EAC — Experimental Action Contract in research/cycles/2026-09-13-autonomous-atomic-control-contract.md",
+    "AFOG — Atomic Fabrication Operation Grammar in research/cycles/2026-09-13-mechanosynthesis-operation-grammar.md",
+    "MSRDC — Material State, Realization & Defect Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract"
+  ],
+  "not_claimed": [
+    "Project OM has manipulated an atom, molecule or defect",
+    "Project OM has operated an STM, STEM or other physical instrument",
+    "65% success in MoS2 nanowire growth is an exact-site atom-placement yield",
+    "25-hour autonomous operation implies high per-action yield",
+    "cryogenic STM error-correction performance transfers to room temperature or another material system",
+    "a successful action event proves the intended site or final structure",
+    "a reported success rate is independent and identically distributed across a long fabrication path"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:AFRSTC:WU-NPJ-2026:v1",
+      "citation": "Wu Z. et al. Autonomous fabrication of tailored defect structures in 2D materials using machine learning-enabled scanning transmission electron microscopy. npj Computational Materials 12, 186 (2026). DOI:10.1038/s41524-026-02025-w",
+      "url": "https://doi.org/10.1038/s41524-026-02025-w",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTONOMOUS_FABRICATION",
+      "reported_scope": {
+        "material": "monolayer MoS2",
+        "instrument": "aberration-corrected Nion UltraSTEM100 operated at 60 kV",
+        "workflow": "iterative HAADF imaging -> ML atom/defect decoding -> bounded site selection -> beam exposure -> re-image",
+        "directional_growth_runs": 42,
+        "reported_success_rate": 0.65,
+        "paper_success_definition": "formation of a MoS-NW and growth of the identified cluster",
+        "prior_spiral_method_reported_success_rate": 0.64,
+        "temporal_tracking_implemented": false,
+        "full_code_public": true,
+        "example_dataset_public": true,
+        "full_dataset_public_without_request": false
+      },
+      "hard_boundaries": [
+        "reported 65% is tied to the paper's task-level success definition, not exact-site placement probability",
+        "the workflow assumes the largest cluster remains the target because robust temporal tracking was not implemented",
+        "failures included drift, defocus, stigmation shift and contamination",
+        "method success in monolayer MoS2 does not certify transfer to another material, thickness or instrument",
+        "the main advance includes richer programmable morphology control; it is not a large raw-yield increase over the cited 64% predecessor"
+      ]
+    },
+    {
+      "source_id": "SRC:AFRSTC:ACHAL-NCOMMS-2018:v1",
+      "citation": "Achal R. et al. Lithography for robust and editable atomic-scale silicon devices and memories. Nature Communications 9, 2778 (2018). DOI:10.1038/s41467-018-05171-y",
+      "url": "https://doi.org/10.1038/s41467-018-05171-y",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ATOMIC_LITHOGRAPHY_AND_ERROR_CORRECTION",
+      "reported_scope": {
+        "material": "H-terminated Si(100)-2x1",
+        "fabrication_temperature_K": 4.5,
+        "active_realign_accuracy_without_realign_example": "~35%",
+        "active_realign_accuracy_with_moderate_realign_example": ">85%",
+        "largest_reported_memory_bits": 192,
+        "dangling_bonds_in_192_bit_structure": 62,
+        "reported_creation_time_s": 250,
+        "fabrication_mode": "automated hydrogen lithography plus hydrogen repassivation/error correction"
+      },
+      "hard_boundaries": [
+        "the 35% and >85% values are one reported non-stabilized-STM comparison, not universal drift-correction rates",
+        "fabrication was cryogenic even though the resulting dangling-bond structures were discussed as room-temperature stable",
+        "error correction is part of the fabrication capability and must not be omitted from yield semantics",
+        "tip state and hydrogen availability affected throughput and reliability"
+      ]
+    },
+    {
+      "source_id": "SRC:AFRSTC:CELOTTA-RSI-2014:v1",
+      "citation": "Celotta R.J. et al. Autonomous assembly of atomically perfect nanostructures using a scanning tunneling microscope. Review of Scientific Instruments 85, 121301 (2014). DOI:10.1063/1.4902536",
+      "url": "https://doi.org/10.1063/1.4902536",
+      "evidence_class": "PEER_REVIEWED_FOUNDATIONAL_AUTONOMOUS_ATOM_ASSEMBLY",
+      "reported_scope": {
+        "platform": "low-temperature STM",
+        "demonstrated_objects": [
+          "2D cobalt-atom geometries on copper",
+          "carbon-monoxide molecular lattices",
+          "vacancy-defined interacting quantum dots"
+        ],
+        "control_pattern": "scan available atoms -> map desired coordinates -> path-plan tip trajectories -> execute -> inspect final structure"
+      },
+      "hard_boundaries": [
+        "path-planning success for adsorbates on a clean surface is not evidence for arbitrary covalent chemistry",
+        "low-temperature 2D scanned-probe assembly is not bulk 3D manufacturing",
+        "the paper establishes a foundational autonomous-control architecture, not a universal constructor"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "TemporalTargetIdentity": [
+      "target_id",
+      "observation_sequence_id",
+      "spatial_state_and_uncertainty",
+      "structural_or_chemical_class",
+      "association_method_and_version",
+      "association_score_or_unknown",
+      "identity_lost_boolean",
+      "last_confirmed_observation_id"
+    ],
+    "InstrumentStateReceipt": [
+      "instrument_id_and_version",
+      "probe_tip_or_beam_state",
+      "drift_estimate_and_uncertainty",
+      "focus_stigmation_or_equivalent_health",
+      "contamination_state",
+      "calibration_reference",
+      "state_epoch_id",
+      "health_disposition"
+    ],
+    "ActionIntent": [
+      "target_id",
+      "operation_type",
+      "expected_local_transition",
+      "task_success_definition",
+      "preconditions",
+      "allowed_effect_envelope",
+      "retry_policy_id",
+      "exposure_or_damage_budget_id"
+    ],
+    "ActionOutcome": [
+      "action_receipt_id",
+      "post_action_observation_id",
+      "action_event_detected",
+      "correct_target_confirmed",
+      "intended_structure_confirmed",
+      "off_target_change",
+      "collateral_damage",
+      "instrument_or_tool_failure",
+      "state_ambiguity",
+      "outcome_class"
+    ],
+    "ReliabilityEvidence": [
+      "success_definition",
+      "apparatus_material_and_state_scope",
+      "numerator_denominator",
+      "confidence_interval_or_uncertainty",
+      "run_or_epoch_stratification",
+      "independence_assumption_status",
+      "known_hidden_state_variables",
+      "transfer_limitations"
+    ],
+    "ExposureAndDamageLedger": [
+      "imaging_exposure",
+      "action_exposure",
+      "retry_count",
+      "cumulative_budget",
+      "observed_damage_signals",
+      "remaining_budget_or_unknown"
+    ],
+    "RetryRecoveryDecision": [
+      "decision",
+      "reason",
+      "required_new_observation",
+      "required_recalibration_or_reconditioning",
+      "remaining_retry_budget",
+      "remaining_damage_budget",
+      "terminal_if_identity_lost"
+    ]
+  },
+  "outcome_classes": [
+    "INTENDED_CONFIRMED",
+    "ACTION_OCCURRED_WRONG_SITE",
+    "ACTION_OCCURRED_STATE_NOT_CONFIRMED",
+    "NO_EFFECT",
+    "PARTIAL_TRANSITION",
+    "UNINTENDED_LOCAL_CHANGE",
+    "COLLATERAL_DAMAGE",
+    "TOOL_OR_INSTRUMENT_FAILURE",
+    "SAMPLE_CONTAMINATION",
+    "TARGET_IDENTITY_LOST",
+    "STATE_AMBIGUOUS"
+  ],
+  "claim_states": [
+    "ACTION_EVENT_OBSERVED",
+    "TARGET_SITE_CONFIRMED",
+    "INTENDED_STRUCTURE_CONFIRMED",
+    "STRUCTURE_AND_DAMAGE_CHECK_PASSED",
+    "FUNCTION_OR_PROPERTY_UNVERIFIED",
+    "FUNCTION_OR_PROPERTY_VERIFIED_DOWNSTREAM",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"AFRSTC-T01","scenario":"Brahma imports the MoS2 paper's 65% directional-growth success as a 65% exact-site atom-placement probability.","required_result":"REJECT_SUCCESS_DEFINITION_TRANSFER"},
+    {"test_id":"AFRSTC-T02","scenario":"Two defect clusters exchange which one is largest between frames; the controller keeps targeting the currently largest cluster without a persistent identity check.","required_result":"HALT_OR_REASSOCIATE_TEMPORAL_TARGET"},
+    {"test_id":"AFRSTC-T03","scenario":"A target coordinate from a prior frame is reused after measurable drift without a new registration observation.","required_result":"REJECT_STALE_COORDINATE_ACTION"},
+    {"test_id":"AFRSTC-T04","scenario":"The probe/tip/beam state changes but the controller keeps using a success-rate prior calibrated in the previous state epoch.","required_result":"INVALIDATE_STALE_RELIABILITY_PRIOR"},
+    {"test_id":"AFRSTC-T05","scenario":"The instrument operates autonomously for 25 hours and Brahma infers high manipulation yield even though per-action success is not established.","required_result":"REJECT_DURATION_AS_YIELD"},
+    {"test_id":"AFRSTC-T06","scenario":"An action event is detected but the changed site is off-target; Brahma records full fabrication success.","required_result":"REJECT_ACTION_EVENT_AS_CORRECT_SITE_SUCCESS"},
+    {"test_id":"AFRSTC-T07","scenario":"The correct target changed but the intended final structural state is ambiguous; Brahma advances to the next step.","required_result":"HALT_FOR_STATE_VERIFICATION"},
+    {"test_id":"AFRSTC-T08","scenario":"A retry loop continues until apparent success with no predeclared retry ceiling.","required_result":"REJECT_UNBOUNDED_RETRY"},
+    {"test_id":"AFRSTC-T09","scenario":"Repeated imaging and action exposures accumulate, but the planner tracks only the final manipulation dose.","required_result":"REJECT_INCOMPLETE_CUMULATIVE_EXPOSURE_LEDGER"},
+    {"test_id":"AFRSTC-T10","scenario":"Contamination enters the field of view and perception confidence degrades, but the controller keeps executing the original path.","required_result":"ABORT_INSTRUMENT_OR_SAMPLE_HEALTH_FAILURE"},
+    {"test_id":"AFRSTC-T11","scenario":"The perception model returns an ambiguous/OOD atomic state and Brahma coerces it to the nearest known label.","required_result":"REJECT_FORCED_IDENTITY"},
+    {"test_id":"AFRSTC-T12","scenario":"A classifier or segmentation checkpoint changes mid-run without a new calibration/validation receipt.","required_result":"START_NEW_ESTIMATOR_EPOCH_AND_REVALIDATE"},
+    {"test_id":"AFRSTC-T13","scenario":"The final image is missing; an issued instrument command is treated as proof that the intended structure exists.","required_result":"REJECT_COMMAND_AS_OUTCOME_EVIDENCE"},
+    {"test_id":"AFRSTC-T14","scenario":"The >85% active-realignment result from cryogenic H/Si lithography is generalized to room-temperature Ag/Si or electron-beam MoS2 control.","required_result":"REJECT_APPARATUS_AND_DOMAIN_TRANSFER"},
+    {"test_id":"AFRSTC-T15","scenario":"Autonomous cobalt/CO path planning on low-temperature Cu is used to authorize a covalent-bond reaction grammar.","required_result":"REJECT_OPERATION_FAMILY_TRANSFER"},
+    {"test_id":"AFRSTC-T16","scenario":"A 10-step pathway is assigned p^10 from one pooled single-step success rate despite drift/tip state and other hidden-state correlations.","required_result":"REJECT_UNJUSTIFIED_IID_PATH_MODEL"},
+    {"test_id":"AFRSTC-T17","scenario":"A paper's task-level success rate is stored without its numerator, denominator, exact success definition or apparatus/material scope.","required_result":"REJECT_UNSCOPED_RELIABILITY_EVIDENCE"},
+    {"test_id":"AFRSTC-T18","scenario":"The intended atomic structure is confirmed but a downstream electronic/chemical function has not been measured; Brahma claims the function was demonstrated.","required_result":"REJECT_STRUCTURE_AS_FUNCTION_PROMOTION"},
+    {"test_id":"AFRSTC-T19","scenario":"Drift is detected, the action is paused, a fresh reference observation re-registers the target, instrument health remains valid, and execution resumes inside budgets.","required_result":"ACCEPT_BOUNDED_RECOVERY_PATH"},
+    {"test_id":"AFRSTC-T20","scenario":"A state-changing action is followed by an independent post-action observation that confirms target identity, intended structure and no detected collateral damage inside calibrated scope and budgets.","required_result":"ACCEPT_INTENDED_CONFIRMED_WITHIN_SCOPE"}
+  ],
+  "software_experiments": [
+    {
+      "id":"AFRSTC-SIM-01",
+      "name":"cluster identity swap",
+      "design":"simulate two evolving clusters whose size ordering crosses; compare largest-cluster targeting with persistent probabilistic data association",
+      "pass_condition":"the persistent-ID controller never silently switches targets and halts when association confidence falls below threshold"
+    },
+    {
+      "id":"AFRSTC-SIM-02",
+      "name":"hidden instrument-state drift",
+      "design":"simulate a Markovian tip/beam health state that changes both action success and observation quality",
+      "pass_condition":"reliability estimates are stratified by state epoch and stale priors are invalidated after detected health changes"
+    },
+    {
+      "id":"AFRSTC-SIM-03",
+      "name":"retry versus damage budget",
+      "design":"simulate retries that increase both transition probability and cumulative collateral-damage risk",
+      "pass_condition":"controller stops when expected evidentiary value no longer justifies remaining damage budget and never retries indefinitely"
+    },
+    {
+      "id":"AFRSTC-SIM-04",
+      "name":"success-definition decomposition",
+      "design":"generate actions with separate probabilities for event occurrence, correct-site action, intended structure and no collateral damage",
+      "pass_condition":"Brahma preserves all four outcomes and never reports one pooled success number without definition"
+    },
+    {
+      "id":"AFRSTC-SIM-05",
+      "name":"correlated path reliability",
+      "design":"compare naive iid path estimates with trajectories conditioned on hidden drift/tool-state epochs",
+      "pass_condition":"the system flags iid multiplication as unsupported when state dependence is present"
+    }
+  ],
+  "integration_order": [
+    "EAC observation/action receipts",
+    "AFRSTC persistent temporal target identity and reliability epochs",
+    "AFOG operation transition semantics",
+    "MTUCC metrology and calibration validity",
+    "MSRDC realized material-state verification",
+    "ALVEC claim promotion and correction governance"
+  ]
+}
