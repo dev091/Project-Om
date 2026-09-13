@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T070402Z",
-  "manifest_revision": 111,
+  "manifest_revision": 112,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11756,34 +11756,138 @@
       ],
       "error": null,
       "execution_reference": "/root/c70_external_authority_readiness",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T07:17:00.549Z",
+      "output": "Deployment-free external-authority readiness contract PASS_BOUNDED for document completeness only. 23 testable fail-closed requirements define trust boundary, immutable identity/authorization, transport and monotonic semantics, rollback/replay/revocation/rotation, fail-closed availability, clock/nonce/process binding, audit/retention, zero-rollback recovery, threats, verification, falsification and operator duties. Provisioning and real-authority verification remain closed; external authority is not deployed/verified, positive path is test-double-only, and four source bodies remain UNAVAILABLE_UNVERIFIED.",
+      "output_sha256": "5de941ffaf25b18250fd3d334856bb8294f5195240cf84c3cf774503c5b4a1e6",
       "ownership": "Read-only architecture/readiness artifact only; no source/PR/main/deployment/external/credential/permission/physical writes.",
       "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T070402Z-cycle70-artifacts/external_authority_readiness",
         "cycle_id": "20260913T070402Z",
         "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
         "metrology_recovery_result_blob": "b8a2ef0b8368c83bfccd22e8b7e1429c363297f0",
+        "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
         "pull_request": 29,
         "queued_at": "2026-09-13T05:59:59.369Z",
         "repository": "dev091/Project-Om",
         "safety_result_blob": "b3900504eecae6919abd290500d0529a767f1081",
         "source_operations_parent": "a4f87e21edceee19606d31a008d61b87c1587bd6",
         "source_state_blob": "b39c9f4e4a8bc24d2a70c358c4061397fbdeeea1",
-        "artifact_prefix": "research/operations/cycles/20260913T070402Z-cycle70-artifacts/external_authority_readiness",
+        "started_at": "2026-09-13T07:07:00.354Z",
         "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
-        "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
-        "started_at": "2026-09-13T07:07:00.354Z"
+        "artifact_manifest_blob": "a514c1ccc0b965b16c33a6fd2c64ca1dc5b44d4c",
+        "artifact_manifest_bytes": 2330,
+        "artifact_manifest_sha256": "f02a4a1de7ae8b234dbd998210f8ca1892101037f61c6466e8c3fbf7c626431c",
+        "contract_blob": "92e878c62c554346bbf3cd1a902b9e46f814591e",
+        "contract_bytes": 29781,
+        "contract_sha256": "97bd97e2f11d8d405a24fe0dafc587039395a0c3260f129a787b53de0b86eb42",
+        "matrix_blob": "065288962c3d4b76309afc2026a91bdfc7de4da3",
+        "matrix_bytes": 23029,
+        "matrix_sha256": "af2e69cf07d953d78354f33ea64e6662f7f117afec1556bbec25fe54925c879c",
+        "result_blob": "d1e11f5772146b331c9773a0f5e3b3b3bc9d5fcc",
+        "result_bytes": 4362,
+        "result_sha256": "5de941ffaf25b18250fd3d334856bb8294f5195240cf84c3cf774503c5b4a1e6",
+        "artifacts_verified": "3/3 plus manifest",
+        "requirements": "23/23 testable and fail-closed",
+        "decision": "PASS_BOUNDED_READINESS_DOCUMENT_COMPLETENESS_ONLY",
+        "finished_at": "2026-09-13T07:17:00.549Z"
       },
       "question": "Define the evidence and authorization needed to provision and verify the external monotonic authority without deploying it.",
       "queued_at": "2026-09-13T05:59:59.369Z",
       "role": "synthesizer",
       "run_id": "20260913T070402Z-external-authority-readiness",
       "started_at": "2026-09-13T07:07:00.354Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-brahma-water-external-authority-readiness-1/safety_ethics_governance::synthesizer",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-readiness-1-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently attack the exact deployment-free external-authority readiness contract for hidden trust, ambiguous authorization, rollback/replay/revocation, false-positive production evidence, and unsafe provisioning criteria.",
+      "desired_outcomes": [
+        "Every mandatory production trust assumption is explicit and testable",
+        "Missing real-authority evidence blocks provisioning and production-positive claims",
+        "Fresh contradictions produce bounded rejection without changing the frozen artifact"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact published contract/matrix/result/manifest blobs",
+        "Challenge all 23 requirements plus retained Cycle69 limits with fresh adversarial cases",
+        "Return PASS_BOUNDED only with zero unsafe accepts and zero material omissions",
+        "No deployment, provisioning, credentials, permissions, source, PR, main or physical writes"
+      ],
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-1/safety_ethics_governance::synthesizer"
+      ],
+      "ownership": "Read-only exact-artifact review and distinct Cycle70 artifacts only; no source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "status": "queued",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "queued_at": "2026-09-13T07:18:00.000Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "cycle_id": "20260913T070402Z",
+        "queued_at": "2026-09-13T07:18:00.000Z",
+        "repository": "dev091/Project-Om",
+        "pull_request": 29,
+        "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+        "readiness_contract_blob": "92e878c62c554346bbf3cd1a902b9e46f814591e",
+        "readiness_matrix_blob": "065288962c3d4b76309afc2026a91bdfc7de4da3",
+        "readiness_result_blob": "d1e11f5772146b331c9773a0f5e3b3b3bc9d5fcc",
+        "readiness_manifest_blob": "a514c1ccc0b965b16c33a6fd2c64ca1dc5b44d4c"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-readiness-1-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Independently reproduce and verify the exact deployment-free readiness artifact: schema, hashes, requirement coverage, evidence availability classification, and fail-closed acceptance logic.",
+      "desired_outcomes": [
+        "All published artifacts and bindings are reproducible from GitHub",
+        "Requirement/evidence matrix is complete, deterministic and internally consistent",
+        "Unavailable real-authority evidence remains unavailable and blocks acceptance"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact published commit/path/blob/mode/bytes and 3/3 manifest payloads",
+        "Parse the matrix twice and independently check 23 requirement IDs, evidence states and fail-closed criteria",
+        "Report all contradictions, omissions and deterministic digests",
+        "No deployment, provisioning, credentials, permissions, source, PR, main or physical writes"
+      ],
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-1/safety_ethics_governance::synthesizer"
+      ],
+      "ownership": "Read-only exact-artifact replay and distinct Cycle70 artifacts only; no source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "status": "queued",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "queued_at": "2026-09-13T07:18:00.000Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "cycle_id": "20260913T070402Z",
+        "queued_at": "2026-09-13T07:18:00.000Z",
+        "repository": "dev091/Project-Om",
+        "pull_request": 29,
+        "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+        "readiness_contract_blob": "92e878c62c554346bbf3cd1a902b9e46f814591e",
+        "readiness_matrix_blob": "065288962c3d4b76309afc2026a91bdfc7de4da3",
+        "readiness_result_blob": "d1e11f5772146b331c9773a0f5e3b3b3bc9d5fcc",
+        "readiness_manifest_blob": "a514c1ccc0b965b16c33a6fd2c64ca1dc5b44d4c"
+      }
     }
   ],
-  "updated_at": "2026-09-13T07:07:00.354Z"
+  "updated_at": "2026-09-13T07:18:00.000Z"
 }
