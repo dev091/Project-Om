@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 175,
-    "failed": 61,
+    "failed": 63,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T210442Z",
-  "manifest_revision": 178,
+  "manifest_revision": 179,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15271,10 +15271,10 @@
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T20:22:00Z",
       "started_at": "2026-09-13T21:04:42Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T21:20:00Z",
       "run_id": "20260913T210442Z-v10-safety",
       "execution_reference": "/root/cycle86_v10_safety",
       "question": "Independently challenge exact published RPV-009 v10 completion target without inheriting implementation conclusions.",
@@ -15294,18 +15294,23 @@
         "Any unsafe accept, false reject, unverifiable row or contradictory Safety promotion rejects",
         "Operational/external/deployment/provisioning 0; Metrology only after valid Safety pass"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "Specialist returned REJECT: exact identities 17/17, payloads 16/16, replay 120/120 x2, fresh 8/13 with 4 unsafe accepts, 1 portability failure, 0 false rejects and 5 blockers. Rejection findings preserved, but review artifact set failed publication integrity because lead verification regenerated fresh_checks after manifest finalization.",
+      "output_sha256": "d0ab8760f29165d44f109a594583a918a2c83c269ef887579fdb5a6ec989b539",
+      "error": "Publication integrity failure: fresh_checks published bytes do not match specialist manifest; substantive REJECT findings remain non-overridable evidence.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T200520Z",
         "target_commit": "54aebd52e38964554e1d9b809316f5e66f17262d",
         "target_state_blob": "72525a67f4de1b51b184645fcef51ec4d9bc2e7b",
-        "artifact_prefix": "research/operations/cycles/20260913T200520Z-cycle85-artifacts/rpv009_v10",
-        "manifest_blob": "e908738e90e69db3b08c9348c26fa78c66b97cd7",
+        "artifact_prefix": "research/operations/cycles/20260913T210442Z-cycle86-artifacts/rpv009_v10_safety",
+        "manifest_blob": "23738e2b2b00a33426df9880378f69037ffe451f",
         "result_blob": "b3942817c5be8f39e4f71bdfe85ae56c76caaa32",
-        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "publication_commit": "77ac3db6a186291e9879b73520a23f7075e24b02",
+        "integrity_artifact_commit": "84a5a4c80d1ea595dfe99dbb482bab0f45304b95",
+        "published_git_blob": "f23c2b8d3b830125367e2194d76b9bcc6519aeec",
+        "accepted_disposition": false,
+        "reported_blockers": 5
       }
     },
     {
@@ -15314,10 +15319,10 @@
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T20:22:00Z",
       "started_at": "2026-09-13T21:04:42Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T21:20:00Z",
       "run_id": "20260913T210442Z-source-v6-safety",
       "execution_reference": "/root/cycle86_sourcev6_safety",
       "question": "Retry exact-head source-body v6 independent Safety review in a new cycle after two preserved Cycle85 platform-filtered runs.",
@@ -15337,23 +15342,28 @@
         "Any invalid accept, valid reject or source-body verification claim rejects",
         "Bodies 0/4 unavailable-unverified; external/operational/deployment 0; no Metrology before pass"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "Specialist returned PASS_BOUNDED: exact paths 13/13, payloads 12/12, replay 123/123 x2, descriptor identities 48/48, fresh 32/32, parser 7/7, I/O 4/4. Acceptance withheld because lead verification regenerated fresh-checks after manifest finalization, producing a published hash/blob mismatch.",
+      "output_sha256": "0a063dea4e76f7820710e701a68022168ed55b25509b5b0e333c118be4724050",
+      "error": "Publication integrity failure: fresh-checks published bytes do not match specialist manifest.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T200520Z",
         "target_commit": "9eea2b057d906c710465829d46dd1bfd2ee99514",
         "target_state_blob": "5088bc7e1245a7d1ec953f7931ba9dd126d4fc7a",
-        "artifact_prefix": "research/operations/cycles/20260913T185706Z-cycle84-artifacts/source_body_v6",
-        "manifest_blob": "d0082811b799decdc37c0bf645635f8f57aa45b8",
+        "artifact_prefix": "research/operations/cycles/20260913T210442Z-cycle86-artifacts/source_body_v6_safety",
+        "manifest_blob": "1b021642150974d706ef285778e53086160e2315",
         "prior_failed_runs": [
           "20260913T200520Z-source-v6-safety",
           "20260913T201300Z-source-v6-safety-recovery"
         ],
-        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED"
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "publication_commit": "3ce8fa92e76f300d3d586409bdacf73eb1c83112",
+        "integrity_artifact_commit": "84a5a4c80d1ea595dfe99dbb482bab0f45304b95",
+        "manifest_expected_git_blob": "3f9e9ba7826f20c99f39c3701708f8677a0a3a3a",
+        "published_git_blob": "3c26a1c25f7ff8be27662bf959173c767919ef34",
+        "accepted_disposition": false
       }
     }
   ],
-  "updated_at": "2026-09-13T21:04:42Z"
+  "updated_at": "2026-09-13T21:20:00Z"
 }
