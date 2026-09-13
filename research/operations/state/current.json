@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T040426Z",
-  "manifest_revision": 103,
+  "manifest_revision": 104,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11518,16 +11518,16 @@
       "dependencies": [
         "phase1-brahma-water-process-boundary-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T04:50:11.940Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T044428Z-pr29-safety-review",
       "execution_reference": "/root/c68_pr29_safety_review",
       "started_at": "2026-09-13T04:50:11.940Z",
-      "finished_at": null,
-      "output": null,
+      "finished_at": "2026-09-13T04:57:11.183Z",
+      "output": "Independent Safety runtime failed at the platform policy filter before executing any tests or returning findings/disposition. Zero tests, zero findings; PR29 acceptance remains unresolved.",
       "output_sha256": null,
-      "error": null,
+      "error": "Platform policy filter blocked the task before review execution.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T040426Z",
@@ -11540,9 +11540,58 @@
         "implementation_result_blob": "b16dfc583551de33fff56f95d68e9f269b4edd5b",
         "implementation_manifest_blob": "2fdd380f60de11917eff6f750bb3be090111fa28",
         "artifact_prefix": "research/operations/cycles/20260913T040426Z-cycle68-artifacts/pr29_safety_review",
-        "started_at": "2026-09-13T04:50:11.940Z"
+        "started_at": "2026-09-13T04:50:11.940Z",
+        "result_blob": "039e0c0bef8f85f21dab3cd741cdcd2534e2a490",
+        "runtime_error_blob": "51584f2e915d8ce6c19b5109a8480451163c6fc8",
+        "decision": "RUNTIME_FAILED_PLATFORM_FILTER_NO_REVIEW",
+        "tests_run": 0,
+        "findings": 0,
+        "finished_at": "2026-09-13T04:57:11.183Z"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-process-boundary-1-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Recover the platform-filtered independent exact-head Safety challenge of draft PR29 without changing the frozen target.",
+      "desired_outcomes": [
+        "Independent exact-head disposition on PR29",
+        "Fresh process-boundary attacks plus retained trust regression replay",
+        "No Safety acceptance inferred from implementation tests"
+      ],
+      "acceptance_criteria": [
+        "Reauthenticate PR29 exact head/tree/parent/path/blob/mode/bytes and published Cycle68 evidence.",
+        "Independently replay fork/process-boundary, fail-closed authority and retained package/source attacks.",
+        "Run bounded focused/affected/full/startup/water suites and return sealed evidence.",
+        "PASS only with zero unsafe accepts and zero false rejects; otherwise preserve rejection."
+      ],
+      "ownership": "Future read-only exact-head review and distinct artifacts only; no source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-process-boundary-1/ai_for_science::computational_scientist"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-13T04:57:11.183Z",
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T040426Z",
+        "pull_request": 29,
+        "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+        "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+        "failed_runtime_id": "20260913T044428Z-pr29-safety-review",
+        "failed_result_blob": "039e0c0bef8f85f21dab3cd741cdcd2534e2a490",
+        "queued_at": "2026-09-13T04:57:11.183Z"
       }
     }
   ],
-  "updated_at": "2026-09-13T04:50:11.940Z"
+  "updated_at": "2026-09-13T04:57:11.183Z"
 }
