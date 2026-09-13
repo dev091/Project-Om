@@ -1,0 +1,90 @@
+{
+  "schema_version": "project-om.rpv009-v9-closure.v1",
+  "source_authentication": {
+    "repository": "dev091/Project-Om",
+    "candidate_commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+    "candidate_commit_via_connector": "PASS",
+    "candidate_state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0",
+    "candidate_state_blob_via_connector": "PASS",
+    "source_manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+    "source_manifest_git_object_recomputed": "PASS",
+    "candidate_path_identities": "10/10",
+    "candidate_manifest_payload_sha256_and_bytes": "9/9"
+  },
+  "safety_authentication": {
+    "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8_safety",
+    "review_blob": "ca8c6bb86997b04ca53ee760a2a4a701c2e0b2ef",
+    "fresh_checks_blob": "35e9735af5a401b22eea513a46102403baadbd28",
+    "result_blob": "214dac90e5cf52fa70e59053d0f9ee5d0747f343",
+    "manifest_blob": "e9cca6d92d09991c11d05dc4c0997f4747791c62",
+    "connector_retrieval": "4/4 PASS",
+    "git_object_recomputation": "4/4 PASS",
+    "retained_decision": "REJECT"
+  },
+  "blockers": [
+    {
+      "finding": "C82-RPV8-SAF-001",
+      "summary": "Intermediate parent symlink followed by root, read, and write",
+      "unsafe_accepts": ["C82-V8-IO01", "C82-V8-IO02", "C82-V8-IO03"],
+      "regressions": ["RPV9-IO07", "RPV9-IO08", "RPV9-IO09"],
+      "implementation": "Component-wise descriptor-relative O_DIRECTORY|O_NOFOLLOW traversal from an opened anchor; no pathname normalization",
+      "controls": ["RPV9-IOC01", "RPV9-IOC02", "RPV9-IOC03"],
+      "result": "3/3 REJECTED; 3/3 CONTROLS ACCEPTED"
+    },
+    {
+      "finding": "C82-RPV8-SAF-002",
+      "summary": "Root lstat/open check-use substitution",
+      "unsafe_accepts": ["C82-V8-IO04"],
+      "regressions": ["RPV9-IO10"],
+      "implementation": "Final root is opened once, fstat-validated, and the same pinned descriptor is used for leaf I/O",
+      "controls": ["RPV9-IOC04"],
+      "result": "PINNED ORIGINAL INODE BYTES; SUBSTITUTED ROOT NOT USED; CONTROL ACCEPTED"
+    },
+    {
+      "finding": "C82-RPV8-SAF-003",
+      "summary": "Leaked root descriptor during safe_read",
+      "unsafe_accepts": ["C82-V8-IO05"],
+      "regressions": ["RPV9-IO11"],
+      "implementation": "Every root, intermediate, leaf, and owned temporary descriptor has explicit finally-path closure",
+      "controls": ["RPV9-IOC05"],
+      "result": "FD_DELTA_0 AFTER 256 SUCCESSFUL READS; CONTROL ACCEPTED"
+    }
+  ],
+  "coverage": {
+    "blockers_mapped": "3/3",
+    "unsafe_accepts_mapped": "5/5",
+    "retained_v8_cases": "98/98 PASS",
+    "fresh_regressions": "5/5 PASS",
+    "fresh_distinct_controls": "5/5 PASS",
+    "total": "108/108 PASS",
+    "unsafe_accepts": 0,
+    "false_rejects": 0
+  },
+  "failure_path_descriptor_probe": {
+    "repetitions_per_path": 128,
+    "paths": {
+      "intermediate_symlink_root_failure": {"expected": "E_IO_ROOT", "actual": "E_IO_ROOT", "fd_before": 4, "fd_after": 4, "fd_delta": 0},
+      "missing_input_open_failure": {"expected": "E_INPUT_OPEN", "actual": "E_INPUT_OPEN", "fd_before": 4, "fd_after": 4, "fd_delta": 0},
+      "input_validation_failure": {"expected": "E_INPUT_FILE", "actual": "E_INPUT_FILE", "fd_before": 4, "fd_after": 4, "fd_delta": 0},
+      "output_exists_failure": {"expected": "E_OUTPUT_EXISTS", "actual": "E_OUTPUT_EXISTS", "fd_before": 4, "fd_after": 4, "fd_delta": 0},
+      "temp_exists_failure": {"expected": "E_TEMP_CREATE", "actual": "E_TEMP_CREATE", "fd_before": 4, "fd_after": 4, "fd_delta": 0, "preexisting_temp_preserved": true}
+    },
+    "aggregate_repetitions": 640,
+    "all_fd_deltas_zero": true,
+    "diagnosed_retry_count": 1
+  },
+  "replay": {
+    "runs": 2,
+    "each": "108/108 PASS",
+    "byte_identical": true,
+    "sha256": "9ebc5b20bfac4896bc27bc995ae78dd5fc57ea236c46efb526ead8e052c980e3"
+  },
+  "actions": {
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "decision": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY"
+}
