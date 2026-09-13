@@ -1,0 +1,83 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "task_id": "phase1-brahma-water-issuance-binding-1-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "20260913T040426Z-pr28-safety-recovery",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "execution_reference": "/root/c68_pr28_safety_recovery",
+  "started_at": "2026-09-13T04:04:26Z",
+  "completed_at": "2026-09-13T04:17:11Z",
+  "status": "completed",
+  "decision": "REJECT_CONTROLLER_PROCESS_BOUNDARY_NOT_BOUND",
+  "repository": "dev091/Project-Om",
+  "pull_request": 28,
+  "head": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+  "tree": "481c2dff74f42bda8e4f5a45eff5e9aa46ba8f29",
+  "parent": "d162807fc41e0f03d93275cf3555411589b9134e",
+  "remote_identity": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "commits": 1,
+    "changed_paths": 6,
+    "path_blob_mode_byte_bindings_verified": 6,
+    "workflow_runs": 0
+  },
+  "prior_evidence_verification": {
+    "manifests": 2,
+    "manifests_verified": 2,
+    "artifacts": 19,
+    "artifacts_verified": 19,
+    "result_blobs_verified": 2
+  },
+  "independent_conformance": {
+    "invalid_cases": 32,
+    "rejected": 30,
+    "unsafe_accepts": 2,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3,
+    "false_rejects": 0,
+    "retained_invalid_cases": 19,
+    "retained_invalid_rejected": 19,
+    "additional_invalid_cases": 13,
+    "additional_invalid_rejected": 11,
+    "finding": "A POSIX fork child inherited the parent process weak registries and accepted both the parent-issued observation receipt and authenticated package despite having a distinct PID."
+  },
+  "tests": {
+    "focused": {"passed": 15, "total": 15, "exit": 0},
+    "affected": {"passed": 32, "total": 32, "exit": 0},
+    "full_dependency_complete": {"passed": 252, "total": 252, "exit": 0},
+    "startup": {"passed": 3, "total": 3, "exit": 0},
+    "safe_water": {"passed": 17, "total": 17, "exit": 0},
+    "water_reference": {"passed": 13, "total": 13, "exit": 0},
+    "water_byte_replay": {
+      "runs": 2,
+      "bytes_each": 7424,
+      "byte_identical": true,
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  },
+  "contradictions": [
+    "Repository tests pass, but they do not cover fork-inherited issuance registries.",
+    "The verifier error language says a receipt must be issued by this controller process, while a different child PID can validate a parent-issued receipt after fork."
+  ],
+  "uncertainty": [
+    "No deployed external monotonic service was available for a production positive-path replay.",
+    "The accepted positive control used only an in-process atomic test double.",
+    "Direct same-process mutation privilege remains part of the trusted computing boundary and was not treated as an independent invalid case."
+  ],
+  "source_body_limit": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+  "external_service_instantiated": false,
+  "evidence_grade": "DEMONSTRATED_SOFTWARE_CONFORMANCE_FAILURE_ON_EXACT_TREE",
+  "falsification_conditions": [
+    "Bind each issued receipt to a verifier-owned process epoch and current PID or clear inherited registries in an after-fork child hook.",
+    "Repeat the 32 invalid and 3 valid cases on a new immutable exact head with zero unsafe accepts and zero false rejects.",
+    "Obtain an independent exact-head replay after remediation before Metrology."
+  ],
+  "limitations": [
+    "No CI success is claimed because the exact head has zero workflow runs.",
+    "No deployment or production authentication is claimed.",
+    "No scientific or physical capability, Vishnu, Mahesh, freeze or Phase 1 acceptance is claimed."
+  ],
+  "next": "Queue a bounded direct-child remediation that binds or invalidates issuance registries across fork, then require a new exact-head Safety replay before Metrology."
+}

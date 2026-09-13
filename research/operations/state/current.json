@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T040426Z",
-  "manifest_revision": 101,
+  "manifest_revision": 102,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11391,16 +11391,16 @@
       "dependencies": [
         "phase1-brahma-water-issuance-binding-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T03:42:15Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T040426Z-pr28-safety-recovery",
       "execution_reference": "/root/c68_pr28_safety_recovery",
       "started_at": "2026-09-13T04:06:26.114Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T04:17:11Z",
+      "output": "Exact PR28 independent Safety REJECT. Identity and six path/blob/mode/byte bindings verified; prior manifests 2/2 and artifacts 19/19 verified. Retained 19/19 invalid rejected; expanded 30/32 invalid rejected with 2 unsafe accepts; controls 3/3 accepted, zero false rejects. Fork child inherited parent WeakKeyDictionary issuance registries and accepted both parent-issued observation and package. Focused 15/15, affected 32/32, full 252/252, startup 3/3, safe-water 17/17, reference 13/13 PASS; water byte-identical.",
+      "output_sha256": "3bda159fb7a5c0c44c816b6dcee58579674413a23b4963db67a6ac68602178d4",
+      "error": "Acceptance failure: controller process boundary was not bound; POSIX fork child produced 2 unsafe accepts.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T040426Z",
@@ -11415,9 +11415,75 @@
         "source_operations_parent": "2f4b3535e53d2469c5b1bae5facdb03afc885daf",
         "source_state_blob": "54fba7041dcaa3ef6cfbd1dbc01440214f505be1",
         "artifact_prefix": "research/operations/cycles/20260913T040426Z-cycle68-artifacts/pr28_safety_recovery",
-        "started_at": "2026-09-13T04:06:26.114Z"
+        "result_blob": "b218fbeaa67db7027c2e7cd2cd8eecb0d18a6da3",
+        "result_sha256": "d725fd59dcba2eaa60697d101a763a387069e684c1af5d1171725849e6ebc078",
+        "artifact_manifest_blob": "87da18ad329afa7c5fef18a952f5d4f4a75e01e0",
+        "artifact_manifest_sha256": "e1c4112f7ec8927d3f07e47d53de950fe21dfc1d06729392ae3dfd32988bee70",
+        "terminal_blob": "051083b5ee29723cf68370f33ca6f41363d50c01",
+        "terminal_sha256": "3bda159fb7a5c0c44c816b6dcee58579674413a23b4963db67a6ac68602178d4",
+        "decision": "REJECT_CONTROLLER_PROCESS_BOUNDARY_NOT_BOUND",
+        "tests": {
+          "retained": "19/19 invalid rejected",
+          "expanded": "30/32 invalid rejected; 2 unsafe accepts; controls 3/3; 0 false rejects",
+          "focused": "15/15",
+          "affected": "32/32",
+          "full": "252/252",
+          "startup": "3/3",
+          "safe_water": "17/17",
+          "reference": "13/13",
+          "water": "2x7424 byte-identical"
+        },
+        "finished_at": "2026-09-13T04:17:11Z"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-process-boundary-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Implement a separate direct-child PR28 recovery binding issuance to the creating process boundary/epoch so forked children cannot validate inherited parent registries.",
+      "desired_outcomes": [
+        "Parent-issued observation and package reject in child process",
+        "Same-process valid issuance remains accepted",
+        "All Cycle68 Safety invalid cases reject without false rejects"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR28 and Cycle68 Safety evidence.",
+        "Reproduce two fork-child unsafe accepts before fixing.",
+        "Bind issuance to process identity/epoch and clear inherited registries after fork or equivalent; no public reset bypass.",
+        "Retain prior issuance binding, fixed state and missing external authority fail-closed.",
+        "Reject all 32 invalid cases and run exact focused/affected/full/startup/water suites.",
+        "Publish only a new one-commit direct-child draft PR; no merge/deployment/capability claim."
+      ],
+      "ownership": "New direct-child remediation branch/draft PR/tests and distinct Cycle68 artifacts only; no PR28/prior/main/operations-state/deployment/external/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-issuance-binding-1-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-13T04:24:24.858Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260913T041711Z-pr28-process-remediation",
+      "execution_reference": "/root/c68_pr28_process_remediation",
+      "started_at": "2026-09-13T04:24:24.858Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T040426Z",
+        "basis_pr": 28,
+        "basis_head": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+        "basis_tree": "481c2dff74f42bda8e4f5a45eff5e9aa46ba8f29",
+        "basis_parent": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "safety_result_blob": "b218fbeaa67db7027c2e7cd2cd8eecb0d18a6da3",
+        "safety_manifest_blob": "87da18ad329afa7c5fef18a952f5d4f4a75e01e0",
+        "source_operations_parent": "f320374953e567382dff3c03ee15b1fc9a9ad8b9",
+        "source_state_blob": "adf66fc109f8411c4b6aa47db85675f908eba84c",
+        "artifact_prefix": "research/operations/cycles/20260913T040426Z-cycle68-artifacts/pr28_process_remediation",
+        "started_at": "2026-09-13T04:24:24.858Z"
       }
     }
   ],
-  "updated_at": "2026-09-13T04:06:26.114Z"
+  "updated_at": "2026-09-13T04:24:24.858Z"
 }
