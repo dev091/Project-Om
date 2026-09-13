@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 174,
-    "failed": 60,
+    "completed": 175,
+    "failed": 61,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T200520Z",
-  "manifest_revision": 175,
+  "manifest_revision": 176,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15106,10 +15106,10 @@
       "role": "computational_scientist",
       "agent_id": "scientific_computing::computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-13T19:19:00Z",
       "started_at": "2026-09-13T20:05:20Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T20:11:24Z",
       "run_id": "20260913T200520Z-rpv009-v10",
       "execution_reference": "/root/cycle85_rpv10",
       "question": "Construct separately versioned RPV-009 v10 closing all six exact-head v9 Safety blockers.",
@@ -15131,8 +15131,8 @@
         "No synthetic Safety pass contradictory to authenticated history",
         "Operational/external/deployment/provisioning 0; run twice byte-identically; independent Safety required"
       ],
-      "output": null,
-      "output_sha256": null,
+      "output": "RPV-009 v10 bounded synthetic candidate: exact source identities 19/19; retained v9 cases 108/108; matrix 120/120 PASS twice byte-identically; Cycle84 blockers/failures 6/6 mapped and locally closed; filesystem stress 768/768; FD delta 0; operational/external/deployment/provisioning actions 0. Candidate only pending independent exact-head Safety.",
+      "output_sha256": "358b0fe14deb1b8845d5d22eaf520ab213bc892144ff122ceceef6e1ad3b65bc",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -15145,7 +15145,27 @@
         "safety_result_blob": "3b1f8b53a14ba463bb53a98d6d9275ecd0c6029e",
         "safety_fresh_checks_blob": "6c075c72774daa3a35392078ab60951c4ed89314",
         "safety_manifest_blob": "cb076348591a3718a7785531ca5949b968e74bd2",
-        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "artifact_prefix": "research/operations/cycles/20260913T200520Z-cycle85-artifacts/rpv009_v10",
+        "artifact_publication_commit": "0cf03d5c05206bc9bccb3d1034a1fb22842862c8",
+        "artifact_manifest_blob": "e908738e90e69db3b08c9348c26fa78c66b97cd7",
+        "artifact_manifest_sha256": "a52a7f48803ffb7a29482d3d31986d07ed85bb88dacb3f650c6c2eefbc145b84",
+        "artifact_result_blob": "b3942817c5be8f39e4f71bdfe85ae56c76caaa32",
+        "artifact_output_summary_blob": "c7ab28d786600e85cf425d51fa0bb0ffa2b6184d",
+        "tests": {
+          "source_identities": "19/19",
+          "retained": "108/108",
+          "matrix": "120/120 x2 byte-identical",
+          "blockers": "6/6",
+          "filesystem_stress": "768/768",
+          "fd_delta": 0,
+          "replay_sha256": "3bd8b55fcdb5d31b24e65553b93c93f8f1cdc6baa2a5dc149416f6a41895fcb8"
+        },
+        "decision": "PASS_BOUNDED_SYNTHETIC_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+        "limitations": [
+          "O_TMPFILE/linkat AT_EMPTY_PATH portability is an explicit Linux assumption",
+          "No external authority or production action executed"
+        ]
       }
     },
     {
@@ -15201,10 +15221,10 @@
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T20:13:00Z",
       "started_at": "2026-09-13T20:13:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T20:17:30Z",
       "run_id": "20260913T201300Z-source-v6-safety-recovery",
       "execution_reference": "/root/cycle85_sourcev6_safety",
       "question": "Narrow exact-head static document/schema and file-integrity Safety recovery after one platform-filtered attempt.",
@@ -15226,7 +15246,7 @@
       ],
       "output": null,
       "output_sha256": null,
-      "error": null,
+      "error": "Single permitted Cycle85 recovery was platform-filtered; 0 tests/findings/artifacts and no review disposition.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T200520Z",
@@ -15236,9 +15256,15 @@
         "manifest_blob": "d0082811b799decdc37c0bf645635f8f57aa45b8",
         "prior_failed_run": "20260913T200520Z-source-v6-safety",
         "retry_index": 1,
-        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED"
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "failure_artifact_path": "research/operations/cycles/20260913T200520Z-cycle85-artifacts/source_v6_safety_recovery_failure/result.md",
+        "failure_artifact_commit": "24f8d62bc0cbb133bf4c946505ab595d3bae8004",
+        "returned_tests": 0,
+        "returned_findings": 0,
+        "returned_artifacts": 0,
+        "retry_exhausted_for_cycle": true
       }
     }
   ],
-  "updated_at": "2026-09-13T20:13:00Z"
+  "updated_at": "2026-09-13T20:19:00Z"
 }
