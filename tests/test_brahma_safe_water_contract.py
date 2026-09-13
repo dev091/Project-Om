@@ -149,7 +149,9 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ROOT, authority_repository_root=self.authority_root
         )
         self.engine = SafeWaterBrahmaEngine(code_revision=self.receipt.code_revision)
-        self.blueprint = self.engine.plan(SafeWaterRequest("REQ:WAT:C53:CONTROL"), self.receipt)
+        self.blueprint = self.engine.plan_unverified(
+            SafeWaterRequest("REQ:WAT:C53:CONTROL"), self.receipt
+        )
 
     def _replace_kind(self, kind, **changes):
         quantities = tuple(replace(q, **changes) if q.kind is kind else q
@@ -518,7 +520,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ).stdout.strip(),
         )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24")
+                         "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
                              ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),
@@ -588,7 +590,9 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         def mutate_receipt():
             object.__setattr__(receipt, "derived_evidence_state", EvidenceState.DEMONSTRATED)
             try:
-                return self.engine.plan(SafeWaterRequest("REQ:WAT:C53:MUTATE"), receipt)
+                return self.engine.plan_unverified(
+                    SafeWaterRequest("REQ:WAT:C53:MUTATE"), receipt
+                )
             finally:
                 object.__setattr__(receipt, "derived_evidence_state", EvidenceState.FRONTIER)
 
@@ -603,7 +607,9 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             return replace(blueprint, decomposition_graph=nodes)
 
         def second_ledger():
-            other = self.engine.plan(SafeWaterRequest("REQ:WAT:C53:OTHER"), receipt)
+            other = self.engine.plan_unverified(
+                SafeWaterRequest("REQ:WAT:C53:OTHER"), receipt
+            )
             return replace(blueprint, pathways=(blueprint.pathways[0], other.pathways[0]))
 
         attacks = (
@@ -619,7 +625,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             mutate_receipt,
             lambda: validate_evidence_package(pna_report=object()),
             lambda: validate_evidence_package(package_bytes=b"arbitrary"),
-            lambda: SafeWaterBrahmaEngine(code_revision="e" * 40).plan(
+            lambda: SafeWaterBrahmaEngine(code_revision="e" * 40).plan_unverified(
                 SafeWaterRequest("REQ:WAT:C53:REVISION"), receipt),
             lambda: ResourceLedger("LEDGER:BAD:SEMANTICS", blueprint.resource_ledger.boundary,
                                    blueprint.resource_ledger.quantities[:3], receipt.receipt_sha256),

@@ -364,7 +364,9 @@ class SafeWaterBrahmaEngine:
             raise ValueError("code_revision must be an exact Git commit SHA")
         self.code_revision = code_revision
 
-    def plan(self, request: SafeWaterRequest, receipt: EvidencePackageReceipt) -> SafeWaterBlueprint:
+    def _plan_evidence(
+        self, request: SafeWaterRequest, receipt: EvidencePackageReceipt
+    ) -> SafeWaterBlueprint:
         request.__post_init__()
         if not isinstance(receipt, EvidencePackageReceipt):
             raise TypeError("safe-water blueprint requires a validator-issued evidence receipt")
@@ -390,6 +392,20 @@ class SafeWaterBrahmaEngine:
              "independent Vishnu and Mahesh receipts"), fingerprint,
         )
 
+    def plan(
+        self, request: SafeWaterRequest, receipt: EvidencePackageReceipt
+    ) -> SafeWaterBlueprint:
+        """Reject the former optional-authentication production bypass."""
+
+        raise ValueError("production safe-water planning requires authenticated evidence")
+
+    def plan_unverified(
+        self, request: SafeWaterRequest, receipt: EvidencePackageReceipt
+    ) -> SafeWaterBlueprint:
+        """Build a digital-only analytical fixture with no remote-auth claim."""
+
+        return self._plan_evidence(request, receipt)
+
     def plan_authenticated(
         self,
         request: SafeWaterRequest,
@@ -398,7 +414,7 @@ class SafeWaterBrahmaEngine:
         """Production evidence path; requires controller-consumed native evidence."""
 
         verify_authenticated_evidence_package(package)
-        return self.plan(request, package.evidence)
+        return self._plan_evidence(request, package.evidence)
 
 
 def _blueprint_fingerprint(request, graph, pathways, ledger, receipt) -> str:
