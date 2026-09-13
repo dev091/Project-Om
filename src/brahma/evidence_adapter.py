@@ -17,7 +17,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1"
+_AUTHORIZED_BASIS_REVISION = "8f2c330c8562014c105982ab501bd9bac5f38e20"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -42,6 +42,7 @@ _EXECUTED_CONTRACT_PATHS = {
 _TRUSTED_CURRENT_PATHS = _EXECUTED_CONTRACT_PATHS | {
     "research/evidence/packages/safe-water-cycle53.v1.json",
     "src/brahma/evidence_package_manifest.v2.json",
+    "src/council/trusted_pr_observation.py",
 }
 _EXPECTED_RECORD_IDENTITIES = {
     "assumption_ids": ["ASM:WAT:EXISTING_FEEDSTOCK:v1"],
@@ -416,7 +417,7 @@ def load_evidence_package(
         raise ValueError("manifest must bind the exact current repository revision")
     parent = _git(root, "rev-parse", f"{head}^").decode().strip()
     if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct remote-binding child of rejected PR #23")
+        raise ValueError("repository HEAD is not a direct authenticated-controller child of rejected PR #24")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
@@ -465,6 +466,11 @@ def load_evidence_package(
     for path, blob in checked_code:
         mode = _git(root, "ls-tree", head, "--", path).decode().split(None, 1)[0]
         trusted_bindings[path] = (mode, blob)
+    controller_path = "src/council/trusted_pr_observation.py"
+    controller_mode, controller_blob, _controller_bytes = _require_regular_repository_file(
+        root, controller_path, head
+    )
+    trusted_bindings[controller_path] = (controller_mode, controller_blob)
 
     package_id = _identifier(package.get("package_id"), "PKG", "package_id")
     if package_id != manifest.get("package_id"):
