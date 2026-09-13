@@ -2,13 +2,13 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 168,
-    "failed": 50,
+    "failed": 51,
     "queued": 13,
     "running": 2
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T153837Z",
-  "manifest_revision": 153,
+  "manifest_revision": 154,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -14047,10 +14047,10 @@
         "Fresh executable attacks and valid distinct controls",
         "No operational claim from synthetic evidence"
       ],
-      "error": null,
+      "error": "This content was flagged for possible cybersecurity risk.",
       "execution_reference": "/root/c80_rpv009_v6_safety",
-      "finished_at": null,
-      "output": null,
+      "finished_at": "2026-09-13T15:46:59Z",
+      "output": "No review evidence produced: platform filter blocked the specialist before execution; tests 0, findings 0, artifacts 0. Exact-head Safety disposition remains unresolved.",
       "output_sha256": null,
       "ownership": "Read-only exact-head RPV-009 v6 Safety review and new disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credential/permission/message/physical writes.",
       "provenance": {
@@ -14059,19 +14059,27 @@
         "cycle_id": "20260913T150548Z",
         "manifest_blob": "e8949b55095ce358617d85a39871b3a56266589b",
         "repository": "dev091/Project-Om",
+        "review_cycle_id": "20260913T153837Z",
+        "start_record_commit": "ec10b8dfa24d00273d035aafae6a80db006c31e7",
+        "started_at": "2026-09-13T15:38:37Z",
         "target_commit": "f5ae765a5edaeeaec10c274b38750e58f86e2453",
         "target_state_blob": "ba6928977becd5f1b0679e3d875200a27324ed8b",
         "target_tree": "749fb3d109fce464885666d9192377e43799a528",
-        "review_cycle_id": "20260913T153837Z",
-        "started_at": "2026-09-13T15:38:37Z",
-        "start_record_commit": "ec10b8dfa24d00273d035aafae6a80db006c31e7"
+        "decision": "FAILED_PLATFORM_FILTER_NO_DISPOSITION",
+        "decision_scope": "NO_TESTS_NO_FINDINGS",
+        "finished_at": "2026-09-13T15:46:59Z",
+        "tests_executed": 0,
+        "findings_returned": 0,
+        "artifacts_returned": 0,
+        "failure_blob": "aa0b7b344d38c58be7b1e1d9cbe60afb1d502f6d",
+        "retry_policy": "ONE_REPHRASED_BENIGN_INTEGRITY_RETRY_ALLOWED"
       },
       "question": "Does exact published RPV-009 v6 close all eight v5 blockers and 17 relational/canonical unsafe paths under fresh independent executable challenge?",
       "queued_at": "2026-09-13T15:33:30Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T153837Z-rpv009-v6-safety",
       "started_at": "2026-09-13T15:38:37Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-6-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -14103,6 +14111,7 @@
       "provenance": {
         "cycle_id": "20260913T150548Z",
         "repository": "dev091/Project-Om",
+        "review_cycle_id": "20260913T153837Z",
         "safety_fresh_checks_blob": "267b39e65beaa86fbbe49adf5bf1f32a7754e916",
         "safety_manifest_blob": "87784a7386d358221bc6dd498b657e28cfdb5193",
         "safety_result_blob": "8ddd79faab57507c745dc039d8683124f01daebc",
@@ -14112,9 +14121,8 @@
         "source_candidate_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
         "source_candidate_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
         "source_candidate_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
-        "review_cycle_id": "20260913T153837Z",
-        "started_at": "2026-09-13T15:38:37Z",
-        "start_record_commit": "ec10b8dfa24d00273d035aafae6a80db006c31e7"
+        "start_record_commit": "ec10b8dfa24d00273d035aafae6a80db006c31e7",
+        "started_at": "2026-09-13T15:38:37Z"
       },
       "question": "Construct source-body v4 recovery closing all ten v3 Safety blockers while keeping every body unavailable-unverified absent authentic external evidence.",
       "queued_at": "2026-09-13T15:33:30Z",
@@ -14124,7 +14132,53 @@
       "status": "running",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-4/epistemology_frontier::literature_reviewer",
       "team_id": "epistemology_frontier"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "status": "running",
+      "queued_at": "2026-09-13T15:46:59Z",
+      "started_at": "2026-09-13T15:46:59Z",
+      "finished_at": null,
+      "run_id": "20260913T154659Z-rpv009-v6-safety-recovery",
+      "execution_reference": "/root/c80_rpv009_v6_safety",
+      "question": "Perform a bounded exact-head data-integrity and deterministic-validation review of RPV-009 v6, using benign synthetic fixtures only.",
+      "ownership": "Read-only exact-head deterministic data validation; new disjoint local review artifacts only; no source/PR/main/operations/deployment/credentials/permissions/messages/external services/physical actions.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-6-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "Independent bounded disposition on deterministic validation integrity",
+        "Fresh benign malformed-data and relational consistency cases",
+        "No operational claim"
+      ],
+      "acceptance_criteria": [
+        "Authenticate frozen commit/tree/state and all nine artifacts",
+        "Replay 61/61 twice byte-identically",
+        "Check closed case universe, canonical serialization, recomputed field relations, reviewer/proof/counter/root consistency and bounded file handling with benign fixtures",
+        "Return exact tests/findings/artifacts or explicit failure",
+        "Operational/external/deployment counts zero; gates unchanged"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T153837Z",
+        "target_commit": "f5ae765a5edaeeaec10c274b38750e58f86e2453",
+        "target_tree": "749fb3d109fce464885666d9192377e43799a528",
+        "target_state_blob": "ba6928977becd5f1b0679e3d875200a27324ed8b",
+        "artifact_prefix": "research/operations/cycles/20260913T150548Z-cycle79-artifacts/rpv009_v6",
+        "manifest_blob": "e8949b55095ce358617d85a39871b3a56266589b",
+        "prior_failure_runtime": "20260913T153837Z-rpv009-v6-safety",
+        "prior_failure_blob": "aa0b7b344d38c58be7b1e1d9cbe60afb1d502f6d",
+        "started_at": "2026-09-13T15:46:59Z",
+        "start_record_commit": "0666afdf0af89283a09e0e99e1604851347348b6"
+      }
     }
   ],
-  "updated_at": "2026-09-13T15:38:37Z"
+  "updated_at": "2026-09-13T15:46:59Z"
 }
