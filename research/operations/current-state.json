@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 179,
-    "failed": 66,
+    "failed": 67,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T230509Z",
-  "manifest_revision": 193,
+  "manifest_revision": 194,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15851,11 +15851,11 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle89_rpv12_safety",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260913T232100Z-rpv009-v12-recovery-1-safety",
       "queued_at": "2026-09-13T23:20:30Z",
       "started_at": "2026-09-13T23:21:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T23:28:33Z",
       "question": "Can exact published RPV-009 v12 recovery-1 still unsafe-accept or ambiguously handle authority identities, filesystem objects, typed capability failures, error cleanup, portability, or contradictory evidence?",
       "ownership": "Read-only exact candidate target and disjoint local Safety artifacts only; no candidate/source/PR/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
       "dependencies": [
@@ -15874,9 +15874,9 @@
         "Fresh adversarial identity, filesystem, cleanup and evidence-relation checks",
         "Zero unsafe accepts and zero false rejects"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "FAILED_NO_ACCEPTED_DISPOSITION: platform-filtered before any immutable review package was returned. 0 tests, 0 findings; not a pass or rejection. Failure preserved and one narrow same-target recovery permitted.",
+      "output_sha256": "6a104721566bb09c12c6e716d5037f727c4240c4b912816901954d5df4ee6212",
+      "error": "Platform content filter interrupted the specialist before any immutable tests or findings were returned; 0 accepted tests/findings and no disposition.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T230509Z",
@@ -15890,9 +15890,16 @@
         "target_files": "98/98",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "accepted_disposition": false,
-        "start_record_commit": "2a286babd6cc10bcab27a4de2db246be82412a39"
+        "start_record_commit": "2a286babd6cc10bcab27a4de2db246be82412a39",
+        "returned_tests": 0,
+        "returned_findings": 0,
+        "failure_artifact_prefix": "research/operations/cycles/20260913T230509Z-cycle89-artifacts/rpv009_v12_safety_failure",
+        "failure_publication_commit": "a1cd41fd991aed8d156555e0d83de22872ba98d1",
+        "failure_json_blob": "6784023c5e09f3bdc4eb21a44c71194c1ff1b91d",
+        "failure_result_blob": "2261b086af86fc959788d5e1b72c65ed65859d79",
+        "retry_allowed": 1
       }
     }
   ],
-  "updated_at": "2026-09-13T23:21:00Z"
+  "updated_at": "2026-09-13T23:29:00Z"
 }
