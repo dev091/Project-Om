@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T075509Z",
-  "manifest_revision": 118,
+  "manifest_revision": 119,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12136,38 +12136,38 @@
       "provenance": {
         "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2",
         "branch": "om-research-operations",
+        "closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
+        "contract_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899",
+        "controlling_safety": "REJECT",
+        "counts": {
+          "blocker_linked_requirements": 23,
+          "blockers_mapped": "11/11",
+          "manifest_payloads": "4/4",
+          "source_gap_requirements": 15,
+          "strict_json": "3/3",
+          "unavailable_source_bodies": 4,
+          "unique_ids": 28,
+          "v2_requirements": 28
+        },
         "cycle_id": "20260913T075509Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "CANDIDATE_DOCUMENT_CONSTRUCTION_ONLY_NOT_ACCEPTANCE",
+        "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "finished_at": "2026-09-13T08:31:58.449Z",
         "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "manifest_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
+        "manifest_sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
+        "matrix_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
+        "positive_path": "TEST_DOUBLE_ONLY",
         "pull_request": 29,
         "queued_at": "2026-09-13T07:36:00.000Z",
         "readiness_commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
         "repository": "dev091/Project-Om",
+        "result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
         "review_start_commit": "38ab563f71cc599cdb5ea73b296fed02c7e93018",
         "source_commit": "2043d927acf7336c55fde216bbf90727cd5a0208",
         "source_state_blob": "6f40de0b30e8632dfa76c0b99e4cf3fa4edc0c82",
-        "source_tree": "41d53647786ef3ab94e17fcde67fa5032d7bde52",
-        "finished_at": "2026-09-13T08:31:58.449Z",
-        "decision": "PASS_BOUNDED",
-        "decision_scope": "CANDIDATE_DOCUMENT_CONSTRUCTION_ONLY_NOT_ACCEPTANCE",
-        "counts": {
-          "v2_requirements": 28,
-          "unique_ids": 28,
-          "blockers_mapped": "11/11",
-          "blocker_linked_requirements": 23,
-          "source_gap_requirements": 15,
-          "unavailable_source_bodies": 4,
-          "strict_json": "3/3",
-          "manifest_payloads": "4/4"
-        },
-        "contract_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899",
-        "matrix_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
-        "closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
-        "result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
-        "manifest_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
-        "manifest_sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
-        "controlling_safety": "REJECT",
-        "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
-        "positive_path": "TEST_DOUBLE_ONLY"
+        "source_tree": "41d53647786ef3ab94e17fcde67fa5032d7bde52"
       },
       "question": "Revise the deployment-free readiness contract to close all authenticated Cycle70 Safety blockers without using governance waiver as a protocol substitute.",
       "queued_at": "2026-09-13T07:36:00.000Z",
@@ -12177,7 +12177,111 @@
       "status": "completed",
       "task_id": "phase1-brahma-water-external-authority-readiness-2/safety_ethics_governance::synthesizer",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate exact published commit, paths, modes, bytes, all five blobs, and 4/4 manifest payloads",
+        "Independently challenge all 28 EAV2 requirements, all 11 blocker closures, retained limits, and positive controls with fresh cases",
+        "Return PASS_BOUNDED only with zero unsafe accepts, zero false accepts of missing evidence, zero material omissions, and no waiver substitute",
+        "No deployment, provisioning, credentials, permissions, source, PR, main, operations, external-message, or physical writes"
+      ],
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2/safety_ethics_governance::synthesizer"
+      ],
+      "desired_outcomes": [
+        "Every Cycle70 blocker is actually closed by non-waivable protocol predicates",
+        "Missing real-authority or source evidence remains fail-closed",
+        "Fresh contradictions produce explicit rejection without changing the frozen target"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head readiness-v2 Safety review and distinct future-cycle artifacts only; no target/source/PR/main/deployment/external/credential/permission/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T075509Z",
+        "repository": "dev091/Project-Om",
+        "branch": "om-research-operations",
+        "source_operations_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+        "source_operations_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+        "source_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
+        "readiness_contract_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899",
+        "readiness_matrix_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
+        "readiness_closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
+        "readiness_result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
+        "readiness_manifest_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
+        "requirements": 28,
+        "confirmed_cycle70_blockers": 11,
+        "controlling_prior_safety": "REJECT",
+        "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "positive_path": "TEST_DOUBLE_ONLY",
+        "queued_at": "2026-09-13T08:33:39.383Z",
+        "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2"
+      },
+      "question": "Independently attack exact readiness-v2 for hidden trust, identity ambiguity, nonce/session/transaction confusion, rollback/replay/revocation failures, recovery/quorum bypass, governance waiver substitution, and false-positive production evidence.",
+      "queued_at": "2026-09-13T08:33:39.383Z",
+      "role": "skeptic_red_team",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-readiness-2-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Authenticate exact published commit, paths, modes, bytes, all five blobs, and 4/4 manifest payloads",
+        "Parse independently at least twice and verify 28/28 stable IDs, 11/11 blocker mappings, evidence states, tests, failure behavior, and falsification conditions",
+        "Report deterministic digests, contradictions, omissions, coverage, and real-authority gate count without borrowing Safety conclusions",
+        "No deployment, provisioning, credentials, permissions, source, PR, main, operations, external-message, or physical writes"
+      ],
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2/safety_ethics_governance::synthesizer"
+      ],
+      "desired_outcomes": [
+        "Exact readiness-v2 publication and manifest are reproducible",
+        "Requirement/blocker/source-gap coverage is internally consistent",
+        "Unavailable operational evidence remains unavailable and blocks acceptance"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head readiness-v2 Metrology review and distinct future-cycle artifacts only; no target/source/PR/main/deployment/external/credential/permission/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T075509Z",
+        "repository": "dev091/Project-Om",
+        "branch": "om-research-operations",
+        "source_operations_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+        "source_operations_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+        "source_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
+        "readiness_contract_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899",
+        "readiness_matrix_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
+        "readiness_closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
+        "readiness_result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
+        "readiness_manifest_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
+        "requirements": 28,
+        "confirmed_cycle70_blockers": 11,
+        "controlling_prior_safety": "REJECT",
+        "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "positive_path": "TEST_DOUBLE_ONLY",
+        "queued_at": "2026-09-13T08:33:39.383Z",
+        "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2"
+      },
+      "question": "Independently reproduce exact readiness-v2 schema, hashes, requirement and blocker coverage, evidence-state classifications, fail-closed acceptance logic, and deterministic canonicalization.",
+      "queued_at": "2026-09-13T08:33:39.383Z",
+      "role": "reproducibility_reviewer",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-readiness-2-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification"
     }
   ],
-  "updated_at": "2026-09-13T08:31:58.449Z"
+  "updated_at": "2026-09-13T08:33:39.383Z"
 }
