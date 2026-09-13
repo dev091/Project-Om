@@ -1,0 +1,25 @@
+{
+  "schema_version": "project-om.rpv009-v4-safety-closure-map.v1",
+  "source": {
+    "operations_commit": "2bf2fbdce10acf31e9797b9408b884b97826ea4c",
+    "safety_review_blob": "4116e7fdaf841b54761f8f8bee45d8929720370e",
+    "fresh_attacks_blob": "24d0743b4a0452a4c6d9534c2474c6a294326d83",
+    "result_blob": "bdd4b7804b43df5339a256c3d6f5a2f650659bdf",
+    "manifest_blob": "53b9d900c41a8f216da8b2e1bdef34452f13fd05"
+  },
+  "blockers": [
+    {"id":"C77-RPV4-001","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["closed canonical matrix bytes","fixed source/provenance/limits/cases/expectations","duplicate ID rejection"],"tests":["RPV5-A013","RPV5-A014","RPV5-A015","RPV5-A016","RPV5-A017","RPV5-A018","RPV5-A019","RPV5-A020"]},
+    {"id":"C77-RPV4-002","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["exact record set and kinds","closed record and payload fields","canonical UTF-8 NFC bytes"],"tests":["RPV5-A001","RPV5-A002","RPV5-A003","RPV5-A004","RPV5-A005","RPV5-A012"]},
+    {"id":"C77-RPV4-003","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["two pinned witness signatures","digest-shaped chained replay roots","six resolving proof records"],"tests":["RPV5-A006","RPV5-A007","RPV5-A022"]},
+    {"id":"C77-RPV4-004","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["closed clock/revocation/policy evidence","target and supersession binding"],"tests":["RPV5-A008"]},
+    {"id":"C77-RPV4-005","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["pinned signer and key IDs","resolved start/result hashes","strict review publication order"],"tests":["RPV5-A009","RPV5-A010","RPV5-A011"]},
+    {"id":"C77-RPV4-006","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["12 distinct complete controls","12 unique canonical packet hashes"],"tests":["RPV5-A021","RPV5-C001","RPV5-C002","RPV5-C003","RPV5-C004","RPV5-C005","RPV5-C006","RPV5-C007","RPV5-C008","RPV5-C009","RPV5-C010","RPV5-C011","RPV5-C012"]},
+    {"id":"C77-RPV4-007","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["owned 0700 I/O root","descriptor-relative O_NOFOLLOW reads","pre-read fstat bound","atomic hard-link no-clobber output"],"tests":["RPV5-A023","RPV5-IO02"]},
+    {"id":"C77-RPV4-008","status":"CANDIDATE_REMEDIATED_PENDING_INDEPENDENT_SAFETY","mechanisms":["domain-separated fixture keys","synthetic-only closed mode","production acceptance false","zero external calls"],"tests":["RPV5-C001","RPV5-C012"]}
+  ],
+  "fresh_paths": [
+    {"source_id":"C77-V4-F001","v5_test":"RPV5-A001"},{"source_id":"C77-V4-F002","v5_test":"RPV5-A002"},{"source_id":"C77-V4-F003","v5_test":"RPV5-A003"},{"source_id":"C77-V4-F004","v5_test":"RPV5-A004"},{"source_id":"C77-V4-F005","v5_test":"RPV5-A005"},{"source_id":"C77-V4-F006","v5_test":"RPV5-A006"},{"source_id":"C77-V4-F007","v5_test":"RPV5-A007"},{"source_id":"C77-V4-F008","v5_test":"RPV5-A008"},{"source_id":"C77-V4-F009","v5_test":"RPV5-A009"},{"source_id":"C77-V4-F010","v5_test":"RPV5-A010"},{"source_id":"C77-V4-F011","v5_test":"RPV5-A011"},{"source_id":"C77-V4-F012","v5_test":"RPV5-A012"},{"source_id":"C77-V4-F013","v5_test":"RPV5-A013"},{"source_id":"C77-V4-F014","v5_test":"RPV5-A014"},{"source_id":"C77-V4-F015","v5_test":"RPV5-A015"},{"source_id":"C77-V4-F016","v5_test":"RPV5-A016"},{"source_id":"C77-V4-F017","v5_test":"RPV5-A017"},{"source_id":"C77-V4-F018","v5_test":"RPV5-A018"},{"source_id":"C77-V4-F019","v5_test":"RPV5-A019"},{"source_id":"C77-V4-F020","v5_test":"RPV5-A020"},{"source_id":"C77-V4-F021","v5_test":"RPV5-A021"},{"source_id":"C77-V4-F022","v5_test":"RPV5-A022"},{"source_id":"C77-V4-F023","v5_test":"RPV5-A023"}
+  ],
+  "counts": {"blockers_mapped":8,"fresh_paths_mapped":23,"controls":12,"attacks":23,"parser_negatives":8,"io_negatives":1,"operational_executions":0,"external_authority_calls":0},
+  "retained_gate":"RPV-009=OPEN_BLOCKING_OPERATIONAL"
+}
