@@ -1,0 +1,32 @@
+review_completed_candidate=2026-09-13T05:17:16.229638419Z
+a04dfcd2a47b10b0bd5d232f5a9bb644859fb906
+src/brahma/evidence_adapter.py:601:_PROCESS_EPOCH = object()
+src/brahma/evidence_adapter.py:607:def _clear_inherited_authenticated_packages() -> None:
+src/brahma/evidence_adapter.py:610:    global _PROCESS_EPOCH
+src/brahma/evidence_adapter.py:611:    _PROCESS_EPOCH = object()
+src/brahma/evidence_adapter.py:615:if hasattr(os, "register_at_fork"):
+src/brahma/evidence_adapter.py:616:    os.register_at_fork(after_in_child=_clear_inherited_authenticated_packages)
+src/brahma/evidence_adapter.py:667:        os.getpid(), _PROCESS_EPOCH,
+src/brahma/evidence_adapter.py:685:        os.getpid(), _PROCESS_EPOCH,
+src/council/trusted_pr_observation.py:66:_PROCESS_EPOCH = object()
+src/council/trusted_pr_observation.py:75:def _clear_inherited_issuance() -> None:
+src/council/trusted_pr_observation.py:83:    global _PROCESS_EPOCH
+src/council/trusted_pr_observation.py:84:    _PROCESS_EPOCH = object()
+src/council/trusted_pr_observation.py:89:if hasattr(os, "register_at_fork"):
+src/council/trusted_pr_observation.py:90:    os.register_at_fork(after_in_child=_clear_inherited_issuance)
+src/council/trusted_pr_observation.py:262:        os.getpid(), _PROCESS_EPOCH, ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB
+src/council/trusted_pr_observation.py:270:                os.getpid(), _PROCESS_EPOCH,
+src/council/trusted_pr_observation.py:275:                os.getpid(), _PROCESS_EPOCH,
+src/council/trusted_pr_observation.py:433:        os.getpid(), _PROCESS_EPOCH, current
+src/council/trusted_pr_observation.py:528:                temporary = PRODUCTION_STATE_ROOT / f"{name}.tmp-{os.getpid()}"
+src/council/trusted_pr_observation.py:556:            os.getpid(), _PROCESS_EPOCH, _observation_issuance_digest(receipt)
+tests/fixtures/controller/cycle68-pr28-safety-provenance.json:95:  "source_body_limit": {
+tests/fixtures/controller/cycle68-pr28-safety-provenance.json:97:    "state": "UNAVAILABLE_UNVERIFIED"
+src/council/trusted_pr_observation.py:95:    "schema_version", "source_body_limit", "state", "tree", "workflow_runs",
+src/council/trusted_pr_observation.py:152:        "source_body_limit": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+src/council/trusted_pr_observation.py:167:    if type(value["source_body_limit"]) is not dict or type(
+src/council/trusted_pr_observation.py:168:        value["source_body_limit"].get("count")
+src/council/trusted_pr_observation.py:250:    if payload.get("source_body_limit") != {
+src/council/trusted_pr_observation.py:251:        "count": 4, "state": "UNAVAILABLE_UNVERIFIED"
+tests/test_brahma_remote_binding_controller.py:426:            tpo._expected(fresh=True)["source_body_limit"],
+tests/test_brahma_remote_binding_controller.py:427:            {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},

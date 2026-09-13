@@ -1,0 +1,74 @@
+{
+  "schema_version": "project-om.cycle69-pr29-safety-tests.v1",
+  "runtime_id": "20260913T050446Z-pr29-safety-recovery",
+  "target_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+  "target_tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+  "retained_independent_replay": {
+    "invalid_cases": 32,
+    "rejected": 32,
+    "unsafe_accepts": 0,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3,
+    "false_rejects": 0,
+    "exit": 0
+  },
+  "fresh_process_lifecycle": {
+    "invalid_cases": 17,
+    "rejected": 17,
+    "unsafe_accepts": 0,
+    "valid_controls": 9,
+    "valid_controls_accepted": 9,
+    "false_rejects": 0,
+    "exit": 0,
+    "coverage": [
+      "three repeated fork children",
+      "nested grandchild inheritance",
+      "parent and child issuance separation",
+      "child-local issuance and reuse",
+      "PID and module-local epoch consistency",
+      "explicit child callback epoch rotation and registry clear",
+      "register_at_fork absent with PID-only fallback",
+      "same-PID module restart model",
+      "external authority absent fail-closed"
+    ]
+  },
+  "combined_case_executions": {
+    "invalid_cases": 49,
+    "rejected": 49,
+    "unsafe_accepts": 0,
+    "valid_controls": 12,
+    "valid_controls_accepted": 12,
+    "false_rejects": 0,
+    "note": "Counts are executions across retained and fresh matrices; some trust properties intentionally overlap."
+  },
+  "suites": {
+    "focused": {"passed": 18, "total": 18, "exit": 0, "seconds": 9.781},
+    "affected": {"passed": 35, "total": 35, "exit": 0, "seconds": 33.504},
+    "full_dependency_complete": {"passed": 255, "total": 255, "exit": 0, "seconds": 38.547},
+    "startup": {"passed": 3, "total": 3, "exit": 0, "seconds": 0.014},
+    "safe_water": {"passed": 17, "total": 17, "exit": 0, "seconds": 23.992},
+    "water_reference": {"passed": 13, "total": 13, "exit": 0, "seconds": 0.079}
+  },
+  "water_replay": {
+    "runs": 2,
+    "exits": [0, 0],
+    "bytes_each": 7424,
+    "sha256_each": [
+      "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    ],
+    "byte_identical": true,
+    "checked_reference_identical": true
+  },
+  "preserved_execution_issue": {
+    "first_full_attempt": "253 executed with one import error because default Python lacked fastapi",
+    "first_startup_attempt": "one import error because default Python lacked fastapi",
+    "resolution": "reran full and startup with the already-provisioned project dependency environment; no source change",
+    "artifacts": [
+      "full-attempt1-missing-fastapi.log",
+      "startup-attempt1-missing-fastapi.log"
+    ]
+  },
+  "external_service_instantiated": false,
+  "source_body_limit": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"}
+}
