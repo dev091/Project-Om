@@ -18,7 +18,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "d162807fc41e0f03d93275cf3555411589b9134e"
+_AUTHORIZED_BASIS_REVISION = "88f0617d4c6bed4fe08c279a6e823f4cc19a480c"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -598,9 +598,22 @@ class AuthenticatedEvidencePackage:
         raise AttributeError("AuthenticatedEvidencePackage is immutable")
 
 
+_PROCESS_EPOCH = object()
 _AUTHENTICATED_PACKAGE_ISSUED: weakref.WeakKeyDictionary[
-    AuthenticatedEvidencePackage, tuple[int, int, str]
+    AuthenticatedEvidencePackage, tuple[object, ...]
 ] = weakref.WeakKeyDictionary()
+
+
+def _clear_inherited_authenticated_packages() -> None:
+    """Remove inherited package authority after fork; never create authority."""
+
+    global _PROCESS_EPOCH
+    _PROCESS_EPOCH = object()
+    _AUTHENTICATED_PACKAGE_ISSUED.clear()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_clear_inherited_authenticated_packages)
 
 
 def _authenticated_payload(receipt: AuthenticatedEvidencePackage) -> dict[str, object]:
@@ -651,6 +664,7 @@ def load_authenticated_evidence_package(
         sha256(_canonical(_authenticated_payload(receipt))).hexdigest(),
     )
     _AUTHENTICATED_PACKAGE_ISSUED[receipt] = (
+        os.getpid(), _PROCESS_EPOCH,
         id(receipt.evidence), id(receipt.observation), receipt.receipt_sha256,
     )
     return receipt
@@ -667,7 +681,10 @@ def verify_authenticated_evidence_package(receipt: AuthenticatedEvidencePackage)
         issued = _AUTHENTICATED_PACKAGE_ISSUED.get(receipt)
     except (AttributeError, TypeError, ValueError):
         raise ValueError("authenticated evidence package was not controller-issued") from None
-    if issued != (id(receipt.evidence), id(observation), expected):
+    if issued != (
+        os.getpid(), _PROCESS_EPOCH,
+        id(receipt.evidence), id(observation), expected,
+    ):
         raise ValueError("authenticated evidence package was not controller-issued")
     verify_evidence_receipt(receipt.evidence)
     verify_observation_receipt(observation)

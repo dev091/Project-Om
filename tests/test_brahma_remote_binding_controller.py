@@ -25,7 +25,7 @@ import tests.test_brahma_safe_water_contract as btc
 
 ROOT = Path(__file__).resolve().parents[1]
 ANCHOR_FIXTURE = (
-    ROOT / "tests/fixtures/controller/cycle67-pr27-safety-provenance.json"
+    ROOT / "tests/fixtures/controller/cycle68-pr28-safety-provenance.json"
 )
 
 
@@ -77,13 +77,13 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         tpo.PRODUCTION_STATE_ROOT.mkdir(parents=True, mode=0o700)
         anchor = ANCHOR_FIXTURE.read_bytes()
         if len(anchor) != tpo.ANCHOR_BYTES or sha256(anchor).hexdigest() != tpo.ANCHOR_SHA256:
-            raise RuntimeError("Cycle67 Safety anchor fixture bytes mismatch")
+            raise RuntimeError("Cycle68 Safety anchor fixture bytes mismatch")
         tpo.CONTROLLER_ANCHOR_FILE.write_bytes(anchor)
         tpo.CONTROLLER_ANCHOR_FILE.chmod(0o600)
         cls.service = ExternalMonotonicFixture()
 
         cls._authority_tmp = btc.tempfile.TemporaryDirectory(
-            prefix="project-om-c67-authority-"
+            prefix="project-om-c68-authority-"
         )
         cls.authority_root = Path(cls._authority_tmp.name)
         original = getattr(btc.BrahmaSafeWaterContractTests, "authority_root", None)
@@ -141,13 +141,48 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
                 ROOT, authority_repository_root=self.authority_root
             )
 
+    def fork_verification(self, package: AuthenticatedEvidencePackage) -> dict[str, str]:
+        """Verify inherited objects in a real child without sharing conclusions."""
+
+        read_fd, write_fd = os.pipe()
+        child_pid = os.fork()
+        if child_pid == 0:
+            os.close(read_fd)
+            outcome: dict[str, str] = {}
+            for name, operation in (
+                ("observation", lambda: tpo.verify_observation_receipt(
+                    package.observation
+                )),
+                ("package", lambda: verify_authenticated_evidence_package(package)),
+            ):
+                try:
+                    operation()
+                    outcome[name] = "accepted"
+                except Exception as exc:
+                    outcome[name] = f"rejected:{type(exc).__name__}:{exc}"
+            os.write(write_fd, canonical(outcome))
+            os.close(write_fd)
+            os._exit(0)
+        os.close(write_fd)
+        payload = bytearray()
+        while True:
+            chunk = os.read(read_fd, 65536)
+            if not chunk:
+                break
+            payload.extend(chunk)
+        os.close(read_fd)
+        waited, status = os.waitpid(child_pid, 0)
+        self.assertEqual(waited, child_pid)
+        self.assertEqual(status, 0)
+        return json.loads(payload)
+
     def test_analytical_test_double_native_control(self):
         package = self.load(test_authority=True)
         self.assertEqual(package.observation.authentication_state, tpo.AUTHENTICATED_STATE)
         self.assertEqual(package.observation.head, tpo.HEAD_REVISION)
         blueprint = SafeWaterBrahmaEngine(
             code_revision=self.evidence.code_revision
-        ).plan_authenticated(SafeWaterRequest("REQ:WAT:C67:CONTROL"), package)
+        ).plan_authenticated(SafeWaterRequest("REQ:WAT:C68:CONTROL"), package)
         self.assertEqual(blueprint.vishnu_status, "REJECTED")
         self.assertEqual(blueprint.mahesh_status, "DIGITAL_ONLY")
         self.assertFalse(blueprint.physical_execution)
@@ -204,7 +239,7 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaises((TypeError, ValueError)):
             self.load(test_authority=True)
 
-    def test_pr27_retained_coordinated_journal_and_seal_rollback_rejects(self):
+    def test_pr28_retained_coordinated_journal_and_seal_rollback_rejects(self):
         journal0 = (tpo.PRODUCTION_STATE_ROOT / "journal.json").read_bytes()
         seal0 = (tpo.PRODUCTION_STATE_ROOT / "seal.json").read_bytes()
         self.load(test_authority=True)
@@ -226,8 +261,8 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "did not atomically advance"):
             self.load(test_authority=True)
 
-    def test_pr27_retained_alternate_state_root_and_public_bootstrap_reject(self):
-        other = Path("/tmp/project-om-c67-unprovisioned-state")
+    def test_pr28_retained_alternate_state_root_and_public_bootstrap_reject(self):
+        other = Path("/tmp/project-om-c68-unprovisioned-state")
         with self.assertRaises(TypeError):
             tpo.TrustedPrObservationVerifier(
                 anchor=tpo.load_controller_anchor(), state_root=other
@@ -264,7 +299,7 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires authenticated"):
             SafeWaterBrahmaEngine(
                 code_revision=self.evidence.code_revision
-            ).plan(SafeWaterRequest("REQ:WAT:C67:BYPASS"), self.evidence)
+            ).plan(SafeWaterRequest("REQ:WAT:C68:BYPASS"), self.evidence)
 
     def test_cycle67_all_observation_authority_fields_are_issuance_bound(self):
         package = self.load(test_authority=True)
@@ -309,6 +344,61 @@ class BrahmaRemoteBindingControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not controller-issued"):
             verify_authenticated_evidence_package(wrapper)
         verify_authenticated_evidence_package(package)
+
+    @unittest.skipUnless(hasattr(os, "fork"), "requires POSIX fork")
+    def test_cycle68_parent_receipts_reject_in_repeated_fork_children(self):
+        package = self.load(test_authority=True)
+        for fork_index in range(3):
+            with self.subTest(fork_index=fork_index):
+                outcome = self.fork_verification(package)
+                self.assertTrue(outcome["observation"].startswith("rejected:"))
+                self.assertTrue(outcome["package"].startswith("rejected:"))
+        verify_authenticated_evidence_package(package)
+
+    @unittest.skipUnless(hasattr(os, "fork"), "requires POSIX fork")
+    def test_cycle68_child_local_test_double_issuance_is_valid(self):
+        read_fd, write_fd = os.pipe()
+        child_pid = os.fork()
+        if child_pid == 0:
+            os.close(read_fd)
+            try:
+                package = self.load(test_authority=True)
+                verify_authenticated_evidence_package(package)
+                result = {
+                    "accepted": True,
+                    "issuer_pid": os.getpid(),
+                    "parent_pid": os.getppid(),
+                }
+            except Exception as exc:
+                result = {
+                    "accepted": False,
+                    "detail": f"{type(exc).__name__}:{exc}",
+                }
+            os.write(write_fd, canonical(result))
+            os.close(write_fd)
+            os._exit(0)
+        os.close(write_fd)
+        payload = bytearray()
+        while True:
+            chunk = os.read(read_fd, 65536)
+            if not chunk:
+                break
+            payload.extend(chunk)
+        os.close(read_fd)
+        waited, status = os.waitpid(child_pid, 0)
+        self.assertEqual(waited, child_pid)
+        self.assertEqual(status, 0)
+        result = json.loads(payload)
+        self.assertTrue(result.get("accepted"), result)
+        self.assertNotEqual(result["issuer_pid"], result["parent_pid"])
+
+    def test_cycle68_no_public_registry_reset_or_issuance_api(self):
+        import src.brahma.evidence_adapter as evidence_adapter
+
+        self.assertFalse(hasattr(tpo, "reset_issuance_registries"))
+        self.assertFalse(hasattr(tpo, "issue_observation_receipt"))
+        self.assertFalse(hasattr(evidence_adapter, "reset_authenticated_packages"))
+        self.assertFalse(hasattr(evidence_adapter, "issue_authenticated_package"))
 
     def test_retained_schema_and_identity_drift_matrix_rejects(self):
         mutations = [
