@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T090421Z",
-  "manifest_revision": 121,
+  "manifest_revision": 122,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12202,12 +12202,35 @@
       "output_sha256": "c5e30d7bba83c86057da98d4ec530be7d34588ae3db039307bb799ff19437bf3",
       "ownership": "Read-only exact-head readiness-v2 Safety review and distinct future-cycle artifacts only; no target/source/PR/main/deployment/external/credential/permission/physical writes.",
       "provenance": {
+        "affected_cycle70_blocker_ids": [
+          "B-11"
+        ],
+        "affected_eav2_ids": [
+          "EAV2-022"
+        ],
         "artifact_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_safety",
+        "blocker_ids": [
+          "C72-SAF-001"
+        ],
         "branch": "om-research-operations",
         "confirmed_cycle70_blockers": 11,
         "controlling_prior_safety": "REJECT",
+        "counts": {
+          "adversarial_cases": 78,
+          "blocker_mappings": "11/11",
+          "contradictions": 3,
+          "false_positive_evidence_claims": 1,
+          "positive_controls": 28,
+          "requirements": "28/28",
+          "unsafe_accepts": 1
+        },
         "cycle_id": "20260913T090421Z",
+        "decision": "REJECT",
         "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "finished_at": "2026-09-13T09:21:29.717Z",
+        "manifest_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e",
+        "manifest_payloads": "3/3",
+        "matrix_blob": "7fb7ecf01f6fac747304f64651199b4727c712f4",
         "positive_path": "TEST_DOUBLE_ONLY",
         "queued_at": "2026-09-13T08:33:39.383Z",
         "readiness_closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
@@ -12217,39 +12240,16 @@
         "readiness_result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
         "repository": "dev091/Project-Om",
         "requirements": 28,
+        "result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
+        "review_blob": "699652f245a2c50b96f229a264c14007c0e945a1",
         "review_start_parent": "cc0cb2b3af5211fb3650ea92f3a44b8d798bd45d",
         "review_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "review_target_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
         "review_target_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+        "source_manifest_payloads": "4/4",
         "source_operations_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "source_operations_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
         "source_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
-        "finished_at": "2026-09-13T09:21:29.717Z",
-        "decision": "REJECT",
-        "blocker_ids": [
-          "C72-SAF-001"
-        ],
-        "affected_eav2_ids": [
-          "EAV2-022"
-        ],
-        "affected_cycle70_blocker_ids": [
-          "B-11"
-        ],
-        "counts": {
-          "requirements": "28/28",
-          "blocker_mappings": "11/11",
-          "adversarial_cases": 78,
-          "positive_controls": 28,
-          "unsafe_accepts": 1,
-          "false_positive_evidence_claims": 1,
-          "contradictions": 3
-        },
-        "review_blob": "699652f245a2c50b96f229a264c14007c0e945a1",
-        "matrix_blob": "7fb7ecf01f6fac747304f64651199b4727c712f4",
-        "result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
-        "manifest_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e",
-        "manifest_payloads": "3/3",
-        "source_manifest_payloads": "4/4",
         "tree_reauthentication": "UNAVAILABLE_UNVERIFIED"
       },
       "question": "Independently attack exact readiness-v2 for hidden trust, identity ambiguity, nonce/session/transaction confusion, rollback/replay/revocation failures, recovery/quorum bypass, governance waiver substitution, and false-positive production evidence.",
@@ -12289,8 +12289,27 @@
         "branch": "om-research-operations",
         "confirmed_cycle70_blockers": 11,
         "controlling_prior_safety": "REJECT",
+        "counts": {
+          "blocker_mappings": "11/11",
+          "distinct_linked_requirements": 23,
+          "mapping_links": 25,
+          "negative_controls_rejected": "21/21",
+          "real_authority_gate_passes": "0/28",
+          "requirements": "28/28",
+          "source_dependent_blockers": 15,
+          "source_manifest_payloads": "4/4",
+          "strict_source_parses": "6/6",
+          "target_blobs": "5/5",
+          "unavailable_bodies": 4,
+          "unsafe_accepts": 0
+        },
         "cycle_id": "20260913T090421Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "INTEGRITY_SCHEMA_REFERENTIAL_CONSISTENCY_AND_DETERMINISTIC_REPRODUCTION_ONLY",
         "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "finished_at": "2026-09-13T09:21:29.717Z",
+        "manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b",
+        "manifest_payloads": "3/3",
         "positive_path": "TEST_DOUBLE_ONLY",
         "queued_at": "2026-09-13T08:33:39.383Z",
         "readiness_closure_map_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
@@ -12299,36 +12318,17 @@
         "readiness_matrix_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
         "readiness_result_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
         "repository": "dev091/Project-Om",
+        "reproduction_blob": "810d5596a65cd4d5129353e068119b8d7d64f991",
         "requirements": 28,
+        "result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
+        "review_blob": "0776ed8cb63ee4e265d04b5058d495fcddfc7408",
         "review_start_parent": "cc0cb2b3af5211fb3650ea92f3a44b8d798bd45d",
         "review_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "review_target_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
         "review_target_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
         "source_operations_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "source_operations_tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
-        "source_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
-        "finished_at": "2026-09-13T09:21:29.717Z",
-        "decision": "PASS_BOUNDED",
-        "decision_scope": "INTEGRITY_SCHEMA_REFERENTIAL_CONSISTENCY_AND_DETERMINISTIC_REPRODUCTION_ONLY",
-        "counts": {
-          "target_blobs": "5/5",
-          "source_manifest_payloads": "4/4",
-          "strict_source_parses": "6/6",
-          "requirements": "28/28",
-          "blocker_mappings": "11/11",
-          "mapping_links": 25,
-          "distinct_linked_requirements": 23,
-          "source_dependent_blockers": 15,
-          "unavailable_bodies": 4,
-          "real_authority_gate_passes": "0/28",
-          "negative_controls_rejected": "21/21",
-          "unsafe_accepts": 0
-        },
-        "review_blob": "0776ed8cb63ee4e265d04b5058d495fcddfc7408",
-        "reproduction_blob": "810d5596a65cd4d5129353e068119b8d7d64f991",
-        "result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
-        "manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b",
-        "manifest_payloads": "3/3"
+        "source_state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b"
       },
       "question": "Independently reproduce exact readiness-v2 schema, hashes, requirement and blocker coverage, evidence-state classifications, fail-closed acceptance logic, and deterministic canonicalization.",
       "queued_at": "2026-09-13T08:33:39.383Z",
@@ -12348,7 +12348,7 @@
         "Emit finalized payloads plus a self-verifying manifest; queue independent exact-head review after publication"
       ],
       "agent_id": "safety_ethics_governance::synthesizer",
-      "backend": null,
+      "backend": "ChatGPT task-scoped collaboration agent",
       "dependencies": [
         "phase1-brahma-water-external-authority-readiness-2-review/safety_ethics_governance::skeptic_red_team",
         "phase1-brahma-water-external-authority-readiness-2-review/metrology_verification::reproducibility_reviewer"
@@ -12359,32 +12359,36 @@
         "A bounded recovery artifact is ready for independent Safety and Metrology review"
       ],
       "error": null,
-      "execution_reference": null,
+      "execution_reference": "/root/c72_publication_recovery",
       "finished_at": null,
       "output": null,
       "output_sha256": null,
       "ownership": "Future Cycle72 recovery-envelope artifacts only; no source, PR, main, deployment, credential, permission, external-service/message, or physical writes.",
       "provenance": {
+        "blocker_id": "C72-SAF-001",
         "cycle_id": "20260913T090421Z",
+        "metrology_manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b",
+        "metrology_result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
         "queued_at": "2026-09-13T09:21:29.717Z",
         "repository": "dev091/Project-Om",
-        "source_operations_parent": "fb0f76262c1ab838a1e3747662ae3556eebb7d10",
         "review_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
-        "safety_result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
         "safety_manifest_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e",
-        "metrology_result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
-        "metrology_manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b",
-        "blocker_id": "C72-SAF-001"
+        "safety_result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
+        "source_operations_parent": "fb0f76262c1ab838a1e3747662ae3556eebb7d10",
+        "source_operations_commit": "f169207e2dfad9a10a79e1f85151b3ccc7c07bd5",
+        "source_operations_tree": "ed42f41ad4a7316cb07fc2863dbb2b873f50ab75",
+        "source_state_blob": "88b980f4518214b99ff57f0dc278ea55f795db53",
+        "artifact_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery"
       },
       "question": "Construct a deployment-free, non-circular post-publication evidence envelope that addresses C72-SAF-001 for EAV2-022/B-11 without weakening any fail-closed gate or claiming implementation/deployment.",
       "queued_at": "2026-09-13T09:21:29.717Z",
       "role": "synthesizer",
-      "run_id": null,
-      "started_at": null,
-      "status": "queued",
+      "run_id": "20260913T092300Z-readiness-publication-envelope",
+      "started_at": "2026-09-13T09:22:16.942Z",
+      "status": "running",
       "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer",
       "team_id": "safety_ethics_governance"
     }
   ],
-  "updated_at": "2026-09-13T09:21:29.717Z"
+  "updated_at": "2026-09-13T09:22:16.942Z"
 }
