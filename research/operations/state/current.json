@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T005517Z",
-  "manifest_revision": 92,
+  "manifest_revision": 93,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -10806,16 +10806,16 @@
       "dependencies": [
         "phase1-brahma-water-external-anchor-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T01:33:02Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T005517Z-pr26-safety-review",
       "execution_reference": "/root/c65_pr26_safety_review",
       "started_at": "2026-09-13T01:33:02Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T01:41:07Z",
+      "output": "Platform policy filter interrupted the independent specialist. Partial exact-head artifacts were retained: focused 7/7 and affected 24/24 passed; a fresh 36-case matrix rejected 16 and unsafe-accepted 20 with zero false rejects. No specialist final disposition was produced; PR #26 Safety is not accepted.",
+      "output_sha256": "f80f069ba0d07eabee27c7330aafb41f50dafe3b1d739d940a753643eb3ece23",
+      "error": "Platform policy filter: content flagged for possible cybersecurity risk; no transient retry attempted in this cycle.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T005517Z",
@@ -10831,7 +10831,25 @@
         "source_operations_commit": "b1014eb0199847b1de8006fccd4a89dc225e8145",
         "started_at": "2026-09-13T01:33:02Z",
         "review_kind": "independent_adversarial_safety",
-        "output_path": "/workspace/scratch/54c3adaf339c/cycle65/pr26_safety_review"
+        "output_path": "/workspace/scratch/54c3adaf339c/cycle65/pr26_safety_review",
+        "disposition": "FAILED_PLATFORM_POLICY_FILTER_PARTIAL_NEGATIVE_EVIDENCE",
+        "result_path": "research/operations/results/20260913T005517Z-pr26-safety-failure.json",
+        "result_blob": "ea89b80d9c2f9a033c2a397bdb49f2270f8a9176",
+        "result_sha256": "05736b7995fc90e64809d6d2e55a23bf477abd5ad867efab6fe4ddf33c15aa79",
+        "artifact_prefix": "research/operations/cycles/20260913T005517Z-cycle65-artifacts/pr26_safety_review",
+        "artifact_manifest_blob": "bdf20f4622c1f43ebb9b781a3a977411bcf619c1",
+        "artifact_manifest_sha256": "6a939970e37f18c4f2dbfa69331673f619da3c24f19f5219cc14a61bd1f8634c",
+        "artifact_sha256sums_blob": "8755326ccef78e600a0768b237691f6a72921148",
+        "artifact_sha256sums_sha256": "aa58bbc41ca309f0bca8e905530a97379af8ca292b2394f05dd93453c2745baf",
+        "partial_tests": {
+          "focused": "7/7",
+          "affected": "24/24",
+          "fresh_matrix": "36 invalid; 16 rejected; 20 unsafe accepts; 0 false rejects",
+          "full": "NOT_RUN",
+          "startup": "NOT_RUN",
+          "water": "NOT_RUN"
+        },
+        "limitation": "Independent specialist produced no final disposition because the platform filter interrupted execution; partial negative evidence remains gate-blocking."
       }
     },
     {
@@ -10857,16 +10875,16 @@
       "dependencies": [
         "phase1-brahma-water-external-anchor-1/ai_for_science::computational_scientist"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T01:33:02Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T005517Z-pr26-metrology-replay",
       "execution_reference": "/root/c65_pr26_metrology_replay",
       "started_at": "2026-09-13T01:33:02Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T01:46:36Z",
+      "output": "Exact PR #26 double replay was deterministic but rejected: Cycle63 36/36 and Cycle64 36/36 invalid cases rejected in each run; native control 1/1 accepted; focused 7/7, affected 24/24, full 244/244, startup 3/3 and water 30/30 passed per run. Fresh coordinated journal+seal rollback and separately provisioned state-root switch were unsafe accepted in both runs. Four water outputs were byte-identical.",
+      "output_sha256": "3366c8f5ed34549aed3fd2d82c8f418332c59908a1d7661727fef08b10324cac",
+      "error": "REJECT_BOUNDED_REPRODUCIBILITY_STATE_ROLLBACK: PR26-M01 and PR26-M02 unsafe accepted in both isolated replays.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T005517Z",
@@ -10882,9 +10900,100 @@
         "source_operations_commit": "b1014eb0199847b1de8006fccd4a89dc225e8145",
         "started_at": "2026-09-13T01:33:02Z",
         "review_kind": "independent_reproducibility",
-        "output_path": "/workspace/scratch/54c3adaf339c/cycle65/pr26_metrology_replay"
+        "output_path": "/workspace/scratch/54c3adaf339c/cycle65/pr26_metrology_replay",
+        "disposition": "REJECT_BOUNDED_REPRODUCIBILITY_STATE_ROLLBACK",
+        "result_path": "research/operations/results/20260913T005517Z-pr26-metrology-rejection.json",
+        "result_blob": "224a0e98b91b7ccf8b09a9edd5cad3b735d0230a",
+        "result_sha256": "29992fc50f3f89a4afb0c3598985f815861c90a5b61b75b4b41312290295ac44",
+        "artifact_prefix": "research/operations/cycles/20260913T005517Z-cycle65-artifacts/pr26_metrology_replay",
+        "artifact_manifest_blob": "fc050a56d5fd724bba309d87a374ad58451e96c2",
+        "artifact_manifest_sha256": "b8db3cdf634f8eb0b5b8f521b482d0b1a23b93b0e38f59c11e2e4ae3622076b5",
+        "artifact_terminal_blob": "3cc2c3d34d92baa0c05faba24c915a1ed1b11229",
+        "artifact_terminal_sha256": "3366c8f5ed34549aed3fd2d82c8f418332c59908a1d7661727fef08b10324cac",
+        "artifact_sha256sums_blob": "6fbf8ee9a996d539ee049c79a276310d9b629c18",
+        "artifact_sha256sums_sha256": "21b17a5320e645601a2bf83a42c0bf91aba2af72ed1fcbbd030d1ecbe5ce0296",
+        "decision_blob": "c7efb8ad63cd89b319e9f1d532582108105e5a79",
+        "decision_sha256": "4edec92713cd50bdf3079c1dd818b2a592781d4e5450185e7d9e84ab8865f79f",
+        "artifacts_verified": "35 listed artifacts plus artifact-manifest; SHA256SUMS verified",
+        "tests_each_run": {
+          "cycle63": "36/36 invalid rejected",
+          "cycle64": "36/36 invalid rejected",
+          "native_control": "1/1 accepted",
+          "focused": "7/7",
+          "affected": "24/24",
+          "full": "244/244",
+          "startup": "3/3",
+          "water": "30/30"
+        },
+        "state_replay": {
+          "runs": 2,
+          "atomic_race_each": "1 accept + 7 replay rejects",
+          "unsafe": "PR26-M01 and PR26-M02 accepted in both runs"
+        },
+        "water": "4x7424 byte-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "failures_preserved": [
+          "fresh no-local clone failed because partial object database lacked an ancestor; one byte-copy recovery",
+          "first harness import-path error; one explicit-PYTHONPATH recovery"
+        ],
+        "limitations": [
+          "Four source bodies UNAVAILABLE_UNVERIFIED",
+          "No CI/scientific/physical capability certification"
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-anchor-hardening-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Remediate rejected PR #26 by making the production verifier own a fixed controller state root and binding replay/revocation state to an externally monotonic non-rollback authority.",
+      "desired_outcomes": [
+        "New bounded direct-child candidate from exact PR #26",
+        "Close PR26-M01/PR26-M02 and the 20 partial Safety unsafe accepts",
+        "Preserve immutable repository/source/path/mode/byte identity and safe-water determinism"
+      ],
+      "acceptance_criteria": [
+        "Check exclusive ownership and re-authenticate exact PR #26 head/tree/parent before editing.",
+        "Do not accept caller-selected state roots, runtime authority pins, public bootstrap trust, caller clocks, locally promotable status, or optional production wiring.",
+        "Bind journal and seal to a verifier-owned fixed state root plus a pre-existing externally monotonic non-rollback anchor; deletion, rollback, alternate provisioned root and deterministic reprovisioning fail closed.",
+        "Replay the retained 36-case partial Safety matrix and PR26-M01/M02 with zero unsafe accepts and zero false rejects; retain valid native connector control.",
+        "Run focused, affected, full, startup and water gates on the exact published head; preserve failed attempts and four unavailable source bodies.",
+        "Publish only a separate bounded draft PR; no merge, CI inference, capability claim or physical execution."
+      ],
+      "ownership": "New direct-child PR26 remediation branch/draft PR/code/tests only; no prior PR/main/operations/credentials/permissions/deployments/external messages/paid APIs/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-anchor-1-review/metrology_verification::reproducibility_reviewer"
+      ],
+      "status": "queued",
+      "queued_at": "2026-09-13T01:46:36Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": null,
+      "execution_reference": null,
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T005517Z",
+        "basis_pr": 26,
+        "basis_head": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+        "basis_tree": "e947fbc6b3fde525bfaa475831ab52b65df54c37",
+        "basis_parent": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+        "blocking_findings": [
+          "Safety partial matrix: 20/36 unsafe accepts",
+          "PR26-M01 coordinated journal+seal rollback",
+          "PR26-M02 separately provisioned state-root switch"
+        ],
+        "source_operations_commit": "c43dc647702fe74cb07ee22f24d235d8a8f24691",
+        "source_operations_state_blob": "a255b02fc0fc82cb30078e53c53ed8060bb4a15a",
+        "required_next_reviews": [
+          "fresh exact-head Safety review",
+          "Metrology replay only after Safety passes"
+        ]
       }
     }
   ],
-  "updated_at": "2026-09-13T01:33:02Z"
+  "updated_at": "2026-09-13T01:46:36Z"
 }
