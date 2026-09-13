@@ -1,0 +1,36 @@
+FAILED_PRESERVED: full-suite invocation diagnosis
+
+1. command: python -m unittest discover -v
+exit_code: 5
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+
+2. command: python -m unittest discover -s tests -t . -v
+exit_code: 1
+ls: cannot access 'tests/__init__.py': No such file or directory
+drwxr-xr-x 13 root root 4096 Sep 13 07:44 .
+drwxr-xr-x  4 root root 4096 Sep 13 08:03 tests
+18
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py", line 104, in __init__
+    self.parseArgs(argv)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py", line 130, in parseArgs
+    self._do_discovery(argv[2:])
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py", line 253, in _do_discovery
+    self.createTests(from_discovery=True, Loader=Loader)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py", line 160, in createTests
+    self.test = loader.discover(self.start, self.pattern, self.top)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 308, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: '/workspace/scratch/54c3adaf339c/cycle67/pr27_safety_recovery/exact-target/tests'
+
+Diagnosis: tests/ has no __init__.py, so default discovery from '.' did not descend and explicit top-level discovery made tests non-importable. The repository-documented gate, python -m unittest discover -s tests -p 'test_*.py' -v, was then run once and passed 250/250. No unchanged failing test was rerun.
+
