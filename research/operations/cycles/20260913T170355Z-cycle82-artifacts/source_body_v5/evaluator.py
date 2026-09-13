@@ -582,22 +582,45 @@ def mutate_c81(packet, category):
     return out
 
 
+def expand_case(case):
+    """Expand a closed symbolic descriptor into its full synthetic packet.
+
+    This keeps repository publication compact while still allocating and
+    exercising the real oversized packet only inside the bounded evaluator.
+    """
+    descriptor_keys = {"id", "origin", "kind", "category", "expected", "source_id", "variant"}
+    if not exact(case, descriptor_keys) or case.get("source_id") not in SOURCES or not nonempty(case.get("variant"), 128):
+        raise ValueError("case descriptor")
+    packet = base_packet(case["source_id"], case["variant"])
+    if case["kind"] == "CONTROL":
+        if case["expected"] != "ACCEPT_RETAIN_UNVERIFIED" or case["origin"] not in {"V4_RETAINED", "V5_DISTINCT_CONTROL"}:
+            raise ValueError("control descriptor")
+        return packet
+    if case["kind"] != "ATTACK" or case["expected"] != "REJECT":
+        raise ValueError("attack descriptor")
+    if case["origin"] == "V4_RETAINED" and case["category"] in LEGACY + C79:
+        return mutate_v4(packet, case["category"])
+    if case["origin"] == "C81_REGRESSION" and case["category"] in C81:
+        return mutate_c81(packet, case["category"])
+    raise ValueError("unknown descriptor")
+
+
 def make_matrix():
     cases = []
     for source_index, source_id in enumerate(SOURCES):
         for variant in range(1, 4):
-            cases.append({"id": f"SBV4-CTRL-{source_index * 3 + variant:03d}", "origin": "V4_RETAINED", "kind": "CONTROL", "category": "unique_complete_control", "expected": "ACCEPT_RETAIN_UNVERIFIED", "packet": base_packet(source_id, f"v4-c{variant}")})
+            cases.append({"id": f"SBV4-CTRL-{source_index * 3 + variant:03d}", "origin": "V4_RETAINED", "kind": "CONTROL", "category": "unique_complete_control", "expected": "ACCEPT_RETAIN_UNVERIFIED", "source_id": source_id, "variant": f"v4-c{variant}"})
     for index, category in enumerate(LEGACY, 1):
-        cases.append({"id": f"SBV4-LEGACY-{index:03d}", "origin": "V4_RETAINED", "kind": "ATTACK", "category": category, "expected": "REJECT", "packet": mutate_v4(base_packet("SRC-WAT-001", f"v4-l{index}"), category)})
+        cases.append({"id": f"SBV4-LEGACY-{index:03d}", "origin": "V4_RETAINED", "kind": "ATTACK", "category": category, "expected": "REJECT", "source_id": "SRC-WAT-001", "variant": f"v4-l{index}"})
     for index, category in enumerate(C79, 1):
-        cases.append({"id": f"SBV4-C79-{index:03d}", "origin": "V4_RETAINED", "kind": "ATTACK", "category": category, "expected": "REJECT", "packet": mutate_v4(base_packet("SRC-WAT-002", f"v4-f{index}"), category)})
+        cases.append({"id": f"SBV4-C79-{index:03d}", "origin": "V4_RETAINED", "kind": "ATTACK", "category": category, "expected": "REJECT", "source_id": "SRC-WAT-002", "variant": f"v4-f{index}"})
     for index, category in enumerate(C81, 1):
-        cases.append({"id": f"SBV5-C81-{index:03d}", "origin": "C81_REGRESSION", "kind": "ATTACK", "category": category, "expected": "REJECT", "packet": mutate_c81(base_packet("SRC-WAT-003", f"c81-{index}"), category)})
+        cases.append({"id": f"SBV5-C81-{index:03d}", "origin": "C81_REGRESSION", "kind": "ATTACK", "category": category, "expected": "REJECT", "source_id": "SRC-WAT-003", "variant": f"c81-{index}"})
     for index in range(1, 9):
         source_id = list(SOURCES)[(index - 1) % 4]
-        cases.append({"id": f"SBV5-CTRL-{index:03d}", "origin": "V5_DISTINCT_CONTROL", "kind": "CONTROL", "category": f"blocker_control_{index}", "expected": "ACCEPT_RETAIN_UNVERIFIED", "packet": base_packet(source_id, f"v5-control-{index}")})
-    control_hashes = [sha(cjson(case["packet"])) for case in cases if case["kind"] == "CONTROL"]
-    return {"schema_version": "project-om.source-body-v5.matrix.v1", "expected_cases": 123, "retained_v4_cases": 84, "cycle81_regressions": 31, "new_distinct_controls": 8, "blockers": BLOCKERS, "control_packet_hashes": control_hashes, "cases": cases}
+        cases.append({"id": f"SBV5-CTRL-{index:03d}", "origin": "V5_DISTINCT_CONTROL", "kind": "CONTROL", "category": f"blocker_control_{index}", "expected": "ACCEPT_RETAIN_UNVERIFIED", "source_id": source_id, "variant": f"v5-control-{index}"})
+    control_hashes = [sha(cjson(expand_case(case))) for case in cases if case["kind"] == "CONTROL"]
+    return {"schema_version": "project-om.source-body-v5.matrix.v2", "representation": "CLOSED_SYMBOLIC_GENERATOR_DESCRIPTORS_EXPANDED_AT_RUNTIME", "expected_cases": 123, "retained_v4_cases": 84, "cycle81_regressions": 31, "new_distinct_controls": 8, "blockers": BLOCKERS, "control_packet_hashes": control_hashes, "cases": cases}
 
 
 def parser_selftests():
@@ -724,21 +747,22 @@ def io_selftests(root, matrix_path):
 
 
 def evaluate(matrix, evaluator_sha, matrix_sha, io_root, matrix_path):
-    expected_keys = {"schema_version", "expected_cases", "retained_v4_cases", "cycle81_regressions", "new_distinct_controls", "blockers", "control_packet_hashes", "cases"}
+    expected_keys = {"schema_version", "representation", "expected_cases", "retained_v4_cases", "cycle81_regressions", "new_distinct_controls", "blockers", "control_packet_hashes", "cases"}
     if not exact(matrix, expected_keys) or matrix != make_matrix():
         raise ValueError("matrix differs from frozen generator")
     cases = matrix["cases"]
     if len(cases) != 123 or len(cases) > MAX_CASES or len({case["id"] for case in cases}) != len(cases):
         raise ValueError("case cardinality")
     controls = [case for case in cases if case["kind"] == "CONTROL"]
-    control_hashes = [sha(cjson(case["packet"])) for case in controls]
+    control_hashes = [sha(cjson(expand_case(case))) for case in controls]
     if control_hashes != matrix["control_packet_hashes"] or len(set(control_hashes)) != 20:
         raise ValueError("control uniqueness")
     observations = []
     for case in cases:
-        reason_codes = reasons(case["packet"])
+        packet = expand_case(case)
+        reason_codes = reasons(packet)
         decision = "REJECT" if reason_codes else "ACCEPT_RETAIN_UNVERIFIED"
-        observations.append({"id": case["id"], "origin": case["origin"], "kind": case["kind"], "category": case["category"], "packet_sha256": sha(cjson(case["packet"])), "expected": case["expected"], "observed": decision, "reason_codes": reason_codes, "pass": decision == case["expected"]})
+        observations.append({"id": case["id"], "origin": case["origin"], "kind": case["kind"], "category": case["category"], "packet_sha256": sha(cjson(packet)), "expected": case["expected"], "observed": decision, "reason_codes": reason_codes, "pass": decision == case["expected"]})
     parser_checks = parser_selftests()
     io_checks = io_selftests(io_root, matrix_path)
     retained = [item for item in observations if item["origin"] == "V4_RETAINED"]
