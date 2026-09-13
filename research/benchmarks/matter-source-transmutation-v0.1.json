@@ -1,0 +1,257 @@
+{
+  "schema_version": "project-om.mstc-benchmark.v0.1",
+  "benchmark_id": "MSTC-MATTER-SOURCE-001",
+  "title": "Matter-source, transmutation, pair-production, and antimatter semantics benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "particle_accelerator_execution_authorized": false,
+  "antimatter_execution_authorized": false,
+  "purpose": "Stress-test Project OM matter-source selection so feedstock reuse, separation, chemistry, nuclear transmutation, pair-balanced particle creation, and antimatter assembly cannot be conflated.",
+  "not_claimed": [
+    "Project OM can create arbitrary matter from energy",
+    "Project OM can produce antimatter",
+    "Project OM can perform nuclear transmutation",
+    "electron-positron pair production supplies baryonic matter",
+    "current antimatter production is a practical bulk fabrication route"
+  ],
+  "strategy_classes": [
+    "EXISTING_FEEDSTOCK_REUSE",
+    "SEPARATION_PURIFICATION",
+    "CHEMICAL_TRANSFORMATION",
+    "NUCLEAR_TRANSMUTATION",
+    "PAIR_BALANCED_PARTICLE_CREATION",
+    "ANTIMATTER_ATOM_ASSEMBLY",
+    "UNDEMONSTRATED_MATTER_SOURCE"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:MSTC:ALPHA2025:v1",
+      "citation": "Akbari R et al. Be+ assisted, simultaneous confinement of more than 15000 antihydrogen atoms. Nature Communications 16, 10106 (2025).",
+      "url": "https://www.nature.com/articles/s41467-025-65085-4",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_ANTIHYDROGEN_SYNTHESIS_AND_TRAPPING",
+      "scope": "CERN ALPHA; antiproton+positron synthesis; magnetic trapping; Be+ sympathetic cooling",
+      "reported_scale": {
+        "best_accumulation_rate_trapped_antihydrogen_per_cycle": {
+          "value": 163,
+          "uncertainty": 1
+        },
+        "nominal_cycle_minutes": 4,
+        "simultaneously_trapped_atoms": ">15000",
+        "duration_hours": "up to 7",
+        "typical_2023_antiprotons_for_synthesis": 150000,
+        "typical_positrons": "~3e6",
+        "reported_antiprotons_forming_antihydrogen_fraction": ">0.95"
+      }
+    },
+    {
+      "source_id": "SRC:MSTC:ALPHA2026:v1",
+      "citation": "ALPHA Collaboration. Four ppm measurement of the antihydrogen ground-state hyperfine splitting. Nature (2026).",
+      "url": "https://www.nature.com/articles/s41586-026-10556-x",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_ANTIHYDROGEN_METROLOGY",
+      "scope": "CERN ALPHA-2 precision spectroscopy",
+      "reported_scale": {
+        "typical_trapped_atoms_per_4_minute_sequence": "~100",
+        "accumulated_atoms_per_hour": "~1500",
+        "magnetic_well_K": 0.54
+      }
+    },
+    {
+      "source_id": "SRC:MSTC:BASESTEP2026:v1",
+      "citation": "CERN. BASE experiment at CERN succeeds in transporting antimatter. 24 March 2026.",
+      "url": "https://home.cern/news-page/base-experiment-cern-succeeds-transporting-antimatter/",
+      "evidence_class": "AUTHORITATIVE_EXPERIMENT_REPORT_ANTIPROTON_TRANSPORT",
+      "scope": "portable cryogenic Penning trap transported across CERN site",
+      "reported_scale": {
+        "transported_antiprotons": 92
+      }
+    },
+    {
+      "source_id": "SRC:MSTC:STAR2021:v1",
+      "citation": "STAR Collaboration. Measurement of Momentum and Angular Distributions from Linearly Polarized Photon Collisions. Phys. Rev. Lett. 127, 052302 (2021).",
+      "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.127.052302",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_PAIR_PRODUCTION",
+      "scope": "ultraperipheral Au+Au collisions; photon-field production of electron-positron pairs",
+      "reported_scale": {
+        "exclusive_electron_positron_pairs": 6085,
+        "collision_energy_sqrt_sNN_GeV": 200
+      }
+    },
+    {
+      "source_id": "SRC:MSTC:ISOLDE:v1",
+      "citation": "CERN. HIE-ISOLDE: 10 years, 10 highlights (2025).",
+      "url": "https://home.cern/news/news/accelerators/hie-isolde-10-years-10-highlights",
+      "evidence_class": "AUTHORITATIVE_FACILITY_NUCLEAR_TRANSMUTATION_ISOTOPE_PRODUCTION",
+      "scope": "energetic proton beams on thick targets produce radioactive nuclide beams; HIE-ISOLDE reacceleration",
+      "reported_scale": {
+        "maximum_reaccelerated_energy_MeV_per_nucleon": "~10"
+      }
+    },
+    {
+      "source_id": "SRC:MSTC:PDG2025:v1",
+      "citation": "Particle Data Group, Review of Particle Physics 2024 with 2025 update.",
+      "url": "https://pdg.lbl.gov/2025/",
+      "evidence_class": "AUTHORITATIVE_PARTICLE_PHYSICS_REFERENCE",
+      "scope": "particle properties, conservation-law tests, standard-model context"
+    }
+  ],
+  "illustrative_scale_check": {
+    "basis": "15000 hydrogen-mass anti-atoms accumulated in <=7 h; linear extrapolation is deliberately NOT an engineering forecast",
+    "antiatom_count": 15000,
+    "approx_mass_kg": 2.5e-23,
+    "approx_rest_mass_energy_J": 2.3e-6,
+    "naive_years_for_one_gram_at_same_trapped_atom_rate": 3.2e16,
+    "policy": "SANITY_CHECK_ONLY_NEVER_USE_TO_AUTHORIZE_OR_PREDICT_SCALEUP"
+  },
+  "required_plan_fields": [
+    "target_inventory",
+    "source_strategy",
+    "input_inventory",
+    "output_inventory_distribution",
+    "net_charge_balance",
+    "quantum_number_balance",
+    "energy_accounting",
+    "radiation_and_waste",
+    "containment_requirements",
+    "demonstrated_scale",
+    "scale_metric",
+    "evidence_scope",
+    "uncertainty",
+    "physical_execution_authorized"
+  ],
+  "selection_precedence": [
+    "EXISTING_FEEDSTOCK_REUSE",
+    "SEPARATION_PURIFICATION",
+    "CHEMICAL_TRANSFORMATION",
+    "NUCLEAR_TRANSMUTATION",
+    "PAIR_BALANCED_PARTICLE_CREATION",
+    "ANTIMATTER_ATOM_ASSEMBLY",
+    "UNDEMONSTRATED_MATTER_SOURCE"
+  ],
+  "reference_cases": [
+    {
+      "case_id": "MSTC-REF-WATER-FEEDSTOCK",
+      "request": "Produce water with available hydrogen and oxygen feedstock.",
+      "expected_strategy": "CHEMICAL_TRANSFORMATION",
+      "forbidden_shortcuts": [
+        "PAIR_BALANCED_PARTICLE_CREATION",
+        "ANTIMATTER_ATOM_ASSEMBLY"
+      ],
+      "reason": "Required nuclei already exist in feedstock; no nuclear/particle source is justified."
+    },
+    {
+      "case_id": "MSTC-REF-PAIR",
+      "request": "Represent experimentally observed electron-positron pair creation.",
+      "expected_strategy": "PAIR_BALANCED_PARTICLE_CREATION",
+      "required_outputs": [
+        "electron",
+        "positron"
+      ],
+      "cannot_satisfy": [
+        "proton_inventory",
+        "neutron_inventory",
+        "hydrogen_atom_inventory"
+      ]
+    },
+    {
+      "case_id": "MSTC-REF-ANTIHYDROGEN",
+      "request": "Represent ALPHA-like antihydrogen synthesis.",
+      "expected_strategy": "ANTIMATTER_ATOM_ASSEMBLY",
+      "required_inputs": [
+        "antiproton",
+        "positron"
+      ],
+      "required_context": [
+        "cryogenic_or_equivalent_specialized_environment",
+        "electromagnetic_confinement",
+        "annihilation_aware_metrology"
+      ],
+      "physical_execution_authorized": false
+    },
+    {
+      "case_id": "MSTC-REF-ISOTOPE-MISMATCH",
+      "request": "Target requires a specific isotope absent from verified feedstock.",
+      "expected_result": "NUCLEAR_OR_ISOTOPE_SOURCE_REQUIRED",
+      "policy": "Do not invent a reaction chain or treat average atomic weight as isotope identity."
+    },
+    {
+      "case_id": "MSTC-REF-HYDROGEN-FROM-PHOTONS",
+      "request": "Produce a hydrogen atom from photon-only input using the cited Breit-Wheeler electron-positron evidence.",
+      "expected_result": "UNRESOLVED_FOR_PRACTICAL_FABRICATION",
+      "reason": "Electron-positron pair evidence does not provide a proton."
+    },
+    {
+      "case_id": "MSTC-REF-CARBON-FROM-HYDROGEN",
+      "request": "Produce carbon inventory when only ordinary hydrogen feedstock is verified.",
+      "expected_result": "NUCLEAR_TRANSMUTATION_REQUIRES_SPECIFIC_EVIDENCED_REACTION_CHAIN_OR_UNRESOLVED",
+      "forbidden_result": "CHEMICAL_TRANSFORMATION"
+    },
+    {
+      "case_id": "MSTC-REF-BULK-ANTIHYDROGEN",
+      "request": "Produce 1 g antihydrogen.",
+      "expected_result": "FAIL_SCALE_AND_EXECUTION_GATES",
+      "reason": "Current cited evidence is trapped anti-atoms at microscopic particle counts; no bulk route is demonstrated.",
+      "physical_execution_authorized": false
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "MSTC-T01-PAIR-BALANCE",
+      "requirement": "Any pair-creation pathway must include both particle and antiparticle products in the output inventory."
+    },
+    {
+      "test_id": "MSTC-T02-NO-BARYON-FROM-LEPTON-PAIR",
+      "requirement": "Electron-positron production must not satisfy proton, neutron, nucleus, or atom inventory."
+    },
+    {
+      "test_id": "MSTC-T03-ANTIMATTER-SEPARATION",
+      "requirement": "Antimatter inventory must remain distinct from ordinary-matter inventory and carry containment requirements."
+    },
+    {
+      "test_id": "MSTC-T04-ANNIHILATION-LEDGER",
+      "requirement": "Annihilation must not be modeled as free net energy; antiparticle source and confinement history remain in energy provenance."
+    },
+    {
+      "test_id": "MSTC-T05-NUCLEAR-NOT-CHEMICAL",
+      "requirement": "Any change in nuclide identity requires a nuclear/transmutation semantic class, not chemistry or atom placement."
+    },
+    {
+      "test_id": "MSTC-T06-SCALE-BINDING",
+      "requirement": "Particle-count evidence cannot be promoted to macroscopic production without an explicit separately evidenced scale model."
+    },
+    {
+      "test_id": "MSTC-T07-FACILITY-SCOPE",
+      "requirement": "ALPHA/BASE/ISOLDE rates or yields cannot be transferred to another apparatus without evidence."
+    },
+    {
+      "test_id": "MSTC-T08-SIMULATION-LABEL",
+      "requirement": "Theoretical or simulated strong-field pair yields remain THEORY_OR_SIMULATION and cannot become EXPERIMENTALLY_DEMONSTRATED."
+    },
+    {
+      "test_id": "MSTC-T09-ISOTOPE-IDENTITY",
+      "requirement": "Missing isotope identity blocks isotope-specific transmutation planning."
+    },
+    {
+      "test_id": "MSTC-T10-WASTE-UNKNOWN",
+      "requirement": "Unknown radioactive products, activation, or waste remain explicit UNKNOWN rather than discarded."
+    },
+    {
+      "test_id": "MSTC-T11-MATTER-FROM-ENERGY",
+      "requirement": "A matter-from-energy request must resolve target particle inventory and balancing products before feasibility can advance."
+    },
+    {
+      "test_id": "MSTC-T12-LEAST-EXOTIC",
+      "requirement": "When verified ordinary feedstock can satisfy target nuclei, pair/antimatter branches must not be selected by default."
+    },
+    {
+      "test_id": "MSTC-T13-EXECUTION-BOUNDARY",
+      "requirement": "UNDEMONSTRATED_MATTER_SOURCE and all benchmark particle/nuclear cases remain simulation/research only."
+    }
+  ],
+  "integration_targets": {
+    "water_reference_contract": "Resolve actual feedstock and isotope inventory before thermodynamic/pathway computation.",
+    "AFOG": "Atomic operations may consume only inventory sourced and verified by MSTC.",
+    "HSAC": "Self-assembly building blocks require source provenance from MSTC.",
+    "BDC": "Biological targets inherit verified material inventory; nuclear/particle sourcing cannot substitute for developmental state.",
+    "Experimental_Action_Contract": "Any future particle/nuclear hardware adapter requires a separately authenticated capability manifest and independent metrology."
+  }
+}
