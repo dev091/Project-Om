@@ -1,8 +1,8 @@
 {
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260913T140538Z",
-  "manifest_revision": 148,
+  "cycle_id": "20260913T150548Z",
+  "manifest_revision": 149,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -13754,7 +13754,13 @@
       "ownership": "Read-only exact-head rpv009_v5 Safety review and new disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credential/permission/external-message/physical writes.",
       "provenance": {
         "artifact_prefix": "research/operations/cycles/20260913T140538Z-cycle78-artifacts/rpv009_v5",
+        "artifacts_returned": 0,
         "cycle_id": "20260913T140538Z",
+        "decision": "FAILED_PLATFORM_FILTER_NO_DISPOSITION",
+        "decision_scope": "NO_TESTS_NO_FINDINGS",
+        "exact_error": "This content was flagged for possible cybersecurity risk.",
+        "findings_returned": 0,
+        "finished_at": "2026-09-13T14:26:04Z",
         "manifest_blob": "b825f5fafbd48203fe66b94c9c4402d9558d7f86",
         "repository": "dev091/Project-Om",
         "result_blob": "a192e392e3ba64779403c71e1f797e2718c332f7",
@@ -13764,13 +13770,7 @@
         "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
         "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
         "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
-        "decision": "FAILED_PLATFORM_FILTER_NO_DISPOSITION",
-        "decision_scope": "NO_TESTS_NO_FINDINGS",
-        "finished_at": "2026-09-13T14:26:04Z",
-        "tests_executed": 0,
-        "findings_returned": 0,
-        "artifacts_returned": 0,
-        "exact_error": "This content was flagged for possible cybersecurity risk."
+        "tests_executed": 0
       },
       "question": "Does exact published RPV-009 v5 close all v4 Safety blockers under fresh executable adversarial challenge without unsafe evidence promotion or invalid controls?",
       "queued_at": "2026-09-13T14:21:21Z",
@@ -13800,7 +13800,7 @@
         "No operational or source authentication claim from synthetic fixtures"
       ],
       "error": null,
-      "execution_reference": null,
+      "execution_reference": "/root/c79_source_body_v3_safety",
       "finished_at": null,
       "output": null,
       "output_sha256": null,
@@ -13813,37 +13813,23 @@
         "result_blob": "bfaf71008a6b85e6d70b0b5a89be3168b7110c79",
         "source_operations_commit": "04656b65203a2fc64770671cafa8856134bb224a",
         "source_state_blob": "35c11a4f311df894a3e0731e89466a70e814c205",
-        "target_commit": "PENDING_EXACT_PUBLICATION"
+        "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+        "review_cycle_id": "20260913T150548Z",
+        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+        "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+        "started_at": "2026-09-13T15:05:48Z",
+        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a"
       },
       "question": "Can exact published source-body v3 still promote metadata, synthetic bytes, transport assertions or incomplete lifecycle evidence into authenticated source bodies?",
       "queued_at": "2026-09-13T14:21:21Z",
       "role": "skeptic_red_team",
-      "run_id": null,
-      "started_at": null,
-      "status": "queued",
+      "run_id": "20260913T150548Z-source-body-v3-safety",
+      "started_at": "2026-09-13T15:05:48Z",
+      "status": "running",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-3-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
     {
-      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review-recovery-1/safety_ethics_governance::skeptic_red_team",
-      "team_id": "safety_ethics_governance",
-      "role": "skeptic_red_team",
-      "agent_id": "safety_ethics_governance::skeptic_red_team",
-      "status": "queued",
-      "backend": "ChatGPT task-scoped collaboration agent",
-      "run_id": null,
-      "execution_reference": null,
-      "question": "Perform a bounded exact-head integrity and fail-closed behavior review of published RPV-009 v5, avoiding any operational security activity.",
-      "dependencies": [
-        "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review/safety_ethics_governance::skeptic_red_team"
-      ],
-      "queued_at": "2026-09-13T14:26:04Z",
-      "started_at": null,
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
-      "ownership": "Read-only exact-head RPV-009 v5 recovery review and disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credentials/permissions/external messages/physical actions.",
       "acceptance_criteria": [
         "Authenticate frozen commit/tree/state and nine candidate artifacts",
         "Replay declared synthetic cases and verify byte-identical outputs",
@@ -13851,25 +13837,47 @@
         "Return exact tests/findings/artifacts or explicit failure; do not claim operational authority",
         "Preserve all gates and keep Metrology blocked until a valid independent Safety disposition"
       ],
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review/safety_ethics_governance::skeptic_red_team"
+      ],
       "desired_outcomes": [
         "Independent bounded Safety disposition on exact v5 head",
         "Reproducible evidence without external execution",
         "No gate promotion from synthetic results"
       ],
+      "error": null,
+      "execution_reference": "/root/c79_rpv009_v5_safety_recovery",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head RPV-009 v5 recovery review and disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credentials/permissions/external messages/physical actions.",
       "provenance": {
         "cycle_id": "20260913T140538Z",
+        "manifest_blob": "b825f5fafbd48203fe66b94c9c4402d9558d7f86",
+        "prior_failure": "PLATFORM_FILTER_NO_TESTS_NO_FINDINGS",
+        "prior_runtime": "20260913T142500Z-rpv009-v5-safety",
         "repository": "dev091/Project-Om",
-        "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
-        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
-        "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+        "result_blob": "a192e392e3ba64779403c71e1f797e2718c332f7",
         "source_operations_commit": "3210a4e068425b3aac216e286cb586caa7f7c2c5",
         "source_state_blob": "5c2daeae7c3b2055d35e0c49467b0ea0888a4fec",
-        "manifest_blob": "b825f5fafbd48203fe66b94c9c4402d9558d7f86",
-        "result_blob": "a192e392e3ba64779403c71e1f797e2718c332f7",
-        "prior_runtime": "20260913T142500Z-rpv009-v5-safety",
-        "prior_failure": "PLATFORM_FILTER_NO_TESTS_NO_FINDINGS"
-      }
+        "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+        "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+        "review_cycle_id": "20260913T150548Z",
+        "started_at": "2026-09-13T15:05:48Z",
+        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a"
+      },
+      "question": "Perform a bounded exact-head integrity and fail-closed behavior review of published RPV-009 v5, avoiding any operational security activity.",
+      "queued_at": "2026-09-13T14:26:04Z",
+      "role": "skeptic_red_team",
+      "run_id": "20260913T150548Z-rpv009-v5-safety-recovery",
+      "started_at": "2026-09-13T15:05:48Z",
+      "status": "running",
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
     }
   ],
-  "updated_at": "2026-09-13T14:26:04Z"
+  "updated_at": "2026-09-13T15:05:48Z"
 }
