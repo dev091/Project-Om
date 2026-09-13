@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from hashlib import sha256
 import json
 import os
@@ -18,7 +17,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24"
+_AUTHORIZED_BASIS_REVISION = "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -418,7 +417,7 @@ def load_evidence_package(
         raise ValueError("manifest must bind the exact current repository revision")
     parent = _git(root, "rev-parse", f"{head}^").decode().strip()
     if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct external-anchor child of rejected PR #25")
+        raise ValueError("repository HEAD is not a direct fixed-state child of rejected PR #26")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
@@ -612,6 +611,7 @@ def _authenticated_payload(receipt: AuthenticatedEvidencePackage) -> dict[str, o
             "operations_commit": observation.operations_commit,
             "pull_request": observation.pull_request,
             "replay_generation": observation.replay_generation,
+            "semantic_digest": observation.semantic_digest,
             "repository": observation.repository,
             "repository_id": observation.repository_id,
             "tree": observation.tree,
@@ -623,35 +623,20 @@ def load_authenticated_evidence_package(
     repository_root: str | Path,
     *,
     authority_repository_root: str | Path,
-    controller_anchor_bytes: bytes,
-    native_connector_observation_bytes: bytes,
-    controller_state_root: str | Path,
-    now: datetime,
 ) -> AuthenticatedEvidencePackage:
-    """Production composition root: local loader plus native connector consumer.
+    """Production root using only fixed controller inputs and external CAS state.
 
-    The operations anchor bytes must be fetched from the pinned immutable blob
-    through the controller. The fresh observation is connector-native JSON, not
-    a candidate-generated attestation. A pre-provisioned state root is required;
-    this function never initializes or silently repairs controller state.
+    There are deliberately no caller parameters for anchor bytes, observation
+    bytes, a state root, authority pins, or a clock. Missing controller
+    provisioning or the external monotonic service fails closed.
     """
 
-    from src.council.trusted_pr_observation import (
-        TrustedPrObservationVerifier, load_controller_anchor,
-    )
+    from src.council.trusted_pr_observation import TrustedPrObservationVerifier
 
     evidence = load_evidence_package(
         repository_root, authority_repository_root=authority_repository_root
     )
-    anchor = load_controller_anchor(controller_anchor_bytes)
-    verifier = TrustedPrObservationVerifier(
-        anchor=anchor, state_root=Path(controller_state_root)
-    )
-    observation = verifier.verify(
-        native_connector_observation_bytes,
-        local=local_comparison_tuple(evidence),
-        now=now,
-    )
+    observation = TrustedPrObservationVerifier.production().verify_evidence(evidence)
     receipt = object.__new__(AuthenticatedEvidencePackage)
     object.__setattr__(receipt, "evidence", evidence)
     object.__setattr__(receipt, "observation", observation)
@@ -665,8 +650,11 @@ def load_authenticated_evidence_package(
 def verify_authenticated_evidence_package(receipt: AuthenticatedEvidencePackage) -> None:
     if not isinstance(receipt, AuthenticatedEvidencePackage):
         raise TypeError("composition-root authenticated evidence package required")
+    from src.council.trusted_pr_observation import verify_observation_receipt
+
     verify_evidence_receipt(receipt.evidence)
     observation = receipt.observation
+    verify_observation_receipt(observation)
     if (
         observation.authentication_state != "REMOTE_AUTHENTICATED"
         or observation.head != receipt.evidence.authorized_basis_revision
