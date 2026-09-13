@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 173,
-    "failed": 58,
+    "completed": 174,
+    "failed": 59,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T185706Z",
-  "manifest_revision": 170,
+  "manifest_revision": 171,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -14957,10 +14957,10 @@
       "role": "literature_reviewer",
       "agent_id": "epistemology_frontier::literature_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-13T18:30:06Z",
       "started_at": "2026-09-13T18:58:27Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T19:18:02Z",
       "run_id": "20260913T185706Z-source-body-v6",
       "execution_reference": "/root/c84_source_v6",
       "question": "Construct source-body v6 closing all four source-body v5 Safety blockers while retaining bodies 0/4 unavailable-unverified.",
@@ -14981,8 +14981,8 @@
         "Reject symlink roots before any write; accept valid leading whitespace; bind completion state to published candidate",
         "Bodies 0/4 unavailable-unverified; external/operational/deployment 0; run twice byte-identically; independent Safety required"
       ],
-      "output": null,
-      "output_sha256": null,
+      "output": "PASS_BOUNDED_SYNTHETIC_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY: retained 123/123 x2 byte-identical; legacy identities 48/48; parser 18/18; I/O 9/9; prior symlink writes prevented 11/11; bodies 0/4 unavailable-unverified.",
+      "output_sha256": "761d4ba6016245ab4facfaca68f2133e4f29d48ccdbfa71ed0efa70462df9c67",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -14996,7 +14996,31 @@
         "safety_manifest_blob": "f322971908aeeffbd26a8a0c857804b4e10cdb03",
         "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
         "execution_cycle_id": "20260913T185706Z",
-        "start_record_path": "research/operations/cycles/20260913T185706Z-cycle84-start.md"
+        "start_record_path": "research/operations/cycles/20260913T185706Z-cycle84-start.md",
+        "decision": "PASS_BOUNDED_SYNTHETIC_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+        "finished_at": "2026-09-13T19:18:02Z",
+        "artifact_prefix": "research/operations/cycles/20260913T185706Z-cycle84-artifacts/source_body_v6",
+        "artifact_publication_commit": "bb6005d0243e22d80a7e7d2f86fcb6d576759318",
+        "manifest_blob": "d0082811b799decdc37c0bf645635f8f57aa45b8",
+        "manifest_sha256": "8ecbb00e0bd02a2c2f08dadb8c5fbacb25e61342662a4ee776338914ccdc4d78",
+        "completion_binding_blob": "8bc818e799e61db5f5f475467cbdecd85a0abb0d",
+        "counts": {
+          "artifact_paths": "13/13",
+          "manifest_payloads": "12/12",
+          "matrix": "123/123 x2 byte-identical",
+          "retained_v4": "84/84",
+          "cycle81_regressions": "31/31 rejected",
+          "controls": "20/20 distinct",
+          "legacy_identities": "48/48",
+          "parser": "18/18",
+          "io": "9/9",
+          "symlink_writes_prevented": "11/11",
+          "bodies_authenticated": "0/4",
+          "external_calls": 0,
+          "operational_executions": 0,
+          "deployments": 0
+        },
+        "retained_failure": "expectation-anchor mismatch corrected once"
       }
     },
     {
@@ -15005,10 +15029,10 @@
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T19:06:44Z",
       "started_at": "2026-09-13T19:06:44Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T19:18:02Z",
       "run_id": "20260913T185706Z-rpv009-v9-safety-recovery2",
       "execution_reference": "/root/c84_v9_safety_qa",
       "question": "Does exact published RPV-009 v9 pass bounded offline data-integrity Safety QA for path identities, parser types, record relations, resource cleanup and valid controls?",
@@ -15029,9 +15053,9 @@
         "Distinct valid controls accept; any unsafe accept or false reject rejects",
         "External/operational/deployment/provisioning 0; broader gates unchanged"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "REJECT: exact v9 identities 10/10, payloads 9/9, replay 108/108 x2 byte-identical. Fresh 129/135 with zero false rejects and six integrity blockers; Cycle82 five unsafe cases prevented but rejection controls.",
+      "output_sha256": "67520858ae0e52ded2f335981de0a33e1613f45e050bdca19f6ec4ec50d09bc0",
+      "error": "Independent Safety REJECT: hardlink alias, blocking FIFO, temporary pathname publish substitution, substituted-object cleanup deletion, constant retained outcomes, and contradiction with authenticated Cycle82 rejection.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T185706Z",
@@ -15042,9 +15066,40 @@
         "start_record_path": "research/operations/cycles/20260913T185706Z-cycle84-v9-safety-recovery2-start.md",
         "retry_of": "phase1-brahma-water-external-authority-operational-evidence-protocol-9-review-recovery-1/safety_ethics_governance::skeptic_red_team",
         "retry_ordinal": 1,
-        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "decision": "REJECT",
+        "finished_at": "2026-09-13T19:18:02Z",
+        "review_artifact_prefix": "research/operations/cycles/20260913T185706Z-cycle84-artifacts/rpv009_v9_safety_recovery",
+        "review_blob": "014458aa63124d40b6969e9bc8594c457a1a0749",
+        "result_blob": "3b1f8b53a14ba463bb53a98d6d9275ecd0c6029e",
+        "fresh_checks_blob": "6c075c72774daa3a35392078ab60951c4ed89314",
+        "replay_receipt_blob": "7fd094b373611e7f7e294b94089523bfeac275b4",
+        "validator_blob": "216062033d3de9c3644f533503030f1cc6410b64",
+        "review_manifest_blob": "cb076348591a3718a7785531ca5949b968e74bd2",
+        "counts": {
+          "target_paths": "10/10",
+          "manifest_payloads": "9/9",
+          "retained_replay": "108/108 x2",
+          "fresh_checks": "129/135",
+          "failures": 6,
+          "false_rejects": 0,
+          "cycle82_cases_prevented": "5/5",
+          "operational_executions": 0,
+          "external_calls": 0,
+          "deployments": 0,
+          "provisioning": 0,
+          "gate_promotions": 0
+        },
+        "critical_defects": [
+          "outside-root hardlink accepted",
+          "FIFO blocks before type check",
+          "temp pathname substitution publishes replacement bytes",
+          "cleanup deletes substituted object",
+          "three retained constant-outcome rows",
+          "synthetic Safety pass contradicts retained Cycle82 rejection"
+        ]
       }
     }
   ],
-  "updated_at": "2026-09-13T19:06:44Z"
+  "updated_at": "2026-09-13T19:18:02Z"
 }
