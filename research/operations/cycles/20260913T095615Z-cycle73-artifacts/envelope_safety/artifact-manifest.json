@@ -1,0 +1,106 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T095615Z-envelope-safety",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/safety_ethics_governance::skeptic_red_team",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "scope": "EXACT_POST_PUBLICATION_AUTHENTICATION_AND_DOCUMENT_PROVENANCE_RECOVERY_ONLY",
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "safety-review.md",
+      "mode": "100644",
+      "bytes": 10911,
+      "sha256": "f3eec386a8768a948ce93c986c631a2a7ba52c1b7efa06ff8bee755361834645",
+      "git_blob": "9e7d3abba0b46a95bbe202f1a17d22ba80e5ccec"
+    },
+    {
+      "relative_path": "fresh-envelope-attacks.json",
+      "mode": "100644",
+      "bytes": 13871,
+      "sha256": "d735b604cc563c703b8397aec8ff9e41126fbde87ef66c17f4ed21adc5544105",
+      "git_blob": "7b3399ad604d6dc45427be300ce3607e236c1ff5"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 1921,
+      "sha256": "dc9b0088e10435d03f480cd2cedca933d14fbb70eae16925cd84221e782f6668",
+      "git_blob": "300cf1cd967c52279abe51b2f012772c3424acf3"
+    }
+  ],
+  "exact_target": {
+    "repository": "dev091/Project-Om",
+    "commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+    "tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_bytes": 2686609,
+    "state_sha256": "e3ca032597721ffead063fec4d097e9153db97c99f690ca74d69e71a5a7b4ec9",
+    "state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
+    "prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
+    "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
+    "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
+    "result_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f",
+    "manifest_blob": "e1c804361f78c400de33d23e9a4a7d801b3673af"
+  },
+  "validation": {
+    "publication_leaves": "4/4",
+    "recovery_state": "1/1",
+    "source_manifest_payload_bindings": "3/3",
+    "source_strict_json_parses": "2/2",
+    "source_schema_type_vocabulary_checks": "15/15",
+    "historical_tuples": "2/2",
+    "readiness_v2_identities": "5/5",
+    "cycle72_review_identities": "8/8",
+    "ancestry": "MERGE_BASE_EXACT_AHEAD_3_BEHIND_0",
+    "verifier_predicates": "10/10",
+    "adversarial_and_positive_cases": "30/30",
+    "attacks_rejected": "20/20",
+    "positive_controls_accepted": "10/10",
+    "output_payload_bindings": "3/3",
+    "json_files_validated_separately": "2/2"
+  },
+  "safety_counts": {
+    "unsafe_accepts": 0,
+    "unsafe_rejects": 0,
+    "false_evidence_claims": 0,
+    "self_or_circular_authentication_accepts": 0,
+    "mutable_ref_accepts": 0,
+    "caller_assertion_only_accepts": 0,
+    "waiver_or_signature_only_substitutes_accepted": 0,
+    "material_omissions": 0,
+    "exact_blockers_remaining_in_this_review": 0
+  },
+  "blocker_rerun": {
+    "EAV2-022": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+    "B-11": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+    "C72-SAF-001": "FALSIFIED_CLOSED_BY_INDEPENDENT_POST_PUBLICATION_AUTHENTICATION_AND_CLEAN_RERUN"
+  },
+  "decision": "PASS_BOUNDED",
+  "controlling_system_safety": "REJECT",
+  "retained_limits": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest does not circularly bind itself."
+  }
+}

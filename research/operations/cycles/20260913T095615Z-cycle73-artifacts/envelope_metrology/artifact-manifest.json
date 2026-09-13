@@ -1,0 +1,97 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T095615Z-envelope-metrology",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/metrology_verification::reproducibility_reviewer",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "scope": "EXACT_IMMUTABLE_PUBLICATION_INTEGRITY_AND_REPRODUCIBILITY_ONLY",
+  "frozen_target": {
+    "repository": "dev091/Project-Om",
+    "commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+    "tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_bytes": 2686609,
+    "state_sha256": "e3ca032597721ffead063fec4d097e9153db97c99f690ca74d69e71a5a7b4ec9",
+    "state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
+    "artifact_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery"
+  },
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "metrology-review.md",
+      "mode": "100644",
+      "bytes": 7243,
+      "sha256": "eea227542c2e24cf69ba3ebdcd47504ad62fdfe62135d4a2e6ff33b850534049",
+      "git_blob": "72347ee132501155050f71ae1e1edda75110748d"
+    },
+    {
+      "relative_path": "reproduction.json",
+      "mode": "100644",
+      "bytes": 16860,
+      "sha256": "bbcb041e3137cf6c91a2afec59685039d271584da6f98833f551606ff907c8d2",
+      "git_blob": "7f25ef634ece5ef11aaa4514d51fcb387b88b554"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 2463,
+      "sha256": "c43aabe417f63ba5b17a778ffdddd929c4772bd4df006e21a6303168e33a0cec",
+      "git_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191"
+    }
+  ],
+  "validation": {
+    "payload_bindings": "3/3",
+    "payload_json_strict_duplicate_free_parses": "1/1",
+    "source_json_strict_duplicate_free_parses": "2/2",
+    "source_manifest_payloads": "3/3",
+    "publication_packet_paths": "4/4",
+    "operative_historical_tuples": "2/2",
+    "embedded_explanatory_tuple": "1/1",
+    "target_artifact_identities": "5/5",
+    "cycle72_review_artifact_identities": "8/8",
+    "ancestry_relationships": "2/2",
+    "verifier_protocol_conformance": "10/10",
+    "negative_controls": "11/11",
+    "contradictions": 0,
+    "omissions": 0,
+    "real_authority_gates_cleared": "0/1",
+    "manifest_self_binding_claimed": false
+  },
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "INTEGRITY_REPRODUCIBILITY_ONLY_CANNOT_CLEAR_SAFETY",
+  "real_authority_gate": {
+    "id": "RPV-009",
+    "total": 1,
+    "cleared_by_this_review": 0,
+    "outstanding": 1,
+    "status": "PRESERVED_NOT_EVALUATED"
+  },
+  "retained_limits": {
+    "controlling_safety": "REJECT",
+    "c72_saf_001": "OPEN_REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY",
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest binds only the three payloads finalized before it; its own identity must be established by a later external publication record to avoid circular self-reference."
+  }
+}
