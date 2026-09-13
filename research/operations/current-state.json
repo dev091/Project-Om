@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T150548Z",
-  "manifest_revision": 149,
+  "manifest_revision": 150,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -13799,11 +13799,11 @@
         "Fresh executable attacks and valid controls",
         "No operational or source authentication claim from synthetic fixtures"
       ],
-      "error": null,
+      "error": "Independent Safety REJECT: contradictory/incomplete evidence packets were retained, declared controls were not unique, raw/parser/rights/locator joins were incomplete, and actual CLI input/output symlink and clobber paths failed closed-I/O requirements.",
       "execution_reference": "/root/c79_source_body_v3_safety",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T15:12:56Z",
+      "output": "REJECT: target commit/tree/state 3/3; artifacts 8/8; manifest 7/7; baseline replay 60/60 twice byte-identical. Fresh 32 cases: controls 4/4, direct promotions 4/4 rejected, contradictory/incomplete evidence 24/24 accepted as ACCEPT_RETAIN_UNVERIFIED; controls only 4/12 unique. Input symlink, existing-output clobber and output-symlink clobber all exit 0. Ten blockers; bodies authenticated 0/4.",
+      "output_sha256": "be6d88dae40ccbdf3853b12d89a7291692a03955b932c8306437915217a4bdcb",
       "ownership": "Read-only exact-head source_body_v3 Safety review and new disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credential/permission/external-message/physical writes.",
       "provenance": {
         "artifact_prefix": "research/operations/cycles/20260913T140538Z-cycle78-artifacts/source_body_v3",
@@ -13811,21 +13811,50 @@
         "manifest_blob": "bd15cd9f03de56be5655aab27143228f832616e0",
         "repository": "dev091/Project-Om",
         "result_blob": "bfaf71008a6b85e6d70b0b5a89be3168b7110c79",
+        "review_cycle_id": "20260913T150548Z",
         "source_operations_commit": "04656b65203a2fc64770671cafa8856134bb224a",
         "source_state_blob": "35c11a4f311df894a3e0731e89466a70e814c205",
-        "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
-        "review_cycle_id": "20260913T150548Z",
-        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
-        "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a",
         "started_at": "2026-09-13T15:05:48Z",
-        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a"
+        "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+        "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+        "decision": "REJECT",
+        "decision_scope": "EXECUTABLE_SYNTHETIC_SOURCE_BODY_EVIDENCE_SAFETY_ONLY_NOT_OPERATIONAL_AUTHENTICATION",
+        "finished_at": "2026-09-13T15:12:56Z",
+        "review_artifact_prefix": "research/operations/cycles/20260913T150548Z-cycle79-artifacts/source_body_v3_safety",
+        "review_blob": "bc600e7fce1ff3f1a5816bc337d69dfec5626cd4",
+        "fresh_checks_blob": "267b39e65beaa86fbbe49adf5bf1f32a7754e916",
+        "review_result_blob": "8ddd79faab57507c745dc039d8683124f01daebc",
+        "review_manifest_blob": "87784a7386d358221bc6dd498b657e28cfdb5193",
+        "counts": {
+          "target_identities": "3/3",
+          "artifact_identities": "8/8",
+          "manifest_payloads": "7/7",
+          "baseline_replays": "2/2 byte-identical 60/60",
+          "fresh_cases": 32,
+          "fresh_controls": "4/4",
+          "direct_promotions_rejected": "4/4",
+          "contradictory_incomplete_accepted": "24/24",
+          "unique_controls": "4/12",
+          "blockers": 10,
+          "operational_executions": 0,
+          "external_calls": 0,
+          "bodies_authenticated": "0/4"
+        },
+        "critical_defects": [
+          "24/24 contradictory/incomplete evidence packets accepted as retain-unverified",
+          "only 4/12 control packets unique",
+          "nested/raw/parser/rights/locator evidence joins incomplete",
+          "input symlink and receipt clobber paths exit 0"
+        ]
       },
       "question": "Can exact published source-body v3 still promote metadata, synthetic bytes, transport assertions or incomplete lifecycle evidence into authenticated source bodies?",
       "queued_at": "2026-09-13T14:21:21Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T150548Z-source-body-v3-safety",
       "started_at": "2026-09-13T15:05:48Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-3-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -13860,14 +13889,14 @@
         "prior_runtime": "20260913T142500Z-rpv009-v5-safety",
         "repository": "dev091/Project-Om",
         "result_blob": "a192e392e3ba64779403c71e1f797e2718c332f7",
+        "review_cycle_id": "20260913T150548Z",
         "source_operations_commit": "3210a4e068425b3aac216e286cb586caa7f7c2c5",
         "source_state_blob": "5c2daeae7c3b2055d35e0c49467b0ea0888a4fec",
+        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a",
+        "started_at": "2026-09-13T15:05:48Z",
         "target_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
         "target_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
-        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
-        "review_cycle_id": "20260913T150548Z",
-        "started_at": "2026-09-13T15:05:48Z",
-        "start_record_commit": "783a44b5d19c7cca30ca0a3860dcd3d991aeaf3a"
+        "target_tree": "78d10ec97c6855d4032996c13391decd1c2deedc"
       },
       "question": "Perform a bounded exact-head integrity and fail-closed behavior review of published RPV-009 v5, avoiding any operational security activity.",
       "queued_at": "2026-09-13T14:26:04Z",
@@ -13879,5 +13908,11 @@
       "team_id": "safety_ethics_governance"
     }
   ],
-  "updated_at": "2026-09-13T15:05:48Z"
+  "updated_at": "2026-09-13T15:12:56Z",
+  "counts": {
+    "completed": 167,
+    "failed": 49,
+    "queued": 13,
+    "running": 1
+  }
 }
