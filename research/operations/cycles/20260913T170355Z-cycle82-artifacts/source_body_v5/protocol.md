@@ -33,6 +33,7 @@ Only the evaluator's recomputation is used for this synthetic candidate. JSON-Sc
 
 ## Acceptance matrix
 
+- The repository matrix is a compact closed descriptor set. Each descriptor binds ID, origin, kind, category, expected decision, source ID and variant; `evaluator.py` expands the complete packet deterministically at runtime. The >1 MiB body is materialized and rejected during evaluation, not embedded in the repository matrix.
 - Retained v4 cases: 84/84 required (12 controls, 48 legacy attacks, 24 Cycle79 attacks).
 - Cycle81 regressions: all 31/31 must reject with at least one reason code.
 - New controls: 8/8 accepted; all 20 controls must have unique canonical packet hashes.
