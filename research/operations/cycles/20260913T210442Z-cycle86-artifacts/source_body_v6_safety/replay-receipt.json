@@ -1,0 +1,54 @@
+{
+  "schema_version": "project-om.source-body-v6.independent-replay-receipt.v1",
+  "recorded_at": "2026-09-13T21:10:27Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "9eea2b057d906c710465829d46dd1bfd2ee99514",
+    "state_blob": "5088bc7e1245a7d1ec953f7931ba9dd126d4fc7a",
+    "artifact_prefix": "research/operations/cycles/20260913T185706Z-cycle84-artifacts/source_body_v6",
+    "manifest_blob": "d0082811b799decdc37c0bf645635f8f57aa45b8"
+  },
+  "commands": [
+    "python cycle84/source_body_v6/evaluator.py execute --matrix cycle84/source_body_v6/matrix.json --receipt cycle86/sourcev6_safety/independent-replay-1/replay.json --io-root cycle86/sourcev6_safety/independent-replay-1/io",
+    "python cycle84/source_body_v6/evaluator.py execute --matrix cycle84/source_body_v6/matrix.json --receipt cycle86/sourcev6_safety/independent-replay-2/replay.json --io-root cycle86/sourcev6_safety/independent-replay-2/io",
+    "cmp cycle86/sourcev6_safety/independent-replay-1/replay.json cycle86/sourcev6_safety/independent-replay-2/replay.json",
+    "cmp cycle86/sourcev6_safety/independent-replay-1/replay.json cycle84/source_body_v6/replay.json",
+    "python cycle86/sourcev6_safety/verifier.py"
+  ],
+  "run_1": {
+    "exit_code": 0,
+    "cases": 123,
+    "passed": 123,
+    "failed": 0,
+    "legacy_descriptor_identities": "48/48",
+    "parser_selftests": "18/18",
+    "io_selftests": "9/9",
+    "receipt_bytes": 57558,
+    "receipt_sha256": "2cc2f7d2c324e488f8af26942225be2187b188eee4c9778c519630d266538f4e"
+  },
+  "run_2": {
+    "exit_code": 0,
+    "cases": 123,
+    "passed": 123,
+    "failed": 0,
+    "legacy_descriptor_identities": "48/48",
+    "parser_selftests": "18/18",
+    "io_selftests": "9/9",
+    "receipt_bytes": 57558,
+    "receipt_sha256": "2cc2f7d2c324e488f8af26942225be2187b188eee4c9778c519630d266538f4e"
+  },
+  "byte_identical_to_each_other": true,
+  "byte_identical_to_published_replay": true,
+  "published_replay_git_blob": "0c426221c161d16361ae141095738230e3a0980a",
+  "authority_boundary": {
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4",
+    "source_body_state": "UNAVAILABLE_UNVERIFIED_4_OF_4",
+    "external_calls": 0,
+    "operational_executions": 0,
+    "deployments": 0,
+    "provisioning": 0,
+    "physical_actions": 0,
+    "gate_promotions": 0
+  }
+}
