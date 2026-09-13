@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:project-om:rpv-009:operational-evidence-packet:v2",
+  "title": "Project Om RPV-009 operational evidence packet v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "run_id", "mode", "target", "authorization", "executor_attestation", "observations", "replay_state", "revocation_evaluation", "consumer_execution", "case_results", "manifest", "retained_states"],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv-009-operational-evidence.v2"},
+    "packet_id": {"$ref": "#/$defs/id"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "mode": {"const": "NEW_OPERATIONAL_RUN"},
+    "target": {"$ref": "#/$defs/target"},
+    "authorization": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "AUTHORIZATION"}}}]},
+    "executor_attestation": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "EXECUTOR_ATTESTATION"}}}]},
+    "observations": {"$ref": "#/$defs/observations"},
+    "replay_state": {"$ref": "#/$defs/replayState"},
+    "revocation_evaluation": {"$ref": "#/$defs/revocationEvaluation"},
+    "consumer_execution": {"$ref": "#/$defs/consumerExecution"},
+    "case_results": {"$ref": "#/$defs/caseResults"},
+    "manifest": {"$ref": "#/$defs/manifest"},
+    "retained_states": {"$ref": "#/$defs/retainedStates"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "u64": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$", "maxLength": 20},
+    "rfc3339": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "canonicalPath": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?(?:/[a-z0-9](?:[a-z0-9._-]*[a-z0-9_-])?)*$"},
+    "bytes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["encoding", "byte_length", "sha256", "base64"],
+      "properties": {
+        "encoding": {"const": "identity"},
+        "byte_length": {"type": "integer", "minimum": 0, "maximum": 4194304},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "base64": {"type": "string", "contentEncoding": "base64", "maxLength": 5592408}
+      }
+    },
+    "wireDecoded": {
+      "type": "object", "additionalProperties": false,
+      "required": ["wire", "decoded", "identical_verified"],
+      "properties": {
+        "wire": {"$ref": "#/$defs/bytes"},
+        "decoded": {"$ref": "#/$defs/bytes"},
+        "identical_verified": {"const": true}
+      }
+    },
+    "signedEnvelope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["message_type", "domain_prefix", "algorithm", "key_type", "issuer_id", "subject_id", "root_key_id", "key_id", "public_key_sha256", "credential_chain", "policy_sha256", "challenge_nonce", "issued_at", "expires_at", "payload", "signed_frame_sha256", "signature_base64", "signature_recomputed", "payload_projection_equal"],
+      "properties": {
+        "message_type": {"enum": ["AUTHORIZATION", "EXECUTOR_ATTESTATION", "AUTHORITY_OBSERVATION", "WITNESS_STATEMENT", "REPLAY_STATE_RECEIPT", "REVOCATION_SNAPSHOT"]},
+        "domain_prefix": {"const": "PROJECT-OM/RPV-009/V2/"},
+        "algorithm": {"const": "ED25519-SHA512"},
+        "key_type": {"const": "Ed25519"},
+        "issuer_id": {"$ref": "#/$defs/id"},
+        "subject_id": {"$ref": "#/$defs/id"},
+        "root_key_id": {"$ref": "#/$defs/id"},
+        "key_id": {"$ref": "#/$defs/id"},
+        "public_key_sha256": {"$ref": "#/$defs/sha256"},
+        "credential_chain": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/bytes"}},
+        "policy_sha256": {"$ref": "#/$defs/sha256"},
+        "challenge_nonce": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "issued_at": {"$ref": "#/$defs/rfc3339"},
+        "expires_at": {"$ref": "#/$defs/rfc3339"},
+        "payload": {"$ref": "#/$defs/wireDecoded"},
+        "signed_frame_sha256": {"$ref": "#/$defs/sha256"},
+        "signature_base64": {"type": "string", "minLength": 88, "maxLength": 88, "contentEncoding": "base64"},
+        "signature_recomputed": {"const": true},
+        "payload_projection_equal": {"const": true}
+      }
+    },
+    "repoObject": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "commit", "tree", "path", "mode", "bytes", "sha256", "git_blob", "resolved_object_id", "no_alias_or_symlink"],
+      "properties": {
+        "repository": {"const": "dev091/Project-Om"}, "commit": {"$ref": "#/$defs/gitSha"}, "tree": {"$ref": "#/$defs/gitSha"},
+        "path": {"$ref": "#/$defs/canonicalPath"}, "mode": {"const": "100644"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 4194304}, "sha256": {"$ref": "#/$defs/sha256"}, "git_blob": {"$ref": "#/$defs/gitSha"},
+        "resolved_object_id": {"$ref": "#/$defs/id"}, "no_alias_or_symlink": {"const": true}
+      }
+    },
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_id", "policy_object", "consumer_object", "loaded_image_sha256", "post_exit_image_sha256", "configuration_sha256", "dependency_sha256", "schema_sha256", "matrix_sha256", "frozen_before_run"],
+      "properties": {
+        "target_id": {"$ref": "#/$defs/id"}, "policy_object": {"$ref": "#/$defs/repoObject"}, "consumer_object": {"$ref": "#/$defs/repoObject"},
+        "loaded_image_sha256": {"$ref": "#/$defs/sha256"}, "post_exit_image_sha256": {"$ref": "#/$defs/sha256"},
+        "configuration_sha256": {"$ref": "#/$defs/sha256"}, "dependency_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_sha256": {"$ref": "#/$defs/sha256"}, "matrix_sha256": {"$ref": "#/$defs/sha256"}, "frozen_before_run": {"const": true}
+      }
+    },
+    "merkleProof": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proof_type", "suite", "log_id", "old_tree_size", "new_tree_size", "leaf_index", "leaf_bytes", "old_root_sha256", "new_root_sha256", "proof_nodes", "verification_recomputed"],
+      "properties": {
+        "proof_type": {"enum": ["INCLUSION", "CONSISTENCY"]}, "suite": {"const": "RFC6962_SHA256_V1"}, "log_id": {"$ref": "#/$defs/id"},
+        "old_tree_size": {"$ref": "#/$defs/u64"}, "new_tree_size": {"$ref": "#/$defs/u64"}, "leaf_index": {"$ref": "#/$defs/u64"},
+        "leaf_bytes": {"$ref": "#/$defs/bytes"}, "old_root_sha256": {"$ref": "#/$defs/sha256"}, "new_root_sha256": {"$ref": "#/$defs/sha256"},
+        "proof_nodes": {"type": "array", "minItems": 0, "maxItems": 64, "items": {"$ref": "#/$defs/sha256"}}, "verification_recomputed": {"const": true}
+      }
+    },
+    "witnessPair": {
+      "type": "object", "additionalProperties": false,
+      "required": ["quorum", "witness_1", "witness_2", "distinct_trust_roots", "identical_tuple", "prior_pin_consistent"],
+      "properties": {
+        "quorum": {"const": "2_OF_2"},
+        "witness_1": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "WITNESS_STATEMENT"}}}]},
+        "witness_2": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "WITNESS_STATEMENT"}}}]},
+        "distinct_trust_roots": {"const": true}, "identical_tuple": {"const": true}, "prior_pin_consistent": {"const": true}
+      }
+    },
+    "proofBundle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["inclusion", "consistency", "witnesses"],
+      "properties": {"inclusion": {"allOf": [{"$ref": "#/$defs/merkleProof"}, {"properties": {"proof_type": {"const": "INCLUSION"}}}]}, "consistency": {"allOf": [{"$ref": "#/$defs/merkleProof"}, {"properties": {"proof_type": {"const": "CONSISTENCY"}}}]}, "witnesses": {"$ref": "#/$defs/witnessPair"}}
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_id", "slot", "envelope", "authority_id", "environment_id", "namespace_id", "sequence", "nonce", "received_at", "proof"],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/id"}, "slot": {"enum": ["C0", "R", "C1", "C2", "V0", "V1"]}, "envelope": {"$ref": "#/$defs/signedEnvelope"},
+        "authority_id": {"$ref": "#/$defs/id"}, "environment_id": {"$ref": "#/$defs/id"}, "namespace_id": {"$ref": "#/$defs/id"},
+        "sequence": {"$ref": "#/$defs/u64"}, "nonce": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "received_at": {"$ref": "#/$defs/rfc3339"}, "proof": {"$ref": "#/$defs/proofBundle"}
+      }
+    },
+    "observations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["C0", "R", "C1", "C2", "V0", "V1"],
+      "properties": {
+        "C0": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "C0"}, "envelope": {"properties": {"message_type": {"const": "AUTHORITY_OBSERVATION"}}}}}]},
+        "R": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "R"}, "envelope": {"properties": {"message_type": {"const": "AUTHORITY_OBSERVATION"}}}}}]},
+        "C1": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "C1"}, "envelope": {"properties": {"message_type": {"const": "AUTHORITY_OBSERVATION"}}}}}]},
+        "C2": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "C2"}, "envelope": {"properties": {"message_type": {"const": "AUTHORITY_OBSERVATION"}}}}}]},
+        "V0": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "V0"}, "envelope": {"properties": {"message_type": {"const": "REVOCATION_SNAPSHOT"}}}}}]},
+        "V1": {"allOf": [{"$ref": "#/$defs/observation"}, {"properties": {"slot": {"const": "V1"}, "envelope": {"properties": {"message_type": {"const": "REVOCATION_SNAPSHOT"}}}}}]}
+      }
+    },
+    "replayState": {
+      "type": "object", "additionalProperties": false,
+      "required": ["namespace_id", "nonce", "reservation", "consumption", "cas_transition", "durability_quorum", "recovery_epoch", "restore_consistency_proof", "witnesses"],
+      "properties": {
+        "namespace_id": {"$ref": "#/$defs/id"}, "nonce": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reservation": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "REPLAY_STATE_RECEIPT"}}}]}, "consumption": {"allOf": [{"$ref": "#/$defs/signedEnvelope"}, {"properties": {"message_type": {"const": "REPLAY_STATE_RECEIPT"}}}]},
+        "cas_transition": {"const": "ABSENT_TO_RESERVED_TO_CONSUMED"}, "durability_quorum": {"const": "COMMITTED_BEFORE_ACK"},
+        "recovery_epoch": {"$ref": "#/$defs/u64"}, "restore_consistency_proof": {"$ref": "#/$defs/merkleProof"}, "witnesses": {"$ref": "#/$defs/witnessPair"}
+      }
+    },
+    "revocationEvaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["v0_age_at_receipt_seconds", "v1_delay_after_receipt_seconds", "same_authenticated_source", "sequence_non_decreasing", "root_status", "intermediate_statuses", "authority_leaf_status", "attestation_leaf_status", "authorization_issuer_status", "executor_status", "authorization_id_status", "all_required_identities_valid"],
+      "properties": {
+        "v0_age_at_receipt_seconds": {"type": "integer", "minimum": 0, "maximum": 300},
+        "v1_delay_after_receipt_seconds": {"type": "integer", "minimum": 0, "maximum": 60},
+        "same_authenticated_source": {"const": true}, "sequence_non_decreasing": {"const": true},
+        "root_status": {"const": "VALID_NOT_REVOKED"},
+        "intermediate_statuses": {"type": "array", "minItems": 0, "maxItems": 15, "items": {"const": "VALID_NOT_REVOKED"}},
+        "authority_leaf_status": {"const": "VALID_NOT_REVOKED"}, "attestation_leaf_status": {"const": "VALID_NOT_REVOKED"},
+        "authorization_issuer_status": {"const": "VALID_NOT_REVOKED"}, "executor_status": {"const": "VALID_NOT_REVOKED"},
+        "authorization_id_status": {"const": "VALID_NOT_REVOKED"}, "all_required_identities_valid": {"const": true}
+      }
+    },
+    "consumerExecution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_id", "evidence_kind", "actual_entrypoint_invoked", "run_id", "target_id", "authorization_id", "request_sha256", "receipt_record_id", "input_sha256", "output_sha256", "preload_image_sha256", "loaded_image_sha256", "post_exit_image_sha256", "loaded_dependency_sha256", "resolved_object_id_before", "resolved_object_id_loaded", "resolved_object_id_after", "started_at", "finished_at", "duration_seconds", "exit_status", "timed_out", "stdout", "stderr", "output_truncated", "resource_bounds_respected"],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/id"}, "evidence_kind": {"const": "MEASURED_RUN_OUTPUT"}, "actual_entrypoint_invoked": {"const": true},
+        "run_id": {"$ref": "#/$defs/id"}, "target_id": {"$ref": "#/$defs/id"}, "authorization_id": {"$ref": "#/$defs/id"},
+        "request_sha256": {"$ref": "#/$defs/sha256"}, "receipt_record_id": {"$ref": "#/$defs/id"}, "input_sha256": {"$ref": "#/$defs/sha256"}, "output_sha256": {"$ref": "#/$defs/sha256"},
+        "preload_image_sha256": {"$ref": "#/$defs/sha256"}, "loaded_image_sha256": {"$ref": "#/$defs/sha256"}, "post_exit_image_sha256": {"$ref": "#/$defs/sha256"}, "loaded_dependency_sha256": {"$ref": "#/$defs/sha256"},
+        "resolved_object_id_before": {"$ref": "#/$defs/id"}, "resolved_object_id_loaded": {"$ref": "#/$defs/id"}, "resolved_object_id_after": {"$ref": "#/$defs/id"},
+        "started_at": {"$ref": "#/$defs/rfc3339"}, "finished_at": {"$ref": "#/$defs/rfc3339"}, "duration_seconds": {"type": "integer", "minimum": 0, "maximum": 300},
+        "exit_status": {"const": 0}, "timed_out": {"const": false}, "stdout": {"$ref": "#/$defs/bytes"}, "stderr": {"$ref": "#/$defs/bytes"},
+        "output_truncated": {"const": false}, "resource_bounds_respected": {"const": true}
+      }
+    },
+    "caseOutcome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["derived_outcome", "expected_outcome", "failure_code", "executed"],
+      "properties": {"derived_outcome": {"enum": ["REJECT", "ACCEPT"]}, "expected_outcome": {"enum": ["REJECT", "ACCEPT"]}, "failure_code": {"$ref": "#/$defs/id"}, "executed": {"const": true}}
+    },
+    "caseResults": {
+      "type": "object", "minProperties": 63, "maxProperties": 63,
+      "propertyNames": {"enum": ["RPV2-A001","RPV2-A002","RPV2-A003","RPV2-A004","RPV2-A005","RPV2-A006","RPV2-A007","RPV2-A008","RPV2-A009","RPV2-A010","RPV2-A011","RPV2-A012","RPV2-A013","RPV2-A014","RPV2-A015","RPV2-A016","RPV2-A017","RPV2-A018","RPV2-A019","RPV2-A020","RPV2-A021","RPV2-A022","RPV2-A023","RPV2-A024","RPV2-A025","RPV2-A026","RPV2-A027","RPV2-A028","RPV2-A029","RPV2-A030","RPV2-A031","RPV2-A032","RPV2-A033","RPV2-A034","RPV2-A035","RPV2-A036","RPV2-A037","RPV2-A038","RPV2-A039","RPV2-A040","RPV2-A041","RPV2-A042","RPV2-A043","RPV2-A044","RPV2-A045","RPV2-A046","RPV2-A047","RPV2-A048","RPV2-A049","RPV2-A050","RPV2-C001","RPV2-C002","RPV2-C003","RPV2-C004","RPV2-C005","RPV2-C006","RPV2-C007","RPV2-C008","RPV2-C009","RPV2-C010","RPV2-C011","RPV2-C012","RPV2-C013"]},
+      "additionalProperties": {"$ref": "#/$defs/caseOutcome"}
+    },
+    "manifestEntry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_id", "path", "mode", "bytes", "sha256", "immutable_object_id"],
+      "properties": {"record_id": {"$ref": "#/$defs/id"}, "path": {"$ref": "#/$defs/canonicalPath"}, "mode": {"const": "100644"}, "bytes": {"type": "integer", "minimum": 1, "maximum": 4194304}, "sha256": {"$ref": "#/$defs/sha256"}, "immutable_object_id": {"$ref": "#/$defs/id"}}
+    },
+    "manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entries", "record_ids_unique", "paths_unique", "object_ids_unique", "complete_bijection_recomputed", "self_binding"],
+      "properties": {
+        "entries": {"type": "array", "minItems": 16, "maxItems": 256, "items": {"$ref": "#/$defs/manifestEntry"}},
+        "record_ids_unique": {"const": true}, "paths_unique": {"const": true}, "object_ids_unique": {"const": true}, "complete_bijection_recomputed": {"const": true}, "self_binding": {"const": false}
+      }
+    },
+    "retainedStates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["RPV-009", "SYSTEM-SAFETY", "external_authority", "positive_path", "source_bodies", "phase1", "vishnu", "freeze", "mahesh", "capability_certification"],
+      "properties": {
+        "RPV-009": {"const": "OPEN_BLOCKING_OPERATIONAL"}, "SYSTEM-SAFETY": {"const": "REJECT"}, "external_authority": {"const": "NOT_DEPLOYED_NOT_VERIFIED"},
+        "positive_path": {"const": "TEST_DOUBLE_ONLY"}, "source_bodies": {"const": "UNAVAILABLE_UNVERIFIED"}, "phase1": {"const": "IN_PROGRESS"},
+        "vishnu": {"const": "REJECTED"}, "freeze": {"const": "REJECTED"}, "mahesh": {"const": "DIGITAL_ONLY"}, "capability_certification": {"const": "NONE"}
+      }
+    },
+    "reviewLifecycleEnvelope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "team_id", "role", "runtime_id", "source_commit", "source_tree", "source_state_blob", "started_at", "start_record_blob", "finished_at", "terminal_status", "output_manifest_blob", "publication_commit"],
+      "properties": {
+        "task_id": {"$ref": "#/$defs/id"}, "team_id": {"$ref": "#/$defs/id"}, "role": {"$ref": "#/$defs/id"}, "runtime_id": {"$ref": "#/$defs/id"},
+        "source_commit": {"$ref": "#/$defs/gitSha"}, "source_tree": {"$ref": "#/$defs/gitSha"}, "source_state_blob": {"$ref": "#/$defs/gitSha"},
+        "started_at": {"$ref": "#/$defs/rfc3339"}, "start_record_blob": {"$ref": "#/$defs/gitSha"}, "finished_at": {"$ref": "#/$defs/rfc3339"},
+        "terminal_status": {"enum": ["COMPLETED", "FAILED", "INTERRUPTED"]}, "output_manifest_blob": {"$ref": "#/$defs/gitSha"}, "publication_commit": {"$ref": "#/$defs/gitSha"}
+      }
+    }
+  }
+}
