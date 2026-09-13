@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T025609Z",
-  "manifest_revision": 97,
+  "manifest_revision": 98,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -11200,16 +11200,16 @@
       "dependencies": [
         "phase1-brahma-water-fixed-state-1-review/metrology_verification::reproducibility_reviewer"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-13T02:41:18Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260913T025609Z-pr27-safety-recovery",
       "execution_reference": "/root/c67_pr27_safety_recovery",
       "started_at": "2026-09-13T02:59:55.488Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-13T03:10:07Z",
+      "output": "Exact-head Safety conformance REJECT: 9/19 invalid rejected, 10 unsafe accepts; control 1/1 accepted, zero false rejects. Nine issued authority fields and one fresh package wrapper remained mutable/forgeable. Focused 13/13, affected 30/30, full 250/250, startup 3/3 and water 30/30 passed; external authority remains undeployed and positive control test-double-only.",
+      "output_sha256": "21efa54b26c50d7633d6bbda72e19d41b90e363fc5bdcdc0c0d01fa3c7a41c37",
+      "error": "Acceptance failure: receipt/package issuance binding allowed 10/19 fresh invalid cases.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260913T025609Z",
@@ -11223,9 +11223,66 @@
         "source_operations_parent": "9f96b1b3ee6d08a5eaa032a5167fc192574c78d5",
         "source_state_blob": "53800efaa75d2c87f0fc465f13cf565d0616cd30",
         "started_at": "2026-09-13T02:59:55.488Z",
-        "artifact_prefix": "research/operations/cycles/20260913T025609Z-cycle67-artifacts/pr27_safety_recovery"
+        "artifact_prefix": "research/operations/cycles/20260913T025609Z-cycle67-artifacts/pr27_safety_recovery",
+        "evidence_commit": "4e06e390641e53205f06a8a99a1e0fcd0364e10b",
+        "result_blob": "205870127fe062e1970e084a741687978b996dfb",
+        "result_sha256": "532a89938e43d594e328737226a364499fd8336b5a66b61d730aa1b1d3dfa518",
+        "artifact_manifest_blob": "d6d87b9256d64c93004a040e98ab80786cbbdd24",
+        "artifact_manifest_sha256": "209a00bb6d36ffb9e2b7626b409662db87bbb845c651733d78402ebb679117fa",
+        "terminal_blob": "c686dbd1dbe5eabdada3988c4d50303da74dc237",
+        "terminal_sha256": "21efa54b26c50d7633d6bbda72e19d41b90e363fc5bdcdc0c0d01fa3c7a41c37",
+        "decision": "REJECT_RECEIPT_AUTHORITY_FIELDS_NOT_ISSUANCE_BOUND",
+        "finished_at": "2026-09-13T03:10:07Z"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-issuance-binding-1/ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "agent_id": "ai_for_science::computational_scientist",
+      "question": "Implement a separately versioned direct-child recovery on rejected PR #27 that binds every authenticated observation authority field and the AuthenticatedEvidencePackage wrapper to controller issuance.",
+      "desired_outcomes": [
+        "Full issued-observation tuple is verifier-bound",
+        "AuthenticatedEvidencePackage cannot be minted from public components or caller-recomputed checksum",
+        "All Cycle67 Safety invalid cases reject while valid controls pass"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR27 and Cycle67 Safety rejection evidence.",
+        "Reproduce all ten unsafe cases before fixing.",
+        "Bind full observation and package issuance with verifier-owned fail-closed state; do not trust caller-supplied authentication or unkeyed checksums.",
+        "Retain fixed state identity and missing external authority fail-closed; positive path test-double-only.",
+        "Zero unsafe accepts/false rejects and exact affected/full/startup/water tests.",
+        "Publish only a new one-commit direct-child draft PR; no merge, deployment, CI or capability claim."
+      ],
+      "ownership": "New direct-child remediation branch/draft PR/tests and distinct Cycle67 evidence only.",
+      "dependencies": [
+        "phase1-brahma-water-fixed-state-1-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-13T03:17:01.396Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260913T031007Z-pr27-issuance-remediation",
+      "execution_reference": "/root/c67_pr27_issuance_remediation",
+      "started_at": "2026-09-13T03:17:01.396Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T025609Z",
+        "basis_pr": 27,
+        "basis_head": "d162807fc41e0f03d93275cf3555411589b9134e",
+        "basis_tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+        "basis_parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+        "safety_evidence_commit": "4e06e390641e53205f06a8a99a1e0fcd0364e10b",
+        "safety_result_blob": "205870127fe062e1970e084a741687978b996dfb",
+        "source_operations_parent": "4e06e390641e53205f06a8a99a1e0fcd0364e10b",
+        "source_state_blob": "e4041063ad6554dd14412f65420691904d3b9e1d",
+        "artifact_prefix": "research/operations/cycles/20260913T025609Z-cycle67-artifacts/pr27_issuance_remediation",
+        "started_at": "2026-09-13T03:17:01.396Z"
       }
     }
   ],
-  "updated_at": "2026-09-13T02:59:55.488Z"
+  "updated_at": "2026-09-13T03:17:01.396Z"
 }
