@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 170,
+    "completed": 171,
     "failed": 54,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T170355Z",
-  "manifest_revision": 160,
+  "manifest_revision": 161,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -14485,13 +14485,14 @@
       ],
       "error": null,
       "execution_reference": "/root/c82_rpv_v8",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T17:14:16Z",
+      "output": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY: 98/98 x2 byte-identical; retained v7 84/84, Cycle81 regressions 9/9, attacks 67/67, controls 16/16, parser 9/9, I/O 6/6, unsafe accepts 0, false rejects 0. Preserved command typo and 96/98 expectation-code failure; one diagnosed correction. Operational/external/deployment/provisioning 0.",
+      "output_sha256": "6f1cb03884fc64164b09426ccab4de3942b81042f33cf77a8cb94dbacedbe8b5",
       "ownership": "Future-cycle v8 synthetic evaluator/protocol artifacts only; no PR/main/operations/deployment/provisioning/credentials/permissions/external messages/paid services/physical actions.",
       "provenance": {
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "cycle_id": "20260913T160648Z",
+        "execution_cycle_id": "20260913T170355Z",
         "repository": "dev091/Project-Om",
         "safety_fresh_checks_blob": "d1f2ed6c295e36ee11bdaa2e3a7cdd72682e187f",
         "safety_manifest_blob": "89f8e4257e9f19d7eb8d3a9aa7b98cf78f175f30",
@@ -14501,15 +14502,41 @@
         "source_candidate_commit": "89a08b3080effce22d529c44d7cb5d240890637a",
         "source_candidate_state_blob": "7d2f300ed30251dd7d8851ec4cd9341c558c8802",
         "source_manifest_blob": "a01062c97979bd923bc75b409b67f823f5cc9701",
-        "execution_cycle_id": "20260913T170355Z",
-        "start_record_commit": "ce2dbf61c7411f212f46c0fe8c8b7a379aa5385a"
+        "start_record_commit": "ce2dbf61c7411f212f46c0fe8c8b7a379aa5385a",
+        "decision": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY",
+        "finished_at": "2026-09-13T17:14:16Z",
+        "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8",
+        "candidate_commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+        "candidate_state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0",
+        "manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+        "counts": {
+          "payload_blobs": "10/10",
+          "manifest_payloads": "9/9",
+          "matrix": "98/98 x2 byte-identical",
+          "retained_v7": "84/84",
+          "cycle81_regressions": "9/9",
+          "attacks": "67/67",
+          "controls": "16/16",
+          "parser": "9/9",
+          "io": "6/6",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "operational_executions": 0,
+          "external_calls": 0,
+          "deployments": 0,
+          "provisioning": 0
+        },
+        "retained_failures": [
+          "initial command typo",
+          "96/98 expected-code failure corrected once"
+        ]
       },
       "question": "Construct separately versioned RPV-009 v8 closing all five v7 Safety blockers and nine fresh unsafe accepts.",
       "queued_at": "2026-09-13T16:35:56Z",
       "role": "computational_scientist",
       "run_id": "20260913T170355Z-rpv009-v8",
       "started_at": "2026-09-13T17:03:55Z",
-      "status": "running",
+      "status": "completed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-8-recovery/scientific_computing::computational_scientist",
       "team_id": "scientific_computing"
     },
@@ -14541,6 +14568,7 @@
       "ownership": "Future-cycle source-body v5 protocol/evaluator synthetic artifacts only; no external acquisition, credentials, deployment, PR/main/operations, messages or physical actions.",
       "provenance": {
         "cycle_id": "20260913T160648Z",
+        "execution_cycle_id": "20260913T170355Z",
         "repository": "dev091/Project-Om",
         "safety_fresh_checks_blob": "aace34cd6b826cb0beb5f75dd61d927d8592a361",
         "safety_manifest_blob": "68dff750fc8e1b0ffb31f7e08f7029a8dbfa097a",
@@ -14551,8 +14579,13 @@
         "source_candidate_commit": "4ab53efeaea3e5885a67bebf891bcf8cc2d93db0",
         "source_candidate_state_blob": "22ed0d7add0558e4396252d8b714bda34ab4dbab",
         "source_candidate_tree": "879370d82338aa4721031e073ea7aa8934bc1fc5",
-        "execution_cycle_id": "20260913T170355Z",
-        "start_record_commit": "ce2dbf61c7411f212f46c0fe8c8b7a379aa5385a"
+        "start_record_commit": "ce2dbf61c7411f212f46c0fe8c8b7a379aa5385a",
+        "publication_failure": {
+          "at": "2026-09-13T17:18:26Z",
+          "reason": "connector output truncated local 6451130-byte matrix to 1048607 characters",
+          "disposition": "FAILED_NOT_ACCEPTED_COMPACTION_AND_REBIND_IN_PROGRESS",
+          "truncated_commit": "2c352f5eafc4289d1311df4ce3b3d345d6e0ef2f"
+        }
       },
       "question": "Construct source-body v5 recovery closing all eight source-body v4 Safety blockers and 31 fresh unsafe accepts while retaining 0/4 unavailable-unverified bodies.",
       "queued_at": "2026-09-13T16:35:56Z",
@@ -14562,7 +14595,50 @@
       "status": "running",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-5/epistemology_frontier::literature_reviewer",
       "team_id": "epistemology_frontier"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-8-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "status": "running",
+      "queued_at": "2026-09-13T17:17:40Z",
+      "started_at": "2026-09-13T17:18:26Z",
+      "finished_at": null,
+      "run_id": "20260913T171826Z-rpv009-v8-safety",
+      "execution_reference": "/root/c82_rpv_v8_safety",
+      "question": "Can exact published RPV-009 v8 still accept type-confused, surrogate-containing, relationally inconsistent or file-unsafe synthetic evidence under fresh independent challenge?",
+      "ownership": "Read-only exact-head v8 Safety review and disjoint review artifacts only; no candidate/source/PR/main/operations/external/deployment/credential/permission/message/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-8-recovery/scientific_computing::computational_scientist"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Fresh benign malformed-data and relation-consistency cases",
+        "No operational or gate claim"
+      ],
+      "acceptance_criteria": [
+        "Authenticate commit 436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4, state blob f74ff226f8f4bd032fd78a04e163af87bc4ceef0 and all ten artifact paths",
+        "Replay 98/98 twice byte-identically and preserve prior failures",
+        "Freshly challenge all five v7 blockers, nine mapped regressions, exact scalar types, lone-surrogate rejection, closed schemas/joins/anchors and bounded file I/O",
+        "Use distinct valid controls; reject any unsafe accept or false reject",
+        "Operational/external/deployment/provisioning 0; gates unchanged; Metrology only after valid Safety pass"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T170355Z",
+        "target_commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+        "target_state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0",
+        "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8",
+        "manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+        "start_record_commit": "f8eb4d73c06b8a2deb7fa9a5a14a4d11f5b120b4",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      }
     }
   ],
-  "updated_at": "2026-09-13T17:03:55Z"
+  "updated_at": "2026-09-13T17:18:26Z"
 }
