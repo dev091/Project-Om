@@ -1,0 +1,109 @@
+{
+  "schema_version": "project-om.cycle68-process-remediation-tests.v1",
+  "candidate_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+  "candidate_tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+  "pre_fix": {
+    "basis_head": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "invalid_cases": 32,
+    "rejected": 30,
+    "unsafe_accepts": 2,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3,
+    "false_rejects": 0,
+    "artifact": "prefix-pr28-conformance.json",
+    "expected_nonzero_disposition": true
+  },
+  "post_fix": {
+    "invalid_cases": 32,
+    "rejected": 32,
+    "unsafe_accepts": 0,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3,
+    "false_rejects": 0,
+    "exit": 0,
+    "artifact": "postfix-conformance.json"
+  },
+  "tests": [
+    {
+      "scope": "focused_process_and_controller",
+      "command": "python3 -m unittest -v tests.test_brahma_remote_binding_controller",
+      "passed": 18,
+      "failed": 0,
+      "exit": 0,
+      "duration_seconds": 9.510
+    },
+    {
+      "scope": "affected_controller_and_safe_water",
+      "command": "python3 -m unittest -v tests.test_brahma_remote_binding_controller tests.test_brahma_safe_water_contract",
+      "passed": 35,
+      "failed": 0,
+      "exit": 0,
+      "duration_seconds": 33.840
+    },
+    {
+      "scope": "full_dependency_complete",
+      "command": "python3 -m unittest discover -s tests -p test_*.py -v",
+      "passed": 255,
+      "failed": 0,
+      "exit": 0,
+      "duration_seconds": 38.202
+    },
+    {
+      "scope": "startup",
+      "command": "python3 -m unittest -v tests.test_council_startup",
+      "passed": 3,
+      "failed": 0,
+      "exit": 0
+    },
+    {
+      "scope": "safe_water_contract",
+      "command": "python3 -m unittest -v tests.test_brahma_safe_water_contract",
+      "passed": 17,
+      "failed": 0,
+      "exit": 0
+    },
+    {
+      "scope": "water_reference",
+      "command": "python3 -m unittest -v tests.test_water_reference",
+      "passed": 13,
+      "failed": 0,
+      "exit": 0
+    }
+  ],
+  "water_replay": {
+    "runs": 2,
+    "exits": [0, 0],
+    "bytes_each": 7424,
+    "sha256_each": [
+      "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    ],
+    "byte_identical": true
+  },
+  "negative_attempts_preserved": [
+    {
+      "attempt": "initial_focused",
+      "status": "failed",
+      "finding": "loader helper placement returned None and Cycle68 provenance schema differed from Cycle67 assumptions",
+      "remediation": "corrected helper control flow and bound the actual Cycle68 path_bindings schema"
+    },
+    {
+      "attempt": "initial_affected",
+      "status": "failed",
+      "finding": "one setup error because reconstructed checkout lacked the exact PR28 parent commit object required by commit-tree regression fixture",
+      "remediation": "installed a local non-published object-db test placeholder with the authenticated tree/parent; remote identity remained connector-authenticated"
+    },
+    {
+      "attempt": "initial_full_discovery",
+      "status": "failed",
+      "finding": "unqualified unittest discovery found zero tests and exited 5",
+      "remediation": "reran once with explicit tests start directory and test_*.py pattern"
+    },
+    {
+      "attempt": "initial_retained_wrapper",
+      "status": "failed",
+      "finding": "retained reviewer materializer hardcoded the Cycle67 fixture path",
+      "remediation": "wrapper changed only materialization to exact Cycle68 provenance bytes; reviewer cases and dispositions stayed unchanged"
+    }
+  ]
+}
