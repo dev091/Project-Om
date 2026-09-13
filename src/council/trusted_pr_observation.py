@@ -27,49 +27,67 @@ LOCAL_STATE = "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH"
 OBSERVATION_SCHEMA = "project-om.native-github-pr-observation.v1"
 REPOSITORY = "dev091/Project-Om"
 REPOSITORY_ID = 1362058380
-PULL_REQUEST = 27
-HEAD_REVISION = "d162807fc41e0f03d93275cf3555411589b9134e"
-TREE_REVISION = "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74"
-BASE_REVISION = "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e"
-OPERATIONS_COMMIT = "4e06e390641e53205f06a8a99a1e0fcd0364e10b"
-OPERATIONS_STATE_BLOB = "61f760bc9b16e8c52e7258d3f323425055825dfd"
+PULL_REQUEST = 28
+HEAD_REVISION = "88f0617d4c6bed4fe08c279a6e823f4cc19a480c"
+TREE_REVISION = "481c2dff74f42bda8e4f5a45eff5e9aa46ba8f29"
+BASE_REVISION = "d162807fc41e0f03d93275cf3555411589b9134e"
+OPERATIONS_COMMIT = "1e5fa1b368ceae86b429629b0ab4ef9017067efe"
+OPERATIONS_STATE_BLOB = "adf66fc109f8411c4b6aa47db85675f908eba84c"
 ANCHOR_PATH = (
-    "research/operations/cycles/20260913T025609Z-cycle67-artifacts/"
-    "pr27_safety_recovery/source-provenance.json"
+    "research/operations/cycles/20260913T040426Z-cycle68-artifacts/"
+    "pr28_safety_recovery/source-provenance.json"
 )
-ANCHOR_BLOB = "8e7355dc0a579ef5de96cec7ee066225e22b092e"
-ANCHOR_SHA256 = "840b3ec230a82b43dbf9f856b678aec4bda0a9da2dfa1e84a025d8175fc0cc5d"
-ANCHOR_BYTES = 3135
+ANCHOR_BLOB = "564fffbd5e7fef72dd793972ef901e9abd49321b"
+ANCHOR_SHA256 = "0de495fff421a752850f12c685c95a6307109acf386b0c4b08e0a88233de4887"
+ANCHOR_BYTES = 3978
 MAX_AGE_SECONDS = 300
 
-CONTROLLER_ROOT = Path("/run/project-om-controller/cycle67-pr27")
+CONTROLLER_ROOT = Path("/run/project-om-controller/cycle68-pr28")
 CONTROLLER_ANCHOR_FILE = CONTROLLER_ROOT / "source-provenance.json"
 CONTROLLER_OBSERVATION_FILE = CONTROLLER_ROOT / "native-pr-observation.json"
 MONOTONIC_SOCKET = CONTROLLER_ROOT / "monotonic-authority.sock"
 PRODUCTION_STATE_ROOT = Path(
-    "/var/lib/project-om/controller-observations/cycle67-pr27"
+    "/var/lib/project-om/controller-observations/cycle68-pr28"
 )
 CONTROLLER_UID = 0
-STATE_ID = "project-om:dev091/Project-Om:pr27:cycle67"
+STATE_ID = "project-om:dev091/Project-Om:pr28:cycle68"
 
 CHANGED_PATH_BINDINGS = (
-    ("src/brahma/evidence_adapter.py", "100644", "0080338aba7f932a06e0a111115134d804bc68e8", 31784),
-    ("src/brahma/evidence_package_manifest.v2.json", "100644", "5ec1eabb2a5618460b219896dedb61f1f75d8ff3", 1423),
-    ("src/brahma/safe_water.py", "100644", "f484a8ab74e670e90c6ab46a597cd48cd432323b", 28225),
-    ("src/council/trusted_pr_observation.py", "100644", "6d499082610f5d8bdb9b92e4c40fafb80bf8dce8", 21033),
-    ("tests/fixtures/controller/cycle65-pr26-source-provenance.json", "100644", "6afd919601e53334e7031a3c7c54e7e4a5f94578", 1577),
-    ("tests/test_brahma_remote_binding_controller.py", "100644", "95bd948f4d3f8dcdb9a0571058baaeb2bdce5501", 12964),
-    ("tests/test_brahma_safe_water_contract.py", "100644", "dfc3795ea0c0c22cad71ca31639791e10db63894", 35646),
+    ("src/brahma/evidence_adapter.py", "100644", "0e20c7bb3e86b66129f698f1fc56570d9132f544", 32470),
+    ("src/brahma/evidence_package_manifest.v2.json", "100644", "97d72daeb4d9936ecd8f19d007a5f11278b711fa", 1423),
+    ("src/council/trusted_pr_observation.py", "100644", "3efa11f5fd88fad5e20e94db085ced1ff5ac5422", 23573),
+    ("tests/fixtures/controller/cycle67-pr27-safety-provenance.json", "100644", "8e7355dc0a579ef5de96cec7ee066225e22b092e", 3135),
+    ("tests/test_brahma_remote_binding_controller.py", "100644", "9491d285b507b392f183b27bda2a824cb868861f", 15089),
+    ("tests/test_brahma_safe_water_contract.py", "100644", "89b723846b458347bd793eaa75bcd45bd21c64e8", 35646),
 )
 
 _SHA40 = re.compile(r"[0-9a-f]{40}")
 _EMPTY_HEAD = sha256(b"project-om-controller-journal-v2\n").hexdigest()
+_PROCESS_EPOCH = object()
 _ANCHOR_ISSUED: weakref.WeakKeyDictionary[object, tuple[object, ...]] = (
     weakref.WeakKeyDictionary()
 )
-_OBSERVATION_ISSUED: weakref.WeakKeyDictionary[object, str] = (
+_OBSERVATION_ISSUED: weakref.WeakKeyDictionary[object, tuple[object, ...]] = (
     weakref.WeakKeyDictionary()
 )
+
+
+def _clear_inherited_issuance() -> None:
+    """Invalidate every receipt registry in a POSIX fork child.
+
+    The callback is private and only removes authority. It cannot provision,
+    recreate, or insert an issuance record. The PID check below remains the
+    fail-closed backstop on hosts where at-fork callbacks are unavailable.
+    """
+
+    global _PROCESS_EPOCH
+    _PROCESS_EPOCH = object()
+    _ANCHOR_ISSUED.clear()
+    _OBSERVATION_ISSUED.clear()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_clear_inherited_issuance)
 _TOP_KEYS = {
     "accessed_at", "changed_files", "changed_path_blobs", "ci_claim", "commits",
     "connector", "connector_sources", "draft", "head", "merged", "parent",
@@ -115,7 +133,7 @@ def _utc(value: object) -> datetime:
 def _expected(*, fresh: bool) -> dict[str, object]:
     return {
         "schema_version": (
-            OBSERVATION_SCHEMA if fresh else "project-om.cycle67-safety-provenance.v1"
+            OBSERVATION_SCHEMA if fresh else "project-om.cycle68-safety-provenance.v1"
         ),
         "connector": "authenticated GitHub connector", "repository": REPOSITORY,
         "repository_id": REPOSITORY_ID, "pull_request": PULL_REQUEST,
@@ -200,7 +218,7 @@ def load_controller_anchor() -> ControllerAnchorReceipt:
     if len(raw) != ANCHOR_BYTES or sha256(raw).hexdigest() != ANCHOR_SHA256:
         raise ValueError("operations/controller authority is not the pinned blob")
     payload = _json(raw, "operations/controller authority", canonical=False)
-    if payload.get("schema_version") != "project-om.cycle67-safety-provenance.v1":
+    if payload.get("schema_version") != "project-om.cycle68-safety-provenance.v1":
         raise ValueError("operations/controller authority schema mismatch")
     target = payload.get("frozen_target")
     if type(target) is not dict:
@@ -210,14 +228,24 @@ def load_controller_anchor() -> ControllerAnchorReceipt:
         "state": "open", "draft": True, "merged": False,
         "head": HEAD_REVISION, "tree": TREE_REVISION, "parent": BASE_REVISION,
         "commits": 1, "changed_paths": len(CHANGED_PATH_BINDINGS),
-        "modes": ["100644"], "workflow_runs": 0,
+        "workflow_runs": 0,
         "url": f"https://github.com/{REPOSITORY}/pull/{PULL_REQUEST}",
     }
     if target != expected_target:
         raise ValueError("operations/controller authority target mismatch")
-    expected_bindings = [[path, blob, size]
-                         for path, _mode, blob, size in CHANGED_PATH_BINDINGS]
-    if payload.get("authenticated_connector_path_bindings") != expected_bindings:
+    raw_bindings = payload.get("path_bindings")
+    if type(raw_bindings) is not list or any(
+        type(item) is not dict or set(item) != {
+            "path", "mode", "blob", "bytes", "sha256"
+        }
+        for item in raw_bindings
+    ):
+        raise ValueError("operations/controller authority path bindings malformed")
+    actual_bindings = tuple(
+        (item["path"], item["mode"], item["blob"], item["bytes"])
+        for item in raw_bindings
+    )
+    if actual_bindings != CHANGED_PATH_BINDINGS:
         raise ValueError("operations/controller authority path bindings mismatch")
     if payload.get("source_body_limit") != {
         "count": 4, "state": "UNAVAILABLE_UNVERIFIED"
@@ -230,17 +258,21 @@ def load_controller_anchor() -> ControllerAnchorReceipt:
         ("source_blob", ANCHOR_BLOB),
     ):
         object.__setattr__(receipt, key, value)
-    _ANCHOR_ISSUED[receipt] = (ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB)
+    _ANCHOR_ISSUED[receipt] = (
+        os.getpid(), _PROCESS_EPOCH, ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB
+    )
     return receipt
 
 
 def _verify_anchor(receipt: ControllerAnchorReceipt) -> None:
     if (not isinstance(receipt, ControllerAnchorReceipt) or
             _ANCHOR_ISSUED.get(receipt) != (
+                os.getpid(), _PROCESS_EPOCH,
                 getattr(receipt, "anchor_sha256", None),
                 getattr(receipt, "operations_commit", None),
                 getattr(receipt, "source_blob", None),
             ) or _ANCHOR_ISSUED.get(receipt) != (
+                os.getpid(), _PROCESS_EPOCH,
                 ANCHOR_SHA256, OPERATIONS_COMMIT, ANCHOR_BLOB
             )):
         raise ValueError("controller anchor receipt was not fixed-loader issued")
@@ -397,7 +429,9 @@ def verify_observation_receipt(receipt: AuthenticatedObservationReceipt) -> None
         raise ValueError(
             "observation receipt was not issued by this controller process"
         ) from None
-    if _OBSERVATION_ISSUED.get(receipt) != current:
+    if _OBSERVATION_ISSUED.get(receipt) != (
+        os.getpid(), _PROCESS_EPOCH, current
+    ):
         raise ValueError("observation receipt was not issued by this controller process")
 
 
@@ -427,7 +461,7 @@ class TrustedPrObservationVerifier:
                 evidence.authorized_basis_revision != HEAD_REVISION or
                 not _SHA40.fullmatch(str(local["revision"])) or
                 not _SHA40.fullmatch(str(local["tree"]))):
-            raise ValueError("local candidate is not the exact authenticated PR27 child")
+            raise ValueError("local candidate is not the exact authenticated PR28 child")
         expected_paths = {
             path: {"mode": mode, "blob": blob}
             for path, mode, blob in evidence.trusted_path_bindings
@@ -518,5 +552,7 @@ class TrustedPrObservationVerifier:
         }
         for key, value in values.items():
             object.__setattr__(receipt, key, value)
-        _OBSERVATION_ISSUED[receipt] = _observation_issuance_digest(receipt)
+        _OBSERVATION_ISSUED[receipt] = (
+            os.getpid(), _PROCESS_EPOCH, _observation_issuance_digest(receipt)
+        )
         return receipt
