@@ -1,0 +1,145 @@
+{
+  "schema_version": "project-om.external-authority-blocker-closure-map.v2",
+  "runtime_id": "20260913T081400Z-readiness-v2",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2",
+  "role": "safety_ethics_governance::synthesizer",
+  "scope": "CANDIDATE_REQUIREMENT_MAPPING_ONLY",
+  "controlling_decision": "REJECT",
+  "candidate_construction_disposition": "PASS_BOUNDED",
+  "waiver_substitution_allowed": false,
+  "blocker_count": 11,
+  "mapped_blocker_count": 11,
+  "mapped_v2_requirement_count": 23,
+  "all_blockers_mapped_one_to_many": true,
+  "closures": [
+    {
+      "blocker_id": "B-01",
+      "legacy_requirements": ["EA-003", "EA-011"],
+      "confirmed_finding": "Unique authority authentication and nonce/transaction freshness were risk-waivable.",
+      "v2_requirement_ids": ["EAV2-002", "EAV2-011"],
+      "candidate_text_closure": "Unique cryptographic/workload identity and authenticated nonce/transaction binding are explicit non-waivable predicates; UID/root and signed risk acceptance are forbidden substitutes.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-02",
+      "legacy_requirements": ["EA-002", "EA-015"],
+      "confirmed_finding": "Identity registry freshness was not rollback- or equivocation-proof.",
+      "v2_requirement_ids": ["EAV2-003", "EAV2-004"],
+      "candidate_text_closure": "Monotonic persisted registry epochs, maximum view age, active-quorum certificates, independent inclusion/checkpoint proof, and freeze-on-equivocation are mandatory.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_OPERATIONAL_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-03",
+      "legacy_requirements": ["EA-004", "EA-009"],
+      "confirmed_finding": "Provisioning authorization was replayable and could authorize competing genesis attempts.",
+      "v2_requirement_ids": ["EAV2-005", "EAV2-006"],
+      "candidate_text_closure": "Authorization is a single-use capability atomically consumed in a rollback-proof ledger before a uniquely reconciled genesis ceremony.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_PROVISIONING_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-04",
+      "legacy_requirements": ["EA-005", "EA-011"],
+      "confirmed_finding": "Proxy delegation lacked end-to-end identity, audience, scope, state, policy, nonce, and expiry binding.",
+      "v2_requirement_ids": ["EAV2-007", "EAV2-008"],
+      "candidate_text_closure": "Non-transferable delegation binds every original client/proxy/audience/authority/state/action/request/policy/protocol/nonce/expiry field and is independently enforced and audited by proxy and authority.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_REAL_CHANNEL_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_AND_VERIFICATION_CLOSED"
+    },
+    {
+      "blocker_id": "B-05",
+      "legacy_requirements": ["EA-010"],
+      "confirmed_finding": "Ambiguous-commit reconciliation lacked a certified linearizable proof tied to the exact request.",
+      "v2_requirement_ids": ["EAV2-009", "EAV2-010"],
+      "candidate_text_closure": "Only an active-quorum, linearizable, exact-request committed certificate may resume success; all negatives/ambiguity halt the state and never authorize retry.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_GAP_BLOCKS",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-06",
+      "legacy_requirements": ["EA-011"],
+      "confirmed_finding": "Nonce uniqueness and retention had no durable lifecycle scope.",
+      "v2_requirement_ids": ["EAV2-011", "EAV2-012"],
+      "candidate_text_closure": "Nonce/transaction IDs are authenticated field bindings in a durable lineage-wide namespace retained across all restart, restore, rotation, resumption, compaction, and migration events.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_RETENTION_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-07",
+      "legacy_requirements": ["EA-008", "EA-009", "EA-015"],
+      "confirmed_finding": "Successor migration could omit predecessor replay history and launder a replay.",
+      "v2_requirement_ids": ["EAV2-012", "EAV2-013", "EAV2-014"],
+      "candidate_text_closure": "The complete lineage replay/nonce/transaction/ledger/revocation/epoch commitments transfer cryptographically through a jointly certified migration and are verified by replay attacks.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_MIGRATION_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_AND_VERIFICATION_CLOSED"
+    },
+    {
+      "blocker_id": "B-08",
+      "legacy_requirements": ["EA-014", "EA-016"],
+      "confirmed_finding": "Revocation lacked at-use enforcement, already-issued receipt invalidation, and authenticated quiescence.",
+      "v2_requirement_ids": ["EAV2-015", "EAV2-016"],
+      "candidate_text_closure": "Receipts bind revocation checkpoints and bounded validity, every use rechecks, and stop is effective only after authenticated accounting/quiescence of all actors, queues, sessions, proxies, and consumers.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_OPERATIONAL_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_AND_VERIFICATION_CLOSED"
+    },
+    {
+      "blocker_id": "B-09",
+      "legacy_requirements": ["EA-001", "EA-007", "EA-019"],
+      "confirmed_finding": "Quorum membership, threshold, independence, reconfiguration, anti-equivocation, and recovery choice were undefined.",
+      "v2_requirement_ids": ["EAV2-001", "EAV2-017", "EAV2-018", "EAV2-019"],
+      "candidate_text_closure": "Exact fault-model-bound quorum semantics, independent domains, joint-consensus reconfiguration, freeze-on-conflict, certificate-validity-before-height, and zero-rollback recovery are mandatory.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_RECOVERY_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_AND_VERIFICATION_CLOSED"
+    },
+    {
+      "blocker_id": "B-10",
+      "legacy_requirements": ["EA-020", "EA-021"],
+      "confirmed_finding": "Vulnerability exceptions and privileged-operator controls lacked non-waivable safety constraints and technical bypass tests.",
+      "v2_requirement_ids": ["EAV2-020", "EAV2-021"],
+      "candidate_text_closure": "Invariant-breaking vulnerabilities cannot be waived; other exceptions have independent concurrence/controls/expiry, and real privileged paths must prove no high-water, replay, audit, revocation, quorum, or genesis bypass.",
+      "implementation_state": "NOT_IMPLEMENTED_SOURCE_AND_GOVERNANCE_EVIDENCE_GAPS_BLOCK",
+      "evidence_state": "MISSING_BLOCKING",
+      "gate_effect": "PROVISIONING_CLOSED"
+    },
+    {
+      "blocker_id": "B-11",
+      "legacy_requirements": ["EA-023"],
+      "confirmed_finding": "Exact publication provenance, exact retained statuses, and stable identities for four unavailable source bodies were not bound.",
+      "v2_requirement_ids": ["EAV2-022", "EAV2-028"],
+      "candidate_text_closure": "The v2 candidate separately binds operations/publication/PR/recovery objects, names each source by stable ID/title/locator while retaining unavailable body state, and preserves every exact status token.",
+      "implementation_state": "CANDIDATE_DOCUMENT_BINDING_PRESENT_EXTERNAL_AUTHENTICATION_NOT_PERFORMED_SOURCE_BODIES_STILL_UNAVAILABLE",
+      "evidence_state": "CANDIDATE_DOCUMENT_ONLY_NON_OPERATIONAL",
+      "gate_effect": "PROVISIONING_REMAINS_CLOSED"
+    }
+  ],
+  "mapping_checks": {
+    "expected_blocker_ids": ["B-01", "B-02", "B-03", "B-04", "B-05", "B-06", "B-07", "B-08", "B-09", "B-10", "B-11"],
+    "missing_blocker_ids": [],
+    "duplicate_blocker_ids": [],
+    "orphan_v2_requirement_ids": [],
+    "minimum_v2_requirements_per_blocker": 2,
+    "all_requirement_references_resolve": true
+  },
+  "retained_limits": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {"stable_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"], "count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+    "cycle70_safety": "REJECT",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  }
+}
