@@ -1,0 +1,48 @@
+{
+  "schema_version": "project-om.source-body-v4.execution-log.v1",
+  "runtime_id": "20260913T153837Z-source-body-v4",
+  "started_at": "2026-09-13T15:38:37Z",
+  "finished_at": "2026-09-13T15:46:27Z",
+  "host_scope": "INSPECTED_TRUSTED_PYTHON_SYNTHETIC_CONFORMANCE_ONLY",
+  "commands": [
+    {"name": "python_bytecode_compile", "exit_code": 0},
+    {"name": "emit_frozen_matrix_run_1", "exit_code": 0},
+    {"name": "execute_frozen_matrix_run_1", "exit_code": 0, "result": "84/84_PASS"},
+    {"name": "emit_frozen_matrix_run_2", "exit_code": 0, "result": "BYTE_IDENTICAL_TO_RUN_1"},
+    {"name": "execute_frozen_matrix_run_2", "exit_code": 0, "result": "84/84_PASS_BYTE_IDENTICAL_TO_RUN_1"},
+    {"name": "strict_json_schema_and_closure_map", "exit_code": 0, "result": "2/2"},
+    {"name": "input_symlink", "exit_code": 1, "result": "REJECTED_NO_FOLLOW"},
+    {"name": "parent_directory_symlink", "exit_code": 1, "result": "REJECTED_NO_FOLLOW"},
+    {"name": "existing_output", "exit_code": 1, "result": "REJECTED_SENTINEL_PRESERVED"},
+    {"name": "output_symlink", "exit_code": 1, "result": "REJECTED_TARGET_PRESERVED"},
+    {"name": "oversize_input_1048577_bytes", "exit_code": 1, "result": "REJECTED_BY_FSTAT_BEFORE_READ"}
+  ],
+  "validation": {
+    "matrix_cases": "84/84_PASS",
+    "retained_v3_attacks": "48/48_REJECTED",
+    "cycle79_regressions": "24/24_REJECTED",
+    "controls": "12/12_ACCEPT_RETAIN_UNVERIFIED",
+    "unique_complete_control_packet_hashes": "12/12",
+    "all_case_packet_hashes_unique": "84/84",
+    "blockers_mapped": "10/10",
+    "matrix_sha256": "4ee7c242ca74b44ca2d5b9324443a71e9a949fa41811cd3af71faf65057f49f2",
+    "receipt_sha256": "f56d640b75da983ed513f8c91e19246f161e53731968f81d79117f4b1a763745",
+    "byte_identical_double_replay": true,
+    "memory_limit_bytes": 268435456,
+    "max_input_bytes": 1048576,
+    "max_output_bytes": 1048576,
+    "cpu_limit_seconds": 5,
+    "wall_limit_seconds": 10
+  },
+  "negative_results_retained": {
+    "cycle79_decision": "REJECT",
+    "cycle79_ambiguous_paths_accepted": "24/24",
+    "cycle79_unique_controls": "4/12",
+    "cycle79_filesystem_failures": ["input_symlink_followed", "existing_output_clobbered", "output_symlink_target_clobbered"]
+  },
+  "external_calls": 0,
+  "operational_executions": 0,
+  "bodies_acquired": "0/4",
+  "bodies_authenticated": "0/4",
+  "decision": "CANDIDATE_READY_FOR_INDEPENDENT_EXACT_HEAD_SAFETY_NOT_ACCEPTED"
+}
