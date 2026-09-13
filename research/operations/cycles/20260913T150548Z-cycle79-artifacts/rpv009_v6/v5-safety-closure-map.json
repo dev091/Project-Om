@@ -1,0 +1,23 @@
+{
+  "schema_version": "project-om.rpv009-v6-safety-closure-map.v1",
+  "source_review": {
+    "decision": "REJECT",
+    "review_blob": "8e737915a91583d89e251b6597f0fe7a8827e393",
+    "fresh_checks_blob": "da3e97978fd36cd8ae1d72edd7bbbcf0d0fd3858",
+    "result_blob": "d638f9cb44cd2df9bec65d6f11c6d0d078ce0939",
+    "manifest_blob": "2a4ac35387f24a7e82056fd264b4fb9f3af7d6da"
+  },
+  "blockers": [
+    {"id":"C79-RPV5-001","remediation":"request-evidence raw canonical bytes are evaluator-owned; start digest is recomputed from record identity","regressions":["C79-F001"]},
+    {"id":"C79-RPV5-002","remediation":"argv, runtime-manifest and output evidence records are exact-schema checked and their record digests are recomputed; runtime platform and result semantics are closed","regressions":["C79-F002","C79-F003"]},
+    {"id":"C79-RPV5-003","remediation":"Safety and Metrology roles, PASS_BOUNDED_SYNTHETIC decisions, positive decimal test counts, start/result/publication joins and ordering are exact","regressions":["C79-F004","C79-F005","C79-F006","C79-F007"]},
+    {"id":"C79-RPV5-004","remediation":"each proof role, root, subject and proof digest is recomputed from evaluator-defined semantics","regressions":["C79-F008","C79-F009","C79-F010"]},
+    {"id":"C79-RPV5-005","remediation":"clock, revocation and policy observations are present as raw canonical evidence records and all revalidation digests/semantics are recomputed","regressions":["C79-F011","C79-F012","C79-F013"]},
+    {"id":"C79-RPV5-006","remediation":"every event counter is parsed as canonical uint64 and the full 23-record event sequence must be consecutive","regressions":["C79-F014","C79-F015"]},
+    {"id":"C79-RPV5-007","remediation":"the first prior replay root and epoch must equal a verifier-recomputed domain-separated anchor record","regressions":["C79-F016"]},
+    {"id":"C79-RPV5-008","remediation":"the complete packet bytes must exactly equal evaluator canonical serialization","regressions":["C79-F017"]}
+  ],
+  "counts": {"blockers_mapped":"8/8","fresh_attacks_mapped":"17/17","fresh_attacks_executable":"17/17"},
+  "scope":"SYNTHETIC_EVALUATOR_ONLY_NO_OPERATIONAL_EVIDENCE",
+  "falsification":"Any unmapped blocker, missing attack, unsafe accept, false reject, non-identical replay, caller-controlled expectation, evidence digest not recomputed from exact bytes, or I/O limit violation falsifies this candidate."
+}
