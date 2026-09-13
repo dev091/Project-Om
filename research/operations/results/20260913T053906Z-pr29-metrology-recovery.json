@@ -1,0 +1,103 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "cycle_id": "20260913T050446Z",
+  "task_id": "phase1-brahma-water-process-boundary-1-review-1-recovery-1/metrology_verification::reproducibility_reviewer",
+  "runtime_id": "20260913T053906Z-pr29-metrology-recovery",
+  "execution_reference": "/root/c69_pr29_metrology_recovery",
+  "started_at": "2026-09-13T05:43:46.355Z",
+  "finished_at": "2026-09-13T05:57:47.563336275Z",
+  "status": "completed",
+  "decision": "PASS_BOUNDED",
+  "research_question": "Does corrected immutable operations commit 9452b1a bind the exact Safety manifest and all 31 declared artifacts while frozen PR29 behavior remains reproducible?",
+  "answer": "Yes, within the bounded software and evidence-provenance scope.",
+  "correction": {
+    "commit": "9452b1a03623832432f1fe272bc05f9303a9d6ff",
+    "tree": "40f4cca61f9aca09e623dc1017bfcffca6b7adc1",
+    "manifest_path": "research/operations/cycles/20260913T050446Z-cycle69-artifacts/pr29_safety_recovery/artifact-manifest.json",
+    "manifest_blob": "e9796e1c602798c24cc71817d975c6321177ad9c",
+    "manifest_bytes": 7033,
+    "manifest_sha256": "bf3c118f9eee50427b63611726ca1307e0b942ba4f8aca7c3e3295d174ff8a17",
+    "entries_verified": "31/31",
+    "entry_bytes_verified": 201361,
+    "safety_result_blob": "b3900504eecae6919abd290500d0529a767f1081"
+  },
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 29,
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "commits": 1,
+    "changed_paths": 6,
+    "changed_bindings_verified": "6/6",
+    "changed_path_bytes": 117386,
+    "workflow_runs": 0
+  },
+  "new_replay": {
+    "started_at": "2026-09-13T05:50:02.347753Z",
+    "finished_at": "2026-09-13T05:51:52.210380Z",
+    "decision": "PASS_BOUNDED",
+    "retained": "32/32 invalid rejected; 3/3 controls accepted; 0 unsafe accepts; 0 false rejects",
+    "fresh": "17/17 invalid rejected; 9/9 controls accepted; 0 unsafe accepts; 0 false rejects",
+    "focused": "18/18 PASS",
+    "affected": "35/35 PASS",
+    "full": "255/255 PASS",
+    "startup": "3/3 PASS",
+    "safe_water": "17/17 PASS",
+    "water_reference": "13/13 PASS",
+    "water": "2 x 7424 bytes, both reference-equal, SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "tracked_tree_clean_before_and_after": true,
+    "default_environment_failure_retained": "fastapi probe exit 1, 121 bytes, SHA-256 7bd445ef0c90bd6afb7206aeea1935f70646d70b8dcdd1c03319cb0e6535cb37"
+  },
+  "reproducibility": {
+    "comparison_basis": "New clean replay compared to prior run A, whose bytes are included in the remotely authenticated 38/38 prior Metrology manifest.",
+    "retained_normalized_sha256": "09b4d932b90b9959e8bdfc36fa0d165e9f7f94fd9e2270f524adf68e1f5f69a1",
+    "fresh_normalized_sha256": "2dc7cdf6771824a553df4f20c827bc729781f37a2c9e63fe9cb481d97607f83a",
+    "all_six_suite_logs_equal_after_duration_normalization": true,
+    "water_equal_to_prior_and_reference": true
+  },
+  "prior_metrology_preserved": {
+    "operations_runtime_id": "20260913T051716Z-pr29-metrology",
+    "decision": "REJECT",
+    "result_blob": "8cbc524831ed489a1ba891e70e4825954baad6ac",
+    "result_bytes": 7938,
+    "result_sha256": "0d8446e9ba9b10fe416a506e6c2ee474031580e75543f480403111d6222a073a",
+    "manifest_blob": "dd0222edc9319163b9c13e8dd5b9ead660e2e6ea",
+    "manifest_bytes": 8425,
+    "manifest_sha256": "facce16223a88795ae00fe207998ee57c45491142f18561cffbb832ea3ef1b51",
+    "entries_verified": "38/38",
+    "relabelled": false
+  },
+  "contradictions": [
+    "The prior Metrology record remains REJECT because its then-frozen source snapshot omitted the Safety manifest; the later correction resolves that falsification condition without changing or relabeling the prior record.",
+    "The operations result path and lifecycle run ID are 20260913T051716Z-pr29-metrology, while the immutable result blob embeds runtime_id 20260913T052925Z-pr29-metrology. The lifecycle state independently maps the 051716 run to this exact blob; the mismatch is preserved and not normalized.",
+    "Local replay suites pass while the exact PR head has zero workflow runs; no CI result is inferred.",
+    "The bounded positive authentication path is test-double-only while external monotonic authority remains undeployed and unverified."
+  ],
+  "uncertainty": [
+    "The local replay checkout is a content reconstruction commit 3eca7bb7 with the authenticated remote head's exact tree, sole parent, six blobs, modes and bytes; the remote commit object itself was authenticated through GitHub rather than fetched into local Git.",
+    "Runtime coverage is Linux/POSIX fork on Python 3.12; other operating systems and interpreters were not exercised.",
+    "Literal OS PID reuse was not forced; epoch rotation, fork, fallback and module restart cover the modeled lifecycle boundaries.",
+    "Direct same-process mutation privilege remains within the trusted computing boundary.",
+    "Four source bodies remain UNAVAILABLE_UNVERIFIED."
+  ],
+  "falsification_conditions": [
+    "Any GitHub read ceases to bind correction commit/tree, manifest path/blob/bytes/SHA-256, or any of the 31 declared artifact bindings.",
+    "Any target head/tree/parent/path/blob/mode/byte binding changes or a workflow run is later claimed as part of this frozen review.",
+    "Any retained or fresh invalid case is accepted, any valid control is rejected, or any requested suite count ceases to pass.",
+    "Either water output differs from the checked reference, the other output, or SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6.",
+    "The production loader accepts while external monotonic authority is absent."
+  ],
+  "evidence_grade": "demonstrated bounded local software replay plus authenticated immutable GitHub provenance",
+  "confidence": "high for the stated bounded scope",
+  "external_authority": "UNDEPLOYED_UNVERIFIED",
+  "positive_path": "TEST_DOUBLE_ONLY",
+  "source_bodies": "4 UNAVAILABLE_UNVERIFIED",
+  "limitations": [
+    "No source, pull request, branch, main, operations ref, deployment, external service, credentials, permissions or physical system was modified.",
+    "No CI, production trust, scientific or physical capability, Vishnu, Mahesh, freeze or Phase 1 completion is claimed."
+  ]
+}
