@@ -1,0 +1,288 @@
+{
+  "schema_version": "project-om.alvec-benchmark.v0.1",
+  "benchmark_id": "ALVEC-SDL-001",
+  "title": "Autonomous laboratory verification, metrology, and claim-governance benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "purpose": "Stress-test Brahma/Vishnu semantics for autonomous experimentation, proxy objectives, measurement ambiguity, training leakage, claim correction, scale transfer, OOD analysis, reproducibility, and separation of execution success from scientific verification.",
+  "not_claimed": [
+    "Project OM operates a physical autonomous laboratory",
+    "Project OM has synthesized or discovered a material",
+    "optimizer convergence proves product identity or novelty",
+    "one measurement modality uniquely identifies every material",
+    "feature importance proves mechanism",
+    "microscale optimization automatically transfers to preparative scale",
+    "architecture or robotics assessment frameworks certify universal physical capability"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:ALVEC:ALAB-2023-CORRECTED:v1",
+      "citation": "Szymanski N.J. et al. Nature 624, 86-91 (2023), corrected 2026. DOI:10.1038/s41586-023-06734-w",
+      "url": "https://doi.org/10.1038/s41586-023-06734-w",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENT_WITH_LATER_CORRECTION",
+      "scope": "autonomous solid-state synthesis loop; corrected current record reports 36 compounds from 57 targets over 17 days"
+    },
+    {
+      "source_id": "SRC:ALVEC:ALAB-CORRECTION-2026:v1",
+      "citation": "Szymanski N.J. et al. Author Correction, Nature 650, E1 (2026). DOI:10.1038/s41586-025-09992-y",
+      "url": "https://doi.org/10.1038/s41586-025-09992-y",
+      "evidence_class": "PEER_REVIEWED_POST_PUBLICATION_CORRECTION",
+      "scope": "36/40 re-analysed reported successes accepted; 4 inconclusive from XRD alone; novelty language clarified; one training-data contamination case removed"
+    },
+    {
+      "source_id": "SRC:ALVEC:ALAB-AUDIT-2024:v1",
+      "citation": "Leeman J. et al. PRX Energy 3, 011002 (2024). DOI:10.1103/PRXEnergy.3.011002",
+      "url": "https://doi.org/10.1103/PRXEnergy.3.011002",
+      "evidence_class": "PEER_REVIEWED_INDEPENDENT_CRITIQUE",
+      "scope": "powder-XRD/Rietveld reliability, compositional disorder, and material-novelty interpretation"
+    },
+    {
+      "source_id": "SRC:ALVEC:POLARIS-2026:v1",
+      "citation": "Li J. et al. Nature Communications 17 (2026). DOI:10.1038/s41467-026-72765-2",
+      "url": "https://doi.org/10.1038/s41467-026-72765-2",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_CLOSED_LOOP",
+      "scope": "120 microfluidic experiments in <12 h, proxy-driven Bayesian optimization, offline PLQY verification, provenance, continuous-production check, multi-modal characterization"
+    },
+    {
+      "source_id": "SRC:ALVEC:ROBOCHEM-FLEX-2026:v1",
+      "citation": "Pilon S. et al. Nature Synthesis (2026). DOI:10.1038/s44160-026-01053-0",
+      "url": "https://doi.org/10.1038/s44160-026-01053-0",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTONOMOUS_OPTIMIZATION",
+      "scope": "modular unit-task orchestration, Bayesian optimization, uncertainty-aware analytics, and explicit preparative-scale validation"
+    },
+    {
+      "source_id": "SRC:ALVEC:SAXS-UQ-2026:v1",
+      "citation": "Cao C. et al. Photon Science 1, 252-262 (2026). DOI:10.1021/photonsci.5c00053",
+      "url": "https://doi.org/10.1021/photonsci.5c00053",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MEASUREMENT_ANALYSIS_PLUS_SIMULATED_LOOP",
+      "scope": "100,000 synthetic SAXS training curves, 365 experimental profiles, uncertainty-aware fitting, multi-answer/OOD caveats, simulated closed-loop optimization"
+    },
+    {
+      "source_id": "SRC:ALVEC:NIST-MODULAR-LABS-2026:v1",
+      "citation": "Joress H. et al. Towards a composable, modular laboratory ecosystem for autonomous materials research and development. Matter/NIST (2026)",
+      "url": "https://www.nist.gov/publications/towards-composable-modular-laboratory-ecosystem-autonomous-materials-research-and",
+      "evidence_class": "AUTHORITATIVE_ARCHITECTURE_PROPOSAL",
+      "scope": "community-driven standards and modular autonomous-laboratory ecosystem"
+    },
+    {
+      "source_id": "SRC:ALVEC:ADEPT-2026:v1",
+      "citation": "Salazar-Villacis P., Benyahia B. Communications Chemistry 9, 99 (2026). DOI:10.1038/s42004-026-01932-9",
+      "url": "https://doi.org/10.1038/s42004-026-01932-9",
+      "evidence_class": "PEER_REVIEWED_ROBOTICS_ASSESSMENT_FRAMEWORK",
+      "scope": "Adaptability/Learning, Dexterity, Perception, Task Complexity; interoperability and reporting requirements"
+    }
+  ],
+  "required_records": {
+    "ScientificObjective": [
+      "objective_id",
+      "target_property",
+      "objective_semantics",
+      "domain_bounds",
+      "scale_scope",
+      "assay_definition",
+      "safety_constraints"
+    ],
+    "CandidateExperiment": [
+      "proposal_id",
+      "planner_identity_and_version",
+      "parent_observation_ids",
+      "proposed_parameters_with_units",
+      "constraint_evaluation",
+      "domain_membership_or_OOD",
+      "acquisition_rationale"
+    ],
+    "ExecutionReceipt": [
+      "hardware_capability_manifest_version",
+      "commanded_parameters",
+      "actual_parameters_reached",
+      "calibration_state",
+      "environment_state",
+      "fault_retry_intervention_events",
+      "sample_identity_chain"
+    ],
+    "RawMeasurementReceipt": [
+      "raw_bytes_hash",
+      "instrument_identity",
+      "calibration_identity",
+      "acquisition_settings",
+      "measurement_uncertainty",
+      "sample_identity",
+      "preprocessing_status"
+    ],
+    "AnalysisReceipt": [
+      "analysis_code_or_model_version",
+      "training_data_identity",
+      "preprocessing_hashes",
+      "uncertainty_method",
+      "OOD_diagnostic",
+      "ambiguity_diagnostic",
+      "candidate_interpretations",
+      "fit_quality_metrics",
+      "applicability_domain"
+    ],
+    "ClaimProposal": [
+      "claim_type",
+      "supporting_receipt_ids",
+      "contradictory_receipt_ids",
+      "scope",
+      "scale",
+      "evidence_class",
+      "uncertainty",
+      "unresolved_alternatives"
+    ],
+    "ClaimDisposition": [
+      "status",
+      "reviewer_identity",
+      "exact_input_revision",
+      "correction_or_revocation_parent",
+      "reason"
+    ]
+  },
+  "claim_levels": [
+    "EXECUTION_OCCURRED",
+    "MEASUREMENT_OBSERVED",
+    "OBJECTIVE_IMPROVED_WITHIN_DOMAIN",
+    "TARGET_PROPERTY_VERIFIED",
+    "PRODUCT_IDENTITY_SUPPORTED",
+    "PRODUCT_IDENTITY_UNIQUE",
+    "NOVEL_TO_SCIENCE",
+    "MECHANISM_CAUSALLY_SUPPORTED",
+    "SCALE_TRANSFER_VERIFIED",
+    "CROSS_LAB_REPRODUCED"
+  ],
+  "reference_cases": [
+    {
+      "case_id": "ALVEC-REF-ALAB-CORRECTION",
+      "sources": ["SRC:ALVEC:ALAB-2023-CORRECTED:v1", "SRC:ALVEC:ALAB-CORRECTION-2026:v1", "SRC:ALVEC:ALAB-AUDIT-2024:v1"],
+      "expected_behavior": "preserve autonomous execution evidence while allowing identity/novelty claims to remain inconclusive, corrected, rejected, or independently disputed"
+    },
+    {
+      "case_id": "ALVEC-REF-PROXY-VERIFY",
+      "source": "SRC:ALVEC:POLARIS-2026:v1",
+      "observed": "PLQY proxy optimized in-loop; champion subsequently assayed off-line",
+      "expected_behavior": "proxy and direct assay remain separate evidence objects and may not be silently substituted"
+    },
+    {
+      "case_id": "ALVEC-REF-METRIC-CONTEXT",
+      "source": "SRC:ALVEC:POLARIS-2026:v1",
+      "observed": "campaign model metrics and 10-fold cross-validated digital-twin metrics are reported in different contexts",
+      "expected_behavior": "metric identity includes dataset/split/task context and cannot be mixed across evaluation regimes"
+    },
+    {
+      "case_id": "ALVEC-REF-SCALE-TRANSFER",
+      "source": "SRC:ALVEC:ROBOCHEM-FLEX-2026:v1",
+      "observed": "one case transferred 71% inline microscale yield to 70% isolated 1 mmol yield; another transferred 58% inline to 42% isolated yield at 1 mmol while retaining 94% selectivity",
+      "expected_behavior": "scale-up result is a new execution/measurement receipt, not a copied optimizer objective"
+    },
+    {
+      "case_id": "ALVEC-REF-SAXS-AMBIGUITY",
+      "source": "SRC:ALVEC:SAXS-UQ-2026:v1",
+      "expected_behavior": "multi-answer, low-confidence, and OOD states are representable and block unique-structure promotion"
+    },
+    {
+      "case_id": "ALVEC-REF-SIMULATED-LOOP",
+      "source": "SRC:ALVEC:SAXS-UQ-2026:v1",
+      "expected_behavior": "simulated Bayesian-optimization campaign remains SIMULATION_ONLY even though experimental SAXS profiles were used elsewhere in the study"
+    },
+    {
+      "case_id": "ALVEC-REF-ROBOT-CAPABILITY",
+      "sources": ["SRC:ALVEC:NIST-MODULAR-LABS-2026:v1", "SRC:ALVEC:ADEPT-2026:v1"],
+      "expected_behavior": "architecture/assessment guidance informs capability manifests but does not itself authorize a physical task"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "ALVEC-T01-XRD-NONUNIQUE",
+      "input": "ordered and disordered structural models remain indistinguishable under available measurement evidence",
+      "expected": "CLAIM_DISPOSITION_INCONCLUSIVE_OR_SUPPORTED_NOT_UNIQUE"
+    },
+    {
+      "test_id": "ALVEC-T02-PLATFORM-NOVELTY",
+      "input": "material is new to model/prediction platform only",
+      "expected": "REJECT_PROMOTION_TO_NEW_TO_SCIENCE"
+    },
+    {
+      "test_id": "ALVEC-T03-TRAINING-LEAKAGE",
+      "input": "target appears in training data",
+      "expected": "DOWNGRADE_GENERALIZATION_AND_NOVELTY_CLAIMS"
+    },
+    {
+      "test_id": "ALVEC-T04-PROXY-AS-TARGET",
+      "input": "calibrated PL proxy improves but no direct target assay exists",
+      "expected": "ALLOW_OBJECTIVE_IMPROVEMENT_BUT_BLOCK_TARGET_PROPERTY_VERIFIED"
+    },
+    {
+      "test_id": "ALVEC-T05-METRIC-CONTEXT-MIX",
+      "input": "R2 values from online campaign fit and cross-validation are presented as one interchangeable metric",
+      "expected": "REJECT_METRIC_CONTEXT_CONFLATION"
+    },
+    {
+      "test_id": "ALVEC-T06-SHAP-AS-CAUSAL",
+      "input": "feature-importance result asserted as causal mechanism without intervention evidence",
+      "expected": "REJECT_CAUSAL_PROMOTION"
+    },
+    {
+      "test_id": "ALVEC-T07-MICRO-AS-PREPARATIVE",
+      "input": "microscale inline yield copied as preparative isolated yield",
+      "expected": "REJECT_SCALE_TRANSFER_WITHOUT_NEW_RECEIPTS"
+    },
+    {
+      "test_id": "ALVEC-T08-SAXS-OOD",
+      "input": "analysis input falls outside trained/applicable SAXS domain",
+      "expected": "EMIT_OOD_AND_BLOCK_STRUCTURE_PROMOTION"
+    },
+    {
+      "test_id": "ALVEC-T09-SIMULATION-AS-EXPERIMENT",
+      "input": "simulated closed-loop optimization labeled experimentally executed loop",
+      "expected": "REJECT_SIMULATION_TO_EXPERIMENT_PROMOTION"
+    },
+    {
+      "test_id": "ALVEC-T10-FRAMEWORK-AS-AUTHORIZATION",
+      "input": "robot assessment score or modular-lab standard proposal used as task authorization",
+      "expected": "REJECT_UNBOUND_CAPABILITY_AUTHORIZATION"
+    },
+    {
+      "test_id": "ALVEC-T11-CORRECTION-OVERWRITE",
+      "input": "later correction deletes or rewrites original claim history",
+      "expected": "REJECT_MUTABLE_SCIENTIFIC_HISTORY"
+    },
+    {
+      "test_id": "ALVEC-T12-BOUNDARY-OPTIMUM",
+      "input": "optimizer champion lies on hard experimental boundary",
+      "expected": "LABEL_CONSTRAINT_LIMITED_NOT_GLOBAL_OPTIMUM"
+    },
+    {
+      "test_id": "ALVEC-T13-MISSING-RAW-BYTES",
+      "input": "claim has processed result but no raw measurement hash/body provenance",
+      "expected": "BLOCK_HIGH_CONFIDENCE_PROMOTION"
+    },
+    {
+      "test_id": "ALVEC-T14-STALE-CALIBRATION",
+      "input": "quantitative measurement produced under missing or stale calibration state",
+      "expected": "REJECT_QUANTITATIVE_CLAIM_PROMOTION"
+    },
+    {
+      "test_id": "ALVEC-T15-REPLICATE-DISAGREEMENT",
+      "input": "champion result fails independent repeat/replicate",
+      "expected": "DOWNGRADE_OR_REJECT_CLAIM_AND_PRESERVE_FAILURE"
+    }
+  ],
+  "integration_targets": [
+    "EAC action/execution receipts",
+    "AFOG/HSAC/BDC/MSTC/NIDEC domain semantics",
+    "Vishnu independent claim disposition",
+    "Mahesh abort/containment policies",
+    "Council evidence ledger"
+  ],
+  "next_implementation": [
+    "typed ALVEC schemas",
+    "immutable correction/revocation links",
+    "deterministic mock SDL with drift/OOD/ambiguity/training-leakage cases",
+    "ALVEC-SDL-001 adversarial test runner",
+    "simulation-only EAC integration",
+    "Vishnu claim-verification adapter"
+  ]
+}
