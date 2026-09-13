@@ -43,6 +43,7 @@ TRUSTED_PATHS = (
     "src/brahma/resources.py",
     "src/brahma/safe_water.py",
     "src/brahma/schemas.py",
+    "src/council/trusted_pr_observation.py",
 )
 TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 AUTHORITY_COMMIT = ""
@@ -517,7 +518,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ).stdout.strip(),
         )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1")
+                         "8f2c330c8562014c105982ab501bd9bac5f38e20")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
                              ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),
