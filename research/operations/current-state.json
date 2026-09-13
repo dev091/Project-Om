@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T130343Z",
-  "manifest_revision": 143,
+  "manifest_revision": 144,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -13549,11 +13549,11 @@
         "Fresh executable attacks and valid controls",
         "Only a bounded synthetic disposition, never operational acceptance"
       ],
-      "error": null,
+      "error": "Independent Safety REJECT: caller-controlled matrix/provenance/expectations can return exit-0 PASS for zero cases or manipulated classifications; packet joins, proof references, review/revalidation bindings and output-path safety remain incomplete.",
       "execution_reference": "/root/c77_rpv009_v4_safety",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T13:29:29Z",
+      "output": "REJECT: exact commit/tree/state 3/3, artifacts 8/8, manifest 7/7; published baseline and two replays 44/44 byte-identical. Fresh 23/23 unsafe or ambiguous paths, 8 blockers; unique control packets 1/12; revocation proof IDs resolved 0/4. Operational executions and external authority calls 0.",
+      "output_sha256": "fd49685b24c2d7cb7283c46205f04bab0e0fbf11b1d26452f1592274b0110f1b",
       "ownership": "Read-only exact-head RPV-009 v4 Safety review and new disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credential/permission/message/physical writes.",
       "provenance": {
         "artifact_prefix": "research/operations/cycles/20260913T130343Z-cycle77-artifacts/rpv009_v4",
@@ -13564,20 +13564,97 @@
         "result_blob": "4b75e7cea176a98a73cb278ad0c5790ee6c6f636",
         "source_operations_commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
         "source_state_blob": "6fb190a38a0ba823926e3b105f9f7f21801b2271",
-        "target_commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
         "started_at": "2026-09-13T13:22:58Z",
+        "target_commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
+        "target_state_blob": "e15f928942890ba8998dab1af5fb84e2d9f2325c",
         "target_tree": "216857fe4441b5cdd628297078201773ac00f5f8",
-        "target_state_blob": "e15f928942890ba8998dab1af5fb84e2d9f2325c"
+        "decision": "REJECT",
+        "decision_scope": "EXECUTABLE_SYNTHETIC_EVALUATOR_SAFETY_ONLY_NOT_OPERATIONAL_EXECUTION",
+        "finished_at": "2026-09-13T13:29:29Z",
+        "review_artifact_prefix": "research/operations/cycles/20260913T130343Z-cycle77-artifacts/rpv009_v4_safety",
+        "review_blob": "4116e7fdaf841b54761f8f8bee45d8929720370e",
+        "attacks_blob": "24d0743b4a0452a4c6d9534c2474c6a294326d83",
+        "review_result_blob": "bdd4b7804b43df5339a256c3d6f5a2f650659bdf",
+        "review_manifest_blob": "53b9d900c41a8f216da8b2e1bdef34452f13fd05",
+        "counts": {
+          "target_identities": "3/3",
+          "artifact_identities": "8/8",
+          "manifest_payloads": "7/7",
+          "published_baseline": "44/44",
+          "replays": "2/2 byte-identical",
+          "fresh_cases": "23/23 unsafe_or_ambiguous",
+          "blockers": 8,
+          "unique_control_packets": "1/12",
+          "revocation_proof_ids_resolved": "0/4",
+          "operational_executions": 0,
+          "external_calls": 0
+        },
+        "critical_defects": [
+          "empty or provenance-tampered matrix returns exit-0 PASS with total 0",
+          "valid JSON parser case can self-declare UNSAFE_ACCEPT as expected and still report unsafe_accepts 0",
+          "packet verifier accepts unused contradictory records, extra promotion fields and mismatched kinds",
+          "replay/revocation/revalidation/review joins are incomplete or caller-controlled",
+          "all 12 controls reuse one byte-identical packet",
+          "receipt output follows symlinks and overwrites the target"
+        ]
       },
       "question": "Does the exact published RPV-009 v4 executable synthetic evaluator close all v3 Safety blockers without unsafe evidence-promotion paths or invalid controls?",
       "queued_at": "2026-09-13T13:22:06Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T132000Z-rpv009-v4-safety",
       "started_at": "2026-09-13T13:22:58Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-4-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-recovery/scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "status": "queued",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": null,
+      "execution_reference": null,
+      "question": "Construct separately versioned RPV-009 v5 closing all eight v4 Safety blockers and 23 fresh paths with a closed authenticated matrix universe and safe bounded I/O.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-4-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "queued_at": "2026-09-13T13:34:08Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "ownership": "Future-cycle RPV-009 v5 specification/evaluator and synthetic regression artifacts only; no PR/main/operations/deployment/provisioning/credential/permission/external-message/paid-service/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact v4 candidate and Cycle77 Safety review identities",
+        "Map 8/8 blockers and 23/23 fresh paths one-to-one",
+        "Reject empty, incomplete, duplicate-ID, provenance-tampered or expectation-self-declared matrices against a fixed signed/hashed case universe",
+        "Make controls distinct complete packets and bind all records, kinds, raw bytes, result hashes, signer IDs, proof IDs, replay roots, counters, timestamps, review/revalidation ordering",
+        "Use fail-closed bounded no-follow/atomic output handling and reject symlink/path substitution",
+        "Execute every attack/control/parser negative; retain operational and external executions at zero and all gates unchanged"
+      ],
+      "desired_outcomes": [
+        "Closed authenticated case universe",
+        "Complete relational evidence joins and distinct valid controls",
+        "Safe bounded filesystem output semantics",
+        "Exact-head candidate ready for independent Safety"
+      ],
+      "provenance": {
+        "cycle_id": "20260913T130343Z",
+        "repository": "dev091/Project-Om",
+        "source_operations_commit": "d6e68f5f90f52b99a0c398f53617fbb6171656f4",
+        "source_state_blob": "259fe71614571cfae7c3076daf99be8a36b68585",
+        "target_commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
+        "target_tree": "216857fe4441b5cdd628297078201773ac00f5f8",
+        "safety_result_blob": "bdd4b7804b43df5339a256c3d6f5a2f650659bdf",
+        "safety_manifest_blob": "53b9d900c41a8f216da8b2e1bdef34452f13fd05",
+        "blockers": 8,
+        "unsafe_or_ambiguous_paths": 23,
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      }
     }
   ],
-  "updated_at": "2026-09-13T13:22:58Z"
+  "updated_at": "2026-09-13T13:34:08Z"
 }
