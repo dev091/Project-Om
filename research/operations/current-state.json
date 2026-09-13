@@ -3,11 +3,11 @@
   "counts": {
     "completed": 176,
     "failed": 63,
-    "queued": 13
+    "queued": 15
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T210442Z",
-  "manifest_revision": 181,
+  "manifest_revision": 182,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15430,7 +15430,93 @@
         "gate_changes": 0,
         "metrology_runs": 0
       }
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-recovery-protocol-6-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "status": "queued",
+      "queued_at": "2026-09-13T21:31:00Z",
+      "started_at": null,
+      "finished_at": null,
+      "run_id": null,
+      "execution_reference": null,
+      "question": "Independently double-replay exact source-body v6 target and corrected Cycle86 Safety evidence.",
+      "ownership": "Future-cycle read-only source-v6/Recovery evidence replay with disjoint artifacts; no source/PR/main/operations/deployment/external/credential/permission/message/physical writes.",
+      "dependencies": [
+        "phase1-cycle86-safety-publication-integrity-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "Exact evidence integrity and byte-identical independent replay",
+        "Independent bounded Metrology disposition",
+        "No source-body authentication or gate overclaim"
+      ],
+      "acceptance_criteria": [
+        "Authenticate completion commit d864512cfd9e6d37e56d409528581f3fba8a6b15 and state blob b6d8a6622cdebb491bd39487233db098ec1d86c4",
+        "Verify recovery manifest 16/16 twice and exact source-v6 13/13 plus 12/12 payloads",
+        "Replay 123/123 twice and fresh32/32, identities48/48, parser7/7, I/O4/4 independently",
+        "Preserve Cycle86 publication failure and 0/4 unavailable bodies",
+        "Any mismatch rejects; operational/external/deployment/provisioning 0"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T210442Z",
+        "target_commit": "d864512cfd9e6d37e56d409528581f3fba8a6b15",
+        "target_state_blob": "b6d8a6622cdebb491bd39487233db098ec1d86c4",
+        "source_v6_commit": "9eea2b057d906c710465829d46dd1bfd2ee99514",
+        "recovery_prefix": "research/operations/cycles/20260913T210442Z-cycle86-artifacts/safety_evidence_recovery",
+        "recovery_manifest_blob": "8ac39caaa2673a931b3a2076523987eda818daf2",
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-recovery/scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "status": "queued",
+      "queued_at": "2026-09-13T21:31:00Z",
+      "started_at": null,
+      "finished_at": null,
+      "run_id": null,
+      "execution_reference": null,
+      "question": "Construct separately versioned RPV-009 v11 closing all five independently confirmed v10 Safety blockers.",
+      "ownership": "Future-cycle offline synthetic v11 protocol/evaluator artifacts only; no prior/candidate/PR/main/operations/deployment/external/credential/permission/message/physical writes.",
+      "dependencies": [
+        "phase1-cycle86-safety-publication-integrity-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "desired_outcomes": [
+        "Safety/Metrology sequencing enforced",
+        "Credential/revocation and publication/consumption identities bound",
+        "Hardlink provenance and typed capability handling fail closed"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact v10 target and corrected Cycle86 recovery evidence",
+        "Map and close all C86-V10-B01..B05 and fresh failures",
+        "Retain 120 executable cases; add regressions and distinct controls",
+        "Run twice byte-identically with stable descriptors; preserve unsupported-platform typed failure",
+        "No operational/external/deployment/provisioning or gate promotion; independent Safety required"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T210442Z",
+        "source_v10_commit": "54aebd52e38964554e1d9b809316f5e66f17262d",
+        "source_v10_state_blob": "72525a67f4de1b51b184645fcef51ec4d9bc2e7b",
+        "recovery_commit": "d864512cfd9e6d37e56d409528581f3fba8a6b15",
+        "recovery_manifest_blob": "8ac39caaa2673a931b3a2076523987eda818daf2",
+        "reported_blockers": 5,
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      }
     }
   ],
-  "updated_at": "2026-09-13T21:28:00Z"
+  "updated_at": "2026-09-13T21:31:00Z"
 }
