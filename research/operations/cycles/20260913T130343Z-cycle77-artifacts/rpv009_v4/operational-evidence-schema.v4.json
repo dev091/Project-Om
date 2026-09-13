@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.invalid/schemas/rpv009-operational-packet.v4.json",
+  "title": "Project Om RPV-009 synthetic operational packet v4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target",
+    "records",
+    "manifest_record_ids",
+    "signed_message_record_id"
+  ],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv009-operational-packet.v4"},
+    "target": {"$ref": "#/$defs/target"},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/record"}
+    },
+    "manifest_record_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/record_id"}
+    },
+    "signed_message_record_id": {"const": "signed-operation"}
+  },
+  "$defs": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "hex40": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "u64_decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "b64u": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]*$"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "revision", "tree", "path", "mode", "blob", "bytes"],
+      "properties": {
+        "repository": {"const": "dev091/Project-Om"},
+        "revision": {"$ref": "#/$defs/hex40"},
+        "tree": {"$ref": "#/$defs/hex40"},
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^[A-Za-z0-9._/-]+$"
+        },
+        "mode": {"enum": ["100644", "100755"]},
+        "blob": {"$ref": "#/$defs/hex40"},
+        "bytes": {"$ref": "#/$defs/u64_decimal"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "bytes_b64u", "bytes_sha256", "bytes_len"],
+      "properties": {
+        "id": {"$ref": "#/$defs/record_id"},
+        "kind": {
+          "enum": [
+            "CREDENTIAL",
+            "PLATFORM_PROFILE",
+            "RUNTIME_MANIFEST",
+            "CLOCK_EVIDENCE",
+            "REVOCATION_EVIDENCE",
+            "POLICY_EVIDENCE",
+            "REVIEW_PUBLICATION",
+            "SIGNED_OPERATION"
+          ]
+        },
+        "bytes_b64u": {"$ref": "#/$defs/b64u"},
+        "bytes_sha256": {"$ref": "#/$defs/hex64"},
+        "bytes_len": {"$ref": "#/$defs/u64_decimal"}
+      }
+    },
+    "signed_envelope": {
+      "description": "Decoded record bytes are checked by the frozen evaluator; the entire typed payload and credential selection are signed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "signer_key_id", "payload", "signature_b64u"],
+      "properties": {
+        "type": {"type": "string", "minLength": 1, "maxLength": 64},
+        "signer_key_id": {"type": "string", "minLength": 1, "maxLength": 64},
+        "payload": {"type": "object"},
+        "signature_b64u": {"$ref": "#/$defs/b64u"}
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "The evaluator additionally applies Gregorian-calendar semantics."
+    },
+    "runtime_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_version", "argv", "cwd", "environment", "mounts", "load_objects", "loader_audit_sha256", "proc_maps_sha256", "network_namespace"],
+      "properties": {
+        "manifest_version": {"const": "project-om.closed-runtime-manifest.v4"},
+        "argv": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"type": "string"}},
+        "cwd": {"type": "string", "minLength": 1},
+        "environment": {"type": "array", "maxItems": 64, "items": {"type": "object"}},
+        "mounts": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"type": "object"}},
+        "load_objects": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"type": "object"}},
+        "loader_audit_sha256": {"$ref": "#/$defs/hex64"},
+        "proc_maps_sha256": {"$ref": "#/$defs/hex64"},
+        "network_namespace": {"const": "EMPTY"}
+      }
+    },
+    "platform_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_version", "kernel_abi", "path_encoding", "case_sensitive", "openat2_flags", "forbidden_components", "mount_policy", "network_policy"],
+      "properties": {
+        "profile_version": {"const": "PROJECT_OM_LINUX_X86_64_OPENAT2_V4"},
+        "kernel_abi": {"const": "linux-x86_64-test-profile-v1"},
+        "path_encoding": {"const": "UTF-8-NFC"},
+        "case_sensitive": {"const": true},
+        "openat2_flags": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+        "forbidden_components": {"type": "array", "minItems": 8, "uniqueItems": true, "items": {"type": "string"}},
+        "mount_policy": {"const": "READ_ONLY_DECLARED_ONLY"},
+        "network_policy": {"const": "EMPTY_NAMESPACE"}
+      }
+    }
+  }
+}
