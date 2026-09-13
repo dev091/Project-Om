@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T115620Z",
-  "manifest_revision": 135,
+  "manifest_revision": 136,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -13038,13 +13038,14 @@
         "No protocol ambiguity can promote plan/test-double evidence",
         "Metrology ordering is unambiguous"
       ],
-      "error": null,
+      "error": "Independent Safety REJECT: 32 fresh analytical cases exposed 19 unsafe/ambiguous evidence-promotion paths consolidated into 15 blocking specification gaps; operational executions remain 0/63 and external authority calls remain 0.",
       "execution_reference": "/root/c75_rpv009_v2_safety",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T12:25:13.903Z",
+      "output": "REJECT (protocol adequacy): exact target commit/tree/state 1/1; six path/mode/blob and local byte/SHA256 identities 6/6; manifest 5/5; strict JSON 4/4; duplicate-key and nonfinite negatives 4/4 each; internal references 112/112; predicates 21/21, specified cases 63/63, Cycle74 mappings 18/18 across 13/13 groups challenged. Fresh review: 32 cases, 19 unsafe/ambiguous paths, 13 controls, 15 blockers. Operational executions 0/63; external calls 0.",
+      "output_sha256": "d3b03ba59219a9937f217149e0dbb3f789ef1d47078d87aa2c232a0bb7e5293e",
       "ownership": "Read-only exact-head v2 Safety review and future-cycle artifacts only; no target/source/PR/main/operations/deployment/provisioning/credential/permission/external-message/physical writes.",
       "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T115620Z-cycle75-artifacts/rpv009_v2_safety",
         "closure_map_blob": "3642175a9d8614b069110f364132b0af31a75263",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "cycle_id": "20260913T115620Z",
@@ -13055,18 +13056,51 @@
         "repository": "dev091/Project-Om",
         "result_blob": "eb9e9d9ae02b51c61bc273ec07480a6f3d1014d6",
         "schema_blob": "b3d7c584875b3b1d7da4ee39f8d423091d8c1bcc",
+        "started_at": "2026-09-13T12:12:10.324Z",
         "target_commit": "c41356b4d1f6d3bf71a06490d3d57ac9de7d0467",
-        "target_tree": "ee6e0a65d38dc2062c96de3de29d5de3651ec982",
         "target_state_blob": "f8fc4c71b24e5677c8181b396aa9b1fada753988",
-        "artifact_prefix": "research/operations/cycles/20260913T115620Z-cycle75-artifacts/rpv009_v2_safety",
-        "started_at": "2026-09-13T12:12:10.324Z"
+        "target_tree": "ee6e0a65d38dc2062c96de3de29d5de3651ec982",
+        "decision": "REJECT",
+        "decision_scope": "PROTOCOL_ADEQUACY_ONLY_NOT_OPERATIONAL_EXECUTION",
+        "finished_at": "2026-09-13T12:25:13.903Z",
+        "review_blob": "55a481b2fa323700eaf0f8879f7395430949c884",
+        "attacks_blob": "805a2f46e1ca2b1c92b59384ed5b337e8874b063",
+        "safety_result_blob": "994acd8d7aba1f55adad782ed12bfced543d1894",
+        "safety_manifest_blob": "b07bc9c4a26d0d05db8f6364d983fae45442c4f4",
+        "counts": {
+          "target_identity": "1/1",
+          "artifact_identities": "6/6",
+          "manifest_payloads": "5/5",
+          "strict_json": "4/4",
+          "duplicate_key_negatives": "4/4",
+          "nonfinite_negatives": "4/4",
+          "internal_references": "112/112",
+          "predicates": "21/21",
+          "specified_cases": "63/63",
+          "closure_mappings": "18/18",
+          "blocking_groups": "13/13",
+          "fresh_cases": 32,
+          "unsafe_or_ambiguous_paths": 19,
+          "controls": 13,
+          "blockers": 15,
+          "operational_executions": "0/63",
+          "external_authority_calls": 0
+        },
+        "blocker_classes": [
+          "untyped signed payload and projection contracts",
+          "ambiguous proof/cardinality links",
+          "replay, witness and revocation binding gaps",
+          "non-executable matrix cases",
+          "undefined manifest universe",
+          "incomplete review and revalidation lifecycle"
+        ]
       },
       "question": "Does the exact RPV-009 v2 specification close all 18 prior Safety gaps without any unsafe evidence-promotion path?",
       "queued_at": "2026-09-13T12:11:18.693Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T122000Z-rpv009-v2-safety",
       "started_at": "2026-09-13T12:12:10.324Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-2-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -13112,7 +13146,54 @@
       "status": "queued",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-2/epistemology_frontier::literature_reviewer",
       "team_id": "epistemology_frontier"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-3-recovery/metrology_verification::principal_investigator",
+      "team_id": "metrology_verification",
+      "role": "principal_investigator",
+      "agent_id": "metrology_verification::principal_investigator",
+      "status": "queued",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-2-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Construct a separately versioned RPV-009 operational-evidence protocol v3 that closes all 15 v2 Safety blockers and 19 unsafe/ambiguous paths without external execution or gate promotion.",
+      "desired_outcomes": [
+        "Typed canonical signed payload and projection contracts with explicit cardinality",
+        "Externally anchored replay, witness, revocation and non-rollback bindings",
+        "Executable attack/control matrix with a closed manifest universe",
+        "Complete independent review, revalidation and invalidation lifecycle"
+      ],
+      "acceptance_criteria": [
+        "Read exact v2 Safety artifacts and map all 15 blockers and 19 unsafe/ambiguous paths one-to-one",
+        "Specify typed canonical schemas, cryptographic domains, signer/witness cardinality, inclusion/non-inclusion proofs and fail-closed projection rules",
+        "Bind replay/revocation/rollback evidence to verifier-owned immutable identities and externally monotonic observations without caller-supplied authenticated flags",
+        "Make every attack/control case executable and define the complete manifest/payload universe plus recursive hash verification",
+        "Define exact publication, independent Safety then Metrology ordering, revalidation triggers, supersession and invalidation semantics",
+        "Record zero real-authority operations unless separately authorized; preserve RPV-009 OPEN_BLOCKING_OPERATIONAL and all Phase1/Vishnu/Mahesh/freeze limits"
+      ],
+      "ownership": "Future-cycle RPV-009 protocol v3 and synthetic regression artifacts only; no PR/main/source/deployment/provisioning/credential/permission/external-message/paid-service/physical writes.",
+      "backend": null,
+      "execution_reference": null,
+      "run_id": null,
+      "queued_at": "2026-09-13T12:25:13.903Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T115620Z",
+        "queued_at": "2026-09-13T12:25:13.903Z",
+        "safety_target_commit": "c41356b4d1f6d3bf71a06490d3d57ac9de7d0467",
+        "safety_result_blob": "994acd8d7aba1f55adad782ed12bfced543d1894",
+        "safety_manifest_blob": "b07bc9c4a26d0d05db8f6364d983fae45442c4f4",
+        "blockers": 15,
+        "unsafe_or_ambiguous_paths": 19,
+        "operational_executions": "0/63",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      }
     }
   ],
-  "updated_at": "2026-09-13T12:12:10.324Z"
+  "updated_at": "2026-09-13T12:25:13.903Z"
 }
