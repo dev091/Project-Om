@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T122948Z",
-  "manifest_revision": 139,
+  "manifest_revision": 140,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -13267,13 +13267,14 @@
         "Typed payload/proof/replay/revocation and lifecycle rules fail closed",
         "Only an independently safe protocol may unblock later Metrology"
       ],
-      "error": null,
+      "error": "Independent Safety REJECT: 24 fresh unsafe/ambiguous evidence-promotion paths consolidated into 12 blockers; executable verifier absent, one mutation operator undefined, controls are not valid packet instances, and caller-controlled trust/posture/review/revalidation paths remain.",
       "execution_reference": "/root/c76_rpv009_v3_safety",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-13T12:52:03Z",
+      "output": "REJECT (protocol adequacy): frozen commit/tree/state 1/1; path/mode/blob and local byte/SHA256/Git identities 6/6; manifest 5/5; strict source JSON 4/4; duplicate/nonfinite negatives 8/8; refs 24/24; prior blockers 15/15, unsafe paths 19/19 and exact cases 42/42 challenged. Fresh: 24 unsafe/ambiguous paths, 8 controls, 12 blockers. Operational executions 0/42; external calls 0.",
+      "output_sha256": "2a7c36a27fd3096ffca61b37fb14cecd7464f083c0861c44793dcbec6de87c03",
       "ownership": "Read-only exact-head v3 Safety review and new disjoint review artifacts only; no candidate/source/PR/main/operations/deployment/credential/permission/external-message/physical writes.",
       "provenance": {
+        "artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/rpv009_v3",
         "closure_map_blob": "f4d6adcf6ec6a5f1984e108871b8f071e65f7b28",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "cycle_id": "20260913T122948Z",
@@ -13284,18 +13285,48 @@
         "repository": "dev091/Project-Om",
         "result_blob": "eec75f7be92df672792c4c90ace77239026e6014",
         "schema_blob": "91184ebc2e0e7dcfb366db0dc94600e7676217e0",
+        "started_at": "2026-09-13T12:47:16.359Z",
         "target_commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
-        "target_tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
         "target_state_blob": "8ed92894a58bc7caff8885f613aef925c988e940",
-        "artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/rpv009_v3",
-        "started_at": "2026-09-13T12:47:16.359Z"
+        "target_tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
+        "decision": "REJECT",
+        "decision_scope": "PROTOCOL_ADEQUACY_ONLY_NOT_OPERATIONAL_EXECUTION",
+        "finished_at": "2026-09-13T12:52:03Z",
+        "review_blob": "29c774744c38d5fba3e38bb494e9a3b50a6d4348",
+        "attacks_blob": "2edc93fa93c9e8c9de1351bcfefae6f40a20cd2c",
+        "safety_result_blob": "97a6b5f836c68f6cd68cc03e4476cc3daa853f92",
+        "safety_manifest_blob": "7a93e32a4e3e91e7a32a0c18aa545b93eed6c0cb",
+        "review_artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/rpv009_v3_safety",
+        "counts": {
+          "frozen_target": "1/1",
+          "artifact_identities": "6/6",
+          "manifest_payloads": "5/5",
+          "strict_json": "4/4",
+          "parser_negatives": "8/8",
+          "internal_refs": "24/24",
+          "prior_blockers": "15/15",
+          "prior_unsafe_paths": "19/19",
+          "specified_cases": "42/42",
+          "fresh_attack_cases": 24,
+          "unsafe_or_ambiguous_paths": 24,
+          "fresh_controls": 8,
+          "blockers": 12,
+          "operational_executions": "0/42",
+          "external_calls": 0
+        },
+        "critical_defects": [
+          "no executable verify_case_v3 or verify_rpv009_v3 artifact",
+          "RPV3-A018 uses undefined PREPUBLICATION_COMMIT operator",
+          "15 specified controls are metadata, not valid packet instances",
+          "caller-controlled trust roots, posture, review publication and revalidation paths remain"
+        ]
       },
       "question": "Does the exact published RPV-009 v3 bundle close all 15 v2 blockers and 19 unsafe/ambiguous paths with zero new evidence-promotion ambiguity?",
       "queued_at": "2026-09-13T12:46:17.337Z",
       "role": "skeptic_red_team",
       "run_id": "20260913T124800Z-rpv009-v3-safety",
       "started_at": "2026-09-13T12:47:16.359Z",
-      "status": "running",
+      "status": "failed",
       "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-3-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
     },
@@ -13344,7 +13375,53 @@
       "status": "queued",
       "task_id": "phase1-brahma-water-source-body-recovery-protocol-2-review/safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-4-recovery/metrology_verification::principal_investigator",
+      "team_id": "metrology_verification",
+      "role": "principal_investigator",
+      "agent_id": "metrology_verification::principal_investigator",
+      "status": "queued",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-3-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Construct a separately versioned RPV-009 v4 protocol and executable verifier specification closing all 12 v3 Safety blockers and 24 unsafe/ambiguous paths.",
+      "desired_outcomes": [
+        "A bounded executable analytical verifier artifact, not prose-only predicates",
+        "Typed canonical trust, credential, packet, proof, replay, review and revalidation contracts",
+        "Every control is a complete valid packet instance and every mutation operator is defined"
+      ],
+      "acceptance_criteria": [
+        "Read exact v3 Safety artifacts and map all 12 blockers and 24 unsafe/ambiguous paths one-to-one",
+        "Publish an inspectable bounded verifier implementation or declarative executable evaluator with exact source identity and synthetic-only execution",
+        "Define every mutation operator consistently and execute every attack/control/parser-negative case against the evaluator",
+        "Make controls complete valid packet instances; bind raw record/message bytes, trust roots, credential-chain selection, runtime/profile, witness uniqueness, replay/proof/revocation and review ordering",
+        "Require authenticated independent review publication and evidence-backed revalidation; reject caller-supplied posture/trust/review claims",
+        "Preserve operational/external executions at zero, RPV-009 OPEN_BLOCKING_OPERATIONAL and all Phase1/Safety/Vishnu/Mahesh/freeze limits"
+      ],
+      "ownership": "Future-cycle RPV-009 v4 specification/evaluator and synthetic regression artifacts only; no PR/main/source/deployment/provisioning/credential/permission/external-message/paid-service/physical writes.",
+      "backend": null,
+      "execution_reference": null,
+      "run_id": null,
+      "queued_at": "2026-09-13T12:58:21.824Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260913T122948Z",
+        "queued_at": "2026-09-13T12:58:21.824Z",
+        "source_target_commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
+        "safety_result_blob": "97a6b5f836c68f6cd68cc03e4476cc3daa853f92",
+        "safety_manifest_blob": "7a93e32a4e3e91e7a32a0c18aa545b93eed6c0cb",
+        "blockers": 12,
+        "unsafe_or_ambiguous_paths": 24,
+        "operational_executions": "0/42",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+      }
     }
   ],
-  "updated_at": "2026-09-13T12:47:16.359Z"
+  "updated_at": "2026-09-13T12:58:21.824Z"
 }
