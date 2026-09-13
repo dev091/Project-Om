@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 175,
+    "completed": 176,
     "failed": 63,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T210442Z",
-  "manifest_revision": 180,
+  "manifest_revision": 181,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -15370,10 +15370,10 @@
       "role": "skeptic_red_team",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-13T21:21:30Z",
       "started_at": "2026-09-13T21:21:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-13T21:26:49Z",
       "run_id": "20260913T212130Z-safety-evidence-recovery",
       "execution_reference": "/root/cycle86_safety_evidence_recovery",
       "question": "Can exact Cycle86 published reviewer outputs be independently rebound and replayed without altering inputs, while preserving source-v6 and v10 substantive dispositions?",
@@ -15395,8 +15395,8 @@
         "Finalize manifest after payloads; verify it twice with no drift",
         "Keep bodies 0/4 and all external/operational/deployment/provisioning/gate changes 0"
       ],
-      "output": null,
-      "output_sha256": null,
+      "output": "RECOVERY_COMPLETE_WITH_SPLIT_DISPOSITION: source-body v6 Safety PASS_BOUNDED confirmed (123/123 x2; fresh 32/32; identities 48/48; parser 7/7; I/O 4/4; 0 unsafe accepts/false rejects). RPV-009 v10 Safety REJECT confirmed (120/120 x2 declared replay; fresh 8/13; 4 unsafe accepts; 1 unhandled portability outcome; 5 blockers). Lead publication drift preserved; manifest verified 16/16 twice with stable payload root.",
+      "output_sha256": "38b939789334db03a758cc5b7073b9f3407167cdb4a9219f746b46950dcd5705",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -15406,9 +15406,31 @@
         "integrity_failure_commit": "84a5a4c80d1ea595dfe99dbb482bab0f45304b95",
         "source_review_publication_commit": "3ce8fa92e76f300d3d586409bdacf73eb1c83112",
         "v10_review_publication_commit": "77ac3db6a186291e9879b73520a23f7075e24b02",
-        "accepted_review_dispositions": 0
+        "accepted_review_dispositions": 0,
+        "artifact_prefix": "research/operations/cycles/20260913T210442Z-cycle86-artifacts/safety_evidence_recovery",
+        "artifact_publication_commit": "44dccf495b6d92868b0ea8cdf8f365402e094b89",
+        "artifact_manifest_blob": "8ac39caaa2673a931b3a2076523987eda818daf2",
+        "artifact_manifest_sha256": "85737d5e222b3c41365a641d08936f802e696224c19674124b557528378b0ace",
+        "artifact_result_blob": "6199a7fed63f51fe50373dc14bf34d9e0f5ff477",
+        "verification_receipts": [
+          "317f3873355430d47ffd10969a214f2564ee0bfc",
+          "1f308f704ad18bb43868931a859f6d69956724e3"
+        ],
+        "payload_root_sha256": "b0f05e5de88ff3b0b368cbfc4b55f2c078a8fc3f633042da5c0a521ec27d2ade",
+        "tests": {
+          "manifest": "16/16 x2 stable",
+          "source_v6": "123/123 x2; fresh32/32; identities48/48; parser7/7; io4/4",
+          "v10": "120/120 x2; fresh8/13; unsafe4; portability1; blockers5"
+        },
+        "decisions": {
+          "source_body_v6_safety": "PASS_BOUNDED",
+          "rpv009_v10_safety": "REJECT"
+        },
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "gate_changes": 0,
+        "metrology_runs": 0
       }
     }
   ],
-  "updated_at": "2026-09-13T21:21:30Z"
+  "updated_at": "2026-09-13T21:28:00Z"
 }
