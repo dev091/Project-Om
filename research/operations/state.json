@@ -2,7 +2,7 @@
   "council": "Om Research Council",
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260913T090421Z",
-  "manifest_revision": 123,
+  "manifest_revision": 124,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -12367,35 +12367,35 @@
       "provenance": {
         "artifact_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
         "blocker_id": "C72-SAF-001",
+        "blocker_status": "C72-SAF-001_OPEN_PENDING_INDEPENDENT_REVIEW",
+        "controlling_safety": "REJECT",
+        "counts": {
+          "manifest_payloads": "3/3",
+          "review_artifacts": "8/8",
+          "strict_json": "2/2",
+          "target_artifacts": "5/5",
+          "verifier_predicates": "10/10"
+        },
         "cycle_id": "20260913T090421Z",
+        "decision": "PASS_BOUNDED",
+        "decision_scope": "CANDIDATE_RECOVERY_CONSTRUCTION_ONLY",
+        "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
+        "finished_at": "2026-09-13T09:29:44.059Z",
+        "manifest_blob": "e1c804361f78c400de33d23e9a4a7d801b3673af",
+        "manifest_sha256": "852d484908904da7694adfcf9f2c881295a3a7b5b9851b59b0efdbe0ed59f09e",
         "metrology_manifest_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b",
         "metrology_result_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad",
         "queued_at": "2026-09-13T09:21:29.717Z",
+        "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
         "repository": "dev091/Project-Om",
+        "result_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f",
         "review_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
         "safety_manifest_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e",
         "safety_result_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f",
         "source_operations_commit": "f169207e2dfad9a10a79e1f85151b3ccc7c07bd5",
         "source_operations_parent": "fb0f76262c1ab838a1e3747662ae3556eebb7d10",
         "source_operations_tree": "ed42f41ad4a7316cb07fc2863dbb2b873f50ab75",
-        "source_state_blob": "88b980f4518214b99ff57f0dc278ea55f795db53",
-        "finished_at": "2026-09-13T09:29:44.059Z",
-        "decision": "PASS_BOUNDED",
-        "decision_scope": "CANDIDATE_RECOVERY_CONSTRUCTION_ONLY",
-        "counts": {
-          "target_artifacts": "5/5",
-          "review_artifacts": "8/8",
-          "verifier_predicates": "10/10",
-          "strict_json": "2/2",
-          "manifest_payloads": "3/3"
-        },
-        "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
-        "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
-        "result_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f",
-        "manifest_blob": "e1c804361f78c400de33d23e9a4a7d801b3673af",
-        "manifest_sha256": "852d484908904da7694adfcf9f2c881295a3a7b5b9851b59b0efdbe0ed59f09e",
-        "controlling_safety": "REJECT",
-        "blocker_status": "C72-SAF-001_OPEN_PENDING_INDEPENDENT_REVIEW"
+        "source_state_blob": "88b980f4518214b99ff57f0dc278ea55f795db53"
       },
       "question": "Construct a deployment-free, non-circular post-publication evidence envelope that addresses C72-SAF-001 for EAV2-022/B-11 without weakening any fail-closed gate or claiming implementation/deployment.",
       "queued_at": "2026-09-13T09:21:29.717Z",
@@ -12405,7 +12405,115 @@
       "status": "completed",
       "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer",
       "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Independently authenticate exact recovery publication commit/tree/state and all four envelope artifact paths/modes/bytes/SHA256/Git blobs",
+        "Verify 3/3 manifest payloads and strictly parse both JSON files with duplicate-key rejection",
+        "Reauthenticate both historical tuples, 5/5 readiness-v2 artifacts, 8/8 Cycle72 review artifacts, ancestry and separation of target publication from envelope publication",
+        "Rerun C72-SAF-001 against EAV2-022/B-11 with fresh adversarial cases and positive controls; PASS_BOUNDED requires zero unsafe accepts, false evidence claims and circular/self-authentication",
+        "Preserve all missing operational/source evidence and no-deployment/no-capability boundaries"
+      ],
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer"
+      ],
+      "desired_outcomes": [
+        "C72-SAF-001 is independently falsified or retained with exact evidence",
+        "No mutable ref, caller claim, waiver, signature-only or circular evidence can satisfy publication provenance",
+        "Safety disposition is independently reviewable"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head envelope review and distinct future-cycle artifacts only; no target/source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T090421Z",
+        "queued_at": "2026-09-13T09:30:53.593Z",
+        "repository": "dev091/Project-Om",
+        "branch": "om-research-operations",
+        "source_operations_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+        "source_operations_tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
+        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
+        "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
+        "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
+        "result_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f",
+        "manifest_blob": "e1c804361f78c400de33d23e9a4a7d801b3673af",
+        "envelope_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
+        "reviewed_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+        "blocker_id": "C72-SAF-001",
+        "affected_ids": [
+          "EAV2-022",
+          "B-11"
+        ],
+        "controlling_safety": "REJECT"
+      },
+      "question": "Independently authenticate and attack the exact non-self-referential publication envelope, then rerun EAV2-022/B-11 for C72-SAF-001.",
+      "queued_at": "2026-09-13T09:30:53.593Z",
+      "role": "skeptic_red_team",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance"
+    },
+    {
+      "acceptance_criteria": [
+        "Independently authenticate exact recovery publication commit/tree/state and all four envelope artifact paths/modes/bytes/SHA256/Git blobs",
+        "Verify 3/3 manifest payloads and parse both JSON files independently at least twice with strict duplicate-key rejection",
+        "Reproduce both historical tuples, 5/5 target identities, 8/8 review identities, ancestry relationship, 10/10 verifier predicates and non-circular publication boundary",
+        "Report deterministic digests, contradictions, omissions and real-authority gate count without borrowing Safety conclusions",
+        "Preserve all missing operational/source evidence and no-deployment/no-capability boundaries"
+      ],
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "backend": null,
+      "dependencies": [
+        "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer"
+      ],
+      "desired_outcomes": [
+        "Exact envelope publication and bindings are independently reproducible",
+        "Historical and envelope publication evidence remain separate and non-circular",
+        "Unavailable evidence remains unavailable and blocks acceptance"
+      ],
+      "error": null,
+      "execution_reference": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "ownership": "Read-only exact-head envelope replay and distinct future-cycle artifacts only; no target/source/PR/main/operations/deployment/external/credential/permission/physical writes.",
+      "provenance": {
+        "cycle_id": "20260913T090421Z",
+        "queued_at": "2026-09-13T09:30:53.593Z",
+        "repository": "dev091/Project-Om",
+        "branch": "om-research-operations",
+        "source_operations_commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+        "source_operations_tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
+        "source_state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
+        "envelope_blob": "c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8",
+        "recovery_note_blob": "7ee8683c176adb3b1b3b96376d049a3c142a6491",
+        "result_blob": "cfa7991bdfe41829cb16428f30a43e9de7b8ce5f",
+        "manifest_blob": "e1c804361f78c400de33d23e9a4a7d801b3673af",
+        "envelope_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery",
+        "reviewed_target_commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+        "blocker_id": "C72-SAF-001",
+        "affected_ids": [
+          "EAV2-022",
+          "B-11"
+        ],
+        "controlling_safety": "REJECT"
+      },
+      "question": "Independently reproduce the exact publication envelope, its immutable bindings, ancestry and fail-closed non-self-reference predicates.",
+      "queued_at": "2026-09-13T09:30:53.593Z",
+      "role": "reproducibility_reviewer",
+      "run_id": null,
+      "started_at": null,
+      "status": "queued",
+      "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification"
     }
   ],
-  "updated_at": "2026-09-13T09:29:44.059Z"
+  "updated_at": "2026-09-13T09:30:53.593Z"
 }
