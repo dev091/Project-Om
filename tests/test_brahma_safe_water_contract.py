@@ -518,7 +518,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             ).stdout.strip(),
         )
         self.assertEqual(self.receipt.authorized_basis_revision,
-                         "8f2c330c8562014c105982ab501bd9bac5f38e20")
+                         "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
                              ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),

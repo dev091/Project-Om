@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from hashlib import sha256
 import json
 import os
@@ -17,7 +18,7 @@ _REVISION = re.compile(r"(?!0{40})[0-9a-f]{40}")
 _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
-_AUTHORIZED_BASIS_REVISION = "8f2c330c8562014c105982ab501bd9bac5f38e20"
+_AUTHORIZED_BASIS_REVISION = "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
 _AUTHORITY_PATH = (
@@ -417,7 +418,7 @@ def load_evidence_package(
         raise ValueError("manifest must bind the exact current repository revision")
     parent = _git(root, "rev-parse", f"{head}^").decode().strip()
     if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct authenticated-controller child of rejected PR #24")
+        raise ValueError("repository HEAD is not a direct external-anchor child of rejected PR #25")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
@@ -583,3 +584,95 @@ def validate_evidence_package(**_: object) -> EvidencePackageReceipt:
     """Reject the removed caller-bytes/caller-PNA authority path."""
 
     raise ValueError("caller-supplied package bytes or PNA reports cannot authenticate evidence")
+
+
+class AuthenticatedEvidencePackage:
+    """Composition-root receipt joining local bytes to controller-native evidence."""
+
+    __slots__ = ("evidence", "observation", "receipt_sha256")
+
+    def __new__(cls, *_: object, **__: object) -> "AuthenticatedEvidencePackage":
+        raise TypeError("AuthenticatedEvidencePackage is composition-root issued")
+
+    def __setattr__(self, _name: str, _value: object) -> None:
+        raise AttributeError("AuthenticatedEvidencePackage is immutable")
+
+
+def _authenticated_payload(receipt: AuthenticatedEvidencePackage) -> dict[str, object]:
+    observation = receipt.observation
+    return {
+        "evidence_receipt_sha256": receipt.evidence.receipt_sha256,
+        "observation": {
+            "anchor_sha256": observation.anchor_sha256,
+            "authentication_state": observation.authentication_state,
+            "base": observation.base,
+            "content_sha256": observation.content_sha256,
+            "head": observation.head,
+            "observed_at": observation.observed_at,
+            "operations_commit": observation.operations_commit,
+            "pull_request": observation.pull_request,
+            "replay_generation": observation.replay_generation,
+            "repository": observation.repository,
+            "repository_id": observation.repository_id,
+            "tree": observation.tree,
+        },
+    }
+
+
+def load_authenticated_evidence_package(
+    repository_root: str | Path,
+    *,
+    authority_repository_root: str | Path,
+    controller_anchor_bytes: bytes,
+    native_connector_observation_bytes: bytes,
+    controller_state_root: str | Path,
+    now: datetime,
+) -> AuthenticatedEvidencePackage:
+    """Production composition root: local loader plus native connector consumer.
+
+    The operations anchor bytes must be fetched from the pinned immutable blob
+    through the controller. The fresh observation is connector-native JSON, not
+    a candidate-generated attestation. A pre-provisioned state root is required;
+    this function never initializes or silently repairs controller state.
+    """
+
+    from src.council.trusted_pr_observation import (
+        TrustedPrObservationVerifier, load_controller_anchor,
+    )
+
+    evidence = load_evidence_package(
+        repository_root, authority_repository_root=authority_repository_root
+    )
+    anchor = load_controller_anchor(controller_anchor_bytes)
+    verifier = TrustedPrObservationVerifier(
+        anchor=anchor, state_root=Path(controller_state_root)
+    )
+    observation = verifier.verify(
+        native_connector_observation_bytes,
+        local=local_comparison_tuple(evidence),
+        now=now,
+    )
+    receipt = object.__new__(AuthenticatedEvidencePackage)
+    object.__setattr__(receipt, "evidence", evidence)
+    object.__setattr__(receipt, "observation", observation)
+    object.__setattr__(
+        receipt, "receipt_sha256",
+        sha256(_canonical(_authenticated_payload(receipt))).hexdigest(),
+    )
+    return receipt
+
+
+def verify_authenticated_evidence_package(receipt: AuthenticatedEvidencePackage) -> None:
+    if not isinstance(receipt, AuthenticatedEvidencePackage):
+        raise TypeError("composition-root authenticated evidence package required")
+    verify_evidence_receipt(receipt.evidence)
+    observation = receipt.observation
+    if (
+        observation.authentication_state != "REMOTE_AUTHENTICATED"
+        or observation.head != receipt.evidence.authorized_basis_revision
+        or observation.repository != receipt.evidence.repository
+    ):
+        raise ValueError("controller observation and local evidence basis disagree")
+    expected = sha256(_canonical(_authenticated_payload(receipt))).hexdigest()
+    if receipt.receipt_sha256 != expected:
+        raise ValueError("authenticated evidence package integrity mismatch")

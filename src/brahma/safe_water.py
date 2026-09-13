@@ -9,7 +9,10 @@ from hashlib import sha256
 import json
 import re
 
-from .evidence_adapter import EvidencePackageReceipt, verify_evidence_receipt
+from .evidence_adapter import (
+    AuthenticatedEvidencePackage, EvidencePackageReceipt,
+    verify_authenticated_evidence_package, verify_evidence_receipt,
+)
 from .resources import (
     QuantityKind, QuantityLabel, QuantityStatus, ResourceLedger, ResourceQuantity,
     SystemBoundary,
@@ -386,6 +389,16 @@ class SafeWaterBrahmaEngine:
              "minimum electricity and upstream resources", "validated solver",
              "independent Vishnu and Mahesh receipts"), fingerprint,
         )
+
+    def plan_authenticated(
+        self,
+        request: SafeWaterRequest,
+        package: AuthenticatedEvidencePackage,
+    ) -> SafeWaterBlueprint:
+        """Production evidence path; requires controller-consumed native evidence."""
+
+        verify_authenticated_evidence_package(package)
+        return self.plan(request, package.evidence)
 
 
 def _blueprint_fingerprint(request, graph, pathways, ledger, receipt) -> str:
