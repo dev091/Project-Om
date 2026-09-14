@@ -1,0 +1,37 @@
+{
+  "candidate_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
+  "candidate_tree": "2e5a5501648ae4146fcebd6de6a56a8068d26824",
+  "candidate_evidence_head": "2049abf1cf7fed4fb0a1698eb2b1f88b63469407",
+  "candidate_evidence_payloads_exact": 9,
+  "candidate_evidence_payloads_total": 9,
+  "findings": [
+    {"id":"C109-REP-001","severity":"high","unexpected_accepts":1,"summary":"same exact sequence-1 authority accepted twice across clean checkouts and forked sequence 2"},
+    {"id":"C109-REP-002","severity":"critical","unexpected_accepts":1,"summary":"mutable worker executed while evaluation claimed exact source revision authenticated"}
+  ],
+  "finished_at": "2026-09-14T20:17:47Z",
+  "full_repository_gate": {
+    "compile_passed": true,
+    "environment_a": {"passed":144,"total":144},
+    "environment_b": {"passed":144,"total":144}
+  },
+  "independent_model_agents_started": 0,
+  "model_weight_training_performed": false,
+  "new_tests": {"passed":5,"total":5},
+  "production_promotion_performed": false,
+  "replay": {
+    "accepted_sequence_1_to_2": 2,
+    "accepted_sequence_2_to_3": 2,
+    "byte_identical_evaluations_across_variants": 2,
+    "same_digest_pre_callback_rejections": 2,
+    "stream_limit_probes_rejected": 2
+  },
+  "repository": "dev091/Project-Om",
+  "role": "ai_for_science::reproducibility_reviewer",
+  "runtime_identity": "/root/cycle109_pr37_repro",
+  "scientific_capability_certified": false,
+  "started_at": "2026-09-14T20:01:55Z",
+  "target_pr": 37,
+  "target_pr_rechecked": {"draft":true,"head":"2049abf1cf7fed4fb0a1698eb2b1f88b63469407","merged":false,"review_submissions":0,"state":"open"},
+  "targeted_tests": {"passed":103,"total":103},
+  "verdict": "REJECT_BOUNDED_REPRODUCIBILITY_SOURCE_AND_LINEAGE_AUTHENTICATION_GAPS"
+}
