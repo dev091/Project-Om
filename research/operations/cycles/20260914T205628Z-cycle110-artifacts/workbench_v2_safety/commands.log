@@ -1,0 +1,10 @@
+python -m unittest tests.test_institutional_workbench -v
+# Result: 8/8 PASS (run 1)
+python -m unittest tests.test_institutional_workbench -v
+# Result: 8/8 PASS (run 2)
+python -m compileall -q src examples tests
+# Result: PASS
+python -m unittest discover -s tests -v
+# Result: 147/147 PASS
+python authentication-summary.py
+# Result: relevant Git identities 12/12; execution SHA-256 8/8; sizes 8/8

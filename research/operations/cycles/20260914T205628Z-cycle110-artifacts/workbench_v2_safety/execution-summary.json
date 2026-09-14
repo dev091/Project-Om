@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle110_workbench_v2_safety",
+  "reviewed_code_commit": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
+  "reviewed_tree": "d44e1a57ee636a13e3743e604af60e1a96c0f350",
+  "implementer_evidence_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+  "authentication": {
+    "materialized_git_blobs_matched": 95,
+    "relevant_identities_passed": 12,
+    "relevant_identities_total": 12,
+    "execution_sha256_passed": 8,
+    "execution_sha256_total": 8,
+    "execution_size_passed": 8,
+    "execution_size_total": 8
+  },
+  "compile": "PASS",
+  "targeted_runs": [
+    {"passed": 8, "total": 8},
+    {"passed": 8, "total": 8}
+  ],
+  "full_gate": {"passed": 147, "total": 147},
+  "benign_negative_controls": {
+    "clean_checkout_cas": {"accepted": 1, "typed_rejected": 1},
+    "changed_worker": "ValueError before subprocess; marker/output absent",
+    "changed_imported_module": "ValueError before subprocess; marker/output absent",
+    "same_validation_continuation": "rejected"
+  },
+  "unexpected_accepts": 0,
+  "false_rejects": 0,
+  "untyped_errors": 0,
+  "observed_fd_growth": 0,
+  "production_authority_consumed": false,
+  "production_promotion_performed": false,
+  "scientific_capability_certified": false,
+  "verdict": "PASS_BOUNDED_SUPPLIED_CONFORMANCE_WITH_TEST_COVERAGE_GAPS"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "scope": "published_benign_controls_only",
+  "controls": [
+    {
+      "id": "C109-REP-001-CONCURRENCY",
+      "test": "test_global_compare_and_swap_allows_exactly_one_clean_checkout",
+      "observed": {"accepted": 1, "typed_rejected": 1},
+      "passed": true
+    },
+    {
+      "id": "C109-REP-002-WORKER",
+      "test": "test_mutated_worker_rejected_before_execution_or_output",
+      "observed": "ValueError; marker absent; subprocess not reached",
+      "passed": true
+    },
+    {
+      "id": "C109-REP-002-IMPORT",
+      "test": "test_mutated_imported_module_rejected_before_execution_or_output",
+      "observed": "ValueError; marker absent; subprocess not reached",
+      "passed": true
+    },
+    {
+      "id": "VALIDATION-REUSE",
+      "test": "test_nonzero_continuation_and_same_validation_rejected plus application code-order inspection",
+      "observed": "same continuation rejected; application precheck precedes lease consumption and callbacks",
+      "passed": true,
+      "coverage_limit": "no direct application callback-marker assertion in the eight-test suite"
+    },
+    {
+      "id": "LIMITS-AND-CHAMPION",
+      "test": "full repository suite",
+      "observed": "existing output/time, per-case regression and champion-retention tests passed",
+      "passed": true,
+      "coverage_limit": "no direct isolated_validation overflow/timeout case in the eight-test suite"
+    }
+  ],
+  "unexpected_accepts": 0,
+  "false_rejects": 0,
+  "untyped_errors": 0
+}
