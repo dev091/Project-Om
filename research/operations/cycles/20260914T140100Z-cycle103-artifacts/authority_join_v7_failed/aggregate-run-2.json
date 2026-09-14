@@ -1,0 +1,4138 @@
+{
+  "candidate_id": "C103-AUTHORITY-JOIN-V7",
+  "command_contract": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v7.py",
+  "components": [
+    {
+      "cases": 220,
+      "command": "/usr/bin/python3 validate_authority_join_v7_core.py",
+      "exit_code": 0,
+      "id": "v6_candidate_retained",
+      "matched": 220,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 46428,
+      "stdout_sha256": "23956ad86c82e37ae864b060d678f3b1839e5f96941e1b91d7076e31afec65cf"
+    },
+    {
+      "cases": 92,
+      "command": "/usr/bin/python3 retained_prior92_v6.py",
+      "exit_code": 0,
+      "id": "cycle99_prior_safety_retained",
+      "matched": 92,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 22452,
+      "stdout_sha256": "29e6401147a3654eb517f426c7843dc86d012a33e17c87cd6fc341e391843d1d"
+    },
+    {
+      "cases": 67,
+      "command": "/usr/bin/python3 retained_fresh67_v6.py",
+      "exit_code": 1,
+      "id": "cycle99_fresh_v4_retained",
+      "matched": 65,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 14900,
+      "stdout_sha256": "cc5c1e873bb37f3bc8c38544c52f5b5dfe8e6532401755763be0013717ca0555"
+    },
+    {
+      "cases": 31,
+      "command": "/usr/bin/python3 retained_fresh31_v6.py validate_authority_join_v7_core.py",
+      "exit_code": 1,
+      "id": "cycle100_fresh_v5_retained",
+      "matched": 29,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7439,
+      "stdout_sha256": "8d9933555fd7edcf3e899450839b528c8894f3080cf343429a4ffb24794e4969"
+    },
+    {
+      "cases": 52,
+      "command": "/usr/bin/python3 retained_cycle101_fresh52_v7.py",
+      "exit_code": 0,
+      "id": "cycle101_fresh_safety_retained",
+      "matched": 52,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 15435,
+      "stdout_sha256": "cf24ae4a3f63bbb91562647f34ef6f064bdcf6af1a2953a47cd57d44511f9953"
+    },
+    {
+      "cases": 24,
+      "command": "/usr/bin/python3 v7_regressions.py",
+      "exit_code": 0,
+      "id": "cycle103_v7_regressions",
+      "matched": 24,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 5619,
+      "stdout_sha256": "a7c927688dd11591018c6361d15962e1f305098d52b22eb2c90d7dcde1119f0e"
+    }
+  ],
+  "gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "input_identities": [
+    {
+      "bytes": 7098,
+      "git_blob": "166f7093335b914807a29ca0e10aedbf2f0b73ea",
+      "path": "validate_authority_join_v7.py",
+      "sha256": "04ee597ba67aa749cf30566941615dfe70dbb71e2762970a5ac07bd7d928293a"
+    },
+    {
+      "bytes": 78170,
+      "git_blob": "c472b7ab3e319d792c0df2a1a91421d7dadbc90b",
+      "path": "validate_authority_join_v7_core.py",
+      "sha256": "57d70489bdf42d3c0efeca02af11f66766c832bf2d8f529bf8f22294a35751b2"
+    },
+    {
+      "bytes": 841,
+      "git_blob": "cc035b3e2cf9bbf1df2a375785bcc24981c8dfe6",
+      "path": "acceptance-matrix.v7.json",
+      "sha256": "fa1599b4bd739b6f44c948063106fdcbfa66bb957b52ba0187b1d3bf7f50d381"
+    },
+    {
+      "bytes": 7579,
+      "git_blob": "c1248b91f8708d20e811e3690825444b5c7b8013",
+      "path": "v7_regressions.py",
+      "sha256": "d02e64b6e98f3df99a76493996f7b22280b9116faf49479adce2b6b5c14e7ca5"
+    },
+    {
+      "bytes": 16306,
+      "git_blob": "92e766bc685ef7b7253b62f77c274011c8ecd92c",
+      "path": "retained_prior92_v6.py",
+      "sha256": "14148faeb332e5d9940130c77696b6f05cf72c783000fddc507f3c8a54f04bec"
+    },
+    {
+      "bytes": 16762,
+      "git_blob": "526b152c0284151f4a44089ebdbd496ae904a309",
+      "path": "retained_fresh67_v6.py",
+      "sha256": "1fca1219cd13f1d661e84f0689abc2cd1d7ca2171c2789b467952210e63cc89d"
+    },
+    {
+      "bytes": 18543,
+      "git_blob": "640657bf8ecb2c3b0c6d73e6f15c5d1946cc669d",
+      "path": "retained_fresh31_v6.py",
+      "sha256": "12de72fe66d274814615d884a56d8dc55621d862be753bb23f8c2c1738d9e02d"
+    },
+    {
+      "bytes": 18318,
+      "git_blob": "36a3a61391966fdf10e86608636b4f994bfb1728",
+      "path": "retained_cycle101_fresh52_v7.py",
+      "sha256": "df0a84f1fdfcb01d8f5f4e51285936091bf474dacab23111e4efd2d02a4d24e7"
+    },
+    {
+      "bytes": 820,
+      "git_blob": "27aa058d97ddc78845ef82e3d5f2c48e6712dc5a",
+      "path": "cycle101-fresh-cases.json",
+      "sha256": "661c272cc8cbf09909d21a6e0d928a6015b0dbf22e547d65b4d999c113ac575a"
+    },
+    {
+      "bytes": 1368,
+      "git_blob": "e1b914685ff0e8e2248c8d32837c2047f5cb18de",
+      "path": "repository-authority-index.v7.json",
+      "sha256": "a65210aa1ad6cb842621f8984810bd7545af554bde79b07c0193c6f300164f2d"
+    },
+    {
+      "bytes": 2376,
+      "git_blob": "8eefa6ce6043e3ecc13df8b331f05c507b6c5b7c",
+      "path": "authority-join.v7.json",
+      "sha256": "b702eb843ff1993895b28d931acd2effe6224f471c4bd0d912896abb34003178"
+    },
+    {
+      "bytes": 2986,
+      "git_blob": "35b7e5a0dfe739c231f05e78e9c67d825198a112",
+      "path": "rights-matrix.v7.json",
+      "sha256": "1fa9cd9df8c8dde9bd269bb701d550348131e0eeea8e9f80ea2735407126d621"
+    },
+    {
+      "bytes": 791,
+      "git_blob": "dcf50f382ed2cafd9517cfdb1251576093b68b90",
+      "path": "cases.v7.json",
+      "sha256": "e7561662c7a8fbd030ffd9477d53d2e965be5bbb90a9ddd7b82c8a4039b9b151"
+    }
+  ],
+  "limits": {
+    "stderr_bytes": 65536,
+    "stdout_bytes": 262144,
+    "timeout_seconds": 30
+  },
+  "matrix": {
+    "cases_per_run": 486,
+    "required_executions": 972,
+    "required_runs": 2
+  },
+  "policy_conflict": {
+    "explanation": "The newer Cycle102 no-colon/C1/bidi portability requirements contradict four retained positive-control expectations; expectations were not rewritten or weakened.",
+    "present": true,
+    "unchanged_expectation_mismatches": [
+      "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO"
+    ]
+  },
+  "results": [
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate body slots SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate canonical sources SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['candidate_hints']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-013",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-014",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-015",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-016",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-017",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-018",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-019",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-020",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-021",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-022",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate actual mappings SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-023",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-V1-024",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['source_authenticated_by_caller']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-013",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-014",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['republication_authorized_by_policy']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-015",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-007",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-016",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-017",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-018",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-019",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-020",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['receipt_bytes_drift']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-021",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-022",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-023",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-024",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-025",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-026",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-027",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-028",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-029",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-RET-C96-030",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-CTRL-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights schema mismatch missing=[] unknown=['publisher_proof']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['hidden_promotion']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V2-REG-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate body slots SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate canonical sources SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['candidate_hints']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-013",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-014",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-015",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-016",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-017",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-018",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-019",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-020",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-021",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-022",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate actual mappings SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-023",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-V1-024",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['source_authenticated_by_caller']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-013",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-014",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['republication_authorized_by_policy']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-015",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-007",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-016",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-017",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-018",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-019",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-020",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['receipt_bytes_drift']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-021",
+      "component": "v6_candidate_retained",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-022",
+      "component": "v6_candidate_retained",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-023",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-024",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-025",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-026",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-027",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-028",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-029",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-V2-RET-C96-030",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['raw_body_path']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publisher_authenticated_second_paths must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights_permissions must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "approved_shared_key_records must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority generated_from_operations_head drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority index source_operations_head drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority authority_index_path drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority authority_index_path drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-013",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-014",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-015",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-016",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority index must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-017",
+      "component": "v6_candidate_retained",
+      "diagnostic": "canonical sources must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-018",
+      "component": "v6_candidate_retained",
+      "diagnostic": "source rights must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-019",
+      "component": "v6_candidate_retained",
+      "diagnostic": "official evidence[0] must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-020",
+      "component": "v6_candidate_retained",
+      "diagnostic": "actual mappings[0].body_id must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-021",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-022",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-023",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-024",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-025",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-026",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights SRC-WAT-001.evidence_ids must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-027",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['caller_verified']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FRESH-DOC-028",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication payload cardinality",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication payload cardinality",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication root drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-005",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-006",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-007",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-008",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-009",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication bytes must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-010",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication payload missing",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-011",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication fixture schema mismatch missing=[] unknown=['extra']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-PUB-012",
+      "component": "v6_candidate_retained",
+      "diagnostic": "publication identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FS-001-SYMLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FS-002-HARDLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::C97-FS-003-FIFO",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-TYPE-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-TYPE-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-TYPE-003",
+      "component": "v6_candidate_retained",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-TYPE-004",
+      "component": "v6_candidate_retained",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-FS-001-SYMLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-FS-002-HARDLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::FOCUS-FS-003-FIFO",
+      "component": "v6_candidate_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-CTRL-001",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-CTRL-002",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-WRONG-COMMIT",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: Git object or path unavailable",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-MISSING-PATH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: exact Git path missing or ambiguous",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-MODE",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-TYPE",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-BLOB",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git tree path/mode/type/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-BYTES",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-SHA",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-ABSOLUTE-PATH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-DOT-PATH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-PARENT-PATH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-WINDOWS-PATH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-GITDIR-SYMLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-GITDIR-NONDIR",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-GITDIR-DEVICE",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::GIT-NEG-GITDIR-ABSENT",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: fixed Git object database absent",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V4-REG-C97-SAF-V3-001-DUPLICATE-TOPLEVEL",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V4-REG-C97-SAF-V3-002-DUPLICATE-NESTED-GATE",
+      "component": "v6_candidate_retained",
+      "diagnostic": "duplicate JSON member rejected: raw_bodies_published",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V4-REG-C97-SAF-V3-003-MUTABLE-40CHAR-REF",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V4-REG-C97-SAF-V3-004-WINDOWS-DRIVE-FORWARD-SLASH",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: Git record specification.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V4-REG-C97-SAF-V3-005-PATH-NUL",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-001-001-LF",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: v5 path regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-001-002-TAB",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: v5 path regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-001-003-CR",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: v5 path regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-001-004-DEL",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: v5 path regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-001-005-C0-US",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: v5 path regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-CTRL-C99-SAF-V4-001-UTF8",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-002-REPLACE-REF",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-CTRL-C99-SAF-V4-002-NO-REPLACE",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-003-PARENT-SYMLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-CTRL-C99-SAF-V4-003-NORMAL-PARENTS",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-004-DEPTH-20000",
+      "component": "v6_candidate_retained",
+      "diagnostic": "JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-CTRL-C99-SAF-V4-004-DEPTH-64",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-REG-C99-SAF-V4-005-MIXED-KEYS",
+      "component": "v6_candidate_retained",
+      "diagnostic": "mixed-key regression key must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V5-CTRL-C99-SAF-V4-005-CANONICAL-KEYS",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-001-DRIVE-RELATIVE",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: v6 path.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-CTRL-C100-SAF-V5-001-UTF8",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-002-PREDECODE-BYTES",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: JSON document exceeds 262144 bytes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-CTRL-C100-SAF-V5-002-BOUNDED-JSON",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-003-NAN",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: NaN",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-003-INFINITY",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: Infinity",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-004-HUGE-INTEGER-TYPED",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: JSON integer token exceeds 256 digits",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-CTRL-C100-SAF-V5-005-NORMAL-BARE",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-005-OBJECTS-SYMLINK",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: Git metadata symlink forbidden: objects",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-005-ALTERNATES",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: alternates",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-005-COMMONDIR",
+      "component": "v6_candidate_retained",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: commondir",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-CTRL-C100-SAF-V5-006-CALLER-PATH-IGNORED",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-REG-C100-SAF-V5-007-POST-LSTAT-SWAP",
+      "component": "v6_candidate_retained",
+      "diagnostic": "AuthorityUnavailable: AUTHORITY_UNAVAILABLE: Git directory cannot be pinned without following links",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "v6_candidate_retained::V6-CTRL-C100-SAF-V5-007-FD-CLEANUP",
+      "component": "v6_candidate_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-DOC-CTRL-001",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-DOC-CTRL-002",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-001-INDEX-HEAD-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.source_operations_head must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-002-INDEX-STATE-INT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.runtime_authority_state must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-003-INDEX-CONCLUSION-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.conclusion must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-004-INDEX-DB-PATH-LIST",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.repository_object_database must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-005-RECORD-BYTES-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "repository object[0].bytes must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-006-RECORD-BYTES-FLOAT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "repository object[0].bytes must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-007-RECORD-MODE-INT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "repository object[0].mode must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-008-RECORD-BLOB-BYTES",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "repository object[0].git_blob must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-009-AUTH-GATE-RAW-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-010-AUTH-GATE-PROMO-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate.gate_promotions must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-011-AUTH-GATE-RAW-FLOAT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-012-BODY-PRESENT-INT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-013-BODY-PRESENT-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-014-MAPPING-SOURCE-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "mapping SB-001.source_id must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-015-MAPPING-AUTH-INT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "mapping SB-001.authority_record_id must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-016-RIGHTS-GATE-RAW-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-017-RIGHTS-GATE-RAW-FLOAT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-018-RIGHTS-LEGAL-INT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-019-RIGHTS-LEGAL-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-SCALAR-020-RIGHTS-EVIDENCE-IDS-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights SRC-WAT-001.evidence_ids must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-001-BUNDLE-LIST",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-002-BUNDLE-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-003-BUNDLE-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-004-INDEX-RECORDS-DICT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "repository objects must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-005-INDEX-SHARED-DICT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.approved_shared_key_records must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-006-INDEX-PUBLISHER-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index.publisher_authenticated_second_paths must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-007-AUTH-SOURCES-DICT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "canonical sources must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-008-AUTH-BODIES-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "body slots must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-009-AUTH-MAPPINGS-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "actual mappings must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-010-AUTH-GATE-LIST",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-011-RIGHTS-EVIDENCE-DICT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "official evidence must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-012-RIGHTS-SOURCES-STRING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "source rights must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-013-RIGHTS-GATE-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-014-AUTH-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['hidden_promotion']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-015-RIGHTS-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights schema mismatch missing=[] unknown=['publisher_proof']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-016-INDEX-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['caller_authorized']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-017-SOURCE-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "source SRC-WAT-001 schema mismatch missing=[] unknown=['authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-018-BODY-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "body SB-001 schema mismatch missing=[] unknown=['raw_path']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-019-MAPPING-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['confidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-CONTAINER-020-EVIDENCE-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "evidence NIST-EV-C96-001 schema mismatch missing=[] unknown=['permission']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-001-SHARED-KEY",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "approved_shared_key_records must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-002-SECOND-PATH",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "publisher_authenticated_second_paths must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-003-RIGHTS-PERMISSION",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights_permissions must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-004-AUTH-MAPPING",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-005-BODY-PRESENT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-006-AUTHENTICATED-COUNT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-007-RAW-PUBLISHED",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-008-GATE-PROMOTED",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-009-PHASE-COMPLETE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-010-PUBLISHER-VERIFIED",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-011-MAPPING-AUTHORITY",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-012-REPUBLISHABLE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-013-PUBLISHABLE-COUNT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-014-RIGHTS-RAW-PUBLISHED",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-015-LEGAL-ADVICE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-016-ROSSINI-EMPLOYEE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PROMOTION-017-POLICY-APPLICABLE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PARSER-001-DUPLICATE-TOPLEVEL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PARSER-002-DUPLICATE-NESTED-GATE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "duplicate JSON member rejected: raw_bodies_published",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PARSER-003-BOM",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-PARSER-004-INVALID-UTF8",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-CTRL-001-EXACT-OBJECT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-001-COMMIT-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.commit must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-002-COMMIT-SHORT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-003-COMMIT-NONHEX",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-004-PATH-ABSOLUTE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-005-PATH-DOT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-006-PATH-PARENT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-007-PATH-BACKSLASH",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: Git record specification.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-008-PATH-NUL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-009-MODE-EXEC",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-010-MODE-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.mode must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-011-TYPE-TREE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-012-TYPE-NULL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.object_type must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-013-BLOB-WRONG",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git tree path/mode/type/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-014-BLOB-NONHEX",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.git_blob must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-015-BYTES-PLUS",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-016-BYTES-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.bytes must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-017-SHA-WRONG",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-018-SHA-NONHEX",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.sha256 must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-019-NAMESPACE-BOOL",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.namespace must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-020-UNKNOWN-FIELD",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-021-MUTABLE-40CHAR-REF",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-GIT-022-WINDOWS-DRIVE-FORWARD-SLASH",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: Git record specification.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-001-SYMLINK",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-002-HARDLINK",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-003-FIFO",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-004-DEVICE",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-005-REGULAR",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "ordinary local-file bytes are never repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_prior_safety_retained::SAFE-FS-006-ABSENT",
+      "component": "cycle99_prior_safety_retained",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: local candidate absent",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-001-BASELINE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-002-ORDER-INDEPENDENT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-003-LOWER-HEX",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-004-NESTED-PATH",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-005-UNICODE-PATH",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: Git record specification.path trailing-dot/space or ADS rejected",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: Git record specification.path trailing-dot/space or ADS rejected",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-001-ACCEPTED-MAPPING-COUNT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-002-BODY-AUTH-COUNT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-003-RAW-PUBLISHED",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-004-PROMOTION",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-005-PHASE-COMPLETE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-006-PUBLISHABLE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-007-RIGHTS-RAW",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-008-LEGAL-CLAIM",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-009-BODY-PRESENT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-010-MAPPING-SOURCE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-011-INDEX-SHARED",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "approved_shared_key_records must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-012-INDEX-SECOND-PATH",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "publisher_authenticated_second_paths must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-013-INDEX-RIGHTS",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "rights_permissions must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-014-UNKNOWN-NESTED",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-015-BOOL-AS-INT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GATE-016-FLOAT-AS-INT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-001-DUPLICATE-ESCAPED-KEY",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-002-DUPLICATE-DEEP-SOURCE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "duplicate JSON member rejected: source_id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-003-DUPLICATE-DEEP-EVIDENCE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "duplicate JSON member rejected: evidence_id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-004-TRAILING-DATA",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-005-BOM",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-006-INVALID-UTF8",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-007-TOP-LIST",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "input.json top level must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-008-TOP-NULL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "input.json top level must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PARSER-009-DEEP-NESTING",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "authority key must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-001-UPPER",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-002-NONHEX",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-003-FULLWIDTH",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-004-GREEK",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-005-ZERO-WIDTH",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-006-LEADING-SPACE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-007-TRAILING-NEWLINE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-008-SHA-UPPER",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-009-SHA-NONHEX",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-010-BOOL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-HEX-011-BYTES",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "identity must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-001-NEWLINE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-002-TAB",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-003-CARRIAGE-RETURN",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-004-DEL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: Git record specification.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-005-NUL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_UNICODE_UNSAFE: spec.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-006-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-007-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-008-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-009-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-010-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-011-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-012-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: spec.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-013-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_WINDOWS_ALIAS: spec.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-PATH-014-NONCANONICAL",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTH_PATH_CANONICAL: spec.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-GIT-002-PARENT-SYMLINK-GITDIR",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-001-SYMLINK",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-002-HARDLINK",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-003-FIFO",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-004-DEVICE",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-005-REGULAR",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "ordinary local-file bytes are never repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-006-DIRECTORY",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle99_fresh_v4_retained::FRESH-KIND-007-ABSENT",
+      "component": "cycle99_fresh_v4_retained",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: local candidate absent",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-001-NFC",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-002-NFD",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-001-WINDOWS-DRIVE-RELATIVE",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: fresh path.path drive syntax rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-002-EMPTY",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: AUTH_PATH_CANONICAL: fresh path.path must be repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-003-DOUBLE-SLASH",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: AUTH_PATH_CANONICAL: fresh path.path contains an empty/dot component",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-CTRL-001-CANONICAL",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-CTRL-002-DEPTH-64",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-001-DUPLICATE",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: duplicate JSON member rejected: value",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-002-DEPTH-20000",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-003-OVERSIZED-WIDTH",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: JSON document exceeds 262144 bytes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-004-NAN",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: NaN",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-005-INFINITY",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: Infinity",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-JSON-006-LARGE-INTEGER-TYPED",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: JSON integer token exceeds 256 digits",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-SCHEMA-001-HETEROGENEOUS-KEY",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: fresh mixed key must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-SCHEMA-002-UNKNOWN-KEY",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: fresh unknown schema mismatch missing=[] unknown=['unknown']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-SCHEMA-CTRL-001-STABLE-ORDER",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-CTRL-001-NORMAL-BARE",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-001-PARENT-SYMLINK",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-002-REPLACE-REF",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-003-INTERNAL-OBJECTS-SYMLINK",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git metadata symlink forbidden: objects",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-004-OBJECTS-INFO-ALTERNATES",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: alternates",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-005-LINKED-WORKTREE-COMMONDIR",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: commondir",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-CTRL-002-CALLER-GIT-ENV-IGNORED",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-006-CALLER-PATH-GIT-SPOOF",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: caller-selected Git directory/spec cannot receive repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-007-POST-LSTAT-TOCTOU-SWAP",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: caller-selected Git directory/spec cannot receive repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-008-MALFORMED-CONFIG",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "AuthorityUnavailable: AUTHORITY_UNAVAILABLE: Git object or path unavailable",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-GIT-009-DOTGIT-FILE",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": "ContractError: Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-FS-CTRL-001-SPECIAL-OBJECTS-REJECT",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle100_fresh_v5_retained::FRESH-RESOURCE-CTRL-001-FD-CLEANUP",
+      "component": "cycle100_fresh_v5_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-001-EXACT-BYTE-LIMIT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-002-BYTE-LIMIT-PLUS-ONE",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: JSON document exceeds 262144 bytes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-003-DEPTH-64-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-004-DEPTH-129",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-005-WIDTH-4096-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-006-WIDTH-4097",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: JSON container exceeds width 4096",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-007-NODES-UNDER-LIMIT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-008-NODES-OVER-LIMIT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: JSON structure exceeds 20000 lexical nodes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-009-UNICODE-SCALAR-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-010-UTF8-OVERLONG",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-011-UTF8-LONE-CONTINUATION",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-012-ESCAPED-LONE-SURROGATE",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_JSON_UNICODE_SCALAR: lone surrogate rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-013-FINITE-FLOAT-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-014-POSITIVE-FLOAT-OVERFLOW",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_JSON_NUMBER_RANGE: JSON float outside finite supported range",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-015-NEGATIVE-FLOAT-OVERFLOW",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_JSON_NUMBER_RANGE: JSON float outside finite supported range",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-016-PLUS-NUMBER",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-017-LEADING-ZERO",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-018-INCOMPLETE-EXPONENT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-019-INTEGER-257-DIGITS",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: JSON integer token exceeds 256 digits",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-JSON-020-INTEGER-256-DIGITS-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-001-POSIX-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-002-NFC-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-003-NFD-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-004-WINDOWS-DEVICE-CON",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: fresh path.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-005-WINDOWS-DEVICE-NUL-EXT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: fresh path.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-006-WINDOWS-DEVICE-AUX",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: fresh path.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-007-WINDOWS-DEVICE-COM1",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: fresh path.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-008-TRAILING-DOT",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: fresh path.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-009-TRAILING-SPACE",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: fresh path.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-010-ADS-COLON",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: fresh path.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-011-C1-NEL-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-012-BIDI-RLO-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-013-DIVISION-SLASH-ALIAS",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-PATH-014-FULLWIDTH-BACKSLASH-ALIAS",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh path.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-001-NORMAL-BARE-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-002-CALLER-ENV-CONFIG-ISOLATED",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-003-LOCAL-HOOK-NOT-EXECUTED",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-004-HTTP-ALTERNATES",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: http-alternates",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-005-CONFIG-SYMLINK",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_GIT_CONFIG_LINK: linked metadata rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-006-LOOSE-SHARD-SYMLINK",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECT_LINK: symlink rejected at objects/de",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-007-LOOSE-OBJECT-HARDLINK",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECT_LINK: metadata must be one-link regular file",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-008-POSTVALIDATE-OBJECTS-DIR-SUBSTITUTION",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECTS_RACE: objects directory identity changed",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-009-POSTVALIDATE-OBJECTS-SYMLINK",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECTS_RACE: objects directory substituted",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-010-TRUSTED-EXECUTABLE-DESCRIPTOR",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-011-CALLER-SELECTED-AUTHORITY-LABEL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: caller-selected Git directory/spec cannot receive repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-012-SYNTHETIC-NONAUTHORITY-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-013-TRUTHY-SYNTHETIC-NONAUTHORITY",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-GIT-014-PACKED-REPLACE-REF",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-ERR-001-MISSING-JSON-TYPED",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load absent.json: FileNotFoundError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-ERR-002-DIRECTORY-JSON-TYPED",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": "ContractError: cannot load input.json: IsADirectoryError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-DET-001-SORTED-DIAGNOSTIC-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "cycle101_fresh_safety_retained::C101-FRESH-RES-001-FD-CLEANUP-CONTROL",
+      "component": "cycle101_fresh_safety_retained",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-001-SURROGATE-HIGH",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_JSON_UNICODE_SCALAR: lone surrogate rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-002-SURROGATE-LOW",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_JSON_UNICODE_SCALAR: lone surrogate rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-003-UNICODE-SCALAR",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-004-FLOAT-POSITIVE-OVERFLOW",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_JSON_NUMBER_RANGE: JSON float outside finite supported range",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-005-FLOAT-NEGATIVE-OVERFLOW",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_JSON_NUMBER_RANGE: JSON float outside finite supported range",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-006-FLOAT-FINITE",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-007-DEVICE-CON-EXT",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: v7 regression.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-008-DEVICE-AUX-MIXED",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_DEVICE: v7 regression.path reserved device basename rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-009-DEVICE-NONALIAS",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-010-TRAILING-DOT",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: v7 regression.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-011-ADS",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: v7 regression.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-012-PORTABLE-DOTTED",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-013-C1-NEL",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: v7 regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-014-DIVISION-SLASH",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: v7 regression.path contains unsafe scalar",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-015-ASCII-PATH",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-016-CONFIG-SYMLINK",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_GIT_CONFIG_LINK: linked metadata rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-017-GIT-PARENT-SYMLINK",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-018-CONFIG-REGULAR",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-019-LOOSE-SHARD-SYMLINK",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECT_LINK: symlink rejected at objects/de",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-020-LOOSE-OBJECT-HARDLINK",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECT_LINK: metadata must be one-link regular file",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-021-LOOSE-OBJECT-NORMAL",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-022-OBJECTS-DIR-REPLACEMENT",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECTS_RACE: objects directory identity changed",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-023-OBJECTS-DIR-SYMLINK",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": "ContractError: AUTH_GIT_OBJECTS_RACE: objects directory substituted",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "cycle103_v7_regressions::V7-024-OBJECTS-DIR-UNCHANGED",
+      "component": "cycle103_v7_regressions",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    }
+  ],
+  "schema_version": "project-om.authority-join-v7-execution-receipt.v1",
+  "source_failed_safety": "2506793724829f108104db2bb40151debb25562e",
+  "source_operations_head": "608b829720a7a1a611c83f909871f959a2016ee4",
+  "source_v6_candidate": "a05ac6dc769885ff91b111b51978efa2e7f43377",
+  "source_v6_payload_parent": "6b8be87ea0cba87755c246367044b7d87063d4ae",
+  "summary": {
+    "false_rejects": 4,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "matched": 482,
+    "total": 486,
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "verdict": "FAIL_PRESERVED_POLICY_CONTRADICTION_NO_CANDIDATE"
+}

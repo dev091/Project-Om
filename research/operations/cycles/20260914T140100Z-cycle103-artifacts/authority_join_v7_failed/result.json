@@ -1,0 +1,120 @@
+{
+  "acceptance": {
+    "cases_per_run": 486,
+    "component_counts_per_run": [
+      {
+        "id": "v6_candidate_retained",
+        "matched": 220,
+        "total": 220
+      },
+      {
+        "id": "cycle99_prior_safety_retained",
+        "matched": 92,
+        "total": 92
+      },
+      {
+        "id": "cycle99_fresh_v4_retained",
+        "matched": 65,
+        "total": 67
+      },
+      {
+        "id": "cycle100_fresh_v5_retained",
+        "matched": 29,
+        "total": 31
+      },
+      {
+        "id": "cycle101_fresh_safety_retained",
+        "matched": 52,
+        "total": 52
+      },
+      {
+        "id": "cycle103_v7_regressions",
+        "matched": 24,
+        "total": 24
+      }
+    ],
+    "executions": 972,
+    "receipt_sha256": "bb653ab857f2cb4b898b9a4867dc54c4c1f2c91e07c23c22a6be8dccc3c5e0bb",
+    "receipts_byte_identical": true,
+    "run_1": {
+      "false_rejects": 4,
+      "fd_after": 4,
+      "fd_before": 4,
+      "fd_delta": 0,
+      "matched": 482,
+      "total": 486,
+      "unsafe_accepts": 0,
+      "untyped_errors": 0
+    },
+    "run_2": {
+      "false_rejects": 4,
+      "fd_after": 4,
+      "fd_before": 4,
+      "fd_delta": 0,
+      "matched": 482,
+      "total": 486,
+      "unsafe_accepts": 0,
+      "untyped_errors": 0
+    },
+    "runs": 2,
+    "stderr_bytes_per_run": 0,
+    "stdout_bytes_per_run": 145479,
+    "within_limits_both": true
+  },
+  "acceptance_blockers": [
+    {
+      "blocker_id": "C103-MATRIX-POLICY-001",
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "conflict": "retained PASS for dir:part/fixture.json versus v7 no-colon/ADS rule",
+      "immutable_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b"
+    },
+    {
+      "blocker_id": "C103-MATRIX-POLICY-002",
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "conflict": "retained PASS for 1:/fixture.json versus v7 no-colon/ADS rule",
+      "immutable_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b"
+    },
+    {
+      "blocker_id": "C103-MATRIX-POLICY-003",
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "conflict": "retained PASS for C1 NEL path versus v7 Unicode-unsafe rule",
+      "immutable_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e"
+    },
+    {
+      "blocker_id": "C103-MATRIX-POLICY-004",
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO",
+      "conflict": "retained PASS for bidi RLO path versus v7 Unicode-unsafe rule",
+      "immutable_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e"
+    }
+  ],
+  "commands": [
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v7_core.py",
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_cycle101_fresh52_v7.py",
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_prior92_v6.py",
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_fresh67_v6.py",
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_fresh31_v6.py validate_authority_join_v7_core.py",
+    "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 v7_regressions.py",
+    "python3 bounded_run.py --cwd . --stdout aggregate-run-N.json --stderr aggregate-run-N.stderr --meta aggregate-run-N.meta.json --timeout 30 --stdout-limit 262144 --stderr-limit 65536 -- python3 validate_authority_join_v7.py (N=1,2)"
+  ],
+  "gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "locally_closed_cycle101_surfaces": {
+    "core_retained": "220/220",
+    "cycle101_fresh": "52/52",
+    "new_regressions": "24/24",
+    "prior92": "92/92"
+  },
+  "next_remediation": "Publish a separately versioned matrix-policy migration proposal that preserves the historical matrices verbatim, marks the four old controls superseded only by explicit policy decision, adds the replacement expectations as a new matrix, and obtains independent Safety review before any v7 candidate rerun or Metrology start.",
+  "qualification": "The eight Cycle101 implementation surfaces close locally, but the immutable 486-case acceptance contract fails because four retained positive controls directly contradict the newer Cycle102 portability policy. Historical expectations were not rewritten and no candidate was published.",
+  "role": "scientific_computing::computational_scientist",
+  "runtime_id": "/root/cycle103_authority_join_v7",
+  "schema_version": "project-om.cycle103-authority-join-v7-failed-result.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-7-remediation-2",
+  "verdict": "FAIL_PRESERVED_POLICY_CONTRADICTION_NO_CANDIDATE"
+}
