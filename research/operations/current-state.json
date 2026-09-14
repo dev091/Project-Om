@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 200,
-    "failed": 84,
+    "failed": 85,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T160412Z",
-  "manifest_revision": 260,
+  "manifest_revision": 261,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18490,10 +18490,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle105_path_policy_v2_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T16:18:21Z",
       "started_at": "2026-09-14T16:18:21Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T16:29:23Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v2-implementation-1/scientific_computing::computational_scientist"
       ],
@@ -18511,8 +18511,8 @@
         "Independent exact-head Safety verdict",
         "Fresh bounded adversarial evidence or preserved rejection"
       ],
-      "output": null,
-      "error": null,
+      "output": "PLATFORM_FILTERED_NO_REVIEW. Runtime returned a cybersecurity-risk content filter response before any candidate authentication, replay, fresh cases, findings or verdict.",
+      "error": "Platform safety filter blocked task completion; 0 tests/review cases executed.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "78bfb1362742f35d6d4bedcbdaf6db5aac0f8569",
@@ -18527,10 +18527,15 @@
         "reviewed_policy_blob": "8a6d6a84bd77aae63ff899a7e862df23e8f1714d",
         "pr_reviews_at_start": 0,
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "platform_filtered": true,
+        "tests_executed": 0,
+        "review_findings": 0,
+        "candidate_verdict": null,
+        "retry_policy": "one rephrased benign conformance retry permitted"
       },
       "output_sha256": null
     }
   ],
-  "updated_at": "2026-09-14T16:18:21Z"
+  "updated_at": "2026-09-14T16:29:23Z"
 }
