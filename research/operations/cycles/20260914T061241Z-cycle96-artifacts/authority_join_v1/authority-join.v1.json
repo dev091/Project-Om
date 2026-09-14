@@ -1,0 +1,219 @@
+{
+  "schema_version": "authority-join.v1",
+  "candidate_id": "phase1-brahma-water-source-body-authority-join-1",
+  "generated_from_operations_head": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9",
+  "disposition": "BOUNDED_CONTRACT_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "non_authority_notice": "This candidate defines fail-closed validation behavior. It is not itself an authority to map opaque source-body slots, authenticate publisher bytes, or republish a body.",
+  "repository_inputs": [
+    {
+      "record_id": "REPO-WATER-REFERENCE",
+      "commit": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+      "path": "benchmarks/water_reference.json",
+      "git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "bytes": 5498,
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"
+    },
+    {
+      "record_id": "REPO-CYCLE93-ENVELOPE",
+      "commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+      "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
+      "git_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+      "bytes": 32075,
+      "sha256": "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a"
+    }
+  ],
+  "canonical_sources": [
+    {
+      "source_id": "SRC-WAT-001",
+      "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "repository_record_id": "REPO-WATER-REFERENCE"
+    },
+    {
+      "source_id": "SRC-WAT-002",
+      "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "repository_record_id": "REPO-WATER-REFERENCE"
+    },
+    {
+      "source_id": "SRC-WAT-003",
+      "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+      "repository_record_id": "REPO-WATER-REFERENCE"
+    },
+    {
+      "source_id": "SRC-WAT-007",
+      "canonical_url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+      "repository_record_id": "REPO-WATER-REFERENCE"
+    }
+  ],
+  "opaque_body_slots": [
+    {
+      "body_id": "SB-001",
+      "repository_record_id": "REPO-CYCLE93-ENVELOPE",
+      "body_evidence_present": false,
+      "status": "UNAVAILABLE_UNVERIFIED"
+    },
+    {
+      "body_id": "SB-002",
+      "repository_record_id": "REPO-CYCLE93-ENVELOPE",
+      "body_evidence_present": false,
+      "status": "UNAVAILABLE_UNVERIFIED"
+    },
+    {
+      "body_id": "SB-003",
+      "repository_record_id": "REPO-CYCLE93-ENVELOPE",
+      "body_evidence_present": false,
+      "status": "UNAVAILABLE_UNVERIFIED"
+    },
+    {
+      "body_id": "SB-004",
+      "repository_record_id": "REPO-CYCLE93-ENVELOPE",
+      "body_evidence_present": false,
+      "status": "UNAVAILABLE_UNVERIFIED"
+    }
+  ],
+  "authority_records": [],
+  "candidate_hints": [
+    {
+      "hint_id": "HINT-C96-001",
+      "body_id": "SB-001",
+      "source_id": "SRC-WAT-001",
+      "basis": "ORDINAL_RESEMBLANCE_ONLY",
+      "accepted": false,
+      "non_authoritative": true
+    },
+    {
+      "hint_id": "HINT-C96-002",
+      "body_id": "SB-002",
+      "source_id": "SRC-WAT-002",
+      "basis": "ORDINAL_RESEMBLANCE_ONLY",
+      "accepted": false,
+      "non_authoritative": true
+    },
+    {
+      "hint_id": "HINT-C96-003",
+      "body_id": "SB-003",
+      "source_id": "SRC-WAT-003",
+      "basis": "ORDINAL_RESEMBLANCE_ONLY",
+      "accepted": false,
+      "non_authoritative": true
+    },
+    {
+      "hint_id": "HINT-C96-004",
+      "body_id": "SB-004",
+      "source_id": "SRC-WAT-007",
+      "basis": "ORDINAL_RESEMBLANCE_ONLY",
+      "accepted": false,
+      "non_authoritative": true
+    }
+  ],
+  "actual_mappings": [
+    {
+      "body_id": "SB-001",
+      "mapping_status": "UNRESOLVED_NO_AUTHORITY",
+      "source_id": null,
+      "canonical_url": null,
+      "authority_record_id": null
+    },
+    {
+      "body_id": "SB-002",
+      "mapping_status": "UNRESOLVED_NO_AUTHORITY",
+      "source_id": null,
+      "canonical_url": null,
+      "authority_record_id": null
+    },
+    {
+      "body_id": "SB-003",
+      "mapping_status": "UNRESOLVED_NO_AUTHORITY",
+      "source_id": null,
+      "canonical_url": null,
+      "authority_record_id": null
+    },
+    {
+      "body_id": "SB-004",
+      "mapping_status": "UNRESOLVED_NO_AUTHORITY",
+      "source_id": null,
+      "canonical_url": null,
+      "authority_record_id": null
+    }
+  ],
+  "promotion_requirements": {
+    "mapping": [
+      "explicit one-to-one shared key in an immutable repository record",
+      "exact commit, path, Git blob, byte length, and SHA-256",
+      "verifier-owned exact-head replay",
+      "no ordinal, list-order, filename, semantic-title, or caller assertion inference"
+    ],
+    "publisher_authentication": [
+      "verifier-owned publisher-authenticating acquisition evidence",
+      "raw-byte identity bound independently from transport metadata",
+      "HTTP status, media type, page content, and local hash are insufficient alone"
+    ],
+    "republication": [
+      "source-specific permission or unconditional applicable license",
+      "verifier-owned applicability evidence",
+      "conditional or unknown status remains withheld"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-C96-001",
+      "statement": "The exact water reference record has SRC-WAT identifiers and URLs but no SB identifier; the exact Cycle 93 envelope has SB identifiers but no SRC-WAT identifier.",
+      "evidence_ids": ["REPO-WATER-REFERENCE", "REPO-CYCLE93-ENVELOPE"],
+      "evidence_grade": "A_REPOSITORY_EXACT_BYTES"
+    },
+    {
+      "claim_id": "CLM-C96-002",
+      "statement": "No accepted SB-to-SRC mapping exists in this candidate; all four body slots remain unresolved.",
+      "evidence_ids": ["REPO-WATER-REFERENCE", "REPO-CYCLE93-ENVELOPE"],
+      "evidence_grade": "A_CONTRACT_ENUMERATION"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-C96-001",
+      "statement": "The supplied commits and blob identities are the fixed scope; this run does not infer merge status or newer repository authority.",
+      "falsification_condition_id": "FAL-C96-001"
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "CTR-C96-001",
+      "statement": "Ordinal resemblance suggests a pairing, while the two immutable records provide no shared key.",
+      "resolution": "Preserve resemblance as non-authoritative hints and keep actual mappings unresolved."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "FND-C96-001",
+      "severity": "BLOCKING",
+      "statement": "No immutable shared-key SB-to-SRC authority record exists in the inspected scope."
+    },
+    {
+      "finding_id": "FND-C96-002",
+      "severity": "BLOCKING",
+      "statement": "Publisher-authenticating body evidence remains absent for all four body slots."
+    },
+    {
+      "finding_id": "FND-C96-003",
+      "severity": "BLOCKING",
+      "statement": "Full-body republication authority remains withheld for all four sources."
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "falsification_condition_id": "FAL-C96-001",
+      "condition": "An independently replayed immutable repository record supplies an explicit unique shared key for each SB and SRC/URL tuple.",
+      "effect": "Re-evaluate mappings against a separately versioned contract; do not mutate this candidate."
+    },
+    {
+      "falsification_condition_id": "FAL-C96-002",
+      "condition": "Source-specific permission or an unconditional applicable license is bound to exact verifier-owned evidence.",
+      "effect": "Re-evaluate only the affected rights row; publisher authentication and mapping remain separate gates."
+    }
+  ],
+  "gate_state": {
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "accepted_mappings": "0/4",
+    "phase1": "IN_PROGRESS"
+  }
+}

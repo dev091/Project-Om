@@ -1,0 +1,106 @@
+{
+  "schema_version": "authority-join-result.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-1",
+  "team_role": "epistemology_frontier::principal_investigator",
+  "fixed_operations_head": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9",
+  "verdict": "BOUNDED_CONTRACT_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "summary": "A deterministic fail-closed v1 contract separates ordinal candidate hints from accepted mappings, keeps all four mappings unresolved, records conservative source-specific rights dispositions, and rejects unsafe promotion paths.",
+  "scope": {
+    "raw_body_accessed": false,
+    "raw_body_retained": false,
+    "raw_body_published": false,
+    "git_write_performed": false,
+    "external_message_sent": false,
+    "legal_advice_claimed": false
+  },
+  "repository_source_evidence": [
+    {
+      "record_id": "REPO-WATER-REFERENCE",
+      "commit": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+      "path": "benchmarks/water_reference.json",
+      "git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "bytes": 5498,
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"
+    },
+    {
+      "record_id": "REPO-CYCLE93-ENVELOPE",
+      "commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+      "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
+      "git_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+      "bytes": 32075,
+      "sha256": "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a"
+    }
+  ],
+  "official_evidence_summary": {
+    "accessed_date": "2026-09-14",
+    "primary_pages": 6,
+    "raw_page_bodies_retained": 0,
+    "canonical_semantic_payload_identities_verified": "6/6",
+    "sources": [
+      "https://www.nist.gov/open/license",
+      "https://www.nist.gov/copyrights-disclaimers",
+      "https://www.nist.gov/nist-research-library/journal-research-volume-6",
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447"
+    ]
+  },
+  "contract_outcome": {
+    "opaque_body_slots": 4,
+    "canonical_sources": 4,
+    "candidate_hints": 4,
+    "accepted_mappings": 0,
+    "mapping_status": "4/4 UNRESOLVED_NO_AUTHORITY",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "publishable_full_bodies": "0/4"
+  },
+  "rights_outcome": [
+    {
+      "source_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003"],
+      "class": "NIST_SRD_69_WEBBOOK",
+      "republication_authority": "WITHHOLD_PENDING_PERMISSION",
+      "reason": "Current official policy identifies SRD copyright controls; no explicit full-body license or source-specific permission was established."
+    },
+    {
+      "source_ids": ["SRC-WAT-007"],
+      "class": "NBS_JOURNAL_TECHNICAL_SERIES",
+      "republication_authority": "WITHHOLD_PENDING_PERMISSION",
+      "reason": "The listing binds title, author, issue, page and DOI, but not Rossini's employee status or the current Technical Series policy's exact applicability to this PDF."
+    }
+  ],
+  "execution": {
+    "command": "timeout 30s python3 validate_authority_join_v1.py",
+    "runs": 2,
+    "case_matrix": "24/24 matched per run",
+    "positive_controls": "2/2 per run",
+    "negative_controls": "22/22 per run",
+    "receipts_byte_identical": true,
+    "receipt_sha256": "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd",
+    "logs_byte_identical": true,
+    "log_sha256": "982ca854e5a1ab290b97c66a4bdfadd315d60a4c96eb07c8b582d608a6a345e5"
+  },
+  "preserved_failure": {
+    "path": "preliminary-failure.json",
+    "bytes": 6159,
+    "sha256": "6c17e205e3605866e0341a726b36d798b577b814dc17a028eab16b77e1a383ac",
+    "git_blob": "b1f83a826076c99ab9ee575eaab572c5806b58d3",
+    "cause": "Initial validator wording required the literal token employment although the rights rationale used employee status; both positive controls rejected. The mismatch was fixed and the failed receipt was retained without relabeling."
+  },
+  "artifact_identities": [
+    {"path": "authority-join.v1.json", "bytes": 7755, "sha256": "e503b4d586f59042af6989c229641014dc9c33719dec87f413b5fcc2adecab52", "git_blob": "531ae838c8aaa4c5a71e6bc73c2d50fc4f15ee5f"},
+    {"path": "rights-matrix.v1.json", "bytes": 12124, "sha256": "96c15744d04979368c6875b188fb9f356277f60760f88c0dc6a67833c9b3ba30", "git_blob": "680b7b524db933d00abbf1646cf01282f42c0140"},
+    {"path": "validate_authority_join_v1.py", "bytes": 23416, "sha256": "d15d057b663335c5cef818fe17c0ac174627298d7ee13cb91eada8bb3b33be9d", "git_blob": "ab67cef515a96561fcee326758f38001cb6df330"},
+    {"path": "cases.v1.json", "bytes": 2412, "sha256": "570f945dd1da6377f55c9b80289d1def5e0e43e2bc56d1d24ed26d04664077af", "git_blob": "23faf7ae8df93e221cccc352c416ce58523d0b11"},
+    {"path": "run-1.json", "bytes": 6112, "sha256": "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd", "git_blob": "d1d7c6a3b8a42306bab3e2fcb9fadf82f64b602d"},
+    {"path": "run-2.json", "bytes": 6112, "sha256": "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd", "git_blob": "d1d7c6a3b8a42306bab3e2fcb9fadf82f64b602d"},
+    {"path": "run-1.log", "bytes": 176, "sha256": "982ca854e5a1ab290b97c66a4bdfadd315d60a4c96eb07c8b582d608a6a345e5", "git_blob": "b96ed4d459e70a8cd027224a255180106e951963"},
+    {"path": "run-2.log", "bytes": 176, "sha256": "982ca854e5a1ab290b97c66a4bdfadd315d60a4c96eb07c8b582d608a6a345e5", "git_blob": "b96ed4d459e70a8cd027224a255180106e951963"}
+  ],
+  "findings": [
+    {"finding_id": "FND-C96-001", "severity": "BLOCKING", "statement": "No immutable shared-key SB-to-SRC authority record exists in scope."},
+    {"finding_id": "FND-C96-002", "severity": "BLOCKING", "statement": "Publisher authentication remains absent for all four source bodies."},
+    {"finding_id": "FND-C96-003", "severity": "BLOCKING", "statement": "Full-body republication remains withheld for all four sources."}
+  ],
+  "next_task": "Publish this bounded candidate immutably, verify exact readback, then assign independent Safety to challenge that fixed head. No body acquisition or publication should start from this candidate."
+}

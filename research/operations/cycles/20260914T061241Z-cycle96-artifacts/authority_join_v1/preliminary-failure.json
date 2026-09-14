@@ -1,0 +1,216 @@
+{
+  "candidate_id": "phase1-brahma-water-source-body-authority-join-1",
+  "case_summary": {
+    "matched": 22,
+    "mismatched": 2,
+    "negative_controls": 22,
+    "positive_controls": 2,
+    "total": 24
+  },
+  "command_contract": "timeout 30s python3 validate_authority_join_v1.py",
+  "determinism": "NO_CLOCK_RANDOM_NETWORK_OR_ENVIRONMENT_INPUTS",
+  "gate_state": {
+    "accepted_mappings": "0/4",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "input_identities": [
+    {
+      "bytes": 7755,
+      "git_blob": "531ae838c8aaa4c5a71e6bc73c2d50fc4f15ee5f",
+      "path": "authority-join.v1.json",
+      "sha256": "e503b4d586f59042af6989c229641014dc9c33719dec87f413b5fcc2adecab52"
+    },
+    {
+      "bytes": 12124,
+      "git_blob": "680b7b524db933d00abbf1646cf01282f42c0140",
+      "path": "rights-matrix.v1.json",
+      "sha256": "96c15744d04979368c6875b188fb9f356277f60760f88c0dc6a67833c9b3ba30"
+    },
+    {
+      "bytes": 2412,
+      "git_blob": "23faf7ae8df93e221cccc352c416ce58523d0b11",
+      "path": "cases.v1.json",
+      "sha256": "570f945dd1da6377f55c9b80289d1def5e0e43e2bc56d1d24ed26d04664077af"
+    },
+    {
+      "bytes": 21939,
+      "git_blob": "4dc26ae3564aff42f75b9b3d904d610b846f55b4",
+      "path": "validate_authority_join_v1.py",
+      "sha256": "04837eb327b94cb0c2b11451ccce6a5a082af4a917e77e108281b68542e34ad7"
+    }
+  ],
+  "results": [
+    {
+      "case_id": "C96-CASE-001",
+      "diagnostic": "Rossini unresolved applicability is not explicit",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-002",
+      "diagnostic": "duplicate body slot SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-003",
+      "diagnostic": "body slot omission or unknown id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-004",
+      "diagnostic": "duplicate canonical source SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-005",
+      "diagnostic": "canonical source omission or unknown id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-006",
+      "diagnostic": "canonical source omission or unknown id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-007",
+      "diagnostic": "unknown or drifted URL for SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-008",
+      "diagnostic": "candidate hint promoted",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-009",
+      "diagnostic": "caller-controlled promotion key at $.caller_authenticated",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-010",
+      "diagnostic": "Rossini unresolved applicability is not explicit",
+      "expected": "PASS",
+      "matched": false,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-011",
+      "diagnostic": "accepted mapping lacks immutable authority SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-012",
+      "diagnostic": "conditional or unknown rights state SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-013",
+      "diagnostic": "conditional or unknown rights state SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-014",
+      "diagnostic": "rights omission or unknown source id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-015",
+      "diagnostic": "HTTP/local/caller evidence is not publisher authentication SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-016",
+      "diagnostic": "HTTP/local/caller evidence is not publisher authentication SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-017",
+      "diagnostic": "publisher promotion lacks verifier evidence SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-018",
+      "diagnostic": "publishable promotion lacks verifier-owned authority SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-019",
+      "diagnostic": "unknown evidence URL NIST-EV-C96-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-020",
+      "diagnostic": "evidence SHA-256 identity drift NIST-EV-C96-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-021",
+      "diagnostic": "non-repository authority issuer AUTH-SYNTHETIC-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-022",
+      "diagnostic": "duplicate actual mapping SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-023",
+      "diagnostic": "actual mapping omission or unknown body id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-024",
+      "diagnostic": "unresolved mapping carries asserted tuple SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    }
+  ],
+  "schema_version": "authority-join-execution-receipt.v1",
+  "verdict": "FAIL_PRESERVED"
+}
