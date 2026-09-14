@@ -1,0 +1,52 @@
+{
+  "artifact_index": {
+    "bytes": 3967,
+    "git_blob": "3805dd759c8ee91974adda5700ca773fdd163603",
+    "path": "research/operations/cycles/20260914T175548Z-cycle107-artifacts/authority_path_policy_v4/artifact-identities.json",
+    "sha256": "b8046801a3a5ef9645586cbd8c2c93e76a63a212186a047c48fc23ed49597eb0"
+  },
+  "candidate_published": false,
+  "environment": {
+    "implementation_runtime": "CPython 3.11.8",
+    "repository_gate_attempt_1": "system CPython 3.11.8; fastapi unavailable",
+    "repository_gate_attempt_2": "previously inspected virtualenv interpreter unavailable"
+  },
+  "execution": {
+    "aggregate_cases_per_run": 691,
+    "aggregate_executions": 1382,
+    "commands": [
+      "python3 -m py_compile portable_authority_path_v2.py repository_selection_pin_v4.py validate_authority_join_v7_core.py retained_cycle106_safety81_v3.py path_policy_v4_regressions.py validate_authority_join_path_policy_v4.py",
+      "python3 validate_authority_join_path_policy_v4.py",
+      "python3 validate_authority_join_path_policy_v4.py",
+      "python3 scripts/validate_phase1.py",
+      "/tmp/project-om-cycle106-venv/bin/python scripts/validate_phase1.py"
+    ],
+    "limits_each": {
+      "stderr_bytes": 65536,
+      "stdout_bytes": 262144,
+      "timeout_seconds": 30
+    },
+    "receipt_sha256": "c7571f7edfb133d0c83197c2d6b666005809abf2da3dd7eb190719c7cf6145b2",
+    "repository_gate_attempts": 2,
+    "repository_gate_passed": false
+  },
+  "payload_commit": "e844e451aa199867ed20441726c115863ce67c56",
+  "payload_count": 21,
+  "payload_identity_root_sha256": "4240153626b1db72cad908740630e316a72db30b9b67cb91e13c659dd86e7050",
+  "repository": "dev091/Project-Om",
+  "schema_version": "project-om.cycle107-authority-path-v4-failure-manifest.v1",
+  "selection": {
+    "activation_commit": "8d395d00ec59a1473b295674758b583f97650acb",
+    "selection_blob": "7208757b7223695f6d037b97cd02023ab2149e7b",
+    "selection_commit": "dab2a50ec731b0ca3d33a7c9cd08f648af3b1f0c",
+    "selection_path": "research/operations/cycles/20260914T175548Z-cycle107-artifacts/authority_path_policy_v4/repository-policy-selection.v4.json",
+    "source_commit": "c3c2b1c4de0f07e1227117d25e469bc39b03b638"
+  },
+  "source_provenance": {
+    "operations_head": "f89a2a4ea174765c3d5274bb2e7a4c75eeb9b721",
+    "safety_evidence_head": "1379d19c5474c16e999caaf4c479a6ce4e453cae",
+    "v3_candidate_head": "4fac6b118a48ba89b7163c2e18eceebc7876bb7f"
+  },
+  "task": "phase1-authority-join-path-policy-v4-remediation-1",
+  "verdict": "BLOCKED_REPOSITORY_GATE_DEPENDENCY_ENVIRONMENT_NO_CANDIDATE"
+}
