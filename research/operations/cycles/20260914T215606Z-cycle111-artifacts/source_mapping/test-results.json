@@ -1,0 +1,39 @@
+{
+  "schema_version": "project-om.test-results.v1",
+  "candidate_id": "C111-SOURCE-BODY-SHARED-KEY-MAPPING-V1",
+  "environment": {
+    "python": "3.12",
+    "base_commit": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+    "checkout_policy": "exact reviewed PR36 blobs plus candidate files"
+  },
+  "initial_incomplete_checkout_attempt": {
+    "status": "FAILED_PRESERVED_SETUP_ERROR",
+    "failures": 4,
+    "errors": 11,
+    "diagnosis": "The manually assembled checkout used the wrong root water benchmark and omitted reviewed research protocol files. No candidate verdict was inferred from this setup failure.",
+    "remediation": "Rebuilt the checkout from exact PR36 paths and blob identities before the only acceptance run."
+  },
+  "acceptance": {
+    "compileall": {"status": "PASS", "command": "python -m compileall -q src tests"},
+    "focused_run_1": {"status": "PASS", "test_methods": 13, "attack_control_cases": 40, "failures": 0, "errors": 0},
+    "focused_run_2": {"status": "PASS", "test_methods": 13, "attack_control_cases": 40, "failures": 0, "errors": 0},
+    "repository_gate": {"status": "PASS", "test_methods": 54, "failures": 0, "errors": 0, "seconds": 0.233}
+  },
+  "matrix_accounting": {
+    "positive_mapping_only": 1,
+    "order_independence": 1,
+    "missing_or_duplicate_mapping": 2,
+    "non_bijective_or_unknown_ids": 5,
+    "swapped_urls_or_sources": 2,
+    "caller_flags_or_labels": 4,
+    "authority_identity_drift": 7,
+    "upstream_source_url_or_bytes_drift": 2,
+    "body_slot_escalation": 2,
+    "rights_or_authentication_escalation": 4,
+    "missing_upstream_shared_key_records": 2,
+    "gate_promotion_or_cycle95_relabel": 5,
+    "duplicate_json_nonfinite_or_nonbytes": 3,
+    "total_per_focused_run": 40
+  },
+  "warning": "A pre-existing Starlette httpx deprecation warning was non-fatal and unrelated to this candidate."
+}
