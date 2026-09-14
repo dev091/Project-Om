@@ -1,0 +1,56 @@
+{
+  "schema_version": "project-om.cycle95-lead-verification.v1",
+  "verified_at_utc": "2026-09-14T05:08:00Z",
+  "verifier": "/root lead assistant",
+  "source_artifacts": [
+    "cycle95_source_body_resolution/result.json",
+    "cycle95_source_body_resolution/result.md",
+    "cycle95_source_body_resolution/raw/*"
+  ],
+  "checks": {
+    "result_json_sha256": "77a90327dda6b37ef506dacf617ae49d7cb3ff1576965dc3bb0b45b65313adc5",
+    "result_md_sha256": "a19d00abe377fbda4d01e274a3b7a11357faf1b1e1476df53f13523f3fdb6193",
+    "raw_rows": [
+      {
+        "source_id": "SRC-WAT-001",
+        "bytes": 29449,
+        "sha256": "94c2ae9422e60b320654bd8b0cac5115af6c76dbb36493b03840d8d2677398cf",
+        "git_blob_sha1": "45b623675c91dce3f1acf73e6cf11a2d958e3ff4",
+        "magic": "HTML"
+      },
+      {
+        "source_id": "SRC-WAT-002",
+        "bytes": 19614,
+        "sha256": "f6cef93100707c902c7354271012e17b244ed92cc0ff99e79402b3ce7dfad205",
+        "git_blob_sha1": "3f75a2dc85b6e261984cca6aa012f4afe41505a3",
+        "magic": "HTML"
+      },
+      {
+        "source_id": "SRC-WAT-003",
+        "bytes": 18387,
+        "sha256": "6642ea65a9b03398608cea424904c12249dc4cb5a08eb27fcfb8a5766c8c2af9",
+        "git_blob_sha1": "b436809adba4224803938868d18bc6a623cc01dc",
+        "magic": "HTML"
+      },
+      {
+        "source_id": "SRC-WAT-007",
+        "bytes": 3168524,
+        "sha256": "ce0eeb90fd07f24ebbf9e0c0ceffb78408781e6f6c31bf8cd7849d68e1c6f864",
+        "git_blob_sha1": "cdd8d6247bed044e95c6d952e5f5bb833c2321ee",
+        "magic": "PDF 1.6"
+      }
+    ],
+    "byte_size_hash_git_blob_magic_checks": "16/16 PASS",
+    "response_status_and_media_headers": "8/8 observed in retained local header captures",
+    "immutable_mapping_join": "0/4",
+    "repository_body_publication": "0/4",
+    "independent_end_to_end_source_authentication": "0/4"
+  },
+  "publication_boundary": {
+    "raw_bodies_committed": false,
+    "reason": "Explicit SB-to-SRC mapping absent; WebBook SRD retention/republication authority unresolved; only inspection-proxy TLS observed; no independent second acquisition.",
+    "github_binary_safe_path_discovered": true,
+    "gate_promotions": 0
+  },
+  "decision": "CONFIRM_PARTIAL_ACQUISITION_FAIL_CLOSED"
+}
