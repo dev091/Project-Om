@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 182,
-    "failed": 73,
-    "queued": 13
+    "failed": 74,
+    "queued": 14
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T020002Z",
-  "manifest_revision": 213,
+  "manifest_revision": 214,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16617,8 +16617,8 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
-      "status": "running",
-      "run_id": "20260914T022100Z-rpv009-archive-free-safety",
+      "status": "failed",
+      "run_id": "20260914T023540Z-rpv009-v14-archive-free-safety",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle92_archive_free_safety",
       "question": "Does the exact archive-free v14 reference-envelope publication reject fresh semantic, repository-identity, path, lifecycle and inventory attacks without rejecting complete controls?",
@@ -16641,10 +16641,10 @@
       ],
       "queued_at": "2026-09-14T02:20:45Z",
       "started_at": "2026-09-14T02:21:00Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-14T02:43:12Z",
+      "output": "REJECT: exact candidate package 12/12 and frozen referenced objects 56/56 authenticated; supplied 18/18 x2 byte-identical. Fresh 13/36 x2: 32 attacks, 4 controls, 20 unsafe accepts, 0 false rejects, 3 untyped exceptions; descriptor stress 512 with FD delta 0. Five blockers C92-SAF-001..005.",
+      "output_sha256": "aa9a6bc8e9dd146507e35ad644957569afed509cad053bb3ea213891ccc036b1",
+      "error": "Independent Safety rejection: verifier leaves lifecycle/scope/failure and source/archive metadata unbound, trusts caller-supplied observed identities, collapses duplicates/extras/order/semantics, and raises untyped exceptions for malformed nested input.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260914T020002Z",
@@ -16657,9 +16657,106 @@
         "target_files": "12/12 including two receipts",
         "source_objects": "56/56",
         "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "specialist_runtime_id": "20260914T023540Z-rpv009-v14-archive-free-safety",
+        "specialist_execution_reference": "/root/cycle92_archive_free_safety",
+        "specialist_started_at": "2026-09-14T02:35:40Z",
+        "specialist_finished_at": "2026-09-14T02:43:12Z",
+        "decision": "REJECT",
+        "target_authentication": "12/12 package; 56/56 frozen objects",
+        "archives_in_entries": 0,
+        "supplied_replay": "18/18 x2 byte-identical",
+        "supplied_run_sha256_each": "8d5c3fc8a2f3c5c2ac4e64e21ec5a1aca5074f19b3d041a3cd7bab5dabecacb8",
+        "fresh": {
+          "total": "13/36",
+          "runs": 2,
+          "attacks": 32,
+          "controls": 4,
+          "unsafe_accepts": 20,
+          "false_rejects": 0,
+          "untyped_exceptions": 3,
+          "sha256_each": "081b964b0d2a441b1b6deb644326240f5c01ab6cbad52d86ef2ca3b44de395a6"
+        },
+        "descriptor_stress": {
+          "calls": 512,
+          "fd_delta": 0,
+          "stress_exceptions": 0
+        },
+        "blockers": [
+          "C92-SAF-001",
+          "C92-SAF-002",
+          "C92-SAF-003",
+          "C92-SAF-004",
+          "C92-SAF-005"
+        ],
+        "review_publication_commit": "a60622fdf2a4e497e119f427cd82db8ae0c3784b",
+        "review_exact_head": "7e3c72104e527eea25397502e15cf1b02372582e",
+        "artifact_prefix": "research/operations/cycles/20260914T020002Z-cycle92-artifacts/archive_free_safety",
+        "artifact_manifest_blob": "2a31a3843a5b8a721e8e632ecd30daf154ab6619",
+        "artifact_manifest_sha256": "4d6e47c1e01033b882c799e254112a5b43f8d099021b4e813c059ca7c4054d75",
+        "payload_root_sha256": "bf3af5a100cee41dc92b84a82eaf7be1d58df49141d58a0111abba89dc65105f",
+        "published_files": "12/12 exact readback",
+        "receipt_1_commit": "a65a1dbfac3e118fbde674b9bab684592cd4c45a",
+        "receipt_1_blob": "3e3776cde59e2821b08236751baa87c4b976bda3",
+        "receipt_2_commit": "7e3c72104e527eea25397502e15cf1b02372582e",
+        "receipt_2_blob": "9d73e0e08eef5c3603658590e35348e17ab8faf1",
+        "accepted_disposition": true,
+        "metrology_started": false,
+        "gate_changes": 0
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-1/scientific_computing::computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "status": "queued",
+      "run_id": null,
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": null,
+      "question": "Build a separately versioned archive-free reference-envelope verifier that closes C92-SAF-001..005 without weakening 56-object authentication or supplied cases.",
+      "ownership": "Future-cycle disjoint remediation artifacts only; no overwrite, merge, deployment, external/source acquisition, credential/permission, message, experiment or physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-review-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "acceptance_criteria": [
+        "Map C92-SAF-001..005 one-to-one and preserve the Cycle92 REJECT",
+        "Bind lifecycle, scope, prior-failure and retained-gate metadata in a closed typed schema",
+        "Derive observed identities from frozen repository objects rather than caller-supplied observed rows",
+        "Reject observed duplicates, extras, ordering ambiguity and semantic collapse",
+        "Close source/archive metadata with zero archive entries and source bodies 0/4 UNAVAILABLE_UNVERIFIED",
+        "Handle malformed nested inputs with typed fail-closed outcomes",
+        "Retain 56/56 authentication and supplied 18/18; add all fresh regressions; zero unsafe accepts, false rejects, untyped exceptions and descriptor leaks",
+        "Publish only a bounded candidate pending new exact-head Safety; no gate change"
+      ],
+      "desired_outcomes": [
+        "Versioned remediation candidate",
+        "Five blocker regressions",
+        "Deterministic repository-backed verification"
+      ],
+      "queued_at": "2026-09-14T02:43:12Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T020002Z",
+        "source_candidate_head": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+        "source_candidate_manifest_blob": "2becec6584c4863f722602b5e7121c3454e12130",
+        "safety_review_head": "7e3c72104e527eea25397502e15cf1b02372582e",
+        "safety_manifest_blob": "2a31a3843a5b8a721e8e632ecd30daf154ab6619",
+        "blockers": [
+          "C92-SAF-001",
+          "C92-SAF-002",
+          "C92-SAF-003",
+          "C92-SAF-004",
+          "C92-SAF-005"
+        ],
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T02:21:00Z"
+  "updated_at": "2026-09-14T02:43:12Z"
 }
