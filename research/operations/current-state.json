@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 185,
+    "completed": 186,
     "failed": 75,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T050124Z",
-  "manifest_revision": 221,
+  "manifest_revision": 222,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17055,7 +17055,7 @@
       "agent_id": "epistemology_frontier::literature_reviewer",
       "team_id": "epistemology_frontier",
       "role": "literature_reviewer",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260914T050124Z-source-body-resolution",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle95_source_body_resolution",
@@ -17079,21 +17079,70 @@
       ],
       "queued_at": "2026-09-14T05:01:24Z",
       "started_at": "2026-09-14T05:01:24Z",
+      "finished_at": "2026-09-14T05:07:05Z",
+      "output": "PARTIAL_ACQUISITION_FAIL_CLOSED_MAPPING_AND_AUTHENTICATION_UNRESOLVED: four canonical NIST URLs returned HTTP 200; local received-byte identities 16/16 and status/media checks 8/8 passed; explicit SB-to-SRC join 0/4, publisher-authenticated transport 0/4, republication authority 0/4, source bodies authenticated 0/4; raw bodies published 0.",
+      "output_sha256": "8f56a0b3d48dbd0beecade2ba949935f75bfb77e4e96136f32836b59eb91a370",
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_commit": "21e58b3163c9f00fa070002268b49bc2847170d3",
+        "artifact_prefix": "research/operations/cycles/20260914T050124Z-cycle95-artifacts/source_body_resolution",
+        "manifest_blob": "ad5d5309df316b0acf2504e4062564e568ad58da",
+        "result_json_blob": "53d7c11135a447f779d2450357666386c99844d2",
+        "result_md_blob": "6c87da8673490a6856c92e813c6ca514792b27bb",
+        "lead_verification_blob": "3095adba12803ef111a33d661a64c248e177b7b5",
+        "raw_bodies_published": 0,
+        "source_bodies_authenticated": "0/4",
+        "acquired_http_200": "4/4",
+        "local_identity_checks": "16/16",
+        "status_media_checks": "8/8",
+        "explicit_sb_src_join": "0/4",
+        "decision": "PARTIAL_ACQUISITION_FAIL_CLOSED_MAPPING_AND_AUTHENTICATION_UNRESOLVED"
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-resolution-review-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T051243Z-source-body-resolution-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle95_source_body_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T05:12:43Z",
+      "started_at": "2026-09-14T05:12:43Z",
       "finished_at": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-resolution-1/epistemology_frontier::literature_reviewer"
+      ],
+      "question": "Does the exact published Cycle95 metadata justify fail-closed 0/4 source-body authentication, and is any raw publication or gate promotion warranted?",
+      "ownership": "Read-only exact-head metadata review and disjoint local review artifacts only; no access to first specialist raw bodies and no Git/source/PR/main/deployment/credential/permission/external-message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate fixed target commit and all four published artifact identities; recompute manifest payload root",
+        "Inspect exact PR29 SRC records and Cycle93 SB records for an explicit immutable join",
+        "Run fresh falsification cases for ordinal/reordered mapping, caller assertions, metadata-only hashes, rights uncertainty and proxy TLS",
+        "Distinguish acquisition, repository publication, publisher authentication and republication authority",
+        "Preserve source bodies 0/4 unverified and all gates unless exact evidence warrants otherwise"
+      ],
+      "desired_outcomes": [
+        "Independent bounded decision on fail-closed source-body disposition",
+        "No inferred ordinal mapping promoted to authority",
+        "Raw bodies and gates remain unchanged absent explicit rights and authentication"
+      ],
       "output": null,
       "output_sha256": null,
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
-        "source_branch_head": "c4dc46b5f34f5504d4722785e16a9b006d379a01",
-        "start_record_commit": "987a2ec59f48daf4b84d5890d378c468625a6df2",
-        "source_state_blob": "7d0f4973d7bd0e407c26bad97e825d24f4662240",
-        "specialist_execution_reference": "/root/cycle95_source_body_resolution",
-        "source_bodies_before": "0/4 UNAVAILABLE_UNVERIFIED",
-        "raw_binary_publication_capability": "AVAILABLE_GITHUB_CREATE_BLOB_BASE64_TREE_COMMIT_UPDATE_REF",
-        "gate_changes": 0
+        "target_commit": "21e58b3163c9f00fa070002268b49bc2847170d3",
+        "artifact_prefix": "research/operations/cycles/20260914T050124Z-cycle95-artifacts/source_body_resolution",
+        "manifest_blob": "ad5d5309df316b0acf2504e4062564e568ad58da",
+        "pr29_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "pr29_source_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+        "cycle93_envelope_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+        "source_bodies_authenticated": "0/4"
       }
     }
   ],
-  "updated_at": "2026-09-14T05:01:24Z"
+  "updated_at": "2026-09-14T05:12:43Z"
 }
