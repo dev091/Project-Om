@@ -7,7 +7,7 @@
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T205628Z",
-  "manifest_revision": 276,
+  "manifest_revision": 277,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19513,7 +19513,52 @@
         "source_bodies_authenticated": "0/4",
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-workbench-global-cas-source-binding-safety-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T205628Z-workbench-v2-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle110_workbench_v2_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T21:16:41Z",
+      "started_at": "2026-09-14T21:16:41Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-global-cas-source-binding-remediation-1/ai_for_science::computational_scientist"
+      ],
+      "question": "Does exact frozen workbench v2 head 236a757 close C109-REP-001/002 fail-closed under fresh independent source, CAS and holdout attacks?",
+      "ownership": "Read-only target; exclusive review/cycle110-workbench-v2-safety evidence branch/path. Independent from implementer. Lead owns operations lifecycle/state/note. No target/main/PR/other branch/raw-body/deployment/permission/billing/message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact candidate head/tree and execution-source Git/current-byte identities",
+        "Replay targeted and full tests under bounds",
+        "Require exactly one accepted clean-checkout CAS contender and immutable consumption receipt",
+        "Mutated evaluator/worker/imports reject before spawn/marker/output",
+        "Freshly challenge CAS race/replay/rollback/split/ref/push/lease and Git/path/TOCTOU cases",
+        "Retain validation/holdout/time/output/per-case/champion/source-receipt protections; zero unsafe/false/untyped/FD/drift for pass; manifest-last evidence"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety verdict",
+        "Preserved reproducible findings or pass evidence"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "749ac72880ae1818ba222e4b26d8e90960bde0fe",
+        "source_state_blob": "a340132319b883fbe84dc09179b643aa26987e53",
+        "source_state_revision": 276,
+        "target_head": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
+        "target_parent": "2049abf1cf7fed4fb0a1698eb2b1f88b63469407",
+        "rejection_evidence_head": "26beec4f7fd5ae714ebf67e8be24fd02a6336147",
+        "independent_from": "/root/cycle110_workbench_v2",
+        "source_bodies_authenticated": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-14T20:56:28Z"
+  "updated_at": "2026-09-14T21:16:41Z"
 }
