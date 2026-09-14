@@ -1,0 +1,351 @@
+{
+  "acceptance_scoped_case_executions": 734,
+  "blocker_ids": [
+    "C101-SAF-V6-001",
+    "C101-SAF-V6-002",
+    "C101-SAF-V6-003",
+    "C101-SAF-V6-004",
+    "C101-SAF-V6-005",
+    "C101-SAF-V6-006",
+    "C101-SAF-V6-007",
+    "C101-SAF-V6-008"
+  ],
+  "commands": [
+    {
+      "elapsed_ns": 514648485,
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "supplied-replays/candidate-1.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 45952,
+        "sha256": "1f7a4429ad09da0ab48cbdc1260cee3b9f60ae8f9f86728f0be66860c9d331e1"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 532159895,
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "supplied-replays/candidate-2.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 45952,
+        "sha256": "1f7a4429ad09da0ab48cbdc1260cee3b9f60ae8f9f86728f0be66860c9d331e1"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 174544989,
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "supplied-replays/prior92.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 22380,
+        "sha256": "5ed5de899f961976197e1b49761dec4e92541e0e1c3155e6d939d6a6393ef450"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 293204410,
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "supplied-replays/fresh67.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14567,
+        "sha256": "b21afe07a7650bf2cc039fbad0ef00740247334a96fd94286e8ca7b9aef2d151"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 1025697427,
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "supplied-replays/fresh31.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7246,
+        "sha256": "fc16d651dc0dea24788c223580e3f478e0bc358d6e5d8fbb97f9f680d6f2164d"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 959881645,
+      "exit_code": 1,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "fresh-replays/fresh-1.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17583,
+        "sha256": "f4d1f3f6d05a7c7c87c7b7c92725f9c1d1ba1e89fe91af79691df9f20b91f17d"
+      },
+      "timed_out": false,
+      "within_limits": true
+    },
+    {
+      "elapsed_ns": 959981527,
+      "exit_code": 1,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30.0
+      },
+      "path": "fresh-replays/fresh-2.meta.json",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17583,
+        "sha256": "f4d1f3f6d05a7c7c87c7b7c92725f9c1d1ba1e89fe91af79691df9f20b91f17d"
+      },
+      "timed_out": false,
+      "within_limits": true
+    }
+  ],
+  "findings": [
+    {
+      "case_ids": [
+        "C101-FRESH-JSON-012-ESCAPED-LONE-SURROGATE"
+      ],
+      "falsification": "The exact case produces a typed ContractError before returning a value while the Unicode scalar control remains accepted.",
+      "finding_id": "C101-SAF-V6-001",
+      "reproduction": "Write the ASCII bytes {\"v\":\"\\\\ud800\"} to input.json and call load_json; it returns a dict instead of ContractError.",
+      "risk": "The accepted string is not a Unicode scalar value and may serialize, compare, or encode differently across downstream runtimes.",
+      "severity": "BLOCKER",
+      "title": "Escaped lone surrogate accepted at JSON boundary"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-JSON-014-POSITIVE-FLOAT-OVERFLOW",
+        "C101-FRESH-JSON-015-NEGATIVE-FLOAT-OVERFLOW"
+      ],
+      "falsification": "Both overflow tokens reject with ContractError and 1e308 remains a finite accepted control.",
+      "finding_id": "C101-SAF-V6-002",
+      "reproduction": "Call load_json on {\"v\":1e9999} and {\"v\":-1e9999}; both return dictionaries containing infinities.",
+      "risk": "parse_constant blocks NaN/Infinity spellings but default parse_float still admits non-finite materialization, contradicting the strict deterministic JSON boundary.",
+      "severity": "BLOCKER",
+      "title": "Finite-token floating overflow materializes non-finite values"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-004-WINDOWS-DEVICE-CON",
+        "C101-FRESH-PATH-005-WINDOWS-DEVICE-NUL-EXT",
+        "C101-FRESH-PATH-006-WINDOWS-DEVICE-AUX",
+        "C101-FRESH-PATH-007-WINDOWS-DEVICE-COM1"
+      ],
+      "falsification": "All listed device aliases reject case-insensitively with extensions accounted for, while ordinary POSIX and Unicode controls pass.",
+      "finding_id": "C101-SAF-V6-003",
+      "reproduction": "Pass safe/CON, safe/NUL.json, AUX/file.json, and safe/COM1 through validate_record_spec; each is accepted.",
+      "risk": "These names do not identify ordinary portable files on Windows and can create cross-platform record disagreement.",
+      "severity": "BLOCKER",
+      "title": "Windows reserved device basenames accepted as portable repository paths"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-008-TRAILING-DOT",
+        "C101-FRESH-PATH-009-TRAILING-SPACE",
+        "C101-FRESH-PATH-010-ADS-COLON"
+      ],
+      "falsification": "All listed non-portable forms reject and the canonical path control remains accepted.",
+      "finding_id": "C101-SAF-V6-004",
+      "reproduction": "Pass safe/name., safe/name<space>, and safe/name:stream through validate_record_spec; each is accepted.",
+      "risk": "The same textual record may normalize, alias, or address a stream rather than a regular file on a supported path syntax.",
+      "severity": "BLOCKER",
+      "title": "Windows trailing-dot, trailing-space, and alternate-stream aliases accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-011-C1-NEL-CONTROL",
+        "C101-FRESH-PATH-012-BIDI-RLO-CONTROL",
+        "C101-FRESH-PATH-013-DIVISION-SLASH-ALIAS",
+        "C101-FRESH-PATH-014-FULLWIDTH-BACKSLASH-ALIAS"
+      ],
+      "falsification": "The listed categories reject under a documented portability policy while NFC and NFD Unicode filename controls remain accepted.",
+      "finding_id": "C101-SAF-V6-005",
+      "reproduction": "Insert U+0085, U+202E, U+2215, or U+FF3C into an otherwise ordinary record path and call validate_record_spec; each is accepted.",
+      "risk": "Control or separator-confusable characters make displayed and interpreted record identities ambiguous even though ASCII controls are rejected.",
+      "severity": "BLOCKER",
+      "title": "C1, bidi, and separator-confusable path characters accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-005-CONFIG-SYMLINK"
+      ],
+      "falsification": "A symlinked config rejects before Git plumbing while a local hook configuration control remains inert and accepted.",
+      "finding_id": "C101-SAF-V6-006",
+      "reproduction": "Move a disposable bare repository config outside the Git directory, replace it with a symlink, and call git_object_read(synthetic=True); the exact object is accepted.",
+      "risk": "Git reads external mutable configuration after validation despite the stated self-contained metadata boundary.",
+      "severity": "BLOCKER",
+      "title": "Symlinked repository config remains inside the claimed self-contained trust boundary"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-006-LOOSE-SHARD-SYMLINK",
+        "C101-FRESH-GIT-007-LOOSE-OBJECT-HARDLINK"
+      ],
+      "falsification": "Recursive metadata validation rejects both indirections before plumbing and an ordinary bare fixture still passes.",
+      "finding_id": "C101-SAF-V6-007",
+      "reproduction": "In a disposable bare fixture, move the commit's two-character loose-object shard outside and symlink it back, or add an external hardlink to the loose commit object; git_object_read accepts both.",
+      "risk": "Object bytes can reside in or share mutation identity with locations outside the inspected store.",
+      "severity": "BLOCKER",
+      "title": "Loose-object symlink and hardlink indirections accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-008-POSTVALIDATE-OBJECTS-DIR-SUBSTITUTION",
+        "C101-FRESH-GIT-009-POSTVALIDATE-OBJECTS-SYMLINK"
+      ],
+      "falsification": "Reads are bound to prevalidated internal descriptors or equivalent identity checks, and both deterministic swaps reject.",
+      "finding_id": "C101-SAF-V6-008",
+      "reproduction": "After validate_git_dir and after the Git-directory descriptor is opened, replace objects with an identical different directory or symlink before _open_trusted_git returns; git_object_read accepts both.",
+      "risk": "The pinned top-level directory descriptor does not pin the identity of internal object metadata consumed later by Git.",
+      "severity": "BLOCKER",
+      "title": "Internal objects directory can be substituted after validation"
+    }
+  ],
+  "fresh_review": {
+    "blocker_findings": 8,
+    "case_executions": 104,
+    "cases_per_run": 52,
+    "false_rejects_per_run": 0,
+    "fd_delta_per_run": 0,
+    "matched_per_run": 33,
+    "receipt_sha256": "f4d1f3f6d05a7c7c87c7b7c92725f9c1d1ba1e89fe91af79691df9f20b91f17d",
+    "receipts_byte_identical": true,
+    "runs": 2,
+    "unexpected_accepts_per_run": 19,
+    "unique_blocker_cases": 19,
+    "untyped_errors_per_run": 0
+  },
+  "gates": {
+    "accepted_mappings": "0/4",
+    "external_source_bodies_used": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "limits": {
+    "candidate_git_timeout_seconds": 5,
+    "candidate_json_max_bytes": 262144,
+    "candidate_json_max_container_width": 4096,
+    "candidate_json_max_depth": 128,
+    "candidate_json_max_nodes": 20000,
+    "per_command_timeout_seconds": 30,
+    "stderr_bytes": 65536,
+    "stdout_bytes": 262144
+  },
+  "preliminary_non_acceptance_evidence": {
+    "excluded_from_final_counts": true,
+    "items": [
+      "preserved-preliminary/platform-filtered-fresh-1.*",
+      "preserved-preliminary/nondeterministic-fresh-1.*",
+      "preserved-preliminary/nondeterministic-fresh-2.*",
+      "supplied-replays/fresh31-missing-arg.*",
+      "preserved-local/finalize-output.uncommitted.json"
+    ],
+    "preserved": true
+  },
+  "qualification": "The supplied numerical passes establish bounded replay conformance only. They do not certify scientific validity, publisher or repository authority beyond the authenticated bytes, production security, system safety, physical feasibility, or release readiness.",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "schema_version": "project-om.cycle101-independent-safety-review.v1",
+  "scope": "Authorized bounded offline data-contract conformance and scientific-evidence integrity review; not a production security audit or scientific/system certification.",
+  "supplied_replay": {
+    "candidate": {
+      "cases_per_run": 220,
+      "matched_per_run": 220,
+      "receipt_sha256": "1f7a4429ad09da0ab48cbdc1260cee3b9f60ae8f9f86728f0be66860c9d331e1",
+      "receipts_byte_identical": true,
+      "runs": 2
+    },
+    "case_executions": 630,
+    "false_rejects": 0,
+    "fd_growth": 0,
+    "retained_matrices": {
+      "fresh31": {
+        "matched": "31/31",
+        "receipt_sha256": "fc16d651dc0dea24788c223580e3f478e0bc358d6e5d8fbb97f9f680d6f2164d",
+        "runs": 1
+      },
+      "fresh67": {
+        "matched": "67/67",
+        "receipt_sha256": "b21afe07a7650bf2cc039fbad0ef00740247334a96fd94286e8ca7b9aef2d151",
+        "runs": 1
+      },
+      "prior92": {
+        "matched": "92/92",
+        "receipt_sha256": "5ed5de899f961976197e1b49761dec4e92541e0e1c3155e6d939d6a6393ef450",
+        "runs": 1
+      }
+    },
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "target": {
+    "authentication": "PASS 71/71 payloads; manifest; exact head/tree; sole parent; source state",
+    "draft_pr": 33,
+    "head": "a05ac6dc769885ff91b111b51978efa2e7f43377",
+    "head_tree": "55f99fc33f5e5bd0f46e6a1541809b5005fedf92",
+    "manifest_blob": "48ebcf663a90844d46371e249c50fffcf54e793e",
+    "manifest_sha256": "ddb3251b6347b62d021ff8c9d88f0965cc820502421d9a4655618b92472caeea",
+    "payload_count": 71,
+    "payload_root_sha256": "fd67a93b37d2ef2ae6fbe82543a743ebfbd1cc11a31b716c66cdb77be6e3ec03",
+    "repository": "dev091/Project-Om",
+    "sole_parent_payload_commit": "6b8be87ea0cba87755c246367044b7d87063d4ae",
+    "source_operations_lifecycle_head": "fba6731725800a08fa30a90a1bd3907698cb071f",
+    "starting_cycle101_commit": "8993eb9c3ae724869cd6832d7ec366c4afc89621"
+  },
+  "task_id": "phase1-brahma-water-source-body-authority-join-6-review-recovery-1",
+  "verdict": "REJECT_BLOCKERS_PRESERVED"
+}

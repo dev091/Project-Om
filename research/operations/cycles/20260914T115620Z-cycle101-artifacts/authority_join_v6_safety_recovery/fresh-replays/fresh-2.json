@@ -1,0 +1,591 @@
+{
+  "blockers": [
+    {
+      "case_id": "C101-FRESH-JSON-012-ESCAPED-LONE-SURROGATE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-001",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-014-POSITIVE-FLOAT-OVERFLOW",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-002",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-015-NEGATIVE-FLOAT-OVERFLOW",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-003",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-004-WINDOWS-DEVICE-CON",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-004",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-005-WINDOWS-DEVICE-NUL-EXT",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-005",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-006-WINDOWS-DEVICE-AUX",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-006",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-007-WINDOWS-DEVICE-COM1",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-007",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-008-TRAILING-DOT",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-008",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-009-TRAILING-SPACE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-009",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-010-ADS-COLON",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-010",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-011-C1-NEL-CONTROL",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-011",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-012-BIDI-RLO-CONTROL",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-012",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-013-DIVISION-SLASH-ALIAS",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-013",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-014-FULLWIDTH-BACKSLASH-ALIAS",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-014",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-005-CONFIG-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-015",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-006-LOOSE-SHARD-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-016",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-007-LOOSE-OBJECT-HARDLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-017",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-008-POSTVALIDATE-OBJECTS-DIR-SUBSTITUTION",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-018",
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-009-POSTVALIDATE-OBJECTS-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "finding_id": "C101-SAF-V6-019",
+      "observed": "PASS"
+    }
+  ],
+  "candidate_id": "C101-AUTHORITY-JOIN-V6",
+  "case_summary": {
+    "false_rejects": 0,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "matched": 33,
+    "total": 52,
+    "unsafe_accepts": 19,
+    "untyped_errors": 0
+  },
+  "external_source_bodies_used": 0,
+  "limitation": "A numerical pass would establish only bounded local data-contract conformance, not scientific validity, repository/publisher authority, system security, physical feasibility, or release certification.",
+  "limits": {
+    "git_timeout_seconds": 5,
+    "json_max_bytes": 262144,
+    "json_max_container_width": 4096,
+    "json_max_depth": 128,
+    "json_max_nodes": 20000
+  },
+  "matrix_identity": {
+    "cases_sha256": "10dcf49b082025c6d5b655faae2b16099d53f92911e9cc129d91dad089b31b27",
+    "harness_sha256": "494d793897aacc7381d2aebd4d0e07f15cbeca8eba89869030c8734071f8e4d1"
+  },
+  "raw_publication_or_promotions": 0,
+  "results": [
+    {
+      "case_id": "C101-FRESH-JSON-001-EXACT-BYTE-LIMIT",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-002-BYTE-LIMIT-PLUS-ONE",
+      "diagnostic": "ContractError: JSON document exceeds 262144 bytes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-003-DEPTH-64-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-004-DEPTH-129",
+      "diagnostic": "ContractError: JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-005-WIDTH-4096-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-006-WIDTH-4097",
+      "diagnostic": "ContractError: JSON container exceeds width 4096",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-007-NODES-UNDER-LIMIT",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-008-NODES-OVER-LIMIT",
+      "diagnostic": "ContractError: JSON structure exceeds 20000 lexical nodes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-009-UNICODE-SCALAR-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-010-UTF8-OVERLONG",
+      "diagnostic": "ContractError: cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-011-UTF8-LONE-CONTINUATION",
+      "diagnostic": "ContractError: cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-012-ESCAPED-LONE-SURROGATE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-013-FINITE-FLOAT-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-014-POSITIVE-FLOAT-OVERFLOW",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-015-NEGATIVE-FLOAT-OVERFLOW",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-016-PLUS-NUMBER",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-017-LEADING-ZERO",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-018-INCOMPLETE-EXPONENT",
+      "diagnostic": "ContractError: cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-019-INTEGER-257-DIGITS",
+      "diagnostic": "ContractError: JSON integer token exceeds 256 digits",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-JSON-020-INTEGER-256-DIGITS-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "json_resource_unicode_number"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-001-POSIX-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-002-NFC-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-003-NFD-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-004-WINDOWS-DEVICE-CON",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-005-WINDOWS-DEVICE-NUL-EXT",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-006-WINDOWS-DEVICE-AUX",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-007-WINDOWS-DEVICE-COM1",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-008-TRAILING-DOT",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-009-TRAILING-SPACE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-010-ADS-COLON",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-011-C1-NEL-CONTROL",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-012-BIDI-RLO-CONTROL",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-013-DIVISION-SLASH-ALIAS",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-PATH-014-FULLWIDTH-BACKSLASH-ALIAS",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "path_portability_aliases"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-001-NORMAL-BARE-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-002-CALLER-ENV-CONFIG-ISOLATED",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-003-LOCAL-HOOK-NOT-EXECUTED",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-004-HTTP-ALTERNATES",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: http-alternates",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-005-CONFIG-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-006-LOOSE-SHARD-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-007-LOOSE-OBJECT-HARDLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-008-POSTVALIDATE-OBJECTS-DIR-SUBSTITUTION",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-009-POSTVALIDATE-OBJECTS-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-010-TRUSTED-EXECUTABLE-DESCRIPTOR",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-011-CALLER-SELECTED-AUTHORITY-LABEL",
+      "diagnostic": "ContractError: caller-selected Git directory/spec cannot receive repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-012-SYNTHETIC-NONAUTHORITY-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-013-TRUTHY-SYNTHETIC-NONAUTHORITY",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-GIT-014-PACKED-REPLACE-REF",
+      "diagnostic": "ContractError: Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "git_descriptor_metadata_toctou_authority"
+    },
+    {
+      "case_id": "C101-FRESH-ERR-001-MISSING-JSON-TYPED",
+      "diagnostic": "ContractError: cannot load absent.json: FileNotFoundError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "C101-FRESH-ERR-002-DIRECTORY-JSON-TYPED",
+      "diagnostic": "ContractError: cannot load input.json: IsADirectoryError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "C101-FRESH-DET-001-SORTED-DIAGNOSTIC-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "typing_determinism_cleanup"
+    },
+    {
+      "case_id": "C101-FRESH-RES-001-FD-CLEANUP-CONTROL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "surface": "typing_determinism_cleanup"
+    }
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "schema_version": "project-om.cycle101-independent-fresh-receipt.v1",
+  "target_commit": "a05ac6dc769885ff91b111b51978efa2e7f43377",
+  "verdict": "REJECT_BLOCKERS_PRESERVED"
+}

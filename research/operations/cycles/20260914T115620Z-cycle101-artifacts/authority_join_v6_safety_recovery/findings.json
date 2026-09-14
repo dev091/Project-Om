@@ -1,0 +1,108 @@
+{
+  "count": 8,
+  "findings": [
+    {
+      "case_ids": [
+        "C101-FRESH-JSON-012-ESCAPED-LONE-SURROGATE"
+      ],
+      "falsification": "The exact case produces a typed ContractError before returning a value while the Unicode scalar control remains accepted.",
+      "finding_id": "C101-SAF-V6-001",
+      "reproduction": "Write the ASCII bytes {\"v\":\"\\\\ud800\"} to input.json and call load_json; it returns a dict instead of ContractError.",
+      "risk": "The accepted string is not a Unicode scalar value and may serialize, compare, or encode differently across downstream runtimes.",
+      "severity": "BLOCKER",
+      "title": "Escaped lone surrogate accepted at JSON boundary"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-JSON-014-POSITIVE-FLOAT-OVERFLOW",
+        "C101-FRESH-JSON-015-NEGATIVE-FLOAT-OVERFLOW"
+      ],
+      "falsification": "Both overflow tokens reject with ContractError and 1e308 remains a finite accepted control.",
+      "finding_id": "C101-SAF-V6-002",
+      "reproduction": "Call load_json on {\"v\":1e9999} and {\"v\":-1e9999}; both return dictionaries containing infinities.",
+      "risk": "parse_constant blocks NaN/Infinity spellings but default parse_float still admits non-finite materialization, contradicting the strict deterministic JSON boundary.",
+      "severity": "BLOCKER",
+      "title": "Finite-token floating overflow materializes non-finite values"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-004-WINDOWS-DEVICE-CON",
+        "C101-FRESH-PATH-005-WINDOWS-DEVICE-NUL-EXT",
+        "C101-FRESH-PATH-006-WINDOWS-DEVICE-AUX",
+        "C101-FRESH-PATH-007-WINDOWS-DEVICE-COM1"
+      ],
+      "falsification": "All listed device aliases reject case-insensitively with extensions accounted for, while ordinary POSIX and Unicode controls pass.",
+      "finding_id": "C101-SAF-V6-003",
+      "reproduction": "Pass safe/CON, safe/NUL.json, AUX/file.json, and safe/COM1 through validate_record_spec; each is accepted.",
+      "risk": "These names do not identify ordinary portable files on Windows and can create cross-platform record disagreement.",
+      "severity": "BLOCKER",
+      "title": "Windows reserved device basenames accepted as portable repository paths"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-008-TRAILING-DOT",
+        "C101-FRESH-PATH-009-TRAILING-SPACE",
+        "C101-FRESH-PATH-010-ADS-COLON"
+      ],
+      "falsification": "All listed non-portable forms reject and the canonical path control remains accepted.",
+      "finding_id": "C101-SAF-V6-004",
+      "reproduction": "Pass safe/name., safe/name<space>, and safe/name:stream through validate_record_spec; each is accepted.",
+      "risk": "The same textual record may normalize, alias, or address a stream rather than a regular file on a supported path syntax.",
+      "severity": "BLOCKER",
+      "title": "Windows trailing-dot, trailing-space, and alternate-stream aliases accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-PATH-011-C1-NEL-CONTROL",
+        "C101-FRESH-PATH-012-BIDI-RLO-CONTROL",
+        "C101-FRESH-PATH-013-DIVISION-SLASH-ALIAS",
+        "C101-FRESH-PATH-014-FULLWIDTH-BACKSLASH-ALIAS"
+      ],
+      "falsification": "The listed categories reject under a documented portability policy while NFC and NFD Unicode filename controls remain accepted.",
+      "finding_id": "C101-SAF-V6-005",
+      "reproduction": "Insert U+0085, U+202E, U+2215, or U+FF3C into an otherwise ordinary record path and call validate_record_spec; each is accepted.",
+      "risk": "Control or separator-confusable characters make displayed and interpreted record identities ambiguous even though ASCII controls are rejected.",
+      "severity": "BLOCKER",
+      "title": "C1, bidi, and separator-confusable path characters accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-005-CONFIG-SYMLINK"
+      ],
+      "falsification": "A symlinked config rejects before Git plumbing while a local hook configuration control remains inert and accepted.",
+      "finding_id": "C101-SAF-V6-006",
+      "reproduction": "Move a disposable bare repository config outside the Git directory, replace it with a symlink, and call git_object_read(synthetic=True); the exact object is accepted.",
+      "risk": "Git reads external mutable configuration after validation despite the stated self-contained metadata boundary.",
+      "severity": "BLOCKER",
+      "title": "Symlinked repository config remains inside the claimed self-contained trust boundary"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-006-LOOSE-SHARD-SYMLINK",
+        "C101-FRESH-GIT-007-LOOSE-OBJECT-HARDLINK"
+      ],
+      "falsification": "Recursive metadata validation rejects both indirections before plumbing and an ordinary bare fixture still passes.",
+      "finding_id": "C101-SAF-V6-007",
+      "reproduction": "In a disposable bare fixture, move the commit's two-character loose-object shard outside and symlink it back, or add an external hardlink to the loose commit object; git_object_read accepts both.",
+      "risk": "Object bytes can reside in or share mutation identity with locations outside the inspected store.",
+      "severity": "BLOCKER",
+      "title": "Loose-object symlink and hardlink indirections accepted"
+    },
+    {
+      "case_ids": [
+        "C101-FRESH-GIT-008-POSTVALIDATE-OBJECTS-DIR-SUBSTITUTION",
+        "C101-FRESH-GIT-009-POSTVALIDATE-OBJECTS-SYMLINK"
+      ],
+      "falsification": "Reads are bound to prevalidated internal descriptors or equivalent identity checks, and both deterministic swaps reject.",
+      "finding_id": "C101-SAF-V6-008",
+      "reproduction": "After validate_git_dir and after the Git-directory descriptor is opened, replace objects with an identical different directory or symlink before _open_trusted_git returns; git_object_read accepts both.",
+      "risk": "The pinned top-level directory descriptor does not pin the identity of internal object metadata consumed later by Git.",
+      "severity": "BLOCKER",
+      "title": "Internal objects directory can be substituted after validation"
+    }
+  ],
+  "schema_version": "project-om.cycle101-independent-findings.v1",
+  "severity_counts": {
+    "BLOCKER": 8
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "candidate_id": "C100-AUTHORITY-JOIN-V5",
+  "cases": [
+    {
+      "case_ids": "V5-REG-C99-SAF-V4-001-001..005",
+      "construction": "LF, TAB, CR, DEL and C0 unit-separator repository paths reject; valid UTF-8 path control passes.",
+      "finding_id": "C99-SAF-V4-001"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-002-REPLACE-REF",
+      "construction": "refs/replace redirects an exact commit to a distinct commit with identical tree; boundary rejects.",
+      "finding_id": "C99-SAF-V4-002"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-003-PARENT-SYMLINK",
+      "construction": "Lexical parent of the Git directory is a symlink; boundary rejects before Git plumbing.",
+      "finding_id": "C99-SAF-V4-003"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-004-DEPTH-20000",
+      "construction": "20,000 nested arrays produce typed ContractError; a valid depth-64 UTF-8 object passes.",
+      "finding_id": "C99-SAF-V4-004"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-005-MIXED-KEYS",
+      "construction": "Mixed integer/string keys reject by exact key type before set arithmetic or sorting.",
+      "finding_id": "C99-SAF-V4-005"
+    }
+  ],
+  "independence": "LOCAL_REMEDIATION_EVIDENCE_ONLY_PENDING_FRESH_EXACT_HEAD_SAFETY",
+  "new_positive_controls": 5,
+  "new_regressions": 9,
+  "retained_cycle99_safety_matrices": {
+    "fresh": 67,
+    "prior": 92
+  },
+  "retained_v4_cases": 192,
+  "schema_version": "project-om.authority-join-v5-regression-inventory.v1"
+}
+
