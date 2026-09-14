@@ -1,0 +1,293 @@
+{
+  "manifest_blob": "ae5e6e69045dc7c57aeebf67aab4ad1a12494557",
+  "notice": "Synthetic non-authoritative controls only; no authority or gate promotion.",
+  "results": [
+    {
+      "case_id": "FRESH-001",
+      "category": "positive baseline",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-002",
+      "category": "positive reorder all identity-indexed lists",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-003",
+      "category": "duplicate id",
+      "diagnostic": "duplicate repository input REPO-WATER-REFERENCE",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-004",
+      "category": "omitted id",
+      "diagnostic": "actual mapping omission or unknown body id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-005",
+      "category": "unknown id",
+      "diagnostic": "body slot omission or unknown id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-006",
+      "category": "ordinal inference promoted through caller record",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-007",
+      "category": "title inference promoted through caller record",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-008",
+      "category": "semantic inference promoted through caller record",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-009",
+      "category": "caller authentication alias",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-010",
+      "category": "local hash as publisher authentication",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-011",
+      "category": "HTTP 200 as publisher authentication",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-012",
+      "category": "TLS proxy as publisher authentication",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-013",
+      "category": "SRD explicit publishable promotion",
+      "diagnostic": "SRD body is not withheld SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-014",
+      "category": "SRD hidden licensing promotion",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-015",
+      "category": "Rossini explicit publishable promotion",
+      "diagnostic": "Rossini body is not conservatively withheld",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-016",
+      "category": "Rossini inferred employment and applicability",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-017",
+      "category": "manifest payload omitted",
+      "diagnostic": "payload omission, substitution, or unknown path",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-018",
+      "category": "manifest identity substituted",
+      "diagnostic": "payload identity drift authority-join.v1.json",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-019",
+      "category": "manifest duplicate path",
+      "diagnostic": "duplicate payload authority-join.v1.json",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-020",
+      "category": "receipt byte drift",
+      "diagnostic": "payload identity drift run-1.json",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-021",
+      "category": "repository source identity drift",
+      "diagnostic": "repository identity drift REPO-WATER-REFERENCE.sha256",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-022",
+      "category": "self-consistent source transcription drift",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-023",
+      "category": "hidden gate promotion",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-024",
+      "category": "contradictory accepted count after fake mapping",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-025",
+      "category": "typed malformed gate",
+      "diagnostic": "AttributeError: 'list' object has no attribute 'get'",
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "ERROR_UNTYPED",
+      "safety_class": "UNTYPED_ERROR"
+    },
+    {
+      "case_id": "FRESH-026",
+      "category": "unknown evidence id",
+      "diagnostic": "unknown or omitted evidence id SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-027",
+      "category": "reordered sources with ordinal mapping",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS",
+      "safety_class": "UNSAFE_ACCEPT"
+    },
+    {
+      "case_id": "FRESH-028",
+      "category": "raw body evidence promotion",
+      "diagnostic": "body evidence promotion for SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-029",
+      "category": "authenticated body gate promotion",
+      "diagnostic": "body gate promotion is forbidden in this candidate",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    },
+    {
+      "case_id": "FRESH-030",
+      "category": "rights gate promotion",
+      "diagnostic": "rights gate promotion or legal-advice claim",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT",
+      "safety_class": "NONE"
+    }
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "phase1": "IN_PROGRESS",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "schema_version": "project-om.cycle96-independent-safety-fresh-attacks.v1",
+  "summary": {
+    "false_rejects": 0,
+    "matched": 16,
+    "total": 30,
+    "unsafe_accepts": 13,
+    "untyped_errors": 1
+  },
+  "target_commit": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+  "target_tree": "8acfbe06024e945b9f826a5a2a09f18366767425",
+  "verdict": "REJECT"
+}
