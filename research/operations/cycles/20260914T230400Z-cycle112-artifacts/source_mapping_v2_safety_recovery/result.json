@@ -1,0 +1,60 @@
+{
+  "schema_version": "project-om.cycle112-source-mapping-v2-independent-safety-result.v1",
+  "task": "P1-S01-C112-MAPPING-V2-SAFETY",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle112_mapping_v2_safety_recovery",
+  "started_at": "2026-09-14T23:18:00Z",
+  "completed_at": "2026-09-14T23:31:00Z",
+  "target": {
+    "pr": 40,
+    "head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+    "payload_commit": "ab1f10da616c41f5dd6d09fecf59707b42ef51b9",
+    "final_tree": "c33043a471b5f826b0df02ada9491a43c719acbc",
+    "manifest_blob": "80b9063a0b49d81ef0ea4ff7a0207f824c49a527",
+    "payload_identity_root": "70b5ce276b3afc9e7e684623aed0e0e3dcb4d49d4c1cb8eb7dd2b3dabb0c05bb"
+  },
+  "authentication": {
+    "payloads": "14/14 exact",
+    "manifest": "exact",
+    "root_recomputed": "exact"
+  },
+  "replay": {
+    "focused_attack_control_cases": {"cases": 54, "runs": 2, "failures": 0, "errors": 0, "receipt_sha256": "1233449ff4bf52b191d3bd923ff46e88ed54bc50d430869db293211c1cb9198d"},
+    "retained_cycle111_safety": {"cases": 17, "runs": 2, "unsafe_accepts": 0, "false_rejects": 0, "untyped_errors": 0, "fd_delta": 0, "receipt_sha256": "5dec574cca551956665aec23390e1c4bb766f8c1a99c3bc2de4746068b5e2f9b"},
+    "repository_gate": {"methods": 57, "runs": 1, "failures": 0, "errors": 0, "receipt_sha256": "28249dd321718534ae5209ec397b26cf570be62bd9ef448027726a9c8d78811d"}
+  },
+  "fresh_holdout": {
+    "cases": 217,
+    "runs": 2,
+    "expected_accepts_per_run": 9,
+    "unsafe_accepts_per_run": 5,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 0,
+    "fd_delta_per_run": 0,
+    "outcome_drift": 0,
+    "receipt_sha256": "cb0950e61ec452df4c74203d86ecda5bbd20ce7d4cc62b8c755b1e5f8378934f"
+  },
+  "findings": [
+    {
+      "id": "C112-SAF-001",
+      "severity": "MEDIUM",
+      "title": "Numeric JSON type confusion bypasses exact gate and retained-failure typing",
+      "evidence": "gate_promotions and raw_bodies_published accept false, 0.0 and -0.0 where integer zero is required; retained_failure.cycle accepts 95.0 where integer 95 is required",
+      "cause": "Whole-dictionary equality is used without exact type validation, and Python considers bool/float numeric equivalents equal to int",
+      "impact": "Non-canonical authority records pass validation, creating ambiguous signed/provenance representations even though no gate value is numerically promoted in these controls",
+      "falsification": "Reject JSON floating tokens globally or validate exact types for every gate and retained-failure field; the frozen 217-case holdout must then pass twice with zero mismatches and unchanged resource counts"
+    }
+  ],
+  "institutional_boundary": {
+    "mapping": "0/4 pending accepted independent review",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "metrology": "BLOCKED_DO_NOT_START"
+  },
+  "verdict": "REJECT_NUMERIC_JSON_TYPE_CONFUSION"
+}

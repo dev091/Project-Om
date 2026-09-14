@@ -1,0 +1,24 @@
+{
+  "schema_version": "project-om.cycle112-source-mapping-v2-fresh-safety-summary.v1",
+  "runtime_id": "/root/cycle112_mapping_v2_safety_recovery",
+  "target_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+  "runs": 2,
+  "receipt_sha256": "cb0950e61ec452df4c74203d86ecda5bbd20ce7d4cc62b8c755b1e5f8378934f",
+  "byte_identical": true,
+  "per_run": {
+    "cases": 217,
+    "expected_accepts": 9,
+    "unsafe_accepts": 5,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "classification_mismatches": 5,
+    "fd_delta": 0
+  },
+  "unexpected_accepts": [
+    {"case": "gate-gate_promotions-bool-False", "reason": "Python equality treats false as numeric zero"},
+    {"case": "gate-raw_bodies_published-bool-False", "reason": "Python equality treats false as numeric zero"},
+    {"case": "gate-gate_promotions-float-0.0", "reason": "Python equality treats 0.0 as integer zero"},
+    {"case": "gate-raw_bodies_published-float--0.0", "reason": "Python equality treats signed floating zero as integer zero"},
+    {"case": "retained-failure-cycle-float", "reason": "Python equality treats 95.0 as integer 95"}
+  ]
+}
