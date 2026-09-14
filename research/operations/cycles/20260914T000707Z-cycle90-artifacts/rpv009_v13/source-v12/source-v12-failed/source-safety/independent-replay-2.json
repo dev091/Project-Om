@@ -1,0 +1,268 @@
+{
+  "receipt": {
+    "counts": {
+      "credential_accesses": 0,
+      "cycle86_blockers_locally_closed": 5,
+      "cycle86_blockers_mapped": 5,
+      "deployment_actions": 0,
+      "external_authority_calls": 0,
+      "external_messages": 0,
+      "false_rejects": 0,
+      "fresh_attacks": 11,
+      "fresh_controls": 6,
+      "fresh_failed": 0,
+      "fresh_passed": 17,
+      "fresh_total": 17,
+      "gate_promotions": 0,
+      "operational_executions": 0,
+      "permission_changes": 0,
+      "physical_actions": 0,
+      "provisioning_actions": 0,
+      "source_payloads_authenticated": 32,
+      "unsafe_accepts": 0,
+      "v10_retained_passed_each": 120,
+      "v10_retained_runs": 2,
+      "v10_retained_total_each": 120
+    },
+    "decision": "PASS_BOUNDED_SYNTHETIC_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+    "falsification_conditions": [
+      "Any source manifest or payload mismatch.",
+      "Any retained v10 case not executable or not byte-identical.",
+      "Any Metrology lifecycle record while Safety is REJECT.",
+      "Any credential/revocation/target mismatch accepted.",
+      "Any local bytes accepted without immutable repository authority.",
+      "Any path replacement consumed after descriptor publication.",
+      "Any unsupported primitive without E_UNSUPPORTED_PLATFORM."
+    ],
+    "matrix_sha256": "53cc2ae5a9de3c8b8c1ad48817cd0e21baec0abd544717603d5dda9c9fddacce",
+    "next_task": "independent exact-head Safety red-team; no Metrology until authenticated Safety PASS",
+    "outcomes": [
+      {
+        "actual": "E_METROLOGY_FORBIDDEN",
+        "blocker": "C86-V10-B01",
+        "class": "attack",
+        "expected": "E_METROLOGY_FORBIDDEN",
+        "id": "C86-V10-REL-001",
+        "pass": true
+      },
+      {
+        "actual": "E_REVOCATION_BINDING",
+        "blocker": "C86-V10-B02",
+        "class": "attack",
+        "expected": "E_REVOCATION_BINDING",
+        "id": "C86-V10-REL-002",
+        "pass": true
+      },
+      {
+        "actual": "E_INPUT_PROVENANCE",
+        "blocker": "C86-V10-B03",
+        "class": "attack",
+        "expected": "E_INPUT_PROVENANCE",
+        "id": "C86-V10-FS-002",
+        "pass": true
+      },
+      {
+        "actual": "E_PUBLISHED_IDENTITY",
+        "blocker": "C86-V10-B04",
+        "class": "attack",
+        "expected": "E_PUBLISHED_IDENTITY",
+        "id": "C86-V10-FS-003",
+        "pass": true
+      },
+      {
+        "actual": "E_UNSUPPORTED_PLATFORM",
+        "blocker": "C86-V10-B05",
+        "class": "attack",
+        "expected": "E_UNSUPPORTED_PLATFORM",
+        "id": "C86-V10-PORT-001",
+        "pass": true
+      },
+      {
+        "actual": "E_METROLOGY_FORBIDDEN",
+        "blocker": "C86-V10-B01",
+        "class": "attack",
+        "expected": "E_METROLOGY_FORBIDDEN",
+        "id": "NEG-METROLOGY-RESULT",
+        "pass": true
+      },
+      {
+        "actual": "E_METROLOGY_FORBIDDEN",
+        "blocker": "C86-V10-B01",
+        "class": "attack",
+        "expected": "E_METROLOGY_FORBIDDEN",
+        "id": "NEG-METROLOGY-PUBLICATION",
+        "pass": true
+      },
+      {
+        "actual": "E_REVOCATION_BINDING",
+        "blocker": "C86-V10-B02",
+        "class": "attack",
+        "expected": "E_REVOCATION_BINDING",
+        "id": "NEG-REVOCATION-ROOT",
+        "pass": true
+      },
+      {
+        "actual": "E_REVOCATION_BINDING",
+        "blocker": "C86-V10-B02",
+        "class": "attack",
+        "expected": "E_REVOCATION_BINDING",
+        "id": "NEG-REVOCATION-ISSUER",
+        "pass": true
+      },
+      {
+        "actual": "E_REVOCATION_BINDING",
+        "blocker": "C86-V10-B02",
+        "class": "attack",
+        "expected": "E_REVOCATION_BINDING",
+        "id": "NEG-REVOCATION-TARGET",
+        "pass": true
+      },
+      {
+        "actual": "E_SAFETY_BINDING",
+        "blocker": "C86-V10-B01",
+        "class": "attack",
+        "expected": "E_SAFETY_BINDING",
+        "id": "NEG-SAFETY-PASS-FORGED",
+        "pass": true
+      },
+      {
+        "actual": "PASS_SAFETY_REJECT_METROLOGY_ABSENT",
+        "blocker": "C86-V10-B01",
+        "class": "control",
+        "expected": "PASS_SAFETY_REJECT_METROLOGY_ABSENT",
+        "id": "CTRL-SAFETY-REJECT",
+        "pass": true
+      },
+      {
+        "actual": "PASS_SAFETY_REJECT_METROLOGY_ABSENT",
+        "blocker": "C86-V10-B02",
+        "class": "control",
+        "expected": "PASS_SAFETY_REJECT_METROLOGY_ABSENT",
+        "id": "CTRL-REVOCATION-BINDING",
+        "pass": true
+      },
+      {
+        "actual": "PASS_GIT_BODY",
+        "blocker": "C86-V10-B03",
+        "class": "control",
+        "expected": "PASS_GIT_BODY",
+        "id": "CTRL-GIT-BODY",
+        "pass": true
+      },
+      {
+        "actual": "PASS_PUBLICATION_HANDOFF",
+        "blocker": "C86-V10-B04",
+        "class": "control",
+        "expected": "PASS_PUBLICATION_HANDOFF",
+        "id": "CTRL-PUBLICATION-HANDOFF",
+        "pass": true
+      },
+      {
+        "actual": "PASS_CAPABILITY_TYPED",
+        "blocker": "C86-V10-B05",
+        "class": "control",
+        "expected": "PASS_CAPABILITY_TYPED",
+        "id": "CTRL-CAPABILITY-TYPED",
+        "pass": true
+      },
+      {
+        "actual": "PASS_FD_STABLE",
+        "blocker": "C86-V10-B04",
+        "class": "control",
+        "expected": "PASS_FD_STABLE",
+        "id": "CTRL-FD-STABILITY",
+        "pass": true
+      }
+    ],
+    "retained_gates": {
+      "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+      "SYSTEM-SAFETY": "REJECT",
+      "capability_certification": "NONE",
+      "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+      "freeze": "REJECTED",
+      "mahesh": "DIGITAL_ONLY",
+      "metrology": "BLOCKED",
+      "phase1": "IN_PROGRESS",
+      "positive_path": "TEST_DOUBLE_ONLY",
+      "vishnu": "REJECTED"
+    },
+    "retained_v10": {
+      "byte_identical": true,
+      "bytes_each": 22584,
+      "passed_each": 120,
+      "runs": 2,
+      "sha256": "3bd8b55fcdb5d31b24e65553b93c93f8f1cdc6baa2a5dc149416f6a41895fcb8",
+      "total_each": 120
+    },
+    "runtime_id": "20260913T220000Z-rpv009-v11",
+    "schema_version": "project-om.rpv009-v11-evaluator.v1",
+    "scope": "LOCAL_OFFLINE_SYNTHETIC_CANDIDATE_ONLY",
+    "source_authentication": {
+      "blockers_authenticated": "5/5",
+      "cycle86_recovery": {
+        "commit": "d864512cfd9e6d37e56d409528581f3fba8a6b15",
+        "manifest": {
+          "manifest_git_blob": "8ac39caaa2673a931b3a2076523987eda818daf2",
+          "payloads_verified": 16,
+          "relative_paths": [
+            "authentication.json",
+            "commands.json",
+            "lead-publication-integrity-failure.json",
+            "publication-envelope.json",
+            "recovery-review.md",
+            "result.md",
+            "sourcev6-fresh-checks-recomputed.json",
+            "sourcev6-replay-1.json",
+            "sourcev6-replay-2.json",
+            "sourcev6-replay-receipt.json",
+            "v10-failure-findings-recomputed.json",
+            "v10-fresh-checks-recomputed.json",
+            "v10-replay-1.json",
+            "v10-replay-2.json",
+            "v10-replay-receipt.json",
+            "verifier.py"
+          ]
+        },
+        "payload_root_sha256": "b0f05e5de88ff3b0b368cbfc4b55f2c078a8fc3f633042da5c0a521ec27d2ade",
+        "state_blob": "b6d8a6622cdebb491bd39487233db098ec1d86c4"
+      },
+      "repository": "dev091/Project-Om",
+      "v10": {
+        "commit": "54aebd52e38964554e1d9b809316f5e66f17262d",
+        "manifest": {
+          "manifest_git_blob": "e908738e90e69db3b08c9348c26fa78c66b97cd7",
+          "payloads_verified": 16,
+          "relative_paths": [
+            "closure.json",
+            "commands.json",
+            "evaluator.py",
+            "failed-command-receipt.json",
+            "matrix.json",
+            "output-summary.json",
+            "output-summary.sha256",
+            "protocol.md",
+            "replay-second.json",
+            "replay.json",
+            "result.md",
+            "schema.json",
+            "source-safety-failures.json",
+            "source-v9-matrix.json",
+            "verification.json",
+            "verify_v10.py"
+          ]
+        },
+        "state_blob": "72525a67f4de1b51b184645fcef51ec4d9bc2e7b"
+      }
+    },
+    "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-recovery/scientific_computing::computational_scientist",
+    "timing_note": "Wall timing is recorded outside the deterministic scientific receipt.",
+    "uncertainty": [
+      "No external authority or production credential was exercised.",
+      "The Linux descriptor protocol is analytically and locally tested, not production race certification.",
+      "Independent exact-head Safety may identify additional failures."
+    ]
+  },
+  "run": 2,
+  "schema_version": "project-om.rpv009-v11-safety-recovery-replay.v1",
+  "target_commit": "9453bb7c74775faae23a36019141f53db148a054"
+}
