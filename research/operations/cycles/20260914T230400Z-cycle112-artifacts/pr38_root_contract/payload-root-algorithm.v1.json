@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v1",
+  "scope": "Legacy Cycle 110 implementer payload-root reconstruction only",
+  "eligible_payloads": "Exactly the entries in artifact-manifest.json#/payloads; the manifest itself is excluded",
+  "entry_keys_in_emission_order": [
+    "path",
+    "git_blob_sha",
+    "sha256",
+    "size_bytes"
+  ],
+  "path_contract": {
+    "type": "UTF-8 string",
+    "separator": "/",
+    "normalization": "The supplied path must already be a relative canonical POSIX path; backslash, absolute, empty, dot, dot-dot, control-character and duplicate normalized paths are rejected",
+    "ordering": "Ascending lexicographic order of canonical path UTF-8 bytes"
+  },
+  "field_contract": {
+    "git_blob_sha": "exactly 40 lowercase hexadecimal ASCII characters",
+    "sha256": "exactly 64 lowercase hexadecimal ASCII characters",
+    "size_bytes": "JSON integer, not boolean, in the inclusive range 0..9223372036854775807"
+  },
+  "framing": {
+    "domain_tag_utf8": "",
+    "domain_tag_note": "The historical root used zero domain-tag bytes. This is stated explicitly for reproduction and must not be silently changed.",
+    "body": "One JSON array containing the sorted entries. Each entry is an object whose keys occur in entry_keys_in_emission_order.",
+    "json_encoding": "UTF-8, ensure_ascii=false, separators comma and colon with no surrounding whitespace, no key sorting",
+    "terminator_hex": "0a",
+    "preimage": "domain_tag_utf8 || compact_json_array_utf8 || 0x0a"
+  },
+  "digest": "SHA-256 of the complete preimage; lowercase hexadecimal output",
+  "bound_manifest": {
+    "repository": "dev091/Project-Om",
+    "evidence_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+    "manifest_path": "research/operations/cycles/20260914T205628Z-cycle110-artifacts/workbench_v2/artifact-manifest.json",
+    "manifest_git_blob_sha": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+    "payload_count": 5,
+    "claimed_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856"
+  }
+}
