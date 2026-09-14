@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 187,
+    "completed": 188,
     "failed": 75,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T061241Z",
-  "manifest_revision": 224,
+  "manifest_revision": 225,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17166,10 +17166,10 @@
       "role": "principal_investigator",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle96_authority_join",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T06:12:41Z",
       "started_at": "2026-09-14T06:12:41Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T06:26:45Z",
       "dependencies": [
         "phase1-brahma-water-source-body-resolution-review-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -17188,21 +17188,70 @@
         "Executable fail-closed mapping and rights regression matrix",
         "Stable claims, assumptions, contradictions and falsification conditions"
       ],
+      "output": "BOUNDED_CONTRACT_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY: actual mappings 0/4; mappings 4/4 UNRESOLVED_NO_AUTHORITY; rights 4/4 WITHHOLD_PENDING_PERMISSION; cases 24/24 x2 byte-identical; lead replay 24/24 x2; preliminary 22/24 failure preserved; source bodies authenticated 0/4; raw bodies published 0.",
+      "output_sha256": "0d0c0233a176eb857d48cea6041cebe1908482901e8a85a5fb157a550e6d7544",
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_commit": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9",
+        "artifact_prefix": "research/operations/cycles/20260914T061241Z-cycle96-artifacts/authority_join_v1",
+        "candidate_payload_commit": "7fdf7ec0907212f00dc4c9da4235dbcbf85a580e",
+        "exact_candidate_head": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+        "manifest_blob": "ae5e6e69045dc7c57aeebf67aab4ad1a12494557",
+        "payloads": "12/12 exact readback",
+        "payload_root_sha256": "f2e24a8d622996574bb64a5e8e0908f111d8adaf1c64a95a3debeeac4569ccf9",
+        "specialist_cases": "24/24 x2",
+        "lead_replay": "24/24 x2",
+        "preliminary_failure": "22/24 preserved",
+        "mappings": "0/4 accepted; 4/4 UNRESOLVED_NO_AUTHORITY",
+        "rights": "4/4 WITHHOLD_PENDING_PERMISSION",
+        "source_bodies_authenticated": "0/4",
+        "raw_bodies_published": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-authority-join-1-review/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T063022Z-source-body-authority-join-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle96_authority_join_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T06:30:22Z",
+      "started_at": "2026-09-14T06:30:22Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-authority-join-1/epistemology_frontier::principal_investigator"
+      ],
+      "question": "Does the exact published v1 authority-join candidate fail closed under independent replay and fresh attacks without promoting mapping, authentication, rights or gates?",
+      "ownership": "Read-only exact-head review and unique local Safety artifacts; no shared candidate/raw-body access and no Git/source/PR/main/deployment/credential/permission/billing/external-message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate manifest and all 12 payload identities plus payload root at the fixed head",
+        "Replay the published validator twice and preserve the historical 22/24 failure",
+        "Independently challenge mapping, authentication, rights, manifest and receipt promotion paths",
+        "Reject any unsafe accept, false reject, untyped error, drift or hidden promotion field",
+        "Preserve 0/4 mappings/authenticated bodies, 0 raw publication and all global gates"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head conformance verdict",
+        "Fresh adversarial evidence with no shared conclusions",
+        "Actionable blockers for next source-body step"
+      ],
       "output": null,
       "output_sha256": null,
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
-        "source_commit": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9",
-        "start_note_commit": "bb20f806c2c6f0e94482d96559d3990e9f0eccdc",
-        "pr29_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
-        "pr29_record_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
-        "cycle93_commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
-        "cycle93_envelope_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+        "target_commit": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+        "artifact_prefix": "research/operations/cycles/20260914T061241Z-cycle96-artifacts/authority_join_v1",
+        "manifest_blob": "ae5e6e69045dc7c57aeebf67aab4ad1a12494557",
+        "payload_root_sha256": "f2e24a8d622996574bb64a5e8e0908f111d8adaf1c64a95a3debeeac4569ccf9",
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0
       }
     }
   ],
-  "updated_at": "2026-09-14T06:12:41Z"
+  "updated_at": "2026-09-14T06:30:22Z"
 }
