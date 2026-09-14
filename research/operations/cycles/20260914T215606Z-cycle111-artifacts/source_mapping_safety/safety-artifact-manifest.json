@@ -1,0 +1,85 @@
+{
+  "schema_version": "project-om.cycle111-source-mapping-safety-manifest.v1",
+  "repository": "dev091/Project-Om",
+  "branch": "review/cycle111-source-mapping-safety",
+  "task": "phase1-remediation-2-source-mapping-cycle111-safety",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle111_source_mapping_safety",
+  "fixed_candidate_head": "3e0ce1393b3b181ed467a553ab20981e14bf3951",
+  "fixed_candidate_manifest_blob": "bb8ad7998c437ead11914eff1e553c4e7040068b",
+  "fixed_candidate_payload_root": "db043996678a160ef79c22283afb5bc8c1825accfa24f1ecfab56e95ce354d6f",
+  "payload_commit": "70255bad5a967168dffbff0ccbf0c99939237836",
+  "payload_count": 7,
+  "payload_identity_root_policy": "sha256 of UTF-8 sorted lines path NUL git_blob NUL bytes NUL sha256 LF",
+  "payload_identity_root_sha256": "1cbaef1d70ed06576243818fa53ea6ca5122ce273d5bcef4362baf11f5511e83",
+  "payloads": [
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/authentication.json",
+      "git_blob": "0118581bf22aa2462960c52b290a9057cc49cc22",
+      "bytes": 2136,
+      "sha256": "7e319a430633a08261bd681d0306030e48ad8c9c22ce18749b1274349d8799e9"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/fresh-results.json",
+      "git_blob": "f3240a959601b92d87f2a2f0001c93e226108eb6",
+      "bytes": 1574,
+      "sha256": "f4293d303c93abaa6eb0bc17cf8ac39d330088c7926ce0afd8fa76d4e8284a69"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/fresh_holdout.py",
+      "git_blob": "5775eba976fcf6095a9836b81b805a0047fe2477",
+      "bytes": 2319,
+      "sha256": "bd6f852a01a279b143f3e251908ba0438b1b9dbf685098795d73ce169887a589"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/reproduce.md",
+      "git_blob": "bb6e02fa4b1022c43f9175964bb05e64d08149cd",
+      "bytes": 646,
+      "sha256": "208174709df3fbf2702c76fcdf9d385744727a1a8d49135b2c55f9d586e1edbe"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/result.json",
+      "git_blob": "d8c47998b914582c89cd8f7e8c8139e9d6fcfa7d",
+      "bytes": 2222,
+      "sha256": "67bbb17d87c70de74a305b1da15548f6d02e1241c67725358b5d0f866a0d6a4a"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/result.md",
+      "git_blob": "303a017264a6b8b7b6dfb444fde9ca7bfab4fe41",
+      "bytes": 1631,
+      "sha256": "d720c8b94dd2167277b24654d8cd72b0f68023973d5aefca70d3a4e2bba116f2"
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping_safety/supplied-replay.json",
+      "git_blob": "f59c81038e4c429ae808e144e27406d6c69965b3",
+      "bytes": 651,
+      "sha256": "1cbd0cdd39c02e502199fbd435b5ddb375c1cb4864c7752267c0c7cff109791d"
+    }
+  ],
+  "authentication": {
+    "candidate": "10/10 exact",
+    "pr36_safety": "14/14 exact",
+    "pr36_metrology": "20/20 exact",
+    "cycle110_rights": "8/8 exact",
+    "aggregate": "52/52 exact; all four roots exact"
+  },
+  "replay": "focused 40/40 x2 PASS; repository gate 54/54 PASS",
+  "fresh": "17 cases x2; 4 unsafe accepts; 10 untyped errors; 0 false rejects; FD delta 0 per run",
+  "findings": [
+    "C111-SAF-001",
+    "C111-SAF-002",
+    "C111-SAF-003"
+  ],
+  "decision": {
+    "mapping_accepted": false,
+    "first_auth": "0/4",
+    "second_auth": "0/4",
+    "authenticated_bodies": "0/4",
+    "raw_publication": 0,
+    "promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "cycle95": "REJECTED"
+  },
+  "publication_rule": "PAYLOADS_FIRST_MANIFEST_LAST_EXCLUSIVE_REVIEW_BRANCH_NO_GATE_PROMOTION",
+  "verdict": "REJECT_UNBOUND_DOCUMENT_IDENTITY_AND_UNTYPED_INPUT_ERRORS"
+}
