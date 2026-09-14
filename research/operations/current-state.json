@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 212,
+    "completed": 215,
     "failed": 87,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T215606Z",
-  "manifest_revision": 280,
+  "manifest_revision": 281,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19623,10 +19623,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle111_pr38_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T21:56:06Z",
       "started_at": "2026-09-14T21:56:06Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T22:16:00Z",
       "dependencies": [
         "phase1-workbench-global-cas-source-binding-safety-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -19644,9 +19644,9 @@
         "Independent exact-head reproducibility verdict",
         "Closed coverage gaps or preserved findings"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CODE_REPRODUCIBILITY_WITH_IMPLEMENTER_ROOT_DOCUMENTATION_GAP. Initial run platform-filtered after reconstruction; one permitted narrow recovery completed. Exact 236a757/tree authenticated; compile PASS; targeted8/8x2; full147/147x2; fresh coverage assertions5/5; unexpected failures/drift0/0. Implementer5/5 payloads exact but aggregate-root algorithm omitted; Safety5/5/root exact. No promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "ecf27fb703d5c37d257e58e299c5ec425f3d1598dbaa380aac607507d35ea769",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "ad11ef07d6be881057644e154a2005123f4d8632",
@@ -19660,7 +19660,28 @@
         "safety_head": "272d97d3583395ccc4968bc122b3876827875ad2",
         "safety_manifest": "e7934353576ea1b79464a0fb8646964190f2388c",
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "attempts": 2,
+        "initial_attempt": "platform_filtered_after_exact_reconstruction_before_tests",
+        "recovery_attempt": "completed_bounded_conformance",
+        "target_files": 106,
+        "target_clean": true,
+        "compile": "PASS",
+        "targeted_tests": "8/8 x2",
+        "full_gate": "147/147 x2 default and benign locale/timezone/hash-seed variant",
+        "fresh_review_assertions": "5/5 PASS: validation reuse pre-callback, worker pre-child, stdout cap, stderr cap, timeout",
+        "unexpected_failures": 0,
+        "outcome_drift": 0,
+        "implementer_payloads": "5/5 exact",
+        "implementer_root": "UNREPRODUCIBLE_ALGORITHM_OMITTED",
+        "safety_payloads_root": "5/5 exact; 146ae2301ff39fdfac9f9a901ea9b2e3b5f9dedbed1454f47dc302298791fc94",
+        "evidence_payload_commit": "51966b6e6fbab72227c8b036885794ffe5888830",
+        "evidence_head": "a3457e8402ac02c3e0459b4b3850a6ac096a7f14",
+        "evidence_manifest_blob": "d990d282dc7e1bf5ee084fd86ec73d9a026c2c06",
+        "evidence_payload_root_sha256": "ecf27fb703d5c37d257e58e299c5ec425f3d1598dbaa380aac607507d35ea769",
+        "evidence_payloads_verified": "6/6 plus manifest exact",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0
       }
     },
     {
@@ -19671,10 +19692,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle111_source_mapping",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T21:56:06Z",
       "started_at": "2026-09-14T21:56:06Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T22:11:18Z",
       "dependencies": [
         "phase1-source-body-rights-authentication-readiness-1/epistemology_frontier::literature_reviewer",
         "phase1-authority-path-v4-metrology-1/metrology_verification::reproducibility_reviewer"
@@ -19693,9 +19714,9 @@
         "Bounded explicit mapping candidate or preserved failure",
         "Fresh exact-head Safety review target if published"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_MAPPING_ONLY_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_REVIEW. Draft PR39 head3e0ce139; explicit mapping4/4 candidate. Compile PASS; focused40/40x2; exact repo gate54/54. Initial incomplete-checkout 4 failures+11 errors preserved. Auth first/second/body0/4, raw/promotions0; Cycle95 rejected.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "db043996678a160ef79c22283afb5bc8c1825accfa24f1ecfab56e95ce354d6f",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "ad11ef07d6be881057644e154a2005123f4d8632",
@@ -19707,7 +19728,25 @@
         "authority_metrology_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f",
         "rights_evidence_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "draft_pr": 39,
+        "candidate_head": "3e0ce1393b3b181ed467a553ab20981e14bf3951",
+        "candidate_tree": "4041744337120522aa29748beb78b28ac849389c",
+        "payload_commit": "b3f13ee141926b29c78a96ef025cbe10b50e2b8a",
+        "manifest_blob": "bb8ad7998c437ead11914eff1e553c4e7040068b",
+        "payload_root_sha256": "db043996678a160ef79c22283afb5bc8c1825accfa24f1ecfab56e95ce354d6f",
+        "compile": "PASS",
+        "focused": "40/40 x2 PASS",
+        "repository_gate": "54/54 PASS",
+        "candidate_mapping": "4/4 mapping-only",
+        "institutional_mapping": "0/4 pending review",
+        "first_authentication": "0/4",
+        "second_authentication": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "preserved_failure": "incomplete checkout: 4 failures + 11 errors; setup failure",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0
       }
     },
     {
@@ -19718,10 +19757,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle111_source_mapping_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T22:12:59Z",
       "started_at": "2026-09-14T22:12:59Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T22:22:30Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-1/scientific_computing::computational_scientist"
       ],
@@ -19739,9 +19778,9 @@
         "Independent exact-head mapping Safety verdict",
         "Precise blockers without body/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT_UNBOUND_DOCUMENT_IDENTITY_AND_UNTYPED_INPUT_ERRORS. Candidate/PR36/C110 inputs 52/52 plus four roots exact; supplied40/40x2 and gate54/54 pass. Fresh17x2 each:4 unsafe accepts,10 untyped errors,0 false rejects,FD0. C111-SAF-001/002 HIGH; C111-SAF-003 MEDIUM. No mapping/body/auth/raw/promotion accepted; Metrology blocked.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "1cbaef1d70ed06576243818fa53ea6ca5122ce273d5bcef4362baf11f5511e83",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "e5da3d9f898c90ebaf631fcb51e87d8e68d07146",
@@ -19754,9 +19793,45 @@
         "target_root": "db043996678a160ef79c22283afb5bc8c1825accfa24f1ecfab56e95ce354d6f",
         "independent_from": "/root/cycle111_source_mapping",
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "authentication": "52/52 manifest payloads; four roots exact",
+        "supplied_replay": "40/40 x2 PASS",
+        "repository_gate": "54/54 PASS",
+        "fresh_review": "17 cases x2",
+        "unsafe_accepts": 4,
+        "untyped_errors": 10,
+        "false_rejects": 0,
+        "fd_delta": 0,
+        "findings": [
+          {
+            "id": "C111-SAF-001",
+            "severity": "HIGH",
+            "summary": "candidate_id/non_authority_notice drift or null accepted"
+          },
+          {
+            "id": "C111-SAF-002",
+            "severity": "HIGH",
+            "summary": "nine wrong-type stable identifiers raise raw TypeError"
+          },
+          {
+            "id": "C111-SAF-003",
+            "severity": "MEDIUM",
+            "summary": "5000-digit integer raises raw ValueError"
+          }
+        ],
+        "evidence_payload_commit": "70255bad5a967168dffbff0ccbf0c99939237836",
+        "evidence_head": "18f39c46c41f6e4fec9ccc8acd47cd9fc7730ddc",
+        "evidence_manifest_blob": "0a966a8dae5c0b44d1d74e6ada26622849c05161",
+        "evidence_payload_root_sha256": "1cbaef1d70ed06576243818fa53ea6ca5122ce273d5bcef4362baf11f5511e83",
+        "institutional_mapping": "0/4",
+        "first_authentication": "0/4",
+        "second_authentication": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "metrology": "BLOCKED",
+        "target_unchanged": true
       }
     }
   ],
-  "updated_at": "2026-09-14T22:12:59Z"
+  "updated_at": "2026-09-14T22:23:16Z"
 }
