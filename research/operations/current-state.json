@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 203,
-    "failed": 85,
+    "failed": 86,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T175548Z",
-  "manifest_revision": 267,
+  "manifest_revision": 268,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18804,10 +18804,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle107_authority_path_v4_impl",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T17:55:48Z",
       "started_at": "2026-09-14T17:55:48Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T18:08:49Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v3-safety-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -18827,9 +18827,9 @@
         "Exact 1382-case evidence and repository gate",
         "Preserved failure if acceptance fails"
       ],
-      "output": null,
-      "error": null,
-      "output_sha256": null,
+      "output": "BLOCKED_REPOSITORY_GATE_DEPENDENCY_ENVIRONMENT_NO_CANDIDATE. v4 locally closed C106-SAF-001..003 and exact matrix passed 691/691 x2 = 1382 with zero unsafe accepts/false rejects/untyped errors/FD growth/drift and byte-identical receipt c7571f7e.... Required repository gate attempt executed 39 tests then import ERROR because fastapi was missing; single diagnosed retry found the prior venv Python symlink unavailable and executed 0 tests (exit127). Retry limit reached. No candidate manifest, draft PR, Safety/Metrology or promotion.",
+      "error": "Required repository gate dependency environment unavailable: missing fastapi on attempt1; retry interpreter symlink unavailable on attempt2.",
+      "output_sha256": "5fa827a99743c54bad4add42722e652eac899022be6fa4d1aed395d3dce3d243",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "f89a2a4ea174765c3d5274bb2e7a4c75eeb9b721",
@@ -18847,9 +18847,45 @@
         ],
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "finished_at": "2026-09-14T18:08:49Z",
+        "feature_branch": "phase1/source-body-authority-path-v4-cycle107",
+        "source_commit": "c3c2b1c4de0f07e1227117d25e469bc39b03b638",
+        "selection_commit": "dab2a50ec731b0ca3d33a7c9cd08f648af3b1f0c",
+        "selection_blob": "7208757b7223695f6d037b97cd02023ab2149e7b",
+        "activation_commit": "8d395d00ec59a1473b295674758b583f97650acb",
+        "local_closures": [
+          "C106-SAF-001",
+          "C106-SAF-002",
+          "C106-SAF-003"
+        ],
+        "exact_executions": 1382,
+        "run_result": "691/691 x2; retained601 601/601; Safety81 81/81; new9 9/9",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "unexpected_drift": 0,
+        "receipt_sha256": "c7571f7edfb133d0c83197c2d6b666005809abf2da3dd7eb190719c7cf6145b2",
+        "receipts_byte_identical": true,
+        "stdout_bytes_per_run": 129245,
+        "stderr_bytes_per_run": 0,
+        "repository_gate_attempt1": "39 tests then import ERROR missing fastapi; exit1",
+        "repository_gate_retry": "prior venv Python symlink unavailable; 0 tests; exit127",
+        "retry_limit_reached": true,
+        "candidate_published": false,
+        "draft_pr_created": false,
+        "independent_safety_started": false,
+        "metrology": "BLOCKED",
+        "failure_evidence_head": "781a179ecd5be3f47f3d3dde06de6aa9b6d2d70b",
+        "failure_manifest_blob": "0e5863cb9f7d77cf86073510ce0d5e4edce398c3",
+        "failure_result_blob": "7475cb16a1e8dda468a99e895cf9743b00028988",
+        "failure_manifest_sha256": "5fa827a99743c54bad4add42722e652eac899022be6fa4d1aed395d3dce3d243",
+        "failure_identity_root_sha256": "4240153626b1db72cad908740630e316a72db30b9b67cb91e13c659dd86e7050",
+        "failure_payloads_verified": "20/20 artifact identities plus index = 21/21 exact",
+        "next_remediation": "materialize one supported immutable dependency environment, verify imports, then run repository gate once on exact activation checkout"
       }
     }
   ],
-  "updated_at": "2026-09-14T17:55:48Z"
+  "updated_at": "2026-09-14T18:12:00Z"
 }
