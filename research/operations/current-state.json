@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 193,
+    "completed": 194,
     "failed": 80,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T110446Z",
-  "manifest_revision": 242,
+  "manifest_revision": 243,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17799,10 +17799,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle100_authority_join_v5",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T11:04:46Z",
       "started_at": "2026-09-14T11:05:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T11:21:23Z",
       "dependencies": [
         "phase1-brahma-water-source-body-authority-join-4-review-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -17821,7 +17821,7 @@
         "Exact source/run/artifact identities",
         "Immutable head ready for independent Safety"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY. Candidate 206/206 x2; retained v4 192/192 x2; new regressions/controls 14/14 x2; retained Cycle99 matrices 92/92 x2 and 67/67 x2; all paired receipts byte-identical; unsafe accepts/false rejects/untyped errors/FD delta 0/0/0/0. Lead replay reproduced exact receipts. GitHub readback verified 53/53 payloads plus manifest. Draft PR #32 opened; no merge.",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -17836,10 +17836,65 @@
         "cycle99_note_blob": "86f7e7d41f5c979932e8ce50e9018c62340743c4",
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0,
+        "gate_promotions": 0,
+        "candidate_head": "a9c38489f1556254e41b1bfc2e1ee608e6b5fa93",
+        "payload_commit": "070f8757a30ef0953aae173a35c914ab74611429",
+        "manifest_blob": "d2306492ad7f7316db2cbeca9eff5a0f27baa528",
+        "manifest_sha256": "cc461bfb2febeb00e56d37348c4ceca31063b563de122169612b4a56da82b183",
+        "payload_root_sha256": "7d813eeff4187d59a55ae58e601cfdb5e1fd651bc8010b75305963b39f793cb6",
+        "payloads_verified": "53/53 plus manifest",
+        "draft_pr": 32,
+        "lead_replay": "206/206 x2; prior92 92/92 x2; fresh67 67/67 x2; byte-identical",
+        "preserved_failures": "/usr/bin/time exit 127 attempts, initial compile typo, preliminary 51/52 moving-output manifest"
+      },
+      "output_sha256": "2033619e7af2ffbcc789e42b94c6e18fca6954a92ba74f17a4b63cba16027263"
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-authority-join-5-review-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T112123Z-source-body-authority-join-v5-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle100_authority_join_v5_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T11:21:23Z",
+      "started_at": "2026-09-14T11:21:40Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-authority-join-5-remediation-1/scientific_computing::computational_scientist"
+      ],
+      "question": "Does fixed published v5 head a9c38489f1556254e41b1bfc2e1ee608e6b5fa93 fail closed under exact authentication, supplied replay and fresh independent challenge?",
+      "ownership": "Read-only fixed-head review and exclusive local cycle100_authority_join_v5_safety artifacts. No candidate, PR, operations, raw-body, deployment, permission, billing, message or physical writes. Lead assistant owns publication.",
+      "acceptance_criteria": [
+        "Authenticate exact commit/tree/parent, manifest blob and all 53 payload identities plus canonical root",
+        "Replay published 206-case candidate twice and require exact deterministic receipts",
+        "Independently replay Cycle99 92- and 67-case matrices and add fresh attacks plus valid controls",
+        "Challenge control-character paths, replacement refs, symlinked Git-directory ancestry, deep JSON and heterogeneous keys plus adjacent surfaces",
+        "Record any unsafe accept, false reject, untyped exception, receipt drift, descriptor growth or authentication mismatch as blocker",
+        "Keep source bodies 0/4, raw publication and promotions 0, Phase1 IN_PROGRESS; block Metrology unless exact-head Safety passes"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety verdict",
+        "Reproducible fresh attack/control evidence",
+        "Actionable blockers or bounded pass enabling Metrology"
+      ],
+      "output": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "target_commit": "a9c38489f1556254e41b1bfc2e1ee608e6b5fa93",
+        "target_payload_commit": "070f8757a30ef0953aae173a35c914ab74611429",
+        "target_manifest_blob": "d2306492ad7f7316db2cbeca9eff5a0f27baa528",
+        "target_manifest_sha256": "cc461bfb2febeb00e56d37348c4ceca31063b563de122169612b4a56da82b183",
+        "target_payload_root_sha256": "7d813eeff4187d59a55ae58e601cfdb5e1fd651bc8010b75305963b39f793cb6",
+        "draft_pr": 32,
+        "source_bodies_authenticated": "0/4",
+        "raw_bodies_published": 0,
         "gate_promotions": 0
       },
       "output_sha256": null
     }
   ],
-  "updated_at": "2026-09-14T11:05:30Z"
+  "updated_at": "2026-09-14T11:21:40Z"
 }
