@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 
 from src.council.improvement_ledger import EMPTY_LEDGER_HEAD, record_cycle
 from src.council.institutional_ledger import (
@@ -122,14 +123,16 @@ class InstitutionalLedgerTests(unittest.TestCase):
             subprocess.run(["git", "remote", "set-url", "origin", str(self.remote)], cwd=clone, check=True)
         authorities = [load_ledger_authority(clone, revision=self.revision, manifest_path="authority.json")
                        for clone in (left, right)]
-        outcomes = []
-        for index, authority in enumerate(authorities):
+        def contend(item):
+            index, authority = item
             try:
                 consume_authority(authority, run_id=f"contender-{index}",
                                   source_revision="b" * 40, validation_digest="a" * 64)
-                outcomes.append("accepted")
+                return "accepted"
             except LeaseConflictError:
-                outcomes.append("rejected")
+                return "rejected"
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes = list(pool.map(contend, enumerate(authorities)))
         self.assertEqual(sorted(outcomes), ["accepted", "rejected"])
 
 
