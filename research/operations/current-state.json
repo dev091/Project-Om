@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 181,
-    "failed": 69,
+    "failed": 73,
     "queued": 14
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T020002Z",
-  "manifest_revision": 210,
+  "manifest_revision": 211,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16440,7 +16440,7 @@
       "agent_id": "scientific_computing::computational_scientist",
       "team_id": "scientific_computing",
       "role": "computational_scientist",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260914T020301Z-rpv009-v14-integrity-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle92_integrity_recovery",
@@ -16464,9 +16464,9 @@
       ],
       "queued_at": "2026-09-14T01:33:18Z",
       "started_at": "2026-09-14T02:03:01Z",
-      "finished_at": null,
-      "output": null,
-      "error": null,
+      "finished_at": "2026-09-14T02:14:35Z",
+      "output": "FAIL_CLOSED_MISSING_REQUIRED_GIT_OBJECTS: exact v14 tree corroborates 14/16 manifest payload identities. Both declared archive Git blob objects return 404; proposed direct-reference tree is structural 16/16 plus manifest 1/1 but executable=false. Verifier 2/2 byte-identical; local payload manifest 11/11 and published package 12/12 exact readback.",
+      "error": "Two manifest-declared archive Git objects do not exist, so binary-safe direct-reference republication cannot be executed. No candidate or Safety authorization created.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260914T020002Z",
@@ -16481,9 +16481,96 @@
         "cycle92_start_commit": "eca4816c6aacc7c8f31a1024a3cc20338e15f950",
         "cycle91_final_commit": "1326fc0a1d7bc45d7bf542a65388de94875f2242",
         "cycle91_state_blob": "31dd1c3861f8275ad13fd358d9ed741218428b12",
-        "started_at": "2026-09-14T02:03:01Z"
+        "started_at": "2026-09-14T02:03:01Z",
+        "specialist_runtime_id": "/root/cycle92_integrity_recovery",
+        "specialist_decision": "FAIL_CLOSED_MISSING_REQUIRED_GIT_OBJECTS",
+        "old_tree_identity_matches": "14/16",
+        "proposed_structural_matches": "16/16",
+        "manifest_binding": "1/1",
+        "git_objects_confirmed": "14/16",
+        "missing_git_blobs": [
+          {
+            "path": "source-v13.tar.gz",
+            "blob": "c799acb92c3a1ae171e1bff5c75e9f1391fedc96",
+            "bytes": 188903,
+            "github_api": "404"
+          },
+          {
+            "path": "source-safety.tar.gz",
+            "blob": "68fc2d7c9ac64316b0f54ee10d95abee3f47d942",
+            "bytes": 209929,
+            "github_api": "404"
+          }
+        ],
+        "verifier": "2/2 byte-identical",
+        "artifact_publication_commit": "38b6db28fc53a4ee8183846fdccfa291a0a61b4e",
+        "artifact_prefix": "research/operations/cycles/20260914T020002Z-cycle92-artifacts/v14_integrity_recovery_failed",
+        "artifact_manifest_blob": "83cc9d241b91b52cef96bdea292af8afc218d426",
+        "artifact_manifest_sha256": "ae3e42dc5a075edd0a114b9be11a03f28381f8b8280745d9a23cc7aca328254e",
+        "payload_root_sha256": "d6d8fbc7103254d8e70344dbea9a8d058293b7d85a6cc1043c500570c76bb019",
+        "published_files": "12/12 exact readback",
+        "receipt_1_commit": "d9acb5eb65c3e0f8f51525c0290d558cfbed2e97",
+        "receipt_1_blob": "dcc0c73861189500199446885c149350b3c21025",
+        "receipt_2_commit": "e5002a3510a53107b1c8d98e5b6ef1b4de2dd04c",
+        "receipt_2_blob": "5c564d26324ab7167d3406b1b8ccc9bc4a2ee6f1",
+        "candidate_created": false,
+        "publication_permitted": false,
+        "safety_started": false,
+        "metrology_started": false,
+        "gate_changes": 0
+      },
+      "output_sha256": "8cf5da6251bb3dcf917ebff04faee3c3e0503d398cc0d5c6d7888688e9e21d85"
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-2/scientific_computing::computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "status": "queued",
+      "run_id": null,
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": null,
+      "question": "Can an archive-free immutable reference envelope bind every required existing UTF-8 evidence artifact by frozen commit/path/mode/blob/bytes/SHA256 while explicitly excluding the two nonexistent archives and preserving 0/4 source bodies?",
+      "ownership": "New disjoint local archive-free recovery artifacts only; no GitHub writes by specialist, no source acquisition, deployment, external calls, credentials/permissions, messages, experiments or physical actions.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-1/scientific_computing::computational_scientist"
+      ],
+      "acceptance_criteria": [
+        "Authenticate the exact Cycle91 failure manifest and Cycle92 missing-object evidence",
+        "Reference only files proven to exist at frozen commits with exact path/mode/blob/bytes/SHA256",
+        "Use a closed typed inventory and explicit exclusions for both nonexistent archives",
+        "Preserve Cycle90/Cycle91 failures and source bodies 0/4 UNAVAILABLE_UNVERIFIED",
+        "Add deterministic verifier attacks for missing object, substitution, path alias, duplicate, unbound extra and archive reintroduction",
+        "Create only a bounded reviewable candidate pending independent exact-head Safety; no gate change"
+      ],
+      "desired_outcomes": [
+        "UTF-8-only immutable source-reference envelope",
+        "All referenced Git objects exactly authenticated",
+        "Deterministic fail-closed verifier and inspectable tests"
+      ],
+      "queued_at": "2026-09-14T02:14:35Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T020002Z",
+        "predecessor_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-1/scientific_computing::computational_scientist",
+        "predecessor_publication_commit": "38b6db28fc53a4ee8183846fdccfa291a0a61b4e",
+        "predecessor_manifest_blob": "83cc9d241b91b52cef96bdea292af8afc218d426",
+        "source_v14_commit": "d51691a536ea07a3949925ed4242dbb219d2ef0c",
+        "source_v14_manifest_blob": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+        "source_auth_failure_commit": "3ab2bcf5f88a346801112547cf4b2ab1c4bb45ac",
+        "source_auth_failure_manifest_blob": "5b5e6c91472a504f588c662383b823941ba7056c",
+        "required_exclusions": [
+          "source-v13.tar.gz",
+          "source-safety.tar.gz"
+        ],
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T02:03:01Z"
+  "updated_at": "2026-09-14T02:14:35Z"
 }
