@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 182,
+    "completed": 183,
     "failed": 74,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T024049Z",
-  "manifest_revision": 215,
+  "manifest_revision": 216,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16710,8 +16710,8 @@
       "agent_id": "scientific_computing::computational_scientist",
       "team_id": "scientific_computing",
       "role": "computational_scientist",
-      "status": "running",
-      "run_id": "20260914T024500Z-rpv009-archive-free-remediation-1",
+      "status": "completed",
+      "run_id": "20260914T024054Z-rpv009-v14-archive-free-remediation",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle93_archive_free_remediation",
       "question": "Build a separately versioned archive-free reference-envelope verifier that closes C92-SAF-001..005 without weakening 56-object authentication or supplied cases.",
@@ -16736,9 +16736,9 @@
       ],
       "queued_at": "2026-09-14T02:43:12Z",
       "started_at": "2026-09-14T02:45:00Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-14T02:53:52Z",
+      "output": "PASS_BOUNDED_REMEDIATION_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY: C92-SAF-001..005 mapped and locally remediated 5/5. Candidate 10/10, Safety package 12/12 and repository objects 56/56 authenticated. 72/72 x2 byte-identical: retained 18/18, Cycle92 regressions 36/36, fresh 18/18; attacks 62/62 rejected, controls 10/10 accepted; unsafe accepts/false rejects/untyped exceptions/FD delta 0/0/0/0; 1,024 descriptor stress calls/run.",
+      "output_sha256": "b406502b30297ef2a2f631aed0e17bfb29d7910116153ccad8deda160800e05e",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -16757,9 +16757,108 @@
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "started_at": "2026-09-14T02:45:00Z",
         "cycle93_start_commit": "30a06c8a7c2fbb3498ff9b96f3a57ecc95676d68",
-        "start_state_blob": "f37d278b80668498a26a650c463f3b2870753e64"
+        "start_state_blob": "f37d278b80668498a26a650c463f3b2870753e64",
+        "specialist_runtime_id": "20260914T024054Z-rpv009-v14-archive-free-remediation",
+        "specialist_execution_reference": "/root/cycle93_archive_free_remediation",
+        "specialist_started_at": "2026-09-14T02:40:54Z",
+        "specialist_finished_at": "2026-09-14T02:53:52Z",
+        "decision": "PASS_BOUNDED_REMEDIATION_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+        "source_authentication": {
+          "candidate_package": "10/10",
+          "safety_package": "12/12",
+          "repository_objects": "56/56",
+          "archives": 0,
+          "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED"
+        },
+        "blockers_mapped": "5/5",
+        "blockers_locally_remediated": "5/5",
+        "tests": {
+          "cases_each": "72/72",
+          "retained_each": "18/18",
+          "cycle92_regressions_each": "36/36",
+          "fresh_each": "18/18",
+          "attacks_each": "62/62 rejected",
+          "controls_each": "10/10 accepted",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "untyped_exceptions": 0,
+          "descriptor_delta_each": 0,
+          "descriptor_stress_calls_each": 1024,
+          "runs": 2,
+          "run_sha256_each": "71a7f3ea3de20ed7c1d2b581652f3711107e5965d4383fb8f7959f92f68709ea"
+        },
+        "publication_commit": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+        "exact_review_head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "artifact_prefix": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation",
+        "artifact_manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+        "artifact_manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+        "payload_root_sha256": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+        "published_files": "13/13 exact readback",
+        "receipt_1_commit": "68ad1ad6adf85ee4708b9c30dd1c7b460514c295",
+        "receipt_1_blob": "3f56b3b6be79c72b14d5b9da1c2d78db0910dc9f",
+        "receipt_2_commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "receipt_2_blob": "05a1a7fd69dca6d577e06e57fe3010e047414b1b",
+        "candidate_created": true,
+        "safety_started": false,
+        "metrology_started": false,
+        "gate_changes": 0
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-1/safety_ethics_governance::skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "status": "running",
+      "run_id": "20260914T025800Z-rpv009-archive-free-remediation-safety",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle93_archive_free_safety",
+      "question": "Does exact published Cycle93 remediation close C92-SAF-001..005 against fresh repository-authority, schema, lifecycle, path and malformed-input attacks while preserving valid controls?",
+      "ownership": "Read-only exact remediation head and frozen sources; disjoint local Safety artifacts only; no candidate/GitHub/deployment/external/source-acquisition/credential/permission/message/experiment/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-1/scientific_computing::computational_scientist"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact review head 1d1c978ecece12b510c8cb4234f266edb3555d87, all 15 package files including receipts, and 56/56 repository objects",
+        "Replay 72-case candidate suite twice byte-identically",
+        "Independently challenge all five blockers with fresh cases and distinct controls",
+        "Derive repository authority independently; reject caller-authenticated flags and fabricated observed rows",
+        "Reject duplicates, extras, semantic/order collapse, source/archive reopening, lifecycle/gate relabels and malformed nested types",
+        "PASS_BOUNDED requires zero unsafe accepts, false rejects, untyped exceptions and descriptor leaks",
+        "Preserve source bodies 0/4 and gates; Metrology only after valid exact-head Safety pass"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Fresh blocker evidence",
+        "Hashed local review package"
+      ],
+      "queued_at": "2026-09-14T02:57:45Z",
+      "started_at": "2026-09-14T02:58:00Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T024049Z",
+        "candidate_publication_commit": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+        "candidate_exact_review_head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "candidate_manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+        "candidate_manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+        "candidate_payload_root": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+        "target_files": "15/15 including receipts",
+        "repository_objects": "56/56",
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "blockers": [
+          "C92-SAF-001",
+          "C92-SAF-002",
+          "C92-SAF-003",
+          "C92-SAF-004",
+          "C92-SAF-005"
+        ],
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T02:45:00Z"
+  "updated_at": "2026-09-14T02:58:00Z"
 }
