@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 209,
+    "completed": 212,
     "failed": 87,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T205628Z",
-  "manifest_revision": 277,
+  "manifest_revision": 278,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19428,10 +19428,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle110_workbench_v2",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T20:56:28Z",
       "started_at": "2026-09-14T20:56:28Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T21:18:18Z",
       "dependencies": [
         "phase1-workbench-remediation-repro-1/ai_for_science::reproducibility_reviewer"
       ],
@@ -19449,9 +19449,9 @@
         "Bounded tested recovery candidate or exact preserved failure",
         "Fresh independent exact-head review target if published"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW. Draft PR38 evidence head fbb2e411; frozen code 236a757. Compile PASS, targeted8/8, full147/147; concurrent clean-checkout CAS 1 accept/1 reject; mutated worker/import rejected pre-spawn with marker/output0. One reconstruction-only missing-object failure preserved then exact-object recovery. No production authority or promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "b7e3f42a1c007d646df4042cd94cf42360042a82",
@@ -19466,7 +19466,21 @@
           "C109-REP-002"
         ],
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_head": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
+        "candidate_tree": "d44e1a57ee636a13e3743e604af60e1a96c0f350",
+        "draft_pr": 38,
+        "evidence_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+        "evidence_manifest_blob": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+        "evidence_payload_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "evidence_payloads_verified": "5/5 plus manifest exact",
+        "targeted_tests": "8/8 PASS",
+        "full_gate": "147/147 PASS",
+        "cas": "1 accept / 1 typed reject",
+        "mutated_execution_sources": "worker and imported module rejected before spawn; marker/output 0",
+        "preserved_failure": "initial exact-head reconstructed object DB lacked two remote blobs; exact SHA-matched object recovery then unchanged gate passed",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0
       }
     },
     {
@@ -19477,10 +19491,10 @@
       "role": "literature_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle110_source_body_rights",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T20:56:28Z",
       "started_at": "2026-09-14T20:56:28Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T21:10:59Z",
       "dependencies": [
         "phase1-authority-path-v4-metrology-1/metrology_verification::reproducibility_reviewer"
       ],
@@ -19498,9 +19512,9 @@
         "Per-source disposition and rights/authentication readiness evidence",
         "Exact blockers and next falsification step"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_RIGHTS_READINESS_FAIL_CLOSED_NO_AUTHENTICATED_BODY. Official NIST rights/readiness resolved SRC-WAT-007 rights subblocker with citation/courtesy; SRD69 SRC-WAT-001/002/003 withheld pending explicit permission. Compile PASS; 17/17 x3=51/51; retained4/4 fail-closed. Mapping/first/second/full/body all0/4; raw publication/promotions0.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "9165b0299d80ad6fc2e4a2de37955428a1eaa5ec479079621c5effad4cff580d",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "b7e3f42a1c007d646df4042cd94cf42360042a82",
@@ -19511,7 +19525,26 @@
         "authority_safety_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
         "authority_metrology_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f",
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "evidence_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
+        "evidence_payload_commit": "fa8ac0edea98974c9641e4aef21dae600e239308",
+        "evidence_manifest_blob": "8dfa2338bed73d9850f4bfd386d67706bfe2de12",
+        "evidence_payload_root_sha256": "9165b0299d80ad6fc2e4a2de37955428a1eaa5ec479079621c5effad4cff580d",
+        "evidence_payloads_verified": "8/8 plus manifest; remote blob/byte readback 18/18",
+        "official_content_checks": "12/12 reachable",
+        "tests": "17/17 x3 = 51/51; retained fixtures 4/4 fail-closed",
+        "rights_disposition": {
+          "SRC-WAT-001": "WITHHOLD_PENDING_EXPLICIT_PERMISSION",
+          "SRC-WAT-002": "WITHHOLD_PENDING_EXPLICIT_PERMISSION",
+          "SRC-WAT-003": "WITHHOLD_PENDING_EXPLICIT_PERMISSION",
+          "SRC-WAT-007": "RIGHTS_SUPPORTED_CITATION_AND_NIST_COURTESY_REQUIRED"
+        },
+        "mappings": "0/4",
+        "first_publisher_authentication": "0/4",
+        "independent_second_authentication": "0/4",
+        "complete_bindings": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0
       }
     },
     {
@@ -19522,10 +19555,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle110_workbench_v2_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T21:16:41Z",
       "started_at": "2026-09-14T21:16:41Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T21:28:35Z",
       "dependencies": [
         "phase1-workbench-global-cas-source-binding-remediation-1/ai_for_science::computational_scientist"
       ],
@@ -19543,9 +19576,9 @@
         "Independent exact-head Safety verdict",
         "Preserved reproducible findings or pass evidence"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_SUPPLIED_CONFORMANCE_WITH_TEST_COVERAGE_GAPS. Initial assignment platform-filtered before execution; one permitted narrower recovery completed. 95/95 reconstructed blobs, 12/12 relevant identities, execution rows8/8 Git/SHA/size. Targeted8/8 x2, compile PASS, full147/147. CAS1/1 typed; mutations pre-spawn; validation reuse rejected; unsafe/false/untyped/FD0/0/0/0. Two direct targeted-suite coverage gaps retained; no promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "146ae2301ff39fdfac9f9a901ea9b2e3b5f9dedbed1454f47dc302298791fc94",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "749ac72880ae1818ba222e4b26d8e90960bde0fe",
@@ -19556,9 +19589,32 @@
         "rejection_evidence_head": "26beec4f7fd5ae714ebf67e8be24fd02a6336147",
         "independent_from": "/root/cycle110_workbench_v2",
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "attempts": 2,
+        "initial_attempt": "platform_filtered_before_execution",
+        "recovery_attempt": "completed_bounded_conformance",
+        "tests_initial": 0,
+        "target_tree": "d44e1a57ee636a13e3743e604af60e1a96c0f350",
+        "implementer_evidence_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+        "authentication": "95/95 reconstructed Git blobs; relevant identities12/12; execution rows Git/SHA256/size8/8 each",
+        "targeted_tests": "8/8 PASS x2",
+        "full_gate": "147/147 PASS",
+        "cas": "1 success / 1 typed LeaseConflictError",
+        "mutations": "worker/import ValueError before subprocess; marker/output absent",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_growth": 0,
+        "coverage_gaps": [
+          "no direct application callback-marker assertion for validation-reuse precheck in 8-test targeted suite",
+          "no direct isolated_validation.py overflow/timeout cases in 8-test targeted suite"
+        ],
+        "evidence_head": "272d97d3583395ccc4968bc122b3876827875ad2",
+        "evidence_manifest_blob": "e7934353576ea1b79464a0fb8646964190f2388c",
+        "evidence_payload_root_sha256": "146ae2301ff39fdfac9f9a901ea9b2e3b5f9dedbed1454f47dc302298791fc94",
+        "evidence_payloads_verified": "5 payloads plus manifest = 6/6 exact"
       }
     }
   ],
-  "updated_at": "2026-09-14T21:16:41Z"
+  "updated_at": "2026-09-14T21:31:00Z"
 }
