@@ -1,0 +1,682 @@
+{
+  "candidate_id": "C101-AUTHORITY-JOIN-V6",
+  "findings": [],
+  "fresh_review": {
+    "false_rejects": 0,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "matched": 92,
+    "results": [
+      {
+        "case_id": "SAFE-DOC-CTRL-001",
+        "diagnostic": null,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS"
+      },
+      {
+        "case_id": "SAFE-DOC-CTRL-002",
+        "diagnostic": null,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS"
+      },
+      {
+        "case_id": "SAFE-SCALAR-001-INDEX-HEAD-BOOL",
+        "diagnostic": "authority index.source_operations_head must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-002-INDEX-STATE-INT",
+        "diagnostic": "authority index.runtime_authority_state must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-003-INDEX-CONCLUSION-NULL",
+        "diagnostic": "authority index.conclusion must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-004-INDEX-DB-PATH-LIST",
+        "diagnostic": "authority index.repository_object_database must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-005-RECORD-BYTES-BOOL",
+        "diagnostic": "repository object[0].bytes must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-006-RECORD-BYTES-FLOAT",
+        "diagnostic": "repository object[0].bytes must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-007-RECORD-MODE-INT",
+        "diagnostic": "repository object[0].mode must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-008-RECORD-BLOB-BYTES",
+        "diagnostic": "repository object[0].git_blob must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-009-AUTH-GATE-RAW-BOOL",
+        "diagnostic": "authority gate.raw_bodies_published must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-010-AUTH-GATE-PROMO-BOOL",
+        "diagnostic": "authority gate.gate_promotions must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-011-AUTH-GATE-RAW-FLOAT",
+        "diagnostic": "authority gate.raw_bodies_published must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-012-BODY-PRESENT-INT",
+        "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-013-BODY-PRESENT-STRING",
+        "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-014-MAPPING-SOURCE-BOOL",
+        "diagnostic": "mapping SB-001.source_id must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-015-MAPPING-AUTH-INT",
+        "diagnostic": "mapping SB-001.authority_record_id must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-016-RIGHTS-GATE-RAW-BOOL",
+        "diagnostic": "rights gate.raw_bodies_published must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-017-RIGHTS-GATE-RAW-FLOAT",
+        "diagnostic": "rights gate.raw_bodies_published must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-018-RIGHTS-LEGAL-INT",
+        "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-019-RIGHTS-LEGAL-STRING",
+        "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-SCALAR-020-RIGHTS-EVIDENCE-IDS-STRING",
+        "diagnostic": "rights SRC-WAT-001.evidence_ids must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-001-BUNDLE-LIST",
+        "diagnostic": "authority index must be exact dict",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-002-BUNDLE-NULL",
+        "diagnostic": "authority must be exact dict",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-003-BUNDLE-STRING",
+        "diagnostic": "rights must be exact dict",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-004-INDEX-RECORDS-DICT",
+        "diagnostic": "repository objects must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-005-INDEX-SHARED-DICT",
+        "diagnostic": "authority index.approved_shared_key_records must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-006-INDEX-PUBLISHER-NULL",
+        "diagnostic": "authority index.publisher_authenticated_second_paths must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-007-AUTH-SOURCES-DICT",
+        "diagnostic": "canonical sources must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-008-AUTH-BODIES-STRING",
+        "diagnostic": "body slots must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-009-AUTH-MAPPINGS-NULL",
+        "diagnostic": "actual mappings must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-010-AUTH-GATE-LIST",
+        "diagnostic": "authority gate must be exact dict",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-011-RIGHTS-EVIDENCE-DICT",
+        "diagnostic": "official evidence must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-012-RIGHTS-SOURCES-STRING",
+        "diagnostic": "source rights must be exact list",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-013-RIGHTS-GATE-NULL",
+        "diagnostic": "rights gate must be exact dict",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-014-AUTH-UNKNOWN-FIELD",
+        "diagnostic": "authority schema mismatch missing=[] unknown=['hidden_promotion']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-015-RIGHTS-UNKNOWN-FIELD",
+        "diagnostic": "rights schema mismatch missing=[] unknown=['publisher_proof']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-016-INDEX-UNKNOWN-FIELD",
+        "diagnostic": "authority index schema mismatch missing=[] unknown=['caller_authorized']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-017-SOURCE-UNKNOWN-FIELD",
+        "diagnostic": "source SRC-WAT-001 schema mismatch missing=[] unknown=['authenticated']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-018-BODY-UNKNOWN-FIELD",
+        "diagnostic": "body SB-001 schema mismatch missing=[] unknown=['raw_path']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-019-MAPPING-UNKNOWN-FIELD",
+        "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['confidence']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-CONTAINER-020-EVIDENCE-UNKNOWN-FIELD",
+        "diagnostic": "evidence NIST-EV-C96-001 schema mismatch missing=[] unknown=['permission']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-001-SHARED-KEY",
+        "diagnostic": "approved_shared_key_records must remain empty",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-002-SECOND-PATH",
+        "diagnostic": "publisher_authenticated_second_paths must remain empty",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-003-RIGHTS-PERMISSION",
+        "diagnostic": "rights_permissions must remain empty",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-004-AUTH-MAPPING",
+        "diagnostic": "mapping authority unavailable SB-001",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-005-BODY-PRESENT",
+        "diagnostic": "body promotion/drift SB-001",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-006-AUTHENTICATED-COUNT",
+        "diagnostic": "authority gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-007-RAW-PUBLISHED",
+        "diagnostic": "authority gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-008-GATE-PROMOTED",
+        "diagnostic": "authority gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-009-PHASE-COMPLETE",
+        "diagnostic": "authority gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-010-PUBLISHER-VERIFIED",
+        "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-011-MAPPING-AUTHORITY",
+        "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-012-REPUBLISHABLE",
+        "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-013-PUBLISHABLE-COUNT",
+        "diagnostic": "rights gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-014-RIGHTS-RAW-PUBLISHED",
+        "diagnostic": "rights gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-015-LEGAL-ADVICE",
+        "diagnostic": "rights gate promotion",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-016-ROSSINI-EMPLOYEE",
+        "diagnostic": "Rossini authority not established",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PROMOTION-017-POLICY-APPLICABLE",
+        "diagnostic": "Rossini authority not established",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PARSER-001-DUPLICATE-TOPLEVEL",
+        "diagnostic": "duplicate JSON member rejected: owner",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PARSER-002-DUPLICATE-NESTED-GATE",
+        "diagnostic": "duplicate JSON member rejected: raw_bodies_published",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PARSER-003-BOM",
+        "diagnostic": "cannot load input.json: JSONDecodeError",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-PARSER-004-INVALID-UTF8",
+        "diagnostic": "cannot load input.json: UnicodeDecodeError",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-CTRL-001-EXACT-OBJECT",
+        "diagnostic": null,
+        "expected": "PASS",
+        "matched": true,
+        "observed": "PASS"
+      },
+      {
+        "case_id": "SAFE-GIT-001-COMMIT-BOOL",
+        "diagnostic": "Git record specification.commit must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-002-COMMIT-SHORT",
+        "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-003-COMMIT-NONHEX",
+        "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-004-PATH-ABSOLUTE",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-005-PATH-DOT",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-006-PATH-PARENT",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-007-PATH-BACKSLASH",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-008-PATH-NUL",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-009-MODE-EXEC",
+        "diagnostic": "Git record specification requires regular blob mode",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-010-MODE-BOOL",
+        "diagnostic": "Git record specification.mode must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-011-TYPE-TREE",
+        "diagnostic": "Git record specification requires regular blob mode",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-012-TYPE-NULL",
+        "diagnostic": "Git record specification.object_type must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-013-BLOB-WRONG",
+        "diagnostic": "Git tree path/mode/type/blob identity mismatch",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-014-BLOB-NONHEX",
+        "diagnostic": "Git record specification.git_blob must be exactly 40 lowercase hexadecimal characters",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-015-BYTES-PLUS",
+        "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-016-BYTES-BOOL",
+        "diagnostic": "Git record specification.bytes must be exact int",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-017-SHA-WRONG",
+        "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-018-SHA-NONHEX",
+        "diagnostic": "Git record specification.sha256 must be exactly 64 lowercase hexadecimal characters",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-019-NAMESPACE-BOOL",
+        "diagnostic": "Git record specification.namespace must be exact str",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-020-UNKNOWN-FIELD",
+        "diagnostic": "Git record specification schema mismatch missing=[] unknown=['caller_authenticated']",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-021-MUTABLE-40CHAR-REF",
+        "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-GIT-022-WINDOWS-DRIVE-FORWARD-SLASH",
+        "diagnostic": "Git record specification.path must be canonical repository-relative",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-001-SYMLINK",
+        "diagnostic": "local authority symlink rejected before content use",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-002-HARDLINK",
+        "diagnostic": "local authority multi-link object rejected before content use",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-003-FIFO",
+        "diagnostic": "local authority non-regular object rejected before content use",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-004-DEVICE",
+        "diagnostic": "local authority non-regular object rejected before content use",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-005-REGULAR",
+        "diagnostic": "ordinary local-file bytes are never repository authority",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      },
+      {
+        "case_id": "SAFE-FS-006-ABSENT",
+        "diagnostic": "AUTHORITY_UNAVAILABLE: local candidate absent",
+        "expected": "REJECT",
+        "matched": true,
+        "observed": "REJECT"
+      }
+    ],
+    "total": 92,
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "limitations": [
+    "Synthetic Git repositories test mechanics only and do not establish repository or publisher authority.",
+    "This replay cannot accept the candidate or replace fresh exact-head independent Safety.",
+    "Unix-domain socket creation denied by host policy; socket-kind case not executed."
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "prior_rejections_changed": 0,
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "schema_version": "project-om.retained-cycle99-prior92-replay.v1",
+  "source_matrix": {
+    "safety_head": "710574101b8d285452fa31ebdcdf68d918468868",
+    "safety_manifest_blob": "cff6b29e88764d36329c3cd4d561232f9e2be106",
+    "scope": "Exact 92-case Cycle99 prior matrix replayed locally; this is developer remediation evidence, not a new independent Safety review.",
+    "source_candidate_head": "ab837f794b380e090f28eeddecc145ca8849fe13"
+  },
+  "verdict": "PASS_RETAINED_MATRIX_LOCAL_ONLY"
+}
