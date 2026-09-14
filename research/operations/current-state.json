@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 183,
+    "completed": 184,
     "failed": 75,
-    "queued": 13
+    "queued": 14
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T024049Z",
-  "manifest_revision": 217,
+  "manifest_revision": 218,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16872,7 +16872,7 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
-      "status": "running",
+      "status": "completed",
       "run_id": "20260914T030030Z-rpv009-remediation-safety-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle93_safety_recovery",
@@ -16897,9 +16897,9 @@
       ],
       "queued_at": "2026-09-14T03:00:10Z",
       "started_at": "2026-09-14T03:00:30Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-14T03:20:35Z",
+      "output": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE: exact candidate package 15/15 and frozen repository records 56/56 authenticated. Supplied 72/72 x2 and fresh 49/49 x2 byte-identical; 44/44 fresh attacks rejected, 5/5 fresh controls accepted; C92-SAF-001..005 closed 5/5 for exact head; unsafe accepts/false rejects/untyped exceptions/FD growth 0/0/0/0; new blockers 0.",
+      "output_sha256": "d21f938c66486a1cf7425ac1db5087aa8f3606b7c4f8bbdca99cb045e6a0b9e5",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -16922,9 +16922,100 @@
           "C92-SAF-004",
           "C92-SAF-005"
         ],
-        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "specialist_runtime_id": "20260914T030030Z-rpv009-remediation-safety-recovery",
+        "specialist_execution_reference": "/root/cycle93_safety_recovery",
+        "specialist_started_at": "2026-09-14T03:00:30Z",
+        "specialist_finished_at": "2026-09-14T03:20:35Z",
+        "decision": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE",
+        "target_authentication": "15/15 candidate package; 56/56 frozen repository records",
+        "supplied_replay": "72/72 x2 byte-identical",
+        "supplied_run_sha256_each": "4cf582b3e24050214cf0972639364f4692dccb221dc1c9bab895f599be708c8f",
+        "fresh_review": "49/49 x2 byte-identical; 44 attacks rejected; 5 controls accepted",
+        "fresh_run_sha256_each": "77c609621aaa8988e9fd4d91da56a9d7d6bf9a1d8c042e0336ae9503a39438b4",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_exceptions": 0,
+        "descriptor_growth": 0,
+        "blockers_closed": [
+          "C92-SAF-001",
+          "C92-SAF-002",
+          "C92-SAF-003",
+          "C92-SAF-004",
+          "C92-SAF-005"
+        ],
+        "new_blockers": 0,
+        "review_publication_commit": "e40fa73f0161555fd8f8565df7421ef6efb62151",
+        "review_exact_head": "b70095d3ff2d0e0f1431a0a4c49b032c94037bfc",
+        "artifact_prefix": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_safety_recovery",
+        "artifact_manifest_blob": "38bc6357b901ecf410a19c0b8b77bf6727cf2872",
+        "artifact_manifest_sha256": "2ba3dbe4068ac9703f78feafe8c52b3d350a636578544e9ddf5ac8807346bf03",
+        "payload_root_sha256": "696b891c7e15c581a19c53f6bc9db36dc254ae4309b7eac5a12dbf8c72df0e30",
+        "published_files": "12/12 exact readback before receipts; 14/14 including receipts",
+        "receipt_1_commit": "2d5736f3d05726f89476b7120c1643c7a61a32a0",
+        "receipt_1_blob": "110c00283bfab9758a11d19c91f2095538222463",
+        "receipt_2_commit": "b70095d3ff2d0e0f1431a0a4c49b032c94037bfc",
+        "receipt_2_blob": "d9f76f6d3d1946deec598aac733afe38ca173544",
+        "archives_in_entries": 0,
+        "accepted_disposition": true,
+        "metrology_started": false,
+        "gate_changes": 0
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-metrology-1/metrology_verification::reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "question": "Can an independent Metrology reviewer reproduce the exact archive-free remediation and its exact-head bounded Safety conformance from immutable repository evidence without trusting caller authentication declarations?",
+      "ownership": "Read-only exact candidate and Safety heads with disjoint future Metrology artifacts; no candidate/GitHub/PR/main/deployment/external/source-acquisition/credential/permission/message/experiment/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "acceptance_criteria": [
+        "Authenticate candidate exact head 1d1c978ecece12b510c8cb4234f266edb3555d87 and Safety exact head b70095d3ff2d0e0f1431a0a4c49b032c94037bfc, including both manifests and four stable receipts",
+        "Independently verify all candidate and Safety package identities, payload roots and 56/56 frozen repository records",
+        "Replay the supplied 72-case matrix and fresh 49-case Safety matrix twice with byte-identical outputs",
+        "Derive repository authority independently; do not trust caller-supplied authenticated flags or observed identity rows",
+        "Challenge environment, ordering, path, closed-inventory, typed-error and descriptor-limit reproducibility",
+        "Preserve archives 0 and source bodies 0/4 UNAVAILABLE_UNVERIFIED; bounded Metrology cannot change overall Phase 1, RPV-009, Vishnu, Mahesh, Safety or freeze gates"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head reproducibility disposition",
+        "Byte-identical replay and provenance evidence",
+        "Hashed disjoint Metrology package"
+      ],
+      "queued_at": "2026-09-14T03:23:30Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T024049Z",
+        "candidate_publication_commit": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+        "candidate_exact_head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "candidate_manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+        "candidate_manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+        "candidate_payload_root": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+        "safety_publication_commit": "e40fa73f0161555fd8f8565df7421ef6efb62151",
+        "safety_exact_head": "b70095d3ff2d0e0f1431a0a4c49b032c94037bfc",
+        "safety_manifest_blob": "38bc6357b901ecf410a19c0b8b77bf6727cf2872",
+        "safety_manifest_sha256": "2ba3dbe4068ac9703f78feafe8c52b3d350a636578544e9ddf5ac8807346bf03",
+        "safety_payload_root": "696b891c7e15c581a19c53f6bc9db36dc254ae4309b7eac5a12dbf8c72df0e30",
+        "repository_records": "56/56",
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "archives_in_entries": 0,
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "safety_disposition": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE",
+        "metrology_started": false
       }
     }
   ],
-  "updated_at": "2026-09-14T03:00:30Z"
+  "updated_at": "2026-09-14T03:23:30Z"
 }
