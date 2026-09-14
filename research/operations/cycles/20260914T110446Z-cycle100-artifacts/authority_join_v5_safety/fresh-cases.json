@@ -1,0 +1,145 @@
+{
+  "schema_version": "project-om.independent-authority-join-v5-fresh-cases.v1",
+  "candidate_commit": "a9c38489f1556254e41b1bfc2e1ee608e6b5fa93",
+  "harness": "fresh_harness.py",
+  "case_count": 31,
+  "coverage": [
+    "canonical repository paths and Windows drive-relative edge",
+    "Unicode NFC/NFD and valid UTF-8 controls",
+    "duplicate, deep, wide, non-finite, and large-integer JSON",
+    "heterogeneous, duplicate, unknown keys and stable diagnostic ordering",
+    "replacement refs, alternate objects, internal symlinks, linked-worktree commondir",
+    "caller Git environment stripping and executable PATH provenance",
+    "post-lstat metadata-directory TOCTOU swap",
+    "local symlink, hardlink, FIFO, device rejection",
+    "descriptor cleanup"
+  ],
+  "expected_outcome_policy": "Malformed or authority-indirecting inputs must produce typed ContractError/AuthorityUnavailable; valid controls must pass; meta-controls must prove stable diagnostics and zero FD drift.",
+  "cases": [
+    {
+      "case_id": "FRESH-PATH-CTRL-001-NFC",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-002-NFD",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-003-C1-NEL",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-004-BIDI-RLO",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-001-WINDOWS-DRIVE-RELATIVE",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-002-EMPTY",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-003-DOUBLE-SLASH",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-CTRL-001-CANONICAL",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-CTRL-002-DEPTH-64",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-001-DUPLICATE",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-002-DEPTH-20000",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-003-OVERSIZED-WIDTH",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-004-NAN",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-005-INFINITY",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-006-LARGE-INTEGER-TYPED",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-001-HETEROGENEOUS-KEY",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-002-UNKNOWN-KEY",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-CTRL-001-STABLE-ORDER",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-CTRL-001-NORMAL-BARE",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-001-PARENT-SYMLINK",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-002-REPLACE-REF",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-003-INTERNAL-OBJECTS-SYMLINK",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-004-OBJECTS-INFO-ALTERNATES",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-005-LINKED-WORKTREE-COMMONDIR",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-CTRL-002-CALLER-GIT-ENV-IGNORED",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-006-CALLER-PATH-GIT-SPOOF",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-007-POST-LSTAT-TOCTOU-SWAP",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-008-MALFORMED-CONFIG",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-009-DOTGIT-FILE",
+      "expected": "REJECT"
+    },
+    {
+      "case_id": "FRESH-FS-CTRL-001-SPECIAL-OBJECTS-REJECT",
+      "expected": "PASS"
+    },
+    {
+      "case_id": "FRESH-RESOURCE-CTRL-001-FD-CLEANUP",
+      "expected": "PASS"
+    }
+  ]
+}
+

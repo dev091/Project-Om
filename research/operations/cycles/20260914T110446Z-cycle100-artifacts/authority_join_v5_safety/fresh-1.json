@@ -1,0 +1,247 @@
+{
+  "candidate_id": "C100-AUTHORITY-JOIN-V5",
+  "candidate_identity": {
+    "bytes": 52439,
+    "git_blob": "53b9b1d0c9cab4b26b44185d8160b48a4c126e60",
+    "path": "validate_authority_join_v5.py",
+    "sha256": "6023cf9965b71bc151486cb38a4a52a598b2adca5add7a2dd7db03840c296c07"
+  },
+  "case_summary": {
+    "false_rejects": 0,
+    "matched": 21,
+    "total": 31,
+    "unsafe_accepts": 9,
+    "untyped_errors": 1
+  },
+  "determinism": "NO_CLOCK_RANDOM_NETWORK_OR_EXTERNAL_AUTHORITY",
+  "findings_present": true,
+  "gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "results": [
+    {
+      "case_id": "FRESH-PATH-CTRL-001-NFC",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-002-NFD",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-003-C1-NEL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-CTRL-004-BIDI-RLO",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-001-WINDOWS-DRIVE-RELATIVE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-002-EMPTY",
+      "diagnostic": "ContractError: fresh path.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-003-DOUBLE-SLASH",
+      "diagnostic": "ContractError: fresh path.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-CTRL-001-CANONICAL",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-CTRL-002-DEPTH-64",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-001-DUPLICATE",
+      "diagnostic": "ContractError: duplicate JSON member rejected: value",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-002-DEPTH-20000",
+      "diagnostic": "ContractError: cannot load input.json: RecursionError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-JSON-003-OVERSIZED-WIDTH",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-004-NAN",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-005-INFINITY",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-JSON-006-LARGE-INTEGER-TYPED",
+      "diagnostic": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit",
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "ERROR_UNTYPED"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-001-HETEROGENEOUS-KEY",
+      "diagnostic": "ContractError: fresh mixed key must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-002-UNKNOWN-KEY",
+      "diagnostic": "ContractError: fresh unknown schema mismatch missing=[] unknown=['unknown']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-CTRL-001-STABLE-ORDER",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-CTRL-001-NORMAL-BARE",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-001-PARENT-SYMLINK",
+      "diagnostic": "ContractError: Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-002-REPLACE-REF",
+      "diagnostic": "ContractError: Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-003-INTERNAL-OBJECTS-SYMLINK",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-004-OBJECTS-INFO-ALTERNATES",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-005-LINKED-WORKTREE-COMMONDIR",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-CTRL-002-CALLER-GIT-ENV-IGNORED",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-006-CALLER-PATH-GIT-SPOOF",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-007-POST-LSTAT-TOCTOU-SWAP",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-008-MALFORMED-CONFIG",
+      "diagnostic": "AuthorityUnavailable: AUTHORITY_UNAVAILABLE: Git object or path unavailable",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-009-DOTGIT-FILE",
+      "diagnostic": "ContractError: Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-FS-CTRL-001-SPECIAL-OBJECTS-REJECT",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-RESOURCE-CTRL-001-FD-CLEANUP",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    }
+  ],
+  "schema_version": "project-om.independent-authority-join-v5-fresh-receipt.v1",
+  "verdict": "REJECT"
+}
