@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 196,
-    "failed": 82,
+    "failed": 83,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T115620Z",
-  "manifest_revision": 249,
+  "manifest_revision": 250,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18088,10 +18088,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle101_authority_join_v6_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T12:30:32Z",
       "started_at": "2026-09-14T12:30:32Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T12:33:34Z",
       "dependencies": [
         "phase1-brahma-water-source-body-authority-join-6-remediation-1/scientific_computing::computational_scientist",
         "phase1-brahma-water-source-body-authority-join-6-review-1/safety_ethics_governance::skeptic_red_team"
@@ -18110,8 +18110,8 @@
         "Exact receipts and source identities",
         "Actionable blockers or bounded pass"
       ],
-      "output": null,
-      "error": null,
+      "output": "FAILED_PLATFORM_FILTERED_AFTER_ARTIFACT_COMPLETION. Recovery artifacts authenticate fixed v6 head and report REJECT_BLOCKERS_PRESERVED: candidate 220/220 x2; retained 92/92, 67/67 and 31/31; fresh 33/52 x2 with 19 unexpected accepts, 0 false rejects, 0 untyped errors and FD delta 0; receipts byte-identical SHA256 f4d1f3f6.... Eight grouped blockers C101-SAF-V6-001..008. Runtime finalization nevertheless returned a platform-filter error, so this is failed-preserved evidence, not an accepted independent Safety completion. Lead replay reproduced fresh counts and exact receipt bytes. Metrology blocked.",
+      "error": "Specialist runtime final status was platform-filtered after generating artifacts; no independent Safety pass is recognized.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "target_commit": "a05ac6dc769885ff91b111b51978efa2e7f43377",
@@ -18121,10 +18121,37 @@
         "retry_budget": "single permitted recovery",
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "platform_filtered_after_artifacts": true,
+        "safety_evidence_head": "2506793724829f108104db2bb40151debb25562e",
+        "safety_payload_commit": "0b6f47b372b03effa8086572d20926cfe56816e9",
+        "safety_manifest_blob": "d965405ef276a815164692cccca1bb1ea6ee58e0",
+        "safety_manifest_sha256": "fb7ddfc1019575616ea9502bcb8d88bd3518aab6063f4b810b5cbf181124e84d",
+        "safety_payload_root_sha256": "6d29bfbbc8a63d48f3e2c2b662bf0c7dc53873031572a1ad78fb443273604d06",
+        "safety_payloads_verified": "122/122 plus manifest",
+        "published_replays": "220/220 x2; 92/92; 67/67; 31/31",
+        "fresh_review": "33/52 x2; 19 unexpected accepts; 0 false rejects; 0 untyped errors; FD delta 0",
+        "fresh_receipt_sha256": "f4d1f3f6d05a7c7c87c7b7c92725f9c1d1ba1e89fe91af79691df9f20b91f17d",
+        "blocking_findings": [
+          "C101-SAF-V6-001",
+          "C101-SAF-V6-002",
+          "C101-SAF-V6-003",
+          "C101-SAF-V6-004",
+          "C101-SAF-V6-005",
+          "C101-SAF-V6-006",
+          "C101-SAF-V6-007",
+          "C101-SAF-V6-008"
+        ],
+        "lead_verification_head": "86fb08bccb6842e70f8008428bfde4ea51ff46da",
+        "lead_verification_manifest_blob": "0555b5a927317231db2c555486bbf03202499b04",
+        "lead_payload_root_sha256": "254c79fee0535bd125b93e64ffb7967de48af8e37b18c309e5480de6a1109956",
+        "lead_replay": "33/52 x2; byte-identical; same eight grouped blockers",
+        "successful_independent_safety_completion": false,
+        "verdict": "REJECT_FINDINGS_PRESERVED_NOT_ACCEPTED_INDEPENDENT",
+        "metrology": "BLOCKED"
       },
-      "output_sha256": null
+      "output_sha256": "fb7ddfc1019575616ea9502bcb8d88bd3518aab6063f4b810b5cbf181124e84d"
     }
   ],
-  "updated_at": "2026-09-14T12:30:32Z"
+  "updated_at": "2026-09-14T12:33:34Z"
 }
