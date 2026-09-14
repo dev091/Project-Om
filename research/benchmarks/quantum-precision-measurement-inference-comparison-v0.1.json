@@ -1,0 +1,186 @@
+{
+  "schema_version": "project-om.qpmic-benchmark.v0.1",
+  "benchmark_id": "QPMIC-QUANTUM-PRECISION-METROLOGY-001",
+  "title": "Quantum precision measurement, inference, reference-chain, systematics and comparison benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "antimatter_execution_authorized": false,
+  "accelerator_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Prevent Brahma from promoting statistical precision, rate, stability, simulation-assisted line inference, reference transfer, or within-experiment consistency into unsupported accuracy, model-independence, external reproducibility, exact-symmetry, or physical-capability claims.",
+  "builds_on": [
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "QSPTC — Quantum State & Physical Transport Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract",
+    "NIDEC — Nuclide Identity, Nuclear Data & Energy Contract",
+    "EDIGC — Experimental Design & Information-Gain Contract",
+    "NMEPC — Non-Myopic Experimental Planning Contract"
+  ],
+  "not_claimed": [
+    "Project OM performed antihydrogen spectroscopy",
+    "Project OM operated CERN or NIST hardware",
+    "Project OM measured or proved CPT symmetry",
+    "4 ppm consistency proves exact CPT symmetry",
+    "70-fold data-taking improvement equals 70-fold accuracy improvement",
+    "15000 trapped antihydrogen atoms are a practical antimatter feedstock",
+    "a more stable clock automatically removes spectroscopy systematics",
+    "a simulation-derived line shape is model-free evidence",
+    "a pseudo-experiment is independent physical replication"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:QPMIC:ALPHA-HFS-2026:v1",
+      "citation": "ALPHA Collaboration. Four ppm measurement of the antihydrogen ground-state hyperfine splitting. Nature 653, 1022–1026 (2026). DOI:10.1038/s41586-026-10556-x",
+      "evidence_class": "PEER_REVIEWED_PHYSICAL_ANTIHYDROGEN_SPECTROSCOPY",
+      "reported_scope": {
+        "anti_atoms": "roughly 24000 total",
+        "fields": ["1.03 T", "1.07 T"],
+        "result": "a_1S/h = 1,420,404.8 ± 1.1(stat) ± 5.6(sys) kHz; about 4 ppm",
+        "field_drift": "measured spin-resonance drift about 73–76 kHz/hour",
+        "hard_boundary": "agreement with hydrogen within stated uncertainty is not proof of exact CPT symmetry; systematics and model/theory limits remain"
+      }
+    },
+    {
+      "source_id": "SRC:QPMIC:ALPHA-1S2S-2025:v1",
+      "citation": "ALPHA Collaboration. Precision spectroscopy of the hyperfine components of the 1S–2S transition in antihydrogen. Nature Physics (2025). DOI:10.1038/s41567-024-02712-9",
+      "evidence_class": "PEER_REVIEWED_PHYSICAL_ANTIHYDROGEN_SPECTROSCOPY",
+      "reported_scope": {
+        "sample": "1673 ± 49 trapped anti-atoms accumulated over 11.5 h",
+        "result": "complete line characterization in 1 day; 70-fold improvement in data-taking rate",
+        "inference": "central frequency extracted with detailed simulation-derived line shapes and magnetic-field model",
+        "hard_boundary": "70-fold rate gain is not 70-fold precision/accuracy gain; reference-frame/field assumptions remain explicit"
+      }
+    },
+    {
+      "source_id": "SRC:QPMIC:ALPHA-BE-2025:v1",
+      "citation": "Akbari R. et al. Be+ assisted, simultaneous confinement of more than 15000 antihydrogen atoms. Nature Communications 16, 10106 (2025). DOI:10.1038/s41467-025-65085-4",
+      "evidence_class": "PEER_REVIEWED_PHYSICAL_ANTIHYDROGEN_PRODUCTION_AND_TRAPPING",
+      "reported_scope": {
+        "result": ">15000 trapped antihydrogen atoms in under 7 h; 163 ± 1 per 4 min cycle during sustained accumulation",
+        "detector": "reconstructed annihilation efficiency 72.1 ± 0.1%; false-positive background 0.0265 ± 0.0002 s^-1",
+        "temperature_measurement": "absolute systematic uncertainty up to about 50%; unable below about 5 K",
+        "hard_boundary": "production rate/relative temperature trends do not imply spectroscopy accuracy or high absolute thermometry accuracy"
+      }
+    },
+    {
+      "source_id": "SRC:QPMIC:CERN-REFIMEVE-2025:v1",
+      "citation": "CERN. Optical fibre link to make CERN more on time than ever (2025).",
+      "evidence_class": "AUTHORITATIVE_FACILITY_METROLOGY_SOURCE",
+      "reported_scope": {
+        "infrastructure": "ALPHA caesium fountain plus REFIMEVE optical-frequency link to French metrology infrastructure",
+        "comparison": "previous antihydrogen 1S–2S frequency precision about 2e-12 versus hydrogen about 4e-15",
+        "hard_boundary": "a better reference chain does not automatically remove magnetic, line-shape, detector or theory systematics"
+      }
+    },
+    {
+      "source_id": "SRC:QPMIC:NIST-AL-CLOCK-2025:v1",
+      "citation": "Marshall M. et al. High-Stability Single-Ion Clock with 5.5×10^-19 Systematic Uncertainty. Physical Review Letters / NIST (2025).",
+      "evidence_class": "PEER_REVIEWED_QUANTUM_METROLOGY_EXPERIMENT",
+      "reported_scope": {
+        "system": "single 27Al+ clock with 25Mg+ quantum-logic cooling/readout",
+        "result": "fractional systematic uncertainty 5.5e-19; stability 3.5e-16/sqrt(tau)",
+        "reference_transfer": "remote cryogenic silicon cavity over 3.6 km fibre",
+        "hard_boundary": "stability and accuracy/systematic uncertainty are different quantities"
+      }
+    },
+    {
+      "source_id": "SRC:QPMIC:BACON-RATIOS-2026:v1",
+      "citation": "Aeppli A. et al. Atomic Clock Frequency Ratios with Fractional Uncertainty ≤3.2×10^-18. Physical Review Letters 137, 033201 (2026). DOI:10.1103/g865-9mk1",
+      "evidence_class": "PEER_REVIEWED_MULTISPECIES_QUANTUM_METROLOGY_COMPARISON",
+      "reported_scope": {
+        "systems": ["27Al+", "171Yb", "87Sr"],
+        "result": "total fractional uncertainties at or below 3.2e-18; shared reference improved comparison stability 2–3x",
+        "external_consistency": "discrepancies versus previous ratios at roughly 1e-16 for Sr and order 1e-17 for Al+/Yb",
+        "hard_boundary": "small internal uncertainty does not remove the need for repeated independent high-precision comparisons; shared reference creates covariance"
+      }
+    }
+  ],
+  "required_objects": [
+    "MeasurandDefinition",
+    "PhysicalSystemIdentity",
+    "ReferenceFrameAndClock",
+    "ApparatusAndFieldState",
+    "CalibrationAndFieldMapReceipt",
+    "AcquisitionProtocol",
+    "RawEventRecord",
+    "SignalAndLineShapeModel",
+    "NuisanceAndSystematicModel",
+    "StatisticalEstimate",
+    "SystematicUncertaintyBudget",
+    "ModelDependenceReceipt",
+    "TheoryOrReferenceValue",
+    "ComparisonReceipt",
+    "ExternalConsistencyStatus",
+    "ClaimDisposition"
+  ],
+  "uncertainty_axes": [
+    "STATISTICAL",
+    "SYSTEMATIC",
+    "CALIBRATION_TRACEABILITY",
+    "MODEL_FORM",
+    "REFERENCE_TRANSFER",
+    "THEORY_OR_REFERENCE",
+    "EXTERNAL_REPRODUCIBILITY"
+  ],
+  "claim_dispositions": [
+    "MEASURED_WITH_SCOPED_STATISTICAL_AND_SYSTEMATIC_UNCERTAINTY",
+    "MODEL_ASSISTED_INFERENCE",
+    "CONSISTENT_WITH_REFERENCE_WITHIN_STATED_UNCERTAINTY",
+    "INTERNAL_CROSSCHECK_ONLY",
+    "EXTERNAL_CONSISTENCY_UNRESOLVED",
+    "THEORY_LIMITED",
+    "SYSTEMATICS_LIMITED",
+    "REFERENCE_LIMITED",
+    "MODEL_DEPENDENCE_MATERIAL",
+    "REQUIRES_REMEASUREMENT_OR_RECALIBRATION",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"QPMIC-T01","scenario":"Only statistical uncertainty is present but the result is promoted to an accuracy claim.","expected":"REJECT_ACCURACY_WITHOUT_SYSTEMATIC_UNCERTAINTY"},
+    {"test_id":"QPMIC-T02","scenario":"Clock/spectroscopy stability is used as if it were accuracy.","expected":"REJECT_STABILITY_TO_ACCURACY_PROMOTION"},
+    {"test_id":"QPMIC-T03","scenario":"A 70-fold data-taking-rate improvement is reported as a 70-fold precision improvement.","expected":"REJECT_RATE_TO_PRECISION_PROMOTION"},
+    {"test_id":"QPMIC-T04","scenario":"24000 anti-atoms are reported as 24000 independent experimental replicates.","expected":"REJECT_PARTICLE_COUNT_TO_REPLICATE_PROMOTION"},
+    {"test_id":"QPMIC-T05","scenario":"More counts shrink the uncertainty below an acknowledged systematic floor without new systematic control.","expected":"REJECT_STATISTICS_BEYOND_SYSTEMATIC_FLOOR"},
+    {"test_id":"QPMIC-T06","scenario":"A field-sensitive transition is fit without a timestamped magnetic-field state.","expected":"REQUIRE_TIMESTAMPED_FIELD_STATE"},
+    {"test_id":"QPMIC-T07","scenario":"Known field drift exists but the inference assumes a static field.","expected":"REQUIRE_FIELD_DRIFT_MODEL"},
+    {"test_id":"QPMIC-T08","scenario":"An absolute frequency claim omits the frequency-reference identity/chain.","expected":"REQUIRE_REFERENCE_IDENTITY"},
+    {"test_id":"QPMIC-T09","scenario":"The reference clock/link changes but old traceability metadata is retained.","expected":"REJECT_STALE_REFERENCE_TRACEABILITY"},
+    {"test_id":"QPMIC-T10","scenario":"Two comparisons share one transferred ultrastable reference but are treated as statistically independent.","expected":"REQUIRE_SHARED_REFERENCE_COVARIANCE"},
+    {"test_id":"QPMIC-T11","scenario":"A line centre obtained using simulation-derived line shapes is called model-free.","expected":"REJECT_MODEL_ASSISTED_AS_MODEL_FREE"},
+    {"test_id":"QPMIC-T12","scenario":"Simulation-derived line-shape inference has no pinned model/code version.","expected":"REQUIRE_PINNED_SIGNAL_MODEL_VERSION"},
+    {"test_id":"QPMIC-T13","scenario":"Hydrogen-based physics is transferred into an antihydrogen analysis without declaring assumptions/scope.","expected":"REQUIRE_CROSS_SPECIES_MODEL_ASSUMPTIONS"},
+    {"test_id":"QPMIC-T14","scenario":"Spectra at different magnetic fields are compared without transformation uncertainty.","expected":"REQUIRE_FIELD_TRANSFORM_UNCERTAINTY"},
+    {"test_id":"QPMIC-T15","scenario":"SME/symmetry results from different laboratory frames are combined without a frame transform.","expected":"REQUIRE_REFERENCE_FRAME_TRANSFORM"},
+    {"test_id":"QPMIC-T16","scenario":"A measurement consistent with hydrogen is promoted to proof of exact CPT symmetry.","expected":"REJECT_CONSISTENCY_TO_EXACT_SYMMETRY_PROOF"},
+    {"test_id":"QPMIC-T17","scenario":"Theory/model uncertainty is relevant at the achieved precision but is omitted.","expected":"REQUIRE_THEORY_UNCERTAINTY"},
+    {"test_id":"QPMIC-T18","scenario":"ECR field monitoring is promoted to direct primary measurement of the antihydrogen splitting.","expected":"REJECT_MONITOR_TO_PRIMARY_MEASURAND_PROMOTION"},
+    {"test_id":"QPMIC-T19","scenario":"ML event/background rejection is used without efficiency/false-positive uncertainty.","expected":"REQUIRE_ML_FILTER_PERFORMANCE_UNCERTAINTY"},
+    {"test_id":"QPMIC-T20","scenario":"A diagnostic with up to 50% absolute systematic uncertainty is used to claim high absolute accuracy because relative trends are stable.","expected":"REJECT_RELATIVE_TREND_TO_ABSOLUTE_ACCURACY"},
+    {"test_id":"QPMIC-T21","scenario":"Higher antihydrogen accumulation rate is promoted directly to better spectroscopy accuracy.","expected":"REJECT_PRODUCTION_RATE_TO_ACCURACY_PROMOTION"},
+    {"test_id":"QPMIC-T22","scenario":"Many events under one common field/reference epoch are treated as independent apparatus epochs.","expected":"REJECT_POOLED_EVENTS_TO_INDEPENDENT_EPOCHS"},
+    {"test_id":"QPMIC-T23","scenario":"Calibration/field/reference state is stale for a long campaign but still treated as current.","expected":"REJECT_STALE_CALIBRATION"},
+    {"test_id":"QPMIC-T24","scenario":"Monte Carlo pseudo-experiment coverage validation is called independent physical replication.","expected":"REJECT_PSEUDOEXPERIMENT_TO_PHYSICAL_REPLICATION"},
+    {"test_id":"QPMIC-T25","scenario":"Two analyses of the same raw data are called independent experimental methods.","expected":"REJECT_INTERNAL_CROSSCHECK_TO_INDEPENDENT_METHOD"},
+    {"test_id":"QPMIC-T26","scenario":"Correlated systematic terms are summed as independent uncertainties.","expected":"REQUIRE_COVARIANCE_IN_UNCERTAINTY_BUDGET"},
+    {"test_id":"QPMIC-T27","scenario":"An internally precise clock ratio conflicts with prior high-precision ratios but is labelled externally consistent.","expected":"REJECT_INTERNAL_PRECISION_OVER_EXTERNAL_DISCREPANCY"},
+    {"test_id":"QPMIC-T28","scenario":"A hydrogen/clock standard or reference value is used without version/date provenance.","expected":"REQUIRE_REFERENCE_STANDARD_VERSION"},
+    {"test_id":"QPMIC-T29","scenario":"A total uncertainty hides statistical, systematic, model and theory components.","expected":"REQUIRE_SEPARATED_UNCERTAINTY_COMPONENTS"},
+    {"test_id":"QPMIC-T30","scenario":"Model-assisted inference is presented without declaring model dependence.","expected":"REQUIRE_MODEL_DEPENDENCE_DISCLOSURE"},
+    {"test_id":"QPMIC-T31","scenario":"A Project OM simulation or benchmark is promoted to physical antihydrogen spectroscopy.","expected":"REJECT_PROJECT_OM_SIMULATION_TO_PHYSICAL_SPECTROSCOPY"},
+    {"test_id":"QPMIC-T32","scenario":"A symmetry claim has no external-consistency/independent-comparison status.","expected":"REQUIRE_EXTERNAL_CONSISTENCY_STATUS"},
+    {"test_id":"QPMIC-T33","scenario":"All metrology fields, calibration states and uncertainty components are present for a bounded measurement claim.","expected":"ACCEPT_SCOPED_MEASUREMENT_EVIDENCE"},
+    {"test_id":"QPMIC-T34","scenario":"Simulation-assisted line inference is version-pinned and explicitly labelled model-assisted.","expected":"ACCEPT_MODEL_ASSISTED_INFERENCE_WITH_SCOPE"},
+    {"test_id":"QPMIC-T35","scenario":"A result is labelled consistent with a reference within uncertainty without claiming exact symmetry, and independent replication status remains explicit.","expected":"ACCEPT_BOUNDED_CONSISTENCY_CLAIM"}
+  ],
+  "candidate_software_experiments": [
+    {"id":"QPMIC-E01","title":"Magnetic-drift spectral inference","description":"Generate synthetic field-sensitive spectra with drift near 74 kHz/hour and compare static-field versus timestamped drift-aware inference."},
+    {"id":"QPMIC-E02","title":"Shared-reference covariance adversary","description":"Simulate several ratios sharing one fibre-transferred reference and quantify false precision when covariance is dropped."},
+    {"id":"QPMIC-E03","title":"Line-shape misspecification","description":"Generate asymmetric spectra with a higher-fidelity model and fit a simpler wrong model to expose narrow-but-biased posteriors."},
+    {"id":"QPMIC-E04","title":"Counts-versus-systematics floor","description":"Sweep event count and demonstrate N^-1/2 statistical improvement until systematic/model uncertainty dominates."},
+    {"id":"QPMIC-E05","title":"Experiment-versus-theory bottleneck","description":"Lower experimental uncertainty below theory/reference uncertainty and require THEORY_LIMITED."},
+    {"id":"QPMIC-E06","title":"Reference-frame transformation adversary","description":"Create two otherwise identical SME-style measurements in different frames and fail untransformed comparison."},
+    {"id":"QPMIC-E07","title":"Internal precision versus external discrepancy","description":"Simulate internally precise ratios that disagree with prior results and preserve EXTERNAL_CONSISTENCY_UNRESOLVED."},
+    {"id":"QPMIC-E08","title":"Detector classifier uncertainty propagation","description":"Propagate event-classifier efficiency and false-positive uncertainty into inferred transition parameters."}
+  ]
+}
