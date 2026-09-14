@@ -74,7 +74,10 @@ class InstitutionalLedgerTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 load_ledger_authority(trial, revision="HEAD", manifest_path="authority.json")
         destination = Path(self.temp.name) / "locked.jsonl"
-        destination.with_name(destination.name + ".continuation.lock").touch()
+        lineage_lock = (self.authority.root / self.authority.ledger_path).with_name(
+            Path(self.authority.ledger_path).name + ".continuation.lock"
+        )
+        lineage_lock.touch()
         with self.assertRaises(FileExistsError):
             append_from_authority(self.authority, destination, report(), ["locked"])
 

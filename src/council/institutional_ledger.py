@@ -116,7 +116,10 @@ def append_from_authority(authority: LedgerAuthority, destination: str | Path,
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
         raise FileExistsError(str(destination))
-    lock = destination.with_name(destination.name + ".continuation.lock")
+    # Lock the immutable authority lineage, not the caller's output directory.
+    # Otherwise two distinct output directories could fork the same prior head.
+    lineage = authority.root / authority.ledger_path
+    lock = lineage.with_name(lineage.name + ".continuation.lock")
     fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     temporary = destination.with_name(destination.name + ".tmp")
     try:
