@@ -1,0 +1,7 @@
+python -m compileall -q src examples tests
+python -m unittest tests.test_institutional_workbench -v
+python -m unittest discover -s tests
+# Exact-head failure preserved: missing reconstructed local blobs 19ac2cd... and f993005...
+git hash-object -w research/operations/evaluation-authority.json
+git hash-object -w tests/test_institutional_workbench.py
+python -m unittest discover -s tests

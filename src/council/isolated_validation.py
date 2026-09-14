@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 from .self_improvement import NumericalCase
+from .execution_authority import ExecutionAuthority, authenticate_execution_files
 
 
 @dataclass(frozen=True)
@@ -36,7 +37,8 @@ class IsolatedLimits:
 
 def evaluate_candidate_process(*, root: str | Path, worker_path: str,
                                candidate_id: str, cases: Sequence[NumericalCase],
-                               repetitions: int, limits: IsolatedLimits | None = None) -> dict:
+                               repetitions: int, limits: IsolatedLimits | None = None,
+                               execution_authority: ExecutionAuthority | None = None) -> dict:
     """Evaluate candidate predictions without placing expected values in child input."""
     limits = limits or IsolatedLimits()
     root = Path(root).resolve(strict=True)
@@ -51,6 +53,13 @@ def evaluate_candidate_process(*, root: str | Path, worker_path: str,
     ]
     request_bytes = (json.dumps({"candidate_id": candidate_id, "requests": requests},
                                 sort_keys=True, separators=(",", ":")) + "\n").encode()
+    source_identities = None
+    if execution_authority is not None:
+        if execution_authority.root != root:
+            raise ValueError("execution authority repository root mismatch")
+        source_identities = authenticate_execution_files(execution_authority)
+        if worker_path not in {row["path"] for row in source_identities}:
+            raise ValueError("worker is not bound by execution authority")
     env = {"PATH": os.defpath, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
            "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"}
     try:
@@ -100,4 +109,7 @@ def evaluate_candidate_process(*, root: str | Path, worker_path: str,
         "stdout_bytes": len(completed.stdout), "stderr_bytes": len(completed.stderr),
         "stdout_limit_bytes": limits.stdout_limit_bytes,
         "stderr_limit_bytes": limits.stderr_limit_bytes,
+        "execution_source_authenticated": execution_authority is not None,
+        "execution_source_revision": execution_authority.revision if execution_authority else None,
+        "execution_source_identities": source_identities,
     }
