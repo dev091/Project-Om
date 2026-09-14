@@ -16,6 +16,7 @@ import json
 import os
 import re
 import subprocess
+from datetime import datetime, timezone
 
 from .improvement_ledger import EMPTY_LEDGER_HEAD, read_ledger, record_cycle
 from .self_improvement import canonical, digest
@@ -25,9 +26,10 @@ _HEX40 = re.compile(r"[0-9a-f]{40}")
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
-def _git(root: Path, *args: str) -> bytes:
+def _git(root: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
+    kwargs = {"input": input_bytes} if input_bytes is not None else {"stdin": subprocess.DEVNULL}
     return subprocess.run(
-        ["git", "-C", str(root), *args], check=True, stdin=subprocess.DEVNULL,
+        ["git", "-C", str(root), *args], check=True, **kwargs,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     ).stdout
 
@@ -54,6 +56,9 @@ class LedgerAuthority:
     ledger_sequence: int
     validation_policy_sha256: str
     authority_id: str
+    consumption_ref: str
+    expected_consumption_commit: str | None
+    remote_name: str
 
 
 def load_ledger_authority(root: str | Path, *, revision: str,
@@ -73,9 +78,10 @@ def load_ledger_authority(root: str | Path, *, revision: str,
     required = {
         "schema_version", "authority_id", "repository", "ledger_path",
         "ledger_git_blob_sha", "ledger_sha256", "ledger_size_bytes", "ledger_head",
-        "ledger_sequence", "validation_policy_sha256",
+        "ledger_sequence", "validation_policy_sha256", "consumption_ref",
+        "expected_consumption_commit", "remote_name",
     }
-    if set(value) != required or value["schema_version"] != "1.0" \
+    if set(value) != required or value["schema_version"] != "2.0" \
             or value["repository"] != "dev091/Project-Om":
         raise ValueError("unsupported or incomplete ledger authority manifest")
     ledger_path = _path(value["ledger_path"], "ledger_path")
@@ -89,7 +95,13 @@ def load_ledger_authority(root: str | Path, *, revision: str,
             or not _HEX64.fullmatch(value["ledger_head"])
             or value["ledger_head"] == EMPTY_LEDGER_HEAD
             or type(value["ledger_sequence"]) is not int or value["ledger_sequence"] < 1
-            or not _HEX64.fullmatch(value["validation_policy_sha256"])):
+            or not _HEX64.fullmatch(value["validation_policy_sha256"])
+            or not isinstance(value["consumption_ref"], str)
+            or not re.fullmatch(r"refs/heads/workbench-ledger-consumption/[a-z0-9][a-z0-9._-]{0,100}",
+                                value["consumption_ref"])
+            or (value["expected_consumption_commit"] is not None
+                and not _HEX40.fullmatch(value["expected_consumption_commit"]))
+            or value["remote_name"] != "origin"):
         raise ValueError("ledger authority identity mismatch")
     manifest_work = (root / manifest_path).resolve(strict=True)
     ledger_work = (root / ledger_path).resolve(strict=True)
@@ -103,15 +115,91 @@ def load_ledger_authority(root: str | Path, *, revision: str,
         root, resolved, manifest_path, manifest_blob, sha256(manifest_bytes).hexdigest(),
         ledger_path, ledger_blob, value["ledger_sha256"], value["ledger_size_bytes"],
         value["ledger_head"], value["ledger_sequence"], value["validation_policy_sha256"],
-        value["authority_id"],
+        value["authority_id"], value["consumption_ref"],
+        value["expected_consumption_commit"], value["remote_name"],
     )
 
 
+class LeaseConflictError(RuntimeError):
+    """The immutable authority was already consumed by another contender."""
+
+
+def consume_authority(authority: LedgerAuthority, *, run_id: str, source_revision: str,
+                      validation_digest: str) -> dict[str, Any]:
+    """Atomically claim an authority through an explicit Git ref compare-and-swap.
+
+    The server-side ref update is global across clean checkouts.  A null expected
+    commit means the ref must not yet exist.  This intentionally consumes the
+    authority even if later evaluation fails; failed claims require a new published
+    authority instead of replaying stale state.
+    """
+    if (not isinstance(authority, LedgerAuthority) or not isinstance(run_id, str) or not run_id
+            or not _HEX40.fullmatch(source_revision) or not _HEX64.fullmatch(validation_digest)):
+        raise ValueError("invalid authority-consumption identity")
+    claim = {
+        "schema_version": "1.0", "repository": "dev091/Project-Om",
+        "authority_id": authority.authority_id,
+        "authority_revision": authority.repository_revision,
+        "authority_manifest_git_blob_sha": authority.manifest_git_blob_sha,
+        "ledger_head": authority.ledger_head, "ledger_sequence": authority.ledger_sequence,
+        "run_id": run_id, "source_revision": source_revision,
+        "validation_digest": validation_digest,
+        "consumption_ref": authority.consumption_ref,
+        "expected_consumption_commit": authority.expected_consumption_commit,
+    }
+    claim_bytes = (canonical(claim) + "\n").encode()
+    blob = _git(authority.root, "hash-object", "-w", "--stdin", input_bytes=claim_bytes).decode().strip()
+    tree_input = f"100644 blob {blob}\tclaim.json\n".encode()
+    tree = _git(authority.root, "mktree", input_bytes=tree_input).decode().strip()
+    env = dict(os.environ)
+    stamp = datetime.now(timezone.utc).isoformat()
+    env.update({
+        "GIT_AUTHOR_NAME": "Project Om Workbench", "GIT_AUTHOR_EMAIL": "workbench@project-om.invalid",
+        "GIT_COMMITTER_NAME": "Project Om Workbench", "GIT_COMMITTER_EMAIL": "workbench@project-om.invalid",
+        "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp,
+    })
+    parents = ["-p", authority.expected_consumption_commit] if authority.expected_consumption_commit else []
+    completed = subprocess.run(
+        ["git", "-C", str(authority.root), "commit-tree", tree, *parents],
+        input=b"consume workbench ledger authority\n", env=env, check=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    commit = completed.stdout.decode().strip()
+    expected = authority.expected_consumption_commit or ""
+    push = subprocess.run(
+        ["git", "-C", str(authority.root), "push", "--porcelain", authority.remote_name,
+         f"{commit}:{authority.consumption_ref}",
+         f"--force-with-lease={authority.consumption_ref}:{expected}"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    if push.returncode != 0:
+        raise LeaseConflictError("ledger authority compare-and-swap claim rejected")
+    remote = _git(authority.root, "ls-remote", "--refs", authority.remote_name,
+                  authority.consumption_ref).decode().strip().split()
+    if len(remote) != 2 or remote[0] != commit or remote[1] != authority.consumption_ref:
+        raise RuntimeError("ledger authority claim remote readback mismatch")
+    receipt = dict(claim)
+    receipt.update({"claim_git_blob_sha": blob, "claim_git_tree_sha": tree,
+                    "claim_git_commit_sha": commit, "claimed_at": stamp})
+    receipt["receipt_sha256"] = digest(receipt)
+    return receipt
+
+
 def append_from_authority(authority: LedgerAuthority, destination: str | Path,
-                          report: dict[str, Any], lessons: list[str]) -> tuple[str, dict[str, Any]]:
+                          report: dict[str, Any], lessons: list[str], *,
+                          consumption_receipt: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     """Atomically materialize, append, and checkpoint one single-writer continuation."""
     if not isinstance(authority, LedgerAuthority):
         raise ValueError("verified LedgerAuthority required")
+    unsigned_receipt = dict(consumption_receipt)
+    receipt_hash = unsigned_receipt.pop("receipt_sha256", None)
+    if (receipt_hash != digest(unsigned_receipt)
+            or consumption_receipt.get("authority_revision") != authority.repository_revision
+            or consumption_receipt.get("authority_manifest_git_blob_sha") != authority.manifest_git_blob_sha
+            or consumption_receipt.get("run_id") != report.get("run_id")
+            or consumption_receipt.get("source_revision") != report.get("source_revision")
+            or consumption_receipt.get("validation_digest") != report.get("validation_digest")):
+        raise ValueError("authority consumption receipt/report mismatch")
     destination = Path(destination).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
@@ -146,6 +234,9 @@ def append_from_authority(authority: LedgerAuthority, destination: str | Path,
             "run_id": report.get("run_id"),
             "source_revision": report.get("source_revision"),
             "validation_digest": report.get("validation_digest"),
+            "authority_consumption_commit": consumption_receipt["claim_git_commit_sha"],
+            "authority_consumption_receipt_sha256": receipt_hash,
+            "consumption_ref": authority.consumption_ref,
         }
         checkpoint["checkpoint_sha256"] = digest(checkpoint)
         return head, checkpoint
@@ -171,7 +262,7 @@ def next_manifest(checkpoint: dict[str, Any], *, ledger_path: str,
     if recorded != digest(unsigned) or not _HEX40.fullmatch(ledger_git_blob_sha):
         raise ValueError("invalid continuation checkpoint or ledger blob")
     return {
-        "schema_version": "1.0", "authority_id": checkpoint["authority_id"],
+        "schema_version": "2.0", "authority_id": checkpoint["authority_id"],
         "repository": "dev091/Project-Om", "ledger_path": _path(ledger_path, "ledger_path"),
         "ledger_git_blob_sha": ledger_git_blob_sha,
         "ledger_sha256": checkpoint["ledger_sha256"],
@@ -179,4 +270,7 @@ def next_manifest(checkpoint: dict[str, Any], *, ledger_path: str,
         "ledger_head": checkpoint["ledger_head"],
         "ledger_sequence": checkpoint["ledger_sequence"],
         "validation_policy_sha256": checkpoint["validation_policy_sha256"],
+        "consumption_ref": checkpoint["consumption_ref"],
+        "expected_consumption_commit": checkpoint["authority_consumption_commit"],
+        "remote_name": "origin",
     }

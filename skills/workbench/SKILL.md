@@ -45,7 +45,10 @@ The repository-authority loader authenticates the exact commit, manifest, Git bl
 and current bytes before execution. It does not make malicious code safe.
 Each command must use an authority-listed repository script as its direct entry
 point. Inline Python and unlisted scripts fail closed before execution.
-No background worker, deployment or automatic Git write is started by the module.
+No background worker or deployment is started by the module. The institutional
+evaluator performs one explicit repository-backed compare-and-swap claim on its
+authority-listed consumption ref immediately before candidate execution; this is
+the only automatic Git write, and a rejected claim fails closed before callbacks.
 
 ## Validation and continuation
 Blocked prerequisites must keep downstream jobs unexecuted. Missing reports,

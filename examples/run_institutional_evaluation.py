@@ -13,7 +13,10 @@ from pathlib import Path
 import argparse
 import json
 
-from src.council.institutional_ledger import append_from_authority, load_ledger_authority
+from src.council.institutional_ledger import (
+    append_from_authority, consume_authority, load_ledger_authority,
+)
+from src.council.execution_authority import load_execution_authority
 from src.council.isolated_validation import evaluate_candidate_process
 from src.council.self_improvement import ImprovementPolicy, NumericalCase, digest
 
@@ -29,10 +32,12 @@ def _cases(value: object) -> list[NumericalCase]:
     return cases
 
 
-def _score(root: Path, candidate_id: str, cases: list[NumericalCase], policy: ImprovementPolicy) -> dict:
+def _score(root: Path, candidate_id: str, cases: list[NumericalCase],
+           policy: ImprovementPolicy, execution_authority) -> dict:
     return evaluate_candidate_process(
         root=root, worker_path="examples/isolated_candidate_worker.py", candidate_id=candidate_id,
         cases=cases, repetitions=policy.repetitions,
+        execution_authority=execution_authority,
     )
 
 
@@ -47,12 +52,8 @@ def main() -> None:
     parser.add_argument("--run-id", required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    resolved = __import__("subprocess").check_output(
-        ["git", "-C", str(root), "rev-parse", "--verify", f"{args.source_revision}^{{commit}}"],
-        text=True,
-    ).strip()
-    if resolved != args.source_revision:
-        raise ValueError("source revision must be one exact commit SHA")
+    execution_authority = load_execution_authority(root, revision=args.source_revision)
+    resolved = execution_authority.revision
     authority = load_ledger_authority(
         root, revision=args.ledger_authority_revision,
         manifest_path=args.ledger_authority_manifest,
@@ -75,14 +76,20 @@ def main() -> None:
     # Candidate selection uses only public development cases and never holdout answers.
     from examples.self_improvement_cycle import cases as public_cases
     development = public_cases("dev", 0, 8)
+    # Consume the immutable ledger authority immediately before the first callback.
+    # Any later failure stays consumed and requires an explicitly published recovery authority.
+    consumption_receipt = consume_authority(
+        authority, run_id=args.run_id, source_revision=resolved,
+        validation_digest=validation_digest,
+    )
     development_scores = {
-        candidate: _score(root, candidate, development, policy)
+        candidate: _score(root, candidate, development, policy, execution_authority)
         for candidate in ("euler-8", "euler-16", "heun-8")
     }
     chosen = min(("euler-16", "heun-8"),
                  key=lambda name: (development_scores[name]["mean_normalized_absolute_error"], name))
-    baseline = _score(root, "euler-8", validation, policy)
-    candidate = _score(root, chosen, validation, policy)
+    baseline = _score(root, "euler-8", validation, policy, execution_authority)
+    candidate = _score(root, chosen, validation, policy, execution_authority)
     b = baseline["mean_normalized_absolute_error"]
     c = candidate["mean_normalized_absolute_error"]
     relative = (b - c) / b if b > 0 else None
@@ -101,6 +108,10 @@ def main() -> None:
     report = {
         "schema_version": "2.0", "run_id": args.run_id,
         "source_revision": resolved, "source_revision_authenticated": True,
+        "execution_source_manifest_git_blob_sha": execution_authority.manifest_git_blob_sha,
+        "execution_source_manifest_sha256": execution_authority.manifest_sha256,
+        "execution_source_identities": execution_authority.identities,
+        "authority_consumption_receipt": consumption_receipt,
         "scope": "bounded_process_separated_development_candidate_evaluation",
         "policy": asdict(policy), "policy_sha256": digest(asdict(policy)),
         "development_digest": digest([asdict(case) for case in development]),
@@ -129,11 +140,14 @@ def main() -> None:
         "Measured result is limited to this finite held-out workload.",
         "Holdout answers stayed in the evaluator process; candidate workers received inputs only.",
         "Preserve the champion and require independent review before any promotion.",
-    ])
+    ], consumption_receipt=consumption_receipt)
     last = ledger.read_text().splitlines()[-1]
     (args.output / "ledger-entry.json").write_text(last + "\n")
     (args.output / "ledger-continuation-checkpoint.json").write_text(
         json.dumps(checkpoint, indent=2, sort_keys=True) + "\n"
+    )
+    (args.output / "authority-consumption-receipt.json").write_text(
+        json.dumps(consumption_receipt, indent=2, sort_keys=True) + "\n"
     )
     print(json.dumps({"decision": report["decision"], "ledger_head": head,
                       "ledger_sequence": checkpoint["ledger_sequence"],
