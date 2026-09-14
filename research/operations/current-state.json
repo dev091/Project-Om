@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 180,
-    "failed": 68,
+    "failed": 69,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T000707Z",
-  "manifest_revision": 199,
+  "manifest_revision": 200,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16058,11 +16058,11 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle90_rpv13_safety",
-      "status": "running",
-      "run_id": "20260914T002300Z-rpv009-v13-safety",
+      "status": "failed",
+      "run_id": "20260914T002349Z-rpv009-v13-safety",
       "queued_at": "2026-09-14T00:22:30Z",
-      "started_at": "2026-09-14T00:23:00Z",
-      "finished_at": null,
+      "started_at": "2026-09-14T00:23:49Z",
+      "finished_at": "2026-09-14T00:28:07Z",
       "question": "Does exact published v13 safely and strictly handle malformed evidence identities, byte types, path uniqueness, computed roots, capability schemas, cleanup and contradictory relations?",
       "ownership": "Read-only exact v13 target and disjoint local Safety artifacts only; no source/candidate/pr/main/operations/GitHub/deployment/external/credential/permission/message/paid-service/physical writes.",
       "dependencies": [
@@ -16081,24 +16081,51 @@
         "Fresh strict schema, identity and typed-outcome checks",
         "Zero unsafe accepts and zero false rejects"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "REJECT: exact target 125/125 authenticated; v10 120/120 x2, v11 17/17 x2, v12 23/23 and v13 12/12 x2 reproduced byte-identically. Fresh 43/47 across 40 attacks and 7 controls; four unsafe accepts, zero false rejects/untyped exceptions, FD delta 0. Blockers: zero-byte body, backslash path, Windows-drive-shaped path, caller-order-dependent root. Metrology blocked.",
+      "output_sha256": "d1509c339df36b0796be61eb5a4f30db3590c937fe246de3cfad35d85a67f7db",
+      "error": "Independent Safety REJECT: fresh matrix 43/47 with four unsafe accepts.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260914T000707Z",
         "target_publication_commit": "1d8e7de2b50255cdd931fe49df41a448eda676e9",
         "target_completion_commit": "4730b172771b8d0ad2453916da01b28481441dd6",
         "target_state_blob": "2d27234f838a5723fe4cff8a5197d46d18b51dcc",
-        "artifact_prefix": "research/operations/cycles/20260914T000707Z-cycle90-artifacts/rpv009_v13",
-        "manifest_blob": "4d140152a1e21f74efb864b9fb0cd28750480610",
-        "manifest_sha256": "e5dc83030e7c0332561898d5c25469bea27b2e12e87be0d02c8bbf772f38a354",
-        "payload_root_sha256": "ef08ffdb48b8f4eb5cb27d9089bcf409d26d292ffd5970a5ffacf60215f22a80",
+        "artifact_prefix": "research/operations/cycles/20260914T000707Z-cycle90-artifacts/rpv009_v13_safety",
+        "manifest_blob": "9391fe4f49adb66b97b49ad91a69f6ce7a245b77",
+        "manifest_sha256": "df2dcb365c0f72ba9128230f501fa92f232f47dcf141592dc030b65cca461eb7",
+        "payload_root_sha256": "3db8d3c578120b2378267e2dc05b31d9095651893a3b048abbecf31fc6d8061e",
         "target_files": "125/125",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
-        "accepted_disposition": false
+        "accepted_disposition": true,
+        "decision": "REJECT",
+        "publication_commit": "5fc96ec04c98d17ad03ae518c413a2072d6b87af",
+        "result_blob": "5c57ed468c32858f38c8f2b5c2461ca60ea96167",
+        "published_files": "144/144 exact readback",
+        "gate_changes": 0,
+        "metrology_started": false,
+        "metadata_regeneration_failures_preserved": 2,
+        "tests": {
+          "target_files": "125/125",
+          "retained_v10": "120/120 x2",
+          "retained_v11": "17/17 x2",
+          "retained_v12": "23/23",
+          "retained_v13": "12/12 x2",
+          "fresh": "43/47",
+          "attacks": 40,
+          "controls": "7/7",
+          "unsafe_accepts": 4,
+          "false_rejects": 0,
+          "untyped_exceptions": 0,
+          "descriptor_delta": 0
+        },
+        "blockers": [
+          "C90-SAF-001",
+          "C90-SAF-002",
+          "C90-SAF-003",
+          "C90-SAF-004"
+        ]
       }
     }
   ],
-  "updated_at": "2026-09-14T00:23:00Z"
+  "updated_at": "2026-09-14T00:33:00Z"
 }
