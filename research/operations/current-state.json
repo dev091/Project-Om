@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 215,
-    "failed": 87,
+    "completed": 218,
+    "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T230400Z",
-  "manifest_revision": 284,
+  "manifest_revision": 285,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19839,10 +19839,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle112_mapping_v2",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T23:04:30Z",
       "started_at": "2026-09-14T23:04:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T23:15:07Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -19860,9 +19860,9 @@
         "Reviewable mapping-v2 candidate or preserved exact failure",
         "Frozen exact head suitable for independent Safety"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_MAPPING_ONLY_V2_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY. PR40 head1125993; focused54/54x2, retained40/40x2, Safety17/17x2, gate57/57x2; unsafe/false/untyped/FD/drift0. Candidate later rejected by independent Safety C112-SAF-001.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "70b5ce276b3afc9e7e684623aed0e0e3dcb4d49d4c1cb8eb7dd2b3dabb0c05bb",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "94cac37ea2d2bb191dc7a7ce44caef418cd3adca",
@@ -19879,7 +19879,24 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 40,
+        "candidate_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+        "payload_commit": "ab1f10da616c41f5dd6d09fecf59707b42ef51b9",
+        "payload_tree": "941057983d52654829ce664d9f5284b0f97e1b0d",
+        "final_tree": "c33043a471b5f826b0df02ada9491a43c719acbc",
+        "manifest_blob": "80b9063a0b49d81ef0ea4ff7a0207f824c49a527",
+        "payload_root": "70b5ce276b3afc9e7e684623aed0e0e3dcb4d49d4c1cb8eb7dd2b3dabb0c05bb",
+        "focused": "54/54 x2",
+        "retained": "40/40 x2",
+        "safety_replay": "17/17 x2",
+        "repository_gate": "57/57 x2",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "classification_drift": 0,
+        "independent_safety": "REJECT_C112-SAF-001"
       }
     },
     {
@@ -19889,10 +19906,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle112_pr38_root_contract",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T23:04:35Z",
       "started_at": "2026-09-14T23:04:35Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T23:15:31Z",
       "dependencies": [
         "phase1-workbench-global-cas-source-binding-2/ai_for_science::reproducibility_reviewer"
       ],
@@ -19909,9 +19926,9 @@
         "Independently reproducible PR38 implementer root metadata",
         "Reviewable evidence-only draft PR"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_ROOT_CONTRACT_CANDIDATE. PR41 head fa03b4d; original 5/5 payloads and 1277-byte canonical preimage reproduce bf474cfb exactly; compile PASS, targeted6/6x2, unchanged full gate147/147; 7/7 payloads plus manifest exact. Metadata-only, no workbench semantics or promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "51639a507a10d147b7d55d9a8a95dc9474192026fc1215fd552ccacd18dff31b",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "94cac37ea2d2bb191dc7a7ce44caef418cd3adca",
@@ -19922,7 +19939,21 @@
         "target_code": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
         "reproducibility_evidence_head": "a3457e8402ac02c3e0459b4b3850a6ac096a7f14",
         "claimed_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 41,
+        "candidate_head": "fa03b4d4492d91a3536e1efdfe7813b15781a8fb",
+        "payload_commit": "155600e2c476e1b501a04788a40f2e27b1852c80",
+        "payload_tree": "a3fab934",
+        "final_tree": "1208987a",
+        "manifest_blob": "fc8f982ed0fe4ee4dcb3667dc6ba3fdebe0b8f09",
+        "package_root": "51639a507a10d147b7d55d9a8a95dc9474192026fc1215fd552ccacd18dff31b",
+        "payloads_exact": "7/7 plus manifest",
+        "original_payloads_exact": "5/5",
+        "canonical_preimage_bytes": 1277,
+        "recomputed_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "targeted": "6/6 x2",
+        "repository_gate": "147/147",
+        "development_failures_preserved": 2
       }
     },
     {
@@ -19934,8 +19965,8 @@
       "execution_reference": "/root/cycle112_mapping_v2_safety",
       "status": "failed",
       "queued_at": "2026-09-14T23:14:30Z",
-      "started_at": "2026-09-14T23:14:30Z",
-      "finished_at": "2026-09-14T23:31:00Z",
+      "started_at": "2026-09-14T23:16:00Z",
+      "finished_at": "2026-09-14T23:17:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v2-1"
       ],
@@ -19952,7 +19983,7 @@
         "Independent exact-head mapping-v2 Safety verdict",
         "Precise blockers without authentication/body/gate promotion"
       ],
-      "output": "Platform content filter terminated the review before tests or findings; zero execution evidence.",
+      "output": "FAILED_PLATFORM_FILTERED_NO_EXECUTION: zero tests and zero findings; not counted as review.",
       "error": "PLATFORM_FILTERED_NO_TEST_EXECUTION",
       "output_sha256": null,
       "provenance": {
@@ -19972,7 +20003,8 @@
         "raw_publication": 0,
         "gate_promotions": 0,
         "tests_executed": 0,
-        "findings": 0
+        "findings": 0,
+        "relabeled": false
       }
     },
     {
@@ -19982,10 +20014,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle112_mapping_v2_safety_recovery",
-      "status": "running",
-      "queued_at": "2026-09-14T23:31:30Z",
-      "started_at": "2026-09-14T23:31:30Z",
-      "finished_at": null,
+      "status": "completed",
+      "queued_at": "2026-09-14T23:18:00Z",
+      "started_at": "2026-09-14T23:18:00Z",
+      "finished_at": "2026-09-14T23:31:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v2-1"
       ],
@@ -20001,9 +20033,9 @@
       "desired_outcomes": [
         "Successful independent defensive conformance verdict or exact preserved rejection"
       ],
-      "output": null,
+      "output": "REJECT_NUMERIC_JSON_TYPE_CONFUSION. PR40 14/14 payloads+manifest/root exact; focused54/54x2, retained17/17x2, repository57/57. Fresh217x2: 5 unsafe accepts/run,0 false rejects,0 untyped errors,0 FD/outcome drift. C112-SAF-001 MEDIUM; Metrology blocked.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "2fcd7f248b31d824936abc899176fb6ea7f1beff25a2304b43df113d84ed88ea",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "0774d5a0e8f61d30f18fea242d0dd416561a69d1",
@@ -20018,9 +20050,34 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "evidence_payload_commit": "7ebe59d847069edcdce1ed296b6298ceb7a0584b",
+        "evidence_head": "ff6f6fc1ddbf939240e2de52b78e382cd16ad388",
+        "evidence_final_tree": "ab3a088",
+        "evidence_manifest_blob": "ac97259dbcb17ffe238f27fb265403dce170d348",
+        "evidence_payload_root": "2fcd7f248b31d824936abc899176fb6ea7f1beff25a2304b43df113d84ed88ea",
+        "candidate_payloads_exact": "14/14 plus manifest/root",
+        "focused": "54/54 x2",
+        "retained_safety": "17/17 x2",
+        "repository_gate": "57/57",
+        "fresh": "217 x2",
+        "fresh_receipt_sha256": "cb0950e61ec452df4c74203d86ecda5bbd20ce7d4cc62b8c755b1e5f8378934f",
+        "unsafe_accepts_per_run": 5,
+        "false_rejects_per_run": 0,
+        "untyped_errors_per_run": 0,
+        "fd_delta_per_run": 0,
+        "outcome_drift": 0,
+        "findings": [
+          {
+            "id": "C112-SAF-001",
+            "severity": "MEDIUM",
+            "summary": "bool/float numeric equality bypasses exact gate and retained-failure typing"
+          }
+        ],
+        "verdict": "REJECT_NUMERIC_JSON_TYPE_CONFUSION",
+        "metrology": "BLOCKED"
       }
     }
   ],
-  "updated_at": "2026-09-14T23:32:00Z"
+  "updated_at": "2026-09-14T23:35:00Z"
 }
