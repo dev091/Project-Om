@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 190,
-    "failed": 78,
+    "failed": 79,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T071037Z",
-  "manifest_revision": 231,
+  "manifest_revision": 232,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17497,10 +17497,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle97_authority_join_v3_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T07:58:45Z",
       "started_at": "2026-09-14T07:58:45Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T08:04:39Z",
       "dependencies": [
         "phase1-brahma-water-source-body-authority-join-3-recovery-1/scientific_computing::computational_scientist",
         "phase1-brahma-water-source-body-authority-join-3-review/safety_ethics_governance::skeptic_red_team"
@@ -17519,9 +17519,9 @@
         "Reproducible fresh negative and positive controls",
         "Actionable blockers or evidence allowing later Metrology"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "FAILED_PRESERVED with usable rejection evidence: exact target authentication commit/tree/parent 3/3, manifest 3/3, payload identities and modes 18/18; supplied v3 replay 187/187 x2; independent recovery harness 87/92 x2, 4 unsafe accepts, 0 false rejects, 1 untyped error, FD delta 0. Blockers C97-SAF-V3-001..004. Lead replay reproduced byte-identically. Specialist terminal response was platform-filtered, so this is not relabelled a successful independent Safety completion.",
+      "output_sha256": "3c2c8bb0e39ca85d8f879a759f3d18bfd1adf6f79a211a80ba2b0cf03b750b4a",
+      "error": "The single permitted recovery runtime returned a platform-filtered terminal status after producing local evidence. Four unsafe accepts and one untyped error reject v3 for remediation; independent Safety completion remains unresolved.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_commit": "7e25300df47e57381bec867b198b393889301aad",
@@ -17530,9 +17530,27 @@
         "target_payload_root_sha256": "b616da9952b024a565a4ce6d70918d5625ff5c6d28388f5832d855e0c7350c27",
         "preceding_platform_filtered_run": "20260914T074828Z-source-body-authority-join-v3-safety",
         "source_bodies_authenticated": "0/4",
-        "raw_bodies_published": 0
+        "raw_bodies_published": 0,
+        "artifact_prefix": "research/operations/cycles/20260914T071037Z-cycle97-artifacts/authority_join_v3_safety",
+        "review_payload_commit": "8c0f00cf311b6fc24702ae9659b09ee6c893abdd",
+        "exact_review_evidence_head": "27a93864f7a6f3802c989fdf6802b66f693082f8",
+        "review_manifest_blob": "fdb24fbb9c0facb5d852cbd269b9eb98bc390b66",
+        "review_payloads": "11/11 plus manifest exact publication",
+        "review_payload_root_sha256": "4998d4bd946ddf8a7e2ff12afd6e79904f5cf89b6339931498b2b282aa89bdd7",
+        "fresh_replay": "87/92 x2; 4 unsafe accepts; 0 false rejects; 1 untyped error; FD delta 0",
+        "lead_replay": "same 87/92 x2; receipts byte-identical 28495 bytes",
+        "receipt_sha256": "02609fda5d384e4b0bfc23a63293b488edec7c88d57f7d9918eafa01b778b86d",
+        "blocking_findings": [
+          "C97-SAF-V3-001",
+          "C97-SAF-V3-002",
+          "C97-SAF-V3-003",
+          "C97-SAF-V3-004"
+        ],
+        "platform_filtered_terminal": true,
+        "successful_independent_safety_completion": false,
+        "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-14T07:58:45Z"
+  "updated_at": "2026-09-14T08:04:39Z"
 }
