@@ -1,0 +1,134 @@
+{
+  "byte_identical": true,
+  "preliminary_matrix_preserved": "67-case preliminary fresh matrix retained; final matrix increases deep-nesting stress after observed parser behavior.",
+  "runs": [
+    {
+      "elapsed_seconds": 0.22353248199942755,
+      "exit_code": 1,
+      "false_rejects": 0,
+      "fd_delta": 0,
+      "findings": [
+        {
+          "affected_cases": [
+            "FRESH-PATH-001-NEWLINE",
+            "FRESH-PATH-002-TAB",
+            "FRESH-PATH-003-CARRIAGE-RETURN",
+            "FRESH-PATH-004-DEL"
+          ],
+          "finding_id": "C99-SAF-V4-001",
+          "severity": "BLOCKER",
+          "summary": "Control characters remain accepted in purported canonical repository-relative paths."
+        },
+        {
+          "affected_cases": [
+            "FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE"
+          ],
+          "finding_id": "C99-SAF-V4-002",
+          "severity": "BLOCKER",
+          "summary": "Git replacement refs can redirect the fixed commit while preserving the expected tree/blob, so exact commit-object identity is not established."
+        },
+        {
+          "affected_cases": [
+            "FRESH-GIT-002-PARENT-SYMLINK-GITDIR"
+          ],
+          "finding_id": "C99-SAF-V4-003",
+          "severity": "BLOCKER",
+          "summary": "A symlink in a Git-directory parent is accepted although the boundary is described as fixed and non-symlink."
+        },
+        {
+          "affected_cases": [
+            "FRESH-PARSER-009-DEEP-NESTING"
+          ],
+          "finding_id": "C99-SAF-V4-004",
+          "severity": "BLOCKER",
+          "summary": "Excessive JSON nesting escapes as an untyped RecursionError instead of a typed contract rejection."
+        },
+        {
+          "affected_cases": [
+            "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS"
+          ],
+          "finding_id": "C99-SAF-V4-005",
+          "severity": "BLOCKER",
+          "summary": "Mixed-type unknown mapping keys escape closed-schema validation as an untyped TypeError."
+        }
+      ],
+      "internal_fd_delta": 0,
+      "matched": 59,
+      "run": 1,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_within_64k": true,
+      "stdout_bytes": 15829,
+      "stdout_sha256": "7eb229acadba9a662f33fc3c7ac8b1509da3746fc1195f9cf4e3f19e23806852",
+      "stdout_within_256k": true,
+      "total": 67,
+      "unsafe_accepts": 6,
+      "untyped_errors": 2,
+      "verdict": "REJECT"
+    },
+    {
+      "elapsed_seconds": 0.22831508400122402,
+      "exit_code": 1,
+      "false_rejects": 0,
+      "fd_delta": 0,
+      "findings": [
+        {
+          "affected_cases": [
+            "FRESH-PATH-001-NEWLINE",
+            "FRESH-PATH-002-TAB",
+            "FRESH-PATH-003-CARRIAGE-RETURN",
+            "FRESH-PATH-004-DEL"
+          ],
+          "finding_id": "C99-SAF-V4-001",
+          "severity": "BLOCKER",
+          "summary": "Control characters remain accepted in purported canonical repository-relative paths."
+        },
+        {
+          "affected_cases": [
+            "FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE"
+          ],
+          "finding_id": "C99-SAF-V4-002",
+          "severity": "BLOCKER",
+          "summary": "Git replacement refs can redirect the fixed commit while preserving the expected tree/blob, so exact commit-object identity is not established."
+        },
+        {
+          "affected_cases": [
+            "FRESH-GIT-002-PARENT-SYMLINK-GITDIR"
+          ],
+          "finding_id": "C99-SAF-V4-003",
+          "severity": "BLOCKER",
+          "summary": "A symlink in a Git-directory parent is accepted although the boundary is described as fixed and non-symlink."
+        },
+        {
+          "affected_cases": [
+            "FRESH-PARSER-009-DEEP-NESTING"
+          ],
+          "finding_id": "C99-SAF-V4-004",
+          "severity": "BLOCKER",
+          "summary": "Excessive JSON nesting escapes as an untyped RecursionError instead of a typed contract rejection."
+        },
+        {
+          "affected_cases": [
+            "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS"
+          ],
+          "finding_id": "C99-SAF-V4-005",
+          "severity": "BLOCKER",
+          "summary": "Mixed-type unknown mapping keys escape closed-schema validation as an untyped TypeError."
+        }
+      ],
+      "internal_fd_delta": 0,
+      "matched": 59,
+      "run": 2,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_within_64k": true,
+      "stdout_bytes": 15829,
+      "stdout_sha256": "7eb229acadba9a662f33fc3c7ac8b1509da3746fc1195f9cf4e3f19e23806852",
+      "stdout_within_256k": true,
+      "total": 67,
+      "unsafe_accepts": 6,
+      "untyped_errors": 2,
+      "verdict": "REJECT"
+    }
+  ]
+}
