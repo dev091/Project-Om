@@ -1,0 +1,24 @@
+{
+  "schema_version": "project-om.rpv009-v15-regression-plan.v1",
+  "status": "BLOCKED_UNEXECUTED_NO_CANDIDATE",
+  "reason": "mandatory pre-work authentication of the exact v14 source package failed",
+  "planned_cases": [
+    {"id": "C91-SAF-001", "expected": "E_SOURCE_FILE", "requirement": "reject symlinked package root"},
+    {"id": "C91-SAF-002", "expected": "E_SOURCE_FILE", "requirement": "reject symlink in every parent path component"},
+    {"id": "C91-SAF-003", "expected": "E_SOURCE_MANIFEST", "requirement": "closed inventory rejects unbound extra file"},
+    {"id": "C91-SAF-004", "expected": "E_SOURCE_MANIFEST", "requirement": "artifact_count is mandatory and exact int"},
+    {"id": "C91-SAF-005", "expected": "E_SOURCE_MANIFEST", "requirement": "artifact_count equals len(artifacts) exactly"},
+    {"id": "C91-SAF-006", "expected": "E_SOURCE_MANIFEST", "requirement": "lifecycle/order fields are internally consistent and caller order has no authority"}
+  ],
+  "retained_suites_not_executed": {
+    "v10": "120/120 x2 claimed by rejected upstream evidence",
+    "v11": "17/17 x2 claimed by rejected upstream evidence",
+    "v12": "23/23 claimed by rejected upstream evidence",
+    "v13": "12/12 x2 claimed by rejected upstream evidence",
+    "v14": "12/12 x2 claimed by rejected upstream evidence"
+  },
+  "unsafe_accepts": null,
+  "false_rejects": null,
+  "untyped_exceptions": null,
+  "descriptor_delta": null
+}
