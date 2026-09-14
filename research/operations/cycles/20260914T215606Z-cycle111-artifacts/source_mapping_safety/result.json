@@ -1,0 +1,44 @@
+{
+  "schema_version": "project-om.specialist-result.v1",
+  "task_id": "phase1-remediation-2-source-mapping-cycle111-safety",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle111_source_mapping_safety",
+  "fixed_target": "3e0ce1393b3b181ed467a553ab20981e14bf3951",
+  "verdict": "REJECT_UNBOUND_DOCUMENT_IDENTITY_AND_UNTYPED_INPUT_ERRORS",
+  "authentication": "52/52 upstream/candidate payloads exact; four manifests and roots exact",
+  "supplied_replay": "40/40 x2 PASS; repository gate 54/54 PASS",
+  "fresh_review": "17 cases x2; 4 unsafe accepts, 10 untyped errors, 0 false rejects, FD delta 0 per run",
+  "findings": [
+    {
+      "id": "C111-SAF-001",
+      "severity": "HIGH",
+      "finding": "candidate_id is not validated and non_authority_notice is not constrained; four identity/scope mutations were accepted.",
+      "falsification": "Exact candidate_id and a typed, fixed non-authority scope are validated before success."
+    },
+    {
+      "id": "C111-SAF-002",
+      "severity": "HIGH",
+      "finding": "Nine non-string body_id/source_id/shared_key variants escape as TypeError rather than MappingAuthorityError.",
+      "falsification": "Type-check all mapping fields before regex or concatenation; every variant returns a typed code."
+    },
+    {
+      "id": "C111-SAF-003",
+      "severity": "MEDIUM",
+      "finding": "A 5000-digit JSON integer escapes strict_json as ValueError.",
+      "falsification": "Catch and type integer-conversion/range failures and bound integer syntax/value."
+    }
+  ],
+  "decision": {
+    "mapping_candidate_accepted": false,
+    "cycle95_status": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "next": "Separately versioned remediation, then fresh exact-head Safety. Metrology must not start on this rejected head.",
+  "certification": "Defensive data-integrity review only; no scientific, institutional, physical, safety-gate or production certification."
+}

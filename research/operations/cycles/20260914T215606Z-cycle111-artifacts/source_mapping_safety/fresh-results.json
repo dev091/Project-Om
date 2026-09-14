@@ -1,0 +1,54 @@
+{
+  "schema_version": "project-om.cycle111-source-mapping-safety-fresh.v1",
+  "target": "3e0ce1393b3b181ed467a553ab20981e14bf3951",
+  "runs": [
+    {
+      "run": 1,
+      "cases": 17,
+      "accepts": 6,
+      "typed_rejects": 1,
+      "untyped_errors": 10,
+      "fd_delta": 0
+    },
+    {
+      "run": 2,
+      "cases": 17,
+      "accepts": 6,
+      "typed_rejects": 1,
+      "untyped_errors": 10,
+      "fd_delta": 0
+    }
+  ],
+  "deterministic": true,
+  "classifications": {
+    "expected_semantic_accepts": [
+      "reformatted mapping with unchanged fields",
+      "trailing whitespace with unchanged fields"
+    ],
+    "unsafe_accepts": [
+      "candidate_id changed to attacker value",
+      "candidate_id null",
+      "non_authority_notice changed to ALL BODIES AUTHENTICATED",
+      "non_authority_notice null"
+    ],
+    "untyped_errors": [
+      "integer body_id TypeError",
+      "integer source_id TypeError",
+      "integer shared_key TypeError",
+      "null body_id TypeError",
+      "null source_id TypeError",
+      "null shared_key TypeError",
+      "list body_id TypeError",
+      "object source_id TypeError",
+      "boolean shared_key TypeError",
+      "5000-digit gate_promotions ValueError"
+    ],
+    "typed_rejects": [
+      "deep unknown JSON CLOSED_SCHEMA_VIOLATION"
+    ]
+  },
+  "unexpected_accepts_per_run": 4,
+  "false_rejects_per_run": 0,
+  "untyped_errors_per_run": 10,
+  "mapping_body_separation": "Every accepted decision still returned 4 mappings, 0 first/second/body authentication, 0 raw publication/promotions, Phase1 IN_PROGRESS."
+}
