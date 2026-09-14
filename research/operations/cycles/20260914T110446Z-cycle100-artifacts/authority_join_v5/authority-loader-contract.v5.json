@@ -1,0 +1,37 @@
+{
+  "schema_version": "project-om.authority-loader-contract.v5",
+  "candidate_id": "C100-AUTHORITY-JOIN-V5",
+  "production_boundary": {
+    "git_directory": ".repository-object-db",
+    "caller_selectable": false,
+    "required_git_plumbing": ["for-each-ref --format=%(refname) refs/replace", "cat-file -t <commit>", "ls-tree -z <commit> -- <path>", "cat-file blob <blob>"],
+    "required_bindings": ["commit", "path", "mode", "object_type", "git_blob", "bytes", "sha256"],
+    "replacement_object_policy": "GIT_NO_REPLACE_OBJECTS=1_AND_REJECT_ANY_REFS_REPLACE_ENTRY",
+    "git_directory_parent_policy": "LEXICAL_LSTAT_EVERY_COMPONENT_REJECT_ANY_SYMLINK",
+    "unavailable_disposition": "AUTHORITY_UNAVAILABLE"
+  },
+  "parser_and_path_policy": {
+    "duplicate_json_members": "TYPED_REJECT",
+    "excessive_json_nesting": "TYPED_REJECT_WITHOUT_RECURSIONERROR_LEAK",
+    "heterogeneous_mapping_keys": "TYPED_REJECT_BEFORE_SET_SORT",
+    "repository_path_ascii_controls": "REJECT_U0000_THROUGH_U001F_AND_U007F",
+    "valid_utf8_repository_paths": "ALLOW_WHEN_OTHER_CANONICAL_RULES_PASS"
+  },
+  "local_path_policy": {
+    "ordinary_regular_file": "NON_AUTHORITY",
+    "symlink": "REJECT_BEFORE_CONTENT",
+    "hardlink_or_multilink": "REJECT_BEFORE_CONTENT",
+    "fifo": "REJECT_BEFORE_CONTENT",
+    "device": "REJECT_BEFORE_CONTENT",
+    "other_non_regular": "REJECT_BEFORE_CONTENT"
+  },
+  "synthetic_git_policy": {
+    "purpose": "MECHANICS_TEST_ONLY",
+    "authority_state": "SYNTHETIC_NON_AUTHORITY",
+    "may_authenticate_external_source": false,
+    "may_authorize_sb_mapping": false,
+    "may_promote_gate": false
+  },
+  "current_runtime_state": "AUTHORITY_UNAVAILABLE",
+  "current_effect": {"accepted_mappings": "0/4", "source_bodies_authenticated": "0/4", "publishable_full_bodies": "0/4", "raw_bodies_published": 0, "gate_promotions": 0, "phase1": "IN_PROGRESS"}
+}

@@ -1,0 +1,174 @@
+{
+  "blocker_disposition": [
+    {
+      "finding_id": "C99-SAF-V4-001",
+      "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "finding_id": "C99-SAF-V4-002",
+      "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "finding_id": "C99-SAF-V4-003",
+      "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "finding_id": "C99-SAF-V4-004",
+      "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "finding_id": "C99-SAF-V4-005",
+      "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "candidate_runs": {
+    "byte_identical": true,
+    "cases": "206/206 ×2",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "false_rejects": 0,
+    "fd_delta": 0,
+    "new_regressions_controls": "14/14 ×2",
+    "receipt_identities": [
+      {
+        "bytes": 42538,
+        "git_blob": "eefee33895a9014ea5494917146aa9dbe1308bc6",
+        "path": "candidate-run-1.json",
+        "sha256": "2033619e7af2ffbcc789e42b94c6e18fca6954a92ba74f17a4b63cba16027263"
+      },
+      {
+        "bytes": 42538,
+        "git_blob": "eefee33895a9014ea5494917146aa9dbe1308bc6",
+        "path": "candidate-run-2.json",
+        "sha256": "2033619e7af2ffbcc789e42b94c6e18fca6954a92ba74f17a4b63cba16027263"
+      }
+    ],
+    "retained_v4": "192/192 ×2",
+    "timings": [
+      "elapsed_seconds=0.196 user_seconds=0.146 system_seconds=0.051",
+      "elapsed_seconds=0.189 user_seconds=0.138 system_seconds=0.053"
+    ],
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "commands": {
+    "candidate": "env PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v5.py",
+    "limits": {
+      "stderr_limit_bytes": 65536,
+      "stdout_limit_bytes": 262144,
+      "timeout_seconds": 30
+    },
+    "retained_fresh67": "env PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_cycle99_fresh67.py",
+    "retained_prior92": "env PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 retained_cycle99_prior92.py"
+  },
+  "ended_at_utc": "2026-09-14T11:15:24Z",
+  "execution_environment": {
+    "git": "2.51.1",
+    "kernel": "Linux 6.18.44 x86_64",
+    "python": "3.12.14",
+    "timeout": "GNU coreutils 9.4"
+  },
+  "failed_execution_preserved": {
+    "finalizer_compile": {
+      "accepted": false,
+      "cause": "unterminated string in first finalize revision",
+      "exit_code": 1
+    },
+    "first_manifest": {
+      "accepted": false,
+      "cause": "stdout redirection mutated finalize-output.json after it was inventoried",
+      "matched_payloads": "51/52",
+      "preserved_as": "preliminary-invalid-artifact-manifest.json"
+    },
+    "timing_commands": {
+      "accepted": false,
+      "cause": "/usr/bin/time unavailable",
+      "exit_codes": [
+        127,
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      "retry_count_per_operation": 1
+    }
+  },
+  "gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "limitations": [
+    "This is bounded local developer evidence, not independent Safety or Metrology acceptance.",
+    "Synthetic Git repositories test mechanics only; they do not authenticate external source bodies.",
+    "The fixed production object database remains unavailable and source bodies remain 0/4."
+  ],
+  "next_required_task": "Publish the exact v5 head, then perform fresh exact-head independent Safety before Metrology.",
+  "retained_safety_replays": {
+    "fresh67": {
+      "byte_identical": true,
+      "cases": "67/67 ×2",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "receipt_identities": [
+        {
+          "bytes": 14573,
+          "git_blob": "ccd920a5621853f35f8e289f38a2653c3adcfac2",
+          "path": "fresh67-run-1.json",
+          "sha256": "a1fb82cc1216ed8de587bf970ac607452d00746c9771f5dc763d33030c7b5617"
+        },
+        {
+          "bytes": 14573,
+          "git_blob": "ccd920a5621853f35f8e289f38a2653c3adcfac2",
+          "path": "fresh67-run-2.json",
+          "sha256": "a1fb82cc1216ed8de587bf970ac607452d00746c9771f5dc763d33030c7b5617"
+        }
+      ],
+      "timings": [
+        "elapsed_seconds=0.220 user_seconds=0.158 system_seconds=0.063",
+        "elapsed_seconds=0.218 user_seconds=0.163 system_seconds=0.055"
+      ]
+    },
+    "prior92": {
+      "byte_identical": true,
+      "cases": "92/92 ×2",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "receipt_identities": [
+        {
+          "bytes": 22380,
+          "git_blob": "8f9ec872ad60864d1bca927e8658c1b3d8fd6f64",
+          "path": "prior92-run-1.json",
+          "sha256": "3115660a6e8a1a3e4754b393c20a9e3822d0a7d823ec2fe6017beb2c57338395"
+        },
+        {
+          "bytes": 22380,
+          "git_blob": "8f9ec872ad60864d1bca927e8658c1b3d8fd6f64",
+          "path": "prior92-run-2.json",
+          "sha256": "3115660a6e8a1a3e4754b393c20a9e3822d0a7d823ec2fe6017beb2c57338395"
+        }
+      ],
+      "timings": [
+        "elapsed_seconds=0.108 user_seconds=0.081 system_seconds=0.027",
+        "elapsed_seconds=0.117 user_seconds=0.101 system_seconds=0.016"
+      ]
+    },
+    "review_independence": "NOT_INDEPENDENT_LOCAL_REMEDIATION_REPLAY_ONLY"
+  },
+  "runtime_id": "/root/cycle100_authority_join_v5",
+  "schema_version": "project-om.authority-join-v5-specialist-result.v1",
+  "started_at_utc": "2026-09-14T11:05:00Z",
+  "task_id": "phase1-brahma-water-source-body-authority-join-5-remediation-1",
+  "team_role": "scientific_computing::computational_scientist",
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY"
+}
