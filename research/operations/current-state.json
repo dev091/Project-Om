@@ -7,7 +7,7 @@
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T010658Z",
-  "manifest_revision": 208,
+  "manifest_revision": 209,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16348,8 +16348,8 @@
       "agent_id": "scientific_computing::computational_scientist",
       "team_id": "scientific_computing",
       "role": "computational_scientist",
-      "status": "running",
-      "run_id": "20260914T012552Z-rpv009-v15-recovery",
+      "status": "failed",
+      "run_id": "20260914T012748Z-rpv009-v15-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle91_v15_recovery",
       "question": "Construct a separately versioned v15 synthetic verifier candidate that closes all six Cycle91 v14 Safety blockers without weakening retained cases.",
@@ -16373,9 +16373,9 @@
       ],
       "queued_at": "2026-09-14T01:24:36Z",
       "started_at": "2026-09-14T01:25:52Z",
-      "finished_at": null,
-      "output": null,
-      "error": null,
+      "finished_at": "2026-09-14T01:29:26Z",
+      "output": "NO_CANDIDATE_SOURCE_AUTHENTICATION_FAILED: exact v14 manifest authenticated, but exact publication tree contradicted two archive bindings. source-v13.tar.gz declared 188903 bytes/blob c799ac… vs tree 344935/431cf3…; source-safety.tar.gz declared 209929/68fc2d… vs tree 382395/2829ae…. Fail-closed verifier 2/2 with identical output; no retained or v15 tests executed; no candidate created.",
+      "error": "Mandatory source authentication failed on 2/16 v14 payload identities; Cycle91 Safety exact-target-authentication claim invalidated. Remediation stopped before candidate construction.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260914T010658Z",
@@ -16388,9 +16388,98 @@
         "queued_at": "2026-09-14T01:24:36Z",
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "started_at": "2026-09-14T01:25:52Z",
-        "start_state_blob": "6b8eb896b65d96dcefeb604aebc4eb227d944d1b"
+        "start_state_blob": "6b8eb896b65d96dcefeb604aebc4eb227d944d1b",
+        "orchestrator_start_run_id": "20260914T012552Z-rpv009-v15-recovery",
+        "specialist_runtime_id": "20260914T012748Z-rpv009-v15-recovery",
+        "specialist_started_at": "2026-09-14T01:27:48Z",
+        "finished_at": "2026-09-14T01:29:26Z",
+        "decision": "NO_CANDIDATE_SOURCE_AUTHENTICATION_FAILED",
+        "accepted_disposition": true,
+        "candidate_created": false,
+        "source_v14_tree": "e0689c9226e57b873ec5dcd572e96310761841d3",
+        "mismatches": [
+          {
+            "path": "source-v13.tar.gz",
+            "declared_bytes": 188903,
+            "declared_blob": "c799acb92c3a1ae171e1bff5c75e9f1391fedc96",
+            "observed_bytes": 344935,
+            "observed_blob": "431cf346120ce25c05ce8f93f66dc5095849e2f4"
+          },
+          {
+            "path": "source-safety.tar.gz",
+            "declared_bytes": 209929,
+            "declared_blob": "68fc2d7c9ac64316b0f54ee10d95abee3f47d942",
+            "observed_bytes": 382395,
+            "observed_blob": "2829ae506efe8d0bf4a53de8b1d1aaf27580db91"
+          }
+        ],
+        "tests": {
+          "source_authentication_fail_closed": "2/2",
+          "exit_codes": "1/1",
+          "output_sha256_each": "88363699f126817fb3af4855d7a825a5037abf9bc2c4e95c80906499d9ff26e6",
+          "retained_suites_executed": 0,
+          "v15_regressions_executed": 0
+        },
+        "safety_result_status": "REJECT_AND_FINDINGS_PRESERVED_BUT_EXACT_TARGET_AUTHENTICATION_INVALIDATED",
+        "publication_commit": "3ab2bcf5f88a346801112547cf4b2ab1c4bb45ac",
+        "artifact_prefix": "research/operations/cycles/20260914T010658Z-cycle91-artifacts/rpv009_v15_no_candidate",
+        "manifest_blob": "5b5e6c91472a504f588c662383b823941ba7056c",
+        "manifest_sha256": "21aaa610721664e85e8359dbb556336c5b3a7b162c164a88021ece7bf52ab30a",
+        "payload_root_sha256": "39c71ea2ba09dc47bb9a2384335ac1a6197702d8dd87983502c56ef9cbea3e0a",
+        "result_blob": "2e5205c4ad5cdacb59a6443384c5650f592806d5",
+        "published_files": "11/11 exact readback",
+        "receipt_1_commit": "978cb9304c453dbef1fdce4c27574daa1a9fe58f",
+        "receipt_1_blob": "ef79ca4f2e266d118489f46d14ad74c1f7f0c3e8",
+        "receipt_2_commit": "0c7df3d62a8b890237fa6e299237e0018c66325d",
+        "gate_changes": 0,
+        "metrology_started": false
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-1/scientific_computing::computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "status": "queued",
+      "run_id": null,
+      "backend": null,
+      "execution_reference": null,
+      "question": "Create an immutable binary-safe v14 evidence republication/integrity recovery that binds actual repository blob bytes and invalidates false exact-authentication claims before v15 resumes.",
+      "ownership": "Future-cycle disjoint integrity-recovery artifacts/source branch if code is required; no overwrite, merge, deployment, external calls, source acquisition, credentials/permissions, messages, experiments or physical actions.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-15-recovery/scientific_computing::computational_scientist"
+      ],
+      "acceptance_criteria": [
+        "Start from exact v14 commit/tree and preserve the two archive mismatches",
+        "Use a binary-safe repository write path or omit archives and bind immutable source blob identities without text conversion",
+        "Closed manifest universe must match path/mode/blob/bytes/SHA256 at the exact published commit",
+        "Add verifier regression that rejects a manifest whose target directory contains different blobs",
+        "Publish candidate then require independent exact-head Safety and Metrology ordering",
+        "Do not relabel Cycle90/Cycle91 failures or change Phase1/RPV/Safety/Vishnu/Mahesh/freeze gates"
+      ],
+      "desired_outcomes": [
+        "Exact repository-backed binary-safe recovery envelope",
+        "No false 19/19 or 16/16 authentication claim",
+        "A reviewable next candidate for independent Safety"
+      ],
+      "queued_at": "2026-09-14T01:33:18Z",
+      "started_at": null,
+      "finished_at": null,
+      "output": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T010658Z",
+        "source_v14_commit": "d51691a536ea07a3949925ed4242dbb219d2ef0c",
+        "source_v14_tree": "e0689c9226e57b873ec5dcd572e96310761841d3",
+        "source_v14_manifest_blob": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+        "source_auth_failure_commit": "3ab2bcf5f88a346801112547cf4b2ab1c4bb45ac",
+        "source_auth_failure_manifest_blob": "5b5e6c91472a504f588c662383b823941ba7056c",
+        "mismatch_count": 2,
+        "queued_at": "2026-09-14T01:33:18Z",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T01:25:52Z"
+  "updated_at": "2026-09-14T01:33:18Z"
 }
