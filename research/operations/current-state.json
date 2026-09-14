@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 188,
-    "failed": 75,
+    "failed": 76,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T061241Z",
-  "manifest_revision": 225,
+  "manifest_revision": 226,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17218,10 +17218,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle96_authority_join_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T06:30:22Z",
       "started_at": "2026-09-14T06:30:22Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T06:40:05Z",
       "dependencies": [
         "phase1-brahma-water-source-body-authority-join-1/epistemology_frontier::principal_investigator"
       ],
@@ -17239,9 +17239,9 @@
         "Fresh adversarial evidence with no shared conclusions",
         "Actionable blockers for next source-body step"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "REJECT: target authentication 65/65 PASS; published validator 24/24 x2 byte-identical; preliminary 22/24 failure preserved; fresh attacks 16/30 x2 with 13 unsafe accepts, 1 untyped error, 0 false rejects; six blockers C96-SAF-001..006; mappings/authenticated/publishable bodies 0/4; raw publication and gate promotions 0.",
+      "output_sha256": "d70592752f6a24d81f1d03b3ece93e8a35447217c6a8dfe9c99736d3276ea056",
+      "error": "Independent Safety rejected v1 for caller-forgeable authority and publisher proof, open schemas/hidden promotions, mutable evidence transcription, keyword-only Rossini inference, and an untyped malformed-gate path.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "target_commit": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
@@ -17249,9 +17249,65 @@
         "manifest_blob": "ae5e6e69045dc7c57aeebf67aab4ad1a12494557",
         "payload_root_sha256": "f2e24a8d622996574bb64a5e8e0908f111d8adaf1c64a95a3debeeac4569ccf9",
         "source_bodies_authenticated": "0/4",
+        "raw_bodies_published": 0,
+        "review_payload_commit": "f6eb54f7648b6ded1579bb775451375d4e9e0f6a",
+        "exact_review_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+        "review_manifest_blob": "de7bfe5fa9be79a2d5e0c8a4e3e133b92caee04d",
+        "review_payloads": "9/9 plus manifest exact readback",
+        "review_payload_root_sha256": "d39b3a4e3a50439c1bc789c1e8365a41b76d7fd77ca25e32c39a39248d727d19",
+        "fresh_replay": "16/30 x2; 13 unsafe accepts; 1 untyped error",
+        "blocking_findings": [
+          "C96-SAF-001",
+          "C96-SAF-002",
+          "C96-SAF-003",
+          "C96-SAF-004",
+          "C96-SAF-005",
+          "C96-SAF-006"
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-authority-join-2-recovery-1/scientific_computing::computational_scientist",
+      "run_id": "20260914T064536Z-source-body-authority-join-v2-recovery",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle96_authority_join_v2",
+      "status": "running",
+      "queued_at": "2026-09-14T06:45:36Z",
+      "started_at": "2026-09-14T06:45:36Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-authority-join-1-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Can a separately versioned v2 authority-join loader close all six Cycle96 Safety blockers using only verifier-owned immutable repository records while preserving 0/4 mappings and body authentication?",
+      "ownership": "Unique Cycle96 authority_join_v2 local artifacts only; no Git/raw-body/PR/main/deployment/credential/permission/billing/external-message/physical writes; exact immutable Safety head 344132d2cfea97dd5f4beda6e5ac7492f5c19c39.",
+      "acceptance_criteria": [
+        "Read and preserve v1 candidate, independent Safety rejection, and all C96-SAF-001..006 findings",
+        "Implement a closed typed loader that derives authority only from verifier-owned exact repository records, never caller flags or embedded publisher proof",
+        "Reject unknown keys, aliases, hidden promotions, mutable evidence transcriptions, keyword-only employment inference, and malformed containers with typed errors",
+        "Replay retained 24 and Safety fresh 30 cases as regressions plus new controls twice with byte-identical outputs",
+        "Keep mappings, authenticated and publishable bodies 0/4; raw publication and gate promotions 0; publish only bounded reviewable candidate artifacts"
+      ],
+      "desired_outcomes": [
+        "Separately versioned v2 recovery candidate",
+        "Executable exact-record loader and regression suite",
+        "Explicit unresolved external authority dependencies"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_commit": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+        "target_candidate_commit": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+        "target_safety_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+        "safety_manifest_blob": "de7bfe5fa9be79a2d5e0c8a4e3e133b92caee04d",
+        "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0
       }
     }
   ],
-  "updated_at": "2026-09-14T06:30:22Z"
+  "updated_at": "2026-09-14T06:45:36Z"
 }
