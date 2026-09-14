@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "environment": {
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.5",
+    "httpx": "0.28.1",
+    "uvicorn": "0.53.0"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest -v tests.test_repository_trust tests.test_self_improvement tests.test_workbench tests.test_improvement_integration",
+      "exit_code": 0,
+      "passed": 98,
+      "total": 98,
+      "duration_seconds": 3.803
+    },
+    {
+      "command": "python -m compileall -q src && python -m unittest discover -s tests -p 'test_*.py' -v",
+      "attempt": 1,
+      "exit_code": 1,
+      "passed": 136,
+      "total": 137,
+      "errors": 1,
+      "error": "ModuleNotFoundError: No module named 'fastapi'"
+    },
+    {
+      "command": "python -m pip install -r requirements.txt",
+      "attempt": 1,
+      "exit_code": 0,
+      "purpose": "install exact declared host dependencies before single retry"
+    },
+    {
+      "command": "python -m compileall -q src && python -m unittest discover -s tests -p 'test_*.py' -v",
+      "attempt": 2,
+      "exit_code": 0,
+      "passed": 139,
+      "total": 139,
+      "duration_seconds": 4.036
+    },
+    {
+      "command": "python -m examples.run_workbench --output /tmp/om-cycle107-pr2-workbench --source-revision 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+      "exit_code": 0,
+      "duration_seconds": 0.136,
+      "run_id": "workbench-20260914T182333344891Z-9ef2aecb7cb64f05989d013d720d6d50"
+    },
+    {
+      "command": "python -m examples.run_workbench --output /tmp/om-cycle107-pr2-workbench-repeat --source-revision 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+      "exit_code": 0,
+      "duration_seconds": 0.176,
+      "run_id": "workbench-20260914T182455052309Z-42bdb1d8bb7046b48af089d2d18d97a9"
+    }
+  ],
+  "workbench_limits": {
+    "task_timeout_seconds": 30.0,
+    "batch_timeout_seconds": 120.0,
+    "maximum_tasks": 32,
+    "parallel_commands": 2,
+    "combined_stdout_stderr_output_limit_bytes": 262144
+  }
+}

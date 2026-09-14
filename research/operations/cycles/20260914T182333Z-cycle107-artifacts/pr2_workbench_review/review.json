@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "task_id": "P1-W01",
+  "operation_id": "phase1-workbench-independent-review-1",
+  "team": "ai_for_science",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle107_pr2_workbench_review",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 2,
+    "state": "open_draft_unmerged",
+    "submitted_review_count": 0,
+    "head": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+    "base_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "authenticated_files": 87,
+    "authentication_failures": 0
+  },
+  "verdict": "REJECT_INSTITUTIONAL_ACCEPTANCE_BOUNDED_SOFTWARE_EVIDENCE_ONLY",
+  "acceptance": {
+    "repository_backed_source_identity": "pass_bounded",
+    "actual_bounded_execution": "pass_bounded",
+    "per_case_regression_protection": "pass_bounded",
+    "time_and_output_limits": "pass_bounded_combined_stream",
+    "leakage_resistant_validation": "reject",
+    "durable_cross_run_validation_reuse_protection": "reject",
+    "trustworthy_append_only_learning_ledger": "reject_institutional",
+    "honest_one_percent_and_capability_semantics": "pass_bounded"
+  },
+  "test_results": {
+    "targeted": {"passed": 98, "total": 98, "errors": 0, "duration_seconds": 3.803},
+    "full_gate_initial": {"passed": 136, "total": 137, "errors": 1, "error": "missing host dependency fastapi"},
+    "dependency_action": "one permitted install from exact requirements.txt",
+    "full_gate_retry": {"passed": 139, "total": 139, "errors": 0, "duration_seconds": 4.036}
+  },
+  "findings": [
+    {"id": "C107-W01-001", "severity": "blocking", "title": "durable validation history is not wired into the CLI"},
+    {"id": "C107-W01-002", "severity": "blocking", "title": "validation, reference and evaluator policy are public and in-process"},
+    {"id": "C107-W01-003", "severity": "blocking", "title": "append-only ledger integrity lacks repository-backed continuing head provenance"},
+    {"id": "C107-W01-004", "severity": "bounded_limitation", "title": "output limit applies to merged stdout and stderr"}
+  ],
+  "gate_effect": {
+    "pr2_acceptance": "rejected",
+    "phase1": "IN_PROGRESS",
+    "scientific_or_system_capability_certified": false,
+    "production_promotion_performed": false,
+    "other_gates_cleared": []
+  }
+}
