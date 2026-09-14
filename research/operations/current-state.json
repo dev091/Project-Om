@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 207,
-    "failed": 86,
+    "completed": 209,
+    "failed": 87,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T200155Z",
-  "manifest_revision": 274,
+  "manifest_revision": 275,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19212,10 +19212,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle109_authority_path_v4_metrology",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T20:01:55Z",
       "started_at": "2026-09-14T20:01:55Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T20:12:17Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v4-safety-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -19232,9 +19232,9 @@
         "Independent exact-head verdict",
         "Reproducible manifest-last evidence or preserved failure"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANONICAL_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION. Candidate 14/14, Safety15/15, sources7/7, activation40/40 and prior exact records4/4 authenticated. Candidate replay 691/691 x2=1382 and Safety fresh 146/146 x2=292; unsafe/false/untyped/FD/drift 0/0/0/0/0. Initial repository gate environment failed after 39 tests with hidden fastapi; failure preserved; one diagnosed exact-environment retry 41/41 PASS. Recursive diff found exactly five raw leaf fields, not prior claimed six; bounded observation-only canonicalization produced identical SHA256 0514e637.... Finding C109-MET-001 documentation_nonblocking; no new blocker or promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "e0f5b584a84760a668ad06de5c0a92f1a927bbb74184c7583056605f60767a99",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "53d38d7a6f7f61c44a3d5864143b042e18f80289",
@@ -19248,7 +19248,37 @@
         "target_root": "9455c3b0db75f325e1e70fb99825dd76e95e117dd72a961ed716bca3af0942aa",
         "safety_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
         "safety_manifest_blob": "07ff1e3103a78df3da92be14159fda476ef5370a",
-        "safety_root": "37591a9c56cd658428c1573a0847f45fbead2ea674d1d0ea793c1860fe1f9297"
+        "safety_root": "37591a9c56cd658428c1573a0847f45fbead2ea674d1d0ea793c1860fe1f9297",
+        "authentication": "candidate14/14; Safety15/15; sources7/7; activation40/40; prior records4/4",
+        "candidate_replay": "691/691 x2 = 1382",
+        "safety_replay": "146/146 x2 = 292",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "unexpected_drift": 0,
+        "repository_gate_initial": "39 tests plus import error; preserved",
+        "repository_gate_retry": "41/41 PASS",
+        "candidate_receipt_sha256": "87649f965aaf59eda1b8f17104527abc8f2a11ad632a1e5f426b3f1217562650",
+        "candidate_receipt_bytes": 129299,
+        "safety_receipt_sha256": "35d0642b7d77c7cf98e470e9d0b96226a931e5d9f9ad3c0abd60c13e32be8850",
+        "safety_receipt_bytes": 27361,
+        "canonicalization_fields": 5,
+        "prior_documented_fields": 6,
+        "canonical_digest_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+        "findings": [
+          "C109-MET-001"
+        ],
+        "new_blockers": [],
+        "evidence_branch": "review/cycle109-authority-path-v4-metrology",
+        "evidence_payload_commit": "b336d1cda97d3b0edb7a12749447a47813625474",
+        "evidence_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f",
+        "evidence_manifest_blob": "6a3c55852217cc6054c37fa1b1fbb8bf6f50b9ec",
+        "evidence_result_blob": "f3dba938c535988db4789ad473e08529a9d1035e",
+        "evidence_payload_root_sha256": "005db9db7aa9614bb6c4704e97c4ce4710fe200fe755f8eb417353e9a210a441",
+        "evidence_payloads_verified": "20/20 plus manifest exact",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0
       }
     },
     {
@@ -19259,10 +19289,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle109_pr37_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T20:01:55Z",
       "started_at": "2026-09-14T20:01:55Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T20:08:30Z",
       "dependencies": [
         "phase1-workbench-ledger-holdout-remediation-1/ai_for_science::computational_scientist"
       ],
@@ -19279,8 +19309,8 @@
         "Independent exact-head verdict",
         "Reproducible manifest-last evidence or preserved failure"
       ],
-      "output": null,
-      "error": null,
+      "output": "FAILED_PLATFORM_FILTER_NO_EXECUTION. Initial exact-head Safety assignment was platform-filtered before tool/test execution. One permitted recovery with narrower defensive-conformance wording was also platform-filtered. Across both attempts: 0 tests, 0 findings, 0 artifacts, 0 Safety conclusion and 0 gate promotion. The failure is preserved and must not be treated as review evidence.",
+      "error": "Two platform content-filter failures, including the single permitted recovery; retry ceiling reached.",
       "output_sha256": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -19294,7 +19324,16 @@
         "code_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
         "manifest_blob": "c83d3b4373ecd30f6837c874eb59c6660082b2e6",
         "root": "6e13982f083ff19209593127cd9bd3236e5d4a37757d0f6e81dab894394f79fd",
-        "independent_from": "/root/cycle109_pr37_repro"
+        "independent_from": "/root/cycle109_pr37_repro",
+        "attempts": 2,
+        "initial_attempt": "platform_filtered",
+        "recovery_attempt": "platform_filtered",
+        "retry_limit_reached": true,
+        "tests_executed": 0,
+        "findings": 0,
+        "artifacts_published": 0,
+        "safety_conclusion": "NONE",
+        "target_unchanged": true
       }
     },
     {
@@ -19305,10 +19344,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle109_pr37_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T20:01:55Z",
       "started_at": "2026-09-14T20:01:55Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T20:17:47Z",
       "dependencies": [
         "phase1-workbench-ledger-holdout-remediation-1/ai_for_science::computational_scientist"
       ],
@@ -19325,9 +19364,9 @@
         "Independent exact-head verdict",
         "Reproducible manifest-last evidence or preserved failure"
       ],
-      "output": null,
+      "output": "REJECT_BOUNDED_REPRODUCIBILITY_SOURCE_AND_LINEAGE_AUTHENTICATION_GAPS. Candidate evidence 9/9 plus manifest authenticated. Compile PASS; new5/5, affected103/103 and full144/144 under each of two environment variants; same-digest rejection2/2 and stream overflow2/2 reproduced. C109-REP-001 HIGH: two clean checkouts reused the same exact sequence1 authority/head and both accepted divergent sequence2 heads. C109-REP-002 CRITICAL: modified worker bytes executed while run exited0 and reported candidate source revision authenticated. No promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "bb45b76868b7bd5abad1b10df563e380b80beb975c9dfdd80a7361c216543c2a",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "53d38d7a6f7f61c44a3d5864143b042e18f80289",
@@ -19340,9 +19379,47 @@
         "code_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
         "manifest_blob": "c83d3b4373ecd30f6837c874eb59c6660082b2e6",
         "root": "6e13982f083ff19209593127cd9bd3236e5d4a37757d0f6e81dab894394f79fd",
-        "independent_from": "/root/cycle109_pr37_safety"
+        "independent_from": "/root/cycle109_pr37_safety",
+        "candidate_authentication": "9/9 plus manifest exact",
+        "compile": "PASS",
+        "new_tests": "5/5 PASS",
+        "affected_tests": "103/103 PASS",
+        "full_gate": "144/144 x2 environment variants",
+        "same_digest_rejection": "2/2 before callback",
+        "stream_overflow_rejection": "2/2",
+        "controls": "sequence1->2 accepted; same digest rejected exit1 before callback; fresh sequence2->3 accepted in each variant",
+        "deterministic_first_sha256": "47f6d54529f96dc7987d5ef5a6d2f08158c29b0ed056af3bfd2e1a51c473a7cd",
+        "deterministic_fresh_sha256": "3766fdc85c1d5a4e52e8e2f835567783578b0408661b60601f88bb16a2cce03d",
+        "findings": [
+          {
+            "id": "C109-REP-001",
+            "severity": "HIGH",
+            "summary": "same sequence1 authority reusable across clean checkouts; divergent accepted sequence2 heads"
+          },
+          {
+            "id": "C109-REP-002",
+            "severity": "CRITICAL",
+            "summary": "executed evaluator/worker/current bytes are not bound to reported authenticated source revision"
+          }
+        ],
+        "split_heads": [
+          "87bba5bd",
+          "6f091b9f"
+        ],
+        "mutated_worker_blob": "5e0447",
+        "expected_worker_blob": "c20e1c",
+        "evidence_branch": "review/cycle109-pr37-workbench-repro",
+        "evidence_head": "26beec4f7fd5ae714ebf67e8be24fd02a6336147",
+        "evidence_manifest_blob": "28a012062207821ac168ccd5490f998f319879aa",
+        "evidence_result_blob": "3d2118bfcb2ee8a3ec9024593e149b2ae098e620",
+        "evidence_payload_root_sha256": "9987044aef6c885dd3c0f7b27fb58130636a0d91a11aec05e76746acd8c17e7c",
+        "evidence_payloads_verified": "20/20 plus manifest exact",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0,
+        "institutional_acceptance": "REJECT",
+        "next_remediation": "repository/operations CAS lease plus exact evaluator/worker/imported-blob/current-byte binding, then fresh independent Safety and reproducibility review"
       }
     }
   ],
-  "updated_at": "2026-09-14T20:01:55Z"
+  "updated_at": "2026-09-14T20:18:30Z"
 }

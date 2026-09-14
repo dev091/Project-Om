@@ -1,0 +1,50 @@
+{
+  "cycle_id": "20260914T200155Z",
+  "event": "cycle_completed",
+  "recorded_at": "2026-09-14T20:18:30Z",
+  "source_operations_head": "69ac947f6f6bad64ee56828b4075dcc213c2eeac",
+  "actual_assignments": [
+    {
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "execution_reference": "/root/cycle109_authority_path_v4_metrology",
+      "status": "completed",
+      "verdict": "PASS_BOUNDED_CANONICAL_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION",
+      "evidence_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f"
+    },
+    {
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "execution_reference": "/root/cycle109_pr37_safety",
+      "status": "failed",
+      "verdict": "FAILED_PLATFORM_FILTER_NO_EXECUTION",
+      "attempts": 2,
+      "tests": 0,
+      "findings": 0
+    },
+    {
+      "agent_id": "ai_for_science::reproducibility_reviewer",
+      "execution_reference": "/root/cycle109_pr37_repro",
+      "status": "completed",
+      "verdict": "REJECT_BOUNDED_REPRODUCIBILITY_SOURCE_AND_LINEAGE_AUTHENTICATION_GAPS",
+      "evidence_head": "26beec4f7fd5ae714ebf67e8be24fd02a6336147"
+    }
+  ],
+  "ledger": {
+    "completed": 209,
+    "failed": 87,
+    "queued": 13,
+    "running": 0
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "authority_path_safety": "PASS_BOUNDED",
+    "authority_path_metrology": "PASS_WITH_DOCUMENTATION_CORRECTION",
+    "pr37_reproducibility": "REJECT",
+    "pr37_safety": "NO_RESULT_PLATFORM_FILTERED",
+    "source_bodies_authenticated": "0/4",
+    "system_safety": "REJECTED/BLOCKED",
+    "vishnu": "REJECTED/BLOCKED",
+    "mahesh": "DIGITAL_ONLY",
+    "freeze": "REJECTED/BLOCKED",
+    "promotions": 0
+  }
+}
