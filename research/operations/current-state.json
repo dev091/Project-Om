@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 183,
-    "failed": 74,
+    "failed": 75,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T024049Z",
-  "manifest_revision": 216,
+  "manifest_revision": 217,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16809,7 +16809,7 @@
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
-      "status": "running",
+      "status": "failed",
       "run_id": "20260914T025800Z-rpv009-archive-free-remediation-safety",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle93_archive_free_safety",
@@ -16834,10 +16834,10 @@
       ],
       "queued_at": "2026-09-14T02:57:45Z",
       "started_at": "2026-09-14T02:58:00Z",
-      "finished_at": null,
-      "output": null,
+      "finished_at": "2026-09-14T03:00:10Z",
+      "output": "No review evidence returned: 0 tests, 0 findings.",
       "output_sha256": null,
-      "error": null,
+      "error": "Platform content filter stopped the specialist before execution; no Safety conclusion produced.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260914T024049Z",
@@ -16856,9 +16856,75 @@
           "C92-SAF-004",
           "C92-SAF-005"
         ],
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
+        "specialist_execution_reference": "/root/cycle93_archive_free_safety",
+        "decision": "RUNTIME_FAILED_NO_REVIEW",
+        "tests_run": 0,
+        "findings": 0,
+        "accepted_disposition": false,
+        "finished_at": "2026-09-14T03:00:10Z",
+        "gate_changes": 0,
+        "metrology_started": false
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "status": "running",
+      "run_id": "20260914T030030Z-rpv009-remediation-safety-recovery",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle93_safety_recovery",
+      "question": "Can the exact Cycle93 remediation package satisfy its declared closed-schema and immutable-evidence conformance contract while preserving valid controls?",
+      "ownership": "Read-only exact target and frozen inputs; disjoint local conformance artifacts only; no GitHub/candidate/source/PR/main writes, deployments, external calls/messages, source acquisition, credentials/permissions/billing, paid APIs, experiments or physical actions.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact head 1d1c978ecece12b510c8cb4234f266edb3555d87, all 15 files including receipts, and 56/56 frozen repository records",
+        "Replay the supplied 72-case matrix twice byte-identically",
+        "Evaluate new schema-conformance variations for each C92-SAF-001..005 and valid controls",
+        "Confirm immutable repository identities are independently derived and caller declarations cannot replace them",
+        "Confirm closed inventories, lifecycle metadata, source/archive state, ordering invariance and typed handling of invalid nested values",
+        "PASS_BOUNDED requires every expected valid/invalid outcome, zero unexpected acceptance, valid-control rejection, untyped exception and descriptor growth",
+        "Preserve source bodies 0/4 and all gates; no Metrology until valid disposition"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head conformance disposition",
+        "Fresh per-case results and blocker IDs",
+        "Hashed local review package"
+      ],
+      "queued_at": "2026-09-14T03:00:10Z",
+      "started_at": "2026-09-14T03:00:30Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T024049Z",
+        "retry_index": 1,
+        "prior_failed_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-1/safety_ethics_governance::skeptic_red_team",
+        "prior_failure": "platform_content_filter_0_tests_0_findings",
+        "candidate_publication_commit": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+        "candidate_exact_review_head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "candidate_manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+        "candidate_manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+        "candidate_payload_root": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+        "target_files": "15/15",
+        "repository_objects": "56/56",
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "blockers": [
+          "C92-SAF-001",
+          "C92-SAF-002",
+          "C92-SAF-003",
+          "C92-SAF-004",
+          "C92-SAF-005"
+        ],
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T02:58:00Z"
+  "updated_at": "2026-09-14T03:00:30Z"
 }
