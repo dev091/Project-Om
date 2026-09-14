@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 201,
+    "completed": 202,
     "failed": 85,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T170449Z",
-  "manifest_revision": 264,
+  "manifest_revision": 265,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18634,10 +18634,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle106_authority_path_v3_impl",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T17:04:49Z",
       "started_at": "2026-09-14T17:04:49Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T17:25:00Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v2-safety-recovery-1/safety_ethics_governance::skeptic_red_team"
       ],
@@ -18657,9 +18657,9 @@
         "Exact 1202 executed case records",
         "Preserved failure if acceptance fails"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY. Published separately versioned v3 remediation on draft PR #35. Exact 601 cases/run x2 = 1202: retained v2 500/500, retained Safety 83/83, new 18/18; historical trace 482/486 plus authorized deltas 4/4. Unsafe accepts/false rejects/untyped errors/FD delta/unexpected drift 0/0/0/0/0. Exact-checkout repository gate 41/41 PASS. Timestamp-free receipts byte-identical SHA256 a4c6ca9b.... Lead remote readback verified 64/64 payload Git blobs plus manifest.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "975e20a3a2a3875b2a18b4d7e16ff14f67f3ded6",
@@ -18680,9 +18680,84 @@
         ],
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0,
+        "gate_promotions": 0,
+        "observed_operations_head": "4c55f5c4463fec432c8f1b18ad3868f856676a86",
+        "feature_branch": "phase1/source-body-authority-path-v3-cycle106",
+        "source_execution_commit": "bfc6fe879c0f10d22af1e83138739dcfa3021377",
+        "payload_commit": "54babbee36322efe00a7ede7e869a9243676729a",
+        "candidate_head": "4fac6b118a48ba89b7163c2e18eceebc7876bb7f",
+        "candidate_manifest_blob": "25a3947621685d5b10d298f8896922d6e1372a75",
+        "candidate_result_blob": "3ddfe32094dd368a3156e14625cfb5a52e28c124",
+        "candidate_payload_root_sha256": "11c758d087b5761a91ef9ae51be80bef4338f3fd66d26394b7c9ff057497ff5c",
+        "draft_pr": 35,
+        "exact_executions": 1202,
+        "cases_per_run": 601,
+        "run_results": "601/601 x2; v2 500/500; Safety 83/83; new 18/18",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "unexpected_drift": 0,
+        "stdout_bytes_per_run": 216068,
+        "stderr_bytes_per_run": 0,
+        "receipt_sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111",
+        "receipts_byte_identical": true,
+        "repository_gate": "41/41 PASS",
+        "remote_payloads_verified": "64/64 plus manifest",
+        "prior_v2_authenticated": "31/31 plus manifest",
+        "prior_safety_authenticated": "18/18 plus manifest",
+        "retained_failure_note": "earliest incomplete-checkout 13-error log was overwritten by specialist; disclosed in candidate provenance",
+        "independent_safety": "RUNNING"
+      }
+    },
+    {
+      "task_id": "phase1-authority-join-path-policy-v3-safety-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T173417Z-authority-path-policy-v3-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle106_authority_path_v3_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T17:34:17Z",
+      "started_at": "2026-09-14T17:34:17Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-authority-join-path-policy-v3-remediation-1/scientific_computing::computational_scientist"
+      ],
+      "question": "Does frozen v3 candidate 4fac6b1 conform to reviewed authority-path policy and close C105-SAF-001..006 at the actual repository authority boundary?",
+      "ownership": "Read-only exact-head repository QA and exclusive separate Safety evidence branch/path. Lead owns ops lifecycle/current-state/cycle note. No candidate/main/existing-branch/raw-body/deployment/permission/billing/message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate candidate manifest and 64 payloads/root plus predecessor Safety identities",
+        "Replay 601 cases x2 under original limits and reproduce all component counts and deterministic receipt",
+        "Execute a distinct fresh deterministic repository-QA matrix x2 covering all six closures, version/parser/Unicode/identity/history/holdout/resource bounds",
+        "Require zero unexpected accepts/rejects, untyped errors, FD growth, identity drift and unexplained receipt drift",
+        "Publish evidence payloads first and manifest-last on an exclusive branch",
+        "Do not promote Phase1, source bodies or Metrology"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety verdict",
+        "Preserved precise findings if rejection"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "4c55f5c4463fec432c8f1b18ad3868f856676a86",
+        "target_pr": 35,
+        "target_head": "4fac6b118a48ba89b7163c2e18eceebc7876bb7f",
+        "target_manifest_blob": "25a3947621685d5b10d298f8896922d6e1372a75",
+        "target_payload_root_sha256": "11c758d087b5761a91ef9ae51be80bef4338f3fd66d26394b7c9ff057497ff5c",
+        "target_receipt_sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111",
+        "target_payloads_verified": "64/64 plus manifest",
+        "predecessor_safety_head": "e11bb3350e4fd8f643f4ee76050b1e01ce307d47",
+        "predecessor_safety_manifest_blob": "b204f0ee0f98bfd7922fac64f6d56c9a07e4d417",
+        "pr_reviews_at_start": 0,
+        "source_bodies_authenticated": "0/4",
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-14T17:04:49Z"
+  "updated_at": "2026-09-14T17:34:17Z"
 }
