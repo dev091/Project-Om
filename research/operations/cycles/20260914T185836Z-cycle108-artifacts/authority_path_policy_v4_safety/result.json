@@ -1,0 +1,79 @@
+{
+  "schema_version": "project-om.cycle108-authority-path-v4-safety-result.v1",
+  "task": "phase1-authority-path-v4-independent-safety-1",
+  "runtime_id": "/root/cycle108_authority_path_v4_safety",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "started_at": "2026-09-14T19:11:44Z",
+  "finished_at": "2026-09-14T19:20:26Z",
+  "target": {
+    "pr": 36,
+    "head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+    "tree": "16b9d2950044cd06850ea5fe2caf887fb2622df2",
+    "manifest_blob": "69e99ff5c129785ad913015261ce77fda922b9c9",
+    "payload_root": "9455c3b0db75f325e1e70fb99825dd76e95e117dd72a961ed716bca3af0942aa"
+  },
+  "authentication": {
+    "candidate_payloads_and_manifest": "14/14 exact",
+    "candidate_source_objects": "7/7 exact",
+    "activation_gate_objects": "40/40 exact",
+    "prior_cycle107_failure_objects": "2/2 exact",
+    "prior_rejected_v3_manifest": "exact",
+    "prior_v3_safety_manifest": "exact",
+    "pr_state": "open draft unmerged zero reviews"
+  },
+  "published_replay": {
+    "runs": 2,
+    "cases_per_run": 691,
+    "executions": 1382,
+    "matched_each": 691,
+    "retained_v3_each": 601,
+    "retained_safety_each": 81,
+    "new_regressions_each": 9,
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "independent_receipt_bytes_each": 129074,
+    "independent_receipt_sha256_each": "fd46f62c82d9fccf68e37df267de4c9fe35ba145a226197d0b0c7af5c0c09af9",
+    "independent_runs_byte_identical": true,
+    "published_receipt_sha256": "fa9db62dd7e6879dc5f76112d3aec95a2cc6d03b438fca9fd1161633bee25638",
+    "cross_host_drift": "explained absolute interpreter-path fields only; all logical records and identities exact"
+  },
+  "fresh_review": {
+    "runs": 2,
+    "cases_per_run": 146,
+    "executions": 292,
+    "matched_each": 146,
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "receipt_bytes_each": 27361,
+    "receipt_sha256_each": "35d0642b7d77c7cf98e470e9d0b96226a931e5d9f9ad3c0abd60c13e32be8850",
+    "byte_identical": true,
+    "category_counts": {
+      "PATH": "79/79",
+      "SELECTOR": "21/21",
+      "SELECTOR_FILE": "5/5",
+      "WIRING": "2/2",
+      "JSON_BOUNDS": "10/10",
+      "MANIFEST": "11/11",
+      "ENVIRONMENT": "10/10",
+      "GIT_BOUNDARY": "8/8"
+    }
+  },
+  "findings": [],
+  "closed_findings": ["C106-SAF-001", "C106-SAF-002", "C106-SAF-003"],
+  "non_blocking_observation": "Receipt bytes embed absolute interpreter paths; logical replay is exact but Metrology should evaluate canonical cross-host receipt fields.",
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies_authenticated": "0/4",
+    "system_safety": "REJECTED",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "freeze": "REJECTED",
+    "metrology": "READY_NOT_STARTED",
+    "gate_promotions": 0
+  },
+  "verdict": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE"
+}

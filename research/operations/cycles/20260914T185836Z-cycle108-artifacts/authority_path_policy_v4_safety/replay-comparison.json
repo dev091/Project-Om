@@ -1,0 +1,31 @@
+{
+  "schema_version": "project-om.cycle108-authority-path-v4-safety-replay-comparison.v1",
+  "published_receipt": {
+    "bytes": 129332,
+    "sha256": "fa9db62dd7e6879dc5f76112d3aec95a2cc6d03b438fca9fd1161633bee25638"
+  },
+  "independent_replay": {
+    "runs": 2,
+    "bytes_each": 129074,
+    "sha256_each": "fd46f62c82d9fccf68e37df267de4c9fe35ba145a226197d0b0c7af5c0c09af9",
+    "byte_identical_between_independent_runs": true,
+    "stderr_bytes_each": 0,
+    "cases_per_run": 691,
+    "matched_per_run": 691,
+    "retained_v3": "601/601",
+    "retained_safety": "81/81",
+    "new_regressions": "9/9",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "cross_environment_byte_difference": {
+    "present": true,
+    "explained": true,
+    "differing_fields": 6,
+    "reason": "The receipt intentionally records sys.executable as an absolute command. The independent host used /usr/bin/python3 while the candidate host used its isolated .venv path; the retained-v3 nested receipt consequently changed its component stdout byte count and digest. All case records, input identities, summaries, verdicts and safety counts were identical.",
+    "safety_consequence": "none within bounded conformance; Metrology must assess cross-host receipt canonicalization"
+  },
+  "status": "PASS_LOGICAL_EXACT_REPLAY_WITH_EXPLAINED_HOST_PATH_BYTE_DRIFT"
+}
