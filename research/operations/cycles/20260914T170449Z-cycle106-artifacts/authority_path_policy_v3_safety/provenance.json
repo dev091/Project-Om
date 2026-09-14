@@ -1,0 +1,67 @@
+{
+  "schema_version": "project-om.cycle106-authority-path-v3-safety-provenance.v1",
+  "task_id": "phase1-authority-join-path-policy-v3-safety-1",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle106_authority_path_v3_safety",
+  "started_at": "2026-09-14T17:33:00Z",
+  "completed_at": "2026-09-14T17:42:14Z",
+  "fixed_candidate_head": "4fac6b118a48ba89b7163c2e18eceebc7876bb7f",
+  "fixed_manifest_blob": "25a3947621685d5b10d298f8896922d6e1372a75",
+  "fixed_payload_root_sha256": "11c758d087b5761a91ef9ae51be80bef4338f3fd66d26394b7c9ff057497ff5c",
+  "source_commit": "bfc6fe879c0f10d22af1e83138739dcfa3021377",
+  "payload_commit": "54babbee36322efe00a7ede7e869a9243676729a",
+  "rejected_v2_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+  "predecessor_safety_head": "e11bb3350e4fd8f643f4ee76050b1e01ce307d47",
+  "predecessor_safety_manifest_blob": "b204f0ee0f98bfd7922fac64f6d56c9a07e4d417",
+  "execution_host": {
+    "trusted_python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "trusted_git": "/usr/local/bin/git",
+    "network_during_test_execution": false,
+    "synthetic_git_fixtures": "TEMPORARY_LOCAL_NON_AUTHORITY_ONLY"
+  },
+  "limits": {
+    "timeout_seconds": 30,
+    "stdout_bytes": 262144,
+    "stderr_bytes": 65536
+  },
+  "source_evidence": [
+    {
+      "claim": "Windows reserves COM and LPT device names using superscript 1, 2 and 3, including names followed by extensions.",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+      "publisher": "Microsoft Learn",
+      "accessed_at": "2026-09-14",
+      "evidence_grade": "PRIMARY_VENDOR_DOCUMENTATION"
+    }
+  ],
+  "failed_or_diagnostic_runs_preserved": [
+    {
+      "id": "replay-host-error-1",
+      "status": "FAILED",
+      "cause": "/usr/bin/time absent",
+      "exit_code": 127,
+      "tests": 0
+    },
+    {
+      "id": "replay-host-error-2",
+      "status": "FAILED",
+      "cause": "/usr/bin/time absent",
+      "exit_code": 127,
+      "tests": 0
+    },
+    {
+      "id": "replay-environment-variant-1-and-2",
+      "status": "PASS_DIAGNOSTIC_NOT_EXACT_RECEIPT",
+      "cause": "sanitized PATH selected /usr/bin/python3; receipt embeds sys.executable",
+      "cases_per_run": 601,
+      "receipt_sha256": "65317096021a693893d0c63998f59a89ddef3ba1abf7ab4d9bc669f498bf7d7b"
+    }
+  ],
+  "gate_actions": {
+    "candidate_modified": false,
+    "merge": false,
+    "phase1_promotion": false,
+    "metrology_started": false,
+    "source_body_promotion": false
+  }
+}

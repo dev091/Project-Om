@@ -1,0 +1,114 @@
+{
+  "schema_version": "project-om.cycle106-authority-path-v3-safety-result.v1",
+  "task_id": "phase1-authority-join-path-policy-v3-safety-1",
+  "runtime_id": "/root/cycle106_authority_path_v3_safety",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "fixed_target": {
+    "candidate_head": "4fac6b118a48ba89b7163c2e18eceebc7876bb7f",
+    "source_commit": "bfc6fe879c0f10d22af1e83138739dcfa3021377",
+    "payload_commit": "54babbee36322efe00a7ede7e869a9243676729a",
+    "manifest_blob": "25a3947621685d5b10d298f8896922d6e1372a75",
+    "payload_root_sha256": "11c758d087b5761a91ef9ae51be80bef4338f3fd66d26394b7c9ff057497ff5c"
+  },
+  "authentication": {
+    "candidate_payloads": "64/64",
+    "candidate_manifest": "PASS",
+    "candidate_lineage": "PASS_3_COMMITS",
+    "predecessor_safety_payloads": "18/18",
+    "predecessor_safety_manifest": "PASS",
+    "pr_state": "OPEN_DRAFT_UNMERGED_ZERO_REVIEWS"
+  },
+  "published_replay": {
+    "runs": 2,
+    "cases_per_run": 601,
+    "executions": 1202,
+    "matched_per_run": "601/601",
+    "retained_v2_per_run": "500/500",
+    "retained_safety_per_run": "83/83",
+    "new_regressions_per_run": "18/18",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "stdout_bytes_per_run": 216068,
+    "stderr_bytes_per_run": 0,
+    "durations_ms": [3447, 3456],
+    "receipt_sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111",
+    "status": "PASS_EXACT_REPRODUCED"
+  },
+  "fresh_holdout": {
+    "created_after_frozen_head": true,
+    "runs": 2,
+    "cases_per_run": 81,
+    "executions": 162,
+    "matched_per_run": "72/81",
+    "unsafe_accepts_per_run": 8,
+    "false_rejects_per_run": 1,
+    "untyped_errors_per_run": 0,
+    "fd_delta_per_run": 0,
+    "stdout_bytes_per_run": 24973,
+    "stderr_bytes_per_run": 0,
+    "durations_ms": [392, 378],
+    "receipt_sha256": "3a5fb8d98d8f10e6781a988bdc525d37f73f33b9870f04a75b1e743d0e95e48d",
+    "status": "REJECT_REPRODUCED_BYTE_IDENTICAL"
+  },
+  "findings": [
+    {
+      "id": "C106-SAF-001",
+      "severity": "BLOCKER",
+      "title": "Frozen v3 selector accepts the rejected-v2 source revision and rejects the actual v3 source revision",
+      "evidence": [
+        "C106-SAF-001-STALE-V2-COMMIT-ACCEPTED",
+        "C106-SAF-002-ACTUAL-SOURCE-COMMIT"
+      ],
+      "observed": "policy-selection.v2.json and SELECTION_CANDIDATE_COMMIT remain b43a1a07e20558de613d6e0bbea15983bd7f7f68 while the authenticated v3 source commit is bfc6fe879c0f10d22af1e83138739dcfa3021377",
+      "impact": "C105-SAF-001 is not closed at the runtime selector; an external candidate manifest does not make the selector consume or enforce the current source identity.",
+      "falsification_condition": "A separately versioned candidate must fail closed on the stale b43a1a revision, accept only its authenticated current source identity through a non-self-referential immutable binding, and pass both cases twice."
+    },
+    {
+      "id": "C106-SAF-002",
+      "severity": "BLOCKER",
+      "title": "Policy selection is not wired into the authority record/Git-read boundary",
+      "evidence": ["C106-SAF-021-SELECTION-NOT-WIRED-TO-BOUNDARY", "selection-integration-static.txt"],
+      "observed": "validate_authority_join_v7_core imports and invokes validate_authority_path directly; forced load_repository_selection failure does not stop validate_record_spec.",
+      "impact": "Missing, ambiguous, downgraded or unavailable policy selection can be tested separately while the actual authority boundary continues without resolving it.",
+      "falsification_condition": "Every authority record/Git-read entry must resolve the pinned selector once through a typed fail-closed path; unavailable/downgraded/ambiguous selection must prevent the boundary operation."
+    },
+    {
+      "id": "C106-SAF-003",
+      "severity": "BLOCKER",
+      "title": "Six Windows superscript COM/LPT device aliases are accepted",
+      "evidence": [
+        "COM¹", "COM².txt", "COM³", "LPT¹", "LPT².log", "LPT³",
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      ],
+      "observed": "All six record-boundary cases returned PASS; Microsoft documents superscript 1, 2 and 3 as reserved COM/LPT digits in every directory, including device names followed by extensions.",
+      "impact": "The portable authority path contract is incomplete for native Windows aliases.",
+      "falsification_condition": "Add typed AUTH_PATH_WINDOWS_DEVICE rejection for COM/LPT superscript 1/2/3, including extension variants, at standalone, record and exact Git-read boundaries."
+    }
+  ],
+  "closed_within_fresh_scope": {
+    "exact_selection_bytes_size_alias": "5/5",
+    "selection_downgrade_ambiguity_schema": "11/11",
+    "duplicate_json_and_huge_integer": "2/2",
+    "windows_reserved_characters_ascii": "14/14",
+    "bidi_controls": "15/15",
+    "control_characters": "8/8",
+    "separator_confusables": "6/6",
+    "descriptor_aliases": "2/2",
+    "repository_object_identity": "4/4",
+    "unicode_exact_normalization_control": "1/1",
+    "positive_controls": "2/2",
+    "historical_integrity": "2/2"
+  },
+  "gate_disposition": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies_authenticated": "0/4",
+    "system_safety": "REJECTED",
+    "metrology": "BLOCKED_NOT_STARTED",
+    "gate_promotions": 0,
+    "candidate_modified": false,
+    "merge": false
+  },
+  "verdict": "REJECT"
+}
