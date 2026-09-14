@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 189,
-    "failed": 76,
+    "failed": 77,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T071037Z",
-  "manifest_revision": 228,
+  "manifest_revision": 229,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -17338,10 +17338,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle97_authority_join_v2_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-14T07:11:19Z",
       "started_at": "2026-09-14T07:11:19Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T07:22:03Z",
       "dependencies": [
         "phase1-brahma-water-source-body-authority-join-2-recovery-1/scientific_computing::computational_scientist"
       ],
@@ -17359,9 +17359,9 @@
         "Fresh adversarial evidence with preserved negative results",
         "Actionable blockers or exact evidence permitting dependency-ordered Metrology"
       ],
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "output": "REJECT: exact target authentication commit/tree/parent 3/3, manifest 3/3, payload identities 65/65, types 13/13, repository records 12/12 and root exact; supplied replay 66/66 x2; independent 90/97 x2 with 7 unsafe accepts, 0 false rejects, 0 untyped errors, FD delta 0. C97-SAF-001: four bool/int exact-type confusions. C97-SAF-002: symlink/hardlink/FIFO local index accepted, so repository provenance was not established. Mappings/authenticated/publishable bodies 0/4; raw/gate promotions 0.",
+      "output_sha256": "47631b20d6282fb022441b495300001d3fde18d48a92e29d7b7175bcb143812f",
+      "error": "Independent Safety rejected v2 for four JSON scalar type confusions and three local-filesystem index provenance accepts.",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_commit": "b07fbe388c15277c51e846d2d5cd741ce98de5d5",
@@ -17370,9 +17370,62 @@
         "target_payload_root_sha256": "62f1941614fefc287e5373cb4a198228f3e9a716968302708029f68e01c2890e",
         "prior_safety_rejection_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
         "source_bodies_authenticated": "0/4",
+        "raw_bodies_published": 0,
+        "review_payload_commit": "f0a883a14d328490f99f359af1de4391354e139e",
+        "exact_review_head": "2de7e6780ffb1660cd65ea62cab4ffd316c8bc36",
+        "review_manifest_blob": "e702f1b37d9ae6f450e1e1afa37dd8d307c9f945",
+        "review_payloads": "9/9 plus manifest exact readback",
+        "review_payload_root_sha256": "2557c75fb3c05bd873859265b43a39b7a4f26fafbbc2993519cd9292378b20b9",
+        "fresh_replay": "90/97 x2; 7 unsafe accepts; 0 false rejects; 0 untyped errors; FD delta 0",
+        "blocking_findings": [
+          "C97-SAF-001",
+          "C97-SAF-002"
+        ]
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-source-body-authority-join-3-recovery-1/scientific_computing::computational_scientist",
+      "run_id": "20260914T072740Z-source-body-authority-join-v3-recovery",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle97_authority_join_v3",
+      "status": "running",
+      "queued_at": "2026-09-14T07:27:40Z",
+      "started_at": "2026-09-14T07:27:40Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-brahma-water-source-body-authority-join-2-review/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Can v3 close C97-SAF-001/002 by enforcing exact scalar types and eliminating local-file positive authority in favor of authenticated Git-object retrieval or explicit unavailable fail-stop behavior?",
+      "ownership": "Unique local cycle97_authority_join_v3 artifacts only; no Git/raw-body/source/PR/main/deployment/credential/permission/billing/external-message/physical writes; exact Safety source head 2de7e6780ffb1660cd65ea62cab4ffd316c8bc36.",
+      "acceptance_criteria": [
+        "Preserve v1/v2 Safety rejections and all retained tests",
+        "Require exact JSON scalar/container types, explicitly distinguishing bool from int",
+        "Never accept authority from ordinary local paths or bytes; symlink, hardlink and FIFO inputs must be rejected before content use",
+        "Use authenticated Git object identity (fixed commit/tree/path/mode/blob/bytes/SHA) when an inspected Git object database is available; otherwise return typed AUTHORITY_UNAVAILABLE and keep mappings 0/4",
+        "Replay retained 66 and Cycle97 97 cases plus focused new regressions twice, byte-identically, with zero unsafe accepts/false rejects/untyped errors/FD growth",
+        "Keep authenticated/publishable bodies 0/4, raw publication/gate promotions 0 and Phase1 IN_PROGRESS"
+      ],
+      "desired_outcomes": [
+        "Separately versioned v3 candidate",
+        "Git-object or fail-stop authority loader",
+        "Regression evidence for C97-SAF-001/002 and preserved unresolved dependencies"
+      ],
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_commit": "2de7e6780ffb1660cd65ea62cab4ffd316c8bc36",
+        "target_v2_commit": "2cc45fd85300864ae3b5d62ca2ca5db6e8796d7e",
+        "target_safety_head": "2de7e6780ffb1660cd65ea62cab4ffd316c8bc36",
+        "safety_manifest_blob": "e702f1b37d9ae6f450e1e1afa37dd8d307c9f945",
+        "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0
       }
     }
   ],
-  "updated_at": "2026-09-14T07:11:19Z"
+  "updated_at": "2026-09-14T07:27:40Z"
 }
