@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 205,
+    "completed": 207,
     "failed": 86,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T185836Z",
-  "manifest_revision": 272,
+  "manifest_revision": 273,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19050,10 +19050,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle108_pr2_workbench_remediation",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T18:58:36Z",
       "started_at": "2026-09-14T18:58:36Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T19:11:00Z",
       "dependencies": [
         "phase1-workbench-independent-review-1/ai_for_science::reproducibility_reviewer"
       ],
@@ -19072,9 +19072,9 @@
         "Reviewable separately versioned workbench remediation candidate",
         "Preserved exact failure if acceptance fails"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW. Exact PR2 and Cycle107 review evidence authenticated. Implemented exact-Git nonzero ledger authority and identity binding, lineage single-writer protection, rollback/truncation/split/zero/stale attacks, process-separated input-only candidate predictions and independent stdout/stderr caps. New 5/5, auth 11/11, affected 103/103, full compile plus 144/144 PASS. Same validation digest rejected before callbacks; fresh holdout continuation sequence2->3 succeeded. Published manifest-last draft PR #37; no gate promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "7d1fc819c1b43220bdb2ba46d32017cc9d7f809d19abd39f38cfa491db222ded",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "4f22d306a6613840499a3971895949ab1d9135f9",
@@ -19092,7 +19092,29 @@
           "C107-W01-004"
         ],
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_branch": "phase1/workbench-ledger-holdout-remediation-cycle108",
+        "code_candidate_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
+        "code_candidate_tree": "2e5a5501648ae4146fcebd6de6a56a8068d26824",
+        "final_candidate_head": "2049abf1cf7fed4fb0a1698eb2b1f88b63469407",
+        "final_candidate_tree": "90fb41d",
+        "draft_pr": 37,
+        "pr_state": "open/draft/unmerged",
+        "pr_reviews": 0,
+        "new_tests": "5/5 PASS",
+        "authentication_subset": "11/11 PASS",
+        "affected_tests": "103/103 PASS",
+        "repository_gate": "compile plus 144/144 PASS",
+        "validation_reuse": "same digest rejected before callbacks",
+        "fresh_continuation": "sequence 2->3 PASS",
+        "first_holdout": "30 wins/0 regressions; relative reduction 0.9736779798",
+        "fresh_holdout": "30 wins/0 regressions; relative reduction 0.9505069171",
+        "manifest_blob": "c83d3b4373ecd30f6837c874eb59c6660082b2e6",
+        "result_blob": "b353982a281d8bb0c461274a8e00f33bfb6b2899",
+        "payload_root_sha256": "6e13982f083ff19209593127cd9bd3236e5d4a37757d0f6e81dab894394f79fd",
+        "payloads_verified": "9/9 plus manifest = 10/10 exact",
+        "boundaries": "logical process separation only; not an untrusted-code sandbox; analytical generated holdout",
+        "independent_review": "PENDING"
       }
     },
     {
@@ -19103,10 +19125,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle108_authority_path_v4_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T19:09:00Z",
       "started_at": "2026-09-14T19:09:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T19:20:26Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v4-gate-recovery-1/scientific_computing::computational_scientist"
       ],
@@ -19124,9 +19146,9 @@
         "Independent exact-head Safety verdict",
         "Precise preserved findings and reproducible evidence"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE. Frozen PR36 candidate 14/14 exact; source 7/7, activation 40/40, prior failure 2/2 and prior rejected v3/Safety manifests authenticated. Independent published replay 691/691 x2=1382; fresh post-freeze holdout 146/146 x2=292. Unsafe accepts/false rejects/untyped errors/FD growth/drift 0/0/0/0/0. C106-SAF-001..003 closed; no new Safety finding. Cross-host byte difference limited to six explained absolute interpreter-path/nested-stdout identity fields and is a Metrology observation. No gate promotion.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "35d0642b7d77c7cf98e470e9d0b96226a931e5d9f9ad3c0abd60c13e32be8850",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "44aa09afceeb6c2034563d02e66bd2d3c6e059cf",
@@ -19139,9 +19161,49 @@
         "target_payloads_verified": "13/13 plus manifest",
         "pr_reviews_at_start": 0,
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "target_tree": "16b9d295",
+        "pr_state_at_finish": "open/draft/unmerged",
+        "pr_reviews_at_finish": 0,
+        "authentication": "candidate 14/14; source 7/7; activation 40/40; prior failure 2/2; rejected v3/Safety manifests preserved",
+        "published_replay": "691/691 x2 = 1382",
+        "published_replay_receipt_sha256": "fd46f62c82d9fccf68e37df267de4c9fe35ba145a226197d0b0c7af5c0c09af9",
+        "published_receipt_bytes": 129074,
+        "receipt_difference": "six explained absolute sys.executable/nested stdout identity fields; logical records and identities exact",
+        "fresh_review": "146/146 x2 = 292",
+        "fresh_categories": {
+          "path": 79,
+          "selector": 21,
+          "selector_file": 5,
+          "wiring": 2,
+          "json": 10,
+          "manifest": 11,
+          "environment": 10,
+          "git": 8
+        },
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "unexpected_drift": 0,
+        "fresh_receipt_sha256": "35d0642b7d77c7cf98e470e9d0b96226a931e5d9f9ad3c0abd60c13e32be8850",
+        "fresh_receipt_bytes": 27361,
+        "closed_findings": [
+          "C106-SAF-001",
+          "C106-SAF-002",
+          "C106-SAF-003"
+        ],
+        "new_findings": [],
+        "evidence_branch": "review/cycle108-authority-path-v4-safety",
+        "evidence_payload_commit": "e37422ba8437cf8db517c6b1a5b5e9dbd3b1fe7c",
+        "evidence_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
+        "evidence_manifest_blob": "07ff1e3103a78df3da92be14159fda476ef5370a",
+        "evidence_result_blob": "16db4762447e07d53aea5039523625cde29e5d07",
+        "evidence_payload_root_sha256": "37591a9c56cd658428c1573a0847f45fbead2ea674d1d0ea793c1860fe1f9297",
+        "evidence_payloads_verified": "14/14 plus manifest = 15/15 exact",
+        "metrology": "READY_NOT_STARTED"
       }
     }
   ],
-  "updated_at": "2026-09-14T19:09:00Z"
+  "updated_at": "2026-09-14T19:21:00Z"
 }
