@@ -1,0 +1,79 @@
+{
+  "schema_version": "project-om.cycle105-path-policy-v2-safety-result.v1",
+  "task_id": "phase1-authority-join-path-policy-v2-safety-recovery-1",
+  "run_id": "20260914T162923Z-authority-path-policy-v2-safety-recovery",
+  "runtime_id": "/root/cycle105_path_policy_v2_safety",
+  "started_at": "2026-09-14T16:29:23Z",
+  "execution_completed_at": "2026-09-14T16:30:33Z",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "fixed_target": {
+    "draft_pr": 34,
+    "candidate_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+    "manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+    "payload_root_sha256": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+    "implementation_source_commit": "b43a1a07e20558de613d6e0bbea15983bd7f7f68",
+    "execution_source_head": "434c114f6e28768302d0ca6e0844f9242b7e69c7",
+    "payload_commit": "b6d079c2239a565fa0f3b031c141b5ca3723bd30",
+    "reviewed_policy_head": "cfba07523f4f2efd919858eb71001da12ead9a66",
+    "reviewed_policy_blob": "8a6d6a84bd77aae63ff899a7e862df23e8f1714d"
+  },
+  "authentication": {
+    "method": "exact-head GitHub path fetch; returned Git blob compared to manifest; decoded bytes and SHA-256 compared; canonical path-sorted payload identity root recomputed",
+    "payloads_verified": 31,
+    "payloads_total": 31,
+    "payload_mismatches": 0,
+    "payload_root_recomputed": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+    "payload_root_match": true,
+    "reviewed_policy_blob_match": true
+  },
+  "published_replay": {
+    "runs": 2,
+    "cases_per_run": 500,
+    "executions": 1000,
+    "both_exit_codes": 0,
+    "legacy_trace_each": "482/486",
+    "authorized_policy_deltas_each": "4/4",
+    "replacement_regressions_each": "4/4",
+    "resolver_tests_each": "10/10",
+    "new_legacy_drift_each": 0,
+    "unsafe_accepts_each": 0,
+    "untyped_errors_each": 0,
+    "fd_delta_each": 0,
+    "receipt_sha256_each": "d279306c7037f16dc321b92fd3eef62ea2589d5eaf791fbb0fe16dfe7f4054f7",
+    "stdout_bytes_each": 153078,
+    "stderr_bytes_each": 0,
+    "elapsed_seconds": [3.143919157, 3.129291684],
+    "limits": {"timeout_seconds": 30, "stdout_bytes": 262144, "stderr_bytes": 65536}
+  },
+  "fresh_review": {
+    "runs": 2,
+    "cases_per_run": 83,
+    "executions": 166,
+    "matched_each": 68,
+    "unsafe_accepts_each": 14,
+    "false_rejects_each": 0,
+    "untyped_errors_each": 1,
+    "fd_delta_each": 0,
+    "receipt_sha256_each": "36b711c61ba6d602063ab5f082afdad75ceeac286d37c0b4e296e78b8749046f",
+    "stdout_bytes_each": 27937,
+    "stderr_bytes_each": 0,
+    "elapsed_seconds": [0.206420172, 0.213093158],
+    "categories": {"path": 42, "selection": 16, "integration": 12, "git": 7, "integrity": 6}
+  },
+  "findings": [
+    {"id": "C105-SAF-001", "severity": "BLOCKER", "title": "Repository selection accepts arbitrary immutable-looking candidate commit", "evidence": "SEL-FRESH-IDENTITY-SUBSTITUTION accepted candidate_commit=0000000000000000000000000000000000000000 because load_repository_selection compares the parsed object to itself and only checks lowercase-hex shape."},
+    {"id": "C105-SAF-002", "severity": "BLOCKER", "title": "Selection artifact exact-byte identity is not enforced at load time", "evidence": "SEL-FRESH-UNBOUNDED-WHITESPACE accepted 1,100,000 added whitespace bytes while preserving semantics; this contradicts exact immutable path/blob/bytes authority."},
+    {"id": "C105-SAF-003", "severity": "BLOCKER", "title": "Selection path alias is followed", "evidence": "SEL-FRESH-SYMLINK-SUBSTITUTION accepted a symlinked selection file carrying a substituted candidate commit."},
+    {"id": "C105-SAF-004", "severity": "BLOCKER", "title": "Selection parser can escape typed failure on oversized integer", "evidence": "SEL-FRESH-HUGE-INTEGER raised uncaught ValueError for a 5,000-digit integer; no PolicyError code and no pre-parse byte/number bound."},
+    {"id": "C105-SAF-005", "severity": "BLOCKER", "title": "Reviewed Windows-reserved character policy is not integrated into authority record validation", "evidence": "validate_record_spec accepted all six fresh < > quote pipe question and star path cases; an exact synthetic Git read of a?b.json also succeeded."},
+    {"id": "C105-SAF-006", "severity": "BLOCKER", "title": "Full reviewed Bidi_Control set is not integrated into authority record validation", "evidence": "validate_record_spec accepted U+061C, U+200E and U+200F; an exact synthetic Git read containing U+061C also succeeded."}
+  ],
+  "boundaries": {
+    "source_bodies_authenticated": "0/4",
+    "phase1": "IN_PROGRESS",
+    "gate_promotions": 0,
+    "metrology_started": false,
+    "native_windows_macos_execution": "NOT_PERFORMED"
+  },
+  "verdict": "REJECT"
+}

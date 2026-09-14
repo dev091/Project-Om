@@ -1,0 +1,900 @@
+{
+  "authentication": {
+    "payload_root": "PASS",
+    "payloads": "31/31",
+    "policy_identity": "PASS"
+  },
+  "fixed_target": {
+    "candidate_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+    "implementation_source_commit": "b43a1a07e20558de613d6e0bbea15983bd7f7f68",
+    "manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+    "payload_root_sha256": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+    "reviewed_policy_blob": "8a6d6a84bd77aae63ff899a7e862df23e8f1714d",
+    "reviewed_policy_head": "cfba07523f4f2efd919858eb71001da12ead9a66"
+  },
+  "integrity": {
+    "legacy_cases": 486,
+    "legacy_trace": "482/486",
+    "mapping_count": 4,
+    "mapping_ids": [
+      "MPM-001",
+      "MPM-002",
+      "MPM-003",
+      "MPM-004"
+    ],
+    "new_expectations": [
+      "REJECT"
+    ],
+    "old_expectations": [
+      "PASS"
+    ],
+    "predecessor_blobs": {
+      "0aa5601ac7642006c45158361e37cf0c063d237e": "0aa5601ac7642006c45158361e37cf0c063d237e",
+      "daf968ff8d725c94827ee531412b91887c48fb6b": "daf968ff8d725c94827ee531412b91887c48fb6b"
+    },
+    "selection_candidate_commit": "b43a1a07e20558de613d6e0bbea15983bd7f7f68",
+    "selection_policy_blob": "8a6d6a84bd77aae63ff899a7e862df23e8f1714d",
+    "unique_new": 4,
+    "unique_old": 4
+  },
+  "published_replay": {
+    "cases_per_run": 500,
+    "executions": 1000,
+    "receipt_sha256": "d279306c7037f16dc321b92fd3eef62ea2589d5eaf791fbb0fe16dfe7f4054f7",
+    "runs": 2,
+    "status": "PASS_REPRODUCED"
+  },
+  "results": [
+    {
+      "case_id": "PATH-POS-ASCII",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-POS-UNICODE",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-POS-COMBINING",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-POS-LENGTH-INACTIVE",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-NEG-EMPTY",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_NOT_RELATIVE: path must be non-empty and repository-relative",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_NOT_RELATIVE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_NOT_RELATIVE"
+    },
+    {
+      "case_id": "PATH-NEG-ABS",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_NOT_RELATIVE: path must be non-empty and repository-relative",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_NOT_RELATIVE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_NOT_RELATIVE"
+    },
+    {
+      "case_id": "PATH-NEG-TRAILING-SLASH",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_NOT_RELATIVE: path must be non-empty and repository-relative",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_NOT_RELATIVE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_NOT_RELATIVE"
+    },
+    {
+      "case_id": "PATH-NEG-BACKSLASH",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_NOT_RELATIVE: path must be non-empty and repository-relative",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_NOT_RELATIVE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_NOT_RELATIVE"
+    },
+    {
+      "case_id": "PATH-NEG-DOT",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_COMPONENT: empty, dot or dot-dot component",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_COMPONENT",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_COMPONENT"
+    },
+    {
+      "case_id": "PATH-NEG-DOTDOT",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_COMPONENT: empty, dot or dot-dot component",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_COMPONENT",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_COMPONENT"
+    },
+    {
+      "case_id": "PATH-NEG-EMPTY-COMP",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_COMPONENT: empty, dot or dot-dot component",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_COMPONENT",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_COMPONENT"
+    },
+    {
+      "case_id": "PATH-NEG-COLON",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_COLON_RESERVED: colon is reserved in every component",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_COLON_RESERVED",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_COLON_RESERVED"
+    },
+    {
+      "case_id": "PATH-NEG-TRAILING-DOT",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_TRAILING_DOT_SPACE: component has trailing dot or space",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_TRAILING_DOT_SPACE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_TRAILING_DOT_SPACE"
+    },
+    {
+      "case_id": "PATH-NEG-TRAILING-SPACE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_TRAILING_DOT_SPACE: component has trailing dot or space",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_TRAILING_DOT_SPACE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_TRAILING_DOT_SPACE"
+    },
+    {
+      "case_id": "PATH-NEG-DEVICE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_DEVICE: Windows device basename",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_DEVICE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_DEVICE"
+    },
+    {
+      "case_id": "PATH-NEG-C0-NUL",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_CONTROL: control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-DEL",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_CONTROL: control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-C1-80",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_CONTROL: control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-C1-9F",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_CONTROL: control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-LINE-SEP",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_CONTROL: control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-BIDI-ALM",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_BIDI_CONTROL: pinned Bidi_Control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_BIDI_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_BIDI_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-BIDI-LRM",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_BIDI_CONTROL: pinned Bidi_Control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_BIDI_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_BIDI_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-BIDI-RLI",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_BIDI_CONTROL: pinned Bidi_Control character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_BIDI_CONTROL",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_BIDI_CONTROL"
+    },
+    {
+      "case_id": "PATH-NEG-CONFUSABLE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-NEG-SURROGATE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_INVALID_SCALAR: path contains a non-scalar code point",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_INVALID_SCALAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_INVALID_SCALAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-LT",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-GT",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-QUOTE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-PIPE",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-QUESTION",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-WIN-STAR",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_WINDOWS_RESERVED_CHAR: Windows-reserved character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_WINDOWS_RESERVED_CHAR"
+    },
+    {
+      "case_id": "PATH-NEG-CONF-2044",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-NEG-CONF-2215",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-NEG-CONF-29F5",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-NEG-CONF-29F8",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-NEG-CONF-FF3C",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_SEPARATOR_CONFUSABLE: separator-confusable character",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_SEPARATOR_CONFUSABLE"
+    },
+    {
+      "case_id": "PATH-LENGTH-COMP-128",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-LENGTH-COMP-129",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_LENGTH: component exceeds activated byte bound",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_LENGTH",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_LENGTH"
+    },
+    {
+      "case_id": "PATH-LENGTH-TOTAL-240",
+      "category": "path",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "PATH-LENGTH-TOTAL-241",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_LENGTH: path exceeds activated byte bound",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_LENGTH",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_LENGTH"
+    },
+    {
+      "case_id": "PATH-TYPE-BOOL",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_TYPE: path must be a JSON string",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_TYPE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_TYPE"
+    },
+    {
+      "case_id": "PATH-TYPE-BYTES",
+      "category": "path",
+      "diagnostic": "PolicyError: AUTH_PATH_TYPE: path must be a JSON string",
+      "expected": "REJECT",
+      "expected_code": "AUTH_PATH_TYPE",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_PATH_TYPE"
+    },
+    {
+      "case_id": "SEL-CTRL-EXACT",
+      "category": "selection",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "SEL-NEG-DOWNGRADE",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-UNKNOWN-HIGHER",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-BOOL-EPOCH",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-STRING-EPOCH",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-POLICY-BLOB",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-DECISION",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-AUTHORITY",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection is not the pinned repository decision",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-UNKNOWN-KEY",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection schema mismatch",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-NEG-MISSING",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection schema mismatch",
+      "expected": "REJECT",
+      "expected_code": "AUTH_POLICY_SELECTION",
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-FRESH-IDENTITY-SUBSTITUTION",
+      "category": "selection",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "SEL-FRESH-SYMLINK-SUBSTITUTION",
+      "category": "selection",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "SEL-FRESH-UNBOUNDED-WHITESPACE",
+      "category": "selection",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "SEL-NEG-DUPLICATE-KEY",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: duplicate JSON member",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "SEL-FRESH-HUGE-INTEGER",
+      "category": "selection",
+      "diagnostic": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "ERROR_UNTYPED",
+      "observed_code": null
+    },
+    {
+      "case_id": "SEL-FRESH-DEEP-JSON",
+      "category": "selection",
+      "diagnostic": "PolicyError: AUTH_POLICY_SELECTION: selection schema mismatch",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": "AUTH_POLICY_SELECTION"
+    },
+    {
+      "case_id": "INTEGRATION-WIN-QUESTION",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-WIN-STAR",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-WIN-PIPE",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-WIN-LT",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-WIN-GT",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-WIN-QUOTE",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-BIDI-ALM",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-BIDI-LRM",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-BIDI-RLM",
+      "category": "integration",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-CTRL-COLON",
+      "category": "integration",
+      "diagnostic": "ContractError: AUTH_PATH_WINDOWS_ALIAS: fresh.path trailing-dot/space or ADS rejected",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-CTRL-C1",
+      "category": "integration",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh.path contains unsafe scalar",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "INTEGRATION-CTRL-RLO",
+      "category": "integration",
+      "diagnostic": "ContractError: AUTH_PATH_UNICODE_UNSAFE: fresh.path contains unsafe scalar",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-FRESH-UNSAFE-WIN-QUESTION",
+      "category": "git",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-FRESH-UNSAFE-BIDI-ALM",
+      "category": "git",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": false,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-CTRL-ENV-INDIRECTION-IGNORED",
+      "category": "git",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-NEG-REPLACEMENT-REF",
+      "category": "git",
+      "diagnostic": "ContractError: Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-NEG-GITDIR-SYMLINK",
+      "category": "git",
+      "diagnostic": "ContractError: Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-NEG-OBJECTS-SYMLINK",
+      "category": "git",
+      "diagnostic": "ContractError: Git metadata symlink forbidden: objects",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "GIT-NEG-EXECUTABLE-SUBSTITUTION",
+      "category": "git",
+      "diagnostic": "ContractError: trusted Git executable type/size drift",
+      "expected": "REJECT",
+      "expected_code": null,
+      "matched": true,
+      "observed": "REJECT",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-EXACTLY-FOUR",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-MAPPING-IDS",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-EXPECTATIONS",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-PREDECESSOR-BLOBS",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-LEGACY-TRACE",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    },
+    {
+      "case_id": "INT-SELECTION-BINDINGS",
+      "category": "integrity",
+      "diagnostic": null,
+      "expected": "PASS",
+      "expected_code": null,
+      "matched": true,
+      "observed": "PASS",
+      "observed_code": null
+    }
+  ],
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "schema_version": "project-om.cycle105-path-policy-v2-independent-safety.v1",
+  "summary": {
+    "categories": {
+      "git": 7,
+      "integration": 12,
+      "integrity": 6,
+      "path": 42,
+      "selection": 16
+    },
+    "false_rejects": 0,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "matched": 68,
+    "total": 83,
+    "unsafe_accepts": 14,
+    "untyped_errors": 1
+  },
+  "task_id": "phase1-authority-join-path-policy-v2-safety-1",
+  "verdict": "REJECT"
+}
