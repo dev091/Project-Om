@@ -1,0 +1,48 @@
+{
+  "schema_version": "project-om.c93-blocker-map.v1",
+  "source_rejection": {
+    "head": "7e3c72104e527eea25397502e15cf1b02372582e",
+    "manifest_blob": "2a31a3843a5b8a721e8e632ecd30daf154ab6619",
+    "decision": "REJECT"
+  },
+  "blockers": [
+    {
+      "id": "C92-SAF-001",
+      "title": "Unbound lifecycle and scope metadata",
+      "remediation": "All envelope fields, including scope, decision, gates, limitations and prior failures, are strict typed fields bound by the envelope semantic root.",
+      "implementation": ["verifier.py:validate_closed_metadata", "verifier.py:normalized_envelope"],
+      "regressions": ["FRESH-LIFECYCLE-PHASE1-COMPLETE", "FRESH-LIFECYCLE-SAFETY-PASS", "FRESH-LIFECYCLE-VISHNU-VERIFIED", "FRESH-LIFECYCLE-SOURCE-BODIES-FOUR", "FRESH-SCOPE-EXTERNAL-AUTHORITY", "FRESH-LIMITATIONS-CLEARED", "FRESH-FAILURE-IDS-REWRITTEN", "FRESH-FAILURE-COMMITS-ZEROED"]
+    },
+    {
+      "id": "C92-SAF-002",
+      "title": "Caller-supplied observed rows treated as repository authority",
+      "remediation": "Verifier accepts a complete immutable repository authority record only; its semantic root, source record provenance and exact candidate/Safety package identities are fixed trust anchors. Bare rows fail typed.",
+      "implementation": ["verifier.py:validate_authority", "repository-records.json", "source-authentication.json"],
+      "regressions": ["FRESH-OBSERVED-FABRICATED-FROM-ENVELOPE", "C93-AUTHORITY-PROVENANCE-DELETED", "C93-AUTHORITY-SOURCE-PATH-ALTERED", "C93-AUTHORITY-BARE-DICT"]
+    },
+    {
+      "id": "C92-SAF-003",
+      "title": "Observed inventory silently collapses or ignores extras",
+      "remediation": "Authority rows have an exact closed schema/count; every row is typed before indexing; evidence IDs and commit/path keys must both be unique; group and evidence semantics are compared whole-row.",
+      "implementation": ["verifier.py:validate_authority", "verifier.py:validate_entry", "verifier.py:verify"],
+      "regressions": ["FRESH-OBSERVED-DUPLICATE-EXTRA", "FRESH-OBSERVED-CONFLICT-FIRST-VALID-LAST", "FRESH-OBSERVED-NONDICT-EXTRA", "FRESH-OBSERVED-EVIDENCE-ID-ALIASED", "FRESH-OBSERVED-GROUP-CROSS-ALIASED", "FRESH-OBSERVED-SEMANTICS-OMITTED"]
+    },
+    {
+      "id": "C92-SAF-004",
+      "title": "Source-body and excluded-archive metadata not closed",
+      "remediation": "Exactly four unique source IDs remain UNAVAILABLE_UNVERIFIED with no extra fields; exactly two uniquely named missing archives retain immutable declared and old-tree identities; archive entry count is zero.",
+      "implementation": ["verifier.py:validate_closed_metadata", "verifier.py:validate_authority"],
+      "regressions": ["FRESH-SOURCE-ID-DUPLICATES", "FRESH-SOURCE-BODY-EXTRA-AUTH-FLAG", "FRESH-ARCHIVE-METADATA-BLOB-ZEROED", "FRESH-ARCHIVE-METADATA-BYTES-NEGATIVE", "FRESH-ARCHIVE-EXTRA-DUPLICATE", "C93-AUTHORITY-SOURCE-PROMOTION", "C93-AUTHORITY-ARCHIVE-DUPLICATE"]
+    },
+    {
+      "id": "C92-SAF-005",
+      "title": "Malformed nested metadata raises untyped exceptions",
+      "remediation": "Every nested container and row is type-checked before access; CLI converts any unexpected internal exception to E_INTERNAL_FAIL_CLOSED.",
+      "implementation": ["verifier.py:require_dict", "verifier.py:require_list", "verifier.py:main"],
+      "regressions": ["FRESH-MALFORMED-ARCHIVE-INTEGER", "FRESH-MALFORMED-SOURCE-INTEGER", "FRESH-MALFORMED-FAILURE-STATUS", "C93-PACKAGE-NONDICT-ARTIFACT", "C93-NESTED-BOOLEAN-BYTES"]
+    }
+  ],
+  "mapped": 5,
+  "unmapped": 0,
+  "gate_effect": "NONE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY"
+}
