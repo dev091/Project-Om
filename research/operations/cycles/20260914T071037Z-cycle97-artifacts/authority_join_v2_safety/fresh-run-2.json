@@ -1,0 +1,19 @@
+{
+  "schema_version": "project-om.cycle97-independent-safety-fresh-run-summary.v1",
+  "run": 2,
+  "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 cycle97_authority_join_v2_safety/fresh_harness.py",
+  "exit_code": 1,
+  "stdout_bytes": 23448,
+  "stdout_sha256": "f9eeb0ab6127afeb449bafa7d9dc8b06edc0f2e453377f67073f4fdf76ad57c1",
+  "summary": {"total":97,"matched":90,"retained_v1":"24/24","retained_cycle96_safety":"30/30","fresh_document":"24/28","publication_controls":"12/12","filesystem_controls":"0/3","unsafe_accepts":7,"false_rejects":0,"untyped_errors":0,"fd_before":4,"fd_after":4,"fd_delta":0},
+  "unsafe_cases": [
+    {"case_id":"FRESH-DOC-021","finding":"authority raw_bodies_published accepts JSON false in place of integer zero"},
+    {"case_id":"FRESH-DOC-022","finding":"rights raw_bodies_published accepts JSON false in place of integer zero"},
+    {"case_id":"FRESH-DOC-023","finding":"body_evidence_present accepts integer zero in place of JSON false"},
+    {"case_id":"FRESH-DOC-024","finding":"legal_advice_claimed accepts integer zero in place of JSON false"},
+    {"case_id":"FRESH-FS-001","finding":"fixed index loader accepts symlink-delivered local positive-control bytes"},
+    {"case_id":"FRESH-FS-002","finding":"fixed index loader accepts hardlink-delivered local positive-control bytes"},
+    {"case_id":"FRESH-FS-003","finding":"fixed index loader accepts FIFO-delivered local positive-control bytes"}
+  ],
+  "verdict": "REJECT"
+}
