@@ -1,0 +1,82 @@
+{
+  "schema_version": "project-om.c94-metrology-result.v1",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-metrology-1",
+  "team": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "agent_id": "/root/cycle94_archive_free_metrology",
+  "runtime_id": "20260914T035625Z-rpv009-archive-free-metrology",
+  "started_at": "2026-09-14T03:56:25Z",
+  "finished_at": "2026-09-14T04:10:25Z",
+  "target": {
+    "candidate_head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+    "candidate_publication": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+    "candidate_manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+    "candidate_manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+    "candidate_payload_root": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+    "safety_head": "b70095d3ff2d0e0f1431a0a4c49b032c94037bfc",
+    "safety_publication": "e40fa73f0161555fd8f8565df7421ef6efb62151",
+    "safety_manifest_blob": "38bc6357b901ecf410a19c0b8b77bf6727cf2872",
+    "safety_manifest_sha256": "2ba3dbe4068ac9703f78feafe8c52b3d350a636578544e9ddf5ac8807346bf03",
+    "safety_payload_root": "696b891c7e15c581a19c53f6bc9db36dc254ae4309b7eac5a12dbf8c72df0e30"
+  },
+  "authentication": {
+    "candidate": "15/15",
+    "safety": "14/14",
+    "stable_receipts": "4/4",
+    "frozen_repository_records": "56/56",
+    "archives": 0,
+    "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+    "caller_authentication_flags_trusted": false
+  },
+  "replays": {
+    "supplied_each": {
+      "cases": "72/72",
+      "attacks": "62/62 rejected",
+      "controls": "10/10 accepted",
+      "runs": 2,
+      "sha256_each": "62e8e15fa6e21a44e8dfa094968b5450511f7be03f0fb4762a4c192bb6d68c7d"
+    },
+    "safety_fresh_each": {
+      "cases": "49/49",
+      "attacks": "44/44 rejected",
+      "controls": "5/5 accepted",
+      "runs": 2,
+      "sha256_each": "77c609621aaa8988e9fd4d91da56a9d7d6bf9a1d8c042e0336ae9503a39438b4"
+    },
+    "environment_variants": {
+      "python_hash_seed": [
+        17,
+        29
+      ],
+      "locale": "C",
+      "byte_identical": true
+    },
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_exceptions": 0,
+    "descriptor_growth": 0,
+    "unexplained_drift": 0
+  },
+  "evidence_classification": {
+    "repository_content": "source transcription authenticated by Git object identity",
+    "replay_outputs": "model-independent local test execution",
+    "decision": "bounded digital metrology assessment",
+    "external_source_bodies": "missing evidence"
+  },
+  "decision": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBLE",
+  "overall_gate_change": false,
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "freeze": "REJECTED"
+  },
+  "falsification_conditions": [
+    "Any exact Git package or receipt identity mismatch.",
+    "Any of 56 frozen records differs in commit/path/bytes/SHA-256/Git blob.",
+    "Any replay yields unexpected accept, false reject, untyped exception, descriptor growth, or non-deterministic output.",
+    "Any claim upgrades missing source bodies or overall gates from this bounded digital result."
+  ]
+}
