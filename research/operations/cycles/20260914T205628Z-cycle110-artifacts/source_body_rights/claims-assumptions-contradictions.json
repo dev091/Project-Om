@@ -1,0 +1,29 @@
+{
+  "schema_version": "project-om.claim-ledger.v1",
+  "claims": [
+    {"id": "C110-RGT-001", "claim": "The three WebBook pages are SRD 69 pages marked copyrighted and all rights reserved.", "source_ids": ["NIST-C110-LEGAL-001", "NIST-C110-LEGAL-002", "SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003"], "grade": "DEMONSTRATED", "confidence": "HIGH"},
+    {"id": "C110-RGT-002", "claim": "The evidence does not authorize Project Om to store or republish complete raw WebBook bodies in its private GitHub repository without permission.", "source_ids": ["NIST-C110-LEGAL-001", "NIST-C110-LEGAL-003"], "grade": "CONSERVATIVE_LEGAL_DISPOSITION", "confidence": "HIGH", "uncertainty": "No source-specific permission response was sought because external messages are out of scope."},
+    {"id": "C110-RGT-003", "claim": "Current NIST policy supports reprinting NIST-employee-authored technical-series works worldwide with the recommended citation and NIST courtesy notice.", "source_ids": ["NIST-C110-LEGAL-001"], "grade": "DEMONSTRATED_POLICY", "confidence": "HIGH"},
+    {"id": "C110-RGT-004", "claim": "Rossini was Bureau staff when the single-author 1931 paper was published.", "source_ids": ["NIST-C110-AUTHOR-001", "SRC-WAT-007"], "grade": "DEMONSTRATED_BY_AUTHORITATIVE_RETROSPECTIVE", "confidence": "HIGH"},
+    {"id": "C110-AUTH-001", "claim": "A successful HTTP response, media type, content probe, or local hash does not authenticate NIST as the origin of the bytes.", "source_ids": ["CYCLE95-SAFETY", "PR36-AUTHORITY-PATH"], "grade": "DEMONSTRATED_FAIL_CLOSED_CONTROL", "confidence": "HIGH"},
+    {"id": "C110-AUTH-002", "claim": "The current runtime exposed content through an inspection intermediary but did not expose an end-to-end certificate chain, exact response headers, or raw body bytes; no publisher-authenticated acquisition completed.", "source_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"], "grade": "DIRECT_RUNTIME_OBSERVATION", "confidence": "HIGH"},
+    {"id": "C110-MAP-001", "claim": "PR 36 validates a fail-closed authority loader, but its exact repository index has no approved shared-key records; SB-to-SRC mappings remain 0/4.", "source_ids": ["PR36-AUTHORITY-PATH"], "grade": "EXACT_REPOSITORY_OBJECT_READBACK", "confidence": "HIGH"},
+    {"id": "C110-PUB-001", "claim": "No raw source body may be published in this cycle.", "source_ids": ["C110-RGT-002", "C110-AUTH-002", "C110-MAP-001"], "grade": "FAIL_CLOSED_DISPOSITION", "confidence": "HIGH"}
+  ],
+  "assumptions": [
+    {"id": "A110-001", "assumption": "Committing a complete fetched page to a private Git repository is storage and reproduction for purposes of the published SRD terms.", "risk": "LOW_FOR_CONSERVATIVE_DISPOSITION"},
+    {"id": "A110-002", "assumption": "Recording factual URLs, dates, status assertions, sizes, and hashes without raw expressive content is a bounded metadata/citation record rather than republication of the database body.", "risk": "LEGAL_INTERPRETATION_UNCERTAINTY"},
+    {"id": "A110-003", "assumption": "The current NIST technical-series policy applies to the predecessor Bureau of Standards Journal of Research and the official retrospective correctly establishes Rossini's employment dates.", "risk": "LOW_BUT_NOT_A_LEGAL_OPINION"}
+  ],
+  "contradictions": [
+    {"id": "K110-001", "prior": "Cycle 96 rights matrix withheld SRC-WAT-007 because Rossini employment was not established.", "current": "Official NIST retrospective establishes Bureau service from 1928 to 1950, resolving the employment predicate for the 1931 single-author paper.", "status": "RIGHTS_SUBBLOCKER_RESOLVED_ONLY", "preserved_limit": "Publisher authentication, exact second acquisition, body evidence, and SB mapping remain absent."},
+    {"id": "K110-002", "prior": "Cycle 95 locally acquired four HTTP 200 bodies with hashes.", "current": "Those local bytes are unavailable at the frozen repository head and were never publisher-authenticated.", "status": "NO_PROMOTION"}
+  ],
+  "falsification_conditions": [
+    {"id": "F110-001", "condition": "An explicit NIST permission or source-specific license authorizes storage and redistribution of the exact three SRD 69 page bodies."},
+    {"id": "F110-002", "condition": "Two operationally independent, publisher-authenticating TLS paths expose certificate chains, response headers and byte-identical bodies for each canonical URL."},
+    {"id": "F110-003", "condition": "An immutable repository authority record supplies a reviewed one-to-one shared key joining each SB identifier to one SRC identifier and canonical URL."},
+    {"id": "F110-004", "condition": "An exact GPO or other official preservation URI is shown to deliver the same PDF bytes independently of the NIST delivery path."},
+    {"id": "F110-005", "condition": "Third-party authorship or protected embedded material is identified in SRC-WAT-007, requiring a narrower rights determination."}
+  ]
+}

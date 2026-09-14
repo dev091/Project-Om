@@ -1,0 +1,39 @@
+{
+  "schema_version": "project-om.source-body-rights-result.v1",
+  "cycle_id": "20260914T205628Z-cycle110",
+  "task_id": "phase1-source-body-rights-authentication-readiness-1/epistemology_frontier::literature_reviewer",
+  "runtime_id": "/root/cycle110_source_body_rights",
+  "verdict": "PASS_BOUNDED_RIGHTS_READINESS_FAIL_CLOSED_NO_AUTHENTICATED_BODY",
+  "question": "For each NIST water source, what retention/republication rights and publisher-authenticated acquisition paths exist, and can the reviewed authority path bind the complete immutable evidence without trusting proxy or caller assertions?",
+  "official_url_observations": {"checked": 12, "reachable_content": 12, "publisher_authenticated_raw_byte_receipts": 0, "note": "Content observation is not origin authentication."},
+  "rights": {
+    "webbook_srd_full_body_retention_ready": "0/3",
+    "webbook_srd_raw_republication_ready": "0/3",
+    "technical_series_full_body_retention_ready": "1/1_WITH_CITATION_AND_COURTESY_NOTICE",
+    "technical_series_raw_republication_ready": "1/1_WITH_CITATION_AND_COURTESY_NOTICE",
+    "metadata_receipt_retention": "4/4_BOUNDED",
+    "legal_advice_claimed": false
+  },
+  "authority": {
+    "reviewed_loader_exact_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+    "reviewed_loader_can_bind_complete_records": true,
+    "complete_records_currently_present": "0/4",
+    "approved_sb_src_url_shared_key_records": "0/4",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "complete_url_status_headers_cert_bytes_hash_media_bindings": "0/4",
+    "caller_or_proxy_assertions_trusted": false
+  },
+  "execution": {"compile": "PASS", "unit_tests": "17/17 x3 PASS", "fixture_gate": "4/4 FAIL_CLOSED", "unsafe_accepts": 0, "untyped_errors": 0},
+  "publication": {"raw_source_bodies": 0, "metadata_and_analysis_payloads_only": true},
+  "gate_state": {"source_bodies_authenticated": "0/4", "gate_promotions": 0, "phase1": "IN_PROGRESS"},
+  "resolved_subblocker": "SRC-WAT-007 rights predicate: NIST retrospective establishes Rossini's Bureau employment in 1931; current technical-series policy supports reprint with citation/courtesy notice.",
+  "remaining_blockers": [
+    "No immutable approved shared-key record maps any SB identifier to a SRC identifier and canonical URL.",
+    "No acquisition exposes end-to-end NIST certificate-chain identity, selected response headers and exact raw bytes together.",
+    "No operationally independent second acquisition has byte-identical evidence.",
+    "SRC-WAT-001, SRC-WAT-002 and SRC-WAT-003 remain copyrighted SRD 69 bodies without explicit storage/republication permission.",
+    "No exact GPO preservation URI and byte identity was established for SRC-WAT-007."
+  ],
+  "next_task": "Obtain explicit source-specific SRD permission without assuming it; create an immutable reviewed SB-to-SRC shared-key authority record; then perform two genuinely independent direct TLS acquisitions with certificate, header and byte receipts before any binary-safe body publication or Safety/Metrology review."
+}

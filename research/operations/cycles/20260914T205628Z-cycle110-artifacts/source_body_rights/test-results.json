@@ -1,0 +1,16 @@
+{
+  "schema_version": "project-om.test-results.v1",
+  "executed_at_utc": "2026-09-14T21:00:00Z",
+  "runtime_id": "/root/cycle110_source_body_rights",
+  "commands": [
+    {"command": "python3 -m py_compile readiness_gate.py test_readiness_gate.py", "exit_code": 0, "status": "PASS"},
+    {"command": "python3 -m unittest -v test_readiness_gate.py", "run": 1, "passed": 17, "failed": 0, "errors": 0, "exit_code": 0},
+    {"command": "python3 -m unittest -v test_readiness_gate.py", "run": 2, "passed": 17, "failed": 0, "errors": 0, "exit_code": 0},
+    {"command": "python3 -m unittest -v test_readiness_gate.py", "run": 3, "passed": 17, "failed": 0, "errors": 0, "exit_code": 0},
+    {"command": "python3 readiness_gate.py readiness-fixtures.json", "fixtures": 4, "unverified_metadata_only": 4, "unsafe_accepts": 0, "untyped_errors": 0, "exit_code": 0}
+  ],
+  "attack_controls": [
+    "caller authenticated flag", "ordinal mapping", "HTTP 200", "media type", "local hash", "inspection-proxy TLS", "single path", "same path twice", "body hash drift", "body size drift", "rights without mapping", "rights withheld", "metadata masquerading as body", "missing leaf certificate", "missing headers", "missing canonical URL binding"
+  ],
+  "aggregate": {"unit_executions": 51, "unit_passes": 51, "fixture_dispositions": 4, "fixture_fail_closed": 4, "unsafe_accepts": 0, "untyped_errors": 0}
+}
