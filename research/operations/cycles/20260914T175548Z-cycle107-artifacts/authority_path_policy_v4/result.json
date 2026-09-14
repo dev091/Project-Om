@@ -1,0 +1,42 @@
+{
+  "candidate_publication": null,
+  "closed_findings_locally": [
+    "C106-SAF-001",
+    "C106-SAF-002",
+    "C106-SAF-003"
+  ],
+  "exact_reproduction": {
+    "affected_compile": "PASS",
+    "matrix": "691/691 x2; 1382 executions",
+    "receipt_bytes_each": 129245,
+    "receipt_sha256": "c7571f7edfb133d0c83197c2d6b666005809abf2da3dd7eb190719c7cf6145b2",
+    "repository_gate_attempt_1": "39 tests executed; ERROR missing fastapi; exit 1",
+    "repository_gate_retry": "0 tests executed; configured venv interpreter symlink unavailable; exit 127"
+  },
+  "finished_at": "2026-09-14T18:08:49Z",
+  "gate_state": {
+    "independent_safety": "NOT_STARTED",
+    "metrology": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "source_bodies_authenticated": "0/4"
+  },
+  "implementation_chain": {
+    "activation_commit": "8d395d00ec59a1473b295674758b583f97650acb",
+    "selection_blob": "7208757b7223695f6d037b97cd02023ab2149e7b",
+    "selection_commit": "dab2a50ec731b0ca3d33a7c9cd08f648af3b1f0c",
+    "source_commit": "c3c2b1c4de0f07e1227117d25e469bc39b03b638"
+  },
+  "limits": {
+    "stderr_bytes": 65536,
+    "stdout_bytes": 262144,
+    "timeout_seconds": 30
+  },
+  "next_remediation": "On a newly owned run, materialize or repair one supported immutable dependency environment, verify fastapi/starlette/httpx imports, and execute the required repository gate once against the exact activation checkout. Only a clean gate permits payload/manifest candidate publication and a draft PR.",
+  "role": "scientific_computing::computational_scientist",
+  "runtime_id": "/root/cycle107_authority_path_v4_impl",
+  "schema_version": "project-om.cycle107-authority-path-v4-failed-result.v1",
+  "source_operations_head": "f89a2a4ea174765c3d5274bb2e7a4c75eeb9b721",
+  "started_at": "2026-09-14T17:55:48Z",
+  "task_id": "phase1-authority-join-path-policy-v4-remediation-1",
+  "verdict": "BLOCKED_REPOSITORY_GATE_DEPENDENCY_ENVIRONMENT_NO_CANDIDATE"
+}
