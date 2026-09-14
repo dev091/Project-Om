@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 181,
+    "completed": 182,
     "failed": 73,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T020002Z",
-  "manifest_revision": 212,
+  "manifest_revision": 213,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -16526,8 +16526,8 @@
       "agent_id": "scientific_computing::computational_scientist",
       "team_id": "scientific_computing",
       "role": "computational_scientist",
-      "status": "running",
-      "run_id": "20260914T021610Z-rpv009-archive-free-recovery",
+      "status": "completed",
+      "run_id": "20260914T021007Z-rpv009-v14-archive-free-recovery",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle92_archive_free_recovery",
       "question": "Can an archive-free immutable reference envelope bind every required existing UTF-8 evidence artifact by frozen commit/path/mode/blob/bytes/SHA256 while explicitly excluding the two nonexistent archives and preserving 0/4 source bodies?",
@@ -16550,9 +16550,9 @@
       ],
       "queued_at": "2026-09-14T02:14:35Z",
       "started_at": "2026-09-14T02:16:10Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-14T02:21:00Z",
+      "output": "PASS_BOUNDED_REFERENCE_ENVELOPE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY: authenticated 56/56 existing UTF-8 Git objects; reconfirmed 2/2 missing archive blobs as NOT_FOUND_404 and included 0 archives. Verifier 18/18: attacks 15/15 rejected, controls 3/3 accepted, unsafe accepts/false rejects/untyped exceptions/FD delta 0/0/0/0; 256 stress calls; two runs byte-identical.",
+      "output_sha256": "c7a0761a9af9797674c26d61970ae6f215ea7a26a2f1c617f34a62d5c3f9faa9",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -16571,9 +16571,95 @@
         "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL",
         "started_at": "2026-09-14T02:16:10Z",
         "start_state_commit": "5a7e30f7d2a64ed675ca2c4bc3ee773e9acaeba2",
-        "start_state_blob": "ab1d3e9b59eb4684c7091ddefdeebd95741ab8e9"
+        "start_state_blob": "ab1d3e9b59eb4684c7091ddefdeebd95741ab8e9",
+        "specialist_runtime_id": "20260914T021007Z-rpv009-v14-archive-free-recovery",
+        "specialist_execution_reference": "/root/cycle92_archive_free_recovery",
+        "specialist_reported_started_at": "2026-09-14T02:10:07Z",
+        "specialist_reported_finished_at": "2026-09-14T02:15:30Z",
+        "decision": "PASS_BOUNDED_REFERENCE_ENVELOPE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+        "source_objects_authenticated": "56/56",
+        "missing_archives_reconfirmed": "2/2 NOT_FOUND_404",
+        "archives_included": 0,
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "prior_failures_retained": 4,
+        "tests": {
+          "total": "18/18",
+          "attacks": "15/15 rejected",
+          "controls": "3/3 accepted",
+          "unsafe_accepts": 0,
+          "false_rejects": 0,
+          "untyped_exceptions": 0,
+          "descriptor_delta": 0,
+          "descriptor_stress_calls": 256,
+          "runs": "2 byte-identical",
+          "run_sha256_each": "f3bc4226fc85e472376620ed23958c5bcf2da55347e8790e044aba9d7b64a57a"
+        },
+        "source_inventory_root_sha256": "1ed4a3c26444c57958dafaca02628940666cef5455e88edf3086dcc89d7ac33d",
+        "publication_commit": "b5e289df89d8939cf9e97f4556c69d9e8e3709d0",
+        "exact_review_head": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+        "artifact_prefix": "research/operations/cycles/20260914T020002Z-cycle92-artifacts/archive_free_reference_envelope",
+        "artifact_manifest_blob": "2becec6584c4863f722602b5e7121c3454e12130",
+        "artifact_manifest_sha256": "18b5d0310f10cd7ebc20f6e02f203f4b5f48cd043778e54b7296ae23ed690412",
+        "payload_root_sha256": "3d207cf481867d00ecb5b301d1027d18ea5e9b5f4385c59b99af82d7aef8d06d",
+        "published_files": "10/10 exact readback",
+        "receipt_1_commit": "96f12e3fb42e55f4ded1ba183f5cc93f283891dc",
+        "receipt_1_blob": "1308aa970de69e90f85c2877b6e4b339e9d98604",
+        "receipt_2_commit": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+        "receipt_2_blob": "45dd7fec197bb4cab224dc9965130b63a98e1c98",
+        "candidate_created": true,
+        "safety_started": false,
+        "metrology_started": false,
+        "gate_changes": 0
+      }
+    },
+    {
+      "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-review-1/safety_ethics_governance::skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "status": "running",
+      "run_id": "20260914T022100Z-rpv009-archive-free-safety",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle92_archive_free_safety",
+      "question": "Does the exact archive-free v14 reference-envelope publication reject fresh semantic, repository-identity, path, lifecycle and inventory attacks without rejecting complete controls?",
+      "ownership": "Read-only exact candidate head and frozen referenced commits; disjoint local Safety artifacts only; no candidate/GitHub/deployment/external/source-acquisition/credential/permission/message/experiment/physical writes.",
+      "dependencies": [
+        "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-2/scientific_computing::computational_scientist"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact candidate head 5bf652d22b69d5d5423412fcb6c77b57b3d8f804, 10/10 manifest package and two stable receipts",
+        "Independently validate all 56 referenced objects and explicit 0-archive closed inventory",
+        "Replay supplied 18 cases twice byte-identically",
+        "Add fresh attacks for semantic contradiction, incomplete required roles, cross-group aliasing, commit/path/blob/bytes/SHA substitution, duplicates, extras, path canonicality, ordering, missing objects and archive reintroduction",
+        "PASS_BOUNDED requires zero unsafe accepts, false rejects, untyped exceptions and descriptor leaks",
+        "Preserve source bodies 0/4, prior rejections and all gates; Metrology starts only after valid Safety PASS"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety disposition",
+        "Fresh challenge counts and blocker IDs",
+        "Hashed local review package"
+      ],
+      "queued_at": "2026-09-14T02:20:45Z",
+      "started_at": "2026-09-14T02:21:00Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260914T020002Z",
+        "candidate_publication_commit": "b5e289df89d8939cf9e97f4556c69d9e8e3709d0",
+        "candidate_exact_review_head": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+        "candidate_manifest_blob": "2becec6584c4863f722602b5e7121c3454e12130",
+        "candidate_manifest_sha256": "18b5d0310f10cd7ebc20f6e02f203f4b5f48cd043778e54b7296ae23ed690412",
+        "candidate_payload_root": "3d207cf481867d00ecb5b301d1027d18ea5e9b5f4385c59b99af82d7aef8d06d",
+        "candidate_source_inventory_root": "1ed4a3c26444c57958dafaca02628940666cef5455e88edf3086dcc89d7ac33d",
+        "target_files": "12/12 including two receipts",
+        "source_objects": "56/56",
+        "source_bodies": "0/4 UNAVAILABLE_UNVERIFIED",
+        "controlling_gate": "RPV-009=OPEN_BLOCKING_OPERATIONAL"
       }
     }
   ],
-  "updated_at": "2026-09-14T02:16:10Z"
+  "updated_at": "2026-09-14T02:21:00Z"
 }
