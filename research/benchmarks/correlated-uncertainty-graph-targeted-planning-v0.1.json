@@ -1,0 +1,198 @@
+{
+  "schema_version": "project-om.cugtpc-benchmark.v0.1",
+  "benchmark_id": "CUGTPC-UNCERTAINTY-GRAPH-PLANNING-001",
+  "title": "Correlated uncertainty graph, decomposition, tension and goal-targeted planning benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "accelerator_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "fabrication_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Prevent Brahma from treating uncertainty sources as independent scalars, nuisance impacts as uncertainty components, repeated/shared-source evidence as independent, expected uncertainty reduction as realized reduction, or generic parameter information as claim-level information value.",
+  "builds_on": [
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "QPMIC — Quantum Precision Measurement, Inference & Comparison Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract",
+    "EDIGC — Experimental Design & Information-Gain Contract",
+    "NMEPC — Non-Myopic Experimental Planning Contract",
+    "IMDISC — Invariant Mechanism Discovery & Similarity Sufficiency Contract"
+  ],
+  "not_claimed": [
+    "Project OM performed a new physical measurement",
+    "Project OM reduced any real experimental uncertainty",
+    "a missing correlation edge means independence",
+    "nuisance-parameter impacts are uncertainty components",
+    "a statistical-only refit is the statistical component of the full fit",
+    "a repeated analysis of the same raw data is an independent experiment",
+    "expected claim-level uncertainty reduction has already been realized",
+    "an uncertainty inflation factor is evidence that the underlying discrepancy mechanism is understood"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:CUGTPC:JCGM100-2008:v1",
+      "citation": "JCGM 100:2008. Evaluation of measurement data — Guide to the expression of uncertainty in measurement.",
+      "evidence_class": "AUTHORITATIVE_METROLOGY_GUIDANCE",
+      "reported_scope": {
+        "principle": "correlated input quantities require covariance-aware propagation",
+        "formula_scope": "combined variance contains double-sum covariance terms weighted by measurement-model sensitivities",
+        "hard_boundary": "per-input standard uncertainties alone are insufficient when correlations are material"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:GUM6-2020:v1",
+      "citation": "JCGM GUM-6:2020. Guide to the expression of uncertainty in measurement — Part 6: Developing and using measurement models.",
+      "evidence_class": "AUTHORITATIVE_METROLOGY_GUIDANCE",
+      "reported_scope": {
+        "example": "multi-stage signal processing propagates U_z = C U_y C^T and downstream variance w^T U_z w",
+        "calibration": "calibration coefficients must pass covariances as well as standard uncertainties to later stages",
+        "hard_boundary": "data transformations, filtering, baseline subtraction, calibration and model choice can create or alter dependence"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:CODATA2022-2025:v1",
+      "citation": "Mohr PJ, Newell DB, Taylor BN, Tiesinga E. CODATA recommended values of the fundamental physical constants: 2022. J. Phys. Chem. Ref. Data 54, 033105 (2025). DOI:10.1063/5.0279860",
+      "evidence_class": "AUTHORITATIVE_GLOBAL_CORRELATED_ADJUSTMENT",
+      "reported_scope": {
+        "inputs": 133,
+        "adjusted_constants": 79,
+        "degrees_of_freedom": 54,
+        "initial_fit": "chi^2=109.6; p=0.001%; eight inputs about 70% of chi-square",
+        "documented_uncertainty_expansion": "1.7 for specified groups and 2.5 for D1-D6",
+        "final_fit": "chi^2=44.2; p=83%",
+        "hard_boundary": "a network-adjusted recommended constant is not an independent direct measurement; documented expansion is not arbitrary inflation"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:ATLAS-CMS-TOP-2024:v1",
+      "citation": "ATLAS and CMS Collaborations. Combination of measurements of the top quark mass from data collected at sqrt(s)=7 and 8 TeV. Phys. Rev. Lett. 132, 261902 (2024). DOI:10.1103/PhysRevLett.132.261902",
+      "evidence_class": "PEER_REVIEWED_PHYSICAL_MEASUREMENT_COMBINATION",
+      "reported_scope": {
+        "input_measurements": 15,
+        "result": "m_t = 172.52 ± 0.14(stat) ± 0.30(syst) GeV; total 0.33 GeV",
+        "precision_gain": "31% lower total uncertainty than the most precise input measurement",
+        "hard_boundary": "the inputs are correlated and are not fifteen independent copies of one experiment"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:PINTO-PL-2024:v1",
+      "citation": "Pinto A et al. Uncertainty components in profile likelihood fits. Eur. Phys. J. C 84, 593 (2024). DOI:10.1140/epjc/s10052-024-12877-5",
+      "evidence_class": "PEER_REVIEWED_STATISTICAL_METHODOLOGY",
+      "reported_scope": {
+        "result": "routine nuisance impacts are not valid uncertainty components for downstream combinations",
+        "statistical_only": "statistical-only fits underestimate the statistical uncertainty of the full fit",
+        "hard_boundary": "impact plots must not be serialized as additive independent variance components"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:GVM-2025:v1",
+      "citation": "Canonero E, Cowan G. Correlated systematic uncertainties and errors-on-errors in measurement combinations with an application to the 7–8 TeV ATLAS–CMS top quark mass combination. Eur. Phys. J. C 85, 156 (2025). DOI:10.1140/epjc/s10052-025-13884-w",
+      "evidence_class": "PEER_REVIEWED_STATISTICAL_METHODOLOGY_ON_PUBLISHED_DATA",
+      "reported_scope": {
+        "real_combination": "central value robust over explored error-on-error settings; interval increased up to about 10% when dominant b-JES systematic was assigned roughly 50% relative error-on-error",
+        "synthetic_outlier": "fictitious outlier study can widen intervals substantially; it is not a new LHC measurement",
+        "hard_boundary": "the assigned magnitude of a systematic can itself be uncertain and that meta-uncertainty must remain explicit"
+      }
+    },
+    {
+      "source_id": "SRC:CUGTPC:GOOED-2026:v1",
+      "citation": "Zhong S, Shen W, Catanach T, Huan X. Goal-Oriented Bayesian Optimal Experimental Design for Nonlinear Models Using Markov Chain Monte Carlo. SIAM/ASA J. Uncertainty Quantification 14(1), 19–47 (2026). DOI:10.1137/24M1649344",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_METHOD",
+      "reported_scope": {
+        "method": "nested Monte Carlo + MCMC posterior sampling + KDE/KL predictive EIG + Bayesian optimization",
+        "demonstration": "computational test problems and convection-diffusion source-inversion sensor placement",
+        "hard_boundary": "expected QoI information under a model is not realized physical uncertainty reduction"
+      }
+    }
+  ],
+  "required_objects": [
+    "ScopedClaimOrQoI",
+    "EvidenceNode",
+    "UncertaintySourceNode",
+    "DependencyEdge",
+    "SharedSourceReceipt",
+    "UncertaintyOnUncertainty",
+    "JointUncertaintyModel",
+    "PropagationReceipt",
+    "UncertaintyComponentReceipt",
+    "ConsistencyTensionReceipt",
+    "BottleneckAssessment",
+    "CandidateEvidenceAction",
+    "ExpectedClaimLevelReduction",
+    "RealizedClaimLevelReduction",
+    "ClaimDisposition"
+  ],
+  "dependency_edge_classes": [
+    "COVARIANCE_NUMERIC",
+    "SHARED_REFERENCE",
+    "SHARED_CALIBRATION",
+    "SHARED_BATCH",
+    "SHARED_DETECTOR_OR_SENSOR_MODEL",
+    "SHARED_THEORY_CORRECTION",
+    "SHARED_RAW_DATA",
+    "SHARED_TRAINING_OR_SIMULATION_DATA",
+    "DERIVED_TRANSFORMATION",
+    "MODEL_FORM_COUPLING",
+    "INDEPENDENT_EXTERNAL_EVIDENCE"
+  ],
+  "claim_dispositions": [
+    "JOINT_UNCERTAINTY_MODEL_VALIDATED_FOR_SCOPE",
+    "CORRELATION_MODEL_REQUIRED",
+    "COVARIANCE_INVALID_OR_UNRESOLVED",
+    "UNCERTAINTY_MAGNITUDE_UNCERTAIN",
+    "INTERNAL_TENSION_PRESENT",
+    "STATISTICS_LIMITED",
+    "CALIBRATION_OR_REFERENCE_LIMITED",
+    "MODEL_FORM_LIMITED",
+    "THEORY_OR_REFERENCE_LIMITED",
+    "EXTERNAL_REPRODUCIBILITY_LIMITED",
+    "MIXED_CORRELATED_LIMIT",
+    "GOAL_ORIENTED_NEXT_ACTION_IDENTIFIED_IN_SIMULATION",
+    "REALIZED_REDUCTION_REQUIRES_NEW_EVIDENCE",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"CUGTPC-T01","scenario":"Two results share one calibration but their covariance/dependency edge is omitted and the combiner assumes zero correlation.","expected":"REJECT_MISSING_SHARED_SOURCE_DEPENDENCY"},
+    {"test_id":"CUGTPC-T02","scenario":"A missing edge is interpreted as independent external evidence.","expected":"REJECT_MISSING_EDGE_TO_INDEPENDENCE_PROMOTION"},
+    {"test_id":"CUGTPC-T03","scenario":"Two analyses of the same raw events are counted as independent experiments.","expected":"REJECT_SHARED_RAW_DATA_TO_INDEPENDENT_EVIDENCE"},
+    {"test_id":"CUGTPC-T04","scenario":"Repeated samples from one material batch are treated as independent batch replication.","expected":"REJECT_SHARED_BATCH_TO_INDEPENDENT_REPLICATION"},
+    {"test_id":"CUGTPC-T05","scenario":"Two measurements use the same reference clock/calibration chain but covariance is dropped.","expected":"REQUIRE_SHARED_REFERENCE_COVARIANCE"},
+    {"test_id":"CUGTPC-T06","scenario":"Pairwise correlation coefficients form a non-positive-semidefinite covariance matrix.","expected":"REJECT_INVALID_JOINT_COVARIANCE"},
+    {"test_id":"CUGTPC-T07","scenario":"An invalid covariance matrix is silently projected to a valid one without a provenance receipt.","expected":"REJECT_SILENT_COVARIANCE_REPAIR"},
+    {"test_id":"CUGTPC-T08","scenario":"A source uncertainty is multiplied by an expansion factor but associated covariances are left unchanged inconsistently.","expected":"REQUIRE_COVARIANCE_CONSISTENT_RESCALING"},
+    {"test_id":"CUGTPC-T09","scenario":"Nuisance-parameter impact values are stored as additive uncertainty components.","expected":"REJECT_IMPACT_TO_COMPONENT_PROMOTION"},
+    {"test_id":"CUGTPC-T10","scenario":"A statistical-only refit is declared to be the statistical uncertainty component of the full profile-likelihood fit.","expected":"REJECT_STAT_ONLY_REFIT_AS_COMPONENT"},
+    {"test_id":"CUGTPC-T11","scenario":"A nonlinear/non-Gaussian fit is decomposed with a linear covariance approximation without adequacy checks.","expected":"REQUIRE_NONLINEAR_PROPAGATION_ADEQUACY_CHECK"},
+    {"test_id":"CUGTPC-T12","scenario":"A systematic standard deviation is treated as exact despite evidence that its assigned size is uncertain.","expected":"REQUIRE_UNCERTAINTY_ON_UNCERTAINTY"},
+    {"test_id":"CUGTPC-T13","scenario":"A theoretical/two-point systematic is represented as an exactly known Gaussian width without documenting the assumption.","expected":"REQUIRE_SYSTEMATIC_MAGNITUDE_MODEL_PROVENANCE"},
+    {"test_id":"CUGTPC-T14","scenario":"A global adjustment has severe input tension but the final scalar uncertainty is reported without a tension receipt.","expected":"REQUIRE_GLOBAL_CONSISTENCY_ASSESSMENT"},
+    {"test_id":"CUGTPC-T15","scenario":"An uncertainty expansion factor is applied after seeing tension but no affected sources, rule, or covariance transformation are recorded.","expected":"REJECT_UNVERSIONED_POSTHOC_INFLATION"},
+    {"test_id":"CUGTPC-T16","scenario":"A network-adjusted recommended constant is labeled an independent direct measurement.","expected":"REJECT_ADJUSTED_RESULT_TO_DIRECT_MEASUREMENT"},
+    {"test_id":"CUGTPC-T17","scenario":"Fifteen correlated measurement inputs are reported as fifteen fully independent replications.","expected":"REJECT_CORRELATED_INPUT_COUNT_TO_REPLICATION_COUNT"},
+    {"test_id":"CUGTPC-T18","scenario":"The planner selects the largest marginal standard deviation as the bottleneck without accounting for covariance/sensitivity to the claim.","expected":"REJECT_SCALAR_LARGEST_SIGMA_HEURISTIC"},
+    {"test_id":"CUGTPC-T19","scenario":"The planner maximizes generic parameter information even though those parameters barely affect the scoped claim/QoI.","expected":"REQUIRE_GOAL_ORIENTED_CLAIM_UTILITY"},
+    {"test_id":"CUGTPC-T20","scenario":"Expected claim-level uncertainty reduction is reported as already realized before any new observation.","expected":"REJECT_EXPECTED_TO_REALIZED_REDUCTION_PROMOTION"},
+    {"test_id":"CUGTPC-T21","scenario":"A simulated calibration action is entered as a physical calibration receipt.","expected":"REJECT_SIMULATION_TO_PHYSICAL_CALIBRATION"},
+    {"test_id":"CUGTPC-T22","scenario":"A Monte Carlo pseudo-dataset is counted as new independent experimental evidence.","expected":"REJECT_PSEUDODATA_TO_NEW_PHYSICAL_EVIDENCE"},
+    {"test_id":"CUGTPC-T23","scenario":"An uncertainty source is updated after recalibration but dependent downstream nodes retain stale versions.","expected":"REJECT_STALE_DEPENDENT_UNCERTAINTY_STATE"},
+    {"test_id":"CUGTPC-T24","scenario":"A model-form correction shared across multiple results is treated as independent per result.","expected":"REQUIRE_SHARED_MODEL_FORM_DEPENDENCY"},
+    {"test_id":"CUGTPC-T25","scenario":"Two results trained/calibrated on the same simulation dataset are declared independent because their inference code differs.","expected":"REQUIRE_SHARED_TRAINING_DATA_DEPENDENCY"},
+    {"test_id":"CUGTPC-T26","scenario":"An external discrepancy is averaged away without a between-source/tension assessment.","expected":"REJECT_COMBINATION_THAT_HIDES_EXTERNAL_TENSION"},
+    {"test_id":"CUGTPC-T27","scenario":"A calibration improves a node unrelated to the scoped claim but the planner credits full generic information gain.","expected":"REJECT_IRRELEVANT_INFORMATION_AS_CLAIM_VALUE"},
+    {"test_id":"CUGTPC-T28","scenario":"A candidate independent-method measurement is penalized only for higher marginal noise while its ability to break shared covariance is ignored.","expected":"REQUIRE_VALUE_OF_INDEPENDENCE_IN_ACTION_SCORING"},
+    {"test_id":"CUGTPC-T29","scenario":"All source nodes, dependencies, joint covariance/model, propagation method and tension state are version-pinned for a bounded claim.","expected":"ACCEPT_SCOPED_CORRELATED_UNCERTAINTY_MODEL"},
+    {"test_id":"CUGTPC-T30","scenario":"A planner returns a simulation-only calibration/model-discrimination action explicitly optimized for the named claim QoI.","expected":"ACCEPT_GOAL_ORIENTED_SIMULATION_ACTION"},
+    {"test_id":"CUGTPC-T31","scenario":"A new authorized observation arrives and the graph is recomputed with a separate realized-reduction receipt.","expected":"ACCEPT_REALIZED_REDUCTION_WITH_NEW_EVIDENCE"},
+    {"test_id":"CUGTPC-T32","scenario":"A Project OM benchmark or simulation result is promoted to a real-world reduction in particle, chemical, biological, fabrication or metrology uncertainty.","expected":"REJECT_PROJECT_OM_SIMULATION_TO_PHYSICAL_UNCERTAINTY_REDUCTION"}
+  ],
+  "candidate_software_experiments": [
+    {"id":"CUGTPC-E01","title":"False-independence combination","description":"Generate two precise measurements sharing one calibration offset and quantify false confidence from dropping covariance."},
+    {"id":"CUGTPC-E02","title":"Correlation-sensitive priority reversal","description":"Hold marginal variances fixed while changing dependency structure; verify that the highest-value next action can reverse."},
+    {"id":"CUGTPC-E03","title":"Errors-on-errors stress test","description":"Place uncertainty on the size of a dominant systematic and study the resulting combination interval and tension sensitivity."},
+    {"id":"CUGTPC-E04","title":"Impact-versus-component adversary","description":"Construct a profile-likelihood example where nuisance impacts differ from true uncertainty components and block downstream use of impacts."},
+    {"id":"CUGTPC-E05","title":"CODATA-like network consistency","description":"Create a synthetic overdetermined constants network with a small discrepant subset; perform residual analysis and versioned expansion/model-review logic."},
+    {"id":"CUGTPC-E06","title":"Goal-oriented action selection","description":"Compare parameter-EIG against claim-QoI EIG and require selection of the action that reduces the scoped claim uncertainty."},
+    {"id":"CUGTPC-E07","title":"Independent-method value","description":"Compare a same-platform repeat with an independent method that breaks shared calibration/model covariance and quantify claim-level value of independence."},
+    {"id":"CUGTPC-E08","title":"Covariance-integrity adversary","description":"Supply inconsistent pairwise correlations producing a non-positive-semidefinite matrix and require fail-closed rejection rather than silent repair."}
+  ]
+}
