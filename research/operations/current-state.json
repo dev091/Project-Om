@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260914T185836Z",
-  "manifest_revision": 273,
+  "cycle_id": "20260914T200155Z",
+  "manifest_revision": 274,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -19203,7 +19203,146 @@
         "evidence_payloads_verified": "14/14 plus manifest = 15/15 exact",
         "metrology": "READY_NOT_STARTED"
       }
+    },
+    {
+      "task_id": "phase1-authority-path-v4-metrology-1/metrology_verification::reproducibility_reviewer",
+      "run_id": "20260914T200155Z-authority-path-v4-metrology",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle109_authority_path_v4_metrology",
+      "status": "running",
+      "queued_at": "2026-09-14T20:01:55Z",
+      "started_at": "2026-09-14T20:01:55Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-authority-join-path-policy-v4-safety-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Are exact PR36 candidate and Safety results independently reproducible from Git identities, including cross-host interpreter-path canonicalization, without relying on supplied conclusions?",
+      "ownership": "Read-only candidate/Safety/PR inspection; exclusive review/cycle109-authority-path-v4-metrology evidence branch/path. Lead owns operations lifecycle/state/note. No main/target/other branch/raw-body/deployment/permission/billing/message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR36 candidate and Safety manifests, roots, blobs and source chain",
+        "Reconstruct supported environment with versions/hashes",
+        "Replay 691-case candidate twice and 146-case Safety holdout twice under limits",
+        "Explain or reject all byte drift, including interpreter-path fields",
+        "Run repository gate where feasible and publish manifest-last evidence; no promotions"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head verdict",
+        "Reproducible manifest-last evidence or preserved failure"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "53d38d7a6f7f61c44a3d5864143b042e18f80289",
+        "source_state_blob": "eab5e616d3d3061a4dfdfee4dfbab54f1e0f6db4",
+        "source_state_revision": 273,
+        "source_bodies_authenticated": "0/4",
+        "gate_promotions": 0,
+        "target_pr": 36,
+        "target_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+        "target_manifest_blob": "69e99ff5c129785ad913015261ce77fda922b9c9",
+        "target_root": "9455c3b0db75f325e1e70fb99825dd76e95e117dd72a961ed716bca3af0942aa",
+        "safety_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
+        "safety_manifest_blob": "07ff1e3103a78df3da92be14159fda476ef5370a",
+        "safety_root": "37591a9c56cd658428c1573a0847f45fbead2ea674d1d0ea793c1860fe1f9297"
+      }
+    },
+    {
+      "task_id": "phase1-workbench-remediation-safety-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T200155Z-pr37-workbench-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle109_pr37_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T20:01:55Z",
+      "started_at": "2026-09-14T20:01:55Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-ledger-holdout-remediation-1/ai_for_science::computational_scientist"
+      ],
+      "question": "Does exact PR37 close C107-W01-001..004 fail-closed against fresh attacks without leaking holdout/evaluator data or trusting caller/resettable/local state?",
+      "ownership": "Read-only target; exclusive review/cycle109-pr37-workbench-safety evidence branch/path; independent from parallel reproducibility reviewer. Lead owns operations lifecycle/state/note. No main/target/other branch/raw-body/deployment/permission/billing/message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR37/source/review manifests and blobs",
+        "Replay supplied runs/tests and execute fresh deterministic attacks twice",
+        "Challenge ledger authority/reuse/rollback/split/concurrency and source/policy/path/Git/TOCTOU bounds",
+        "Challenge callback access to holdout/evaluator/files/env/network and output/time limits",
+        "Require zero unsafe/false/untyped/FD/drift for pass; preserve rejection; no promotions"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head verdict",
+        "Reproducible manifest-last evidence or preserved failure"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "53d38d7a6f7f61c44a3d5864143b042e18f80289",
+        "source_state_blob": "eab5e616d3d3061a4dfdfee4dfbab54f1e0f6db4",
+        "source_state_revision": 273,
+        "source_bodies_authenticated": "0/4",
+        "gate_promotions": 0,
+        "target_pr": 37,
+        "target_head": "2049abf1cf7fed4fb0a1698eb2b1f88b63469407",
+        "code_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
+        "manifest_blob": "c83d3b4373ecd30f6837c874eb59c6660082b2e6",
+        "root": "6e13982f083ff19209593127cd9bd3236e5d4a37757d0f6e81dab894394f79fd",
+        "independent_from": "/root/cycle109_pr37_repro"
+      }
+    },
+    {
+      "task_id": "phase1-workbench-remediation-repro-1/ai_for_science::reproducibility_reviewer",
+      "run_id": "20260914T200155Z-pr37-workbench-repro",
+      "agent_id": "ai_for_science::reproducibility_reviewer",
+      "team_id": "ai_for_science",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle109_pr37_repro",
+      "status": "running",
+      "queued_at": "2026-09-14T20:01:55Z",
+      "started_at": "2026-09-14T20:01:55Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-ledger-holdout-remediation-1/ai_for_science::computational_scientist"
+      ],
+      "question": "Are PR37 nonzero-ledger continuation, validation-reuse rejection, separated holdout evaluation and stream limits independently reproducible across clean outputs and benign environment variants?",
+      "ownership": "Read-only target; exclusive review/cycle109-pr37-workbench-repro evidence branch/path; independent from parallel Safety reviewer. Lead owns operations lifecycle/state/note. No main/target/other branch/raw-body/deployment/permission/billing/message/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR37 head/tree/manifests/payloads/source blobs",
+        "Run new, affected and full tests in a clean supported environment",
+        "Replay accepted continuation, same-digest pre-callback rejection and sequence2->3 fresh continuation",
+        "Verify ledger/source/policy/digest binding, rollback/split/concurrency, champion/per-case and stream limits",
+        "Compare benign environment variants and explain drift; publish manifest-last evidence; no promotions"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head verdict",
+        "Reproducible manifest-last evidence or preserved failure"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "53d38d7a6f7f61c44a3d5864143b042e18f80289",
+        "source_state_blob": "eab5e616d3d3061a4dfdfee4dfbab54f1e0f6db4",
+        "source_state_revision": 273,
+        "source_bodies_authenticated": "0/4",
+        "gate_promotions": 0,
+        "target_pr": 37,
+        "target_head": "2049abf1cf7fed4fb0a1698eb2b1f88b63469407",
+        "code_head": "ba43bb3a3a256b88081c804b5a4035701b75fac0",
+        "manifest_blob": "c83d3b4373ecd30f6837c874eb59c6660082b2e6",
+        "root": "6e13982f083ff19209593127cd9bd3236e5d4a37757d0f6e81dab894394f79fd",
+        "independent_from": "/root/cycle109_pr37_safety"
+      }
     }
   ],
-  "updated_at": "2026-09-14T19:21:00Z"
+  "updated_at": "2026-09-14T20:01:55Z"
 }
