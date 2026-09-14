@@ -1,0 +1,158 @@
+{
+  "bounded_rule": {
+    "all_other_fields": "must remain byte-equivalent after canonical JSON serialization",
+    "command_fields": [
+      "components[0].command",
+      "components[1].command",
+      "components[2].command"
+    ],
+    "derived_retained_stdout_fields": [
+      "components[0].stdout_bytes",
+      "components[0].stdout_sha256"
+    ],
+    "preconditions": "exactly three known component scripts and an absolute interpreter token",
+    "transformations": 5
+  },
+  "canonical_sha256_all": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+  "finding": {
+    "falsification": "Any non-listed leaf difference or unequal canonical SHA-256 makes this observation fail closed.",
+    "id": "C109-MET-001",
+    "impact": "No unexplained logical drift; Safety replay-comparison field count is inaccurate and must not be repeated as exact.",
+    "observed": "five differing JSON leaf fields, not six",
+    "severity": "documentation_nonblocking",
+    "supplied_safety_claim": "six environment-derived fields"
+  },
+  "pairwise": [
+    {
+      "canonical_equal": true,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "left": "candidate",
+      "raw_diffs": [
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python validate_authority_join_path_policy_v3.py",
+          "path": "components[0].command",
+          "right": "/usr/bin/python3 validate_authority_join_path_policy_v3.py"
+        },
+        {
+          "left": 216101,
+          "path": "components[0].stdout_bytes",
+          "right": 215897
+        },
+        {
+          "left": "1ea83b588a221af11d9acb2703308da3dba621f91423b43bd730b1076c9b99a0",
+          "path": "components[0].stdout_sha256",
+          "right": "65317096021a693893d0c63998f59a89ddef3ba1abf7ab4d9bc669f498bf7d7b"
+        },
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python retained_cycle106_safety81_v3.py",
+          "path": "components[1].command",
+          "right": "/usr/bin/python3 retained_cycle106_safety81_v3.py"
+        },
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python path_policy_v4_regressions.py",
+          "path": "components[2].command",
+          "right": "/usr/bin/python3 path_policy_v4_regressions.py"
+        }
+      ],
+      "raw_leaf_diff_count": 5,
+      "right": "safety"
+    },
+    {
+      "canonical_equal": true,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "left": "candidate",
+      "raw_diffs": [
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python validate_authority_join_path_policy_v3.py",
+          "path": "components[0].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python validate_authority_join_path_policy_v3.py"
+        },
+        {
+          "left": 216101,
+          "path": "components[0].stdout_bytes",
+          "right": 216122
+        },
+        {
+          "left": "1ea83b588a221af11d9acb2703308da3dba621f91423b43bd730b1076c9b99a0",
+          "path": "components[0].stdout_sha256",
+          "right": "db4fd261b93520a8a2182f32a5821fa6951fedfce1c9f0b17c3032ba5320271a"
+        },
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python retained_cycle106_safety81_v3.py",
+          "path": "components[1].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python retained_cycle106_safety81_v3.py"
+        },
+        {
+          "left": "/workspace/scratch/54c3adaf339c/cycle108_authority_path_v4_recovery/candidate-work/../.venv/bin/python path_policy_v4_regressions.py",
+          "path": "components[2].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python path_policy_v4_regressions.py"
+        }
+      ],
+      "raw_leaf_diff_count": 5,
+      "right": "metrology"
+    },
+    {
+      "canonical_equal": true,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "left": "safety",
+      "raw_diffs": [
+        {
+          "left": "/usr/bin/python3 validate_authority_join_path_policy_v3.py",
+          "path": "components[0].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python validate_authority_join_path_policy_v3.py"
+        },
+        {
+          "left": 215897,
+          "path": "components[0].stdout_bytes",
+          "right": 216122
+        },
+        {
+          "left": "65317096021a693893d0c63998f59a89ddef3ba1abf7ab4d9bc669f498bf7d7b",
+          "path": "components[0].stdout_sha256",
+          "right": "db4fd261b93520a8a2182f32a5821fa6951fedfce1c9f0b17c3032ba5320271a"
+        },
+        {
+          "left": "/usr/bin/python3 retained_cycle106_safety81_v3.py",
+          "path": "components[1].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python retained_cycle106_safety81_v3.py"
+        },
+        {
+          "left": "/usr/bin/python3 path_policy_v4_regressions.py",
+          "path": "components[2].command",
+          "right": "/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python path_policy_v4_regressions.py"
+        }
+      ],
+      "raw_leaf_diff_count": 5,
+      "right": "metrology"
+    }
+  ],
+  "receipts": {
+    "candidate": {
+      "bytes": 129332,
+      "canonical_bytes": 129007,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "git_blob": "d8282278f161f653fdff1a460260d3e6171a2f3b",
+      "path": "run-cycle108-1.json",
+      "sha256": "fa9db62dd7e6879dc5f76112d3aec95a2cc6d03b438fca9fd1161633bee25638"
+    },
+    "metrology": {
+      "bytes": 129299,
+      "canonical_bytes": 129007,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "git_blob": "347f7b7d66ec76844099d77e160d34d0e1319139",
+      "path": "metrology-exact-replay-1.json",
+      "sha256": "87649f965aaf59eda1b8f17104527abc8f2a11ad632a1e5f426b3f1217562650"
+    },
+    "safety": {
+      "bytes": 129074,
+      "canonical_bytes": 129007,
+      "canonical_sha256": "0514e6376b6c36833e4b13f3d83f978b83772ecc1d3b03d4c4d12e7553df2d5e",
+      "git_blob": "ce262d4d3722a37f2e640d13c1a2371bc335176c",
+      "path": "replay-1.json",
+      "sha256": "fd46f62c82d9fccf68e37df267de4c9fe35ba145a226197d0b0c7af5c0c09af9"
+    }
+  },
+  "schema_version": "project-om.cycle109-authority-path-v4-canonicalization-observation.v1",
+  "scope": "observation only; immutable supplied and replay evidence is not modified",
+  "status": "PASS_BOUNDED_CANONICAL_EQUALITY_WITH_DOCUMENTATION_CORRECTION"
+}
