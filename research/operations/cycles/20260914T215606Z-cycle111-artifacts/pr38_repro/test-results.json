@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "reviewed_code_commit": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
+  "reviewed_tree": "d44e1a57ee636a13e3743e604af60e1a96c0f350",
+  "environment": {
+    "python": "3.12.14",
+    "git": "2.51.1"
+  },
+  "compileall": {
+    "command": "python -m compileall -q src examples tests",
+    "status": "PASS"
+  },
+  "published_targeted_suite": {
+    "command": "python -m unittest tests.test_institutional_workbench -v",
+    "run_1": {"passed": 8, "total": 8, "status": "PASS"},
+    "run_2_benign_variant": {
+      "environment": {"TZ": "Pacific/Honolulu", "LC_ALL": "C", "PYTHONHASHSEED": "271"},
+      "passed": 8,
+      "total": 8,
+      "status": "PASS",
+      "elapsed_seconds": 0.647
+    },
+    "aggregate_executions": 16
+  },
+  "unchanged_repository_gate": {
+    "command": "python -m unittest discover -s tests -p 'test_*.py'",
+    "run_1": {"passed": 147, "total": 147, "status": "PASS", "elapsed_seconds": 5.021},
+    "run_2_benign_variant": {
+      "environment": {"TZ": "Pacific/Honolulu", "LC_ALL": "C", "PYTHONHASHSEED": "271"},
+      "passed": 147,
+      "total": 147,
+      "status": "PASS",
+      "elapsed_seconds": 5.005
+    },
+    "aggregate_executions": 294
+  },
+  "published_benign_controls": {
+    "clean_checkout_cas": "PASS_EXACTLY_ONE_ACCEPT_ONE_TYPED_CONFLICT_PER_RUN",
+    "nonzero_continuation": "PASS",
+    "same_validation_rejected": "PASS",
+    "stale_zero_reset_rollback_truncation_split_lock": "PASS_TYPED_REJECTIONS",
+    "mutated_worker_pre_child": "PASS_TYPED_REJECTION_NO_MARKER",
+    "mutated_import_pre_child": "PASS_TYPED_REJECTION_NO_MARKER",
+    "reference_answers_withheld": "PASS",
+    "per_case_regression_and_champion_retention": "PASS_IN_FULL_GATE",
+    "time_and_output_limits": "PASS_IN_FULL_GATE"
+  },
+  "unexpected_failures": 0,
+  "deterministic_outcome_drift": 0,
+  "warning": "FastAPI emitted one Starlette/httpx deprecation warning; no test failure."
+}

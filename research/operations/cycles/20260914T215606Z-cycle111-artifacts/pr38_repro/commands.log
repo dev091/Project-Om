@@ -1,0 +1,27 @@
+ROLE ai_for_science::reproducibility_reviewer
+TARGET 236a7579f7bafbc3c0a4fa89313c1b289fda78f0
+TREE d44e1a57ee636a13e3743e604af60e1a96c0f350
+
+python -m compileall -q src examples tests
+PASS
+
+python -m unittest tests.test_institutional_workbench -v
+PASS 8/8
+
+TZ=Pacific/Honolulu LC_ALL=C PYTHONHASHSEED=271 python -m unittest tests.test_institutional_workbench -v
+PASS 8/8
+
+python -m unittest discover -s tests -p 'test_*.py' -v
+PASS 147/147; elapsed 5.021 seconds
+
+TZ=Pacific/Honolulu LC_ALL=C PYTHONHASHSEED=271 python -m unittest discover -s tests -p 'test_*.py' -q
+PASS 147/147; elapsed 5.005 seconds
+
+python /workspace/scratch/54c3adaf339c/cycle111_repro_controls.py
+PASS 5/5: callback reuse, worker mutation, stdout cap, stderr cap, timeout
+
+git diff --exit-code
+PASS
+
+git write-tree
+d44e1a57ee636a13e3743e604af60e1a96c0f350
