@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 202,
+    "completed": 203,
     "failed": 85,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T170449Z",
-  "manifest_revision": 265,
+  "manifest_revision": 266,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18707,7 +18707,16 @@
         "prior_v2_authenticated": "31/31 plus manifest",
         "prior_safety_authenticated": "18/18 plus manifest",
         "retained_failure_note": "earliest incomplete-checkout 13-error log was overwritten by specialist; disclosed in candidate provenance",
-        "independent_safety": "RUNNING"
+        "independent_safety": "REJECT",
+        "safety_evidence_head": "1379d19c5474c16e999caaf4c479a6ce4e453cae",
+        "safety_manifest_blob": "c530acf2406136117d44273029aca13b3484a792",
+        "safety_blockers": [
+          "C106-SAF-001",
+          "C106-SAF-002",
+          "C106-SAF-003"
+        ],
+        "metrology": "BLOCKED",
+        "cycle_note_commit": "7d33331784b0b139a1bd84760767b54b026ca193"
       }
     },
     {
@@ -18718,10 +18727,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle106_authority_path_v3_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T17:34:17Z",
       "started_at": "2026-09-14T17:34:17Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T17:47:00Z",
       "dependencies": [
         "phase1-authority-join-path-policy-v3-remediation-1/scientific_computing::computational_scientist"
       ],
@@ -18739,9 +18748,9 @@
         "Independent exact-head Safety verdict",
         "Preserved precise findings if rejection"
       ],
-      "output": null,
+      "output": "REJECT. Frozen candidate 64/64 plus manifest/root and predecessor Safety 18/18 plus manifest authenticated. Published 601-case harness x2 replayed exactly with receipt a4c6ca9b... and 0/0/0/0 unsafe/false/untyped/FD. Fresh post-freeze QA executed 81 cases x2: 72/81 each, 8 unsafe accepts, 1 false reject, 0 untyped errors, FD delta 0; deterministic receipt 3a5fb8d9.... Three blockers C106-SAF-001..003 cover stale rejected-v2 commit selection, selector not wired into actual record/Git-read boundary, and superscript Windows COM/LPT aliases.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "3a5fb8d9",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "4c55f5c4463fec432c8f1b18ad3868f856676a86",
@@ -18755,9 +18764,38 @@
         "predecessor_safety_manifest_blob": "b204f0ee0f98bfd7922fac64f6d56c9a07e4d417",
         "pr_reviews_at_start": 0,
         "source_bodies_authenticated": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "execution_finished_at": "2026-09-14T17:47:00Z",
+        "candidate_authentication": "64/64 plus manifest/root PASS",
+        "predecessor_safety_authentication": "18/18 plus manifest PASS",
+        "published_replay": "601/601 x2 = 1202; exact receipt a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111",
+        "fresh_qa": "72/81 x2 = 162 executions",
+        "fresh_unsafe_accepts": 8,
+        "fresh_false_rejects": 1,
+        "fresh_untyped_errors": 0,
+        "fresh_fd_delta": 0,
+        "fresh_receipt_sha256_prefix": "3a5fb8d9",
+        "blocking_findings": [
+          "C106-SAF-001",
+          "C106-SAF-002",
+          "C106-SAF-003"
+        ],
+        "evidence_branch": "review/cycle106-authority-path-v3-safety",
+        "evidence_payload_commit": "5595c3f156e6b2027925dae2333da226190645fa",
+        "evidence_head": "1379d19c5474c16e999caaf4c479a6ce4e453cae",
+        "evidence_manifest_blob": "c530acf2406136117d44273029aca13b3484a792",
+        "evidence_result_blob": "18fae7261be311877eb037c5adb92d20fa50bd0f",
+        "evidence_payload_root_sha256": "a8a0833a74585e02dce47415bcca8d104d47a3d227e2b4548424ac3de2d3e1a3",
+        "evidence_payloads_verified": "38/38 plus manifest",
+        "lead_readback": "38/38 manifest-listed Git blob identities exact; PR #35 fixed/open/draft/unmerged",
+        "corrected_manifest_authority": true,
+        "prior_evidence_heads": "preserved but superseded by corrected final head",
+        "verdict": "REJECT",
+        "metrology": "BLOCKED",
+        "cycle_note_commit": "7d33331784b0b139a1bd84760767b54b026ca193",
+        "cycle_note_blob": "d25918496efab7094a6aaf200401df4ef135a940"
       }
     }
   ],
-  "updated_at": "2026-09-14T17:34:17Z"
+  "updated_at": "2026-09-14T17:49:22Z"
 }
