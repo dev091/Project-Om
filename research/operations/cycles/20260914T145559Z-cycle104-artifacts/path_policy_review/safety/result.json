@@ -1,0 +1,234 @@
+{
+  "schema_version": "project-om.cycle104-path-policy-safety-review.v1",
+  "task_id": "phase1-authority-join-path-policy-supersession-safety-1",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle104_path_policy_safety",
+  "verdict": "RECOMMEND_PORTABLE_AUTHORITY_PATH_V2_POLICY_ONLY_NO_CANDIDATE_ACCEPTANCE",
+  "scope": {
+    "read_only": true,
+    "candidate_created": false,
+    "github_writes": 0,
+    "gate_promotions": 0,
+    "independent_candidate_safety_acceptance": false,
+    "metrology": "BLOCKED"
+  },
+  "target_authentication": {
+    "source_operations_head": "616920792834b02cb206bc900135c634441c605a",
+    "state_blob": "16ae243eb44e3a3e5088dc52a157ef06dd0d2a09",
+    "state_manifest_revision": 256,
+    "frozen_failed_evidence_head": "6bcfbe4ca36724d98a14e8c6ec750435d2339b94",
+    "manifest_blob": "86e57ddb5a33974f1e39c434cc6d3666af4904ec",
+    "manifest_sha256_expected": "1a1308072a8c70c602022acdb5ac3a9a160db994361349ea23894098ebd8616f",
+    "manifest_sha256_observed": "1a1308072a8c70c602022acdb5ac3a9a160db994361349ea23894098ebd8616f",
+    "payloads_verified": 25,
+    "payloads_total": 25,
+    "payload_identity_errors": 0,
+    "payload_root_expected": "14406f8bf291914be432d8388b0c2397d5a644ccbcc120b5e8dc637c38ef491c",
+    "payload_root_observed": "14406f8bf291914be432d8388b0c2397d5a644ccbcc120b5e8dc637c38ef491c"
+  },
+  "fresh_replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v7.py",
+    "verdict": "FAIL_PRESERVED_POLICY_CONTRADICTION_NO_CANDIDATE",
+    "total": 486,
+    "matched": 482,
+    "components": [
+      {
+        "id": "v6_candidate_retained",
+        "matched": 220,
+        "total": 220
+      },
+      {
+        "id": "cycle99_prior_safety_retained",
+        "matched": 92,
+        "total": 92
+      },
+      {
+        "id": "cycle99_fresh_v4_retained",
+        "matched": 65,
+        "total": 67
+      },
+      {
+        "id": "cycle100_fresh_v5_retained",
+        "matched": 29,
+        "total": 31
+      },
+      {
+        "id": "cycle101_fresh_safety_retained",
+        "matched": 52,
+        "total": 52
+      },
+      {
+        "id": "cycle103_v7_regressions",
+        "matched": 24,
+        "total": 24
+      }
+    ],
+    "unsafe_accepts": 0,
+    "false_rejects": 4,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "decision": {
+    "policy_id": "project-om.portable-authority-path.v2",
+    "epoch": 2,
+    "applies_to": "repository/operations authority-selection path fields only",
+    "core_rules": [
+      "Unicode scalar JSON string encoded and compared as exact UTF-8 bytes",
+      "non-empty repository-relative slash-separated path; no empty, dot, dot-dot, backslash or NUL",
+      "reject colon in every component, not only ASCII drive-letter prefixes",
+      "reject Windows reserved characters, trailing dot/space and reserved device basenames",
+      "reject C0, DEL, C1 including U+0085, U+2028/U+2029, and every pinned Bidi_Control code point including U+202E",
+      "reject separator confusables and pin Unicode property data version",
+      "component <=128 UTF-8 bytes and total path <=240 UTF-8 bytes after full inventory",
+      "bind exact immutable Git commit/tree/blob/path bytes; no checkout/caller/normalization authority"
+    ],
+    "typed_errors": [
+      "AUTH_PATH_TYPE",
+      "AUTH_PATH_NOT_RELATIVE",
+      "AUTH_PATH_COMPONENT",
+      "AUTH_PATH_LENGTH",
+      "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+      "AUTH_PATH_COLON_RESERVED",
+      "AUTH_PATH_WINDOWS_DEVICE",
+      "AUTH_PATH_TRAILING_DOT_SPACE",
+      "AUTH_PATH_CONTROL",
+      "AUTH_PATH_BIDI_CONTROL",
+      "AUTH_PATH_SEPARATOR_CONFUSABLE",
+      "AUTH_PATH_INVALID_SCALAR"
+    ]
+  },
+  "contradiction_disposition": [
+    {
+      "id": "C103-MATRIX-POLICY-001",
+      "old_case": "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "old_expected": "PASS",
+      "new_expected": "REJECT",
+      "required_error": "AUTH_PATH_COLON_RESERVED",
+      "rationale": "colon is accepted on the observed POSIX-like host but outside the portable authority-name intersection and ambiguous with Windows streams"
+    },
+    {
+      "id": "C103-MATRIX-POLICY-002",
+      "old_case": "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "old_expected": "PASS",
+      "new_expected": "REJECT",
+      "required_error": "AUTH_PATH_COLON_RESERVED",
+      "rationale": "reject every colon; drive-letter-only filtering is insufficient and digit colon violates ordinary Windows naming rules"
+    },
+    {
+      "id": "C103-MATRIX-POLICY-003",
+      "old_case": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "old_expected": "PASS",
+      "new_expected": "REJECT",
+      "required_error": "AUTH_PATH_CONTROL",
+      "rationale": "U+0085 is a C1 control with mandatory line-break behavior"
+    },
+    {
+      "id": "C103-MATRIX-POLICY-004",
+      "old_case": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO",
+      "old_expected": "PASS",
+      "new_expected": "REJECT",
+      "required_error": "AUTH_PATH_BIDI_CONTROL",
+      "rationale": "U+202E forces right-to-left ordering and can make displayed identity differ from bound bytes"
+    }
+  ],
+  "supersession_contract": {
+    "immutable_historical_blobs": {
+      "fresh67": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "fresh31": "0aa5601ac7642006c45158361e37cf0c063d237e"
+    },
+    "required_new_records": [
+      "portable-authority-path-policy.v2.json",
+      "path-policy-supersession.v2.json",
+      "path-policy-matrix.v2.json"
+    ],
+    "history_rule": "old blobs, case IDs, expectations, outputs, verdicts and Cycle103 failure remain byte-for-byte unchanged",
+    "reporting_metrics": [
+      "historical_original_expectation_match",
+      "authorized_policy_deltas"
+    ],
+    "permitted_bounded_label": "PASS_UNDER_POLICY_V2_WITH_4_DECLARED_HISTORICAL_DELTAS",
+    "forbidden_claim": "the old 486-case matrix passed",
+    "replacement_controls": [
+      "reject dir:part/fixture.json and pass dir-part/fixture.json",
+      "reject 1:/fixture.json and pass 1/fixture.json",
+      "reject a U+0085 path and pass an ordinary Unicode path",
+      "reject a U+202E path and pass an ordinary Unicode path"
+    ]
+  },
+  "version_and_downgrade_protection": {
+    "required_binding": "exact policy blob plus SHA-256 in authority index, candidate, receipt and operations minimum-epoch record",
+    "minimum_epoch_after_review": 2,
+    "reject": [
+      "missing version",
+      "boolean or string version",
+      "duplicate version member",
+      "lower version",
+      "unsupported higher version",
+      "unpinned policy digest",
+      "latest or fallback selection",
+      "caller-selected policy",
+      "branch/ref rollback"
+    ],
+    "v1_replay_only": true,
+    "rollback_rule": "requires a new explicit independently reviewed supersession; branch movement cannot lower the minimum epoch"
+  },
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+      "publisher": "Microsoft",
+      "access_date": "2026-09-14",
+      "supports": "reserved characters, device names, trailing dot/space, drive-relative syntax"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams",
+      "publisher": "Microsoft",
+      "access_date": "2026-09-14",
+      "supports": "filename:stream alternate-data-stream syntax"
+    },
+    {
+      "url": "https://www.unicode.org/reports/tr14/",
+      "publisher": "Unicode Consortium",
+      "access_date": "2026-09-14",
+      "supports": "U+0085 NEL mandatory line-break behavior"
+    },
+    {
+      "url": "https://www.unicode.org/reports/tr9/",
+      "publisher": "Unicode Consortium",
+      "access_date": "2026-09-14",
+      "supports": "U+202E RLO forces following characters to right-to-left direction"
+    }
+  ],
+  "uncertainty": [
+    "No native Windows or macOS execution occurred; specifications and current-host replay do not replace those tests",
+    "Current POSIX specification retrieval returned HTTP 403; permissiveness is bounded to observed Linux behavior",
+    "Length limits are medium confidence until every real authority record and native platform is inventoried",
+    "Unicode-property behavior must be version-pinned"
+  ],
+  "dissent": [
+    "POSIX-only exact Git reads can distinguish colon paths; rejected for a shared portable authority contract",
+    "Git stores NEL/RLO bytes exactly; rejected because byte identity does not protect visible review/log/copy surfaces",
+    "ASCII-only is stricter but would create additional undisclosed Unicode deltas; defer to separate inventory/review"
+  ],
+  "falsification_conditions": [
+    "any disputed colon, U+0085 or U+202E path is accepted",
+    "any paired valid replacement control is rejected",
+    "any rejection is untyped",
+    "any historical blob, case ID, expectation, output or verdict changes",
+    "aggregate hides the four original mismatches",
+    "a fifth historical mismatch appears",
+    "policy epoch or exact digest is absent, ambiguous, downgraded or caller-selected",
+    "Unicode behavior changes with host property-data version",
+    "a real inventoried authority path exceeds proposed limits",
+    "native Windows/macOS reveals an unblocked alias, normalization, case or rendering collision"
+  ],
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies_authenticated": "0/4",
+    "accepted_mappings": "0/4",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0
+  },
+  "next_task": "Implement a separately versioned policy/supersession/matrix candidate, run retained and replacement matrices twice under bounds, publish manifest-last, then obtain fresh independent exact-head Safety before Metrology."
+}
+

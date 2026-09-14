@@ -1,0 +1,220 @@
+{
+  "schema_version": "project-om.cycle104-matrix-policy-reproducibility-result.v1",
+  "task_id": "phase1-authority-join-matrix-policy-reproducibility-1",
+  "role": "scientific_computing::reproducibility_reviewer",
+  "verdict": "PASS_BOUNDED_EXACT_REPRODUCTION_AND_MIGRATION_CONTRACT_DESIGN_ONLY",
+  "qualification": "The Cycle103 negative result and its four policy contradictions are exactly reproducible. This is a read-only reproducibility finding plus a proposed minimum migration contract; it is not a candidate, policy approval, Safety or Metrology acceptance, source-body authentication, or gate promotion.",
+  "source_provenance": {
+    "repository": "dev091/Project-Om",
+    "source_operations_head": "616920792834b02cb206bc900135c634441c605a",
+    "source_state_blob": "16ae243eb44e3a3e5088dc52a157ef06dd0d2a09",
+    "source_state_revision": 256,
+    "frozen_failed_evidence_head": "6bcfbe4ca36724d98a14e8c6ec750435d2339b94",
+    "manifest_blob": "86e57ddb5a33974f1e39c434cc6d3666af4904ec",
+    "manifest_bytes": 5994,
+    "manifest_sha256": "1a1308072a8c70c602022acdb5ac3a9a160db994361349ea23894098ebd8616f",
+    "payload_root_sha256": "14406f8bf291914be432d8388b0c2397d5a644ccbcc120b5e8dc637c38ef491c",
+    "historical_matrix_blobs": {
+      "cycle99_fresh_v4_retained": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "cycle100_fresh_v5_retained": "0aa5601ac7642006c45158361e37cf0c063d237e"
+    }
+  },
+  "authentication": {
+    "remote_exact_head_tree": {
+      "payloads_verified": 25,
+      "payloads_total": 25,
+      "unexpected_entries": 0,
+      "missing_entries": 0,
+      "blob_or_size_mismatches": 0,
+      "manifest_blob_match": true
+    },
+    "local_independent_recalculation": {
+      "payload_identities_verified": 25,
+      "payload_identities_total": 25,
+      "mismatches": 0,
+      "payload_root_match": true,
+      "manifest_blob_match": true,
+      "manifest_sha256_match": true,
+      "authentication_receipt_sha256": "76a85a6190b55649b67fecfd8c70dee05f6f486ca757a848523f66244c05942a"
+    }
+  },
+  "observed_execution": {
+    "command": "python3 bounded_run.py --cwd <isolated-exact-evidence-dir> --stdout replay-run-N.json --stderr replay-run-N.stderr --meta replay-run-N.meta.json --timeout 30 --stdout-limit 262144 --stderr-limit 65536 -- python3 validate_authority_join_v7.py",
+    "environment": {
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "runs": 2,
+    "cases_per_run": 486,
+    "executions": 972,
+    "run_1": {
+      "matched": 482,
+      "total": 486,
+      "unsafe_accepts": 0,
+      "false_rejects": 4,
+      "untyped_errors": 0,
+      "fd_delta": 0,
+      "elapsed_ns": 3416850437,
+      "exit_code": 1,
+      "timed_out": false,
+      "within_limits": true
+    },
+    "run_2": {
+      "matched": 482,
+      "total": 486,
+      "unsafe_accepts": 0,
+      "false_rejects": 4,
+      "untyped_errors": 0,
+      "fd_delta": 0,
+      "elapsed_ns": 3236099732,
+      "exit_code": 1,
+      "timed_out": false,
+      "within_limits": true
+    },
+    "component_counts_per_run": [
+      {"id": "v6_candidate_retained", "matched": 220, "total": 220},
+      {"id": "cycle99_prior_safety_retained", "matched": 92, "total": 92},
+      {"id": "cycle99_fresh_v4_retained", "matched": 65, "total": 67},
+      {"id": "cycle100_fresh_v5_retained", "matched": 29, "total": 31},
+      {"id": "cycle101_fresh_safety_retained", "matched": 52, "total": 52},
+      {"id": "cycle103_v7_regressions", "matched": 24, "total": 24}
+    ],
+    "receipt": {
+      "bytes_per_run": 145479,
+      "stderr_bytes_per_run": 0,
+      "sha256": "bb653ab857f2cb4b898b9a4867dc54c4c1f2c91e07c23c22a6be8dccc3c5e0bb",
+      "replays_byte_identical": true,
+      "replays_equal_published_receipt": true
+    },
+    "limits": {
+      "timeout_seconds": 30,
+      "stdout_bytes": 262144,
+      "stderr_bytes": 65536
+    }
+  },
+  "observed_policy_contradictions": [
+    {
+      "mapping_id": "MPM-001",
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "old_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "old_expectation": "PASS",
+      "observed": "REJECT",
+      "path_utf8_sha256": "3029115a6447cdcd0d1f74a08b52788be213bfa240941e316add1f039b51345a",
+      "proposed_replacement_case_id": "matrix-policy-v2::PATH-REJECT-001-NONDRIVE-COLON",
+      "proposed_new_expectation": "REJECT",
+      "rationale_code": "AUTH_PATH_WINDOWS_ALIAS"
+    },
+    {
+      "mapping_id": "MPM-002",
+      "case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "old_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "old_expectation": "PASS",
+      "observed": "REJECT",
+      "path_utf8_sha256": "7366d012877045e57ec48ba8ea019ae52e980312a26eb3f4ed5e710625998f86",
+      "proposed_replacement_case_id": "matrix-policy-v2::PATH-REJECT-002-DIGIT-COLON",
+      "proposed_new_expectation": "REJECT",
+      "rationale_code": "AUTH_PATH_WINDOWS_ALIAS"
+    },
+    {
+      "mapping_id": "MPM-003",
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "old_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e",
+      "old_expectation": "PASS",
+      "observed": "REJECT",
+      "path_utf8_sha256": "9c8dd59cd34a2584a8e73c648c5aa73254cef25bc9e370f4f9f1864a499868b2",
+      "proposed_replacement_case_id": "matrix-policy-v2::PATH-REJECT-003-C1-NEL",
+      "proposed_new_expectation": "REJECT",
+      "rationale_code": "AUTH_PATH_UNICODE_UNSAFE_C1"
+    },
+    {
+      "mapping_id": "MPM-004",
+      "case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO",
+      "old_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e",
+      "old_expectation": "PASS",
+      "observed": "REJECT",
+      "path_utf8_sha256": "748b84511f9ff57f08841d9afe1efd39b2566157969c81b70c7a74bb12cad936",
+      "proposed_replacement_case_id": "matrix-policy-v2::PATH-REJECT-004-BIDI-RLO",
+      "proposed_new_expectation": "REJECT",
+      "rationale_code": "AUTH_PATH_UNICODE_UNSAFE_BIDI"
+    }
+  ],
+  "policy_inference_not_executed": {
+    "minimum_append_only_contract": {
+      "schema_version": "project-om.matrix-policy-migration.v1",
+      "required_top_level_fields": [
+        "migration_id",
+        "status",
+        "predecessor_policy_identity",
+        "replacement_policy_identity",
+        "decision_identity",
+        "effective_scope",
+        "supersession_mappings",
+        "selection_rule",
+        "holdout_rule",
+        "acceptance_rule",
+        "falsification_conditions"
+      ],
+      "identity_requirements": "Every policy, matrix, decision and executable replacement is bound by repository, exact 40-hex commit, path, bytes, SHA-256 and Git blob. Mutable refs, caller authentication flags and implicit latest selection are forbidden.",
+      "append_only_rule": "Historical blobs, case IDs, expectations, receipts and verdicts remain immutable and replayable. Each supersession mapping uses a new mapping ID and replacement case ID; it never overwrites or reuses the old case ID.",
+      "mapping_requirements": [
+        "old exact blob and case ID",
+        "old expectation",
+        "canonical input fingerprint",
+        "replacement policy version and exact record identity",
+        "new case ID and expectation",
+        "typed rationale code",
+        "effective scope",
+        "independent decision/review identity"
+      ],
+      "effective_scope": "Only future candidate heads whose immutable provenance explicitly binds the accepted migration decision and replacement-policy identity. Historical candidates remain evaluated under their original matrix. Commit date/order alone does not activate policy.",
+      "selection_rule": "Resolve by the exact tuple (candidate commit, declared policy version, decision commit/blob) from a repository-backed registry. Exactly one complete chain is required. Missing, duplicate, ambiguous, unknown, mutable-ref or chain-inconsistent selection fails closed with a typed error.",
+      "downgrade_rule": "A candidate bound to v2 cannot request v1 for acceptance. A historical v1 replay is allowed only in archival mode and cannot promote a new candidate or gate.",
+      "holdout_rule": "The four known contradictions become disclosed regression cases and cannot count as fresh validation. Freeze the candidate before an independent Safety reviewer creates/runs undisclosed holdout cases; keep reference answers and evaluator policy outside the candidate branch until the candidate head is immutable.",
+      "bounded_regression_matrix": {
+        "legacy_replay": "486 unchanged cases; exact expected trace 482/486 with exactly the four named superseded mismatches and no additional drift",
+        "replacement_regressions": "4 new stable case IDs; 4/4 must reject with typed diagnostics",
+        "contract_resolver": "10 cases: 2 valid selections plus 8 fail-closed cases for missing decision, mutable ref, downgrade, duplicate version, ambiguous active mapping, broken predecessor chain, identity mismatch and unknown case/mapping",
+        "cases_per_run": 500,
+        "runs": 2,
+        "executions": 1000,
+        "required_zeroes": {
+          "new_legacy_drift": 0,
+          "replacement_unexpected_accepts": 0,
+          "resolver_unsafe_accepts": 0,
+          "untyped_errors": 0,
+          "fd_delta": 0
+        },
+        "receipt_requirement": "Both canonical receipts byte-identical and within the existing 30 s / 262144 stdout / 65536 stderr limits."
+      },
+      "falsification_conditions": [
+        "any historical blob, case ID, expectation, receipt or verdict changes",
+        "the supersession set is not exactly the four observed case IDs",
+        "old or replacement identity/fingerprint does not match immutable repository bytes",
+        "a replacement does not preserve the old semantic input while changing only the governed expectation/rationale",
+        "mutable-ref, implicit-latest, caller-controlled, downgrade or ambiguous selection is accepted",
+        "any mismatch outside the four declared legacy contradictions appears",
+        "any replacement path is accepted or produces an untyped error",
+        "candidate or evaluator is changed after holdout disclosure",
+        "a known regression is counted as independent validation",
+        "Safety review does not challenge the exact migration decision and exact candidate heads"
+      ]
+    }
+  },
+  "commands": [
+    "GitHub exact-head contents comparison: compare artifact-manifest.json payload path/blob/bytes against the tree at 6bcfbe4ca36724d98a14e8c6ec750435d2339b94",
+    "PYTHONDONTWRITEBYTECODE=1 python3 verify_manifest.py > local-authentication.json",
+    "python3 bounded_run.py --cwd <isolated-exact-evidence-dir> --stdout replay-run-1.json --stderr replay-run-1.stderr --meta replay-run-1.meta.json --timeout 30 --stdout-limit 262144 --stderr-limit 65536 -- python3 validate_authority_join_v7.py",
+    "python3 bounded_run.py --cwd <isolated-exact-evidence-dir> --stdout replay-run-2.json --stderr replay-run-2.stderr --meta replay-run-2.meta.json --timeout 30 --stdout-limit 262144 --stderr-limit 65536 -- python3 validate_authority_join_v7.py",
+    "sha256sum replay-run-1.json replay-run-2.json aggregate-run-1.json aggregate-run-2.json",
+    "cmp -s replay-run-1.json replay-run-2.json && cmp -s replay-run-1.json aggregate-run-1.json"
+  ],
+  "disposition": {
+    "candidate_created": false,
+    "github_writes": 0,
+    "safety_acceptance": false,
+    "metrology_acceptance": false,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  }
+}
