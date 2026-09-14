@@ -10,7 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, validate_mapping
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-MAPPING = (HERE / "shared-key-mapping.v1.json").read_bytes()
+V2 = ROOT / "research/operations/cycles/20260914T230400Z-cycle112-artifacts/source_mapping_v2"
+MAPPING = (V2 / "shared-key-mapping.v2.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -162,6 +163,39 @@ class SourceMappingTests(unittest.TestCase):
         self.rejected(nonfinite)
         with self.assertRaises(MappingAuthorityError):
             validate_mapping("not-bytes", water_reference_raw=WATER, envelope_raw=ENVELOPE, rights_raw=RIGHTS)  # type: ignore[arg-type]
+
+    def test_document_identity_and_non_authority_notice_are_exact(self):
+        for field, replacement, code in [
+            ("candidate_id", "ATTACKER-CANDIDATE", "CANDIDATE_ID_DRIFT"),
+            ("candidate_id", None, "TYPED_STRING_REQUIRED"),
+            ("non_authority_notice", "ALL BODIES AUTHENTICATED", "NON_AUTHORITY_NOTICE_DRIFT"),
+            ("non_authority_notice", None, "TYPED_STRING_REQUIRED"),
+        ]:
+            value = json.loads(MAPPING)
+            value[field] = replacement
+            with self.assertRaisesRegex(MappingAuthorityError, f"^{code}"):
+                self.validate(encoded(value))
+
+    def test_all_mapping_identifiers_fail_closed_on_wrong_types(self):
+        attacks = [
+            ("body_id", 1), ("source_id", 1), ("shared_key", 1),
+            ("body_id", None), ("source_id", None), ("shared_key", None),
+            ("body_id", ["SB-001"]), ("source_id", {"id": "SRC-WAT-001"}),
+            ("shared_key", True),
+        ]
+        for field, replacement in attacks:
+            value = json.loads(MAPPING)
+            value["mapping_records"][0][field] = replacement
+            with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_STRING_REQUIRED"):
+                self.validate(encoded(value))
+
+    def test_huge_integer_is_typed_before_conversion(self):
+        attack = MAPPING.replace(
+            b'"gate_promotions":0',
+            b'"gate_promotions":' + b"9" * 5000,
+        )
+        with self.assertRaisesRegex(MappingAuthorityError, "^JSON_INTEGER_OUT_OF_RANGE"):
+            self.validate(attack)
 
 
 if __name__ == "__main__":

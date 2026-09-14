@@ -13,6 +13,13 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
+DOCUMENT_CANDIDATE_ID = "C112-SOURCE-BODY-SHARED-KEY-MAPPING-V2"
+NON_AUTHORITY_NOTICE = (
+    "This explicit mapping establishes repository identity only. Rights disposition, "
+    "publisher authentication, independent acquisition and source-body bytes remain "
+    "separate fail-closed gates."
+)
+MAX_JSON_INTEGER_DIGITS = 128
 
 
 class MappingAuthorityError(ValueError):
@@ -32,6 +39,19 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def _bounded_json_int(value: str) -> int:
+    """Parse only a bounded JSON integer and convert parser-limit failures to our type."""
+    if type(value) is not str:
+        raise MappingAuthorityError("JSON_INTEGER_TOKEN_REQUIRED")
+    digits = value[1:] if value.startswith("-") else value
+    if not digits or len(digits) > MAX_JSON_INTEGER_DIGITS or not digits.isascii() or not digits.isdigit():
+        raise MappingAuthorityError("JSON_INTEGER_OUT_OF_RANGE")
+    try:
+        return int(value)
+    except ValueError as exc:
+        raise MappingAuthorityError("JSON_INTEGER_OUT_OF_RANGE") from exc
+
+
 def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
     if type(raw) is not bytes:
         raise MappingAuthorityError("RAW_BYTES_REQUIRED")
@@ -41,13 +61,14 @@ def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
         value = json.loads(
             raw.decode("utf-8", errors="strict"),
             object_pairs_hook=_reject_duplicate_keys,
+            parse_int=_bounded_json_int,
             parse_constant=lambda value: (_ for _ in ()).throw(
                 MappingAuthorityError("NONFINITE_NUMBER", value)
             ),
         )
     except MappingAuthorityError:
         raise
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         raise MappingAuthorityError("MALFORMED_JSON", type(exc).__name__) from exc
     if type(value) is not dict:
         raise MappingAuthorityError("JSON_OBJECT_REQUIRED")
@@ -63,6 +84,18 @@ def _exact_keys(value: dict[str, Any], expected: set[str], where: str) -> None:
         raise MappingAuthorityError("OBJECT_REQUIRED", where)
     if set(value) != expected:
         raise MappingAuthorityError("CLOSED_SCHEMA_VIOLATION", where)
+
+
+def _typed_string(value: Any, where: str) -> str:
+    if type(value) is not str:
+        raise MappingAuthorityError("TYPED_STRING_REQUIRED", where)
+    return value
+
+
+def _typed_integer(value: Any, where: str) -> int:
+    if type(value) is not int:
+        raise MappingAuthorityError("TYPED_INTEGER_REQUIRED", where)
+    return value
 
 
 def _unique(items: list[dict[str, Any]], key: str, where: str) -> dict[str, dict[str, Any]]:
@@ -96,9 +129,12 @@ IDENTITY_KEYS = {
 
 
 def _verify_identity(identity: dict[str, Any], raw: bytes, expected: dict[str, Any]) -> None:
-    _exact_keys(identity, IDENTITY_KEYS, identity.get("record_id", "authority_record"))
+    _exact_keys(identity, IDENTITY_KEYS, "authority_record")
+    for field in ("record_id", "commit", "path", "mode", "object_type", "git_blob", "sha256"):
+        _typed_string(identity[field], f"authority_record.{field}")
+    _typed_integer(identity["bytes"], "authority_record.bytes")
     if identity != expected:
-        raise MappingAuthorityError("AUTHORITY_IDENTITY_DRIFT", identity.get("record_id", "unknown"))
+        raise MappingAuthorityError("AUTHORITY_IDENTITY_DRIFT", identity["record_id"])
     if not HEX40.fullmatch(identity["commit"]) or not HEX40.fullmatch(identity["git_blob"]):
         raise MappingAuthorityError("IMMUTABLE_GIT_ID_REQUIRED")
     if identity["mode"] != "100644" or identity["object_type"] != "blob":
@@ -162,8 +198,14 @@ def validate_mapping(
         "schema_version", "candidate_id", "authority_path", "authority_records",
         "mapping_records", "retained_failure", "gate_state", "non_authority_notice",
     }, "mapping_document")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v1":
+    for field in ("schema_version", "candidate_id", "non_authority_notice"):
+        _typed_string(document[field], f"mapping_document.{field}")
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v2":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
+    if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
+        raise MappingAuthorityError("CANDIDATE_ID_DRIFT")
+    if document["non_authority_notice"] != NON_AUTHORITY_NOTICE:
+        raise MappingAuthorityError("NON_AUTHORITY_NOTICE_DRIFT")
     if document["authority_path"] != {
         "candidate_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
         "safety_evidence_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
@@ -200,6 +242,11 @@ def validate_mapping(
             "mapping_id", "shared_key", "body_id", "source_id", "canonical_url",
             "source_record_id", "body_slot_record_id", "rights_record_id", "mapping_scope",
         }, record["mapping_id"])
+        for field in (
+            "mapping_id", "shared_key", "body_id", "source_id", "canonical_url",
+            "source_record_id", "body_slot_record_id", "rights_record_id", "mapping_scope",
+        ):
+            _typed_string(record[field], f"mapping_record.{field}")
         body_id, source_id, url = record["body_id"], record["source_id"], record["canonical_url"]
         if not (BODY_ID.fullmatch(body_id) and SOURCE_ID.fullmatch(source_id)
                 and MAPPING_ID.fullmatch(record["mapping_id"])

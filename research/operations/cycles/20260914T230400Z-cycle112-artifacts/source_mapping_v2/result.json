@@ -1,0 +1,46 @@
+{
+  "schema_version": "project-om.cycle112-source-mapping-v2-result.v1",
+  "task": "P1-T01-C112-MAPPING-V2",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle112_mapping_v2",
+  "status": "completed",
+  "verdict": "PASS_BOUNDED_MAPPING_ONLY_V2_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "source_provenance": {
+    "repository": "dev091/Project-Om",
+    "rejected_pr39_head": "3e0ce1393b3b181ed467a553ab20981e14bf3951",
+    "rejected_pr39_tree": "4041744337120522aa29748beb78b28ac849389c",
+    "cycle111_safety_head": "18f39c46c41f6e4fec9ccc8acd47cd9fc7730ddc",
+    "cycle111_safety_result_blob": "303a017264a6b8b7b6dfb444fde9ca7bfab4fe41"
+  },
+  "changes": [
+    "Exact typed candidate_id and non_authority_notice are mandatory and fail closed on drift/null.",
+    "Every mapping and authority stable-identity field is type-checked before regex, path or string use.",
+    "JSON integers are lexically bounded to 128 digits before int conversion; parser-limit failures become MappingAuthorityError.",
+    "Recursion failures are converted to typed malformed-JSON rejection."
+  ],
+  "acceptance": {
+    "focused_cases": "54/54 x2 PASS, including retained 40/40 x2",
+    "cycle111_safety_cases": "17/17 x2 PASS",
+    "repository_gate": "57/57 x2 PASS",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "classification_drift": 0
+  },
+  "decision": {
+    "explicit_shared_key_mappings": "4/4 candidate only",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "cycle95": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+    "cycle111_pr39": "REJECTED_UNBOUND_DOCUMENT_IDENTITY_AND_UNTYPED_INPUT_ERRORS"
+  },
+  "uncertainty": "Passing supplied and known Safety regressions does not establish novel holdout safety or source-body authentication.",
+  "falsification_condition": "Any exact-head replay failure, untyped exception, unsafe document-identity acceptance, parser resource escape or mapping/body gate escalation rejects this candidate.",
+  "next": "Independent Safety must authenticate and challenge the immutable manifest-last head; Metrology remains blocked until Safety passes."
+}
