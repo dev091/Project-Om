@@ -1,0 +1,27 @@
+{
+  "schema_version": "project-om.development-failures-preserved.v1",
+  "candidate_id": "C97-AUTHORITY-JOIN-V3",
+  "failures": [
+    {
+      "stage": "initial_exact-semantics_replay",
+      "exit_code": 1,
+      "receipt_bytes": 37194,
+      "receipt_sha256": "41e4e8416584808138e2d8d8a960d2a4abbba11f8c48ae071588513d9b7024ae",
+      "matched": "171/185",
+      "unsafe_accepts": 13,
+      "false_rejects": 1,
+      "untyped_errors": 0,
+      "diagnosis": "Immutable record and evidence transcription values were type-checked but not value-pinned; repository-record reorder was incorrectly rejected.",
+      "disposition": "FAIL_PRESERVED_NOT_ACCEPTED; validator corrected before final candidate. Full intermediate receipt was overwritten before preservation; identity and observed summary retained from terminal evidence."
+    },
+    {
+      "stage": "socket_nonregular_test_attempt",
+      "exit_code": 1,
+      "receipt_bytes": 0,
+      "failure": "PermissionError: AF_UNIX socket creation not permitted on host",
+      "diagnosis": "Host platform filtered socket creation; this was a harness construction failure, not a candidate pass or research execution.",
+      "disposition": "FAIL_PRESERVED_NOT_RETRIED_UNCHANGED; replaced with device and absent/non-directory Git-object-database negatives while retaining generic non-regular rejection logic."
+    }
+  ],
+  "relabeled_success": false
+}
