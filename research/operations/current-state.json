@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 199,
+    "completed": 200,
     "failed": 84,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260914T160412Z",
-  "manifest_revision": 259,
+  "manifest_revision": 260,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18417,10 +18417,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle105_path_policy_v2_impl",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-14T16:04:12Z",
       "started_at": "2026-09-14T16:04:12Z",
-      "finished_at": null,
+      "finished_at": "2026-09-14T16:15:00Z",
       "dependencies": [
         "phase1-authority-join-path-policy-supersession-safety-1/safety_ethics_governance::skeptic_red_team",
         "phase1-authority-join-matrix-policy-reproducibility-1/scientific_computing::reproducibility_reviewer"
@@ -18441,7 +18441,7 @@
         "Exact 1000-case execution evidence",
         "Preserved actionable failure if any acceptance condition fails"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_READY_FOR_EXACT_HEAD_SAFETY. Published separately versioned portable-authority-path.v2 candidate on draft PR #34. Exact 500 cases/run x2 = 1000: immutable legacy trace 482/486, reviewed authorized deltas 4/4, append-only typed-rejection replacements 4/4, resolver/downgrade/identity 10/10 and policy-adjusted 500/500 per run. New drift/unsafe accepts/untyped errors/FD delta 0/0/0/0. Receipts byte-identical SHA256 d279306c.... Exact remote publication 31/31 payload blobs plus manifest.",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -18457,10 +18457,80 @@
         "source_v6_commit": "a05ac6dc769885ff91b111b51978efa2e7f43377",
         "source_bodies_authenticated": "0/4",
         "raw_bodies_published": 0,
+        "gate_promotions": 0,
+        "observed_operations_head": "78bfb1362742f35d6d4bedcbdaf6db5aac0f8569",
+        "feature_branch": "phase1/source-body-authority-path-v2-cycle105",
+        "implementation_commit": "b43a1a07e20558de613d6e0bbea15983bd7f7f68",
+        "execution_source_head": "434c114f6e28768302d0ca6e0844f9242b7e69c7",
+        "payload_commit": "b6d079c2239a565fa0f3b031c141b5ca3723bd30",
+        "candidate_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+        "candidate_manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+        "candidate_payload_root_sha256": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+        "draft_pr": 34,
+        "exact_executions": 1000,
+        "cases_per_run": 500,
+        "run_results": "500/500 x2; legacy trace 482/486; authorized deltas 4/4; replacements 4/4; resolver 10/10",
+        "unsafe_accepts": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "stdout_bytes_per_run": 153078,
+        "stderr_bytes_per_run": 0,
+        "receipts_byte_identical": true,
+        "receipt_sha256": "d279306c7037f16dc321b92fd3eef62ea2589d5eaf791fbb0fe16dfe7f4054f7",
+        "payloads_verified": "31/31 plus manifest",
+        "independent_safety": "PENDING"
+      },
+      "output_sha256": "d279306c7037f16dc321b92fd3eef62ea2589d5eaf791fbb0fe16dfe7f4054f7"
+    },
+    {
+      "task_id": "phase1-authority-join-path-policy-v2-safety-1/safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260914T161821Z-authority-path-policy-v2-safety",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle105_path_policy_v2_safety",
+      "status": "running",
+      "queued_at": "2026-09-14T16:18:21Z",
+      "started_at": "2026-09-14T16:18:21Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-authority-join-path-policy-v2-implementation-1/scientific_computing::computational_scientist"
+      ],
+      "question": "Does exact frozen v2 candidate head ffcbdad... safely implement reviewed append-only path-policy supersession without authority downgrade, identity substitution, history rewriting or parser/path escapes?",
+      "ownership": "Read-only exact-head review and exclusive Safety evidence branch/path. Lead owns om-research-operations lifecycle/current-state/cycle note. Candidate branch/PR and existing branches are immutable to reviewer; no raw-body, deployment, permission, billing, message or physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact candidate manifest, 31 payloads/root, source heads and reviewed policy identities from Git",
+        "Replay published 500-case harness twice under original limits and reproduce counts and deterministic receipt",
+        "Run a distinct deterministic fresh matrix twice covering downgrade/ambiguity/parser/Unicode/path-race/Git-indirection/symlink/identity/history/holdout/resource attacks",
+        "Require zero unsafe accepts, false rejects, untyped errors, FD growth, identity drift and unexplained output drift",
+        "Publish evidence payloads before manifest-last on a separate immutable Safety head",
+        "Do not promote Phase1, source-body authentication or Metrology"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety verdict",
+        "Fresh bounded adversarial evidence or preserved rejection"
+      ],
+      "output": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "78bfb1362742f35d6d4bedcbdaf6db5aac0f8569",
+        "lifecycle_state_blob": "a82e6bbab2a7c1c8298fc5978fe7aa27f2f82a01",
+        "target_pr": 34,
+        "target_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+        "target_manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+        "target_payload_root_sha256": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+        "target_receipt_sha256": "d279306c7037f16dc321b92fd3eef62ea2589d5eaf791fbb0fe16dfe7f4054f7",
+        "reviewed_policy_head": "cfba07523f4f2efd919858eb71001da12ead9a66",
+        "reviewed_policy_manifest_blob": "a4a228a58fd66f9a3d42f2c25a9aa4473caabaa4",
+        "reviewed_policy_blob": "8a6d6a84bd77aae63ff899a7e862df23e8f1714d",
+        "pr_reviews_at_start": 0,
+        "source_bodies_authenticated": "0/4",
         "gate_promotions": 0
       },
       "output_sha256": null
     }
   ],
-  "updated_at": "2026-09-14T16:04:12Z"
+  "updated_at": "2026-09-14T16:18:21Z"
 }
