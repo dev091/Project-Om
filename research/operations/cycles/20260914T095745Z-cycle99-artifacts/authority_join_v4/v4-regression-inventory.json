@@ -1,0 +1,38 @@
+{
+  "schema_version": "project-om.authority-join-v4-regression-inventory.v1",
+  "candidate_id": "C99-AUTHORITY-JOIN-V4",
+  "case_count": 5,
+  "cases": [
+    {
+      "case_id": "V4-REG-C97-SAF-V3-001-DUPLICATE-TOPLEVEL",
+      "finding_id": "C97-SAF-V3-001",
+      "expected": "REJECT",
+      "construction": "Duplicate top-level owner member before the canonical owner member."
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-002-DUPLICATE-NESTED-GATE",
+      "finding_id": "C97-SAF-V3-001",
+      "expected": "REJECT",
+      "construction": "Duplicate nested raw_bodies_published member with promotion value preceding the canonical zero."
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-003-MUTABLE-40CHAR-REF",
+      "finding_id": "C97-SAF-V3-002",
+      "expected": "REJECT",
+      "construction": "Create refs/heads/<40 non-hex r characters> and supply that mutable ref as commit."
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-004-WINDOWS-DRIVE-FORWARD-SLASH",
+      "finding_id": "C97-SAF-V3-003",
+      "expected": "REJECT",
+      "construction": "Commit and supply a synthetic Git path beginning C:/fixture.json."
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-005-PATH-NUL",
+      "finding_id": "C97-SAF-V3-004",
+      "expected": "REJECT",
+      "construction": "Supply fixture.json followed by NUL and suffix before Git plumbing."
+    }
+  ],
+  "review_independence": "LOCAL_DEVELOPER_REGRESSION_ONLY_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY"
+}

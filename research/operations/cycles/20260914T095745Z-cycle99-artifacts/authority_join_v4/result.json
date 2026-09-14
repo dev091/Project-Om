@@ -1,0 +1,84 @@
+{
+  "schema_version": "project-om.authority-join-v4-specialist-result.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-4-remediation-1",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime_id": "/root/cycle99_authority_join_v4",
+  "started_at_utc": "2026-09-14T09:56:00Z",
+  "ended_at_utc": "2026-09-14T10:10:00Z",
+  "source": {
+    "operations_head": "e7610b2ebf04f920e8120d62e0707a3b89414652",
+    "v3_candidate_head": "7e25300df47e57381bec867b198b393889301aad",
+    "v3_manifest_blob": "73b5e11e74cf14134127b6b6820ba413f69a6a08",
+    "failed_preserved_safety_head": "27a93864f7a6f3802c989fdf6802b66f693082f8",
+    "failed_preserved_safety_manifest_blob": "fdb24fbb9c0facb5d852cbd269b9eb98bc390b66",
+    "cycle98_design_result_blob": "f9bf2485057d3450377ec19585888cfc91adc0e0"
+  },
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY",
+  "execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v4.py",
+    "timeout_seconds": 30,
+    "stdout_limit_bytes": 262144,
+    "stderr_limit_bytes": 65536,
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "stdout_bytes": [39615, 39615],
+    "stdout_sha256": ["9596a811ca45213ba82f047b430957529c45ce8049b6c3f92eb90332b9a4323f", "9596a811ca45213ba82f047b430957529c45ce8049b6c3f92eb90332b9a4323f"],
+    "stderr_bytes": [0, 0],
+    "stderr_sha256": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
+    "byte_identical_stdout": true,
+    "byte_identical_stderr": true,
+    "cases_per_run": "192/192",
+    "retained_v3": "187/187",
+    "cycle98_v4_regressions": "5/5",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "developer_regression": {
+    "independence": "NOT_INDEPENDENT_DEVELOPER_REGRESSION_ONLY",
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 developer_safety_regression.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "cases_per_run": "12/12",
+    "stdout_bytes": [3411, 3411],
+    "stdout_sha256": ["7cba0ed564360f05e672d73a85cc126225df7ddaa9f7d6bdc92f79405a248930", "7cba0ed564360f05e672d73a85cc126225df7ddaa9f7d6bdc92f79405a248930"],
+    "byte_identical": true,
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "blocker_disposition": [
+    {"finding_id": "C97-SAF-V3-001", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "load_json rejects duplicate member names at every nesting level via object_pairs_hook; exact top-level and nested attacks reject."},
+    {"finding_id": "C97-SAF-V3-002", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "commit is validated as exactly 40 lowercase hexadecimal characters before Git plumbing; mutable 40-character non-hex ref rejects."},
+    {"finding_id": "C97-SAF-V3-003", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "initial ASCII drive-letter plus colon/slash is rejected before Git plumbing."},
+    {"finding_id": "C97-SAF-V3-004", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "NUL path rejects during record validation; safe_git additionally converts subprocess ValueError to typed AuthorityUnavailable."}
+  ],
+  "identity_hardening": {
+    "commit": "exact 40 lowercase hexadecimal",
+    "git_blob": "exact 40 lowercase hexadecimal",
+    "sha256": "exact 64 lowercase hexadecimal"
+  },
+  "preserved_prior_failures": {
+    "v1": "REJECT",
+    "v2": "REJECT",
+    "v3": "REJECT",
+    "relabeled": false
+  },
+  "gate_state": {
+    "accepted_mappings": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "limitations": [
+    "This is local bounded computational/developer evidence, not an independent Safety or Metrology review.",
+    "Synthetic Git repositories test mechanics only and cannot authenticate external source bodies or publisher authority.",
+    "The fixed production Git object database remained unavailable; runtime correctly stayed AUTHORITY_UNAVAILABLE.",
+    "No raw source-body bytes were acquired, published or authenticated."
+  ],
+  "next_required_task": "Publish the exact v4 head immutably, then run a fresh independent Safety challenge against that fixed head before Metrology."
+}

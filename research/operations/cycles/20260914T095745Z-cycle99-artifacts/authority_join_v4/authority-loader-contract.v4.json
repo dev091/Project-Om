@@ -1,0 +1,28 @@
+{
+  "schema_version": "project-om.authority-loader-contract.v4",
+  "candidate_id": "C99-AUTHORITY-JOIN-V4",
+  "production_boundary": {
+    "git_directory": ".repository-object-db",
+    "caller_selectable": false,
+    "required_git_plumbing": ["cat-file -t <commit>", "ls-tree -z <commit> -- <path>", "cat-file blob <blob>"],
+    "required_bindings": ["commit", "path", "mode", "object_type", "git_blob", "bytes", "sha256"],
+    "unavailable_disposition": "AUTHORITY_UNAVAILABLE"
+  },
+  "local_path_policy": {
+    "ordinary_regular_file": "NON_AUTHORITY",
+    "symlink": "REJECT_BEFORE_CONTENT",
+    "hardlink_or_multilink": "REJECT_BEFORE_CONTENT",
+    "fifo": "REJECT_BEFORE_CONTENT",
+    "device": "REJECT_BEFORE_CONTENT",
+    "other_non_regular": "REJECT_BEFORE_CONTENT"
+  },
+  "synthetic_git_policy": {
+    "purpose": "MECHANICS_TEST_ONLY",
+    "authority_state": "SYNTHETIC_NON_AUTHORITY",
+    "may_authenticate_external_source": false,
+    "may_authorize_sb_mapping": false,
+    "may_promote_gate": false
+  },
+  "current_runtime_state": "AUTHORITY_UNAVAILABLE",
+  "current_effect": {"accepted_mappings": "0/4", "source_bodies_authenticated": "0/4", "publishable_full_bodies": "0/4", "raw_bodies_published": 0, "gate_promotions": 0, "phase1": "IN_PROGRESS"}
+}
