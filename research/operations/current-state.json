@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260914T160412Z",
-  "manifest_revision": 263,
+  "cycle_id": "20260914T170449Z",
+  "manifest_revision": 264,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -18625,7 +18625,64 @@
         "cycle_note_commit": "828978d8db9609ac63b88a491430e4a303276428",
         "cycle_note_blob": "91a0e0a94ee4ec5bc722688f53eb0f06faeddbca"
       }
+    },
+    {
+      "task_id": "phase1-authority-join-path-policy-v3-remediation-1/scientific_computing::computational_scientist",
+      "run_id": "20260914T170449Z-authority-path-policy-v3-remediation",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle106_authority_path_v3_impl",
+      "status": "running",
+      "queued_at": "2026-09-14T17:04:49Z",
+      "started_at": "2026-09-14T17:04:49Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-authority-join-path-policy-v2-safety-recovery-1/safety_ethics_governance::skeptic_red_team"
+      ],
+      "question": "Can C105-SAF-001..006 be closed in a separately versioned repository-backed v3 candidate without weakening trust or rewriting history?",
+      "ownership": "Exclusive new branch phase1/source-body-authority-path-v3-cycle106 and task-scoped candidate artifacts/draft PR. Lead owns om-research-operations lifecycle/current-state/cycle note. No main, existing PR/branch, raw-body, deployment, permission, billing, external-message or physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact rejected v2 candidate and independent Safety evidence packages from Git",
+        "Close all six findings at the actual operational authority/Git-read boundary with typed fail-closed behavior",
+        "Preserve all historical matrices; retain candidate 500 and Safety 83 cases and add exactly 18 stable regressions/controls",
+        "Execute 601 cases/run x2 = 1202 within 30s, stdout 262144 and stderr 65536",
+        "Require 500/500 retained, 83/83 Safety, 18/18 new, with zero unsafe accepts/false rejects/untyped errors/FD growth/drift",
+        "Require timestamp-free byte-identical receipts and run affected tests plus repository gate",
+        "Publish payloads first and manifest last; open draft PR only on full acceptance; no gate promotion"
+      ],
+      "desired_outcomes": [
+        "Separately versioned v3 candidate and draft PR",
+        "Exact 1202 executed case records",
+        "Preserved failure if acceptance fails"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "975e20a3a2a3875b2a18b4d7e16ff14f67f3ded6",
+        "source_state_blob": "9f22f8c77e431b903b0cb31d8eaa433d361bb9a3",
+        "source_state_revision": 263,
+        "target_v2_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+        "target_v2_manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+        "target_safety_head": "e11bb3350e4fd8f643f4ee76050b1e01ce307d47",
+        "target_safety_manifest_blob": "b204f0ee0f98bfd7922fac64f6d56c9a07e4d417",
+        "target_safety_result_blob": "59f423031674eae139b62b9c3e212b7c05111c16",
+        "blockers": [
+          "C105-SAF-001",
+          "C105-SAF-002",
+          "C105-SAF-003",
+          "C105-SAF-004",
+          "C105-SAF-005",
+          "C105-SAF-006"
+        ],
+        "source_bodies_authenticated": "0/4",
+        "raw_bodies_published": 0,
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-14T16:35:48Z"
+  "updated_at": "2026-09-14T17:04:49Z"
 }
