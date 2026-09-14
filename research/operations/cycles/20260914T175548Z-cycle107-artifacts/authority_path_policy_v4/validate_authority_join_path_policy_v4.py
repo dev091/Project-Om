@@ -62,12 +62,16 @@ def main() -> int:
     rows: list[dict[str, Any]] = []
     for component_id, receipt in receipts.items():
         for row in receipt["results"]:
-            item = dict(row)
-            item["source_component"] = component_id
-            item["case_id"] = f"{component_id}::{row.get('case_id')}"
             # The historical v3 receipt already contains policy_matched.  Safety
-            # and v4 matrices expose matched directly.
-            item["aggregate_matched"] = bool(row.get("policy_matched", row.get("matched")))
+            # and v4 matrices expose matched directly.  Detailed per-case
+            # receipts remain independently hashed as component outputs; the
+            # aggregate keeps only the stable identity/outcome tuple so its
+            # stdout remains inside the declared 262,144-byte bound.
+            item = {
+                "case_id": f"{component_id}::{row.get('case_id')}",
+                "source_component": component_id,
+                "aggregate_matched": bool(row.get("policy_matched", row.get("matched"))),
+            }
             rows.append(item)
     summaries = [receipt["summary"] for receipt in receipts.values()]
     unsafe = sum(int(summary.get("unsafe_accepts", 0)) for summary in summaries)
