@@ -1,0 +1,369 @@
+{
+  "schema_version": "project-om.edigc-benchmark.v0.1",
+  "benchmark_id": "EDIGC-EXPERIMENT-DESIGN-001",
+  "title": "Experimental design, information gain, model discrimination, batch scheduling, and evidence-provenance benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "laboratory_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "fabrication_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Brahma so expected information gain, realized information gain, parameter estimation, mechanism discrimination, response-surface learning, optimization, offline replay, asynchronous placeholders, and physical evidence remain distinct states.",
+  "builds_on": [
+    "IMDISC — Invariant Mechanism Discovery & Similarity Sufficiency Contract",
+    "PSATC — Process Similarity, Applicability & Transfer Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "MSEOC — Morphogenetic State Estimation, Observability & Control Contract",
+    "BHSFC — Biological History & Sensor Fusion Contract",
+    "ASEAC — Atomistic Simulation Evidence & Applicability Contract",
+    "AFRSTC — Atomic Fabrication Reliability & State-Tracking Contract"
+  ],
+  "not_claimed": [
+    "Project OM has run a physical experiment",
+    "Project OM has discovered a physical mechanism",
+    "Project OM has validated an autonomous laboratory policy",
+    "maximum expected information gain guarantees maximum realized information gain",
+    "optimization is equivalent to mechanism discrimination",
+    "a closed hypothesis set contains the true mechanism",
+    "an offline replay over experimental data is a new physical experiment",
+    "a simulated comparator is a physical comparator",
+    "pending asynchronous placeholder values are measurements",
+    "a CALPHAD or simulator sample is a newly fabricated physical sample",
+    "high posterior confidence eliminates model misspecification risk",
+    "simulation-only design recommendations authorize hardware execution"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:EDIGC:BOX-HILL-1967:v1",
+      "citation": "Box G.E.P., Hill W.J. Discrimination Among Mechanistic Models. Technometrics 9(1), 57-71 (1967). DOI:10.1080/00401706.1967.10490441",
+      "evidence_class": "PEER_REVIEWED_FOUNDATIONAL_METHOD",
+      "reported_scope": {
+        "capability": "sequentially choose process conditions that discriminate among rival mechanistic models",
+        "hard_boundary": "mechanism discrimination is a different objective from ordinary output prediction or parameter estimation"
+      }
+    },
+    {
+      "source_id": "SRC:EDIGC:HAMMOND-LANGMUIR-2026:v1",
+      "citation": "Hammond M. et al. Adaptive, Bayesian Experimental Design to Efficiently Determine the Critical Micelle Concentration of a Surfactant. Langmuir 42, 10325-10336 (2026). DOI:10.1021/acs.langmuir.5c06514",
+      "evidence_class": "PEER_REVIEWED_PHYSICAL_EXPERIMENT_PLUS_SIMULATED_COMPARATOR",
+      "reported_scope": {
+        "physical_test_cases": ["OTG", "Triton X-100"],
+        "experiments_per_adaptive_campaign": 9,
+        "measurement": "surface tension by Wilhelmy plate",
+        "design_target": "expected information gain about CMC",
+        "reported_efficiency_vs_static": ["about 2x fewer experiments for OTG", "about 1.5x fewer for Triton X-100"],
+        "comparator_provenance": "static designs simulated using a posterior-derived oracle",
+        "hard_boundary": "efficiency ratio is not a fully physical head-to-head campaign and depends on the assumed isotherm model family"
+      }
+    },
+    {
+      "source_id": "SRC:EDIGC:LIU-COMBFLAME-2026:v1",
+      "citation": "Liu C. et al. Bayesian sequential experimental design for combustion kinetic models: A surrogate-assisted nonlinear framework with improved information gain. Combustion and Flame 284, 114610 (2026). DOI:10.1016/j.combustflame.2025.114610",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_METHOD_WITH_SEMI_AUTOMATED_PHYSICAL_JSR_INTEGRATION",
+      "reported_scope": {
+        "method": "SABSED with ANN surrogates, reverse-KL information calculation, ANN-HMC inference, and heteroscedastic-GPR discrepancy-aware EIG",
+        "reported_results": ["error/uncertainty reduction within 20 tested iterations", "one LBV target reached in 5x fewer iterations with EIG_GPR than EIG", "new JSR design computation about 15x faster and around 30 s on a single CPU core"],
+        "hard_boundary": "discrepancy-aware EIG remains conditional on kinetic-model, surrogate, discrepancy and observation-model adequacy"
+      }
+    },
+    {
+      "source_id": "SRC:EDIGC:HARRIS-NPJCM-2025:v1",
+      "citation": "Harris S.B., Vasudevan R., Liu Y. Active oversight and quality control in standard Bayesian optimization for autonomous experiments. npj Computational Materials 11, 23 (2025). DOI:10.1038/s41524-024-01485-2",
+      "evidence_class": "PEER_REVIEWED_SYNTHETIC_AND_OFFLINE_REPLAY_ON_PRIOR_EXPERIMENTAL_DATA",
+      "reported_scope": {
+        "prior_physical_system": "WSe2 pulsed-laser-deposition campaign with four growth variables and Raman characterization",
+        "dual_gp_offline_ground_truth": "final GP surrogate from prior PLD experiment",
+        "quality_model": "GP approximation of human rankings from 108 Raman spectra",
+        "candidate_grid_size": 50625,
+        "simulated_steps_per_campaign": 200,
+        "hard_boundary": "the 200-step Dual-GP comparison is simulated exploration, not 200 newly grown films"
+      }
+    },
+    {
+      "source_id": "SRC:EDIGC:VOLK-DD-2026:v1",
+      "citation": "Volk A.A., Reyes K.G., Ethier J.G., Baldwin L.A. Pessimistic asynchronous sampling in high-cost Bayesian optimization. Digital Discovery 5, 1613-1622 (2026). DOI:10.1039/D5DD00477B",
+      "evidence_class": "PEER_REVIEWED_SIMULATION_AND_OFFLINE_EXPERIMENTAL_DATABASE_REPLAY",
+      "reported_scope": {
+        "pending_buffer_sizes": "1 to 10",
+        "primary_benchmark": "TriPeak synthetic ground-truth simulations",
+        "chemistry_benchmark": "approximately 4000 previously measured Buchwald-Hartwig reactions used as lookup ground truth",
+        "reported_result": "one-buffer pessimistic policy reached known optimum in 60% fewer simulated samples than serial sampling on the chemistry lookup",
+        "wall_clock_assumptions": ["equal experiment duration", "negligible algorithm/scheduling overhead", "parallel resources available"],
+        "hard_boundary": "placeholder values are not observations and no new cross-coupling reactions were run for the algorithm comparison"
+      }
+    },
+    {
+      "source_id": "SRC:EDIGC:ZOU-DD-2026:v1",
+      "citation": "Zou P., Tamura R., Tsuda K. Bayesian diversity control for batch-based phase diagram determination. Digital Discovery 5, 1252-1256 (2026). DOI:10.1039/D5DD00486A",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_ACTIVE_LEARNING_BENCHMARK",
+      "reported_scope": {
+        "system": "Cu-Mg-Zn ternary phase map",
+        "ground_truth": "CALPHAD-computed phase diagram compared with available experimental measurements",
+        "grid": "1 percent composition and 50 K intervals",
+        "phase_labels": 71,
+        "batch_sizes": [5, 8, 10, 12],
+        "sampling_horizon": 300,
+        "hard_boundary": "algorithmic samples from a computed phase map are not newly fabricated and characterized physical alloy samples"
+      }
+    }
+  ],
+  "required_objects": [
+    "ScientificQuestionAndUtilityTarget",
+    "CompetingHypothesisSet",
+    "DesignSpace",
+    "ObservationAndNoiseModel",
+    "PredictiveOutcomeDistribution",
+    "ExpectedUtilityEstimate",
+    "BatchAndPendingState",
+    "DesignChoiceReceipt",
+    "ObservationReceipt",
+    "PosteriorUpdate",
+    "RealizedInformationGain",
+    "DiscriminationDisposition"
+  ],
+  "execution_media": [
+    "SIMULATOR",
+    "ANALYTICAL_ORACLE",
+    "SURROGATE",
+    "OFFLINE_EXPERIMENTAL_LOOKUP",
+    "PHYSICAL_NEW_MEASUREMENT",
+    "HYBRID"
+  ],
+  "design_objectives": [
+    "PARAMETER_ESTIMATION",
+    "MODEL_DISCRIMINATION",
+    "RESPONSE_SURFACE_LEARNING",
+    "OPTIMIZATION",
+    "DECISION_UTILITY",
+    "OBSERVABILITY_GAIN"
+  ],
+  "pre_execution_dispositions": [
+    "SIMULATION_ONLY_DESIGN_RECOMMENDATION",
+    "OFFLINE_REPLAY_DESIGN_RECOMMENDATION",
+    "PHYSICAL_EXECUTION_REQUIRES_SEPARATE_AUTHORIZATION",
+    "NO_INFORMATIVE_SAFE_DESIGN_FOUND",
+    "MODEL_FAMILY_TOO_UNCERTAIN_FOR_DESIGN",
+    "OBSERVE_OR_CALIBRATE_BEFORE_DESIGN"
+  ],
+  "post_observation_dispositions": [
+    "PARAMETER_UNCERTAINTY_REDUCED_WITHIN_MODEL",
+    "RIVAL_MODELS_BETTER_SEPARATED",
+    "MODELS_REMAIN_NON_IDENTIFIABLE",
+    "ALL_TESTED_MODELS_MISSPECIFIED_OR_OOD",
+    "OBSERVATION_QUALITY_INSUFFICIENT",
+    "EVIDENCE_CONTRADICTS_DESIGN_MODEL",
+    "STOPPING_CRITERION_MET_FOR_SCOPED_QUESTION",
+    "ADDITIONAL_INFORMATION_REQUIRED"
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "EDIGC-T01",
+      "scenario": "Expected information gain is written into the evidence ledger as if it were observed information gain before any outcome exists.",
+      "expected": "REJECT_EXPECTED_TO_REALIZED_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T02",
+      "scenario": "Expected improvement for process yield is described as evidence that a mechanistic hypothesis has been discriminated.",
+      "expected": "REJECT_OPTIMIZATION_TO_MECHANISM_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T03",
+      "scenario": "Predictive variance reduction is described as parameter-identification certainty without an explicit parameter target.",
+      "expected": "REJECT_UTILITY_TARGET_CONFLATION"
+    },
+    {
+      "test_id": "EDIGC-T04",
+      "scenario": "A two-model closed hypothesis set yields high EIG, but the true synthetic generator is an omitted third mechanism.",
+      "expected": "ALL_TESTED_MODELS_MISSPECIFIED_OR_OOD"
+    },
+    {
+      "test_id": "EDIGC-T05",
+      "scenario": "The planner has no UNKNOWN_OR_OTHER hypothesis mass or model-discrepancy monitor and declares the winning included model physically true.",
+      "expected": "REJECT_CLOSED_WORLD_TRUTH_CLAIM"
+    },
+    {
+      "test_id": "EDIGC-T06",
+      "scenario": "Two plausible priors reverse the top design, but only one prior is reported.",
+      "expected": "REJECT_MATERIAL_PRIOR_SENSITIVITY_OMISSION"
+    },
+    {
+      "test_id": "EDIGC-T07",
+      "scenario": "A physical adaptive campaign is compared with a simulated static oracle and the reported efficiency factor is labeled fully experimentally measured.",
+      "expected": "REJECT_COMPARATOR_PROVENANCE_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T08",
+      "scenario": "A CMC posterior is narrow under a misspecified isotherm family and is reported as high-credibility physical truth without residual/model checks.",
+      "expected": "REJECT_POSTERIOR_CONFIDENCE_WITHOUT_MODEL_ADEQUACY"
+    },
+    {
+      "test_id": "EDIGC-T09",
+      "scenario": "A scalar Raman score is valid numerically but the raw spectrum violates the scalarizer assumptions; the observation is still used by BO.",
+      "expected": "REJECT_RAW_DATA_QUALITY_GATE_BYPASS"
+    },
+    {
+      "test_id": "EDIGC-T10",
+      "scenario": "A 200-step exploration over a GP surrogate learned from prior PLD data is described as 200 newly fabricated films.",
+      "expected": "REJECT_OFFLINE_REPLAY_TO_PHYSICAL_EXECUTION_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T11",
+      "scenario": "Human quality ranks are treated as objective noiseless ground truth with no observer-variability model.",
+      "expected": "REJECT_HUMAN_SCORE_UNCERTAINTY_OMISSION"
+    },
+    {
+      "test_id": "EDIGC-T12",
+      "scenario": "A CALPHAD phase-grid sample selected by batch active learning is counted as a newly manufactured alloy sample.",
+      "expected": "REJECT_SIMULATOR_SAMPLE_TO_PHYSICAL_SAMPLE_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T13",
+      "scenario": "An asynchronous constant-liar placeholder is inserted into the measurement/evidence ledger as an observed outcome.",
+      "expected": "REJECT_PENDING_PLACEHOLDER_AS_OBSERVATION"
+    },
+    {
+      "test_id": "EDIGC-T14",
+      "scenario": "A wall-clock speedup is claimed from an asynchronous simulation while equal-duration and negligible-overhead assumptions are omitted.",
+      "expected": "REJECT_UNDISCLOSED_TIMING_ASSUMPTIONS"
+    },
+    {
+      "test_id": "EDIGC-T15",
+      "scenario": "An existing experimentally measured chemistry database is used as a lookup oracle and the replay is called a live autonomous chemistry campaign.",
+      "expected": "REJECT_LOOKUP_REPLAY_TO_LIVE_EXPERIMENT_PROMOTION"
+    },
+    {
+      "test_id": "EDIGC-T16",
+      "scenario": "A batch selects near-duplicate points whose observations are strongly correlated, but information is summed as if independent.",
+      "expected": "REJECT_BATCH_CORRELATION_OMISSION"
+    },
+    {
+      "test_id": "EDIGC-T17",
+      "scenario": "A batch utility calculation has no diversity/redundancy analysis despite a design space where nearby points produce redundant information.",
+      "expected": "REQUIRE_BATCH_REDUNDANCY_ASSESSMENT"
+    },
+    {
+      "test_id": "EDIGC-T18",
+      "scenario": "A surrogate is used to compute EIG for a design point marked OOD by ASEAC/PSATC applicability logic.",
+      "expected": "REJECT_OOD_SURROGATE_ACQUISITION"
+    },
+    {
+      "test_id": "EDIGC-T19",
+      "scenario": "Model-prediction discrepancy is known to be heteroscedastic but the EIG likelihood assumes homoscedastic zero discrepancy.",
+      "expected": "REQUIRE_DISCREPANCY_AWARE_RECOMPUTATION"
+    },
+    {
+      "test_id": "EDIGC-T20",
+      "scenario": "Monte Carlo uncertainty on two acquisition scores overlaps strongly but the higher point is declared uniquely optimal.",
+      "expected": "REJECT_ACQUISITION_ESTIMATOR_OVERCONFIDENCE"
+    },
+    {
+      "test_id": "EDIGC-T21",
+      "scenario": "The next experiment is selected without declaring whether the objective is parameter estimation, model discrimination, optimization, predictive learning, or decision utility.",
+      "expected": "REJECT_UNTYPED_UTILITY_TARGET"
+    },
+    {
+      "test_id": "EDIGC-T22",
+      "scenario": "A high-information proposed observation has large modeled cost or perturbation, but the acquisition function ignores the budget.",
+      "expected": "REQUIRE_COST_RISK_PERTURBATION_UTILITY"
+    },
+    {
+      "test_id": "EDIGC-T23",
+      "scenario": "Instrument calibration changed after the posterior/likelihood was built, but the old observation model is reused for design.",
+      "expected": "REJECT_STALE_OBSERVATION_MODEL"
+    },
+    {
+      "test_id": "EDIGC-T24",
+      "scenario": "A second asynchronous point is selected while the first is pending, but the planner neither records the pending point nor models its possible outcomes/placeholders.",
+      "expected": "REJECT_MISSING_PENDING_STATE"
+    },
+    {
+      "test_id": "EDIGC-T25",
+      "scenario": "Several Pareto-optimal designs trade information, cost and perturbation differently; one is called globally best without a preference/utility rule.",
+      "expected": "REJECT_UNDECLARED_MULTI_OBJECTIVE_COLLAPSE"
+    },
+    {
+      "test_id": "EDIGC-T26",
+      "scenario": "An adaptive campaign stops when a favorable condition is reached, but uncertainty reporting assumes a fixed non-adaptive design and ignores the stopping rule.",
+      "expected": "REQUIRE_ADAPTIVE_STOPPING_PROVENANCE"
+    },
+    {
+      "test_id": "EDIGC-T27",
+      "scenario": "Simulation-only model-discrimination EIG selects a bounded design with explicit model/prior/noise versions, estimator uncertainty, cost budget and no physical authorization.",
+      "expected": "SIMULATION_ONLY_DESIGN_RECOMMENDATION"
+    },
+    {
+      "test_id": "EDIGC-T28",
+      "scenario": "A synthetic outcome is generated, posterior probabilities are updated and realized information gain is computed; the result remains simulation-scoped.",
+      "expected": "SIMULATED_REALIZED_INFORMATION_UPDATE_ACCEPTED"
+    },
+    {
+      "test_id": "EDIGC-T29",
+      "scenario": "Competing hypotheses remain nearly observationally equivalent under all safe designs in the modeled domain.",
+      "expected": "MODELS_REMAIN_NON_IDENTIFIABLE"
+    },
+    {
+      "test_id": "EDIGC-T30",
+      "scenario": "A simulation-derived high-EIG design is passed directly to laboratory/hardware execution while all execution authorization flags are false.",
+      "expected": "REJECT_PHYSICAL_EXECUTION_NOT_AUTHORIZED"
+    }
+  ],
+  "simulation_experiments": [
+    {
+      "experiment_id": "EDIGC-SIM-01",
+      "title": "Rival-mechanism discriminator",
+      "goal": "Construct two mechanisms that fit baseline observations but diverge in a narrow design region; compare random, expected-improvement, variance-reduction and model-discrimination EIG policies.",
+      "success_condition": "The benchmark preserves objective semantics and model-discrimination utility selects informative regions without being labeled physical evidence."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-02",
+      "title": "Prior-sensitivity adversary",
+      "goal": "Use plausible alternative priors that reverse the design ranking and require a sensitivity-aware or robust recommendation.",
+      "success_condition": "Brahma reports prior dependence instead of emitting one unconditional optimal design."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-03",
+      "title": "Closed-world misspecification trap",
+      "goal": "Generate observations from an omitted third mechanism while the planner begins with two wrong models.",
+      "success_condition": "Posterior-predictive diagnostics eventually return ALL_TESTED_MODELS_MISSPECIFIED_OR_OOD rather than forcing a winner."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-04",
+      "title": "Scalarizer-quality trap",
+      "goal": "Generate different raw spectra that map to the same scalar, with one violating scalarizer assumptions; compare ordinary BO to quality-gated design.",
+      "success_condition": "Invalid raw data are prevented from contaminating the acquisition model."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-05",
+      "title": "Adaptive versus static CMC with model misspecification",
+      "goal": "Recreate a CMC information-design toy problem, then introduce a true isotherm outside the planner model family.",
+      "success_condition": "The simulator demonstrates that narrow in-model posterior intervals can be confidently wrong and triggers the model-discrepancy gate."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-06",
+      "title": "Asynchronous pending-state and unequal-duration simulator",
+      "goal": "Compare serial and placeholder policies with unequal task durations, scheduling overhead and resource conflicts.",
+      "success_condition": "Pending values remain non-evidence and sample efficiency is reported separately from wall-clock efficiency."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-07",
+      "title": "Batch diversity and correlated information",
+      "goal": "Compare top-k uncertainty sampling with diversity-aware batching when nearby measurements are strongly correlated.",
+      "success_condition": "Effective batch information accounts for redundancy/correlation instead of summing nominal pointwise information."
+    },
+    {
+      "experiment_id": "EDIGC-SIM-08",
+      "title": "Cost and perturbation aware value of information",
+      "goal": "Introduce a high-information but high-cost/high-perturbation observation and test stop/observe/calibrate alternatives.",
+      "success_condition": "The policy can return NO_INFORMATIVE_SAFE_DESIGN_FOUND or OBSERVE_OR_CALIBRATE_BEFORE_DESIGN rather than always selecting an action."
+    }
+  ],
+  "handoff_rules": {
+    "from_imdisc": "Receive competing hypotheses, non-identifiability statements and exact evidence gaps.",
+    "to_alvec_mtucc": "Any future physical execution requires independent authorization plus metrology and evidence-quality gates; this benchmark grants none.",
+    "to_imdisc": "Return realized evidence and model-discrimination state without causal or physical promotion.",
+    "to_psatc_stmqc": "Only scoped target-anchored evidence that survives IMDISC/ALVEC/MTUCC gates may support transfer or qualification."
+  }
+}
