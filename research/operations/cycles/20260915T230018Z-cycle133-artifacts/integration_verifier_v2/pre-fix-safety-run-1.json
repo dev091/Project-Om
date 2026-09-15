@@ -1,0 +1,39 @@
+{
+  "cases": 5,
+  "details": {
+    "absolute_external_path_and_bool_types": {
+      "exception": null,
+      "return": 0,
+      "stdout": "PASS source-map entries=True\nPASS selected_counts={'attacker': True}\n"
+    },
+    "duplicate_entry": {
+      "exception": null,
+      "return": 0,
+      "stdout": "PASS source-map entries=234\nPASS selected_counts={'pr3': 101, 'pr48': 24, 'pr60': 108}\n"
+    },
+    "forged_provenance": {
+      "exception": null,
+      "return": 0,
+      "stdout": "PASS source-map entries=233\nPASS selected_counts={'attacker': 233}\n"
+    },
+    "malformed_untyped_exception": {
+      "exception": "TypeError",
+      "return": null,
+      "stdout": ""
+    },
+    "omitted_entry": {
+      "exception": null,
+      "return": 0,
+      "stdout": "PASS source-map entries=232\nPASS selected_counts={'pr3': 101, 'pr48': 24, 'pr60': 108}\n"
+    }
+  },
+  "unsafe_accepts": [
+    "omitted_entry",
+    "duplicate_entry",
+    "forged_provenance",
+    "absolute_external_path_and_bool_types"
+  ],
+  "untyped_errors": [
+    "malformed_untyped_exception"
+  ]
+}

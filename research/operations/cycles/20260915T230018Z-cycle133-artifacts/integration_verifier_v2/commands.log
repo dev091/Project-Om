@@ -1,0 +1,45 @@
+Cycle133 integration verifier v2 commands and dispositions
+
+SOURCE operations commit: c80e74becac3766b2768ed1efe55e2ef628ae6ce
+SOURCE state revision/blob: 345 / f792171a7045c78884a2db29512a3078e8b541d6
+TARGET PR61: 1afbbb64b13bfd4c1859b31a9cb4c07478b2029b / 2f94fe8b4108f5e7dcdf127402482eee818f886b
+TARGET Cycle132 Safety result blob: 7a2d115d2bc3821892c33d3d58ebb00618a2a793
+
+PRE-FIX COMMAND x2:
+python cycle132_pr61_safety_harness.py
+RESULT per run: 5 cases; 4 unsafe accepts; 1 untyped TypeError.
+
+ENV A / ENV B COMMAND:
+python -m unittest -v research.operations.cycles.20260915T230018Z-cycle133-artifacts.integration_verifier_v2.test_verify_source_map_v2
+RESULT: 16/16 PASS / 16/16 PASS
+
+ENV A / ENV B COMMAND:
+python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+RESULT: 88/88 PASS / 88/88 PASS
+
+ENV A / ENV B COMMAND:
+python research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/test_root_contract_v4.py -v
+RESULT: 26/26 PASS / 26/26 PASS
+
+ENV A / ENV B COMMAND:
+python -m unittest -v tests.test_council_startup
+RESULT: 3/3 PASS / 3/3 PASS
+
+ENV A / ENV B COMMAND:
+python -m unittest discover -s tests -p 'test_*.py' -v
+RESULT: 358/358 PASS / 358/358 PASS
+
+ENV A / ENV B COMMAND:
+python -m compileall -q src research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4 research/operations/cycles/20260915T220753Z-cycle132-artifacts/integration_candidate research/operations/cycles/20260915T230018Z-cycle133-artifacts/integration_verifier_v2
+RESULT: exit 0 / exit 0
+
+ENV A / ENV B DIRECT CLI:
+python research/operations/cycles/20260915T230018Z-cycle133-artifacts/integration_verifier_v2/verify_source_map_v2.py
+RESULT: exit 1 `REJECT GIT_COMMAND_FAILED` / same. Expected local environment limitation: content-only local Git initialization lacks exact PR3/PR48/PR60 commit objects. Failure retained; no unchanged retry.
+
+SUCCESSFUL TEST EXECUTIONS: (16 + 88 + 26 + 3 + 358) * 2 = 982
+AUTHENTICATED EXTERNAL BODIES: 0/4
+PROMOTIONS: 0
+PHASE 1: IN_PROGRESS
+MERGED: false
+
