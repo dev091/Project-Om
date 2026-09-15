@@ -13,7 +13,7 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
-DOCUMENT_CANDIDATE_ID = "C117-SOURCE-BODY-SHARED-KEY-MAPPING-V6"
+DOCUMENT_CANDIDATE_ID = "C119-SOURCE-BODY-SHARED-KEY-MAPPING-V7"
 NON_AUTHORITY_NOTICE = (
     "This explicit mapping establishes repository identity only. Rights disposition, "
     "publisher authentication, independent acquisition and source-body bytes remain "
@@ -68,6 +68,16 @@ def _enforce_json_depth(raw: bytes, *, max_depth: int = MAX_JSON_DEPTH) -> None:
     left for the strict JSON decoder.  This preflight's only authority is the
     maximum nesting bound; it never attempts to accept a document.
     """
+    # This helper is independently callable on the authority path.  Its own
+    # boundary must reject before iterating or comparing caller-controlled
+    # values; relying only on strict_json would leave an internal bypass.
+    if type(raw) is not bytes:
+        raise MappingAuthorityError("RAW_BYTES_REQUIRED", "_enforce_json_depth.raw")
+    if type(max_depth) is not int:
+        raise MappingAuthorityError("TYPED_INTEGER_REQUIRED", "_enforce_json_depth.max_depth")
+    if max_depth < 1 or max_depth > MAX_JSON_DEPTH:
+        raise MappingAuthorityError("JSON_DEPTH_LIMIT_OUT_OF_RANGE")
+
     depth = 0
     in_string = False
     escaped = False
@@ -265,7 +275,7 @@ def validate_mapping(
     }, "mapping_document")
     for field in ("schema_version", "candidate_id", "non_authority_notice"):
         _typed_string(document[field], f"mapping_document.{field}")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v6":
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v7":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
     if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
         raise MappingAuthorityError("CANDIDATE_ID_DRIFT")

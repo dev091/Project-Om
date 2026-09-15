@@ -1,0 +1,7 @@
+Initial repository gate attempt: FAILED_ENVIRONMENT_PRESERVED
+Command: PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python run_acceptance.py
+Observed: 61 discovered tests; 60 passed; test_council_startup import failed before execution.
+Cause: ModuleNotFoundError: fastapi on the initially exposed interpreter.
+Candidate mapping failures: 0.
+Recovery: installed fastapi and its required httpx2 dependency once on the same supported Python 3.12 host, then reran the unchanged gate twice.
+Final reruns: 62/62 x2 PASS.

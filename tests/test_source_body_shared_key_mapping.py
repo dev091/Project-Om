@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, git_blob_sha1, val
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V6 = ROOT / "research/operations/cycles/20260915T035727Z-cycle117-artifacts/source_mapping_v6"
-MAPPING = (V6 / "shared-key-mapping.v6.json").read_bytes()
+V7 = ROOT / "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7"
+MAPPING = (V7 / "shared-key-mapping.v7.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -270,6 +270,40 @@ class SourceMappingTests(unittest.TestCase):
         with self.assertRaisesRegex(MappingAuthorityError, "^JSON_DEPTH_OUT_OF_RANGE"):
             target.strict_json(too_deep)
         self.assertEqual({"text": "[{}]"}, target.strict_json(b'{"text":"[{}]"}'))
+
+    def test_internal_depth_helper_has_independent_exact_type_boundary(self):
+        import src.council.source_mapping as target
+
+        class BytesSubclass(bytes):
+            pass
+
+        class IntSubclass(int):
+            pass
+
+        class StrSubclass(str):
+            pass
+
+        valid = b'{"x":[]}'
+        wrong_raw = (
+            bytearray(valid), memoryview(valid), BytesSubclass(valid),
+            valid.decode("utf-8"), StrSubclass(valid.decode("utf-8")),
+            list(valid), tuple(valid), None, False, len(valid),
+        )
+        for wrong in wrong_raw:
+            with self.subTest(raw_type=type(wrong).__name__):
+                with self.assertRaisesRegex(MappingAuthorityError, "^RAW_BYTES_REQUIRED"):
+                    target._enforce_json_depth(wrong)
+
+        wrong_limits = (None, False, True, 0.0, "64", StrSubclass("64"), IntSubclass(64), [], {}, b"64")
+        for wrong in wrong_limits:
+            with self.subTest(limit_type=type(wrong).__name__):
+                with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_INTEGER_REQUIRED"):
+                    target._enforce_json_depth(valid, max_depth=wrong)
+        for wrong in (0, -1, target.MAX_JSON_DEPTH + 1):
+            with self.subTest(limit=wrong):
+                with self.assertRaisesRegex(MappingAuthorityError, "^JSON_DEPTH_LIMIT_OUT_OF_RANGE"):
+                    target._enforce_json_depth(valid, max_depth=wrong)
+        target._enforce_json_depth(valid, max_depth=target.MAX_JSON_DEPTH)
 
     def test_document_identity_and_non_authority_notice_are_exact(self):
         for field, replacement, code in [
