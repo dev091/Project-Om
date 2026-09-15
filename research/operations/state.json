@@ -7,7 +7,7 @@
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T165833Z",
-  "manifest_revision": 332,
+  "manifest_revision": 333,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23770,15 +23770,15 @@
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v15-metrology-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T16:59:00.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260915T165833Z-mapping-v16",
       "execution_reference": "/root/cycle129_mapping_v16",
       "started_at": "2026-09-15T16:59:00.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T17:25:30.000Z",
+      "output": "TESTED_CANDIDATE_PENDING_INDEPENDENT_REVIEWS. PR58 sealed head434a79fc/treea652d0cd from exact PR57. Reproduced stale gate71 vs executed126 and corrected exact PR57 aggregate3438/4124 via authenticated two-run receipt/log linkage. v16 17/17x2, focused64/64x2, boundary192/192x2, Safety339/339x2, repo143/143x2, compileallx2; counters0. Manifest26/26,6818-byte rootc60ce347.",
+      "output_sha256": "2182e97f1c24c080fa8e6a22ac1f3bff30f6086dd0209dc7396376ae660e9f2b",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -23795,9 +23795,125 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
+        "gate_promotions": 0,
+        "branch": "phase1/source-body-shared-key-mapping-v16-cycle129",
+        "candidate_pr": 58,
+        "candidate_head": "434a79fc8dd444bcf626e181af4bc95425734060",
+        "candidate_tree": "a652d0cdab6a171273b33a6585f36c70dc8e6671",
+        "candidate_parent": "efd220732054c810af16ee7487d704a4b6335210",
+        "execution_commit": "921081973d39c380ccfdd92c2edb98348bd89d89",
+        "execution_tree": "6cb7a9efed0f63046c3c2c54588d635ea498d204",
+        "evidence_payload_commit": "efd220732054c810af16ee7487d704a4b6335210",
+        "evidence_payload_tree": "cb7bf6862b6d09d08af56e312abeb1034d06471e",
+        "manifest_blob": "8537559259fe1451514d6117d30c537ddfcfb2f5",
+        "result_blob": "e093c41da27a9873fb82916c41b4bbeeedab18bd",
+        "payloads_exact": "26/26",
+        "preimage_bytes": 6818,
+        "payload_root": "c60ce347f5dee2a04a62c632f02d40d8bc95b23f4ba48e6a432bd5ac157428ef",
+        "reproduced_mismatch": "declared71/executed126; published3328/4014",
+        "correct_aggregate": "3438 executions / 4124 assertions",
+        "v16": "17/17 x2",
+        "focused": "64/64 x2",
+        "boundary": "192/192 x2",
+        "retained_safety": "339/339 x2",
+        "repository_gate": "143/143 x2",
+        "compileall": "PASS x2",
+        "all_behavior_failure_counters": 0,
+        "institutional_mapping": "candidate_pending_fresh_exact_head_safety_and_metrology"
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head disposition",
+        "Preserve negative results and missing external bodies"
+      ],
+      "ownership": "Read-only exact PR58 review with artifacts only at a distinct Cycle129 path; no code/candidate/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v16-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T17:26:00.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T17:26:00.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-source-body-shared-key-mapping-v16-safety-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently challenge frozen PR58 count-provenance parser/binding and verify no regression of PR57 path-safety behavior.",
+      "acceptance_criteria": [
+        "Authenticate exact PR58 head/tree/base/open draft and 26/26 manifest identities/root.",
+        "Replay v16 supplied suites twice and PR57 Safety matrix, including all170 Cf and callback ordering.",
+        "Freshly attack receipt/log identity, command/run/candidate/path linkage, missing/partial/duplicate/malformed/stale/conflicting/non-exact/negative/huge counts and parser resource bounds.",
+        "Require typed fail-closed outcomes and zero unexpected callbacks/hashes/errors/FD/drift; publish distinct immutable Safety evidence and verdict."
+      ],
+      "run_id": "20260915T165833Z-pr58-safety",
+      "execution_reference": "/root/cycle129_pr58_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T165833Z",
+        "source_operations_head": "d946b681672d9066f245f96c6812bbe0450fc9c7",
+        "source_state_blob": "2bb2db5a5e7397433ffd9fec55786ab66e06175b",
+        "source_state_revision": 332,
+        "target_pr": 58,
+        "target_head": "434a79fc8dd444bcf626e181af4bc95425734060",
+        "target_tree": "a652d0cdab6a171273b33a6585f36c70dc8e6671",
+        "manifest_blob": "8537559259fe1451514d6117d30c537ddfcfb2f5",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head disposition",
+        "Preserve negative results and missing external bodies"
+      ],
+      "ownership": "Read-only exact PR58 review with artifacts only at a distinct Cycle129 path; no code/candidate/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v16-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T17:26:00.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T17:26:00.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-source-body-shared-key-mapping-v16-metrology-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Independently authenticate and double-replay frozen PR58, mechanically recomputing evidence root, executed counts and corrected3438/4124 aggregate from exact receipts.",
+      "acceptance_criteria": [
+        "Authenticate exact PR58 head/tree/base/open draft and all26 manifest identities against bytes.",
+        "Recompute 6818-byte path-byte-sorted preimage/root and mechanically derive gate126 and aggregate3438/4124 from exact PR57 execution receipts without trusting declared totals.",
+        "Replay supplied suites twice in distinct environments plus fresh permutations/framing/type/mutation/count contradiction checks; require zero identity/root/count/error/drift mismatch.",
+        "Publish distinct immutable Metrology evidence and PASS/REJECT without receiving Safety conclusions."
+      ],
+      "run_id": "20260915T165833Z-pr58-metrology",
+      "execution_reference": "/root/cycle129_pr58_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T165833Z",
+        "source_operations_head": "d946b681672d9066f245f96c6812bbe0450fc9c7",
+        "source_state_blob": "2bb2db5a5e7397433ffd9fec55786ab66e06175b",
+        "source_state_revision": 332,
+        "target_pr": 58,
+        "target_head": "434a79fc8dd444bcf626e181af4bc95425734060",
+        "target_tree": "a652d0cdab6a171273b33a6585f36c70dc8e6671",
+        "manifest_blob": "8537559259fe1451514d6117d30c537ddfcfb2f5",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-15T16:59:00.000Z"
+  "updated_at": "2026-09-15T17:26:00.000Z"
 }
