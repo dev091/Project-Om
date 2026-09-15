@@ -1,0 +1,31 @@
+2026-09-15 Cycle128 PR57 independent Metrology commands
+
+Repository-byte and canonical-root recomputation:
+python3 - <<'PY'
+# For each manifest entry: read exact bytes, recompute len, SHA-256, and
+# SHA-1("blob " + decimal_length + NUL + raw); sort by path.encode("utf-8");
+# emit json.dumps(..., ensure_ascii=False, sort_keys=True,
+# separators=(",", ":"), allow_nan=False) + LF; concatenate; SHA-256.
+PY
+
+Environment A:
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-A-20260915/pycache python3 -m unittest -q tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-A-20260915/pycache python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py /tmp/c128-pr57-metrology-A-20260915/boundary.json
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-A-20260915/pycache python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py /tmp/c128-pr57-metrology-A-20260915/safety339.json
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-A-20260915/pycache python3 -m unittest discover -s tests -q
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-A-20260915/pycache python3 -m compileall -q -f research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/evidence_root.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py tests/test_evidence_root_v15.py
+
+Environment B repeats the preceding commands with:
+PYTHONHASHSEED=733 TZ=Pacific/Kiritimati LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-pr57-metrology-B-20260915/pycache
+
+Retained Cycle123 runner was copied into two isolated /tmp repository trees.
+Environment A used the frozen runner environment (seed 0, UTC, C.UTF-8).
+Environment B changed only the isolated runner's explicit environment fields to seed 733 and Pacific/Kiritimati, retaining C.UTF-8, then ran:
+python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/run_acceptance.py
+
+Fresh probe, Environment A:
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-metrology-probe-a2-pycache python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15_metrology/metrology_probe.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15_metrology/probe-receipt-a.json
+
+Fresh probe, Environment B:
+PYTHONHASHSEED=733 TZ=Pacific/Kiritimati LC_ALL=C.UTF-8 PYTHONPYCACHEPREFIX=/tmp/c128-metrology-probe-b2-pycache python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15_metrology/metrology_probe.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15_metrology/probe-receipt-b.json
+

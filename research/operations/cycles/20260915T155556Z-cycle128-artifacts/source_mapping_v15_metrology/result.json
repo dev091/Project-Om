@@ -1,0 +1,74 @@
+{
+  "schema": "project-om.cycle128.pr57-metrology-result.v1",
+  "verdict": "REJECT_COUNT_DOCUMENTATION_MISMATCH",
+  "repository": "dev091/Project-Om",
+  "source_operations_commit": "053b2272bebd7bd97f1614bf913cf5e7677a5556",
+  "source_state_blob": "fac32347b9485df0e75d448e81e30ab1923e6080",
+  "source_state_revision": 330,
+  "target": {
+    "pr": 57,
+    "state": "open",
+    "draft": true,
+    "branch": "phase1/source-body-shared-key-mapping-v15-cycle128",
+    "head": "32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac",
+    "tree": "45d87346493ef80c62ebe0fb33aafc67415e0748",
+    "base_branch": "phase1/source-body-shared-key-mapping-v14-cycle127",
+    "base_head": "f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd",
+    "ahead_by": 8,
+    "behind_by": 0,
+    "manifest_blob": "d5b2c22136bc5adee009edec2d3323675b5c189e"
+  },
+  "identity": {
+    "repository_payloads_exact": "26/26",
+    "byte_mismatches": 0,
+    "sha256_mismatches": 0,
+    "git_blob_sha1_mismatches": 0,
+    "canonical_preimage_bytes": 6786,
+    "canonical_root_sha256": "a9dc43219e3d1fb6225adabde463c0e854dc5481a099fcb1edce4003f5e5586b",
+    "published_preimage_match": true,
+    "manifest_written_last": true
+  },
+  "replays_per_environment": {
+    "focused_v12_v15": "47/47",
+    "cycle127_boundary": "192/192",
+    "retained_safety339": "339/339",
+    "repository_gate": "126/126",
+    "compileall_exit": 0
+  },
+  "fresh": {
+    "permutations_per_environment": 256,
+    "permutation_mismatches": 0,
+    "framing_and_order_negatives_per_environment": 5,
+    "framing_and_order_negative_mismatches": 0,
+    "typed_checks_per_environment": 18,
+    "typed_mismatches": 0,
+    "hostile_key_checks_per_environment": 4,
+    "hostile_key_mismatches": 0,
+    "callback_order_checks_per_environment": 9,
+    "callback_order_mismatches": 0,
+    "unexpected_callbacks": 0,
+    "receipt_drift": 0
+  },
+  "count_finding": {
+    "id": "C128-MET-001",
+    "severity": "MEDIUM",
+    "frozen_declared_repository_gate_cases": 71,
+    "actual_repository_gate_cases": 126,
+    "frozen_declared_component_executions": 3328,
+    "recomputed_actual_component_executions": 3438,
+    "frozen_declared_observed_assertions": 4014,
+    "recomputed_actual_observed_assertions": 4124,
+    "component_count_mismatch": 110,
+    "observed_assertion_count_mismatch": 110,
+    "explanation": "The retained Cycle123 runner still labels and accounts its repository gate as 71/71 x2 while its own normalized repository-gate logs show 126 tests per run on PR57. The frozen arithmetic is internally correct for 71, but does not count the actual current replay executions."
+  },
+  "final_counters": {
+    "identity_mismatches": 0,
+    "root_mismatches": 0,
+    "error_mismatches": 0,
+    "callback_mismatches": 0,
+    "drift_mismatches": 0,
+    "count_mismatches": 1
+  }
+}
+
