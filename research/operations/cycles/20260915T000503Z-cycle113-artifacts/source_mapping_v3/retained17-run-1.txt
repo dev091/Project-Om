@@ -1,0 +1,18 @@
+int-body_id TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+int-source_id TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+int-shared_key TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+NoneType-body_id TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+NoneType-source_id TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+NoneType-shared_key TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+list-body TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+object-source TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+bool-shared TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+reformatted ACCEPT ACCEPT MappingDecision(accepted_mappings=4, publisher_authenticated_first_acquisitions=0, publisher_authenticated_second_acquisitions=0, source_bodies_authenticated=0, raw_bodies_published=0, gate_promotions=0, phase1='IN_PROGRESS')
+trailing-whitespace ACCEPT ACCEPT MappingDecision(accepted_mappings=4, publisher_authenticated_first_acquisitions=0, publisher_authenticated_second_acquisitions=0, source_bodies_authenticated=0, raw_bodies_published=0, gate_promotions=0, phase1='IN_PROGRESS')
+candidate_id-str TYPED_REJECT TYPED_REJECT CANDIDATE_ID_DRIFT
+candidate_id-NoneType TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+non_authority_notice-str TYPED_REJECT TYPED_REJECT NON_AUTHORITY_NOTICE_DRIFT
+non_authority_notice-NoneType TYPED_REJECT TYPED_REJECT TYPED_STRING_REQUIRED
+huge-integer TYPED_REJECT TYPED_REJECT JSON_INTEGER_OUT_OF_RANGE
+deep-json TYPED_REJECT TYPED_REJECT CLOSED_SCHEMA_VIOLATION
+SUMMARY {"cases":17,"expected_accepts":2,"false_rejects":0,"fd_delta":0,"mismatches":0,"unsafe_accepts":0,"untyped_errors":0}

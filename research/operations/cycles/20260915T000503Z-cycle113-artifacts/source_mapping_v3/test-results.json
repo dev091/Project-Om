@@ -1,0 +1,34 @@
+{
+  "schema_version": "project-om.cycle113-source-mapping-v3-tests.v1",
+  "task": "P1-T01-C113-MAPPING-V3",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle113_mapping_v3",
+  "source_rejected_pr40_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+  "source_rejection_evidence_head": "ff6f6fc1ddbf939240e2de52b78e382cd16ad388",
+  "source_finding": "C112-SAF-001",
+  "started_at": "2026-09-15T00:05:03Z",
+  "completed_at": "2026-09-15T00:11:56Z",
+  "commands": [
+    "python -m compileall -q src tests research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3",
+    "python -m unittest tests.test_source_body_shared_key_mapping (twice)",
+    "python research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3/retained17_replay.py . <output> (twice)",
+    "python research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3/frozen217_replay.py <output> (twice)",
+    "python -m unittest discover -s tests (twice)"
+  ],
+  "acceptance": {
+    "compileall": "PASS",
+    "focused": {"methods": 17, "attack_control_cases": 69, "retained_cases": 54, "new_numeric_cases": 15, "runs": 2, "failures": 0, "errors": 0},
+    "retained_cycle111_safety": {"cases": 17, "runs": 2, "unsafe_accepts": 0, "false_rejects": 0, "untyped_errors": 0, "fd_delta": 0, "classification_drift": 0},
+    "frozen_cycle112_safety": {"cases": 217, "runs": 2, "executions": 434, "expected_accepts_per_run": 9, "unsafe_accepts": 0, "false_rejects": 0, "untyped_errors": 0, "fd_delta": 0, "classification_drift": 0},
+    "repository_gate": {"methods": 58, "retained_methods": 57, "runs": 2, "failures": 0, "errors": 0}
+  },
+  "receipt_sha256": {
+    "retained17_run_1": "5dec574cca551956665aec23390e1c4bb766f8c1a99c3bc2de4746068b5e2f9b",
+    "retained17_run_2": "5dec574cca551956665aec23390e1c4bb766f8c1a99c3bc2de4746068b5e2f9b",
+    "frozen217_run_1": "54a058b1f5c3f861386e164784ccefe2c40f0cafe00123df81c495f8e3ab6723",
+    "frozen217_run_2": "54a058b1f5c3f861386e164784ccefe2c40f0cafe00123df81c495f8e3ab6723"
+  },
+  "environment": {"python": "3.12", "host_class": "supported bounded command host"},
+  "warning": "Repository logs retain the pre-existing Starlette/httpx deprecation warning; it does not alter assertions or classifications."
+}
