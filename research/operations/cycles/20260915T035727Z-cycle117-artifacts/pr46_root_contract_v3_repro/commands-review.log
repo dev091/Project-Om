@@ -1,0 +1,21 @@
+2026-09-15T03:57:27Z START runtime=/root/cycle117_pr46_repro role=metrology_verification::reproducibility_reviewer task=phase1-workbench-evidence-root-contract-v3-repro-1
+READ operations start commit/state 30f454a427ca0cca28b9e7429583e50a1d766b33/68393a1aa48d749d2e5622e575389a0fd2308497 revision=297
+AUTH GitHub exact target 27abfeff7af256c45e72dec8f6d1e432662186ff tree=e6d2693a429a4995cc00230a9371784e9c3f3000
+AUTH payload commit 16dab3857f1f3a892928c057a05e456756c1d0dc tree=2c21ee9dfd2284bb3c4b005de6f283dad9a697dd manifest_blob=82f3435a19676e45783c7d28f26cdef7203457ec
+RECOMPUTE package payload identities 10/10 exact; package root 498a74709db33d578a8b69867107d4d10974c18a818fd3e0221f554bd8eed90b exact
+RECOMPUTE historical manifest bytes/SHA/blob 2106/2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b/76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988 exact
+RECOMPUTE historical preimage/root 1277/bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856 exact; reversed input same root
+RUN PYTHONHASHSEED=0 TZ=UTC LC_ALL=C python -m unittest v1/test_payload_root.py -> 6/6 PASS
+RUN PYTHONHASHSEED=127 TZ=Pacific/Kiritimati LC_ALL=C.UTF-8 /usr/bin/python3 -m unittest v1/test_payload_root.py -> 6/6 PASS
+RUN PYTHONHASHSEED=0 TZ=UTC LC_ALL=C python -m unittest v2/test_payload_root_v2.py -> 20/20 PASS
+RUN PYTHONHASHSEED=127 TZ=Pacific/Kiritimati LC_ALL=C.UTF-8 /usr/bin/python3 -m unittest v2/test_payload_root_v2.py -> 20/20 PASS
+RUN python -m unittest test_root_contract_v3.py -> 23/23 PASS
+RUN PYTHONHASHSEED=1 TZ=UTC LC_ALL=C python -m unittest test_root_contract_v3.py -> 23/23 PASS
+RUN python replay_cycle115_matrices_v3.py -> Safety 80/80 + Repro 24/24 PASS receipt=90e83f5f301975c20122ae2eb7e396d93ec318ab120f9b5c28975127ff0deb36
+RUN PYTHONHASHSEED=8675309 TZ=Pacific/Honolulu LC_ALL=C python replay_cycle115_matrices_v3.py -> Safety 80/80 + Repro 24/24 PASS identical receipt
+RUN system Python 3.12.3, PYTHONHASHSEED=999 TZ=America/New_York LC_ALL=en_US.utf8 replay -> Safety 80/80 + Repro 24/24 PASS identical receipt
+RECONSTRUCT exact source/test checkout 59/59 relevant target blobs exact; exact target Git commit/tree locally reconstructed and authenticated
+RUN exact repository gate under supported dependency venv -> 147/147 PASS
+RUN exact repository gate PYTHONHASHSEED=991 TZ=Pacific/Honolulu LC_ALL=C.utf8 -> 147/147 PASS
+RUN independent fresh review x3 -> valid surrogate pair accept; NUL repository path untyped ValueError; 2,097,152-byte Git stdout fully materialized before typed size rejection
+RESULT REJECT_BOUNDED_REPRODUCIBILITY_CONTRACT findings=C117-REP-001,C117-REP-002 promotion=0 gate_change=0

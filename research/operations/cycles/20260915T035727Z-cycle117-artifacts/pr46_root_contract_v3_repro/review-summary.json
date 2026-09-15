@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260915T035727Z-cycle117",
+  "task_id": "phase1-workbench-evidence-root-contract-v3-repro-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle117_pr46_repro",
+  "target_pr": 46,
+  "target_head": "27abfeff7af256c45e72dec8f6d1e432662186ff",
+  "target_tree": "e6d2693a429a4995cc00230a9371784e9c3f3000",
+  "supplied_replay": {
+    "v1": {"cases": 6, "runs": 2, "passed": 12},
+    "v2": {"cases": 20, "runs": 2, "passed": 40},
+    "v3": {"cases": 23, "runs": 2, "passed": 46},
+    "cycle115_safety": {"cases": 80, "runs": 2, "passed": 160},
+    "cycle115_repro": {"cases": 24, "runs": 2, "passed": 48},
+    "repository_gate": {"cases": 147, "runs": 2, "passed": 294},
+    "declared_aggregate_reproduced_once": 453,
+    "second_environment_additional_executions": 147,
+    "failures": 0,
+    "errors": 0
+  },
+  "determinism": {
+    "matrix_receipt_sha256": "90e83f5f301975c20122ae2eb7e396d93ec318ab120f9b5c28975127ff0deb36",
+    "matrix_receipts_byte_identical_across_three_environment_runs": true,
+    "separate_checkout_matrix_receipts_byte_identical": true,
+    "historical_root_stable_under_reversed_input": true,
+    "host_only_fields": [
+      "python version",
+      "absolute interpreter path",
+      "TZ",
+      "LC_ALL",
+      "PYTHONHASHSEED"
+    ]
+  },
+  "fresh_review": {
+    "cases_per_run": 3,
+    "runs": 3,
+    "passing_cases_per_run": 1,
+    "unexpected_cases_per_run": 2,
+    "untyped_errors_per_run": 1,
+    "resource_bound_failures_per_run": 1,
+    "unsafe_accepts": 0,
+    "fd_delta": 0
+  },
+  "findings": [
+    {
+      "id": "C117-REP-001",
+      "severity": "HIGH",
+      "title": "Repository-directory NUL reaches lstat as an untyped ValueError",
+      "evidence": "read_exact_git_blob('/tmp/project-om-repo\\0suffix', ...) raises ValueError instead of PayloadRootError in all three runs",
+      "falsification": "Every exact-str repository-directory input, including embedded NUL, returns either a valid bound read or PayloadRootError with zero untyped exceptions"
+    },
+    {
+      "id": "C117-REP-002",
+      "severity": "HIGH",
+      "title": "Git blob stdout is fully materialized before the declared document-size check",
+      "evidence": "A pinned 2,097,152-byte blob was captured in memory before rejecting expected_size=0, which is 128 times MAX_DOCUMENT_BYTES=16,384",
+      "falsification": "Acquisition enforces an implementation-level output ceiling before or while reading Git stdout and never materializes bytes above the bound"
+    }
+  ],
+  "promotion_performed": false,
+  "gate_change": false,
+  "verdict": "REJECT_BOUNDED_REPRODUCIBILITY_CONTRACT"
+}
