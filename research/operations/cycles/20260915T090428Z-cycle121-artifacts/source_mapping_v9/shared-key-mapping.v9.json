@@ -1,0 +1,23 @@
+{
+  "schema_version": "project-om.source-body-shared-key-mapping.v9",
+  "candidate_id": "C121-SOURCE-BODY-SHARED-KEY-MAPPING-V9",
+  "authority_path": {
+    "candidate_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+    "safety_evidence_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
+    "metrology_evidence_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f"
+  },
+  "authority_records": [
+    {"record_id":"REPO-WATER-REFERENCE","commit":"ad4f55ca571ffc5f08d68ed647dc33a57a35d058","path":"benchmarks/water_reference.json","mode":"100644","object_type":"blob","git_blob":"7d58dd94c81368396115dd7de4c29222291778ca","bytes":5498,"sha256":"a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"},
+    {"record_id":"REPO-CYCLE93-ENVELOPE","commit":"1d1c978ecece12b510c8cb4234f266edb3555d87","path":"research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json","mode":"100644","object_type":"blob","git_blob":"415b06ced9975eb68f5c6ff36593194d5c38c357","bytes":32075,"sha256":"05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a"},
+    {"record_id":"REPO-CYCLE110-RIGHTS","commit":"4ca6c442cde4464de7a72fc4677253627b9d5643","path":"research/operations/cycles/20260914T205628Z-cycle110-artifacts/source_body_rights/source-rights-ledger.json","mode":"100644","object_type":"blob","git_blob":"aaae1f248e271bd781b85334f4fa6df0280a3f28","bytes":9408,"sha256":"5da9126289eb773f69fdc600a77b2c83f19a5629043f46b60219225427e181b5"}
+  ],
+  "mapping_records": [
+    {"mapping_id":"MAP-SB-001-SRC-WAT-001","shared_key":"WATER-SOURCE-BINDING-001","body_id":"SB-001","source_id":"SRC-WAT-001","canonical_url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2","source_record_id":"REPO-WATER-REFERENCE","body_slot_record_id":"REPO-CYCLE93-ENVELOPE","rights_record_id":"REPO-CYCLE110-RIGHTS","mapping_scope":"IDENTITY_ONLY_NOT_BODY_AUTHENTICATION"},
+    {"mapping_id":"MAP-SB-002-SRC-WAT-002","shared_key":"WATER-SOURCE-BINDING-002","body_id":"SB-002","source_id":"SRC-WAT-002","canonical_url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740","source_record_id":"REPO-WATER-REFERENCE","body_slot_record_id":"REPO-CYCLE93-ENVELOPE","rights_record_id":"REPO-CYCLE110-RIGHTS","mapping_scope":"IDENTITY_ONLY_NOT_BODY_AUTHENTICATION"},
+    {"mapping_id":"MAP-SB-003-SRC-WAT-003","shared_key":"WATER-SOURCE-BINDING-003","body_id":"SB-003","source_id":"SRC-WAT-003","canonical_url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447","source_record_id":"REPO-WATER-REFERENCE","body_slot_record_id":"REPO-CYCLE93-ENVELOPE","rights_record_id":"REPO-CYCLE110-RIGHTS","mapping_scope":"IDENTITY_ONLY_NOT_BODY_AUTHENTICATION"},
+    {"mapping_id":"MAP-SB-004-SRC-WAT-007","shared_key":"WATER-SOURCE-BINDING-004","body_id":"SB-004","source_id":"SRC-WAT-007","canonical_url":"https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf","source_record_id":"REPO-WATER-REFERENCE","body_slot_record_id":"REPO-CYCLE93-ENVELOPE","rights_record_id":"REPO-CYCLE110-RIGHTS","mapping_scope":"IDENTITY_ONLY_NOT_BODY_AUTHENTICATION"}
+  ],
+  "retained_failure": {"cycle":95,"status":"REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED","commit":"2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9","result_blob":"53d7c11135a447f779d2450357666386c99844d2","result_sha256":"77a90327dda6b37ef506dacf617ae49d7cb3ff1576965dc3bb0b45b65313adc5"},
+  "gate_state": {"accepted_mappings":"4/4","publisher_authenticated_first_acquisitions":"0/4","publisher_authenticated_independent_second_acquisitions":"0/4","source_bodies_authenticated":"0/4","raw_bodies_published":0,"gate_promotions":0,"phase1":"IN_PROGRESS"},
+  "non_authority_notice": "This explicit mapping establishes repository identity only. Rights disposition, publisher authentication, independent acquisition and source-body bytes remain separate fail-closed gates."
+}
