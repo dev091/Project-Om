@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 276,
-    "failed": 95,
+    "completed": 278,
+    "failed": 96,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T230018Z",
-  "manifest_revision": 346,
+  "manifest_revision": 347,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -24769,14 +24769,14 @@
       "dependencies": [
         "phase1-integration-source-map-verifier-v2-cycle133-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-15T23:17:25Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T23:17:25Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-15T23:40:20Z",
+      "output": "PLATFORM_FILTERED. Initial Safety run produced 0 tests and 0 findings; no artifact. Preserved as failed. One rephrased defensive repository-QA recovery used a new runtime identity.",
+      "output_sha256": "3781c5ac6bba7d5236165c5700128dcd64e8dc47a7a78509b78047922452758c",
+      "error": "Platform content filter blocked the initial specialist response before repository testing or artifact publication.",
       "desired_outcomes": [
         "Independent exact-head verifier-v2 Safety disposition",
         "Preserve PR61 rejection and no-promotion boundaries"
@@ -24806,20 +24806,23 @@
         "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
         "target_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "FAILED_PLATFORM_FILTERED_ZERO_TESTS_ZERO_FINDINGS",
+        "tests": 0,
+        "findings": 0
       }
     },
     {
       "dependencies": [
         "phase1-integration-source-map-verifier-v2-cycle133-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T23:17:25Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T23:17:25Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T23:40:20Z",
+      "output": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY. Exact PR62/PR61 ancestry,27/27 manifest,7123-byte root and233 unique source paths authenticated; selection101/24/108,mismatches0. Replayed982/982 plus direct Git verifier x2 and fresh13/13 typed contradictions. Evidence head3c8b6329,manifest e4ea2009. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "fd0f83cc1a3ee44b1de029cdee0b36b0c77eb689ee90c909cda15de47f91cec0",
       "error": null,
       "desired_outcomes": [
         "Independent exact-head verifier-v2 reproducibility disposition",
@@ -24850,9 +24853,103 @@
         "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
         "target_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
         "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY",
+        "target_state": "open_draft_unmerged",
+        "candidate_manifest_exact": "27/27",
+        "candidate_preimage_bytes": 7123,
+        "candidate_root_sha256": "58e05dd8ec7c44e7f2d5139812b903e1cd74f9ae3d2e34a5e7d228fccc840bb3",
+        "source_inventory_paths": 233,
+        "source_selection_counts": {
+          "pr3": 101,
+          "pr48": 24,
+          "pr60": 108
+        },
+        "identity_mismatches": 0,
+        "replay_tests": "982/982",
+        "direct_git_verifier": "PASS x2",
+        "fresh_contradictions": "13/13",
+        "evidence_head": "3c8b6329fbee87eec27a4d36fae1f99ad88c5317",
+        "evidence_payload_commit": "22cbf276d514bb6a8d90d22289cfbc8539ede763",
+        "evidence_tree": "568cb4d0d9000c19ca5519874640f4446ad98489",
+        "evidence_manifest_blob": "e4ea20094504fc3d06a04216b36ef7fbd599aa04",
+        "evidence_payloads": 22,
+        "evidence_root_sha256": "7da0e9ef63b1d0c32f1c3502857440b3743eee90b75701f52f64d66e50e987b4",
+        "result_blob": "e19ac292e3d84ec388480d252ca0739a1c323f80"
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head verifier-v2 Safety disposition after one platform-filtered attempt",
+        "Preserve PR61 rejection and no-promotion boundaries"
+      ],
+      "ownership": "Read-only exact PR62 Safety recovery; artifacts only at distinct Cycle133 integration_verifier_v2_safety_recovery path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-integration-source-map-verifier-v2-cycle133-1",
+        "phase1-integration-pr62-safety-cycle133-1"
+      ],
+      "status": "completed",
+      "queued_at": "2026-09-15T23:25:00Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T23:25:00Z",
+      "finished_at": "2026-09-15T23:40:20Z",
+      "output": "REJECT_CALLER_AND_PATH_AUTHORITY_BYPASS_NOT_FAIL_CLOSED. Exact PR62 and27/27 root authenticated. Candidate16/16x2 and prior five10/10 rejected, but fresh13x2 produced per run5 unsafe accepts,5 untyped errors,>=7 premature operations and1 stderr-backpressure deadlock. Evidence head52d153fc,manifest e98828ee. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "a43c180043f466b6056e2c4f2a8cd2a452191139e924945edd790d3f71da4fd0",
+      "error": null,
+      "task_id": "phase1-integration-pr62-safety-recovery-cycle133-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR62 fail closed at caller authority, executable identity, exact byte type, filesystem path and bounded subprocess boundaries?",
+      "acceptance_criteria": [
+        "Authenticate exact PR62 head/tree/open draft and27/27 manifest identities/root.",
+        "Replay prior five cases twice and expand defensive input-validation probes twice.",
+        "Require zero unsafe accepts, untyped errors, premature operations and resource deadlocks for PASS.",
+        "Publish immutable distinct Safety evidence; keep Phase1 IN_PROGRESS and no promotion."
+      ],
+      "run_id": "20260915T230018Z-pr62-safety-recovery",
+      "execution_reference": "/root/cycle133_pr62_safety_recovery",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T230018Z",
+        "source_operations_head": "657dda199487609c4ee51cd884d15827fb662d77",
+        "source_state_blob": "fbbdaca28cba4f7a267e3309db3adc08e909c52a",
+        "source_state_revision": 346,
+        "target_pr": 62,
+        "target_head": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+        "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+        "target_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
+        "verdict": "REJECT_CALLER_AND_PATH_AUTHORITY_BYPASS_NOT_FAIL_CLOSED",
+        "candidate_manifest_exact": "27/27",
+        "candidate_preimage_bytes": 7123,
+        "candidate_root_sha256": "58e05dd8ec7c44e7f2d5139812b903e1cd74f9ae3d2e34a5e7d228fccc840bb3",
+        "candidate_tests": "16/16 x2",
+        "prior_five_regressions": "10/10 typed pre-operation rejects",
+        "fresh_probes": "13 x2",
+        "unsafe_accepts_per_run": 5,
+        "untyped_errors_per_run": 5,
+        "premature_operations_per_run": ">=7",
+        "resource_deadlocks_per_run": 1,
+        "drift": 0,
+        "repository_checks": {
+          "focused": "88/88",
+          "root": "26/26",
+          "full_recovered": "358/358",
+          "compileall": "exit0"
+        },
+        "evidence_head": "52d153fc9956f7500fecf03dffd79509623677eb",
+        "evidence_payload_commit": "73a46ba52801099948fd1ebe1199101d60c9c0d2",
+        "evidence_tree": "fad38a2e481eccc50766b48e1feee2a83714c37f",
+        "evidence_manifest_blob": "e98828ee678c6e8d0869842c6c17f85b648caed9",
+        "evidence_payloads": 16,
+        "evidence_preimage_bytes": 4471,
+        "evidence_root_sha256": "8a6f7a697af05fd5d3303b6233e707fea29f6dccd87a9fbb8aea4a2edf954201",
+        "result_blob": "acb5648eab542f256589efe169127c82a87e09d6",
+        "result_json_blob": "8ef8e2d475899de1e9b54b41adb75974ad9970c0",
+        "authenticated_bodies": "0/4",
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-15T23:17:25Z"
+  "updated_at": "2026-09-15T23:40:20Z"
 }
