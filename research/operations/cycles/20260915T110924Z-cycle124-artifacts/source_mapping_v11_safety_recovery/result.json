@@ -1,0 +1,63 @@
+{
+  "schema": "project-om.cycle124.mapping-v11.safety-recovery-result.v1",
+  "task_id": "phase1-source-body-shared-key-mapping-v11-safety-recovery-1",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle124_pr53_safety_recovery",
+  "started_at": "2026-09-15T11:52:41Z",
+  "completed_at": "2026-09-15T11:59:51Z",
+  "target": {
+    "pull_request": 53,
+    "head": "278b843247d524af97f51f78a183d32fe0c81f9b",
+    "tree": "bbc87f2ee96e994276706670c898013a0c3a5544",
+    "manifest_blob": "533128606b2e724ab4d804cf84ff007e919e8564",
+    "accounting_blob": "f931d72cd72e7d80309c725ac32c47d6b188663d",
+    "accounting_sha256": "9327daed42d99e1ef6aebfff9711d15d0bc94ce6bd59f940079c5531dbcba99b"
+  },
+  "evidence_authentication": {
+    "identities_matched": 17,
+    "identities_total": 17,
+    "preimage_bytes": 4440,
+    "payload_root_sha256": "fbe987a4956d5f71b7c749d1babafaa57fcfbe196dd7ee548a133c57dfd511d0",
+    "manifest_root_exact": true
+  },
+  "replay": {
+    "candidate_remediation": "17/17 x2",
+    "repository_gate": "79/79 x2",
+    "repository_gate_normalized_sha256": "8780bb40e6a7b8c4d4607622df1d06e768cd2b127349c1ea8fb5cfa2f8e86273",
+    "repository_gate_byte_identical": true
+  },
+  "fresh_review": {
+    "cases": 339,
+    "matched": 339,
+    "runs": 2,
+    "receipt_sha256": "ef41c2063284b5838daf4060e54026c54e3c9c6929b6474004da5444d4e46271",
+    "receipts_byte_identical": true,
+    "unsafe_accepts_per_run": 0,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 0,
+    "fd_delta_per_run": 0,
+    "outcome_drift": 0,
+    "classification_drift": 0
+  },
+  "harness_history": {
+    "initial_safety_attempt": "FAILED_PLATFORM_FILTERED_0_TESTS_0_FINDINGS_PRESERVED_BY_LEAD",
+    "recovery_sparse_checkout_attempts": "FAILED_INCOMPLETE_DEPENDENCIES_OR_NONEXACT_TRAILING_BYTES_NOT_CANDIDATE_FINDINGS",
+    "final_exact_checkout": "PASS"
+  },
+  "findings": [],
+  "verdict": "PASS_BOUNDED_EXACT_HEAD_SAFETY_CONFORMANCE",
+  "scope_limits": [
+    "Mapping and acceptance-accounting software only",
+    "Private underscore helpers are implementation internals reached only after public exact-type validation",
+    "No publisher authentication, source-body acquisition, physical execution, gate promotion, or Phase 1 completion"
+  ],
+  "bounded_state": {
+    "accepted_mappings": 4,
+    "publisher_authenticated_first_acquisitions": 0,
+    "publisher_authenticated_second_acquisitions": 0,
+    "source_bodies_authenticated": 0,
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  }
+}

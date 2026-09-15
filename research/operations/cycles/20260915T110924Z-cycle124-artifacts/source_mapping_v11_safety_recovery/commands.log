@@ -1,0 +1,12 @@
+2026-09-15T11:52:41Z authenticate PR #53 head 278b843247d524af97f51f78a183d32fe0c81f9b and tree bbc87f2ee96e994276706670c898013a0c3a5544
+GitHub exact-file readback: manifest blob 533128606b2e724ab4d804cf84ff007e919e8564; 17/17 entry blob SHA and byte counts exact
+wc -c payload-preimage.txt
+sha256sum payload-preimage.txt
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 remediation_focus.py supplied-remediation-{1,2}.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 -m unittest discover -s tests -v (exact reconstructed frozen checkout, twice)
+sed -E 's/Ran ([0-9]+) tests in [0-9.]+s/Ran \1 tests in $ELAPSED/' gate-{1,2}.txt
+cmp gate-1.norm gate-2.norm
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 fresh_safety.py fresh-safety-receipt-{1,2}.json
+cmp fresh-safety-receipt-1.json fresh-safety-receipt-2.json
+python3 -m compileall -q .
+2026-09-15T11:59:51Z complete
