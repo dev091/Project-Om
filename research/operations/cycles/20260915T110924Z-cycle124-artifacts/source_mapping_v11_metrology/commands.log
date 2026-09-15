@@ -1,0 +1,16 @@
+2026-09-15T11:25Z authenticate PR #53 exact head 278b843247d524af97f51f78a183d32fe0c81f9b and manifest blob 533128606b2e724ab4d804cf84ff007e919e8564 via repository connector
+fetch each of 17 manifest-declared Git blobs by exact SHA; recompute bytes, SHA-256, and Git blob SHA-1
+python3 identity_audit.py
+PYTHONHASHSEED=1 LC_ALL=C.UTF-8 TZ=Pacific/Honolulu python3 remediation_focus.py /tmp/pr53-metrology-focus-1.json
+PYTHONHASHSEED=321 LC_ALL=C.UTF-8 TZ=Asia/Kolkata python3 remediation_focus.py /tmp/pr53-metrology-focus-2.json
+PYTHONHASHSEED=1 LC_ALL=C.UTF-8 TZ=Pacific/Honolulu python3 -m unittest tests.test_acceptance_accounting_v11 -v
+PYTHONHASHSEED=321 LC_ALL=C.UTF-8 TZ=Asia/Kolkata python3 -m unittest tests.test_acceptance_accounting_v11 -v
+reconstruct bounded exact checkout from repository-returned PR #53 blobs
+initial repository replay: 79 tests, 8 errors; diagnosed stale local base operations/water files; this reconstruction is not accepted
+fetch exact PR #53 blobs src/council/operations.py, src/simulation/water_reference.py and benchmarks/water_reference.json
+PYTHONHASHSEED=7 LC_ALL=C.UTF-8 TZ=Pacific/Honolulu python3 -m unittest discover -s tests -v
+PYTHONHASHSEED=99991 LC_ALL=C.UTF-8 TZ=Asia/Kolkata python3 -m unittest discover -s tests -v
+hydrate exact retained PR #52 runner and dependencies from PR #53; run twice with current PR #53 repository gate
+python3 fresh_probe.py /tmp/pr53-fresh-{1,2}.json under hash seeds 7/99991 and timezones Pacific/Honolulu/Asia/Kolkata
+independently compare declared path-sorted preimage with stored preimage and canonical-line-sorted alternative
+No retry was made on C124-MET-001 because the root-order mismatch is deterministic and substantive.
