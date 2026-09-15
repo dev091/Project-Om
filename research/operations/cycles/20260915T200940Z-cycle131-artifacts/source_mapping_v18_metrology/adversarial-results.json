@@ -1,0 +1,42 @@
+{
+  "cases": 43,
+  "classification_drift": 0,
+  "coverage": {
+    "accounting_determinism_repetitions": 16,
+    "ast_ambiguity": ["exact-tree-no-nested-or-module-tests", "synthetic-inheritance-loader-divergence", "synthetic-dynamic-parameterization-loader-divergence"],
+    "authority_identity": ["candidate-head", "candidate-tree", "execution-commit", "execution-tree", "command", "command-hash", "target-path", "target-tree", "log-path", "run-id", "log-bytes", "log-hash", "log-blob"],
+    "count_contradiction": ["declared-count", "passed-count", "exit-code", "duplicate-run", "count-contradiction"],
+    "inventory": ["blob-mutation", "duplicate-file", "file-omission", "duplicate-definition", "definition-omission", "file-order", "definition-order", "missing-lf", "extra-lf"],
+    "raw_types": ["inventory-bytearray", "inventory-memoryview", "receipt-bytearray", "log-bytearray"],
+    "root": ["whole-line-vs-path-order", "missing-lf", "extra-lf", "bytes-mutation", "git-blob-mutation", "path-mutation", "sha256-mutation"],
+    "root_permutation_repetitions": 32
+  },
+  "expected_error_observations": {
+    "CANDIDATE_HEAD_AUTHORITY_MISMATCH": 1,
+    "CANDIDATE_TREE_AUTHORITY_MISMATCH": 1,
+    "COMMAND_IDENTITY_MISMATCH": 1,
+    "COMMAND_MISMATCH": 1,
+    "COMMAND_TARGET_GIT_TREE_SHA1_AUTHORITY_MISMATCH": 1,
+    "COMMAND_TARGET_PATH_MISMATCH": 1,
+    "EXECUTION_SOURCE_COMMIT_AUTHORITY_MISMATCH": 1,
+    "EXECUTION_SOURCE_TREE_AUTHORITY_MISMATCH": 1,
+    "GATE_RECEIPT_BYTES_REQUIRED": 1,
+    "GATE_RECEIPT_COUNT_MISMATCH": 4,
+    "GATE_RUN_ID_DUPLICATE": 1,
+    "INVENTORY_AUTHORITY_MISMATCH": 1,
+    "INVENTORY_BYTES_REQUIRED": 2,
+    "INVENTORY_CANONICAL_FRAMING_MISMATCH": 2,
+    "INVENTORY_FILE_ORDER_MISMATCH": 2,
+    "INVENTORY_TEST_DUPLICATE": 1,
+    "INVENTORY_TEST_ORDER_MISMATCH": 1,
+    "INVENTORY_TREE_IDENTITY_MISMATCH": 2,
+    "LOG_BYTES_REQUIRED": 1,
+    "LOG_IDENTITY_MISMATCH": 3,
+    "LOG_PATH_MISMATCH": 1,
+    "RUN_ID_MISMATCH": 1
+  },
+  "matched": 43,
+  "mismatches": 0,
+  "schema": "project-om.cycle131.source-mapping-v18-metrology.adversarial.v1",
+  "untyped_errors": 0
+}
