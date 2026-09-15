@@ -1,0 +1,50 @@
+{
+  "schema_version": "3.0",
+  "algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v3",
+  "supersedes": [
+    "project-om.payload-root.compact-json-array-lf.sha256.v1",
+    "project-om.payload-root.compact-json-array-lf.sha256.v2"
+  ],
+  "transition": {
+    "append_only": true,
+    "historical_payload_set_changed": false,
+    "historical_preimage_bytes": 1277,
+    "historical_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+    "semantic_change": "Only acquisition and validation hardening; the canonical five-payload preimage and root are unchanged."
+  },
+  "bounds": {
+    "raw_document_bytes": 16384,
+    "json_depth": 64,
+    "json_tokens": 4096,
+    "container_width": 256,
+    "string_codepoints": 4096,
+    "integer_digits": 19,
+    "git_timeout_seconds": 10
+  },
+  "parser_contract": {
+    "raw_type": "exact built-in bytes",
+    "encoding": "strict UTF-8",
+    "duplicate_keys": "reject at every object depth",
+    "non_finite_numbers": "reject before semantic validation",
+    "invalid_unicode_scalars": "reject recursively",
+    "limit_failures": "PayloadRootError"
+  },
+  "path_contract": {
+    "type": "exact built-in str",
+    "form": "NFC repository-relative POSIX",
+    "reject": [
+      "absolute, drive-relative, backslash, empty, dot or parent segments",
+      "C0, C1, DEL and bidi-control characters",
+      "colon, Windows reserved aliases, trailing dot or space"
+    ]
+  },
+  "acquisition_contract": {
+    "source": "pinned commit:path Git blob through git cat-file",
+    "replacement_refs": "disabled",
+    "environment": "scrubbed",
+    "identities": ["commit", "path", "Git blob SHA-1", "SHA-256", "size"],
+    "mutable_filesystem_loader": "always typed reject",
+    "repository_directory_aliases": "reject"
+  },
+  "framing": "unchanged compact JSON array UTF-8 plus one LF"
+}
