@@ -1,0 +1,33 @@
+2026-09-15T16:41:42Z
+Repository reads:
+GET /repos/dev091/Project-Om/pulls/57
+GET /repos/dev091/Project-Om/pulls/56
+GET /repos/dev091/Project-Om/git/commits/32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac
+GET /repos/dev091/Project-Om/git/trees/45d87346493ef80c62ebe0fb33aafc67415e0748?recursive=1
+GET /repos/dev091/Project-Om/git/commits/f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd
+GET /repos/dev091/Project-Om/git/commits/053b2272bebd7bd97f1614bf913cf5e7677a5556
+GET /repos/dev091/Project-Om/git/blobs/fac32347b9485df0e75d448e81e30ab1923e6080
+GET /repos/dev091/Project-Om/branches/review/cycle127-pr56-mapping-v14-safety-recovery
+
+For each of environments A and B:
+python3 authenticate_target.py REPOSITORY_ROOT AUTHENTICATION_RECEIPT
+python3 -m unittest -q tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15
+python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py BOUNDARY_RECEIPT
+python3 research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py RETAINED_SAFETY_RECEIPT
+python3 -m unittest discover -s tests -q
+python3 -m compileall -q research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/evidence_root.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py tests/test_evidence_root_v15.py
+python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/run_acceptance.py
+python3 fresh_adversarial_matrix.py REPOSITORY_ROOT FRESH_RECEIPT
+
+Cycle127 v14 baseline, for A and B:
+python3 fresh_safety_recovery.py V14_BASELINE_RECEIPT
+The exact archived runner blob 269c151561d86d8ad08f30dc79602b683f8ae559 was copied to each transient repository root because that script resolves its target relative to its own parent.
+
+Receipt comparisons:
+cmp -s authentication-a.json authentication-b.json
+cmp -s v14-baseline-a.json v14-baseline-b.json
+cmp -s boundary-a.json boundary-b.json
+cmp -s retained-safety-a.json retained-safety-b.json
+cmp -s fresh-a.json fresh-b.json
+cmp -s retained-mapping-a.json retained-mapping-b.json
+
