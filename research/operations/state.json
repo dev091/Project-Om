@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 273,
+    "completed": 275,
     "failed": 95,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T220753Z",
-  "manifest_revision": 343,
+  "manifest_revision": 344,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -24546,13 +24546,13 @@
       "dependencies": [
         "phase1-integration-pr60-pr48-pr2-cycle132-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T22:30:13.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T22:30:13.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T22:45:47.000Z",
+      "output": "REJECT_SOURCE_MAP_VERIFIER_NOT_FAIL_CLOSED. Exact PR61,233/233 map,21/21 root and950/950 replay authenticated. Fresh5x2 per run:4 unsafe accepts+1 untyped TypeError,drift0. Omission,duplicate,forged provenance,absolute path and bool-as-int accepted. Evidence head9258298d,manifestde864fa2.",
+      "output_sha256": "81c20dac4bde7ce3d456183d300ca8c28eaf023fa1e429ea970385366fbd021b",
       "error": null,
       "task_id": "phase1-integration-pr61-safety-cycle132-1",
       "team_id": "safety_ethics_governance",
@@ -24581,7 +24581,34 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "REJECT_SOURCE_MAP_VERIFIER_NOT_FAIL_CLOSED",
+        "target_state": "open_draft_unmerged_unchanged",
+        "source_map_exact": "233/233",
+        "manifest_exact": "21/21",
+        "candidate_preimage_bytes": 5564,
+        "candidate_root_sha256": "5cf9e7abafc4b66cdee6ec92b5149b3f32e1c95cd7e8e5dfa57cf483dbc93bff",
+        "replay_tests": "950/950",
+        "fresh_matrix": "5 x2",
+        "unsafe_accepts_per_run": 4,
+        "untyped_errors_per_run": 1,
+        "drift": 0,
+        "findings": [
+          "omitted entry accepted with adjusted self-declared count",
+          "duplicate path accepted",
+          "forged selected_source/commit/tree/count accepted",
+          "absolute external path and bool-as-int metadata observed before validation"
+        ],
+        "evidence_payload_commit": "13d1e7ef43d9d61369c115c8aa460bc83cd16651",
+        "evidence_head": "9258298db5a86dd4b3f3f0c751a7c2e989afbb29",
+        "evidence_tree": "3e47ea15d11943369e58b8e8f85ceba20f577034",
+        "evidence_manifest_blob": "de864fa2902f716f2a66f640f3983de98a9045d8",
+        "evidence_payloads": 18,
+        "evidence_preimage_bytes": 4610,
+        "evidence_root_sha256": "025c3840a27230db498202151833446f77b3c2e9425d2b48eeff52566a95e157",
+        "result_blob": "7a2d115d2bc3821892c33d3d58ebb00618a2a793",
+        "result_json_blob": "d31ccd19a8ae18102724870afa2c19b8cc5180cf",
+        "required_remediation": "closed exact schema; immutable source-map authentication; exact-type and canonical repo-relative validation before pathlib/read/hash; unique complete fixed path set; fetch each path from declared exact commit/tree"
       }
     },
     {
@@ -24593,13 +24620,13 @@
       "dependencies": [
         "phase1-integration-pr60-pr48-pr2-cycle132-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T22:30:13.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T22:30:13.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T22:45:47.000Z",
+      "output": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY_WITH_PUBLICATION_CORRECTION. Exact PR61;233/233 map;21/21,5564-byte root exact;950/950 replay plus41/41x2 environments and fresh mutation checks pass. Reviewer payload ac8bfa84 had no manifest after two preserved CAS failures; lead union commit c6e1c52e made19 files branch-reachable. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "748ef619bd2e87df4ab916e445009732e8cc2a88ac4df8d66ed79fea4f6980c2",
       "error": null,
       "task_id": "phase1-integration-pr61-metrology-cycle132-1",
       "team_id": "metrology_verification",
@@ -24628,9 +24655,44 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY_WITH_PUBLICATION_CORRECTION",
+        "target_state": "open_draft_unmerged_unchanged",
+        "ordered_payload_parents": [
+          "d2800e79b6cea92058e587e860553d44f3442fcf",
+          "b633ec2611728e2042bee2bb81c049a473c533a2",
+          "60e92f7e88773319335c8875dd365c355a317f9b"
+        ],
+        "source_map_exact": "233/233",
+        "source_selection_counts": {
+          "pr3": 101,
+          "pr60": 108,
+          "pr48": 24
+        },
+        "source_map_mismatches": 0,
+        "final_tree_coverage": "255 blobs = 233 mapped + 21 root-covered + manifest",
+        "unbound_blobs": 0,
+        "manifest_exact": "21/21",
+        "candidate_preimage_bytes": 5564,
+        "candidate_root_sha256": "5cf9e7abafc4b66cdee6ec92b5149b3f32e1c95cd7e8e5dfa57cf483dbc93bff",
+        "replay_tests": "950/950",
+        "environment_matrix": "41/41 x2",
+        "mutation_path_type_checks": "PASS",
+        "reviewer_payload_commit": "ac8bfa84c7716ed77afe7545629e9227b7851655",
+        "reviewer_payload_tree": "90752b70bfb401bb6fe045ec49f37e6de9a97167",
+        "reviewer_payload_files": 19,
+        "reviewer_local_preimage_bytes": 5021,
+        "reviewer_local_root_sha256": "17fc6c3335b7d9c109a9370d71c1c2a353aa3f21c7a6f0d892ac709620c23789",
+        "reviewer_manifest_blob": null,
+        "result_blob": "184de8ab64be2f6c9065abe38a3c976e89cb22a0",
+        "result_json_blob": "0fad70e55aa5d9979dd62e7614e9e3ebf4d566f6",
+        "fresh_probe_blob": "4f9f4bf99f8073cd1f49f78a080ab067fc64e86a",
+        "publication_failures": "two non-force CAS races; reviewer retry limit observed",
+        "lead_union_commit": "c6e1c52e33514feac81d3483df5613885fef7b9a",
+        "lead_union_tree": "9f8b992cf91466bddb424773fa4d8b570eca8bd8",
+        "branch_reachable_after_lead_union": true
       }
     }
   ],
-  "updated_at": "2026-09-15T22:30:13.000Z"
+  "updated_at": "2026-09-15T22:45:47.000Z"
 }
