@@ -1,0 +1,44 @@
+{
+  "schema_version": "4.0",
+  "algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v4",
+  "supersedes": [
+    "project-om.payload-root.compact-json-array-lf.sha256.v1",
+    "project-om.payload-root.compact-json-array-lf.sha256.v2",
+    "project-om.payload-root.compact-json-array-lf.sha256.v3"
+  ],
+  "transition": {
+    "append_only": true,
+    "historical_payload_set_changed": false,
+    "historical_preimage_bytes": 1277,
+    "historical_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+    "semantic_change": "Only acquisition error typing and resource enforcement changed; canonical framing and the historical five-payload root are unchanged."
+  },
+  "bounds": {
+    "raw_document_bytes": 16384,
+    "git_stdout_bytes": 16384,
+    "git_stderr_bytes": 16384,
+    "git_read_chunk_bytes": 4096,
+    "json_depth": 64,
+    "json_tokens": 4096,
+    "container_width": 256,
+    "string_codepoints": 4096,
+    "integer_digits": 19,
+    "git_timeout_seconds": 10
+  },
+  "repository_path_contract": {
+    "type": "exact built-in str",
+    "embedded_nul": "PayloadRootError before pathlib, lstat, filesystem, or subprocess",
+    "alias_and_symlink_checks": "unchanged from v3"
+  },
+  "git_capture_contract": {
+    "implementation": "Popen plus selectors with concurrent incremental stdout/stderr reads",
+    "overflow_detection": "read at most remaining budget plus one sentinel byte",
+    "overflow_action": "typed rejection, isolated process-group kill, pipe close, bounded wait",
+    "stdout_materialized_max_bytes": 16384,
+    "stderr_materialized_max_bytes": 16384,
+    "timeout": "monotonic deadline",
+    "environment": "scrubbed",
+    "replacement_refs": "disabled"
+  },
+  "framing": "unchanged compact JSON array UTF-8 plus one LF"
+}

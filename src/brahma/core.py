@@ -31,6 +31,7 @@ class BrahmaEngine:
         self.code_revision = code_revision
 
     def plan(self, request: BrahmaResearchRequest) -> BrahmaResearchBlueprint:
+        request.__post_init__()
         graph = build_multiscale_graph(request)
         pathways = rank_pathways(self.enumerate_candidate_pathways(request))
         assumptions = self.initial_assumptions(request)

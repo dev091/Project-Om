@@ -19,9 +19,13 @@ def classify_blueprint(pathways: list[CandidatePathway]) -> EvidenceState:
     """
     if not pathways:
         return EvidenceState.SPECULATIVE
+    for pathway in pathways:
+        pathway.__post_init__()
     return max((p.evidence_state for p in pathways), key=lambda state: _ORDER[state])
 
 
 def rank_pathways(pathways: list[CandidatePathway]) -> list[CandidatePathway]:
     """Rank by evidence maturity, then by number of unresolved blockers."""
+    for pathway in pathways:
+        pathway.__post_init__()
     return sorted(pathways, key=lambda p: (_ORDER[p.evidence_state], len(p.blockers), p.name.lower()))

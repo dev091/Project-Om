@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CREATED = "2026-09-10T12:00:00+00:00"
 STARTED = "2026-09-10T12:01:00+00:00"
 FINISHED = "2026-09-10T12:02:00+00:00"
+CODE_REVISION = "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
 
 
 class OperationsTests(unittest.TestCase):
@@ -43,7 +44,7 @@ class OperationsTests(unittest.TestCase):
             run_id="test-run-1", backend="test-fixture", started_at=STARTED,
             finished_at=FINISHED, status="completed", output="A recorded test fixture result.",
             provenance={
-                "execution_reference": "test-fixture://run-1", "code_revision": "fixture-revision",
+                "execution_reference": "test-fixture://run-1", "code_revision": CODE_REVISION,
                 "sources": ["tests/test_operations.py"],
             },
         )
@@ -64,6 +65,8 @@ class OperationsTests(unittest.TestCase):
             self.assertEqual(task["question"], self.backlog[task["team_id"]]["question"])
             self.assertEqual(task["desired_outcomes"], self.backlog[task["team_id"]]["desired_outcomes"])
         self.assertEqual(json.loads(json.dumps(self.manifest)), self.manifest)
+        self.assertEqual(self.manifest["schema_version"], "1.1")
+        self.assertEqual(self.manifest["manifest_revision"], 0)
 
     def test_definitions_and_queue_are_not_running(self):
         summary = execution_summary(self.manifest)
@@ -88,11 +91,15 @@ class OperationsTests(unittest.TestCase):
                 build_initial_manifest(self.config, backlog, CREATED)
 
     def test_observed_start_and_completion_leave_inputs_unchanged(self):
-        running = self.start()
+        running = self.start(expected_revision=0)
         self.assertEqual(self.task["status"], "queued")
+        self.assertEqual(self.manifest["manifest_revision"], 0)
+        self.assertEqual(running["manifest_revision"], 1)
         self.assertEqual(execution_summary(running)["running_task_count"], 1)
-        completed = record_result(running, self.result())
+        completed = record_result(running, self.result(), expected_revision=1)
         self.assertEqual(running["tasks"][0]["status"], "running")
+        self.assertEqual(running["manifest_revision"], 1)
+        self.assertEqual(completed["manifest_revision"], 2)
         self.assertEqual(execution_summary(completed)["completed_task_count"], 1)
         self.assertEqual(execution_summary(completed)["running_task_count"], 0)
         self.assertEqual(len(completed["tasks"][0]["output_sha256"]), 64)
@@ -109,6 +116,36 @@ class OperationsTests(unittest.TestCase):
             record_result(completed, self.result())
         with self.assertRaisesRegex(ValueError, "duplicate task results"):
             record_results(running, [self.result(), self.result()])
+
+    def test_stale_snapshot_revision_conflicts(self):
+        running = self.start(expected_revision=0)
+        with self.assertRaisesRegex(ValueError, "revision conflict"):
+            self.start(running, expected_revision=0, run_id="stale-run")
+        completed = record_result(running, self.result(), expected_revision=1)
+        with self.assertRaisesRegex(ValueError, "revision conflict"):
+            record_result(completed, self.result(), expected_revision=1)
+        self.assertEqual(completed["manifest_revision"], 2)
+
+    def test_legacy_manifest_and_callers_migrate_on_update(self):
+        legacy = deepcopy(self.manifest)
+        legacy["schema_version"] = "1.0"
+        del legacy["manifest_revision"]
+        running = self.start(legacy)
+        self.assertNotIn("manifest_revision", legacy)
+        self.assertEqual(running["schema_version"], "1.1")
+        self.assertEqual(running["manifest_revision"], 1)
+        completed = record_result(running, self.result())
+        self.assertEqual(completed["manifest_revision"], 2)
+
+    def test_invalid_revision_contract_rejected(self):
+        running = self.start(expected_revision=0)
+        for expected in (-1, True, "1"):
+            with self.subTest(expected=expected), self.assertRaises(ValueError):
+                record_result(running, self.result(), expected_revision=expected)
+        invalid = deepcopy(running)
+        invalid["manifest_revision"] = -1
+        with self.assertRaisesRegex(ValueError, "manifest_revision"):
+            record_result(invalid, self.result())
 
     def test_unknown_and_mismatched_role_identity_rejected(self):
         for field, value in (("role", "unknown_role"), ("team_id", "unknown_team"),
@@ -140,6 +177,24 @@ class OperationsTests(unittest.TestCase):
             with self.subTest(missing=field), self.assertRaises(ValueError):
                 record_result(self.start(), result)
 
+    def test_placeholder_and_invalid_completed_provenance_rejected(self):
+        running = self.start()
+        for revision in (
+            "unknown", "placeholder", "a" * 39, "a" * 41, "A" * 40,
+            "g" * 40, "fixture-revision",
+        ):
+            result = self.result()
+            result["provenance"]["code_revision"] = revision
+            with self.subTest(code_revision=revision), self.assertRaises(ValueError):
+                record_result(running, result)
+        for source in ("placeholder", "UNKNOWN", "tbd: citation"):
+            result = self.result()
+            result["provenance"]["sources"] = [source]
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "placeholder"):
+                record_result(running, result)
+        with self.assertRaisesRegex(ValueError, "placeholder"):
+            self.start(execution_reference="placeholder")
+
     def test_failure_retains_error_and_partial_output(self):
         result = self.result(status="failed", error="External executor timed out.", output="Partial notes.")
         result["provenance"]["sources"] = []
@@ -159,6 +214,25 @@ class OperationsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             record_results(running, [self.result(), self.result(task_id="unknown")])
         self.assertEqual(running, before)
+
+    def test_successful_batch_is_atomic_single_revision(self):
+        first_running = self.start(expected_revision=0)
+        second_task = self.manifest["tasks"][1]
+        running = self.start(
+            first_running, second_task, expected_revision=1, run_id="test-run-2",
+            execution_reference="test-fixture://run-2",
+        )
+        second_result = self.result(
+            **{key: second_task[key] for key in ("task_id", "agent_id", "team_id", "role")},
+            run_id="test-run-2", execution_reference="test-fixture://run-2",
+        )
+        second_result["provenance"]["execution_reference"] = "test-fixture://run-2"
+        completed = record_results(
+            running, [self.result(), second_result], expected_revision=2,
+        )
+        self.assertEqual(running["manifest_revision"], 2)
+        self.assertEqual(completed["manifest_revision"], 3)
+        self.assertEqual(execution_summary(completed)["completed_task_count"], 2)
 
 
 if __name__ == "__main__":
