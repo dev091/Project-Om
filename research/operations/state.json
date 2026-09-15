@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 275,
+    "completed": 276,
     "failed": 95,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T230018Z",
-  "manifest_revision": 345,
+  "manifest_revision": 346,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -24703,13 +24703,13 @@
         "phase1-integration-pr61-safety-cycle132-1",
         "phase1-integration-pr61-metrology-cycle132-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T23:00:18Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T23:00:18Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T23:17:25Z",
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEW. Draft PR62 frozen head a93eaa18/tree b9d43d5f. Pre-fix five attacks reproduced x2: 4 unsafe accepts+1 untyped error/run. V2 verifier16,focused88,root26,startup3,full358 x2 =982 PASS; compile0x2. Content-only direct CLI correctly REJECT GIT_COMMAND_FAILED x2. Manifest cc011d0f,27 payloads,7123-byte preimage,root58e05dd8. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "aaf74b3c047fd5b894437e1f6af22e1575988145ded82b6e5d4b4d65dfc32794",
       "error": null,
       "task_id": "phase1-integration-source-map-verifier-v2-cycle133-1",
       "team_id": "scientific_computing",
@@ -24735,9 +24735,124 @@
         "target_tree": "2f94fe8b4108f5e7dcdf127402482eee818f886b",
         "cycle132_safety_result_blob": "7a2d115d2bc3821892c33d3d58ebb00618a2a793",
         "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEW",
+        "candidate_pr": 62,
+        "candidate_branch": "integration/phase1-pr61-verifier-v2-cycle133",
+        "candidate_head": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+        "candidate_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+        "payload_commit": "55569211c0b6ffb53f1f20be39e93b67204e56ba",
+        "payload_tree": "b7f4cb28f71f5e72e6c17466537cf9d33bcb193c",
+        "authority_blob": "035ef69525238c5899c561f7b5bce08e47a9a50a",
+        "verifier_blob": "3de9b2d42181ef31cfdd69083b6be60e28e61382",
+        "tests_blob": "09510f751d88e1f15147a17d98335a99fbfb0895",
+        "result_json_blob": "dd2595eade674b2dbeb338e848a864ae800bae8c",
+        "result_md_blob": "4d28f196f5627f6cf84ad36e2dbe345357814ecd",
+        "manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
+        "manifest_payloads": 27,
+        "manifest_preimage_bytes": 7123,
+        "manifest_root_sha256": "58e05dd8ec7c44e7f2d5139812b903e1cd74f9ae3d2e34a5e7d228fccc840bb3",
+        "tests": {
+          "verifier": "16/16 x2",
+          "focused": "88/88 x2",
+          "root_contract": "26/26 x2",
+          "startup": "3/3 x2",
+          "full_repository": "358/358 x2",
+          "compileall": "exit0 x2",
+          "successful_test_executions": 982
+        },
+        "retained_negative": "direct CLI REJECT GIT_COMMAND_FAILED x2 in content-only checkout missing exact source commits",
+        "pr_state": "open_draft_unmerged"
+      }
+    },
+    {
+      "dependencies": [
+        "phase1-integration-source-map-verifier-v2-cycle133-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T23:17:25Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T23:17:25Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "desired_outcomes": [
+        "Independent exact-head verifier-v2 Safety disposition",
+        "Preserve PR61 rejection and no-promotion boundaries"
+      ],
+      "ownership": "Read-only exact PR62 Safety review; artifacts only at distinct Cycle133 integration_verifier_v2_safety path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr62-safety-cycle133-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR62 actually fail closed against omissions, duplicates, forged provenance, unsafe paths/types and pre-validation operations while preserving exact integration behavior?",
+      "acceptance_criteria": [
+        "Authenticate exact PR62 head/tree/open draft, exact authority/source-map/result/manifest identities and exact PR61 parent.",
+        "Replay the original five Cycle132 attacks twice and expand adversarial exact-type/path/schema/authority/Git-callback probes; require zero unsafe accepts, untyped errors or prevalidation operations.",
+        "Run supplied affected and full suites on exact head, inspect logs and preserve failures; challenge false capability/gate claims.",
+        "Publish immutable distinct Safety evidence with exact verdict; no code/candidate/state writes."
+      ],
+      "run_id": "20260915T230018Z-pr62-safety",
+      "execution_reference": "/root/cycle133_pr62_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T230018Z",
+        "source_operations_head": "c80e74becac3766b2768ed1efe55e2ef628ae6ce",
+        "source_state_blob": "f792171a7045c78884a2db29512a3078e8b541d6",
+        "source_state_revision": 345,
+        "target_pr": 62,
+        "target_head": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+        "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+        "target_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
+    },
+    {
+      "dependencies": [
+        "phase1-integration-source-map-verifier-v2-cycle133-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T23:17:25Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T23:17:25Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "desired_outcomes": [
+        "Independent exact-head verifier-v2 reproducibility disposition",
+        "Mechanically verify repository authority, roots and counts"
+      ],
+      "ownership": "Read-only exact PR62 Metrology review; artifacts only at distinct Cycle133 integration_verifier_v2_metrology path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr62-metrology-cycle133-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR62's repository-backed authority, complete 233-path map, 27-payload evidence root and 982 test count be independently reproduced without trusting candidate summaries?",
+      "acceptance_criteria": [
+        "Authenticate exact PR62 head/tree/open draft, parent PR61, authority/source-map/result/manifest identities and exact source commit/tree bindings.",
+        "Independently recompute fixed 233-path completeness/uniqueness and source selection, 27-payload/7123-byte root and Git object identities.",
+        "Execute supplied affected/full commands twice on exact-head Git ancestry, reconcile982 tests and inspect retained content-only fail-closed results.",
+        "Freshly test ordering/framing/type/path/count/commit-tree contradictions and environment sensitivity; publish immutable distinct Metrology evidence."
+      ],
+      "run_id": "20260915T230018Z-pr62-metrology",
+      "execution_reference": "/root/cycle133_pr62_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T230018Z",
+        "source_operations_head": "c80e74becac3766b2768ed1efe55e2ef628ae6ce",
+        "source_state_blob": "f792171a7045c78884a2db29512a3078e8b541d6",
+        "source_state_revision": 345,
+        "target_pr": 62,
+        "target_head": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+        "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+        "target_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
+        "authenticated_bodies": "0/4",
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-15T23:00:18Z"
+  "updated_at": "2026-09-15T23:17:25Z"
 }
