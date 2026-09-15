@@ -6,8 +6,8 @@
   "queued": 13
  },
  "created_at": "2026-09-10T09:41:54.328042+00:00",
- "cycle_id": "20260915T130328Z",
- "manifest_revision": 321,
+ "cycle_id": "20260915T133531Z",
+ "manifest_revision": 322,
  "roster": [
   {
    "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22951,7 +22951,57 @@
    "status": "completed",
    "task_id": "phase1-source-body-shared-key-mapping-v12-metrology-1",
    "team_id": "metrology_verification"
+  },
+  {
+   "acceptance_criteria": [
+    "Read exact PR54 Safety rejection and Metrology PASS before editing",
+    "Base only on frozen PR54 head 39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9",
+    "Iterate raw entry keys and enforce type(key) is str before frozenset, equality, lookup or attacker-controlled hashing",
+    "Reproduce C125-SAF-001 and C125-SAF-002 and add regression tests for all four subclass keys plus hostile equal-hash keys",
+    "Replay v12 root controls, retained mapping/Safety suites and repository gate twice with zero unsafe accepts, false rejects, untyped errors, wrong hashes, FD or drift",
+    "Publish manifest-last evidence on a separate feature branch and draft PR only if bounded acceptance passes"
+   ],
+   "agent_id": "scientific_computing::computational_scientist",
+   "backend": "ChatGPT task-scoped collaboration agent",
+   "dependencies": [
+    "phase1-source-body-shared-key-mapping-v12-safety-1",
+    "phase1-source-body-shared-key-mapping-v12-metrology-1"
+   ],
+   "desired_outcomes": [
+    "Reviewable exact-key-type remediation candidate or preserved bounded failure",
+    "No institutional mapping, authenticated-body, raw-publication, merge or gate promotion"
+   ],
+   "error": null,
+   "execution_reference": "/root/cycle126_mapping_v13",
+   "finished_at": null,
+   "output": null,
+   "output_sha256": null,
+   "ownership": "Exclusive phase1/source-body-shared-key-mapping-v13-cycle126 branch and cycle126 source_mapping_v13 artifacts; lead owns operations state/note.",
+   "provenance": {
+    "acquisitions": "0/4",
+    "authenticated_bodies": "0/4",
+    "gate_promotions": 0,
+    "manifest_blob": "87eb94371522564fadea33584f09ce0fa57e4c36",
+    "metrology_evidence_head": "a696685227d4e2724e4bc52fb821d358ffbff5c9",
+    "payload_root": "22e8d1c18357d86eceab25ed87facf5fa81c633b7bf6925c29bd87b8e57d6706",
+    "raw_publications": 0,
+    "repository": "dev091/Project-Om",
+    "safety_evidence_head": "a38ae9b9cc02587bfa97863fb9f2a911b084731c",
+    "source_operations_head": "847a644ee679c5c975fc4a19e42809c886ff5fc4",
+    "source_state_blob": "63f560e60b9d4ed90d467dc21858204f3e6a7e52",
+    "source_state_revision": 321,
+    "target_head": "39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9",
+    "target_pr": 54,
+    "target_tree": "171392e8a997770fefb62835c6720b6868e09297"
+   },
+   "question": "Can mapping v13 reject non-exact entry key objects before hashing, equality or lookup while preserving PR54's independently reproducible root contract and retained mapping behavior?",
+   "queued_at": "2026-09-15T13:35:31.000Z",
+   "role": "computational_scientist",
+   "started_at": "2026-09-15T13:35:31.000Z",
+   "status": "running",
+   "task_id": "phase1-source-body-shared-key-mapping-v13-1",
+   "team_id": "scientific_computing"
   }
  ],
- "updated_at": "2026-09-15T13:34:25.000Z"
+ "updated_at": "2026-09-15T13:35:31.000Z"
 }
