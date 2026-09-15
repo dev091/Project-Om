@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T090428Z",
-  "manifest_revision": 308,
+  "cycle_id": "20260915T100347Z",
+  "manifest_revision": 309,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22016,7 +22016,99 @@
       "output": "BOUNDED_CANDIDATE_PASS_PENDING_INDEPENDENT_REVIEW. Mechanical aggregate derives2714 +19x2 +260x2 +(65-63)x2 =3276 with explicit self-check. Accounting16/16x2, retained Safety325/325x2, repository gate65/65x2; 3958 observed assertions. All unsafe,false,untyped,wrong-hash,FD,drift0. Initial elapsed-seconds receipt drift preserved; single canonicalized retry passed. Manifest-last draft PR51 published; PR50 remains rejected.",
       "error": null,
       "output_sha256": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6"
+    },
+    {
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "queued_at": "2026-09-15T10:04:59.723Z",
+      "started_at": "2026-09-15T10:04:59.723Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v9-1"
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "f3849eae2f81cdbdad7e7b7f76065ed9c556f1a1",
+        "source_state_blob": "ddf90120e2bb810da9b46046361e0794b220c596",
+        "source_state_revision": 308,
+        "target_pr": 51,
+        "target_head": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+        "target_tree": "00d67c431d41a8c8245d92be4725fe38127459f5",
+        "execution_commit": "816c02c82d2455ff0825c34930f11cff883a948e",
+        "payload_commit": "cb79c407a5345c1de2d6dc4af3d7cd47f3850430",
+        "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+        "payloads_exact": "76/76",
+        "preimage_bytes": 19940,
+        "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
+        "derived_aggregate": 3276,
+        "observed_assertions": 3958,
+        "gate_promotions": 0
+      },
+      "task_id": "phase1-source-body-shared-key-mapping-v9-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "execution_reference": "/root/cycle122_pr51_safety",
+      "status": "running",
+      "question": "Does frozen exact PR51 keep fail-closed behavior and correct mechanical accounting under fresh adversarial attacks?",
+      "ownership": "Read-only PR51; exclusive review/cycle122-pr51-mapping-v9-safety branch and cycle122 source_mapping_v9_safety artifacts; independent from Metrology.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/76 identities and root",
+        "Replay candidate and arithmetic self-check",
+        "Fresh adversarial behavior plus accounting-tamper cases twice",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift and reject component/total mismatch",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Safety verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
+    },
+    {
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "queued_at": "2026-09-15T10:04:59.723Z",
+      "started_at": "2026-09-15T10:04:59.723Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v9-1"
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "f3849eae2f81cdbdad7e7b7f76065ed9c556f1a1",
+        "source_state_blob": "ddf90120e2bb810da9b46046361e0794b220c596",
+        "source_state_revision": 308,
+        "target_pr": 51,
+        "target_head": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+        "target_tree": "00d67c431d41a8c8245d92be4725fe38127459f5",
+        "execution_commit": "816c02c82d2455ff0825c34930f11cff883a948e",
+        "payload_commit": "cb79c407a5345c1de2d6dc4af3d7cd47f3850430",
+        "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+        "payloads_exact": "76/76",
+        "preimage_bytes": 19940,
+        "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
+        "derived_aggregate": 3276,
+        "observed_assertions": 3958,
+        "gate_promotions": 0
+      },
+      "task_id": "phase1-source-body-shared-key-mapping-v9-metrology-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "execution_reference": "/root/cycle122_pr51_metrology",
+      "status": "running",
+      "question": "Are frozen exact PR51 roots, mechanically derived3276 count, receipts and typed failures independently reproducible?",
+      "ownership": "Read-only PR51; exclusive review/cycle122-pr51-mapping-v9-metrology branch and cycle122 source_mapping_v9_metrology artifacts; independent from Safety.",
+      "acceptance_criteria": [
+        "Clean-room authenticate objects and recompute eligible identities/preimage/root twice",
+        "Independently recompute named arithmetic components and exact3276",
+        "Replay across checkout/order/hashseed/locale/TZ/interpreter/path variants",
+        "Verify typed failures, receipts, limits and FD stability with zero unexplained drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head Metrology verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
     }
   ],
-  "updated_at": "2026-09-15T09:35:05.815Z"
+  "updated_at": "2026-09-15T10:04:59.723Z"
 }
