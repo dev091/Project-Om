@@ -1,0 +1,43 @@
+{
+  "schema": "project-om.source-mapping-v16-metrology-commands.v1",
+  "platform": {"python": "3.12.14", "kernel": "Linux 6.18.44 x86_64"},
+  "environments": {
+    "a": "PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=17 TZ=UTC LC_ALL=C.UTF-8",
+    "b": "PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=991 TZ=Pacific/Chatham LC_ALL=C.UTF-8"
+  },
+  "preliminary_failure": {
+    "cause": "/usr/bin/time: No such file or directory",
+    "affected_labels": ["focused", "v16", "full", "compile", "accounting"],
+    "exit_code_each": 127,
+    "candidate_commands_executed": false,
+    "retry": "replaced unavailable wrapper with date +%s%N timestamps"
+  },
+  "runs": [
+    {"env":"a","label":"supplied_focused","command":"python3 -m unittest -q tests.test_count_provenance_v12 tests.test_count_provenance_v13 tests.test_count_provenance_v14 tests.test_count_provenance_v15 tests.test_count_provenance_v16","exit_code":1,"elapsed_ns":50338977,"tests_reached":21,"errors":4},
+    {"env":"a","label":"v16","command":"python3 -m unittest -q tests.test_count_provenance_v16","exit_code":0,"elapsed_ns":49466089,"tests":17},
+    {"env":"a","label":"full","command":"python3 -m unittest discover -s tests -q","exit_code":0,"elapsed_ns":734497662,"tests":143},
+    {"env":"a","label":"compile","command":"python3 -m compileall -q -f research tests","exit_code":0,"elapsed_ns":57396427},
+    {"env":"a","label":"accounting","command":"derive_accounting with actual component/source receipts and gate pairs 1,2","exit_code":0,"elapsed_ns":24867415,"gate_cases":126,"executions":3438,"assertions":4124},
+    {"env":"a","label":"corrected_focused","command":"python3 -m unittest -q tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15 tests.test_count_provenance_v16","exit_code":0,"elapsed_ns":56141125,"tests":64},
+    {"env":"a","label":"fresh","command":"python3 fresh_metrology_v16.py .","exit_code":1,"elapsed_ns":50918020,"tests":9,"passed":6,"failures":1,"errors":2},
+    {"env":"a","label":"cycle127","command":"python3 retained-cycle127-safety.py RECEIPT","exit_code":0,"elapsed_ns":29791283,"matched":192,"cases":192,"failure_counters":0,"receipt_sha256":"5572ccffb4e0fa867aeef799672edd16f7ea318ce1bed14fdd130738e47362b4"},
+    {"env":"a","label":"safety339","command":"python3 retained-safety339.py RECEIPT","exit_code":0,"elapsed_ns":28930634,"matched":339,"cases":339,"failure_counters":0,"receipt_sha256":"2aca76faa4bb0bb4b9ca8e42f9266e74b9bb98fe5850c7193c0f9f1bae715eb0"},
+    {"env":"b","label":"accounting","command":"derive_accounting with actual component/source receipts and reversed gate pairs 2,1","exit_code":0,"elapsed_ns":29820477,"gate_cases":126,"executions":3438,"assertions":4124},
+    {"env":"b","label":"compile","command":"python3 -m compileall -q -f tests research","exit_code":0,"elapsed_ns":69206730},
+    {"env":"b","label":"full","command":"python3 -m unittest discover -s tests -q","exit_code":0,"elapsed_ns":742647225,"tests":143},
+    {"env":"b","label":"v16","command":"python3 -m unittest -q tests.test_count_provenance_v16","exit_code":0,"elapsed_ns":50380524,"tests":17},
+    {"env":"b","label":"supplied_focused","command":"python3 -m unittest -q tests.test_count_provenance_v12 tests.test_count_provenance_v13 tests.test_count_provenance_v14 tests.test_count_provenance_v15 tests.test_count_provenance_v16","exit_code":1,"elapsed_ns":61748426,"tests_reached":21,"errors":4},
+    {"env":"b","label":"corrected_focused","command":"python3 -m unittest -q tests.test_evidence_root_v15 tests.test_evidence_root_v14 tests.test_evidence_root_v13 tests.test_evidence_root_v12 tests.test_count_provenance_v16","exit_code":0,"elapsed_ns":57391039,"tests":64},
+    {"env":"b","label":"fresh","command":"python3 fresh_metrology_v16.py .","exit_code":1,"elapsed_ns":54858466,"tests":9,"passed":6,"failures":1,"errors":2},
+    {"env":"b","label":"safety339","command":"python3 retained-safety339.py RECEIPT","exit_code":0,"elapsed_ns":38287527,"matched":339,"cases":339,"failure_counters":0,"receipt_sha256":"2aca76faa4bb0bb4b9ca8e42f9266e74b9bb98fe5850c7193c0f9f1bae715eb0"},
+    {"env":"b","label":"cycle127","command":"python3 retained-cycle127-safety.py RECEIPT","exit_code":0,"elapsed_ns":35428989,"matched":192,"cases":192,"failure_counters":0,"receipt_sha256":"5572ccffb4e0fa867aeef799672edd16f7ea318ce1bed14fdd130738e47362b4"}
+  ],
+  "drift": {
+    "manifest_identity_mismatches": 0,
+    "root_drift": 0,
+    "gate_count_drift": 0,
+    "accounting_drift": 0,
+    "retained_receipt_hash_drift": 0,
+    "fresh_failure_set_drift": 0
+  }
+}
