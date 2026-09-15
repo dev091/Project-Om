@@ -1,0 +1,86 @@
+{
+  "schema": "project-om.cycle125.mapping-v12.safety-result.v1",
+  "task_id": "phase1-source-body-shared-key-mapping-v12-safety-1",
+  "runtime_id": "/root/cycle125_pr54_safety",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "verdict": "REJECT_BOUNDED_EXACT_KEY_TYPE_AND_TYPED_ERROR_FAILURE",
+  "completed_at": "2026-09-15T13:29:00Z",
+  "target": {
+    "pull_request": 54,
+    "head": "39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9",
+    "tree": "171392e8a997770fefb62835c6720b6868e09297",
+    "manifest_blob": "87eb94371522564fadea33584f09ce0fa57e4c36",
+    "execution_source": "ca06ed49e4746ab2181de843334bfba1bef30963"
+  },
+  "authentication": {
+    "schema": "project-om.cycle125.mapping-v12.target-authentication.v1",
+    "target_head": "39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9",
+    "target_tree": "171392e8a997770fefb62835c6720b6868e09297",
+    "manifest_blob": "87eb94371522564fadea33584f09ce0fa57e4c36",
+    "payload_entries": 17,
+    "unique_git_blobs": 14,
+    "exact_identities_matched": "17/17",
+    "payload_preimage_bytes": 4378,
+    "recomputed_root_sha256": "22e8d1c18357d86eceab25ed87facf5fa81c633b7bf6925c29bd87b8e57d6706",
+    "declared_root_sha256": "22e8d1c18357d86eceab25ed87facf5fa81c633b7bf6925c29bd87b8e57d6706",
+    "stored_preimage_equal": true,
+    "manifest_written_last": true
+  },
+  "replay": {
+    "schema": "project-om.cycle125.mapping-v12.replay-summary.v1",
+    "runtime_id": "/root/cycle125_pr54_safety",
+    "implementer_suite": {
+      "run_1": "10/10 PASS",
+      "run_2": "10/10 PASS",
+      "failures": 0,
+      "errors": 0
+    },
+    "retained_cycle124_safety": {
+      "run_1": "339/339 PASS",
+      "run_2": "339/339 PASS",
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "untyped_errors": 0,
+      "fd_delta": 0
+    },
+    "exact_target_authenticated": true
+  },
+  "fresh_matrix": {
+    "schema": "project-om.cycle125.mapping-v12.fresh-safety-summary.v1",
+    "runtime_id": "/root/cycle125_pr54_safety",
+    "environments": [
+      {
+        "python_hash_seed": 301,
+        "tz": "UTC"
+      },
+      {
+        "python_hash_seed": 302,
+        "tz": "America/New_York"
+      }
+    ],
+    "cases_per_environment": 148,
+    "matched_per_environment": 140,
+    "unsafe_accepts_per_environment": 4,
+    "false_rejects_per_environment": 0,
+    "untyped_errors_per_environment": 4,
+    "wrong_type_hash_calls_per_environment": 0,
+    "fd_delta_per_environment": 0,
+    "outcome_drift": 0,
+    "classification_drift": 0,
+    "normalized_receipt_sha256_run_1": "f491c3f1ea50a4674b16bf90bc27d334434cb4601f9099b6f6796d566ad83c2f",
+    "normalized_receipt_sha256_run_2": "f491c3f1ea50a4674b16bf90bc27d334434cb4601f9099b6f6796d566ad83c2f",
+    "initial_capture_note": "First two-environment batch executed; combined direct output was transport-truncated. One diagnosed capture retry emitted bounded summaries; results and hashes were identical."
+  },
+  "finding_ids": [
+    "C125-SAF-001",
+    "C125-SAF-002"
+  ],
+  "implications": {
+    "pr54_accepted": false,
+    "source_bodies_authenticated": "0/4",
+    "acquisitions": "0/4",
+    "raw_publication": 0,
+    "promotions": 0,
+    "phase1": "IN_PROGRESS"
+  }
+}

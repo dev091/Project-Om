@@ -1,0 +1,27 @@
+{
+  "schema": "project-om.cycle125.mapping-v12.safety-findings.v1",
+  "verdict": "REJECT_BOUNDED_EXACT_KEY_TYPE_AND_TYPED_ERROR_FAILURE",
+  "findings": [
+    {
+      "id": "C125-SAF-001",
+      "severity": "HIGH",
+      "classification": "unsafe_accept",
+      "title": "Semantically equal str-subclass entry keys cross the exact-key boundary",
+      "reproduction": "Replace each of bytes, git_blob_sha1, path, or sha256 with StrSubclass(same_text); canonical_preimage accepts and canonicalizes it.",
+      "observed": "4/4 accepted per environment",
+      "expected": "Typed rejection before set comparison or field lookup",
+      "falsification": "All four subclass-key probes reject with EvidenceRootError before serialization."
+    },
+    {
+      "id": "C125-SAF-002",
+      "severity": "MEDIUM",
+      "classification": "untyped_error",
+      "title": "Hostile equal-hash entry keys escape the typed error boundary",
+      "reproduction": "Replace each required key with an object hashing to the required string and raising from __eq__; frozenset key comparison raises RuntimeError.",
+      "observed": "4/4 RuntimeError per environment",
+      "expected": "EvidenceRootError without invoking attacker-defined equality",
+      "falsification": "All four hostile-key probes reject with EvidenceRootError and zero untyped errors."
+    }
+  ],
+  "scope_note": "Odd but valid NFC repository-relative Git paths were observed according to the declared contract and were not used as rejection findings."
+}

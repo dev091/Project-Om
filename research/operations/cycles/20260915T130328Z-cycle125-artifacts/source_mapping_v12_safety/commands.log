@@ -1,0 +1,14 @@
+# Runtime: /root/cycle125_pr54_safety
+# Frozen target: PR #54 39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9
+github.fetch_commit 39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9
+github.fetch_commit ca06ed49e4746ab2181de843334bfba1bef30963
+github.fetch_file Cycle124 Safety result at eb275c1131804e2704035008f26e3c15d76a0ea2
+github.fetch_file Cycle124 Metrology result at 4e67a767f1a3f89b25cdf0a24ca55c82654952bb
+github.fetch_blob each of 14 unique blobs covering 17 manifest entries
+python -m unittest -v tests.test_evidence_root_v12  # run twice; 10/10 each
+PYTHONHASHSEED=101 TZ=UTC python .../fresh-safety.py /dev/null
+PYTHONHASHSEED=202 TZ=America/New_York python .../fresh-safety.py /dev/null
+# retained Cycle124 Safety: 339/339 each
+PYTHONHASHSEED=301 TZ=UTC python fresh_safety_v12.py
+PYTHONHASHSEED=302 TZ=America/New_York python fresh_safety_v12.py
+# one diagnosed summary-capture retry after combined output truncation; receipt hashes identical
