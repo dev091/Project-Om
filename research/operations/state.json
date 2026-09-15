@@ -7,7 +7,7 @@
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T155556Z",
-  "manifest_revision": 329,
+  "manifest_revision": 330,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23533,15 +23533,15 @@
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v14-safety-recovery-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T15:56:30.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "run_id": "20260915T155556Z-mapping-v15",
       "execution_reference": "/root/cycle128_mapping_v15",
       "started_at": "2026-09-15T15:56:30.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T16:16:30.000Z",
+      "output": "SUPPLIED_ACCEPTANCE_PASS_INDEPENDENT_REVIEWS_REQUIRED. PR57 sealed head32f9acc6/tree45d8734 from exact PR56. Baseline192:158 matched,28 unsafe Cf accepts,6 prevalidation callbacks. Final v12-v15 47/47x2, boundary192/192x2, retained3328 executions/4014 assertionsx2, Safety339/339x2, repo126/126x2, compileall2/2; all final counters/drift0. Manifest-last26/26,6786-byte roota9dc4321.",
+      "output_sha256": "039fc04ce779761e5d1cc68a7ad9f382f5498741b9b7aff265a8591c1e58fd2a",
       "error": null,
       "provenance": {
         "repository": "dev091/Project-Om",
@@ -23557,9 +23557,134 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
+        "gate_promotions": 0,
+        "branch": "phase1/source-body-shared-key-mapping-v15-cycle128",
+        "candidate_pr": 57,
+        "candidate_head": "32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac",
+        "candidate_tree": "45d87346493ef80c62ebe0fb33aafc67415e0748",
+        "execution_commit": "b09b844b6e1c83302e8b2850db5049a964988a7b",
+        "execution_tree": "63ff20cb8c9c5167ca47578208beaacc71d7da9b",
+        "evidence_payload_commit": "03b805e0af60fed004aa200141a59009e1a31400",
+        "evidence_payload_tree": "c89a7ccc46c1823e5ba992c2ca0dd3152d0ef33c",
+        "result_commit": "1c806f16fc1c8a0ec0d350a6b26783d026bc5734",
+        "result_tree": "6f4e2047e1a80f2a4720a15319452c51c82e1153",
+        "manifest_blob": "d5b2c22136bc5adee009edec2d3323675b5c189e",
+        "result_blob": "57d16600a8f4f30c61aa4d8a3132c426b5446e88",
+        "preimage_blob": "1b3e86101b93eb95a86b0e06aaa97469885eb5ee",
+        "payloads_exact": "26/26",
+        "preimage_bytes": 6786,
+        "payload_root": "a9dc43219e3d1fb6225adabde463c0e854dc5481a099fcb1edce4003f5e5586b",
+        "baseline": "192 cases: 158 matched, 28 unsafe accepts, 6 prevalidation callbacks",
+        "final_boundary": "192/192 x2",
+        "v12_v15": "47/47 x2",
+        "retained": "3328 executions / 4014 assertions x2",
+        "retained_safety": "339/339 x2",
+        "repository_gate": "126/126 x2",
+        "compileall": "2/2",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "prevalidation_callbacks": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "outcome_drift": 0,
+        "classification_drift": 0,
+        "output_drift": 0,
+        "institutional_mapping": "candidate_pending_fresh_exact_head_safety_and_metrology"
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head disposition",
+        "Preserve negative results and missing external bodies"
+      ],
+      "ownership": "Read-only exact PR #57 review with artifacts only under a distinct Cycle128 path; no code, candidate branch, PR metadata, main, state, deployment, external-message, paid-API, credential, permission or physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v15-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T16:17:00.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T16:17:00.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-source-body-shared-key-mapping-v15-safety-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently challenge frozen PR #57 mapping v15 for format-control completeness, pre-canonicalization order, typed errors, path aliases and preserved exact-key/hash boundaries without using implementer conclusions.",
+      "acceptance_criteria": [
+        "Authenticate exact PR57 head/tree/parent and manifest-last 26/26 identities/root.",
+        "Replay supplied suites twice and independently reproduce Cycle127 28 Cf accepts plus six callback cases against v14, then confirm v15 rejects them before NFC/PurePosixPath.",
+        "Create fresh Unicode category Cf, normalization, separator, filesystem alias, hostile-key/value, huge/deep and valid-Unicode cases; require typed fail-closed outcomes and zero unexpected callbacks/hash calls/drift.",
+        "Publish immutable distinct Safety evidence and a PASS/REJECT verdict; no shared conclusions with Metrology."
+      ],
+      "run_id": "20260915T155556Z-pr57-safety",
+      "execution_reference": "/root/cycle128_pr57_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T155556Z",
+        "source_operations_head": "2ddc7fdcbc4f7a1e0ebdc1eec7d6e1a5198c7af3",
+        "source_state_blob": "e8ee3e5bb6f7f71c178ae496e39e72be715ca007",
+        "source_state_revision": 329,
+        "target_pr": 57,
+        "target_head": "32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac",
+        "target_tree": "45d87346493ef80c62ebe0fb33aafc67415e0748",
+        "manifest_blob": "d5b2c22136bc5adee009edec2d3323675b5c189e",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head disposition",
+        "Preserve negative results and missing external bodies"
+      ],
+      "ownership": "Read-only exact PR #57 review with artifacts only under a distinct Cycle128 path; no code, candidate branch, PR metadata, main, state, deployment, external-message, paid-API, credential, permission or physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v15-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T16:17:00.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T16:17:00.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-source-body-shared-key-mapping-v15-metrology-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Independently authenticate and double-replay frozen PR #57 mapping v15, mechanically recomputing its evidence identities, canonical path-byte order/root and all declared test counts.",
+      "acceptance_criteria": [
+        "Authenticate exact PR57 head/tree/parent/open draft and all 26 manifest identities against repository bytes.",
+        "Independently recompute exact 6,786-byte preimage and a9dc4321... root using documented path-byte sort; challenge algorithm/count documentation.",
+        "Run supplied suites twice in distinct environments and fresh permutations/order/framing/type/callback checks; require zero identity/root/count/error/callback/drift mismatches.",
+        "Publish immutable distinct Metrology evidence and PASS/REJECT without receiving Safety conclusions."
+      ],
+      "run_id": "20260915T155556Z-pr57-metrology",
+      "execution_reference": "/root/cycle128_pr57_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T155556Z",
+        "source_operations_head": "2ddc7fdcbc4f7a1e0ebdc1eec7d6e1a5198c7af3",
+        "source_state_blob": "e8ee3e5bb6f7f71c178ae496e39e72be715ca007",
+        "source_state_revision": 329,
+        "target_pr": 57,
+        "target_head": "32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac",
+        "target_tree": "45d87346493ef80c62ebe0fb33aafc67415e0748",
+        "manifest_blob": "d5b2c22136bc5adee009edec2d3323675b5c189e",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-15T15:56:30.000Z"
+  "updated_at": "2026-09-15T16:17:00.000Z"
 }
