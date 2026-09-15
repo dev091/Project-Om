@@ -6,8 +6,8 @@
   "queued": 13
  },
  "created_at": "2026-09-10T09:41:54.328042+00:00",
- "cycle_id": "20260915T103425Z",
- "manifest_revision": 314,
+ "cycle_id": "20260915T110924Z",
+ "manifest_revision": 315,
  "roster": [
   {
    "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22453,6 +22453,59 @@
    "status": "completed",
    "task_id": "phase1-source-body-shared-key-mapping-v10-metrology-1",
    "team_id": "metrology_verification"
+  },
+  {
+   "task_id": "phase1-source-body-shared-key-mapping-v11-1",
+   "team_id": "scientific_computing",
+   "role": "computational_scientist",
+   "agent_id": "scientific_computing::computational_scientist",
+   "backend": "ChatGPT task-scoped collaboration agent",
+   "status": "running",
+   "question": "Can mapping v11 eliminate mutable module-global accounting trust and enforce all signed/cross-field resource invariants while preserving exact repository-backed mapping behavior?",
+   "desired_outcomes": [
+    "Reviewable mapping-v11 candidate or preserved exact failure",
+    "No mapping/authenticated-body/raw-publication/gate promotion"
+   ],
+   "acceptance_criteria": [
+    "Read exact PR52 Safety rejection and Metrology pass before editing",
+    "Derive accounting authority and resource bounds from exact repository-loaded immutable bytes without mutable module-global authority",
+    "Reject module/function-global rebinding, alias/copy mutation and compensating total rebinding",
+    "Validate exact types, nonnegative bounded components, ordered gate delta, bounded factors/products and aggregate before arithmetic",
+    "Replay PR52 suites and all 12 Cycle123 unsafe accepts with focused regressions and repository gate twice",
+    "Zero unsafe accepts,false rejects,untyped errors,wrong-type hashes,FD or outcome/classification drift; manifest-last draft PR only on pass"
+   ],
+   "dependencies": [
+    "phase1-source-body-shared-key-mapping-v10-safety-1",
+    "phase1-source-body-shared-key-mapping-v10-metrology-1"
+   ],
+   "ownership": "Exclusive phase1/source-body-shared-key-mapping-v11-cycle124 branch and cycle124 source_mapping_v11 artifacts; lead owns operations state/note.",
+   "queued_at": "2026-09-15T11:09:24.000Z",
+   "started_at": "2026-09-15T11:09:24.000Z",
+   "finished_at": null,
+   "execution_reference": "/root/cycle124_mapping_v11",
+   "output": null,
+   "output_sha256": null,
+   "error": null,
+   "provenance": {
+    "repository": "dev091/Project-Om",
+    "source_operations_head": "c19392ddbe21226e727541be8cc4789e00e65caf",
+    "source_state_blob": "8a10437ab80dac8f4ca6cbca9d37fdeaa0df11ef",
+    "source_state_revision": 314,
+    "target_pr": 52,
+    "target_head": "99f10a1ec247d529675f9b839b5c60b1979736db",
+    "target_tree": "f3ba15c5d8a253d89d510e59171cc4fa4088c89c",
+    "safety_evidence_head": "71caf92c6ab211bfbcdcdb1b9bda11590eebafcd",
+    "metrology_evidence_head": "62a3b0e510ed8d02ec87fab58505fda8516069e5",
+    "findings": [
+     "C123-SAF-001",
+     "C123-SAF-002",
+     "C123-SAF-003"
+    ],
+    "acquisitions": "0/4",
+    "authenticated_bodies": "0/4",
+    "raw_publications": 0,
+    "gate_promotions": 0
+   }
   }
  ],
  "updated_at": "2026-09-15T10:31:47.661Z"
