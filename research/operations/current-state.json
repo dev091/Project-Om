@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260914T230400Z",
-  "manifest_revision": 285,
+  "cycle_id": "20260915T000503Z",
+  "manifest_revision": 286,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20077,7 +20077,98 @@
         "verdict": "REJECT_NUMERIC_JSON_TYPE_CONFUSION",
         "metrology": "BLOCKED"
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v3-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle113_mapping_v3",
+      "status": "running",
+      "queued_at": "2026-09-15T00:05:30Z",
+      "started_at": "2026-09-15T00:05:30Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v2-safety-1-recovery-1"
+      ],
+      "question": "Can mapping v3 close C112-SAF-001 by enforcing exact JSON numeric types without changing the mapping-only boundary?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v3-cycle113 branch and cycle113 source_mapping_v3 artifacts; lead owns ops lifecycle/state/note. No main/PR40/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Reject bool/float/numeric-string substitutions for all integer gate and retained-failure fields using typed failures",
+        "Replay frozen217x2 plus focused54, retained17 and repository57",
+        "Require unsafe accepts, false rejects, untyped errors, FD delta and outcome/classification drift all zero",
+        "Publish manifest-last bounded candidate only after complete pass",
+        "Keep institutional mapping/auth/body 0/4 and raw/promotions zero"
+      ],
+      "desired_outcomes": [
+        "Reviewable exact numeric-type remediation or preserved exact failure",
+        "Frozen exact head suitable for independent Safety"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "7878195a6ded57c044dcfe725821660d18562c3a",
+        "source_state_blob": "fd634d4a07e39e52178bb6e873bd206d47127205",
+        "source_state_revision": 285,
+        "target_pr": 40,
+        "target_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+        "rejection_evidence_head": "ff6f6fc1ddbf939240e2de52b78e382cd16ad388",
+        "finding": "C112-SAF-001",
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-repro-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle113_pr41_repro",
+      "status": "running",
+      "queued_at": "2026-09-15T00:05:35Z",
+      "started_at": "2026-09-15T00:05:35Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-1"
+      ],
+      "question": "Is exact PR41's payload-root algorithm independently unambiguous and reproducible from immutable evidence?",
+      "ownership": "Read-only exact PR41 target; exclusive review/cycle113-pr41-root-contract-repro branch and cycle113 pr41_root_contract_repro artifacts. Lead owns ops lifecycle/state/note. No target/main/other branch/authority/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR41 head/tree/manifest/payloads and PR38 original manifest",
+        "Independently reproduce 5/5 original payload entries, 1277-byte preimage and bf474cfb root",
+        "Verify 7/7 package payloads/root",
+        "Challenge path, schema, ordering, type, framing, domain-tag and self-inclusion ambiguity",
+        "Run compile, supplied6x2 and full147; publish manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent bounded root-contract reproducibility verdict",
+        "Precise documentation blocker if ambiguous"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "7878195a6ded57c044dcfe725821660d18562c3a",
+        "source_state_blob": "fd634d4a07e39e52178bb6e873bd206d47127205",
+        "source_state_revision": 285,
+        "target_pr": 41,
+        "target_head": "fa03b4d4492d91a3536e1efdfe7813b15781a8fb",
+        "base_pr": 38,
+        "base_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+        "original_manifest_blob": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+        "claimed_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "package_manifest_blob": "fc8f982ed0fe4ee4dcb3667dc6ba3fdebe0b8f09",
+        "package_root": "51639a507a10d147b7d55d9a8a95dc9474192026fc1215fd552ccacd18dff31b",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-14T23:35:00Z"
+  "updated_at": "2026-09-15T00:06:00Z"
 }
