@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T045542Z",
-  "manifest_revision": 300,
+  "cycle_id": "20260915T055505Z",
+  "manifest_revision": 301,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21347,7 +21347,92 @@
         "gate_promotions": 0,
         "preserved_failures": "initial environment and reconstructed-checkout failures"
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v7-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle119_mapping_v7",
+      "status": "running",
+      "queued_at": "2026-09-15T05:56:00Z",
+      "started_at": "2026-09-15T05:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v6-safety-1",
+        "phase1-source-body-shared-key-mapping-v6-metrology-1"
+      ],
+      "question": "Can mapping v7 close C118-SAF-001 with exact direct-helper type checks while retaining PR47 behavior?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v7-cycle119 branch and cycle119 source_mapping_v7 artifacts; lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Exact built-in bytes and bounded exact-int depth validation before any scan",
+        "Reproduce C118-SAF-001 direct helper cases",
+        "Replay supplied2180,Safety235x2,Metrology31x2,repository gate",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift",
+        "Manifest-last draft PR only on pass"
+      ],
+      "desired_outcomes": [
+        "Reviewable mapping-v7 candidate or preserved failure",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v4-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle119_pr48_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T05:56:00Z",
+      "started_at": "2026-09-15T05:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v4-1"
+      ],
+      "question": "Does frozen exact PR48 remain fail-closed across typed path,stream-limit,process cleanup and resource cases?",
+      "ownership": "Read-only PR48; exclusive review/cycle119-pr48-root-contract-v4-safety branch and cycle119 pr48_root_contract_v4_safety artifacts; independent from Repro/implementer.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/payloads and roots",
+        "Replay supplied517",
+        "Fresh concurrent stream,timeout,cleanup,path/type/resource checks twice",
+        "Zero unsafe,false,untyped,oversize,FD,drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent PR48 Safety verdict",
+        "No workbench/scientific/capability promotion"
+      ]
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v4-repro-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle119_pr48_repro",
+      "status": "running",
+      "queued_at": "2026-09-15T05:56:00Z",
+      "started_at": "2026-09-15T05:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v4-1"
+      ],
+      "question": "Are frozen exact PR48 roots, stream bounds and cleanup behavior independently reproducible?",
+      "ownership": "Read-only PR48; exclusive review/cycle119-pr48-root-contract-v4-repro branch and cycle119 pr48_root_contract_v4_repro artifacts; independent from Safety/implementer.",
+      "acceptance_criteria": [
+        "Clean-room authenticate and recompute roots/preimages",
+        "Replay twice across checkout/interpreter/hashseed/locale/TZ/order variants",
+        "Verify pre-materialization stream bounds,timeout/process cleanup,FD and receipt stability",
+        "Zero unexplained variance/untyped/oversize/FD/drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent PR48 Reproducibility verdict",
+        "No workbench/scientific/capability promotion"
+      ]
     }
   ],
-  "updated_at": "2026-09-15T05:15:48Z"
+  "updated_at": "2026-09-15T05:56:00Z"
 }
