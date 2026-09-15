@@ -1,0 +1,61 @@
+{
+  "authentication": {
+    "entries_matched": 26,
+    "entries_total": 26,
+    "manifest_blob": "edda906ffe56fe83fcb8473e61a78c67e720da2b",
+    "payload_preimage_bytes": 6703,
+    "payload_root_sha256": "80423a0868f4e394eb5d7348c18c1edec31eaa04ce18b70b491321921735796e",
+    "stored_preimage_exact": true
+  },
+  "failures_per_environment": {
+    "classification_drift": 0,
+    "false_rejects": 0,
+    "fd_delta": 0,
+    "outcome_drift": 0,
+    "output_drift": 0,
+    "prevalidation_callbacks": 6,
+    "unsafe_accepts": 28,
+    "untyped_errors": 0,
+    "wrong_type_hash_calls": 0
+  },
+  "findings": [
+    {
+      "id": "C127-SAF-REC-001",
+      "severity": "MEDIUM",
+      "summary": "Twenty-eight NFC-stable non-bidi Unicode format controls are accepted inside repository authority paths."
+    },
+    {
+      "id": "C127-SAF-REC-002",
+      "severity": "MEDIUM",
+      "summary": "Six invalid separator/relative forms reach PurePosixPath before typed rejection."
+    }
+  ],
+  "fresh": {
+    "cases_per_environment": 192,
+    "environments": 2,
+    "matched_per_environment": 158,
+    "receipt_byte_identical": true,
+    "receipt_sha256": "fd2a15256386dbc3806fc64d2cda42809de6ba7f7883f19fb1ca290d70ddfa8c"
+  },
+  "repository_gate": {
+    "cases_per_environment": 118,
+    "environments": 2
+  },
+  "retained_safety": {
+    "cases_per_environment": 339,
+    "environments": 2,
+    "receipt_byte_identical": true,
+    "receipt_sha256": "ef41c2063284b5838daf4060e54026c54e3c9c6929b6474004da5444d4e46271"
+  },
+  "runtime_id": "/root/cycle127_pr56_safety_recovery",
+  "schema": "project-om.cycle127.mapping-v14.safety-recovery-result.v1",
+  "supplied_v14": {
+    "cases_per_environment": 17,
+    "environments": 2
+  },
+  "target": {
+    "head": "f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd",
+    "tree": "d98cd424b925f3830664f17e48ed4db6600ec32a"
+  },
+  "verdict": "REJECT_BOUNDED_FORMAT_CONTROL_AND_PRECANONICAL_CALLBACK_FAILURE"
+}
