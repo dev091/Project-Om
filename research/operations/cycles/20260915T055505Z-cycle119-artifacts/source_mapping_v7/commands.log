@@ -1,0 +1,15 @@
+Source target: PR #47 a75e8809c87788fbcb05ad65433a87091552e98f tree feff7f487311e7faf930ea2c7b162293c4821110
+Safety rejection: 3648f08570dac0cb82043065433d17850d2f040623 C118-SAF-001
+Operations checkpoint: a7bb036041c5f7be489688e36833792afee5b15f state revision 301
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python -m compileall -q src tests cycle119-source-mapping-v7
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python -m unittest tests.test_source_body_shared_key_mapping
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python run_acceptance.py (two final passes)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python retained17_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python frozen217_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python frozen295_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python frozen252_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python frozen117_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python prehash_boundary_probe.py
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python frozen235_replay.py (x2)
+PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 python retained_metrology31_replay.py (x2)
+Initial repository failure and one diagnosed dependency recovery are preserved separately.
