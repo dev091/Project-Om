@@ -1,0 +1,40 @@
+Cycle133 PR62 independent metrology commands and dispositions
+
+TARGET: PR62 a93eaa18356d644bb10d19fad995036b10b9db8b / b9d43d5f32882a9db64ca5cfeee6e3b70d277496
+PARENT: rejected PR61 1afbbb64b13bfd4c1859b31a9cb4c07478b2029b / 2f94fe8b4108f5e7dcdf127402482eee818f886b
+
+Authenticated GitHub PR metadata: open=true, draft=true, merged=false, exact head; compare PR61...PR62 status=ahead, ahead_by=2, behind_by=0, merge base=PR61.
+Reconstructed exact declared Git trees from GitHub Git-data metadata and authenticated each written tree object by its SHA-1. Reconstructed exact unsigned commit objects from Git-data metadata for read-only local replay. No repository ref was modified.
+
+ENV A: PYTHONHASHSEED=0 LC_ALL=C TZ=UTC
+ENV B: PYTHONHASHSEED=7919 LC_ALL=C.UTF-8 TZ=Pacific/Auckland
+
+python -m unittest -v research.operations.cycles.20260915T230018Z-cycle133-artifacts.integration_verifier_v2.test_verify_source_map_v2
+RESULT: 16/16 PASS in each environment.
+
+python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+RESULT: 88/88 PASS in each environment after one ENV A setup recovery.
+
+python research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/test_root_contract_v4.py -v
+RESULT: 26/26 PASS in each environment.
+
+python -m unittest -v tests.test_council_startup
+RESULT: 3/3 PASS in each environment after one ENV A dependency-environment recovery.
+
+python -m unittest discover -s tests -p 'test_*.py' -v
+RESULT: 358/358 PASS in each environment.
+
+python research/operations/cycles/20260915T230018Z-cycle133-artifacts/integration_verifier_v2/verify_source_map_v2.py
+RESULT: PASS repository-backed source map entries=233 sources=3 in each environment.
+
+python research/operations/cycles/20260915T230018Z-cycle133-artifacts/integration_verifier_v2_metrology/fresh_metrology.py
+RESULT: PASS. Independent 27-payload root, 233-path Git-object inventory, 13 contradiction cases and content-only missing-object failure verified.
+
+The first ENV A focused run was retained: it failed 5 tests because the review checkout had no HEAD ref. Exact PR62 commit/tree objects were then authenticated and installed; the single retry passed 88/88. The first ENV A startup run was retained: the host base interpreter lacked FastAPI. The already-inspected bounded Cycle132 environment was selected; the single retry passed 3/3. These were review-harness setup failures, not candidate behavior, and are not counted as candidate successes.
+
+SUCCESSFUL TEST EXECUTIONS: (16 + 88 + 26 + 3 + 358) * 2 = 982
+DIRECT REAL-GIT VERIFIER PASSES: 2
+FRESH CONTRADICTION CASES: 13
+AUTHENTICATED EXTERNAL BODIES: 0/4
+PROMOTIONS: 0
+PHASE 1: IN_PROGRESS

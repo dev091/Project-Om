@@ -1,0 +1,66 @@
+{
+  "schema": "project-om.cycle133.integration-verifier-v2-metrology-result.v1",
+  "task_id": "phase1-integration-pr62-metrology-cycle133-1",
+  "run_id": "/root/cycle133_pr62_metrology",
+  "started_at_utc": "2026-09-15T23:18:59Z",
+  "completed_at_utc": "2026-09-15T23:32:12Z",
+  "target": {
+    "pr": 62,
+    "commit": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+    "tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+    "open": true,
+    "draft": true,
+    "merged": false,
+    "rejected_parent": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+    "ahead_by": 2,
+    "behind_by": 0
+  },
+  "authenticated_candidate_artifacts": {
+    "payloads": 27,
+    "mismatches": 0,
+    "preimage_bytes": 7123,
+    "root_sha256": "58e05dd8ec7c44e7f2d5139812b903e1cd74f9ae3d2e34a5e7d228fccc840bb3"
+  },
+  "source_inventory": {
+    "paths": 233,
+    "unique_paths": 233,
+    "selected_counts": {"pr3": 101, "pr48": 24, "pr60": 108},
+    "unsafe_paths": 0,
+    "identity_mismatches": 0,
+    "local_byte_mismatches": 0,
+    "pr3_complete_paths": 101,
+    "pr48_package_complete_paths": 24
+  },
+  "replay": {
+    "environments": 2,
+    "verifier_v2": {"per_environment": 16, "passed": 32, "failed": 0},
+    "focused": {"per_environment": 88, "passed": 176, "failed": 0},
+    "root_contract": {"per_environment": 26, "passed": 52, "failed": 0},
+    "startup": {"per_environment": 3, "passed": 6, "failed": 0},
+    "full_repository": {"per_environment": 358, "passed": 716, "failed": 0},
+    "successful_test_executions": 982,
+    "real_git_verifier_passes": 2,
+    "fresh_contradiction_cases": 13,
+    "unexpected_accepts": 0,
+    "untyped_errors": 0,
+    "environment_drift": 0
+  },
+  "content_only_missing_source_objects": {
+    "exit": 1,
+    "stdout": "REJECT GIT_COMMAND_FAILED",
+    "fail_closed": true
+  },
+  "preserved_review_setup_failures": [
+    {"stage": "env-a-focused", "reason": "review checkout initially had no HEAD ref", "retry": "single diagnosed retry passed 88/88"},
+    {"stage": "env-a-startup", "reason": "base interpreter lacked FastAPI", "retry": "single diagnosed bounded-environment retry passed 3/3"}
+  ],
+  "verdict": "PASS",
+  "corrections": [],
+  "boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "merged": false,
+    "scientific_institutional_or_physical_certification": false
+  }
+}
