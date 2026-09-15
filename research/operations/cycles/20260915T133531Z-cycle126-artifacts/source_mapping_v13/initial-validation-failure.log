@@ -1,0 +1,10 @@
+2026-09-15T13:44:xxZ SETUP_FAILURE
+Two environment-specific v13 validator invocations were started in one bounded
+batch before the locally materialized PR #54 base was checked for completeness.
+Both stopped at the same first missing root-covered zero-byte payload:
+research/operations/cycles/20260915T130328Z-cycle125-artifacts/source_mapping_v12/compileall.txt
+Exception: FileNotFoundError. No validation result was produced and no target
+behavior was exercised. Diagnosis: the local execution-source materialization
+predated PR #54's payload/final evidence commits. Recovery: replace the local
+Cycle 125 v12 evidence directory with the already authenticated exact PR #54
+materialization used by Cycle 125 Metrology, then run each environment once.

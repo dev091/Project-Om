@@ -1,0 +1,15 @@
+2026-09-15T13:35:31Z task start: phase1-source-body-shared-key-mapping-v13-1
+Base PR #54 head 39a7ac30dac1d4c0873a1290ed71d7f7de7c0ae9, tree 171392e8a997770fefb62835c6720b6868e09297.
+Read Cycle 125 Safety REJECT blob 878d80dc3675df231d1445e8cd6f83416eac7a0f and Metrology PASS blob eaa842eeb69508c3847626e22646f1dc7f56fb2c.
+Created branch phase1/source-body-shared-key-mapping-v13-cycle126 at exact PR #54 head.
+Added exact raw-key type iteration before frozenset construction, equality, lookup, or attacker-controlled hashing.
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 -m unittest tests.test_evidence_root_v12 -v
+PYTHONHASHSEED=17 LC_ALL=C.UTF-8 TZ=Pacific/Kiritimati python3 -m unittest tests.test_evidence_root_v12 -v
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 -m unittest tests.test_evidence_root_v13 -v
+PYTHONHASHSEED=17 LC_ALL=C.UTF-8 TZ=Pacific/Kiritimati python3 -m unittest tests.test_evidence_root_v13 -v
+Ran retained Cycle 123 mapping v10 acceptance runner twice, once per environment.
+Ran retained Cycle 124 Safety 339-case harness twice, once per environment.
+Ran repository unittest discovery twice, once per environment.
+Ran compileall over the v13 artifact and tests.
+Initial two-environment validator batch failed before target execution because the local PR #54 materialization lacked final payload files. Preserved the failure, diagnosed incomplete local materialization, replaced it with the exact authenticated PR #54 checkout, and ran one recovery per environment.
+Recovered validator: 17/17 PR #54 entries and 4,378-byte root exact; C125-SAF-001/002 8/8 typed rejects with zero hostile hash/equality calls.
