@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, validate_mapping
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V3 = ROOT / "research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3"
-MAPPING = (V3 / "shared-key-mapping.v3.json").read_bytes()
+V4 = ROOT / "research/operations/cycles/20260915T010331Z-cycle114-artifacts/source_mapping_v4"
+MAPPING = (V4 / "shared-key-mapping.v4.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -163,6 +163,41 @@ class SourceMappingTests(unittest.TestCase):
         self.rejected(nonfinite)
         with self.assertRaises(MappingAuthorityError):
             validate_mapping("not-bytes", water_reference_raw=WATER, envelope_raw=ENVELOPE, rights_raw=RIGHTS)  # type: ignore[arg-type]
+
+    def test_every_raw_argument_requires_exact_bytes_before_hashing(self):
+        import src.council.source_mapping as target
+
+        raw_arguments = {
+            "mapping_raw": MAPPING,
+            "water_reference_raw": WATER,
+            "envelope_raw": ENVELOPE,
+            "rights_raw": RIGHTS,
+        }
+        original = target.hashlib.sha256
+        observed = []
+
+        def spy(value=b""):
+            observed.append(type(value).__name__)
+            return original(value)
+
+        target.hashlib.sha256 = spy
+        try:
+            for parameter, raw in raw_arguments.items():
+                for wrong in (bytearray(raw), memoryview(raw), raw.decode("utf-8"), None, False, len(raw)):
+                    with self.subTest(parameter=parameter, wrong_type=type(wrong).__name__):
+                        observed.clear()
+                        kwargs = dict(raw_arguments)
+                        kwargs[parameter] = wrong
+                        with self.assertRaisesRegex(MappingAuthorityError, "^RAW_BYTES_REQUIRED"):
+                            target.validate_mapping(
+                                kwargs.pop("mapping_raw"),
+                                water_reference_raw=kwargs["water_reference_raw"],
+                                envelope_raw=kwargs["envelope_raw"],
+                                rights_raw=kwargs["rights_raw"],
+                            )
+                        self.assertEqual([], observed)
+        finally:
+            target.hashlib.sha256 = original
 
     def test_document_identity_and_non_authority_notice_are_exact(self):
         for field, replacement, code in [
