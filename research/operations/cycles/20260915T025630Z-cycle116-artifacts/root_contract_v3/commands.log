@@ -1,0 +1,18 @@
+2026-09-15T02:56:30Z START runtime=/root/cycle116_root_contract_v3 role=ai_for_science::computational_scientist task=phase1-workbench-evidence-root-contract-v3-1
+READ operations checkpoint 6a75e094ecbae228739cd0924441db1b5a452bde state blob 0659a32001877f69e5762cca1b3e111bd99ce8c4 revision 294
+READ rejected PR44 head/tree a3c336e2ec2e697d328631f193c582790eecfa49/eea3879fa649a80874ac92fe9fe2aacab816ed8a
+READ Cycle115 Safety evidence e4a44f009f2212fadab24aec603760d3895a023f and Repro evidence 52968a9f2b1f4bea428851b24175bdd3a8e2d3c2
+READ AGENTS.md, skills/research-council/SKILL.md, skills/workbench/SKILL.md; ownership exclusive to phase1/workbench-evidence-root-contract-v3-cycle116 and cycle artifact path
+IMPLEMENT bounded JSON pre-scan/decoder, exact built-in types, portable authority path policy, pinned Git-object acquisition, removed mutable-file acquisition, append-only v3 transition
+python -m unittest cycle116_root_v3/test_root_contract_v3.py -v -> 23/23 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest cycle116_root_v3/test_root_contract_v3.py -q -> 23/23 PASS; semantic drift 0
+python cycle116_root_v3/replay_cycle115_matrices_v3.py -> Safety 80/80 PASS; Repro 24/24 PASS; unsafe/false/untyped 0/0/0
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python cycle116_root_v3/replay_cycle115_matrices_v3.py -> Safety 80/80 PASS; Repro 24/24 PASS; unsafe/false/untyped/drift 0/0/0/0; receipt SHA-256 90e83f5f301975c20122ae2eb7e396d93ec318ab120f9b5c28975127ff0deb36
+python -m unittest cycle115_work/pr44v1/test_payload_root.py -q -> 6/6 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest cycle115_work/pr44v1/test_payload_root.py -q -> 6/6 PASS
+python -m unittest cycle115_work/pr44/test_payload_root_v2.py -q -> 20/20 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest cycle115_work/pr44/test_payload_root_v2.py -q -> 20/20 PASS
+python -m unittest discover -s cycle115_work/repo -> FAILED 17 errors because that copied snapshot lacked .git, examples, benchmark and fastapi; diagnosed as incomplete non-authoritative checkout, never used for candidate acceptance
+cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest discover -s cycle115_pr44_repro_work/tests -v -> 147/147 PASS on exact unchanged repository source/test checkout; retained benign StarletteDeprecationWarning
+python -m compileall -q cycle116_root_v3 -> PASS
+2026-09-15T03:08:52Z LOCAL RESULT PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW promotion=0 gate_change=0
