@@ -1,0 +1,48 @@
+{
+  "schema": "project-om.cycle130.mapping-v17.safety-result.v1",
+  "task_id": "phase1-source-body-shared-key-mapping-v17-safety-1",
+  "runtime_id": "/root/cycle130_pr59_safety",
+  "target_head": "c1fc80ef9f5a1882238cdf6245796ad5f81493a9",
+  "target_tree": "a012cb5deff6299c0f9db5bce3b1d931066f6ce5",
+  "manifest_blob": "64c2c4411caf4b12128e583cd711a4ac0be759b6",
+  "verdict": "REJECT",
+  "reason": "source_receipt_raw lacks an exact bytes preflight before len/hash operations",
+  "replays": {
+    "environments": 2,
+    "v17": "19/19 x2",
+    "focused": "83/83 x2",
+    "cycle127_boundary": "192/192 x2",
+    "retained_safety": "339/339 x2",
+    "full_repository": "162/162 x2",
+    "accounting": "126/run; 3438 executions; 4124 assertions x2",
+    "compileall": "exit 0 x2"
+  },
+  "fresh_matrix": {
+    "cases_per_environment": 470,
+    "matched_per_environment": 462,
+    "violations_per_environment": 8,
+    "unexpected_acceptance": 0,
+    "false_rejection": 0,
+    "untyped_errors": 5,
+    "unexpected_hash_rows": 5,
+    "unexpected_callback_rows": 1,
+    "classification_drift": 0,
+    "fd_delta": 0,
+    "unicode_cf_cases": 340,
+    "unicode_cf_failures": 0,
+    "transcript_failures": 0,
+    "pair_shape_failures": 0,
+    "identity_failures": 0,
+    "numeric_failures": 0
+  },
+  "falsification": {
+    "untyped_inputs": ["None", "int", "same-length str", "same-length list", "hostile __len__ object"],
+    "hash_before_rejection_inputs": ["same-length str", "same-length list", "bytearray", "memoryview", "bytes subclass"],
+    "callback_before_rejection_inputs": ["hostile __len__ object"],
+    "misclassified_typed_inputs": ["bytearray", "memoryview", "bytes subclass"],
+    "observed_misclassification": "LOG_BYTES_REQUIRED instead of SOURCE_RECEIPT_BYTES_REQUIRED"
+  },
+  "phase1_status": "IN_PROGRESS",
+  "authenticated_source_bodies": "0/4",
+  "promotions": 0
+}
