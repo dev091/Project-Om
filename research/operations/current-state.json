@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 223,
+    "completed": 224,
     "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T010331Z",
-  "manifest_revision": 291,
+  "manifest_revision": 292,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20404,10 +20404,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle114_mapping_v4_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T01:22:30Z",
       "started_at": "2026-09-15T01:22:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T01:51:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v4-1"
       ],
@@ -20424,9 +20424,9 @@
         "Independent exact-head mapping-v4 Safety verdict",
         "Precise blocker without institutional mapping/auth/body/raw/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT_EXACT_CANDIDATE_AUTHENTICATED_BUT_PUBLIC_GIT_BLOB_RAW_BOUNDARY_UNTYPED. Candidate23/23 payloads,4745-byte preimage and root6ebb0e72 exact. Supplied1370 executions pass. Fresh252x2 byte-identical: per run3 unsafe accepts,7 untyped errors,0 false rejects/FD/drift. C114-SAF-001 HIGH: public git_blob_sha1 accepts bytearray/memoryview/bytes subclass and ordinary wrong types escape raw TypeError. Metrology blocked.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "9589e29d",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "81c786bfbb8f0df37c4a4eec0d8b6c6277803653",
@@ -20443,9 +20443,40 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_payloads_exact": "23/23 plus manifest",
+        "candidate_preimage_bytes": 4745,
+        "recomputed_candidate_root": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
+        "supplied_executions": "1370/1370",
+        "focused": "93/93 x2",
+        "retained_safety": "17/17 x2",
+        "frozen_safety": "217/217 x2",
+        "cycle113_safety": "295/295 x2",
+        "prehash": "8/8",
+        "repository_gate": "59/59 x2 after supported dependency recovery",
+        "fresh": "252 x2",
+        "fresh_receipt_sha256": "5023b067",
+        "unsafe_accepts_per_run": 3,
+        "false_rejects_per_run": 0,
+        "untyped_errors_per_run": 7,
+        "fd_delta_per_run": 0,
+        "outcome_drift": 0,
+        "findings": [
+          {
+            "id": "C114-SAF-001",
+            "severity": "HIGH",
+            "summary": "public git_blob_sha1 raw boundary is not exact-bytes typed"
+          }
+        ],
+        "verdict": "REJECT_EXACT_CANDIDATE_AUTHENTICATED_BUT_PUBLIC_GIT_BLOB_RAW_BOUNDARY_UNTYPED",
+        "evidence_head": "178336db8915eca57b53f0407dcef2554e2a7864",
+        "evidence_tree": "22b34bf6e32e4fae351cabcb4ff194170b7a7d4d",
+        "evidence_manifest_blob": "213071af3e7a9b2aab49f2ad9bff7fdc765ec155",
+        "evidence_payloads_exact": "16/16 plus manifest",
+        "evidence_root": "9589e29d",
+        "metrology": "BLOCKED"
       }
     }
   ],
-  "updated_at": "2026-09-15T01:27:30Z"
+  "updated_at": "2026-09-15T01:52:00Z"
 }
