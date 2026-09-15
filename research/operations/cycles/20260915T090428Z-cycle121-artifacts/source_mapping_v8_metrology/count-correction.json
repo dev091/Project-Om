@@ -1,0 +1,29 @@
+{
+  "schema_version": "project-om.cycle121-pr50-count-correction.v1",
+  "finding_id": "C121-MET-001",
+  "severity": "MEDIUM",
+  "verdict_effect": "REJECT",
+  "evidence": {
+    "historical_pr49_corrected_total": 2714,
+    "new_unicode_scalar_focus": "19/19 x2",
+    "new_frozen_cycle120_safety": "260/260 x2",
+    "historical_repository_gate": "63/63 x2",
+    "current_repository_gate": "65/65 x2",
+    "new_repository_gate_delta": 4,
+    "arithmetic_total": 3276,
+    "declared_total": 3272,
+    "delta": 4
+  },
+  "affected_root_covered_files": [
+    "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/run_acceptance.py",
+    "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/test-results.json"
+  ],
+  "affected_non_root_covered_files": [
+    "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/result.json",
+    "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/result.md"
+  ],
+  "cause": "The aggregate starts from the corrected PR49 total but omits the two newly added repository test methods in each of two gate runs.",
+  "code_behavior_affected": false,
+  "payload_root_affected": false,
+  "required_action": "Publish a separately versioned candidate whose derived aggregate is 3276 and add an arithmetic self-check; do not rewrite PR50 evidence."
+}
