@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 244,
-    "failed": 90,
+    "failed": 91,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T100347Z",
-  "manifest_revision": 309,
+  "manifest_revision": 310,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22021,7 +22021,7 @@
       "backend": "ChatGPT task-scoped collaboration agent",
       "queued_at": "2026-09-15T10:04:59.723Z",
       "started_at": "2026-09-15T10:04:59.723Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T10:14:51.411Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v9-1"
       ],
@@ -22041,14 +22041,17 @@
         "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
         "derived_aggregate": 3276,
         "observed_assertions": 3958,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "tests": 0,
+        "findings": 0,
+        "recovery_execution_reference": "/root/cycle122_pr51_safety_recovery"
       },
       "task_id": "phase1-source-body-shared-key-mapping-v9-safety-1",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
       "execution_reference": "/root/cycle122_pr51_safety",
-      "status": "running",
+      "status": "failed",
       "question": "Does frozen exact PR51 keep fail-closed behavior and correct mechanical accounting under fresh adversarial attacks?",
       "ownership": "Read-only PR51; exclusive review/cycle122-pr51-mapping-v9-safety branch and cycle122 source_mapping_v9_safety artifacts; independent from Metrology.",
       "acceptance_criteria": [
@@ -22061,7 +22064,10 @@
       "desired_outcomes": [
         "Independent exact-head Safety verdict",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "FAILED_PLATFORM_FILTERED_NO_EXECUTION. No repository/tool execution, tests, artifacts or findings occurred.",
+      "error": "Platform policy filter before execution; 0 tests, 0 findings.",
+      "output_sha256": null
     },
     {
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -22108,7 +22114,53 @@
         "Independent exact-head Metrology verdict",
         "No mapping/auth/body/raw/gate promotion"
       ]
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v9-safety-recovery-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle122_pr51_safety_recovery",
+      "status": "running",
+      "queued_at": "2026-09-15T10:14:51.411Z",
+      "started_at": "2026-09-15T10:14:51.411Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v9-1",
+        "phase1-source-body-shared-key-mapping-v9-safety-1"
+      ],
+      "question": "Does frozen exact PR51 satisfy bounded repository conformance and accounting integrity under benign malformed-input controls?",
+      "ownership": "Read-only PR51; exclusive review/cycle122-pr51-mapping-v9-safety-recovery branch and cycle122 source_mapping_v9_safety_recovery artifacts; independent from Metrology.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/76 identities and root",
+        "Replay candidate and exact3276 arithmetic self-check",
+        "Run fresh bounded malformed-input/accounting controls twice",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift and reject count mismatch",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Recovered independent exact-head Safety conformance verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "e7cd91944a79cd78a1d8fff991de7672e9052cea",
+        "source_state_blob": "09e8d5738b7a777a6fac9ccd7262bb1b65804805",
+        "source_state_revision": 309,
+        "target_pr": 51,
+        "target_head": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+        "target_tree": "00d67c431d41a8c8245d92be4725fe38127459f5",
+        "execution_commit": "816c02c82d2455ff0825c34930f11cff883a948e",
+        "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+        "payloads_exact": "76/76",
+        "preimage_bytes": 19940,
+        "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
+        "derived_aggregate": 3276,
+        "initial_failed_task": "phase1-source-body-shared-key-mapping-v9-safety-1",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T10:04:59.723Z"
+  "updated_at": "2026-09-15T10:14:51.411Z"
 }
