@@ -1,13 +1,13 @@
 {
  "council": "Om Research Council",
  "counts": {
-  "completed": 260,
+  "completed": 261,
   "failed": 93,
   "queued": 13
  },
  "created_at": "2026-09-10T09:41:54.328042+00:00",
  "cycle_id": "20260915T141011Z",
- "manifest_revision": 327,
+ "manifest_revision": 328,
  "roster": [
   {
    "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23437,35 +23437,81 @@
    ],
    "error": null,
    "execution_reference": "/root/cycle127_pr56_safety_recovery",
-   "finished_at": null,
-   "output": null,
-   "output_sha256": null,
+   "finished_at": "2026-09-15T14:54:30.000Z",
+   "output": "REJECT_BOUNDED_FORMAT_CONTROL_AND_PRECANONICAL_CALLBACK_FAILURE. Exact PR56 26/26 identities and6703-byte root authenticated. v14 17/17x2, retained Safety339/339x2, repo118/118x2. Fresh192x2: per run158 matched,28 unsafe accepts,6 prevalidation PurePosixPath callbacks; false/untyped/wrong-hash/FD/outcome/class/output drift0; receipts byte-identical. C127-SAF-REC-001 MEDIUM: 28 NFC-stable Cf controls accepted. C127-SAF-REC-002 MEDIUM: six invalid raw forms reach PurePosixPath before typed rejection. Prior findings remain fixed; v15 required.",
+   "output_sha256": "3bbcf027bbc1ea500a1876fa21d6e2e2d3f2dadc5ba8aead02b6567bfca30690",
    "ownership": "Read-only PR56; exclusive review/cycle127-pr56-mapping-v14-safety-recovery branch and cycle127 source_mapping_v14_safety_recovery artifacts; independent from Metrology conclusions.",
    "provenance": {
     "acquisitions": "0/4",
     "authenticated_bodies": "0/4",
+    "classification_drift": 0,
+    "evidence_head": "f58f8efffd6aebefe26da3cd58d95965af04c8d3",
+    "evidence_manifest_blob": "972ca33d1312e3b268d701c0268e1ae3b517f367",
+    "evidence_payload_commit": "6cddd336490ae875af21d98d149492abf5eb5b00",
+    "evidence_payload_tree": "acccaf9df199059714d8d59654cab523d2728cf6",
+    "evidence_payloads": "17/17",
+    "evidence_preimage_bytes": 4741,
+    "evidence_root": "3bbcf027bbc1ea500a1876fa21d6e2e2d3f2dadc5ba8aead02b6567bfca30690",
+    "evidence_tree": "27830940a75b4c2876768c1650b4757be4d8da34",
+    "execution_commit": "7bb4ad774de52cc14cee3534cc87e888b3f6cefb",
+    "execution_tree": "efaaef3db7c54847bd74b9310f02454eef31b391",
+    "false_rejects": 0,
+    "fd_delta": 0,
+    "findings": [
+     {
+      "id": "C127-SAF-REC-001",
+      "severity": "MEDIUM",
+      "summary": "28 NFC-stable Unicode category Cf format controls outside explicit bidi set accepted"
+     },
+     {
+      "id": "C127-SAF-REC-002",
+      "severity": "MEDIUM",
+      "summary": "six invalid absolute/backslash/repeated-separator/trailing-slash forms reach PurePosixPath before typed rejection"
+     }
+    ],
+    "fresh": "192 x2",
     "gate_promotions": 0,
     "initial_failed_task": "phase1-source-body-shared-key-mapping-v14-safety-1",
+    "initial_filtered_attempt": "phase1-source-body-shared-key-mapping-v14-safety-1; tests0/findings0",
+    "institutional_mapping": "rejected_pending_mapping_v15",
     "manifest_blob": "edda906ffe56fe83fcb8473e61a78c67e720da2b",
+    "matched": "158/run",
+    "outcome_drift": 0,
+    "output_drift": 0,
     "payload_root": "80423a0868f4e394eb5d7348c18c1edec31eaa04ce18b70b491321921735796e",
+    "prevalidation_callbacks": "6/run",
     "raw_publications": 0,
+    "receipt_sha256": "fd2a1525",
+    "remediation": "Reject all Unicode category Cf controls unless justified by a documented allowlist, and execute raw path-form checks before NFC/PurePosixPath.",
     "repository": "dev091/Project-Om",
+    "repository_gate": "118/118 x2",
+    "result_blob": "27f1c5210d39c5030ec1dc51f21f5054bd2fc34d",
+    "retained_safety": "339/339 x2",
+    "retries": 0,
     "retry_number": 1,
     "source_operations_head": "0a9dde1b224b7e054d6530e572b3a302545539f6",
     "source_state_blob": "6434181d7c4eb3bbf4308567437ec95f7f6fd51c",
     "source_state_revision": 326,
     "target_head": "f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd",
+    "target_payloads_exact": "26/26",
     "target_pr": 56,
-    "target_tree": "d98cd424b925f3830664f17e48ed4db6600ec32a"
+    "target_preimage_bytes": 6703,
+    "target_root_recomputed": "80423a0868f4e394eb5d7348c18c1edec31eaa04ce18b70b491321921735796e",
+    "target_tree": "d98cd424b925f3830664f17e48ed4db6600ec32a",
+    "unexpected_accepts": "28/run",
+    "untyped_errors": 0,
+    "v14": "17/17 x2",
+    "verdict": "REJECT_BOUNDED_FORMAT_CONTROL_AND_PRECANONICAL_CALLBACK_FAILURE",
+    "wrong_type_hashes": 0
    },
    "question": "Does frozen PR56 consistently classify a broad benign matrix of portable repository-path boundary inputs before canonicalization while preserving valid examples and prior exact-key behavior?",
    "queued_at": "2026-09-15T14:44:00.000Z",
    "role": "skeptic_red_team",
    "started_at": "2026-09-15T14:44:00.000Z",
-   "status": "running",
+   "status": "completed",
    "task_id": "phase1-source-body-shared-key-mapping-v14-safety-recovery-1",
    "team_id": "safety_ethics_governance"
   }
  ],
- "updated_at": "2026-09-15T14:44:00.000Z"
+ "updated_at": "2026-09-15T14:57:00.000Z"
 }
