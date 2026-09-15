@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 238,
+    "completed": 240,
     "failed": 90,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T071335Z",
-  "manifest_revision": 303,
+  "manifest_revision": 304,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21592,10 +21592,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle120_pr49_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T07:14:00Z",
       "started_at": "2026-09-15T07:14:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T07:45:20Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v7-1"
       ],
@@ -21611,7 +21611,46 @@
       "desired_outcomes": [
         "Independent PR49 Safety verdict",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "REJECT_BOUNDED_EXACT_HEAD_CONFORMANCE. PR49 exact51/51 and10788-byte root5fdeb224; supplied replay2712/2712 per candidate docs. Fresh260x2 each257 pass with3 deterministic unsafe accepts; all other error/drift counters0. C120-SAF-001 MEDIUM: strict_json accepts escaped lone-high,lone-low and reversed surrogate pair; valid U+1F600 accepted.",
+      "error": null,
+      "output_sha256": "24d87fd3",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "31b0a4a4bc1ce7cd126da3055ecf350067df20e9",
+        "source_state_blob": "1562f91796a211149163ff19639991084fe5d54e",
+        "source_state_revision": 303,
+        "target_pr": 49,
+        "target_head": "85e3e8a394c23c7c1af77609e3a9d97614394731",
+        "target_tree": "a56e7f61fb740b211b464d5fcb431e3d65183ce9",
+        "payload_commit": "3b0246eabad5579c5c7953a545bbbe80d10264ec",
+        "payload_tree": "ba533396517350e82edcccfaaa12030493ebb16b",
+        "manifest_blob": "f5bbf647f8d88046fa183d273dcb768dba82eb00",
+        "payloads_exact": "51/51",
+        "preimage_bytes": 10788,
+        "payload_root": "5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6",
+        "candidate_documented_replay": "2712/2712",
+        "fresh": "260 x2",
+        "fresh_pass_per_run": 257,
+        "unsafe_accepts_per_run": 3,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "findings": [
+          {
+            "id": "C120-SAF-001",
+            "severity": "MEDIUM",
+            "summary": "decoded surrogate code units accepted"
+          }
+        ],
+        "evidence_head": "2cfbfcf885777014fc302d38ef2aebd0bb916926",
+        "evidence_manifest_blob": "ee94bcbf",
+        "evidence_payloads": "21/21",
+        "evidence_root": "24d87fd3",
+        "gate_promotions": 0
+      }
     },
     {
       "task_id": "phase1-source-body-shared-key-mapping-v7-metrology-1",
@@ -21620,10 +21659,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle120_pr49_metrology",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T07:14:00Z",
       "started_at": "2026-09-15T07:14:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T07:45:20Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v7-1"
       ],
@@ -21639,8 +21678,79 @@
       "desired_outcomes": [
         "Independent PR49 Metrology verdict",
         "No mapping/auth/body/raw/gate promotion"
+      ],
+      "output": "PASS_BOUNDED_CANONICAL_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION. PR49 exact51/51;10788-byte root5fdeb224 twice. Correct actual replay2714/2714; fresh26x4 plus800 repeat validations; counters0. C120-MET-001 LOW: repository gate is63x2, not62x2; core/combined totals2182/2714, not2180/2712.",
+      "error": null,
+      "output_sha256": "bfb53b99",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "31b0a4a4bc1ce7cd126da3055ecf350067df20e9",
+        "source_state_blob": "1562f91796a211149163ff19639991084fe5d54e",
+        "source_state_revision": 303,
+        "target_pr": 49,
+        "target_head": "85e3e8a394c23c7c1af77609e3a9d97614394731",
+        "target_tree": "a56e7f61fb740b211b464d5fcb431e3d65183ce9",
+        "payloads_exact": "51/51",
+        "preimage_bytes": 10788,
+        "payload_root": "5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6",
+        "correct_repository_gate": "63/63 x2",
+        "correct_core_total": 2182,
+        "correct_combined_total": 2714,
+        "replay": "2714/2714",
+        "fresh": "26/26 x4",
+        "repeat_validations": 800,
+        "receipt_sha256": "96c18f4d",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "findings": [
+          {
+            "id": "C120-MET-001",
+            "severity": "LOW",
+            "summary": "gate and aggregate counts underreported by one per run"
+          }
+        ],
+        "evidence_head": "6fb7080e67af00519470cedddf907619d20c1287",
+        "evidence_tree": "4a7d25b61e611728804f07cde794f92a97dd6576",
+        "evidence_payload_commit": "e99c83732745c0c41cb6ade9861fed7814aa6600",
+        "evidence_manifest_blob": "3bb35a92f136d7490d7ddf686f09d1f939a16ced",
+        "evidence_payloads": "13/13",
+        "evidence_root": "bfb53b99",
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v8-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle120_mapping_v8",
+      "status": "running",
+      "queued_at": "2026-09-15T07:45:20Z",
+      "started_at": "2026-09-15T07:45:20Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v7-safety-1",
+        "phase1-source-body-shared-key-mapping-v7-metrology-1"
+      ],
+      "question": "Can mapping v8 reject decoded surrogate code units recursively and correct exact gate/aggregate counts?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v8-cycle120 branch and cycle120 source_mapping_v8 artifacts; lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Reject U+D800..U+DFFF recursively in decoded keys/values while accepting valid supplementary scalars",
+        "Correct gate63x2/core2182/combined2714 documentation",
+        "Replay corrected2714,Safety260x2,repo63x2 and focused controls",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift",
+        "Manifest-last draft PR only on pass"
+      ],
+      "desired_outcomes": [
+        "Reviewable mapping-v8 candidate or preserved failure",
+        "No mapping/auth/body/raw/gate promotion"
       ]
     }
   ],
-  "updated_at": "2026-09-15T07:14:00Z"
+  "updated_at": "2026-09-15T07:45:20Z"
 }
