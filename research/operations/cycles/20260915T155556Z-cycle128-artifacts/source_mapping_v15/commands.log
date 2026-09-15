@@ -1,0 +1,15 @@
+2026-09-15T15:55:56Z task start phase1-source-body-shared-key-mapping-v15-1 runtime /root/cycle128_mapping_v15
+Frozen base PR #56 f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd tree d98cd424b925f3830664f17e48ed4db6600ec32a.
+Read Safety recovery result blob 27f1c5210d39c5030ec1dc51f21f5054bd2fc34d.
+Created phase1/source-body-shared-key-mapping-v15-cycle128 from the exact frozen base without force.
+Baseline: retained Cycle127 Safety recovery harness => 192 cases, 158 matched, 28 unsafe accepts, 6 prevalidation callbacks, exit 1.
+Implemented raw path-form checks before NFC/pathlib and Unicode category Cf rejection before normalization/pathlib.
+Published code/test candidate through commit chain bfb89e9 -> 22ec289 -> 5540178 -> 18f1055 -> b09b844.
+Created draft PR #57 against the PR #56 branch. Frozen supplied candidate b09b844b6e1c83302e8b2850db5049a964988a7b tree 63ff20cb8c9c5167ca47578208beaacc71d7da9b.
+Ran v12/v13/v14/v15 unittest modules in PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 and PYTHONHASHSEED=733 TZ=Pacific/Kiritimati LC_ALL=C.UTF-8.
+Ran retained Cycle127 192-case boundary harness twice in those environments.
+Ran retained Cycle124 339-case Safety harness twice in those environments.
+Ran Cycle123 retained mapping acceptance twice; each derived 3,328 component executions and 4,014 observed assertions with all counters zero.
+Ran repository unittest discovery twice: 126/126 each.
+Ran compileall twice over v15 implementation, retained boundary harness and test module.
+Final boundary and retained-Safety receipt pairs were byte-identical.
