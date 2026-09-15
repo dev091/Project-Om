@@ -269,8 +269,8 @@ elapsed = time.monotonic() - started
 fd_after = len(list(pathlib.Path("/proc/self/fd").iterdir())) if pathlib.Path("/proc/self/fd").is_dir() else None
 summary = {
     "schema_version": "project-om.cycle120-mapping-v8-frozen260.v1",
-    "target_head": "PENDING_CANDIDATE_HEAD",
-    "target_tree": "PENDING_CANDIDATE_TREE",
+    "target_head": "a43eafd7123816e5dd9349097c48d302f6d581c6",
+    "target_tree": "5db8abe265cf5705b46937c61e40bb5aef4b250c",
     "payload_commit": "3b0246eabad5579c5c7953a545bbbe80d10264ec",
     "payload_tree": "ba533396517350e82edcccfaaa12030493ebb16b",
     "environment": {
