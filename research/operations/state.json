@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 261,
-    "failed": 94,
+    "completed": 266,
+    "failed": 95,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T165833Z",
-  "manifest_revision": 334,
+  "manifest_revision": 335,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23880,13 +23880,13 @@
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v16-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T17:26:00.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T17:26:00.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T17:49:00.000Z",
+      "output": "REJECT. Exact PR58 target and 26/26 identities/6818-byte rootc60ce347 reproduced; gate126/run and aggregate3438/4124 exact. Standard17/17, repo143/143, corrected focused64/64, boundary192/192, Safety339/339 passed x2. Sealed focused command references four nonexistent modules; fresh9 tests found NOT OK false-success acceptance and malformed pair scalar/cardinality untyped TypeError/ValueError. Evidence head051757af, result blob21d50025.",
+      "output_sha256": "04c82fbbd4ea39b69009966e6ebb0d08a5c51d9e9a3f000a3f68fd7859d681d6",
       "error": null,
       "task_id": "phase1-source-body-shared-key-mapping-v16-metrology-1",
       "team_id": "metrology_verification",
@@ -23914,7 +23914,42 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "REJECT",
+        "evidence_head": "051757af04914f2d4ad46c76a13cbe7cca6df99e",
+        "evidence_tree": "3e69859caee0e293cced4344866d184df410bc26",
+        "evidence_parent": "fa45ff8daba41417e83ece6c8aff00805d281475",
+        "evidence_result_blob": "21d5002529392998a572aa6bc9e0af03a48c397d",
+        "evidence_result_json_blob": "6043719042cb9766afce27bc389f0010f1acf8e0",
+        "payloads_exact": "26/26",
+        "preimage_bytes": 6818,
+        "payload_root": "c60ce347f5dee2a04a62c632f02d40d8bc95b23f4ba48e6a432bd5ac157428ef",
+        "repository_gate_per_run": 126,
+        "correct_aggregate": "3438 executions / 4124 assertions",
+        "standard": "17/17 x2",
+        "repository_gate": "143/143 x2",
+        "corrected_focused": "64/64 x2",
+        "boundary": "192/192 x2",
+        "retained_safety": "339/339 x2",
+        "fresh": "9 tests; false-success acceptance plus untyped scalar/cardinality errors",
+        "findings": [
+          {
+            "id": "C129-MET-001",
+            "severity": "HIGH",
+            "summary": "Sealed focused command names four nonexistent test modules and fails despite sealed 64/64 logs."
+          },
+          {
+            "id": "C129-MET-002",
+            "severity": "HIGH",
+            "summary": "Count log parser accepts NOT OK as successful evidence."
+          },
+          {
+            "id": "C129-MET-003",
+            "severity": "MEDIUM",
+            "summary": "Malformed count pair scalar/cardinality escape as untyped TypeError/ValueError."
+          }
+        ],
+        "institutional_mapping": "rejected_pending_mapping_v17"
       }
     },
     {
@@ -23938,14 +23973,14 @@
         "phase1-source-body-shared-key-mapping-v16-1",
         "phase1-source-body-shared-key-mapping-v16-safety-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-15T17:36:07.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T17:36:07.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-15T18:00:56.000Z",
+      "output": "FAILED_INTERRUPTED. Safety recovery runtime ended before publishing an artifact or returning test evidence; 0 preserved recovery tests/findings. No second recovery allowed in this cycle. Safety gate remains pending and Metrology independently rejects PR58.",
+      "output_sha256": "fb704b6bf478b3e60568e1fb0f887ae9c521560113101fe187a1bec68e2f3965",
+      "error": "Task-scoped runtime ended without result or artifact before cycle continuation.",
       "run_id": "20260915T165833Z-pr58-safety-recovery",
       "execution_reference": "/root/cycle129_pr58_safety_recovery",
       "provenance": {
@@ -23962,9 +23997,13 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "FAILED_INTERRUPTED",
+        "tests_executed": 0,
+        "findings": 0,
+        "evidence_artifact": null
       }
     }
   ],
-  "updated_at": "2026-09-15T17:36:07.000Z"
+  "updated_at": "2026-09-15T18:00:56.000Z"
 }
