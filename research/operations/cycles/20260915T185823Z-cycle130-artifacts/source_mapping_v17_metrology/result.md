@@ -1,0 +1,7 @@
+# PR59 independent Metrology verdict: REJECT
+
+The frozen candidate identities and all 14 payload byte identities are authentic. The independently rebuilt canonical preimage is 3,602 bytes and hashes to `3f50adaea1e0e8ea153961498b39c8bfbc1aff0233a4212d4c07024018fc278d`. Every execution-contract module/file exists at the pinned execution source with the declared blob identity. Both current execution-source replays pass exactly: v17 19, focus 83, Cycle127 boundary 192, Safety339 339, repository 162, accounting script 126/3438/4124, and compileall 0.
+
+Nevertheless, `C130-MET-001` falsifies the accounting evidence. Each sealed gate receipt binds command `python3 -m unittest discover -s tests -q` to execution source `921081973d39c380ccfdd92c2edb98348bd89d89`, tree `6cb7a9efed0f63046c3c2c54588d635ea498d204`, and tests tree `6900dbc40b2a45bd7322dde138179c5b6730821c`, but claims 126 tests. That exact reconstructed tests tree contains 143 test methods and the exact command executes 143/143 with exit 0 in both dependency-complete environments. The 17-test discrepancy is exactly `tests/test_count_provenance_v16.py`; 126 + 17 = 143. The sealed logs therefore cannot be receipts from their bound tests tree.
+
+Using the reproducible bound-tree count, the corrected arithmetic is 143 tests/run, 3,472 component executions, and 4,158 observed assertions. Candidate values 126/3,438/4,124 are rejected. Fresh adversarial runs were 104/104 twice, zero untyped errors and deterministic, but they do not cure the evidence-source contradiction.

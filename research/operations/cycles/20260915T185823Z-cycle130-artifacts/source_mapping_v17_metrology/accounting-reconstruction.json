@@ -1,0 +1,44 @@
+{
+  "bound_inputs": {
+    "historical_repository_gate_cases": 63,
+    "repository_gate_repetitions": 2,
+    "reproduced_bound_tree_counts": [
+      143,
+      143
+    ],
+    "sealed_log_counts": [
+      126,
+      126
+    ],
+    "source_receipt_bytes": 1016,
+    "source_receipt_git_blob_sha1": "f2b99eccf5e963cf2af94b528b6bbc528a01444b",
+    "source_receipt_sha256": "dfd327fefa6222a5ad6218a36716ee7af099fce2324e877aab9637b8c3bcb284",
+    "stale_current_repository_gate_cases": 71,
+    "stale_observed_assertions": 4014,
+    "stale_successful_executions": 3328
+  },
+  "corrected_reproducible_derivation": {
+    "base_assertions": 3872,
+    "base_executions": 3312,
+    "component_executions": 3472,
+    "component_executions_formula": "3312 + (143 - 63) * 2 = 3472",
+    "observed_assertions": 4158,
+    "observed_assertions_formula": "3872 + 143 * 2 = 4158",
+    "repository_gate_cases_per_run": 143,
+    "repository_gate_repetitions": 2
+  },
+  "falsification": {
+    "candidate_claim_falsified": true,
+    "id": "C130-MET-001",
+    "localized_difference": "tests/test_count_provenance_v16.py contributes exactly 17 tests; 126 + 17 = 143.",
+    "severity": "CRITICAL",
+    "summary": "Sealed 126-test logs contradict the repository-bound tests tree, which contains and executes 143 tests."
+  },
+  "schema": "project-om.cycle130.mapping-v17.metrology-accounting.v1",
+  "sealed_claim_derivation": {
+    "base_assertions": "4014 - 71 * 2 = 3872",
+    "base_executions": "3328 - (71 - 63) * 2 = 3312",
+    "component_executions": "3312 + (126 - 63) * 2 = 3438",
+    "observed_assertions": "3872 + 126 * 2 = 4124"
+  }
+}
