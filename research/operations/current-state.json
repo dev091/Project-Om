@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 227,
+    "completed": 230,
     "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T025630Z",
-  "manifest_revision": 295,
+  "manifest_revision": 296,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20717,10 +20717,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle116_mapping_v5_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T02:57:00Z",
       "started_at": "2026-09-15T02:57:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T03:10:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v5-1"
       ],
@@ -20737,9 +20737,9 @@
         "Independent mapping-v5 Safety verdict",
         "No institutional mapping/auth/body/raw/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT_MANIFEST_ROOT_ALGORITHM_MISMATCH_AND_INTERNAL_RAW_BOUNDARY_FAILURES. Exact29/29 payloads; supplied1908/1908 pass. Declared sorted-lines root76c277ae recomputes d8769998. Fresh117x2 identical: per run3 unsafe,9 untyped,6 wrong-type SHA256,FD0. Findings C116-SAF-001..004.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "9589e29d",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
@@ -20759,7 +20759,44 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_payloads_exact": "29/29 plus manifest",
+        "candidate_preimage_bytes": 6065,
+        "declared_root": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
+        "correct_sorted_root": "d876999899c5ec82207439c315e3ebec885f4b4a234a93bf0131b36012b3d83c",
+        "supplied": "1908/1908",
+        "fresh": "117 x2",
+        "fresh_receipt_sha256": "87d6b2f9",
+        "unsafe_accepts_per_run": 3,
+        "untyped_errors_per_run": 9,
+        "wrong_type_sha256_per_run": 6,
+        "fd_delta_per_run": 0,
+        "findings": [
+          {
+            "id": "C116-SAF-001",
+            "severity": "HIGH",
+            "summary": "declared sorted-lines root uses manifest-array order"
+          },
+          {
+            "id": "C116-SAF-002",
+            "severity": "HIGH",
+            "summary": "_verify_identity hashes non-bytes before typed rejection"
+          },
+          {
+            "id": "C116-SAF-003",
+            "severity": "MEDIUM",
+            "summary": "max_bytes exact typing gap"
+          },
+          {
+            "id": "C116-SAF-004",
+            "severity": "MEDIUM",
+            "summary": "explicit depth-bound gap"
+          }
+        ],
+        "evidence_head": "f5b88e3e44c6ae0062672ec04de27c82e7db512a",
+        "evidence_tree": "20e73a58ef2134cfbb450031af9bb3ed7e319dc6",
+        "evidence_manifest_blob": "05af5cc372517405f65b2359ce42277f897a6023",
+        "result_blob": "dae2d51bb9cae81e95381163d983aef63c1c1628"
       }
     },
     {
@@ -20769,10 +20806,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle116_mapping_v5_metrology",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T02:57:05Z",
       "started_at": "2026-09-15T02:57:05Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T03:13:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v5-1"
       ],
@@ -20789,9 +20826,9 @@
         "Independent mapping-v5 Metrology verdict",
         "No scientific/institutional promotion"
       ],
-      "output": null,
+      "output": "REJECT_PAYLOAD_ROOT_MISMATCH_AND_HOST_PATH_CONTAMINATION. Git-auth exact29/29 payloads,34/34 execution paths,3/3 authority records; replay1908/1908 and repo60/60x2 pass with zero behavior drift/errors/FD. Documented6065-byte sorted preimage hashes d8769998, not76c277ae; two root-covered logs contain undeclared absolute interpreter paths.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "4a0d4e5a950a00d3e8649a6db760549362e7764c9a3992f419d701b9892ccdb5",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
@@ -20811,7 +20848,37 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "payloads_exact": "29/29",
+        "execution_paths_exact": "34/34",
+        "authority_records_exact": "3/3",
+        "replay": "1908/1908",
+        "repository_gate": "60/60 x2",
+        "behavior_drift": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "documented_preimage_bytes": 6065,
+        "declared_root": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
+        "recomputed_root": "d876999899c5ec82207439c315e3ebec885f4b4a234a93bf0131b36012b3d83c",
+        "findings": [
+          {
+            "id": "C116-MET-001",
+            "severity": "CRITICAL",
+            "summary": "declared payload root does not match documented sorted preimage"
+          },
+          {
+            "id": "C116-MET-002",
+            "severity": "MEDIUM",
+            "summary": "root-covered gate logs contain undeclared absolute interpreter paths"
+          }
+        ],
+        "evidence_payload_commit": "705ea66e7e7e14f81700cf2557a64563bb33d161",
+        "evidence_head": "316965be8e0470673b6b1d5d407be9507e1d6fce",
+        "evidence_tree": "81d437c522c4a55592e0be7b8d56714ba64f9d4e",
+        "evidence_manifest_blob": "f6726d12a28bc5134e18f81f220fa1b7eaa0afd8",
+        "evidence_payloads": "9/9 exact",
+        "evidence_preimage_bytes": 1763,
+        "evidence_root": "4a0d4e5a950a00d3e8649a6db760549362e7764c9a3992f419d701b9892ccdb5"
       }
     },
     {
@@ -20821,10 +20888,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle116_root_contract_v3",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T02:57:10Z",
       "started_at": "2026-09-15T02:57:10Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T03:14:07Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v2-safety-1",
         "phase1-workbench-evidence-root-contract-v2-repro-1"
@@ -20842,9 +20909,9 @@
         "Reviewable root-contract-v3 candidate or preserved failure",
         "No workbench/scientific/capability promotion"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEWS. Draft PR46 exact head27abfeff. v1 6/6x2,v2 20/20x2,v3 23/23x2,Safety80/80x2,Repro24/24x2,repo147/147: aggregate453 pass; unsafe/false/untyped/FD/drift0. Historical1277-byte bf474cfb root exact. Incomplete-checkout 17-error false-start preserved.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "498a74709db33d578a8b69867107d4d10974c18a818fd3e0221f554bd8eed90b",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
@@ -20861,9 +20928,32 @@
           "C115-SAF-004",
           "typed-parser-boundary-incomplete"
         ],
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 46,
+        "candidate_head": "27abfeff7af256c45e72dec8f6d1e432662186ff",
+        "candidate_tree": "e6d2693a429a4995cc00230a9371784e9c3f3000",
+        "payload_commit": "16dab3857f1f3a892928c057a05e456756c1d0dc",
+        "payload_tree": "2c21ee9dfd2284bb3c4b005de6f283dad9a697dd",
+        "manifest_blob": "82f3435a19676e45783c7d28f26cdef7203457ec",
+        "package_root": "498a74709db33d578a8b69867107d4d10974c18a818fd3e0221f554bd8eed90b",
+        "remote_blobs": "11/11 exact",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "v1": "6/6 x2",
+        "v2": "20/20 x2",
+        "v3": "23/23 x2",
+        "safety_replay": "80/80 x2",
+        "repro_replay": "24/24 x2",
+        "repository_gate": "147/147",
+        "aggregate_tests": 453,
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "preserved_false_start": "incomplete checkout produced17 missing environment/file errors"
       }
     }
   ],
-  "updated_at": "2026-09-15T02:57:15Z"
+  "updated_at": "2026-09-15T03:15:00Z"
 }
