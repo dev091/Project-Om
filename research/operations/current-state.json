@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 224,
+    "completed": 227,
     "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T015545Z",
-  "manifest_revision": 293,
+  "manifest_revision": 294,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20484,10 +20484,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle115_mapping_v5",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T01:56:00Z",
       "started_at": "2026-09-15T01:56:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T02:08:07Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v4-safety-1"
       ],
@@ -20504,9 +20504,9 @@
         "Exact-head mapping-v5 candidate or preserved failure",
         "Candidate ready for later independent Safety"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_ONLY. Draft PR45 exact head5be0fe5; public git_blob_sha1 and audited raw boundaries exact-bytes typed before hashing. Total1908/1908 pass; prehash18/18, wrong-type hash calls0, repository60/60x2; unsafe/false/untyped/FD/outcome/classification drift0. Manifest29 payloads,6065-byte preimage,root76c277ae exact. Independent Safety pending; institutional mapping/auth/body0/4.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
@@ -20520,7 +20520,25 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 45,
+        "candidate_head": "5be0fe515b4ef2a7be862602d7d3b5ff4685a28e",
+        "candidate_tree": "05bfaef6e8e1d9f6c720570aa08cf1bc732414d2",
+        "payload_commit": "656c606e70efe6a9a97494bbaa97e4a5d1a87507",
+        "payload_tree": "6d59b45a7010bc42298f87d84f3b4d74075d124b",
+        "manifest_blob": "d63326dbbdd7166a554cadab5373e8bbe321b90c",
+        "payload_count": 29,
+        "preimage_bytes": 6065,
+        "payload_root": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
+        "executions": "1908/1908",
+        "focused": "104/104 x2",
+        "retained": "17/17 x2",
+        "frozen": "217/217 x2",
+        "cycle113": "295/295 x2",
+        "cycle114": "252/252 x2",
+        "prehash": "18/18; wrong-type hash calls0",
+        "repository_gate": "60/60 x2",
+        "default_host_failure": "missing fastapi x2 preserved"
       }
     },
     {
@@ -20530,10 +20548,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle115_pr44_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T01:56:05Z",
       "started_at": "2026-09-15T01:56:05Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T02:27:00Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v2-1"
       ],
@@ -20550,9 +20568,9 @@
         "Independent PR44 Safety verdict",
         "No scientific/capability/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT. Exact PR44 roots authenticated and reproduced. Supplied v1 6/6x2,v2 20/20x2,repo147/147 pass. Fresh80x2 byte-identical: per run66 pass,13 unsafe accepts,1 untyped error,0 false rejects/FD. Findings C115-SAF-001..004: nonfinite/huge-int, filesystem aliases, portable-path gaps, unbounded deep/wide JSON.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "7bc8bcff507c09e1f2ba3d603198fd760fc8aea8bd38ad0697fe154ea3aa83f4",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
@@ -20569,7 +20587,52 @@
           "/root/cycle114_pr41_root_v2",
           "/root/cycle115_pr44_repro"
         ],
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "target_payloads_exact": "7/7 plus manifest",
+        "historical_payloads": "5/5",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "recomputed_package_root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+        "supplied_v1": "6/6 x2",
+        "supplied_v2": "20/20 x2",
+        "repository_gate": "147/147",
+        "fresh": "80 x2",
+        "fresh_receipt_sha256": "c06adadf",
+        "fresh_pass_per_run": 66,
+        "unsafe_accepts_per_run": 13,
+        "false_rejects_per_run": 0,
+        "untyped_errors_per_run": 1,
+        "fd_delta_per_run": 0,
+        "findings": [
+          {
+            "id": "C115-SAF-001",
+            "severity": "HIGH",
+            "summary": "nonfinite overflow accepted and huge integer leaks ValueError"
+          },
+          {
+            "id": "C115-SAF-002",
+            "severity": "HIGH",
+            "summary": "symlink hardlink and parent aliases undermine claimed immutable Git path acquisition"
+          },
+          {
+            "id": "C115-SAF-003",
+            "severity": "MEDIUM",
+            "summary": "portable path and Windows aliases accepted"
+          },
+          {
+            "id": "C115-SAF-004",
+            "severity": "MEDIUM",
+            "summary": "generic JSON depth and width unbounded"
+          }
+        ],
+        "verdict": "REJECT",
+        "evidence_payload_commit": "f5162c3ddf5d3926d1598dc204687b2b7a29496f",
+        "evidence_head": "e4a44f009f2212fadab24aec603760d3895a023f",
+        "evidence_tree": "3d0fde56a21ba52efb4dce560b5fa0922aa311cc",
+        "evidence_manifest_blob": "d7e085b4dd7df0f103a0e2bf79b5615977b3f669",
+        "evidence_payload_count": 20,
+        "evidence_preimage_bytes": 3793,
+        "evidence_root": "7bc8bcff507c09e1f2ba3d603198fd760fc8aea8bd38ad0697fe154ea3aa83f4"
       }
     },
     {
@@ -20579,10 +20642,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle115_pr44_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T01:56:10Z",
       "started_at": "2026-09-15T01:56:10Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T02:18:00Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v2-1"
       ],
@@ -20599,9 +20662,9 @@
         "Independent PR44 Reproducibility verdict",
         "No scientific/capability/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT_EXACT_ROOTS_REPRODUCED_BUT_TYPED_PARSER_BOUNDARY_INCOMPLETE. Historical5/5 1277-byte bf474cfb and package7/7 1255-byte1c9b4f3a reproduced twice; v1 6/6x2,v2 20/20x2,repo147/147 pass. Fresh24x2 per run5 unexpected accepts,2 untyped errors: huge/deep JSON, escaped surrogates and str-subclass path bypass.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "8a7f4f544e90f26f0e8920ab9146e128746151b5e16451de47cf5598fce344c7",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
@@ -20618,9 +20681,35 @@
           "/root/cycle114_pr41_root_v2",
           "/root/cycle115_pr44_safety"
         ],
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "target_payloads_exact": "8/8 package objects",
+        "historical_payloads": "5/5",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "package_payloads": "7/7",
+        "package_preimage_bytes": 1255,
+        "recomputed_package_root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+        "supplied_v1": "6/6 x2",
+        "supplied_v2": "20/20 x2",
+        "repository_gate": "147/147",
+        "fresh": "24 x2",
+        "unexpected_accepts_per_run": 5,
+        "untyped_errors_per_run": 2,
+        "semantic_drift": 0,
+        "findings": [
+          "huge/deep JSON raw exceptions",
+          "escaped lone-surrogates accepted",
+          "crafted str subclasses bypass path checks"
+        ],
+        "verdict": "REJECT_EXACT_ROOTS_REPRODUCED_BUT_TYPED_PARSER_BOUNDARY_INCOMPLETE",
+        "evidence_payload_commit": "133ce25711102d3a28a3b416f4c03f6d418abc5f",
+        "evidence_head": "52968a9f2b1f4bea428851b24175bdd3a8e2d3c2",
+        "evidence_tree": "78b3cec9eb7ed3b190ca68c6f3744011240bc6a9",
+        "evidence_manifest_blob": "7a8d6d33a63f5f1f16cad285454ada8ea0e5fcd2",
+        "evidence_payloads": "15/15",
+        "evidence_root": "8a7f4f544e90f26f0e8920ab9146e128746151b5e16451de47cf5598fce344c7"
       }
     }
   ],
-  "updated_at": "2026-09-15T01:56:15Z"
+  "updated_at": "2026-09-15T02:28:00Z"
 }
