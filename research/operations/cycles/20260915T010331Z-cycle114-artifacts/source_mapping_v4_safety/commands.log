@@ -1,0 +1,20 @@
+2026-09-15T01:18:07Z START /root/cycle114_mapping_v4_safety
+AUTH GitHub Git-data fetch exact head f54852a122b43c4d3f50c3d2bb303761a9e69899 and parent 40c97ee6196adb6943e741a3bf463fc058c56759
+AUTH GitHub recursive tree fetch 14ce95719408566618fb2739fe6620c3700b60f5
+AUTH 23/23 candidate payload files fetched by exact head and verified by Git blob, byte count and SHA-256
+AUTH independently recomputed sorted payload preimage bytes=4745 root=6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca
+RUN python -m unittest tests.test_source_body_shared_key_mapping
+RUN python -m unittest tests.test_source_body_shared_key_mapping
+RUN python retained17_replay.py . source_mapping_v4_safety/retained17-run-1.json
+RUN python retained17_replay.py . source_mapping_v4_safety/retained17-run-2.json
+RUN python frozen217_replay.py source_mapping_v4_safety/frozen217-run-1.json
+RUN python frozen217_replay.py source_mapping_v4_safety/frozen217-run-2.json
+RUN python fresh295_replay.py source_mapping_v4_safety/frozen295-run-1.json
+RUN python fresh295_replay.py source_mapping_v4_safety/frozen295-run-2.json
+RUN python prehash_boundary_probe.py source_mapping_v4_safety/prehash-boundary.json
+RUN python -m unittest discover -s tests x2 -> missing fastapi; failed evidence retained
+RUN recovery invocation x2 omitted required PYTHONPATH -> same missing fastapi; failed evidence retained
+RUN env PYTHONPATH=cycle109_authority_path_v4_metrology/.venv-exact/lib/python3.12/site-packages python -m unittest discover -s tests x2 -> 59/59 PASS each
+RUN python fresh_safety_harness.py source_mapping_v4_safety/fresh-run-1.json -> expected exit 1, finding preserved
+RUN python fresh_safety_harness.py source_mapping_v4_safety/fresh-run-2.json -> expected exit 1, finding preserved
+RUN python -m compileall -q src tests source_mapping_v4 source_mapping_v4_safety -> PASS

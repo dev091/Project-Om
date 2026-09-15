@@ -1,0 +1,67 @@
+{
+  "schema_version": "project-om.cycle114-source-mapping-v4-safety-result.v1",
+  "task": "phase1-source-body-shared-key-mapping-v4-safety-1",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle114_mapping_v4_safety",
+  "repository": "dev091/Project-Om",
+  "reviewed_pr": 43,
+  "reviewed_head": "f54852a122b43c4d3f50c3d2bb303761a9e69899",
+  "reviewed_tree": "14ce95719408566618fb2739fe6620c3700b60f5",
+  "payload_commit": "40c97ee6196adb6943e741a3bf463fc058c56759",
+  "payload_tree": "bdcbdd49c5fab95327b30495077e9854e1260592",
+  "candidate_manifest_blob": "a80695fca572c3b5c1970b88f01ead39b3ecda66",
+  "candidate_authentication": {
+    "payloads": "23/23 exact",
+    "preimage_bytes": 4745,
+    "declared_root": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
+    "recomputed_root": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
+    "result": "PASS"
+  },
+  "supplied_replay": {
+    "focused": "93/93 x2 PASS; 18 unittest methods per run",
+    "retained_cycle111": "17/17 x2 PASS",
+    "frozen_cycle112": "217/217 x2 PASS",
+    "frozen_cycle113_safety": "295/295 x2 PASS",
+    "prehash": "8/8 PASS",
+    "repository_gate": "59/59 x2 PASS after one supported dependency recovery; preceding missing-fastapi failures retained",
+    "successful_executions": 1370
+  },
+  "fresh_review": {
+    "cases_per_run": 252,
+    "runs": 2,
+    "receipt_sha256": "5023b0672cb799482d424921a1c58c90acd758328356308aadca2ffd7f98a691",
+    "receipts_byte_identical": true,
+    "expected_accepts_per_run": 6,
+    "unsafe_accepts_per_run": 3,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 7,
+    "wrong_type_hash_invocations_per_run": 3,
+    "mismatches_per_run": 10,
+    "fd_delta_per_run": 0
+  },
+  "findings": [
+    {
+      "id": "C114-SAF-001",
+      "severity": "HIGH",
+      "title": "Public Git-blob raw boundary lacks exact bytes typing",
+      "observation": "git_blob_sha1(raw) accepts bytearray, memoryview and a bytes subclass and invokes SHA-1; str, list, tuple, None, bool and int inputs escape as raw TypeError instead of MappingAuthorityError.",
+      "impact": "The exported repository-identity helper does not preserve an exact-byte trust boundary or typed fail-closed behavior. Three bytes-like/equal-length inputs are normalized and hashed despite the contract requiring rejection before length or hashing.",
+      "reproduction": "fresh-run-1.json and fresh-run-2.json cases raw-git-blob-sha1-*",
+      "falsification_condition": "Add an exact type(raw) is bytes guard before len, concatenation or hashing; rerun this exact 252-case holdout twice with 0 unsafe accepts, 0 untyped errors and 0 wrong-type hash invocations."
+    }
+  ],
+  "decision": {
+    "explicit_shared_key_mappings": "4/4 candidate only; not institutionally accepted",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "metrology": "BLOCKED_ON_C114-SAF-001"
+  },
+  "started_at": "2026-09-15T01:18:07Z",
+  "completed_at": "2026-09-15T01:28:33Z",
+  "verdict": "REJECT_EXACT_CANDIDATE_AUTHENTICATED_BUT_PUBLIC_GIT_BLOB_RAW_BOUNDARY_UNTYPED"
+}
