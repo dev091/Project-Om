@@ -1,0 +1,45 @@
+{
+  "schema": "project-om.cycle128.mapping-v15.result.v1",
+  "verdict": "SUPPLIED_ACCEPTANCE_PASS_INDEPENDENT_REVIEWS_REQUIRED",
+  "candidate": {
+    "pr": 57,
+    "head": "b09b844b6e1c83302e8b2850db5049a964988a7b",
+    "tree": "63ff20cb8c9c5167ca47578208beaacc71d7da9b",
+    "base_pr": 56,
+    "base_head": "f768a39c4a12ffb1e8f7f05a6d77c0158ab20cfd"
+  },
+  "remediation": {
+    "unicode_cf_rejected": 28,
+    "invalid_raw_forms_precanonicalized": 0,
+    "prior_invalid_raw_forms_precanonicalized": 6
+  },
+  "tests": {
+    "focused": "47/47 x2",
+    "boundary": "192/192 x2",
+    "retained_mapping": "3328 component executions / 4014 observed assertions per invocation x2",
+    "retained_safety": "339/339 x2",
+    "repository": "126/126 x2",
+    "compileall": "2/2"
+  },
+  "counters": {
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "prevalidation_callbacks": 0,
+    "wrong_type_hash_calls": 0,
+    "fd_delta": 0,
+    "outcome_drift": 0,
+    "classification_drift": 0
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_bodies": "0/4",
+    "acquisitions": "0/4",
+    "promotions": 0
+  },
+  "limitations": [
+    "Supplied tests are implementation evidence, not independent Safety or Metrology acceptance.",
+    "All Unicode category Cf characters are rejected; future exceptions require independent evidence and tests.",
+    "No external source body was acquired, authenticated, or published."
+  ]
+}
