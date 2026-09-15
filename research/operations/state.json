@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T220753Z",
-  "manifest_revision": 344,
+  "cycle_id": "20260915T230018Z",
+  "manifest_revision": 345,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -24692,7 +24692,52 @@
         "lead_union_tree": "9f8b992cf91466bddb424773fa4d8b570eca8bd8",
         "branch_reachable_after_lead_union": true
       }
+    },
+    {
+      "desired_outcomes": [
+        "Publish one separately versioned integration-v2 candidate that fixes frozen PR61 source-map verifier rejection",
+        "Preserve PR61 rejection, exact reviewed source heads, missing external bodies and no-promotion boundaries"
+      ],
+      "ownership": "Exclusive Cycle133 integration-v2 writer. May create one new feature branch/draft PR and Cycle133 candidate artifacts; no existing PR/source/main/operations-state/deployment/external-message/paid-API/credential/permission/physical writes. Do not move PR1, PR2, PR3, PR48, PR60 or PR61 refs.",
+      "dependencies": [
+        "phase1-integration-pr61-safety-cycle132-1",
+        "phase1-integration-pr61-metrology-cycle132-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T23:00:18Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T23:00:18Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-integration-source-map-verifier-v2-cycle133-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can frozen PR61's rejected integration source-map verifier be replaced by a closed repository-backed exact-schema verifier without changing the reviewed payload behavior or weakening tests?",
+      "acceptance_criteria": [
+        "Authenticate exact PR61 head/tree/open draft and current PR1/PR2/PR3/PR48/PR60 heads plus Cycle132 rejection evidence.",
+        "Reproduce all five Cycle132 Safety cases before the fix; implement exact built-in type/schema validation before pathlib/read/hash, canonical repository-relative paths, unique complete fixed path set and immutable declared commit/tree acquisition.",
+        "Run focused verifier regressions, retained integration/root/workbench/startup/full repository suites twice with bounded logs and exact counts; retain failures.",
+        "Publish one new branch/draft PR with a frozen head/tree and immutable Cycle133 evidence; keep Phase1 IN_PROGRESS, bodies0/4, promotions0 and no scientific/physical capability claim."
+      ],
+      "run_id": "20260915T230018Z-integration-v2-writer",
+      "execution_reference": "/root/cycle133_integration_v2",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T230018Z",
+        "source_operations_head": "c401608df3ead1397103204450af626e248050b7",
+        "source_state_blob": "8da4c5cf916ccaa25fdd4af60ed5b00b62feb678",
+        "source_state_revision": 344,
+        "target_pr": 61,
+        "target_head": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+        "target_tree": "2f94fe8b4108f5e7dcdf127402482eee818f886b",
+        "cycle132_safety_result_blob": "7a2d115d2bc3821892c33d3d58ebb00618a2a793",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T22:45:47.000Z"
+  "updated_at": "2026-09-15T23:00:18Z"
 }
