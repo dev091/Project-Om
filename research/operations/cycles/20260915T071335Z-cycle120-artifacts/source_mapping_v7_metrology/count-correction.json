@@ -1,0 +1,35 @@
+{
+  "schema_version": "project-om.cycle120-pr49-count-correction.v1",
+  "finding_id": "C120-MET-001",
+  "severity": "LOW",
+  "source_locations": [
+    "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7/test-results.json",
+    "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7/result.json",
+    "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7/artifact-manifest.json",
+    "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7/run_acceptance.py"
+  ],
+  "evidence": {
+    "test_files": 7,
+    "test_method_counts": {
+      "test_brahma_phase1.py": 4,
+      "test_council_startup.py": 3,
+      "test_integrity_regressions.py": 9,
+      "test_operations.py": 10,
+      "test_research_stack.py": 5,
+      "test_source_body_shared_key_mapping.py": 22,
+      "test_water_reference.py": 10
+    },
+    "enumerated_total": 63,
+    "authenticated_gate_log_run_1": "Ran 63 tests; OK",
+    "authenticated_gate_log_run_2": "Ran 63 tests; OK",
+    "independent_space_root_gate": "Ran 63 tests; OK"
+  },
+  "corrections": [
+    {"field": "repository_gate", "from": "62/62 x2 PASS", "to": "63/63 x2 PASS"},
+    {"field": "supplied_successful_executions", "from": 2180, "to": 2182},
+    {"field": "combined_successful_executions", "from": 2712, "to": 2714}
+  ],
+  "code_behavior_affected": false,
+  "payload_root_affected": false,
+  "required_action": "Correct documentation and derived aggregates before integration or downstream citation; do not rewrite historical artifacts."
+}

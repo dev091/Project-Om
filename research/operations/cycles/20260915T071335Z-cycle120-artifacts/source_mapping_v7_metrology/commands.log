@@ -1,0 +1,27 @@
+2026-09-15T07:13:35Z START runtime=/root/cycle120_pr49_metrology role=metrology_verification::reproducibility_reviewer
+AUTH fetch target head/tree/payload commit/tree/manifest and 33 unique payload blobs through repository Git object API
+AUTH verify target head=85e3e8a394c23c7c1af77609e3a9d97614394731 tree=a56e7f61fb740b211b464d5fcb431e3d65183ce9
+AUTH verify payload commit=3b0246eabad5579c5c7953a545bbbe80d10264ec tree=ba533396517350e82edcccfaaa12030493ebb16b
+AUTH verify manifest blob=f5bbf647f8d88046fa183d273dcb768dba82eb00 bytes=17835 sha256=46e8680e01a34ad669abce0e2d8acd7d6f1c834c390e22664c768eec65511cc3
+AUTH verify eligible payloads=51/51 unique_blobs=33 path/bytes/sha256/git_blob exact
+ROOT run1 preimage_bytes=10788 sha256=5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6
+ROOT run2 shuffled-input preimage_bytes=10788 sha256=5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6
+RUN supported_python=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 version=3.12.14
+RUN exact acceptance script exit=0 wall_seconds=3.228965
+RUN compileall PASS
+RUN focused 121/121 x2 PASS
+RUN retained17 17/17 x2 PASS receipt_sha256=2f42c59193319e9157ef2a4dc7a96b7a3d0caf64e3f3de955e54b8642d531991
+RUN frozen217 217/217 x2 PASS receipt_sha256=39caa61d6280cea64f8f922edbb646f2c1cea3086b81355f77fd2fa7b3b59633
+RUN frozen295 295/295 x2 PASS receipt_sha256=7fc2c7b3cc76c5ef20e247f919abc227fde22b61e867442c1bec2e68efb242f9
+RUN frozen252 252/252 x2 PASS receipt_sha256=3e01999b306e8186fd37199e9e79651f11bbba6f7df917c8dedb060a4bb37b13
+RUN prehash-boundary 18/18 PASS receipt_sha256=d4167d78138336b75d40bc47bce558ebfa3f455e72cc869e42d8ab586509049a
+RUN frozen117 117/117 x2 PASS receipt_sha256=855c5c2928443942d8f9a2049a203abce7e6dd3e50552bc9f79dab2c7ddfcd3c
+RUN repository-gate observed 63/63 x2 PASS authenticated_log_sha256=ece905217abb62ef76b9d00f7dfb196e0ee157967fdbbf0ca4c9a6c027d6a699
+RUN frozen235 canonical 235/235 x2 PASS receipt_sha256=77a54b461cec3cf6eb19ed4490a3496b3f6c06b6a02ebf4d6ba5f96d491f4346
+RUN retained-metrology31 31/31 x2 PASS receipt_sha256=cb2ca77c5ec838cfff314e66b7aefe44916d43b89332405ecc6e911ec7812419
+RUN corrected aggregate 2714/2714 PASS; unsafe=0 false_reject=0 untyped=0 wrong_hash=0 fd_delta=0 drift=0
+RUN fresh-probe 26/26 x4 PASS repeat_validations=800 receipt_sha256=96c18f4dccd8e66046a7e2fb9e9b7cae3244ec5c732ee623432780152b22b014 byte_identical=yes
+RUN full repository gate from path containing spaces 63/63 PASS wall_seconds=0.597845 output_bytes=9638 sha256=72299a85ec16fbdb537873c4cc4d9b994e5d4129c71f4d5a8b3c5e91fa8b9b0d
+FINDING C120-MET-001 documented gate 62x2 and aggregate 2712 contradict exact logs/enumeration; corrected gate=63x2 aggregate=2714
+DECISION PASS_BOUNDED_CANONICAL_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION
+2026-09-15T07:37:16Z COMPLETE
