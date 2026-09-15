@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T035727Z",
-  "manifest_revision": 298,
+  "cycle_id": "20260915T045542Z",
+  "manifest_revision": 299,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21143,7 +21143,89 @@
         "evidence_root": "9989cdb49b3b338117f9548d612126b2750f117ac02510386d0147e4e2d50767",
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v6-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle118_pr47_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T04:56:00Z",
+      "started_at": "2026-09-15T04:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v6-1"
+      ],
+      "question": "Does frozen exact PR47 remain fail-closed under independent malformed-input and authority conformance checks?",
+      "ownership": "Read-only PR47; exclusive review/cycle118-pr47-mapping-v6-safety branch and cycle118 source_mapping_v6_safety artifacts; independent from Metrology/implementer.",
+      "acceptance_criteria": [
+        "Authenticate exact Git objects and independently recompute 43-payload root",
+        "Replay aggregate2180 and fresh conformance cases twice",
+        "Require zero unsafe,false,untyped,wrong-hash,FD and drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent mapping-v6 Safety verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v6-metrology-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle118_pr47_metrology",
+      "status": "running",
+      "queued_at": "2026-09-15T04:56:00Z",
+      "started_at": "2026-09-15T04:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v6-1"
+      ],
+      "question": "Is frozen exact PR47 independently reproducible with exact roots and no unexplained host variance?",
+      "ownership": "Read-only PR47; exclusive review/cycle118-pr47-mapping-v6-metrology branch and cycle118 source_mapping_v6_metrology artifacts; independent from Safety/implementer.",
+      "acceptance_criteria": [
+        "Clean-room authenticate Git objects and recompute eligible set/blob IDs/preimage/root twice",
+        "Replay aggregate2180 and perturb checkout/order/hashseed/locale/TZ/interpreter",
+        "Require exact canonical identity and zero unexplained drift/errors",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent mapping-v6 Metrology verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v4-1",
+      "agent_id": "ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle118_root_contract_v4",
+      "status": "running",
+      "queued_at": "2026-09-15T04:56:00Z",
+      "started_at": "2026-09-15T04:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v3-repro-1"
+      ],
+      "question": "Can root-contract v4 type-reject embedded-NUL paths and bound Git stdout before full materialization?",
+      "ownership": "Exclusive phase1/workbench-evidence-root-contract-v4-cycle118 branch and cycle118 root_contract_v4 artifacts; lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Typed NUL/path rejection before filesystem/subprocess calls",
+        "Streaming or otherwise truly bounded Git stdout capture with cleanup",
+        "Reproduce C117-REP-001/002 and add regressions",
+        "Replay retained suites and repository gate with zero unsafe,false,untyped,oversize,FD,drift",
+        "Manifest-last draft PR only on full pass"
+      ],
+      "desired_outcomes": [
+        "Reviewable root-contract-v4 candidate or preserved failure",
+        "No workbench/scientific/capability promotion"
+      ]
     }
   ],
-  "updated_at": "2026-09-15T04:19:55Z"
+  "updated_at": "2026-09-15T04:56:00Z"
 }
