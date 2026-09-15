@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, git_blob_sha1, val
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V7 = ROOT / "research/operations/cycles/20260915T055505Z-cycle119-artifacts/source_mapping_v7"
-MAPPING = (V7 / "shared-key-mapping.v7.json").read_bytes()
+V8 = ROOT / "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8"
+MAPPING = (V8 / "shared-key-mapping.v8.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -304,6 +304,53 @@ class SourceMappingTests(unittest.TestCase):
                 with self.assertRaisesRegex(MappingAuthorityError, "^JSON_DEPTH_LIMIT_OUT_OF_RANGE"):
                     target._enforce_json_depth(valid, max_depth=wrong)
         target._enforce_json_depth(valid, max_depth=target.MAX_JSON_DEPTH)
+
+    def test_unicode_surrogates_are_recursively_rejected_but_scalars_remain_valid(self):
+        import src.council.source_mapping as target
+
+        rejected = (
+            b'{"x":"\\ud800"}',
+            b'{"x":"\\udfff"}',
+            b'{"x":"\\udfff\\ud800"}',
+            b'{"outer":[{"inner":"\\ud800"}]}',
+            b'{"\\ud800":"value"}',
+        )
+        for raw in rejected:
+            with self.subTest(raw=raw):
+                with self.assertRaisesRegex(MappingAuthorityError, "^UNICODE_SURROGATE_REJECTED"):
+                    target.strict_json(raw)
+
+        self.assertEqual({"x": "\U0001f600"}, target.strict_json(b'{"x":"\\ud83d\\ude00"}'))
+        self.assertEqual({"x": "\U0001f600"}, target.strict_json('{"x":"\U0001f600"}'.encode("utf-8")))
+
+    def test_unicode_helper_has_exact_recursive_type_boundary(self):
+        import src.council.source_mapping as target
+
+        class StrSubclass(str):
+            pass
+
+        class DictSubclass(dict):
+            pass
+
+        class ListSubclass(list):
+            pass
+
+        class IntSubclass(int):
+            pass
+
+        for value in (
+            StrSubclass("x"), DictSubclass(x="ok"), ListSubclass(["ok"]),
+            IntSubclass(1), 1.0, b"x", ("x",),
+        ):
+            with self.subTest(value_type=type(value).__name__):
+                with self.assertRaisesRegex(MappingAuthorityError, "^JSON_VALUE_TYPE_REQUIRED"):
+                    target._reject_unicode_surrogates(value)
+
+        with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_STRING_REQUIRED"):
+            target._reject_unicode_surrogates({StrSubclass("x"): "ok"})
+        with self.assertRaisesRegex(MappingAuthorityError, "^UNICODE_SURROGATE_REJECTED"):
+            target._reject_unicode_surrogates({"outer": ["ok", {"bad": "\ud800"}]})
+        target._reject_unicode_surrogates({"emoji": "\U0001f600", "values": [None, True, 1]})
 
     def test_document_identity_and_non_authority_notice_are_exact(self):
         for field, replacement, code in [
