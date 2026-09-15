@@ -1,0 +1,16 @@
+2026-09-15T09:04:28Z START runtime=/root/cycle121_pr50_safety role=safety_ethics_governance::skeptic_red_team
+FETCH PR #50 exact head=32bbc0e28ea7977024e43f6324a7e59f74da9ae1 tree=65b96e2bb4095557a7de2ba283d265ec56324b0b manifest=369d1c17a2fe19ff09dfc39c2e683277d99eea98
+RUN env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC /usr/bin/python3 .../run_acceptance.py
+RESULT FAIL missing supported dependencies; retained initial-supplied-replay-environment-failure.txt; no candidate finding
+DIAGNOSIS wrong interpreter selected; one permitted retry with inspected supported runtime
+RUN env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 .../run_acceptance.py
+RESULT PASS supplied=3272/3272 repository_gate=65/65x2 frozen_safety=260/260x2 counters=0
+RUN supported-python authenticate.py
+RESULT PASS identities=62/62 preimage_bytes=16165 root=07bbd7a396c188a52143d0b494913a2a6f02b15114684df73dfa93f80eafecb0
+RUN supported-python fresh_safety.py fresh-safety-1.json
+RESULT PASS 325/325 unsafe=0 false_reject=0 untyped=0 wrong_hash=0 fd_delta=0
+RUN supported-python fresh_safety.py fresh-safety-2.json
+RESULT PASS 325/325 unsafe=0 false_reject=0 untyped=0 wrong_hash=0 fd_delta=0
+RUN supported-python compare_receipts.py
+RESULT PASS canonical_byte_identical=true sha256=6c0f7acd4a56b4e2815534f6b0395f30ce99e903dfdb662e953de831672c0ca6
+2026-09-15T09:14:57Z COMPLETE verdict=PASS_BOUNDED_EXACT_HEAD_CONFORMANCE
