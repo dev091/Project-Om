@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "cases": [
+        "private-tuple-binding-compensating-rebind",
+        "function-globals-authority-alias-rebind",
+        "private-authority-replaced-by-mutable-list",
+        "private-authority-and-total-complete-rebind"
+      ],
+      "evidence": "All four caller-side rebinding attacks were accepted; three returned 3328 and one returned 4614.",
+      "id": "C123-SAF-001",
+      "remediation": "Reconstruct the closed authority from literal-local immutable values at each validation call, independently bind it to repository evidence, and do not consult caller-rebindable module data names.",
+      "severity": "HIGH",
+      "title": "Private module names are rebindable and remain self-authorizing authority"
+    },
+    {
+      "cases": [
+        "public-component-bound-rebind"
+      ],
+      "evidence": "Rebinding MAX_COMPONENT_VALUE admitted a 4097-bit component and returned its huge aggregate.",
+      "id": "C123-SAF-002",
+      "remediation": "Keep resource limits inside the validation boundary as non-configurable literal-local values, and reject before arithmetic.",
+      "severity": "HIGH",
+      "title": "Public resource-bound binding can be widened by the caller"
+    },
+    {
+      "cases": [
+        "component-unicode_focus_repetitions-max",
+        "component-frozen_safety_repetitions-max",
+        "component-historical_repository_gate_cases-max",
+        "component-remediation_focus_repetitions-max",
+        "derived-total-negative",
+        "derived-total-exceeds-declared-bound",
+        "current-gate-less-than-historical-gate"
+      ],
+      "evidence": "The direct calculator accepted negative totals, totals above MAX_DECLARED_TOTAL, a reversed repository-gate delta, and four per-component maximum cases whose aggregate violated the declared resource range.",
+      "id": "C123-SAF-003",
+      "remediation": "Enforce current_repository_gate_cases >= historical_repository_gate_cases and a final derived range of 0..MAX_DECLARED_TOTAL before returning; test multiplication and subtraction boundaries directly.",
+      "severity": "HIGH",
+      "title": "Per-component bounds do not bound cross-field aggregate arithmetic"
+    }
+  ],
+  "schema": "project-om.cycle123.pr52.mapping-v10.safety-findings.v1"
+}

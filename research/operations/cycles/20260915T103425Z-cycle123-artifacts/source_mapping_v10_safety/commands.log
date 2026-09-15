@@ -1,0 +1,14 @@
+runtime_id=/root/cycle123_pr52_safety
+role=safety_ethics_governance::skeptic_red_team
+target_head=99f10a1ec247d529675f9b839b5c60b1979736db
+target_tree=f3ba15c5d8a253d89d510e59171cc4fa4088c89c
+target_manifest_blob=22e30d3a5d5ca9f7531a1177db7d573ddb041126
+execution_source=8073d27d851ecb11ed48090782c151c89953d7ca
+started_at=2026-09-15T10:50:00Z
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC timeout 900 python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/run_acceptance.py
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 fresh_safety.py fresh-run-1.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 fresh_safety.py fresh-run-2.json
+sha256sum fresh-run-1.json fresh-run-2.json
+cmp -s fresh-run-1.json fresh-run-2.json
+completed_at=2026-09-15T10:59:22Z
+retry_count=0
