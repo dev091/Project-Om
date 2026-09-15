@@ -13,7 +13,7 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
-DOCUMENT_CANDIDATE_ID = "C114-SOURCE-BODY-SHARED-KEY-MAPPING-V4"
+DOCUMENT_CANDIDATE_ID = "C115-SOURCE-BODY-SHARED-KEY-MAPPING-V5"
 NON_AUTHORITY_NOTICE = (
     "This explicit mapping establishes repository identity only. Rights disposition, "
     "publisher authentication, independent acquisition and source-body bytes remain "
@@ -84,6 +84,10 @@ def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
 
 
 def git_blob_sha1(raw: bytes) -> str:
+    # Public repository-identity boundary: bytes-like values are not authority
+    # bytes.  Reject before measuring, concatenating, or invoking SHA-1.
+    if type(raw) is not bytes:
+        raise MappingAuthorityError("RAW_BYTES_REQUIRED", "git_blob_sha1.raw")
     return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
 
 
@@ -221,7 +225,7 @@ def validate_mapping(
     }, "mapping_document")
     for field in ("schema_version", "candidate_id", "non_authority_notice"):
         _typed_string(document[field], f"mapping_document.{field}")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v4":
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v5":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
     if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
         raise MappingAuthorityError("CANDIDATE_ID_DRIFT")

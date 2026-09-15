@@ -5,13 +5,13 @@ import json
 import pathlib
 import unittest
 
-from src.council.source_mapping import MappingAuthorityError, validate_mapping
+from src.council.source_mapping import MappingAuthorityError, git_blob_sha1, validate_mapping
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V4 = ROOT / "research/operations/cycles/20260915T010331Z-cycle114-artifacts/source_mapping_v4"
-MAPPING = (V4 / "shared-key-mapping.v4.json").read_bytes()
+V5 = ROOT / "research/operations/cycles/20260915T015545Z-cycle115-artifacts/source_mapping_v5"
+MAPPING = (V5 / "shared-key-mapping.v5.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -198,6 +198,37 @@ class SourceMappingTests(unittest.TestCase):
                         self.assertEqual([], observed)
         finally:
             target.hashlib.sha256 = original
+
+    def test_git_blob_helper_rejects_every_non_exact_bytes_before_hashing(self):
+        import src.council.source_mapping as target
+
+        class BytesSubclass(bytes):
+            pass
+
+        original = target.hashlib.sha1
+        observed = []
+
+        def spy(value=b""):
+            observed.append(type(value).__name__)
+            return original(value)
+
+        target.hashlib.sha1 = spy
+        try:
+            valid = b"public raw boundary"
+            for wrong in (
+                bytearray(valid), memoryview(valid), BytesSubclass(valid),
+                valid.decode("utf-8"), None, False, len(valid), [], (), {},
+            ):
+                with self.subTest(wrong_type=type(wrong).__name__):
+                    observed.clear()
+                    with self.assertRaisesRegex(MappingAuthorityError, "^RAW_BYTES_REQUIRED"):
+                        git_blob_sha1(wrong)  # type: ignore[arg-type]
+                    self.assertEqual([], observed)
+            observed.clear()
+            self.assertEqual("408cab26da803e1b34711abf432594e60f8afc5f", git_blob_sha1(valid))
+            self.assertEqual(["bytes"], observed)
+        finally:
+            target.hashlib.sha1 = original
 
     def test_document_identity_and_non_authority_notice_are_exact(self):
         for field, replacement, code in [
