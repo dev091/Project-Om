@@ -1,0 +1,7 @@
+2026-09-15T11:09:24Z create branch phase1/source-body-shared-key-mapping-v11-cycle124 from 99f10a1ec247d529675f9b839b5c60b1979736db
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/run_acceptance.py
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T110924Z-cycle124-artifacts/source_mapping_v11/remediation_focus.py research/operations/cycles/20260915T110924Z-cycle124-artifacts/source_mapping_v11/remediation-focus-receipt-{1,2}.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 -m unittest discover -s tests -v
+python3 -m compileall -q src tests research/operations/cycles/20260915T110924Z-cycle124-artifacts/source_mapping_v11
+Initial exact repository gate failed because declared aggregate used 29 proposed remediation cases before the executed suite established 17. Preserved failure; corrected arithmetic mechanically to 17 and made one diagnosed acceptance retry. No substantive failed acceptance was rerun unchanged.
+
