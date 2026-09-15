@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "repository": "dev091/Project-Om",
+  "cycle_id": "20260915T055505Z-cycle119",
+  "task_id": "phase1-pr48-root-contract-v4-repro-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle119_pr48_repro",
+  "started_at": "2026-09-15T05:55:05Z",
+  "completed_at": "2026-09-15T06:08:30Z",
+  "target": {
+    "pr": 48,
+    "head": "60e92f7e88773319335c8875dd365c355a317f9b",
+    "tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+    "payload_commit": "ba70a7aba548679260427d5c990b9815f89b5d64",
+    "payload_tree": "40e7c5417cdd9d89b80b1fd542d19f3b00f36e3e",
+    "manifest_blob": "707fb8e4e2cf13dd2a2a784a2d3984264c254d1b"
+  },
+  "outer_package": {
+    "root_covered_payloads": 23,
+    "manifest_is_separate_24th_artifact": true,
+    "all_blob_sha1_sha256_size_exact": true,
+    "preimage_bytes": 3931,
+    "root_sha256": "0d60d33ef3fdb241366f36f2155617a70d5ade1df77376e66447d397d451485c"
+  },
+  "historical_contract": {
+    "payloads": 5,
+    "preimage_bytes": 1277,
+    "root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856"
+  },
+  "environments": [
+    {
+      "label": "checkout-A",
+      "python": "3.12.14",
+      "hashseed": "11/31337",
+      "locale": "C",
+      "timezone": "UTC"
+    },
+    {
+      "label": "checkout-B",
+      "python": "3.12.3 and 3.12.14",
+      "hashseed": "7/424242",
+      "locale": "C.utf8",
+      "timezone": "Asia/Kolkata and Pacific/Honolulu"
+    }
+  ],
+  "executions": {
+    "v1": {
+      "cases": 6,
+      "runs": 2,
+      "passed": 12
+    },
+    "v2": {
+      "cases": 20,
+      "runs": 2,
+      "passed": 40
+    },
+    "v3": {
+      "cases": 23,
+      "runs": 2,
+      "passed": 46
+    },
+    "v4": {
+      "cases": 26,
+      "runs": 2,
+      "passed": 52
+    },
+    "retained_matrices": {
+      "cases": 104,
+      "runs": 2,
+      "passed": 208,
+      "receipt_sha256": "4732df04e677a9f2901bfdec2f17c0b25a182b30967c84de990bda4f78669578"
+    },
+    "cycle117_findings": {
+      "cases": 6,
+      "runs": 2,
+      "passed": 12,
+      "receipt_sha256": "52d4af3c19ebdb20f9b368433e3124130286e564f50d5558834dcd8aee181e26"
+    },
+    "repository_gate": {
+      "cases": 147,
+      "runs": 2,
+      "passed": 294
+    },
+    "fresh_repro": {
+      "cases": 13,
+      "runs": 2,
+      "passed": 26,
+      "normalized_receipt_sha256": "2c34447106e3faae302e22492372cefb5f5cb97bbd14b24adf4083bd7505c3b8"
+    },
+    "total": 690
+  },
+  "counters": {
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "oversize_retention": 0,
+    "fd_delta": 0,
+    "semantic_drift": 0
+  },
+  "output_limits": {
+    "stdout_bytes": 16384,
+    "stderr_bytes": 16384,
+    "producer_test_bytes": 2097152,
+    "largest_read_request_bytes": 4096
+  },
+  "expected_variance": {
+    "raw_runner_elapsed_time": true,
+    "semantic_receipt_identical": true
+  },
+  "failed_environment_attempt": {
+    "preserved": true,
+    "counted_as_candidate_failure": false,
+    "python": "3.12.3",
+    "reason": [
+      "missing typing_extensions",
+      "missing yaml"
+    ],
+    "attempted_tests": 124,
+    "import_errors": 4,
+    "raw_log_sha256": "64e16a009d47ab361b69df62f4697b7bd72a1da5f8b5e267848478d61793e762"
+  },
+  "findings": [
+    {
+      "id": "C119-REP-DOC-001",
+      "severity": "LOW",
+      "type": "documentation",
+      "statement": "Outer root covers 23 payload entries; manifest is the separate 24th artifact."
+    }
+  ],
+  "source_changes": false,
+  "promotion": false,
+  "verdict": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION"
+}

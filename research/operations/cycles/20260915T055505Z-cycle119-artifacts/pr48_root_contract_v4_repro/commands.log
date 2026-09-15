@@ -1,0 +1,19 @@
+2026-09-15T05:55:05Z START runtime=/root/cycle119_pr48_repro role=metrology_verification::reproducibility_reviewer
+AUTH PR48 head/tree 60e92f7e88773319335c8875dd365c355a317f9b/6c18bea62c9a705c30e83941a88e7561227ed2ba
+AUTH payload commit/tree ba70a7aba548679260427d5c990b9815f89b5d64/40e7c5417cdd9d89b80b1fd542d19f3b00f36e3e manifest=707fb8e4e2cf13dd2a2a784a2d3984264c254d1b
+VERIFY connector-acquired payloads 23/23 exact Git blob SHA-1 + SHA-256 + byte size
+RECOMPUTE outer sorted line preimage bytes=3931 root=0d60d33ef3fdb241366f36f2155617a70d5ade1df77376e66447d397d451485c
+RECOMPUTE historical compact JSON preimage bytes=1277 root=bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856
+RUN v1 6/6 x2 PASS Python3.12.14/3.12.3 hashseed+locale+TZ varied
+RUN v2 20/20 x2 PASS Python3.12.14/3.12.3 hashseed+locale+TZ varied
+RUN v3 23/23 x2 PASS Python3.12.14/3.12.3 hashseed+locale+TZ varied
+RUN v4 26/26 x2 PASS clean checkout paths A/B; hashseed+locale+TZ varied
+RUN retained matrices 104/104 x2 PASS receipts byte-identical sha256=4732df04e677a9f2901bfdec2f17c0b25a182b30967c84de990bda4f78669578
+RUN Cycle117 findings 6/6 x2 PASS receipts byte-identical sha256=52d4af3c19ebdb20f9b368433e3124130286e564f50d5558834dcd8aee181e26
+RUN reconstructed exact source-semantic repository gate 147/147 x2 PASS on supported Python3.12.14 environment and two checkout paths
+RUN alternate system Python3.12.3 repository gate FAILED_PRESERVED: 124 attempted, 4 import errors, missing typing_extensions/yaml; raw log retained
+RUN fresh limit/type/cleanup matrix 13/13 x2 PASS; raw receipts differ only measured timeout elapsed; normalized receipt sha256=2c34447106e3faae302e22492372cefb5f5cb97bbd14b24adf4083bd7505c3b8
+CHECK exact-limit stdout/stderr PASS; limit+1 typed reject; concurrent full streams PASS; silent timeout typed around 10.01s; repeated mixed overflow FD delta=0
+AGGREGATE 690/690 PASS unsafe=0 false_reject=0 untyped=0 oversize=0 fd_delta=0 drift=0
+DOC C119-REP-DOC-001 LOW: outer root has 23 covered payloads; manifest is separate 24th artifact
+RESULT PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION source_changes=0 promotion=0
