@@ -1,0 +1,26 @@
+{
+  "findings": [
+    {
+      "evidence": "Both mutable-global-alias-compensating-drift and mutable-global-copy-compensating-drift returned ACCEPT/3276 in each fresh run.",
+      "id": "C122-SAF-REC-001",
+      "remediation": "Make the expected component authority immutable and private, and compare submitted exact built-in values against a separately immutable literal baseline before deriving the total.",
+      "severity": "HIGH",
+      "summary": "A mutable module-level component baseline lets compensating count drift redefine its own authority while preserving 3276."
+    },
+    {
+      "evidence": "Eight component positions carrying an equality-raising non-int reached caller-controlled equality and produced RuntimeError instead of AccountingError in each fresh run.",
+      "id": "C122-SAF-REC-002",
+      "remediation": "Validate the exact dict/key/value types and bounded values before any whole-dict equality operation.",
+      "severity": "MEDIUM",
+      "summary": "assert_expected_total performs whole-dict equality before exact component type validation, exposing an untyped exception path."
+    },
+    {
+      "evidence": "derive_successful_executions accepted 4,096-, 65,536-, and 1,000,000-bit component integers in each fresh run.",
+      "id": "C122-SAF-REC-003",
+      "remediation": "Apply a documented integer magnitude bound before arithmetic and return a typed out-of-range accounting error.",
+      "severity": "MEDIUM",
+      "summary": "The direct component calculator has no integer magnitude bound, leaving an avoidable resource-exhaustion surface."
+    }
+  ],
+  "schema": "project-om.cycle122-pr51-safety-recovery-findings.v1"
+}

@@ -1,0 +1,88 @@
+{
+  "completed_at": "2026-09-15T10:25:22Z",
+  "counts": {
+    "candidate_all_observed_assertions": "3958 x2",
+    "candidate_derived_total": "3276 x2",
+    "candidate_replays": "2/2 completed on supported interpreter",
+    "fresh_category_counts_per_run": {
+      "accounting": 31,
+      "json_unicode": 12,
+      "path": 11,
+      "raw_byte": 20,
+      "resource": 17,
+      "type": 55
+    },
+    "fresh_holdout": "133/146 matched x2",
+    "fresh_total_cases": 292
+  },
+  "evidence_grade": "BOUNDED_SOFTWARE_CONFORMANCE_ONLY",
+  "failures_per_fresh_run": {
+    "classification_drift": 0,
+    "false_rejects": 0,
+    "fd_delta": 0,
+    "outcome_drift": 0,
+    "unexpected_accepts": 5,
+    "untyped_errors": 8,
+    "wrong_type_hash_calls": 0
+  },
+  "findings": [
+    {
+      "id": "C122-SAF-REC-001",
+      "severity": "HIGH"
+    },
+    {
+      "id": "C122-SAF-REC-002",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "C122-SAF-REC-003",
+      "severity": "MEDIUM"
+    }
+  ],
+  "gate_effect": {
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publisher_authenticated_acquisitions": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "initial_independent_task": {
+    "classification": "FAILED_PLATFORM_FILTERED_NO_EXECUTION",
+    "findings": 0,
+    "task_id": "phase1-source-body-shared-key-mapping-v9-safety-1",
+    "tests": 0
+  },
+  "manifest_authentication": {
+    "identities": "76/76",
+    "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+    "payload_preimage_bytes": 19940,
+    "payload_root_sha256": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
+    "target_unchanged_before_after": true
+  },
+  "receipts": {
+    "candidate_receipt_sha256": "0558d5807062c702acadca86cfdbc2b22138ee65f3f1099bb923c77281e3c521",
+    "candidate_receipts_byte_identical": true,
+    "fresh_receipt_sha256": "7464843c9dfd593da19a5cf88c9d070954c14aced2a574476db037515cd292b2",
+    "fresh_receipts_byte_identical": true
+  },
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime": {
+    "execution_reference": "/root/cycle122_pr51_safety_recovery",
+    "overall_supported_run_seconds": 14.7106,
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 3.12.14",
+    "started_at": "2026-09-15T10:14:51.411Z",
+    "unsupported_setup_attempt": "Preserved: /usr/bin/python3 3.12.3 lacked required dependencies; candidate repository gate exited 1. A harness keyword-closure defect also produced four self-errors and is excluded from findings."
+  },
+  "schema": "project-om.cycle122-pr51-safety-recovery-result.v1",
+  "source_provenance": {
+    "execution_commit": "816c02c82d2455ff0825c34930f11cff883a948e",
+    "execution_tree": "5c4d0b644b21da14a83e3dcccb5228e450a65223",
+    "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+    "operations_checkpoint": "d4d568ee9afb19619f0753ceaba7a64bcb1a7b63",
+    "operations_state_blob": "01a547670f3b59e3916efe6c99cd50cb6f68b337",
+    "operations_state_revision": 310,
+    "pr51_head": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+    "pr51_tree": "00d67c431d41a8c8245d92be4725fe38127459f5"
+  },
+  "verdict": "REJECT_BOUNDED_EXACT_HEAD_ACCOUNTING_CONFORMANCE"
+}

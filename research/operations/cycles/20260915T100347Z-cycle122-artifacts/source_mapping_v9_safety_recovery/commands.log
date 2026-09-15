@@ -1,0 +1,11 @@
+2026-09-15T10:14:51Z CONNECTOR get PR #51 metadata; authenticated head 847662b2566b86ebc450f1748d8f63a6ce75743c and draft=true.
+2026-09-15T10:16:00Z CONNECTOR GET git commits 847662b2566b86ebc450f1748d8f63a6ce75743c, 816c02c82d2455ff0825c34930f11cff883a948e, cb79c407a5345c1de2d6dc4af3d7cd47f3850430 and their trees.
+2026-09-15T10:18:00Z CONNECTOR GET tree 18d55c22f89558fdac7e9d0fae36bfbd04ee1e01; observed 78 entries including manifest blob 8cf68e1670d075932f5020412425730366df1059.
+2026-09-15T10:19:00Z CONNECTOR GET operations commit d4d568ee9afb19619f0753ceaba7a64bcb1a7b63 and state blob 01a547670f3b59e3916efe6c99cd50cb6f68b337; revision 310.
+2026-09-15T10:20:00Z CONNECTOR create branch review/cycle122-pr51-mapping-v9-safety-recovery from exact d4d568ee9afb19619f0753ceaba7a64bcb1a7b63.
+2026-09-15T10:22:00Z COMMAND env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC /usr/bin/python3 safety_recovery.py; preserved incomplete environment-selection attempt.
+2026-09-15T10:23:00Z COMMAND python3 -c 'import sys,yaml,fastapi,typing_extensions; print(sys.executable); print(sys.version.split()[0])'; selected supported Python 3.12.14.
+2026-09-15T10:24:00Z COMMAND env -i PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/usr/bin:/bin PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 safety_recovery.py; exit 0, two candidate replays and two fresh suite runs completed.
+2026-09-15T10:25:00Z COMMAND cmp fresh-receipt-1.json fresh-receipt-2.json; identical.
+2026-09-15T10:25:00Z COMMAND cmp candidate-receipt-1.json candidate-receipt-2.json; identical.
+2026-09-15T10:25:00Z COMMAND sha256sum fresh-receipt-1.json candidate-receipt-1.json authentication.json.
