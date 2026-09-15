@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 243,
+    "completed": 244,
     "failed": 90,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T090428Z",
-  "manifest_revision": 307,
+  "manifest_revision": 308,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21948,10 +21948,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle121_mapping_v9",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T09:19:54.742Z",
       "started_at": "2026-09-15T09:19:54.742Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T09:35:05.815Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v8-safety-1",
         "phase1-source-body-shared-key-mapping-v8-metrology-1"
@@ -21971,19 +21971,52 @@
       ],
       "provenance": {
         "repository": "dev091/Project-Om",
-        "source_operations_head": "34c3be2bcc736c515cc08749da4e46dab182a3a8",
-        "source_state_blob": "c453e5da3c73c4df389a99b8525aa8824b297261",
-        "source_state_revision": 306,
-        "target_pr": 50,
-        "target_head": "32bbc0e28ea7977024e43f6324a7e59f74da9ae1",
-        "target_tree": "65b96e2bb4095557a7de2ba283d265ec56324b0b",
-        "safety_evidence_head": "15b382374613f7951f5cf330f208f371adcb9396",
-        "metrology_evidence_head": "469ec923b76a2bb40a5294a10a04ea267af2f476",
-        "finding": "C121-MET-001",
-        "correct_aggregate": 3276,
+        "source_operations_head": "e04686da60ea5f3cb38ce7a13fe56bf1868782bb",
+        "source_state_blob": "0073eae734b8d6d62585bd9edd01f7a360d1a46f",
+        "source_state_revision": 307,
+        "dependencies": {
+          "target_pr": 50,
+          "target_head": "32bbc0e28ea7977024e43f6324a7e59f74da9ae1",
+          "safety_evidence_head": "15b382374613f7951f5cf330f208f371adcb9396",
+          "metrology_evidence_head": "469ec923b76a2bb40a5294a10a04ea267af2f476",
+          "finding": "C121-MET-001"
+        },
+        "candidate_pr": 51,
+        "branch": "phase1/source-body-shared-key-mapping-v9-cycle121",
+        "execution_commit": "816c02c82d2455ff0825c34930f11cff883a948e",
+        "execution_tree": "5c4d0b644b21da14a83e3dcccb5228e450a65223",
+        "evidence_payload_commit": "cb79c407a5345c1de2d6dc4af3d7cd47f3850430",
+        "evidence_payload_tree": "1cd4a6e18598e13bb1daea7c07aa3878335c0d09",
+        "candidate_head": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+        "candidate_tree": "00d67c431d41a8c8245d92be4725fe38127459f5",
+        "manifest_blob": "8cf68e1670d075932f5020412425730366df1059",
+        "payloads_exact": "76/76",
+        "preimage_bytes": 19940,
+        "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
+        "result_blob": "3855ff0fcdaee2387cf2281dc5874227d240f96a",
+        "aggregate_formula": "2714 + 19*2 + 260*2 + (65-63)*2",
+        "derived_aggregate": 3276,
+        "accounting": "16/16 x2",
+        "retained_safety": "325/325 x2",
+        "repository_gate": "65/65 x2",
+        "observed_assertions": 3958,
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "preserved_failed_run": "Initial run exposed elapsed_seconds receipt drift; single diagnosed retry canonicalized nondeterministic metadata and passed.",
+        "institutional_mapping": "candidate_pending_fresh_exact_head_safety_and_metrology",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
         "gate_promotions": 0
-      }
+      },
+      "output": "BOUNDED_CANDIDATE_PASS_PENDING_INDEPENDENT_REVIEW. Mechanical aggregate derives2714 +19x2 +260x2 +(65-63)x2 =3276 with explicit self-check. Accounting16/16x2, retained Safety325/325x2, repository gate65/65x2; 3958 observed assertions. All unsafe,false,untyped,wrong-hash,FD,drift0. Initial elapsed-seconds receipt drift preserved; single canonicalized retry passed. Manifest-last draft PR51 published; PR50 remains rejected.",
+      "error": null,
+      "output_sha256": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6"
     }
   ],
-  "updated_at": "2026-09-15T09:19:54.742Z"
+  "updated_at": "2026-09-15T09:35:05.815Z"
 }
