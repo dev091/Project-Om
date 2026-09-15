@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 272,
+    "completed": 273,
     "failed": 95,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T220753Z",
-  "manifest_revision": 342,
+  "manifest_revision": 343,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -24461,13 +24461,13 @@
         "phase1-source-body-shared-key-mapping-v18-safety-1",
         "phase1-source-body-shared-key-mapping-v18-metrology-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T22:07:53.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T22:07:53.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
+      "finished_at": "2026-09-15T22:30:13.000Z",
+      "output": "PASS_CANDIDATE_PENDING_INDEPENDENT_REVIEW. Draft PR61 frozen head1afbbb64/tree2f94fe8b. Exact source map233 files: PR3=101,PR60=108,PR48=24. Focused88/88x2,root26/26x2,startup3/3x2,full358/358x2,compile0x2;950 successful test executions. Evidence manifest e8d82b3d,21 payloads,5564-byte preimage,root5cf9e7ab. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "ee2b9972b20b3094636de9fd9e9deeb2e0f53a43587749324627c13a6e302340",
       "error": null,
       "task_id": "phase1-integration-pr60-pr48-pr2-cycle132-1",
       "team_id": "scientific_computing",
@@ -24499,9 +24499,138 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
+        "gate_promotions": 0,
+        "verdict": "PASS_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+        "candidate_branch": "integration/phase1-pr60-pr48-pr2-cycle132",
+        "candidate_pr": 61,
+        "candidate_head": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+        "candidate_tree": "2f94fe8b4108f5e7dcdf127402482eee818f886b",
+        "payload_commit": "4712336913206e2b5a483ac6780033cecbf2990e",
+        "payload_tree": "47f9fdff976f6f660e7e579a10964a4dba4fdd68",
+        "source_map_blob": "334e3938fa06e14fd075891c05dd83e383464b45",
+        "source_map_files": 233,
+        "source_map_counts": {
+          "pr3": 101,
+          "pr60": 108,
+          "pr48": 24
+        },
+        "result_json_blob": "6ac61e866f8805f2f43d99eb3b269b2f5c92da48",
+        "result_md_blob": "25df0afd5946572ff10c60a1c6b4d924b623cb84",
+        "test_summary_blob": "f6a14b7ad01f8bf1c085fd7eed3796ba8080a7d8",
+        "manifest_blob": "e8d82b3dd15b8730f595067a422dd48a29f9fc19",
+        "manifest_payloads": 21,
+        "manifest_preimage_bytes": 5564,
+        "manifest_root_sha256": "5cf9e7abafc4b66cdee6ec92b5149b3f32e1c95cd7e8e5dfa57cf483dbc93bff",
+        "tests": {
+          "focused": "88/88 x2",
+          "root_contract": "26/26 x2",
+          "startup": "3/3 x2",
+          "full_repository": "358/358 x2",
+          "compileall": "exit0 x2",
+          "successful_test_executions": 950
+        },
+        "preserved_failures": [
+          "initial focused failures from absent Git identity/HEAD",
+          "initial startup failures from absent FastAPI",
+          "environment B first offline dependency-install failure"
+        ],
+        "pr_state": "open_draft_unmerged"
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head integration Safety disposition",
+        "Preserve all source rejections and no-promotion boundaries"
+      ],
+      "ownership": "Read-only exact PR61 Safety review; artifacts only at distinct Cycle132 integration_safety path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-integration-pr60-pr48-pr2-cycle132-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T22:30:13.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T22:30:13.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-integration-pr61-safety-cycle132-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR61 preserve exact PR60/PR48/PR2/PR3 security and fail-closed boundaries without source-map omission, conflict masking, test weakening, pre-validation callbacks, transcript ambiguity or false capability promotion?",
+      "acceptance_criteria": [
+        "Authenticate exact PR61 head/tree/open draft plus 21/21 manifest payloads/root and all233 source-map entries against exact source heads.",
+        "Replay candidate focused/root/startup/full tests twice in isolated checkouts and preserve setup failures.",
+        "Freshly challenge source-map omissions/substitutions/path precedence, malformed manifests/logs/receipts, exact-type/pre-operation boundaries, root framing, workbench authority, validation reuse and time/output/FD limits.",
+        "Require typed fail-closed behavior and zero unsafe accepts/untyped errors/callbacks/hash-before-validation/drift; publish distinct immutable Safety evidence and exact verdict."
+      ],
+      "run_id": "20260915T220753Z-pr61-safety",
+      "execution_reference": "/root/cycle132_pr61_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T220753Z",
+        "source_operations_head": "2a62e968aaa6bda052e245952facb9b7d521836f",
+        "source_state_blob": "2650dbe8d69d37f779c0d1b0f65e25c2d9ec784c",
+        "source_state_revision": 342,
+        "target_pr": 61,
+        "target_head": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+        "target_tree": "2f94fe8b4108f5e7dcdf127402482eee818f886b",
+        "target_manifest_blob": "e8d82b3dd15b8730f595067a422dd48a29f9fc19",
+        "target_source_map_blob": "334e3938fa06e14fd075891c05dd83e383464b45",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "desired_outcomes": [
+        "Independent exact-head integration reproducibility disposition",
+        "Mechanically verify sources, counts, roots and tests"
+      ],
+      "ownership": "Read-only exact PR61 Metrology review; artifacts only at distinct Cycle132 integration_metrology path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-integration-pr60-pr48-pr2-cycle132-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T22:30:13.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T22:30:13.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "task_id": "phase1-integration-pr61-metrology-cycle132-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR61's exact parent/source selection, 233-file source map, 21-payload evidence root and claimed test counts be independently reproduced without trusting candidate summaries?",
+      "acceptance_criteria": [
+        "Authenticate exact PR61 head/tree/open draft and independently verify payload commit parents PR3/PR60/PR48, selected path blobs and no omitted required source paths.",
+        "Recompute all233 source-map identities, 21-payload/5564-byte root and source selection counts independently.",
+        "Execute focused88,root26,startup3,full358 and compile twice in isolated exact-head checkouts; reconcile950 successful executions and inspect actual logs.",
+        "Freshly test ordering/framing/duplicate/path/mutation/count contradictions and environment sensitivity; publish distinct immutable Metrology evidence and exact verdict."
+      ],
+      "run_id": "20260915T220753Z-pr61-metrology",
+      "execution_reference": "/root/cycle132_pr61_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T220753Z",
+        "source_operations_head": "2a62e968aaa6bda052e245952facb9b7d521836f",
+        "source_state_blob": "2650dbe8d69d37f779c0d1b0f65e25c2d9ec784c",
+        "source_state_revision": 342,
+        "target_pr": 61,
+        "target_head": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+        "target_tree": "2f94fe8b4108f5e7dcdf127402482eee818f886b",
+        "target_manifest_blob": "e8d82b3dd15b8730f595067a422dd48a29f9fc19",
+        "target_source_map_blob": "334e3938fa06e14fd075891c05dd83e383464b45",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-15T22:07:53.000Z"
+  "updated_at": "2026-09-15T22:30:13.000Z"
 }
