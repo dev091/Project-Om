@@ -1,0 +1,40 @@
+{
+  "schema": "project-om.cycle132.integration-safety-replay.v1",
+  "run_id": "20260915T220753Z-pr61-safety",
+  "target_head": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+  "environments": {
+    "a": {
+      "synthetic_test_checkout_head": "37fdddd8eba59aefa7c4c609e89682cafbe86636",
+      "compileall_exit": 0,
+      "focused": "88/88 PASS",
+      "root_contract_v4": "26/26 PASS",
+      "startup": "3/3 PASS",
+      "full_repository": "358/358 PASS"
+    },
+    "b": {
+      "synthetic_test_checkout_head": "37fdddd8eba59aefa7c4c609e89682cafbe86636",
+      "compileall_exit": 0,
+      "focused": "88/88 PASS",
+      "root_contract_v4": "26/26 PASS",
+      "startup": "3/3 PASS",
+      "full_repository": "358/358 PASS"
+    }
+  },
+  "successful_test_executions": 950,
+  "calculation": "(88 + 26 + 3 + 358) * 2 = 950",
+  "fresh_adversarial_runs": {
+    "runs": 2,
+    "cases_per_run": 5,
+    "unsafe_accepts_per_run": 4,
+    "untyped_errors_per_run": 1,
+    "semantic_drift": 0,
+    "unsafe_accept_categories": [
+      "source-map omission with adjusted self-declared count",
+      "duplicate path with adjusted self-declared count",
+      "forged selected source/commit/tree and selected_counts",
+      "absolute external path plus bool-as-integer exact-type bypass"
+    ],
+    "untyped_error_category": "integer path reaches pathlib and raises TypeError"
+  },
+  "verdict": "REJECT_SOURCE_MAP_VERIFIER_NOT_FAIL_CLOSED"
+}
