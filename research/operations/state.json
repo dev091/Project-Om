@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 235,
-    "failed": 89,
+    "completed": 238,
+    "failed": 90,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T055505Z",
-  "manifest_revision": 301,
+  "manifest_revision": 302,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21355,10 +21355,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle119_mapping_v7",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T05:56:00Z",
       "started_at": "2026-09-15T05:56:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T06:19:03Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v6-safety-1",
         "phase1-source-body-shared-key-mapping-v6-metrology-1"
@@ -21375,7 +21375,47 @@
       "desired_outcomes": [
         "Reviewable mapping-v7 candidate or preserved failure",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_FRESH_INDEPENDENT_REVIEWS. Draft PR49 head85e3e8a; aggregate2712/2712. C118-SAF-001 closed with exact built-in bytes and int1..64 checks before iteration/comparison. Unsafe,false,untyped,wrong-hash,FD,drift0. 51/51 payloads;10788-byte sorted root5fdeb224 exact. Initial dependency gate failure preserved; one recovery then unchanged gate x2 pass.",
+      "error": null,
+      "output_sha256": "5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "a7bb036041c5f7be489688e36833792afee5b15f",
+        "source_state_blob": "7b9801df419d5ba08eafb44a6386a1b02de05b41",
+        "source_state_revision": 301,
+        "target_pr": 47,
+        "target_head": "a75e8809c87788fbcb05ad65433a87091552e98f",
+        "safety_evidence_head": "3648f08570dac0cb820430654d17850d2f040623",
+        "metrology_evidence_head": "1764ed79412692c397ce3275ee51e95e4a2fcb83",
+        "finding": "C118-SAF-001",
+        "candidate_pr": 49,
+        "candidate_head": "85e3e8a394c23c7c1af77609e3a9d97614394731",
+        "candidate_tree": "a56e7f61fb740b211b464d5fcb431e3d65183ce9",
+        "payload_commit": "3b0246eabad5579c5c7953a545bbbe80d10264ec",
+        "payload_tree": "ba533396517350e82edcccfaaa12030493ebb16b",
+        "manifest_blob": "f5bbf647f8d88046fa183d273dcb768dba82eb00",
+        "payloads_exact": "51/51",
+        "preimage_bytes": 10788,
+        "payload_root": "5fdeb2245eba98e2232eb0a8505734ddf8698e161f763d47c87dc4e73ac57cc6",
+        "supplied": "2180/2180",
+        "safety_replay": "235/235 x2",
+        "metrology_replay": "31/31 x2",
+        "repository_gate": "62/62 x2",
+        "unit": "22/22",
+        "aggregate_tests": 2712,
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "institutional_mapping": "candidate",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "preserved_failure": "initial missing fastapi/httpx2; one dependency recovery"
+      }
     },
     {
       "task_id": "phase1-workbench-evidence-root-contract-v4-safety-1",
@@ -21384,10 +21424,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle119_pr48_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T05:56:00Z",
       "started_at": "2026-09-15T05:56:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T06:19:03Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v4-1"
       ],
@@ -21403,7 +21443,43 @@
       "desired_outcomes": [
         "Independent PR48 Safety verdict",
         "No workbench/scientific/capability promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE via single permitted recovery. Exact PR48 authenticated:23/23 root-covered payloads plus separate manifest;3931-byte root0d60d33e and historical1277-byte rootbf474cfb exact. Recovery420/420; fresh25/25x2; unsafe,false,untyped,cleanup,FD,drift0; max retained stdout16384. Published repo gate147/147 authenticated but not independently rerun.",
+      "error": null,
+      "output_sha256": "0cb14cc7",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "a7bb036041c5f7be489688e36833792afee5b15f",
+        "source_state_blob": "7b9801df419d5ba08eafb44a6386a1b02de05b41",
+        "source_state_revision": 301,
+        "target_pr": 48,
+        "target_head": "60e92f7e88773319335c8875dd365c355a317f9b",
+        "target_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+        "payload_commit": "ba70a7aba548679260427d5c990b9815f89b5d64",
+        "payload_tree": "40e7c5417cdd9d89b80b1fd542d19f3b00f36e3e",
+        "manifest_blob": "707fb8e4e2cf13dd2a2a784a2d3984264c254d1b",
+        "root_covered_payloads": "23/23",
+        "artifacts_including_manifest": "24/24",
+        "preimage_bytes": 3931,
+        "payload_root": "0d60d33ef3fdb241366f36f2155617a70d5ade1df77376e66447d397d451485c",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "recovery_tests": "420/420",
+        "fresh": "25/25 x2",
+        "fresh_receipt_sha256": "0cb14cc7",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "cleanup_failures": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "max_retained_stdout": 16384,
+        "published_repository_gate": "147/147 authenticated_not_rerun",
+        "initial_attempt": "platform-filtered 0 tests/0 findings",
+        "evidence_head": "4fadbc7dd969a6c13a53e915a33a31f9584be521",
+        "evidence_manifest_blob": "98c60d39d9cd8541b45c0f316dfb51d927bf33ba",
+        "gate_promotions": 0
+      }
     },
     {
       "task_id": "phase1-workbench-evidence-root-contract-v4-repro-1",
@@ -21412,10 +21488,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle119_pr48_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T05:56:00Z",
       "started_at": "2026-09-15T05:56:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T06:19:03Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v4-1"
       ],
@@ -21431,8 +21507,84 @@
       "desired_outcomes": [
         "Independent PR48 Reproducibility verdict",
         "No workbench/scientific/capability promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY_WITH_DOCUMENTATION_CORRECTION. PR48 exact;23/23 root-covered payloads plus separate manifest. Outer3931-byte root0d60d33e and historical1277-byte rootbf474cfb exact. Aggregate690/690 across checkouts/Python/hashseed/locale/TZ/order/path; unsafe,false,untyped,oversize,FD,drift0. C119-REP-DOC-001 LOW corrects '24-payload root' wording.",
+      "error": null,
+      "output_sha256": "69e9767184b90094a9caed644f69660fb9914094ab3d359e37c1bb6f5df7df89",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "a7bb036041c5f7be489688e36833792afee5b15f",
+        "source_state_blob": "7b9801df419d5ba08eafb44a6386a1b02de05b41",
+        "source_state_revision": 301,
+        "target_pr": 48,
+        "target_head": "60e92f7e88773319335c8875dd365c355a317f9b",
+        "target_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+        "root_covered_payloads": "23/23",
+        "manifest_separate": true,
+        "outer_preimage_bytes": 3931,
+        "outer_root": "0d60d33ef3fdb241366f36f2155617a70d5ade1df77376e66447d397d451485c",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "aggregate_tests": "690/690",
+        "repository_gate": "147/147 x2",
+        "fresh": "13/13 x2",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "oversize_retention": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "findings": [
+          {
+            "id": "C119-REP-DOC-001",
+            "severity": "LOW",
+            "summary": "outer root covers23 payloads; manifest is separate24th artifact"
+          }
+        ],
+        "preserved_environment_failure": "alternate system Python missing typing_extensions/yaml",
+        "evidence_head": "8750731ecda581b555e7c284e0ecf17cea1e6024",
+        "evidence_payload_commit": "89197ada07de6aea05f3be7f18a1861066e817cc",
+        "evidence_payload_tree": "60ef9dc58e7edfa0f533b5cbd70d0e23c4f92850",
+        "evidence_manifest_blob": "658a40813da51695dc481e5140de79ea76725e93",
+        "evidence_root": "69e9767184b90094a9caed644f69660fb9914094ab3d359e37c1bb6f5df7df89",
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v4-safety-initial-filtered-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle119_pr48_safety#initial",
+      "status": "failed",
+      "queued_at": "2026-09-15T05:56:00Z",
+      "started_at": "2026-09-15T05:56:00Z",
+      "finished_at": "2026-09-15T06:19:03Z",
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v4-1"
+      ],
+      "question": "Initial independent PR48 Safety assignment.",
+      "ownership": "Read-only frozen PR48; no artifact produced.",
+      "acceptance_criteria": [
+        "Execute exact-head review"
+      ],
+      "desired_outcomes": [
+        "Independent verdict"
+      ],
+      "output": "FAILED_PLATFORM_FILTERED_NO_EXECUTION. Preserved separately; permitted recovery completed under the primary Safety task.",
+      "error": "Platform policy filter before execution; 0 tests, 0 findings.",
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "target_pr": 48,
+        "target_head": "60e92f7e88773319335c8875dd365c355a317f9b",
+        "tests": 0,
+        "findings": 0,
+        "recovery_execution_reference": "/root/cycle119_pr48_safety",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T05:56:00Z"
+  "updated_at": "2026-09-15T06:19:03Z"
 }
