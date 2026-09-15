@@ -68,8 +68,8 @@ def _validated_path(value: object) -> tuple[str, bytes]:
         raise EvidenceRootError("PATH_STRING_REQUIRED")
     # Exact-type and raw-syntax policy run first. Invalid separators, relative
     # forms, NULs and dot segments cannot reach Unicode normalization or pathlib.
-    _enforce_raw_repository_path(value)
     _enforce_portable_repository_path(value)
+    _enforce_raw_repository_path(value)
     try:
         encoded = value.encode("utf-8", "strict")
     except UnicodeEncodeError as exc:
