@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 261,
-    "failed": 93,
+    "failed": 94,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T165833Z",
-  "manifest_revision": 333,
+  "manifest_revision": 334,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23831,14 +23831,14 @@
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v16-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-15T17:26:00.000Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-15T17:26:00.000Z",
-      "finished_at": null,
-      "output": null,
-      "output_sha256": null,
-      "error": null,
+      "finished_at": "2026-09-15T17:36:07.000Z",
+      "output": "FAILED_PLATFORM_FILTER. Initial independent Safety attempt was blocked by platform policy before repository QA execution; 0 tests, 0 findings, no evidence artifact. Preserved as failed; one narrower validation-QA recovery authorized with a new run identity.",
+      "output_sha256": "a99f130eaf6614e1e1e0715f843728dd0cb2accb919b6174b6b8b09cd2153ca2",
+      "error": "Platform policy filter before test execution; no scientific or validation conclusion.",
       "task_id": "phase1-source-body-shared-key-mapping-v16-safety-1",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
@@ -23865,7 +23865,10 @@
         "acquisitions": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publications": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "FAILED_PLATFORM_FILTER",
+        "tests_executed": 0,
+        "findings": 0
       }
     },
     {
@@ -23913,7 +23916,55 @@
         "raw_publications": 0,
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v16-safety-recovery-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Independently validate frozen PR58 input-validation and exact evidence binding against malformed and contradictory repository-backed count records, while replaying retained path-safety cases.",
+      "desired_outcomes": [
+        "Independent exact-head validation disposition after a platform-filtered zero-test attempt",
+        "Preserve failed attempt and missing external bodies"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR58 head/tree/base/open draft and 26/26 manifest identities/root.",
+        "Replay supplied v16 tests twice and retained PR57 Safety cases, including all170 Unicode Cf and callback-order cases.",
+        "Freshly test malformed, missing, duplicate, stale, inconsistent, non-exact, negative and oversized count records plus command/run/candidate/path linkage.",
+        "Require typed fail-closed outcomes, bounded processing, zero unexpected callbacks/hashes/errors/FD/drift; publish distinct immutable Safety evidence and verdict."
+      ],
+      "ownership": "Read-only exact PR58 validation with artifacts only at the distinct Cycle129 Safety recovery path; no code/candidate/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v16-1",
+        "phase1-source-body-shared-key-mapping-v16-safety-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T17:36:07.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-15T17:36:07.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "run_id": "20260915T165833Z-pr58-safety-recovery",
+      "execution_reference": "/root/cycle129_pr58_safety_recovery",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T165833Z",
+        "source_operations_head": "cc251e1856d02833a753fcf76b757082ad34940c",
+        "source_state_blob": "dfa14d4e02a3b70be596f49f8691b18116ad9c3c",
+        "source_state_revision": 333,
+        "target_pr": 58,
+        "target_head": "434a79fc8dd444bcf626e181af4bc95425734060",
+        "target_tree": "a652d0cdab6a171273b33a6585f36c70dc8e6671",
+        "manifest_blob": "8537559259fe1451514d6117d30c537ddfcfb2f5",
+        "prior_attempt": "20260915T165833Z-pr58-safety",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T17:26:00.000Z"
+  "updated_at": "2026-09-15T17:36:07.000Z"
 }
