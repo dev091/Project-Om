@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T000503Z",
-  "manifest_revision": 288,
+  "cycle_id": "20260915T010331Z",
+  "manifest_revision": 289,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20270,7 +20270,99 @@
         "raw_publication": 0,
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v4-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle114_mapping_v4",
+      "status": "running",
+      "queued_at": "2026-09-15T01:03:45Z",
+      "started_at": "2026-09-15T01:03:45Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v3-safety-1"
+      ],
+      "question": "Can mapping v4 close C113-SAF-001/002 with a reproducible manifest root and exact-bytes checks before every raw-input operation?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v4-cycle114 branch and cycle114 source_mapping_v4 artifacts; lead owns operations lifecycle/state/note. No main/PR42/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Exact type(x) is bytes for every raw byte parameter before len/hash/parser/identity work",
+        "Declared manifest payload root independently recomputes exactly under declared algorithm and eligible set",
+        "Replay focused69x2, retained17x2, frozen217x2, repository58x2 and published Safety295x2",
+        "Pre-hash spy observes zero wrong-type hashing; unsafe accepts, false rejects, untyped errors, FD and outcome/classification drift all zero",
+        "Publish manifest-last bounded draft candidate only after full pass; institutional mapping/auth/body remain0/4"
+      ],
+      "desired_outcomes": [
+        "Reviewable mapping-v4 exact-head candidate or preserved exact failure",
+        "Frozen head suitable for independent Safety"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "eac693376da1808779b59d67b46b990af271bd4b",
+        "source_state_blob": "2306173a07780fe7dec9f2d91f0f45d730772371",
+        "source_state_revision": 288,
+        "target_pr": 42,
+        "target_head": "e46a7f86bad39ebe968914556e2907361ea3ea3e",
+        "target_tree": "6552f6e15da5b36ab8ae186755c614ebbf2090f1",
+        "target_manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c",
+        "rejection_evidence_head": "54e0f2891def1e02b5a19ed6bd4e73697193b808",
+        "findings": [
+          "C113-SAF-001",
+          "C113-SAF-002"
+        ],
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v2-1",
+      "agent_id": "ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle114_pr41_root_v2",
+      "status": "running",
+      "queued_at": "2026-09-15T01:03:50Z",
+      "started_at": "2026-09-15T01:03:50Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-repro-1"
+      ],
+      "question": "Can root-contract v2 bind strict JSON parsing and an exact manifest/eligible payload set while preserving independently reproduced roots?",
+      "ownership": "Exclusive phase1/workbench-evidence-root-contract-v2-cycle114 branch and cycle114 pr41_root_contract_v2 artifacts; lead owns operations lifecycle/state/note. No main/PR41/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Reject duplicate keys, unknown root keys, self-inclusion, missing/extra payloads and alternate caller roots",
+        "Bind executable to declared manifest identity and exact eligible set",
+        "Reject lone surrogates and invalid Unicode through stable typed errors",
+        "Replay original5/5 and package7/7 roots, supplied6x2, published fresh14x2 and repository147",
+        "Publish manifest-last bounded draft only after zero contradicting accepts, untyped errors and drift"
+      ],
+      "desired_outcomes": [
+        "Reviewable root-contract-v2 candidate or preserved exact failure",
+        "No workbench scientific/capability/gate promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "eac693376da1808779b59d67b46b990af271bd4b",
+        "source_state_blob": "2306173a07780fe7dec9f2d91f0f45d730772371",
+        "source_state_revision": 288,
+        "target_pr": 41,
+        "target_head": "fa03b4d4492d91a3536e1efdfe7813b15781a8fb",
+        "rejection_evidence_head": "a974d88e79d3aea2825d193cdf7e188939cb1747",
+        "verdict": "REJECT_EXACT_ROOT_REPRODUCED_BUT_PARSER_AND_SELECTION_CONTRACT_UNBOUND",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T00:36:00Z"
+  "updated_at": "2026-09-15T01:04:00Z"
 }
