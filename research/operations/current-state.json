@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 221,
+    "completed": 222,
     "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T010331Z",
-  "manifest_revision": 289,
+  "manifest_revision": 290,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20278,10 +20278,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle114_mapping_v4",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T01:03:45Z",
       "started_at": "2026-09-15T01:03:45Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T01:22:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v3-safety-1"
       ],
@@ -20298,9 +20298,9 @@
         "Reviewable mapping-v4 exact-head candidate or preserved exact failure",
         "Frozen head suitable for independent Safety"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_ONLY. Draft PR43 exact head f54852a; manifest 23 payloads,4745-byte preimage and root6ebb0e72 independently exact. Focused93/93x2, retained17/17x2, frozen217/217x2, Cycle113 Safety295/295x2, prehash8/8 and repository59/59x2; wrong-type hashing, unsafe/false/untyped/FD/drift all zero. Default missing-fastapi failure preserved; supported exact environment passed.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "eac693376da1808779b59d67b46b990af271bd4b",
@@ -20318,7 +20318,24 @@
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 43,
+        "candidate_head": "f54852a122b43c4d3f50c3d2bb303761a9e69899",
+        "candidate_tree": "14ce95719408566618fb2739fe6620c3700b60f5",
+        "payload_commit": "40c97ee6196adb6943e741a3bf463fc058c56759",
+        "payload_tree": "bdcbdd49c5fab95327b30495077e9854e1260592",
+        "manifest_blob": "a80695fca572c3b5c1970b88f01ead39b3ecda66",
+        "payload_count": 23,
+        "canonical_preimage_bytes": 4745,
+        "payload_root": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
+        "focused": "93/93 x2",
+        "retained_safety": "17/17 x2",
+        "frozen_safety": "217/217 x2",
+        "cycle113_safety": "295/295 x2",
+        "prehash": "8/8 typed rejects; 0/8 reached SHA-256",
+        "repository_gate": "59/59 x2",
+        "supported_python_hash": "fa674435",
+        "default_host_failure": "fastapi ImportError preserved"
       }
     },
     {
@@ -20362,7 +20379,56 @@
         "verdict": "REJECT_EXACT_ROOT_REPRODUCED_BUT_PARSER_AND_SELECTION_CONTRACT_UNBOUND",
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v4-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle114_mapping_v4_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T01:22:30Z",
+      "started_at": "2026-09-15T01:22:30Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v4-1"
+      ],
+      "question": "Does exact frozen PR43 close C113-SAF-001/002 and remain fail-closed under fresh raw-input, manifest-selection, identity and resource-bound attacks?",
+      "ownership": "Read-only exact PR43 target; exclusive review/cycle114-source-mapping-v4-safety branch and cycle114 source_mapping_v4_safety artifacts. Lead owns ops lifecycle/state/note. No target/main/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/payload identities and independently recompute exact eligible set/preimage/root",
+        "Replay focused93x2, retained17x2, frozen217x2, Cycle113 Safety295x2, prehash8 and repository59",
+        "Freshly attack every raw input before hashing plus manifest eligible-set/JSON/identity/mapping/gate/resource boundaries",
+        "Require zero unsafe accepts, false rejects, untyped errors, FD/outcome drift and byte-identical receipts",
+        "Publish manifest-last independent verdict; block Metrology and promotions on any finding"
+      ],
+      "desired_outcomes": [
+        "Independent exact-head mapping-v4 Safety verdict",
+        "Precise blocker without institutional mapping/auth/body/raw/gate promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "81c786bfbb8f0df37c4a4eec0d8b6c6277803653",
+        "source_state_blob": "8d789e08acc524c7f8e9ae711ade0426aff444de",
+        "source_state_revision": 289,
+        "target_pr": 43,
+        "target_head": "f54852a122b43c4d3f50c3d2bb303761a9e69899",
+        "target_tree": "14ce95719408566618fb2739fe6620c3700b60f5",
+        "payload_commit": "40c97ee6196adb6943e741a3bf463fc058c56759",
+        "payload_tree": "bdcbdd49c5fab95327b30495077e9854e1260592",
+        "manifest_blob": "a80695fca572c3b5c1970b88f01ead39b3ecda66",
+        "payload_root": "6ebb0e72b41c436a1f535702bb1fb44a22627f3218658538f8a90fd8c0402bca",
+        "independent_from": "/root/cycle114_mapping_v4",
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T01:04:00Z"
+  "updated_at": "2026-09-15T01:23:00Z"
 }
