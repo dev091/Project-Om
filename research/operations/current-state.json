@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 218,
+    "completed": 221,
     "failed": 88,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T000503Z",
-  "manifest_revision": 287,
+  "manifest_revision": 288,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20085,10 +20085,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle113_mapping_v3",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T00:05:30Z",
       "started_at": "2026-09-15T00:05:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T00:17:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v2-safety-1-recovery-1"
       ],
@@ -20105,9 +20105,9 @@
         "Reviewable exact numeric-type remediation or preserved exact failure",
         "Frozen exact head suitable for independent Safety"
       ],
-      "output": null,
+      "output": "PASS_BOUNDED_CANDIDATE_ONLY. Draft PR42 exact head e46a7f8; focused69/69x2, retained17/17x2, frozen Safety217/217x2, repository58/58x2; unsafe accepts/false rejects/untyped errors/FD/classification drift 0/0/0/0/0. Candidate mapping4/4 only; institutional mapping/authentication/bodies remain0/4.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "543da67c278f975f6fc0a2c13c32b8ea75288d092dea5547dcf60eb91de4044a",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "7878195a6ded57c044dcfe725821660d18562c3a",
@@ -20117,6 +20117,18 @@
         "target_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
         "rejection_evidence_head": "ff6f6fc1ddbf939240e2de52b78e382cd16ad388",
         "finding": "C112-SAF-001",
+        "candidate_pr": 42,
+        "candidate_head": "e46a7f86bad39ebe968914556e2907361ea3ea3e",
+        "candidate_tree": "6552f6e15da5b36ab8ae186755c614ebbf2090f1",
+        "payload_commit": "e81a72ad2564adb6dc46d8f971b418c70de6232f",
+        "payload_tree": "eedaa633a0bd061f6121f5265991f350de46f50a",
+        "manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c",
+        "declared_payload_root": "543da67c278f975f6fc0a2c13c32b8ea75288d092dea5547dcf60eb91de4044a",
+        "payloads_exact": "17/17 plus manifest",
+        "focused": "69/69 x2",
+        "retained_safety": "17/17 x2",
+        "frozen_safety": "217/217 x2",
+        "repository_gate": "58/58 x2",
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
@@ -20130,10 +20142,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle113_pr41_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T00:05:35Z",
       "started_at": "2026-09-15T00:05:35Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T00:24:00Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-1"
       ],
@@ -20150,9 +20162,9 @@
         "Independent bounded root-contract reproducibility verdict",
         "Precise documentation blocker if ambiguous"
       ],
-      "output": null,
+      "output": "REJECT_EXACT_ROOT_REPRODUCED_BUT_PARSER_AND_SELECTION_CONTRACT_UNBOUND. Original5/5 and package7/7 roots reproduce exactly; supplied6/6x2 and repository147/147 pass. Fresh14 methodsx2 expose 4 contract-contradicting accepts plus 1 raw UnicodeEncodeError per run: duplicate JSON keys, unbound eligible-set/manifest selection, and lone-surrogate handling.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "51639a507a10d147b7d55d9a8a95dc9474192026fc1215fd552ccacd18dff31b",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "7878195a6ded57c044dcfe725821660d18562c3a",
@@ -20160,12 +20172,27 @@
         "source_state_revision": 285,
         "target_pr": 41,
         "target_head": "fa03b4d4492d91a3536e1efdfe7813b15781a8fb",
+        "target_tree": "1208987",
         "base_pr": 38,
         "base_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
         "original_manifest_blob": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
-        "claimed_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "original_payloads_exact": "5/5",
+        "original_canonical_preimage_bytes": 1277,
+        "original_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
         "package_manifest_blob": "fc8f982ed0fe4ee4dcb3667dc6ba3fdebe0b8f09",
+        "package_payloads_exact": "7/7",
+        "package_canonical_preimage_bytes": 1227,
         "package_root": "51639a507a10d147b7d55d9a8a95dc9474192026fc1215fd552ccacd18dff31b",
+        "supplied": "6/6 x2",
+        "fresh": "14 methods x2",
+        "repository_gate": "147/147",
+        "findings": [
+          "C113-ROOT-001",
+          "C113-ROOT-002",
+          "C113-ROOT-003"
+        ],
+        "verdict": "REJECT_EXACT_ROOT_REPRODUCED_BUT_PARSER_AND_SELECTION_CONTRACT_UNBOUND",
+        "evidence_head": "a974d88e79d3aea2825d193cdf7e188939cb1747",
         "gate_promotions": 0
       }
     },
@@ -20176,10 +20203,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle113_mapping_v3_safety",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T00:17:30Z",
       "started_at": "2026-09-15T00:17:30Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T00:36:00Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v3-1"
       ],
@@ -20196,9 +20223,9 @@
         "Independent exact-head mapping-v3 Safety verdict",
         "Precise blocker without authentication/body/gate promotion"
       ],
-      "output": null,
+      "output": "REJECT_MANIFEST_ROOT_MISMATCH_AND_RAW_INPUT_PREHASH_TYPE_GAP. Supplied722/722 pass. Fresh295x2: per run expected accepts3, typed rejects271, unsafe0, false reject0, raw TypeError21, FD0; byte-identical receipts. C113-SAF-001 CRITICAL declared root 543da67c recomputes b2cf4d19; C113-SAF-002 HIGH raw bytearray/memoryview reach hashing before typed reject.",
       "error": null,
-      "output_sha256": null,
+      "output_sha256": "d0fc3ae7f0ce82a0d9178b1bd77ea148e08c8440595b02e85c6de32a7e10e4ef",
       "provenance": {
         "repository": "dev091/Project-Om",
         "source_operations_head": "9d8880301e82056fab31fd256e052f4f03deb4e3",
@@ -20207,11 +20234,37 @@
         "target_pr": 42,
         "target_head": "e46a7f86bad39ebe968914556e2907361ea3ea3e",
         "target_tree": "6552f6e15da5b36ab8ae186755c614ebbf2090f1",
-        "payload_commit": "e81a72ad2564adb6dc46d8f971b418c70de6232f",
-        "payload_tree": "eedaa633a0bd061f6121f5265991f350de46f50a",
-        "manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c",
-        "payload_root": "543da67c278f975f6fc0a2c13c32b8ea75288d092dea5547dcf60eb91de4044a",
-        "independent_from": "/root/cycle113_mapping_v3",
+        "target_manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c",
+        "declared_payload_root": "543da67c278f975f6fc0a2c13c32b8ea75288d092dea5547dcf60eb91de4044a",
+        "recomputed_payload_root": "b2cf4d19",
+        "evidence_payload_commit": "3630f9fa26ee6133faca70f17a8faa91c8a0bff9",
+        "evidence_head": "54e0f2891def1e02b5a19ed6bd4e73697193b808",
+        "evidence_final_tree": "0124f2b6bdf53a8696afa27eaed087a58d512469",
+        "evidence_manifest_blob": "d8a6c39abd2a8c9f962cf97eb21ff950a4ea0d7a",
+        "evidence_payload_root": "d0fc3ae7f0ce82a0d9178b1bd77ea148e08c8440595b02e85c6de32a7e10e4ef",
+        "evidence_payloads_exact": "13/13 plus manifest",
+        "supplied": "722/722 executions",
+        "fresh": "295 x2",
+        "fresh_receipt_sha256": "c0387e08",
+        "unsafe_accepts_per_run": 0,
+        "false_rejects_per_run": 0,
+        "untyped_errors_per_run": 21,
+        "fd_delta_per_run": 0,
+        "prehash_bytes_like_probe": "6/6 reached sha256 before later reject",
+        "findings": [
+          {
+            "id": "C113-SAF-001",
+            "severity": "CRITICAL",
+            "summary": "declared candidate payload root does not reproduce under declared algorithm"
+          },
+          {
+            "id": "C113-SAF-002",
+            "severity": "HIGH",
+            "summary": "external raw parameters lack exact-bytes checks before hashing"
+          }
+        ],
+        "verdict": "REJECT_MANIFEST_ROOT_MISMATCH_AND_RAW_INPUT_PREHASH_TYPE_GAP",
+        "metrology": "BLOCKED",
         "institutional_mapping": "0/4",
         "authenticated_bodies": "0/4",
         "raw_publication": 0,
@@ -20219,5 +20272,5 @@
       }
     }
   ],
-  "updated_at": "2026-09-15T00:18:00Z"
+  "updated_at": "2026-09-15T00:36:00Z"
 }
