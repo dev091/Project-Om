@@ -1,0 +1,7 @@
+2026-09-15T07:45:20Z source checkpoint d1dd7cccd1f7f01aa1a3c5a6344c364fbcd7efb2 state b01474d475741d9a03b2da521d987fd1ff858621 revision 304
+python -m unittest tests.test_source_body_shared_key_mapping -v
+python research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/frozen260_replay.py research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/frozen260-receipt-1.json
+python research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/frozen260_replay.py research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/frozen260-receipt-2.json
+python research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8/run_acceptance.py
+Result: focused unit 24/24; Unicode scalar 19/19 x2; frozen Safety 260/260 x2; current repository gate 65/65 x2; all retained matrices passed; deterministic receipt pairs; zero unsafe accepts, false rejects, untyped errors, wrong-type hashes, FD growth, outcome drift or classification drift.
+Historical count correction retained: repository gate 63/63 x2, core 2182, combined 2714 for PR #49.

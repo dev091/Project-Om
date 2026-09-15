@@ -13,7 +13,7 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
-DOCUMENT_CANDIDATE_ID = "C119-SOURCE-BODY-SHARED-KEY-MAPPING-V7"
+DOCUMENT_CANDIDATE_ID = "C120-SOURCE-BODY-SHARED-KEY-MAPPING-V8"
 NON_AUTHORITY_NOTICE = (
     "This explicit mapping establishes repository identity only. Rights disposition, "
     "publisher authentication, independent acquisition and source-body bytes remain "
@@ -100,6 +100,39 @@ def _enforce_json_depth(raw: bytes, *, max_depth: int = MAX_JSON_DEPTH) -> None:
             depth = max(0, depth - 1)
 
 
+def _reject_unicode_surrogates(value: Any, where: str = "json") -> None:
+    """Reject decoded surrogate code units throughout a JSON value tree.
+
+    RFC 8259's escape grammar can represent lone surrogate code units even
+    though they are not Unicode scalar values and cannot be encoded as strict
+    UTF-8.  Authority records require portable scalar-value strings.  The
+    decoder normalizes a valid escaped pair (for example U+1F600) into a
+    supplementary scalar, which remains accepted.
+
+    Exact built-in containers and scalars are required so this helper remains
+    fail-closed if it is invoked directly with caller-created subclasses.
+    """
+    value_type = type(value)
+    if value_type is str:
+        if any(0xD800 <= ord(character) <= 0xDFFF for character in value):
+            raise MappingAuthorityError("UNICODE_SURROGATE_REJECTED", where)
+        return
+    if value_type is dict:
+        for key, item in value.items():
+            if type(key) is not str:
+                raise MappingAuthorityError("TYPED_STRING_REQUIRED", f"{where}.key")
+            _reject_unicode_surrogates(key, f"{where}.key")
+            _reject_unicode_surrogates(item, f"{where}[{key!r}]")
+        return
+    if value_type is list:
+        for index, item in enumerate(value):
+            _reject_unicode_surrogates(item, f"{where}[{index}]")
+        return
+    if value is None or value_type in (bool, int):
+        return
+    raise MappingAuthorityError("JSON_VALUE_TYPE_REQUIRED", where)
+
+
 def strict_json(raw: bytes, *, max_bytes: int = MAX_JSON_BYTES) -> dict[str, Any]:
     if type(raw) is not bytes:
         raise MappingAuthorityError("RAW_BYTES_REQUIRED")
@@ -126,6 +159,7 @@ def strict_json(raw: bytes, *, max_bytes: int = MAX_JSON_BYTES) -> dict[str, Any
         raise MappingAuthorityError("MALFORMED_JSON", type(exc).__name__) from exc
     if type(value) is not dict:
         raise MappingAuthorityError("JSON_OBJECT_REQUIRED")
+    _reject_unicode_surrogates(value)
     return value
 
 
@@ -275,7 +309,7 @@ def validate_mapping(
     }, "mapping_document")
     for field in ("schema_version", "candidate_id", "non_authority_notice"):
         _typed_string(document[field], f"mapping_document.{field}")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v7":
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v8":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
     if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
         raise MappingAuthorityError("CANDIDATE_ID_DRIFT")
