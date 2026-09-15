@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, git_blob_sha1, val
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V8 = ROOT / "research/operations/cycles/20260915T071335Z-cycle120-artifacts/source_mapping_v8"
-MAPPING = (V8 / "shared-key-mapping.v8.json").read_bytes()
+V9 = ROOT / "research/operations/cycles/20260915T090428Z-cycle121-artifacts/source_mapping_v9"
+MAPPING = (V9 / "shared-key-mapping.v9.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()

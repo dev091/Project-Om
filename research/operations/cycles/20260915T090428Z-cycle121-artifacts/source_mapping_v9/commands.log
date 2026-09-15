@@ -1,0 +1,10 @@
+2026-09-15T09:04:28Z source checkpoint e04686da60ea5f3cb38ce7a13fe56bf1868782bb state 0073eae734b8d6d62585bd9edd01f7a360d1a46f revision 307
+Frozen target: PR #50 32bbc0e28ea7977024e43f6324a7e59f74da9ae1 tree 65b96e2bb4095557a7de2ba283d265ec56324b0b
+Independent evidence: Safety PASS 15b382374613f7951f5cf330f208f371adcb9396; Metrology REJECT 469ec923b76a2bb40a5294a10a04ea267af2f476 C121-MET-001
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T090428Z-cycle121-artifacts/source_mapping_v9/accounting_focus.py /tmp/accounting.json
+python3 -m unittest tests.test_source_body_shared_key_mapping -v
+First acceptance attempt exit 1: retained-safety325 receipt drift caused only by elapsed_seconds; exact failure retained in initial-acceptance-receipt-drift-failure.txt.
+Single permitted retry after canonicalizing elapsed_seconds:
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T090428Z-cycle121-artifacts/source_mapping_v9/run_acceptance.py
+Result: candidate component aggregate 2714 + 19*2 + 260*2 + (65-63)*2 = 3276; accounting controls 16/16 x2; retained Safety 325/325 x2; current repository gate 65/65 x2; all retained matrices passed.
+Unsafe accepts / false rejects / untyped errors / wrong-type hashes / FD delta / outcome drift / classification drift: 0/0/0/0/0/0/0.

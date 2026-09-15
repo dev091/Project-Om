@@ -1,0 +1,9 @@
+2026-09-15T09:27:04Z
+Command: PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T090428Z-cycle121-artifacts/source_mapping_v9/run_acceptance.py
+Exit: 1
+Observed: retained-safety325 receipt drift
+Diagnosis: the reused Safety probe emitted nondeterministic elapsed_seconds in otherwise identical canonical receipts.
+Receipt 1 SHA-256: f0032bcba7da5817f5a23cfdcb425e6c3dfeae3bf50c525ea0cab0b12e303325
+Receipt 2 SHA-256: 7f677fe0a9340af0585e22fdc7114d31c1a6e382359a7c5a22291a65a34a7080
+Only differing field: elapsed_seconds.
+Remediation: canonicalize elapsed_seconds to $ELAPSED before the single permitted retry. No candidate behavior or test classification changed.
