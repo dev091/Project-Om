@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T055505Z",
-  "manifest_revision": 302,
+  "cycle_id": "20260915T071335Z",
+  "manifest_revision": 303,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21584,7 +21584,63 @@
         "recovery_execution_reference": "/root/cycle119_pr48_safety",
         "gate_promotions": 0
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v7-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle120_pr49_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T07:14:00Z",
+      "started_at": "2026-09-15T07:14:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v7-1"
+      ],
+      "question": "Does frozen exact PR49 close C118-SAF-001 and remain fail-closed at public/internal boundaries?",
+      "ownership": "Read-only PR49; exclusive review/cycle120-pr49-mapping-v7-safety branch and cycle120 source_mapping_v7_safety artifacts; independent from Metrology/implementer.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/51 payloads and root",
+        "Replay documented2712",
+        "Fresh benign direct-helper/raw/identity/path/parser/resource cases twice",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent PR49 Safety verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v7-metrology-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle120_pr49_metrology",
+      "status": "running",
+      "queued_at": "2026-09-15T07:14:00Z",
+      "started_at": "2026-09-15T07:14:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v7-1"
+      ],
+      "question": "Is frozen exact PR49 independently reproducible with exact roots and typed failures across environment perturbations?",
+      "ownership": "Read-only PR49; exclusive review/cycle120-pr49-mapping-v7-metrology branch and cycle120 source_mapping_v7_metrology artifacts; independent from Safety/implementer.",
+      "acceptance_criteria": [
+        "Clean-room authenticate objects and recompute eligible set/blob IDs/preimage/root twice",
+        "Replay2712 across checkout/order/hashseed/locale/TZ/interpreter/path variants",
+        "Verify typed direct-helper failures and resource/receipt stability",
+        "Zero unexplained variance/untyped/misclassification/drift",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent PR49 Metrology verdict",
+        "No mapping/auth/body/raw/gate promotion"
+      ]
     }
   ],
-  "updated_at": "2026-09-15T06:19:03Z"
+  "updated_at": "2026-09-15T07:14:00Z"
 }
