@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 241,
+    "completed": 243,
     "failed": 90,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T090428Z",
-  "manifest_revision": 306,
+  "manifest_revision": 307,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -21807,7 +21807,7 @@
       "backend": "ChatGPT task-scoped collaboration agent",
       "queued_at": "2026-09-15T09:06:27.751Z",
       "started_at": "2026-09-15T09:06:27.751Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T09:14:57Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v8-1"
       ],
@@ -21825,14 +21825,30 @@
         "preimage_bytes": 16165,
         "payload_root": "07bbd7a396c188a52143d0b494913a2a6f02b15114684df73dfa93f80eafecb0",
         "candidate_documented_aggregate": 3272,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "evidence_head": "15b382374613f7951f5cf330f208f371adcb9396",
+        "evidence_tree": "9f62bdb1a9bf0b6ad00ff2908c68e2518babf9a0",
+        "evidence_manifest_blob": "2311c1840813e218826fc17388be06160e2552d8",
+        "evidence_payloads": "27/27",
+        "evidence_root": "d2ff2e9d37043e4a867b09096af90d5dcdba0a7fa92fe2769c6a3f13688401f4",
+        "supplied_replay": "3272/3272",
+        "fresh": "325/325 x2",
+        "fresh_receipt_sha256": "6c0f7acd4a56b4e2815534f6b0395f30ce99e903dfdb662e953de831672c0ca6",
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "outcome_drift": 0,
+        "classification_drift": 0,
+        "preserved_environment_failure": "/usr/bin/python3 stopped after43 tests with3 dependency import errors; one diagnosed retry on supported interpreter passed."
       },
       "task_id": "phase1-source-body-shared-key-mapping-v8-safety-1",
       "agent_id": "safety_ethics_governance::skeptic_red_team",
       "team_id": "safety_ethics_governance",
       "role": "skeptic_red_team",
       "execution_reference": "/root/cycle121_pr50_safety",
-      "status": "running",
+      "status": "completed",
       "question": "Does frozen exact PR50 reject all decoded surrogate and adjacent parser/type/path/resource attacks without regression?",
       "ownership": "Read-only PR50; exclusive review/cycle121-pr50-mapping-v8-safety branch and cycle121 source_mapping_v8_safety artifacts; independent from Metrology.",
       "acceptance_criteria": [
@@ -21845,13 +21861,16 @@
       "desired_outcomes": [
         "Independent exact-head Safety verdict",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE. Exact62/62 and16165-byte root07bbd7a3 authenticated. Supplied3272/3272; fresh325/325x2; unsafe,false,untyped,wrong-hash,FD,outcome/classification drift0. C120-SAF-001 falsified for exact PR50. Unsupported /usr/bin/python3 dependency failure preserved; single supported-interpreter recovery passed.",
+      "error": null,
+      "output_sha256": "d2ff2e9d37043e4a867b09096af90d5dcdba0a7fa92fe2769c6a3f13688401f4"
     },
     {
       "backend": "ChatGPT task-scoped collaboration agent",
       "queued_at": "2026-09-15T09:06:27.751Z",
       "started_at": "2026-09-15T09:06:27.751Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T09:19:54.742Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v8-1"
       ],
@@ -21869,14 +21888,42 @@
         "preimage_bytes": 16165,
         "payload_root": "07bbd7a396c188a52143d0b494913a2a6f02b15114684df73dfa93f80eafecb0",
         "candidate_documented_aggregate": 3272,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "evidence_head": "469ec923b76a2bb40a5294a10a04ea267af2f476",
+        "evidence_tree": "526f26192ee980fe9346896ec770ae777b816107",
+        "evidence_manifest_blob": "90d90eefa52007a899ecfafea0f055eeb5a33961",
+        "evidence_payloads": "12/12",
+        "evidence_root": "0050097c",
+        "result_blob": "32aa034bb39d3445f967923a177d157fdc7d5260",
+        "full_replays": 4,
+        "repository_gate": "65/65 x2 each",
+        "fresh": "41/41 x4",
+        "repeat_validations": 1000,
+        "receipt_sha256": "14996aac",
+        "correct_aggregate": 3276,
+        "declared_aggregate": 3272,
+        "findings": [
+          {
+            "id": "C121-MET-001",
+            "severity": "MEDIUM",
+            "summary": "root-covered aggregate undercounts four executions"
+          }
+        ],
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "outcome_drift": 0,
+        "classification_drift": 0,
+        "host_path_drift": 0
       },
       "task_id": "phase1-source-body-shared-key-mapping-v8-metrology-1",
       "agent_id": "metrology_verification::reproducibility_reviewer",
       "team_id": "metrology_verification",
       "role": "reproducibility_reviewer",
       "execution_reference": "/root/cycle121_pr50_metrology",
-      "status": "running",
+      "status": "completed",
       "question": "Are frozen exact PR50 identities, roots, corrected counts, receipts and typed failures independently reproducible across environment perturbations?",
       "ownership": "Read-only PR50; exclusive review/cycle121-pr50-mapping-v8-metrology branch and cycle121 source_mapping_v8_metrology artifacts; independent from Safety.",
       "acceptance_criteria": [
@@ -21889,8 +21936,54 @@
       "desired_outcomes": [
         "Independent exact-head Metrology verdict",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "REJECT_BOUNDED_REPRODUCIBILITY_ACCOUNTING. Exact62/62 and16165-byte root07bbd7a3 reproduced twice. Four full replays plus fresh41/41x4 and1000 repeated validations deterministic; behavior counters0. C121-MET-001 MEDIUM: exact aggregate3276, not root-covered declared3272; arithmetic shortfall4.",
+      "error": null,
+      "output_sha256": "0050097c"
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v9-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle121_mapping_v9",
+      "status": "running",
+      "queued_at": "2026-09-15T09:19:54.742Z",
+      "started_at": "2026-09-15T09:19:54.742Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v8-safety-1",
+        "phase1-source-body-shared-key-mapping-v8-metrology-1"
+      ],
+      "question": "Can mapping v9 mechanically derive the exact3276 aggregate and bind an arithmetic self-check without changing the reviewed behavior?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v9-cycle121 branch and cycle121 source_mapping_v9 artifacts; lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Read both exact PR50 independent reviews before editing",
+        "Derive aggregate mechanically from named components and assert3276",
+        "Update every root-covered count without changing accepted behavior",
+        "Replay exact PR50 suites plus focused accounting regressions and repository gate twice",
+        "Zero unsafe,false,untyped,wrong-hash,FD,drift; manifest-last draft PR only on pass"
+      ],
+      "desired_outcomes": [
+        "Reviewable mapping-v9 accounting candidate or preserved failure",
+        "No mapping/auth/body/raw/gate promotion"
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "34c3be2bcc736c515cc08749da4e46dab182a3a8",
+        "source_state_blob": "c453e5da3c73c4df389a99b8525aa8824b297261",
+        "source_state_revision": 306,
+        "target_pr": 50,
+        "target_head": "32bbc0e28ea7977024e43f6324a7e59f74da9ae1",
+        "target_tree": "65b96e2bb4095557a7de2ba283d265ec56324b0b",
+        "safety_evidence_head": "15b382374613f7951f5cf330f208f371adcb9396",
+        "metrology_evidence_head": "469ec923b76a2bb40a5294a10a04ea267af2f476",
+        "finding": "C121-MET-001",
+        "correct_aggregate": 3276,
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T09:06:27.751Z"
+  "updated_at": "2026-09-15T09:19:54.742Z"
 }
