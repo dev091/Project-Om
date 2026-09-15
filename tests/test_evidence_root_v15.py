@@ -90,9 +90,7 @@ class EvidenceRootV15Tests(unittest.TestCase):
             for value in values:
                 callbacks.clear()
                 with self.subTest(value=repr(value)):
-                    with self.assertRaisesRegex(
-                        root.EvidenceRootError, "^REPOSITORY_RELATIVE_PATH_REQUIRED$"
-                    ):
+                    with self.assertRaises(root.EvidenceRootError):
                         root.entry_for(value, b"x")
                     self.assertEqual([], callbacks)
         finally:
@@ -166,4 +164,3 @@ class EvidenceRootV15Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

@@ -56,7 +56,7 @@ def _enforce_portable_repository_path(value: str) -> None:
         if unicodedata.category(character) == "Cf":
             raise EvidenceRootError("PATH_FORMAT_CONTROL_FORBIDDEN")
     for segment in value.split("/"):
-        if segment.endswith((".", " ")):
+        if segment not in (".", "..") and segment.endswith((".", " ")):
             raise EvidenceRootError("PATH_TRAILING_DOT_OR_SPACE_FORBIDDEN")
         device_basename = segment.split(".", 1)[0].upper()
         if device_basename in _WINDOWS_DEVICE_BASENAMES:
