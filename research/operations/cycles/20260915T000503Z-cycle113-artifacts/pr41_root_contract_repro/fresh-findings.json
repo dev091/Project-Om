@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "task_id": "P1-W01-C113-PR41-REPRO",
+  "runs": 2,
+  "fresh_test_methods_per_run": 14,
+  "outcome_drift": 0,
+  "findings": [
+    {
+      "id": "C113-REP-001",
+      "severity": "HIGH",
+      "title": "JSON duplicate keys remain ambiguous",
+      "observation": "The loader uses the default json.load policy. Duplicate top-level payloads keys and duplicate entry path keys are accepted with last-key-wins semantics instead of typed rejection.",
+      "falsification_condition": "Use a duplicate-key-rejecting parser and show both raw duplicate-key fixtures fail with PayloadRootError before root construction."
+    },
+    {
+      "id": "C113-REP-002",
+      "severity": "HIGH",
+      "title": "Declared eligible-set and bound-manifest rules are not enforced",
+      "observation": "The CLI accepts an arbitrary caller-supplied manifest, unknown root keys, an extra payload and a caller-updated root as matches_expected=true. The root function also accepts a self-referential artifact-manifest.json payload although the declared contract excludes the manifest itself.",
+      "falsification_condition": "Bind the exact repository/head/path/blob/bytes or require an explicit immutable expected identity, reject unknown root keys, enforce the eligible set and reject manifest self-inclusion/cycles before hashing."
+    },
+    {
+      "id": "C113-REP-003",
+      "severity": "MEDIUM",
+      "title": "Non-UTF-8-encodable JSON path escapes typed validation",
+      "observation": "A JSON path containing a lone surrogate passes _canonical_path and raises raw UnicodeEncodeError during ordering rather than PayloadRootError.",
+      "falsification_condition": "Validate UTF-8 encodability inside the typed path validator and show the retained lone-surrogate fixture fails with PayloadRootError."
+    }
+  ],
+  "non_findings": [
+    "Existing 5/5 payload bytes, Git blobs, sizes and SHA-256 identities authenticate exactly.",
+    "Declared compact JSON plus terminal LF reproduces the exact 1,277-byte historical preimage and root.",
+    "Package 7/7 payload identities and the separate path-NUL-sha256-NUL-size-LF package root authenticate exactly.",
+    "Input order is normalized by UTF-8 path bytes; ASCII separator, dot-segment, control, digest/blob-format and size-type controls reject.",
+    "NFC and NFD spellings remain distinct byte identities; no silent Unicode normalization occurred.",
+    "Terminal LF, whitespace and the explicit zero-byte domain tag are digest-significant and independently demonstrated."
+  ]
+}

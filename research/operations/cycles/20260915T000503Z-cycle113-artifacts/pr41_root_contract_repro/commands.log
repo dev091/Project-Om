@@ -1,0 +1,20 @@
+python -m py_compile research/operations/cycles/20260915T000503Z-cycle113-artifacts/pr41_root_contract_repro/independent_replay.py research/operations/cycles/20260915T000503Z-cycle113-artifacts/pr41_root_contract_repro/test_ambiguities.py
+# PASS
+
+python research/operations/cycles/20260915T000503Z-cycle113-artifacts/pr41_root_contract_repro/independent_replay.py
+# PASS twice: original 5/5 exact, 1,277-byte preimage/root exact; package 7/7 exact, 1,227-byte preimage/root exact.
+
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+PYTHONHASHSEED=23 LC_ALL=C.UTF-8 TZ=UTC python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# PASS 6/6 on each run; 12 executions, zero drift.
+
+python -m unittest research/operations/cycles/20260915T000503Z-cycle113-artifacts/pr41_root_contract_repro/test_ambiguities.py -v
+PYTHONHASHSEED=17 LC_ALL=C.UTF-8 TZ=UTC python -m unittest research/operations/cycles/20260915T000503Z-cycle113-artifacts/pr41_root_contract_repro/test_ambiguities.py -v
+# PASS 14/14 on each run; observations include four contract-contradicting accepts and one untyped exception per run.
+
+python -m unittest discover -s tests -v
+# PASS 147/147 on exact reconstructed source tree. Benign StarletteDeprecationWarning retained; no test failure.
+
+python independent package/root checks
+# PR #41 head fa03b4d4492d91a3536e1efdfe7813b15781a8fb; tree 1208987a435763fbaea11ee53e79d410a1872f8f; parent/payload commit 155600e2c476e1b501a04788a40f2e27b1852c80.
+# Package manifest local Git blob fc8f982ed0fe4ee4dcb3667dc6ba3fdebe0b8f09, size 3,153, SHA-256 715f2adfe5604e7e211a9ecaf7f85df0db3c6f0cf6071ba97abb1f83f75b6b9b.
