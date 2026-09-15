@@ -1,0 +1,11 @@
+runtime_id=/root/cycle123_mapping_v10
+source_pr51_head=847662b2566b86ebc450f1748d8f63a6ce75743c
+source_pr51_tree=00d67c431d41a8c8245d92be4725fe38127459f5
+execution_commit=8073d27d851ecb11ed48090782c151c89953d7ca
+execution_tree=1b148d6bcf69bd36d62fc0808c9ce361db305f10
+python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/accounting_focus.py
+python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/remediation_focus.py
+python3 -m unittest -v tests.test_acceptance_accounting_v10 tests.test_source_body_shared_key_mapping
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python3 research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/run_acceptance.py
+result=PASS
+retry_count=0
