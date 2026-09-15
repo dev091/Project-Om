@@ -13,13 +13,15 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
-DOCUMENT_CANDIDATE_ID = "C115-SOURCE-BODY-SHARED-KEY-MAPPING-V5"
+DOCUMENT_CANDIDATE_ID = "C117-SOURCE-BODY-SHARED-KEY-MAPPING-V6"
 NON_AUTHORITY_NOTICE = (
     "This explicit mapping establishes repository identity only. Rights disposition, "
     "publisher authentication, independent acquisition and source-body bytes remain "
     "separate fail-closed gates."
 )
 MAX_JSON_INTEGER_DIGITS = 128
+MAX_JSON_BYTES = 1_000_000
+MAX_JSON_DEPTH = 64
 
 
 class MappingAuthorityError(ValueError):
@@ -59,11 +61,45 @@ def _reject_json_float(value: str) -> float:
     raise MappingAuthorityError("JSON_FLOAT_REJECTED")
 
 
-def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
+def _enforce_json_depth(raw: bytes, *, max_depth: int = MAX_JSON_DEPTH) -> None:
+    """Bound structural nesting with a byte scanner before the recursive decoder.
+
+    Brackets inside JSON strings are ignored and malformed string escapes are
+    left for the strict JSON decoder.  This preflight's only authority is the
+    maximum nesting bound; it never attempts to accept a document.
+    """
+    depth = 0
+    in_string = False
+    escaped = False
+    for byte in raw:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif byte == 0x5C:  # backslash
+                escaped = True
+            elif byte == 0x22:  # double quote
+                in_string = False
+            continue
+        if byte == 0x22:
+            in_string = True
+        elif byte in (0x7B, 0x5B):  # { [
+            depth += 1
+            if depth > max_depth:
+                raise MappingAuthorityError("JSON_DEPTH_OUT_OF_RANGE")
+        elif byte in (0x7D, 0x5D):  # } ]
+            depth = max(0, depth - 1)
+
+
+def strict_json(raw: bytes, *, max_bytes: int = MAX_JSON_BYTES) -> dict[str, Any]:
     if type(raw) is not bytes:
         raise MappingAuthorityError("RAW_BYTES_REQUIRED")
+    if type(max_bytes) is not int:
+        raise MappingAuthorityError("TYPED_INTEGER_REQUIRED", "strict_json.max_bytes")
+    if max_bytes < 1 or max_bytes > MAX_JSON_BYTES:
+        raise MappingAuthorityError("JSON_SIZE_LIMIT_OUT_OF_RANGE")
     if not raw or len(raw) > max_bytes:
         raise MappingAuthorityError("JSON_SIZE_OUT_OF_RANGE")
+    _enforce_json_depth(raw)
     try:
         value = json.loads(
             raw.decode("utf-8", errors="strict"),
@@ -141,6 +177,10 @@ IDENTITY_KEYS = {
 
 
 def _verify_identity(identity: dict[str, Any], raw: bytes, expected: dict[str, Any]) -> None:
+    # Internal raw consumer is independently fail-closed.  Callers cannot
+    # bypass the public boundary and make a bytes-like value reach len/hash.
+    if type(raw) is not bytes:
+        raise MappingAuthorityError("RAW_BYTES_REQUIRED", "_verify_identity.raw")
     _exact_keys(identity, IDENTITY_KEYS, "authority_record")
     for field in ("record_id", "commit", "path", "mode", "object_type", "git_blob", "sha256"):
         _typed_string(identity[field], f"authority_record.{field}")
@@ -225,7 +265,7 @@ def validate_mapping(
     }, "mapping_document")
     for field in ("schema_version", "candidate_id", "non_authority_notice"):
         _typed_string(document[field], f"mapping_document.{field}")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v5":
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v6":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
     if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
         raise MappingAuthorityError("CANDIDATE_ID_DRIFT")

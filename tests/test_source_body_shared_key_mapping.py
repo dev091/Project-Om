@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, git_blob_sha1, val
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V5 = ROOT / "research/operations/cycles/20260915T015545Z-cycle115-artifacts/source_mapping_v5"
-MAPPING = (V5 / "shared-key-mapping.v5.json").read_bytes()
+V6 = ROOT / "research/operations/cycles/20260915T035727Z-cycle117-artifacts/source_mapping_v6"
+MAPPING = (V6 / "shared-key-mapping.v6.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -229,6 +229,47 @@ class SourceMappingTests(unittest.TestCase):
             self.assertEqual(["bytes"], observed)
         finally:
             target.hashlib.sha1 = original
+
+    def test_internal_identity_helper_rejects_non_exact_bytes_before_hashing(self):
+        import src.council.source_mapping as target
+
+        expected = copy.deepcopy(target.EXPECTED_IDENTITIES["REPO-WATER-REFERENCE"])
+        original = target.hashlib.sha256
+        observed = []
+
+        def spy(value=b""):
+            observed.append(type(value).__name__)
+            return original(value)
+
+        target.hashlib.sha256 = spy
+        try:
+            for wrong in (bytearray(WATER), memoryview(WATER), WATER.decode("utf-8"), None, False):
+                with self.subTest(wrong_type=type(wrong).__name__):
+                    observed.clear()
+                    with self.assertRaisesRegex(MappingAuthorityError, "^RAW_BYTES_REQUIRED"):
+                        target._verify_identity(copy.deepcopy(expected), wrong, copy.deepcopy(expected))
+                    self.assertEqual([], observed)
+        finally:
+            target.hashlib.sha256 = original
+
+    def test_json_limit_type_range_and_predecode_depth_are_typed(self):
+        import src.council.source_mapping as target
+
+        class IntSubclass(int):
+            pass
+
+        for wrong in (None, True, 1.0, "100", IntSubclass(100), [], {}):
+            with self.subTest(wrong_type=type(wrong).__name__):
+                with self.assertRaises(MappingAuthorityError):
+                    target.strict_json(b"{}", max_bytes=wrong)
+        for wrong in (0, -1, target.MAX_JSON_BYTES + 1):
+            with self.subTest(wrong=wrong):
+                with self.assertRaisesRegex(MappingAuthorityError, "^JSON_SIZE_LIMIT_OUT_OF_RANGE"):
+                    target.strict_json(b"{}", max_bytes=wrong)
+        too_deep = (b'{"a":' * (target.MAX_JSON_DEPTH + 1)) + b"0" + (b"}" * (target.MAX_JSON_DEPTH + 1))
+        with self.assertRaisesRegex(MappingAuthorityError, "^JSON_DEPTH_OUT_OF_RANGE"):
+            target.strict_json(too_deep)
+        self.assertEqual({"text": "[{}]"}, target.strict_json(b'{"text":"[{}]"}'))
 
     def test_document_identity_and_non_authority_notice_are_exact(self):
         for field, replacement, code in [
