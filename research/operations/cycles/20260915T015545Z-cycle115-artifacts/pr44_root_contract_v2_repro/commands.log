@@ -1,0 +1,14 @@
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# 6/6 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# 6/6 PASS
+python -m unittest research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/test_payload_root_v2.py -v
+# 20/20 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/test_payload_root_v2.py -v
+# 20/20 PASS
+python research/operations/cycles/20260915T015545Z-cycle115-artifacts/pr44_root_contract_v2_repro/fresh_repro_review.py
+# 24 cases: 7 contract failures = 5 unexpected accepts + 2 untyped errors
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python research/operations/cycles/20260915T015545Z-cycle115-artifacts/pr44_root_contract_v2_repro/fresh_repro_review.py
+# identical semantic counts and canonical receipt sha256 b2c3da52... after removing environment fields
+/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest discover -s tests
+# 147/147 PASS; one retained StarletteDeprecationWarning

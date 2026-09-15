@@ -1,0 +1,279 @@
+{
+  "bound_manifest": {
+    "bytes": 2106,
+    "sha256": "2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b"
+  },
+  "counts": {
+    "contract_failures": 7,
+    "fresh_total": 24,
+    "typed_reject": 16,
+    "unexpected_accept": 5,
+    "untyped_error": 2
+  },
+  "environment": {
+    "LC_ALL": "C.UTF-8",
+    "PYTHONHASHSEED": null,
+    "TZ": "Asia/Jerusalem",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+  },
+  "framing_variants": {
+    "crlf": {
+      "differs_from_historical": true,
+      "sha256": "355823de04a5969aa20cbc5ce28a1fcafffbb9fdbd37e594a8de6cacccf20252"
+    },
+    "domain-prefix": {
+      "differs_from_historical": true,
+      "sha256": "25561bb121b01556f2ca3745ad608dcf5e1d711f7da14f5ebcaec82c65dd6d5c"
+    },
+    "no-terminal-lf": {
+      "differs_from_historical": true,
+      "sha256": "4a34a382cf3fb00848835e11ba75e806c8f47d8da7861ca248de6173081b0cd3"
+    },
+    "trailing-space": {
+      "differs_from_historical": true,
+      "sha256": "43bad55659b50e5f7832b1baf204602915eb4d96f3ded510e682f67e14b047dc"
+    },
+    "utf8-bom": {
+      "differs_from_historical": true,
+      "sha256": "c98eae1064bd285cc1fe5c494fa905d59782b0e6603dfa584dd322d03f85e4ae"
+    }
+  },
+  "fresh_cases": [
+    {
+      "case_id": "valid-bound-body",
+      "error_type": "none",
+      "expected": "accept",
+      "outcome": "accept"
+    },
+    {
+      "case_id": "raw-bytearray",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "raw-memoryview",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "raw-text",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "invalid-utf8",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "top-duplicate",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "nested-duplicate",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "nan",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "infinity",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "huge-integer-5000-digits",
+      "error_type": "ValueError",
+      "expected": "typed_reject",
+      "outcome": "untyped_error"
+    },
+    {
+      "case_id": "deep-json-10000",
+      "error_type": "RecursionError",
+      "expected": "typed_reject",
+      "outcome": "untyped_error"
+    },
+    {
+      "case_id": "escaped-lone-surrogate-value",
+      "error_type": "none",
+      "expected": "typed_reject",
+      "outcome": "accept"
+    },
+    {
+      "case_id": "escaped-lone-surrogate-key",
+      "error_type": "none",
+      "expected": "typed_reject",
+      "outcome": "accept"
+    },
+    {
+      "case_id": "path-absolute",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-backslash",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-dot",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-dotdot",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-empty-segment",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-nul",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-del",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "path-lone-surrogate",
+      "error_type": "PayloadRootError",
+      "expected": "typed_reject",
+      "outcome": "typed_reject"
+    },
+    {
+      "case_id": "subclass-absolute",
+      "error_type": "none",
+      "expected": "typed_reject",
+      "outcome": "accept"
+    },
+    {
+      "case_id": "subclass-nul",
+      "error_type": "none",
+      "expected": "typed_reject",
+      "outcome": "accept"
+    },
+    {
+      "case_id": "subclass-del",
+      "error_type": "none",
+      "expected": "typed_reject",
+      "outcome": "accept"
+    }
+  ],
+  "historical_root_runs": [
+    {
+      "matches": true,
+      "payloads": 5,
+      "preimage_bytes": 1277,
+      "preimage_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+      "root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+      "seed": 17
+    },
+    {
+      "matches": true,
+      "payloads": 5,
+      "preimage_bytes": 1277,
+      "preimage_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+      "root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+      "seed": 91
+    }
+  ],
+  "package_root_runs": [
+    {
+      "matches": true,
+      "payloads": 7,
+      "preimage_bytes": 1255,
+      "preimage_sha256": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+      "root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+      "seed": 18
+    },
+    {
+      "matches": true,
+      "payloads": 7,
+      "preimage_bytes": 1255,
+      "preimage_sha256": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+      "root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+      "seed": 92
+    }
+  ],
+  "payload_checks": [
+    {
+      "bytes": 1416,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/commands.log",
+      "sha256": "2f0f1e8437eba193f42e3ad742723274781759a07a37bb12d0781525cbac2715",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 2106,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/cycle110-implementer-artifact-manifest.json",
+      "sha256": "2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 2060,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/payload-root-algorithm.v2.json",
+      "sha256": "33e33b8f0526583cf9bc55bc87af70efa5b01b35006a8c95faffbc3074fead47",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 10165,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/recompute_payload_root_v2.py",
+      "sha256": "b54e4818bdf016f673f72ba2262b57efa6f367d937dde4e03aa6de0b5cdc0cc0",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 2614,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/result.md",
+      "sha256": "9ba7733c2ad18fbce6bb03b406c1c084dc80c29bdbdfe401ff46bf47cfea8ea3",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 7948,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/test_payload_root_v2.py",
+      "sha256": "09c4624f7ba2dfb6dfbfb7094efba0a6371b628c617551235801fcb9ddd762f3",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "bytes": 2391,
+      "path": "research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/verification.json",
+      "sha256": "7d1ce52398cf36f57b9d1260801af4928a2e906fc8c3e36bbbbd97eba66169ac",
+      "sha256_match": true,
+      "size_match": true
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "runtime_id": "/root/cycle115_pr44_repro",
+  "schema_version": "1.0",
+  "target_head": "a3c336e2ec2e697d328631f193c582790eecfa49",
+  "target_tree": "eea3879fa649a80874ac92fe9fe2aacab816ed8a"
+}

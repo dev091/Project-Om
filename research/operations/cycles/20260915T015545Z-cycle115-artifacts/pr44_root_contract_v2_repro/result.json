@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260915T015545Z-cycle115",
+  "task_id": "phase1-workbench-evidence-root-contract-v2-repro-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle115_pr44_repro",
+  "started_at": "2026-09-15T01:55:45Z",
+  "completed_at": "2026-09-15T02:05:59Z",
+  "repository": "dev091/Project-Om",
+  "target_pr": 44,
+  "target_head": "a3c336e2ec2e697d328631f193c582790eecfa49",
+  "target_tree": "eea3879fa649a80874ac92fe9fe2aacab816ed8a",
+  "authentication": "8/8 package objects plus manifest exact; bound source body exact",
+  "independent_recomputation": {
+    "historical_runs": "5/5 payloads, 1277-byte preimage, bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856 twice",
+    "package_runs": "7/7 payloads, 1255-byte line preimage, 1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0 twice",
+    "shuffled_order_drift": 0,
+    "framing_variants_distinct": "5/5"
+  },
+  "supplied_tests": {
+    "v1": "6/6 x2 PASS",
+    "v2": "20/20 x2 PASS",
+    "cli": "byte-identical x2",
+    "repository": "147/147 PASS"
+  },
+  "fresh_review": {
+    "cases_per_run": 24,
+    "runs": 2,
+    "typed_rejects_per_run": 16,
+    "unexpected_accepts_per_run": 5,
+    "untyped_errors_per_run": 2,
+    "contract_failures_per_run": 7,
+    "semantic_receipt_sha256": "b2c3da526060adca1e4971691244a0a19b05f1522ffd7f5ab2a85bf044c95d1e",
+    "semantic_drift": 0
+  },
+  "findings": [
+    {
+      "id": "C115-REP-001",
+      "severity": "HIGH",
+      "finding": "Malformed but valid UTF-8 JSON with a 5000-digit integer or 10000-deep array escapes as raw ValueError or RecursionError instead of PayloadRootError.",
+      "falsification": "Both inputs are rejected as PayloadRootError before any authority result and without unbounded parse behavior."
+    },
+    {
+      "id": "C115-REP-002",
+      "severity": "HIGH",
+      "finding": "parse_json_document accepts escaped lone-surrogate values and keys, contradicting the v2 parser contract that invalid Unicode is rejected.",
+      "falsification": "Recursive Unicode scalar validation rejects both documents as PayloadRootError."
+    },
+    {
+      "id": "C115-REP-003",
+      "severity": "MEDIUM",
+      "finding": "The public canonical_preimage path boundary uses isinstance rather than exact built-in types; crafted str subclasses bypass absolute/C0/DEL checks and are accepted.",
+      "falsification": "Exact built-in str/list/dict/int checks reject subclassed inputs before canonicalization."
+    }
+  ],
+  "scope_limit": "The fixed historical and package roots are reproducible; altered manifests are not accepted by load_bound_manifest_bytes because exact bytes are bound. Findings concern the published parser and public canonicalization boundary, so no production or institutional authority is established.",
+  "promotion_performed": false,
+  "verdict": "REJECT_EXACT_ROOTS_REPRODUCED_BUT_TYPED_PARSER_BOUNDARY_INCOMPLETE"
+}
