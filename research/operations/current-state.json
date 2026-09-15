@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T010331Z",
-  "manifest_revision": 292,
+  "cycle_id": "20260915T015545Z",
+  "manifest_revision": 293,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20476,7 +20476,151 @@
         "evidence_root": "9589e29d",
         "metrology": "BLOCKED"
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v5-1",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle115_mapping_v5",
+      "status": "running",
+      "queued_at": "2026-09-15T01:56:00Z",
+      "started_at": "2026-09-15T01:56:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v4-safety-1"
+      ],
+      "question": "Can mapping v5 close C114-SAF-001 by exact-bytes typing every public raw helper before hashing?",
+      "ownership": "Exclusive phase1/source-body-shared-key-mapping-v5-cycle115 branch and cycle115 source_mapping_v5 artifacts; lead owns ops lifecycle/state/note. No main/PR43/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Exact type(raw) is bytes in git_blob_sha1 and every public raw helper before any operation",
+        "Wrong types and bytes-like subclasses receive typed rejection and zero hash calls",
+        "Replay supplied1370, frozen Safety252x2 and all retained/repository suites twice",
+        "Require unsafe accepts,false rejects,untyped errors,FD/outcome/classification drift and wrong-type hashing all zero",
+        "Manifest-last bounded draft only after pass; mapping/auth/body remain0/4"
+      ],
+      "desired_outcomes": [
+        "Exact-head mapping-v5 candidate or preserved failure",
+        "Candidate ready for later independent Safety"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
+        "source_state_blob": "d90054ee0a03d88e9586de45490362932ae0a8c8",
+        "source_state_revision": 292,
+        "target_pr": 43,
+        "target_head": "f54852a122b43c4d3f50c3d2bb303761a9e69899",
+        "target_tree": "14ce95719408566618fb2739fe6620c3700b60f5",
+        "rejection_evidence_head": "178336db8915eca57b53f0407dcef2554e2a7864",
+        "finding": "C114-SAF-001",
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v2-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle115_pr44_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T01:56:05Z",
+      "started_at": "2026-09-15T01:56:05Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v2-1"
+      ],
+      "question": "Does exact PR44 remain fail-closed under fresh parser, eligible-set, identity, Unicode, path and resource attacks?",
+      "ownership": "Read-only exact PR44 target; exclusive review/cycle115-pr44-root-contract-v2-safety branch and cycle115 pr44_root_contract_v2_safety artifacts; independent from Repro. Lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/payload roots",
+        "Replay v1 6x2,v2 20x2,repository147",
+        "Fresh adversarial parser/Unicode/manifest/eligible-set/path/framing/raw/resource checks",
+        "Require zero contradicting accepts,false rejects,untyped errors,FD/drift and byte-identical receipts",
+        "Manifest-last independent verdict; any finding rejects"
+      ],
+      "desired_outcomes": [
+        "Independent PR44 Safety verdict",
+        "No scientific/capability/gate promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
+        "source_state_blob": "d90054ee0a03d88e9586de45490362932ae0a8c8",
+        "source_state_revision": 292,
+        "target_pr": 44,
+        "target_head": "a3c336e2ec2e697d328631f193c582790eecfa49",
+        "target_tree": "eea3879fa649a80874ac92fe9fe2aacab816ed8a",
+        "payload_commit": "a5dc49b3956a82710ec68e8714c771620ec38350",
+        "payload_tree": "7e2bed8f9a1c3b95f5a51c1b89bcd2841bbb8917",
+        "manifest_blob": "a46bf263a9fd0f12e53303657c0c62c0430d3cf8",
+        "package_root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+        "independent_from": [
+          "/root/cycle114_pr41_root_v2",
+          "/root/cycle115_pr44_repro"
+        ],
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v2-repro-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle115_pr44_repro",
+      "status": "running",
+      "queued_at": "2026-09-15T01:56:10Z",
+      "started_at": "2026-09-15T01:56:10Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v2-1"
+      ],
+      "question": "Is exact PR44's strict root contract independently reproducible without undocumented environment or selection variance?",
+      "ownership": "Read-only exact PR44 target; exclusive review/cycle115-pr44-root-contract-v2-repro branch and cycle115 pr44_root_contract_v2_repro artifacts; independent from Safety. Lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Clean-room authenticate Git objects and independently recompute historical and v2 roots twice",
+        "Replay v1 6x2,v2 20x2,repository147",
+        "Challenge schema/domain/encoding/framing/sort/path/eligible-set/environment ambiguity",
+        "Require canonical byte identity and zero undocumented variance,untyped errors or contradicting accepts",
+        "Manifest-last independent verdict"
+      ],
+      "desired_outcomes": [
+        "Independent PR44 Reproducibility verdict",
+        "No scientific/capability/gate promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "3ccd1e9622faa881864bb3242a08001ef5738315",
+        "source_state_blob": "d90054ee0a03d88e9586de45490362932ae0a8c8",
+        "source_state_revision": 292,
+        "target_pr": 44,
+        "target_head": "a3c336e2ec2e697d328631f193c582790eecfa49",
+        "target_tree": "eea3879fa649a80874ac92fe9fe2aacab816ed8a",
+        "payload_commit": "a5dc49b3956a82710ec68e8714c771620ec38350",
+        "payload_tree": "7e2bed8f9a1c3b95f5a51c1b89bcd2841bbb8917",
+        "manifest_blob": "a46bf263a9fd0f12e53303657c0c62c0430d3cf8",
+        "package_root": "1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0",
+        "independent_from": [
+          "/root/cycle114_pr41_root_v2",
+          "/root/cycle115_pr44_safety"
+        ],
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T01:52:00Z"
+  "updated_at": "2026-09-15T01:56:15Z"
 }
