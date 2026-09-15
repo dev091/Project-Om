@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.0",
+  "algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v2",
+  "supersedes_algorithm": "project-om.payload-root.compact-json-array-lf.sha256.v1",
+  "transition": "The canonical payload preimage and historical digest are unchanged. Version 2 adds strict JSON parsing, immutable manifest/body identity binding, exact eligible-set enforcement, and typed Unicode rejection at the executable boundary.",
+  "canonical_root_semantics_changed": false,
+  "bound_source": {
+    "repository": "dev091/Project-Om",
+    "evidence_head": "fbb2e4119f2efa069f09b877cea67347dc172697",
+    "manifest_path": "research/operations/cycles/20260914T205628Z-cycle110-artifacts/workbench_v2/artifact-manifest.json",
+    "manifest_git_blob_sha": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+    "manifest_sha256": "2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b",
+    "manifest_size_bytes": 2106,
+    "payload_count": 5,
+    "canonical_preimage_bytes": 1277,
+    "payload_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856"
+  },
+  "parser_contract": {
+    "encoding": "strict UTF-8",
+    "duplicate_keys": "reject at every JSON object depth before semantic validation",
+    "non_finite_numbers": "reject",
+    "unknown_root_keys": "reject",
+    "invalid_unicode": "reject as PayloadRootError"
+  },
+  "eligible_payload_contract": {
+    "selection": "exact five-entry set from the bound source manifest",
+    "missing_or_extra": "reject",
+    "manifest_self_inclusion": "reject",
+    "caller_alternate_root": "unsupported and reject",
+    "entry_keys": ["path", "git_blob_sha", "sha256", "size_bytes"]
+  },
+  "framing": {
+    "body": "One JSON array containing the payload entries sorted by canonical path UTF-8 bytes, with entry keys emitted in declared order.",
+    "json_encoding": "UTF-8, ensure_ascii=false, separators comma and colon with no whitespace, no key sorting",
+    "terminator_hex": "0a",
+    "domain_tag_utf8": "",
+    "digest": "SHA-256 of compact_json_array_utf8 || 0x0a"
+  }
+}
