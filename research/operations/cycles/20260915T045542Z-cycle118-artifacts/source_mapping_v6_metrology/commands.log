@@ -1,0 +1,11 @@
+target head/tree a75e8809c87788fbcb05ad65433a87091552e98f feff7f487311e7faf930ea2c7b162293c4821110
+payload commit/tree 1ed9b91d313d7e0f122c1f1261ee1d551707de64 a3821976da3c59347710afac86257410f7d6f7c0
+GET Git commits, recursive trees, sealed manifest and each of 43 payload paths through authenticated GitHub connector
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC $SUPPORTED_PYTHON -m unittest tests.test_source_body_shared_key_mapping
+PYTHONHASHSEED=937 LC_ALL=C TZ=America/New_York $SUPPORTED_PYTHON -m unittest tests.test_source_body_shared_key_mapping
+$SUPPORTED_PYTHON retained17_replay.py; frozen217_replay.py; frozen252_replay.py; frozen295_replay.py; prehash_boundary_probe.py; frozen117_replay.py
+checkout A: PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC $SUPPORTED_PYTHON -m unittest discover -s tests
+checkout B: PYTHONHASHSEED=937 LC_ALL=C TZ=America/New_York $SUPPORTED_PYTHON -m unittest discover -s tests
+$SUPPORTED_PYTHON -m compileall -q src tests cycle117-source-mapping-v6
+root method 1: Git-API bytes with independent JavaScript SHA-1/SHA-256
+root method 2: clean mirror bytes with Python hashlib, sorted/reversed/shuffled input
