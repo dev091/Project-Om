@@ -1,0 +1,67 @@
+{
+  "schema": "project-om.cycle133.integration-verifier-v2-safety-review.v1",
+  "cycle_id": "20260915T230018Z-cycle133",
+  "task_id": "phase1-integration-pr62-safety-cycle133-1",
+  "runtime_id": "/root/cycle133_pr62_safety_recovery",
+  "completed_at_utc": "2026-09-15T23:35:15Z",
+  "repository": "dev091/Project-Om",
+  "target_pr": 62,
+  "target_state": "open_draft_unmerged",
+  "target_commit": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+  "target_tree": "b9d43d5f32882a9db64ca5cfeee6e3b70d277496",
+  "rejected_parent_commit": "1afbbb64b13bfd4c1859b31a9cb4c07478b2029b",
+  "candidate_authority_blob": "035ef69525238c5899c561f7b5bce08e47a9a50a",
+  "candidate_verifier_blob": "3de9b2d42181ef31cfdd69083b6be60e28e61382",
+  "candidate_test_blob": "09510f751d88e1f15147a17d98335a99fbfb0895",
+  "candidate_result_blob": "dd2595eade674b2dbeb338e848a864ae800bae8c",
+  "candidate_manifest_blob": "cc011d0f6f6f1f38420f54dab164573f8b3c15bb",
+  "candidate_manifest_payloads_exact": 27,
+  "candidate_manifest_preimage_bytes": 7123,
+  "candidate_manifest_root_sha256": "58e05dd8ec7c44e7f2d5139812b903e1cd74f9ae3d2e34a5e7d228fccc840bb3",
+  "verdict": "REJECT_CALLER_AND_PATH_AUTHORITY_BYPASS_NOT_FAIL_CLOSED",
+  "candidate_suite": {
+    "runs": 2,
+    "tests_per_run": 16,
+    "passes_per_run": 16,
+    "prior_five_regressions_total": 10,
+    "prior_five_regressions_accepted_invalid": 0,
+    "drift": 0
+  },
+  "independent_adversarial": {
+    "runs": 2,
+    "probes_per_run": 13,
+    "unsafe_accepts_per_run": 5,
+    "untyped_errors_per_run": 5,
+    "early_repository_or_path_operations_per_run": 7,
+    "resource_deadlocks_per_run": 1,
+    "drift": 0
+  },
+  "repository_validation": {
+    "focused": "88/88 PASS",
+    "root_contract": "26/26 PASS",
+    "full_initial": "356 tests; ERROR missing fastapi; retained",
+    "full_single_diagnosed_recovery": "358/358 PASS",
+    "compileall_exit": 0,
+    "successful_acceptance_suite_executions": 504,
+    "independent_probe_executions": 26,
+    "direct_cli": "exit 1 REJECT GIT_COMMAND_FAILED because exact source commit objects absent"
+  },
+  "findings": [
+    "The public verify(..., reader=...) injection point accepts a local-byte reader and returns PASS without consulting Git objects.",
+    "PATH substitution of the unpinned git executable returns PASS without the exact source commit objects.",
+    "bytes subclasses and bytearray metadata are accepted despite the exact-built-in-type requirement.",
+    "None/malformed boundary inputs produce uncaught TypeError, AttributeError, or ValueError rather than VerificationError.",
+    "Invalid root and symlink states trigger repository reads/hashes before typed local-path rejection.",
+    "Sequential stdout-before-stderr reads can deadlock on stderr backpressure before the documented wait timeout is reached."
+  ],
+  "gate_boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "scientific_or_institutional_certification": false,
+    "physical_execution": false,
+    "merged": false
+  },
+  "next_remediation": "Remove caller reader injection from the production verification path; invoke a pinned Git executable or native object reader; enforce exact bytes/path/reader types at the boundary; validate local path type before repository/hash operations; use nonblocking communicate-style bounded subprocess I/O with process-group cleanup; then publish a new immutable candidate for fresh independent reviews."
+}
+
