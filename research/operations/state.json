@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 230,
-    "failed": 88,
+    "completed": 232,
+    "failed": 89,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T035727Z",
-  "manifest_revision": 297,
+  "manifest_revision": 298,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20961,10 +20961,10 @@
       "role": "computational_scientist",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle117_mapping_v6",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T03:58:00Z",
       "started_at": "2026-09-15T03:58:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T04:19:55Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v5-safety-1",
         "phase1-source-body-shared-key-mapping-v5-metrology-1"
@@ -20981,7 +20981,50 @@
       "desired_outcomes": [
         "Reviewable mapping-v6 candidate or preserved failure",
         "No institutional mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_FRESH_INDEPENDENT_SAFETY_AND_METROLOGY. Draft PR47 exact heada75e8809. Aggregate2180/2180 pass; unsafe,false,untyped,wrong-type-hash,FD,outcome/classification drift all0. 43/43 payloads,9032-byte sorted complete-line root9a52fa6c exact; absolute host paths0. Mapping/authenticated bodies remain0/4.",
+      "error": null,
+      "output_sha256": "9a52fa6c9b90fba5f3385f5809efbe52537afbb558956761d87414ab9147b204",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "30f454a427ca0cca28b9e7429583e50a1d766b33",
+        "source_state_blob": "68393a1aa48d749d2e5622e575389a0fd2308497",
+        "source_state_revision": 297,
+        "target_pr": 45,
+        "target_head": "5be0fe515b4ef2a7be862602d7d3b5ff4685a28e",
+        "safety_evidence_head": "f5b88e3e44c6ae0062672ec04de27c82e7db512a",
+        "metrology_evidence_head": "316965be8e0470673b6b1d5d407be9507e1d6fce",
+        "candidate_pr": 47,
+        "candidate_head": "a75e8809c87788fbcb05ad65433a87091552e98f",
+        "candidate_tree": "feff7f487311e7faf930ea2c7b162293c4821110",
+        "payload_commit": "1ed9b91d313d7e0f122c1f1261ee1d551707de64",
+        "payload_tree": "a3821976da3c59347710afac86257410f7d6f7c0",
+        "manifest_blob": "e24261fcf55daaea45bc87e150a1b81972190a4b",
+        "payloads_exact": "43/43",
+        "preimage_bytes": 9032,
+        "payload_root": "9a52fa6c9b90fba5f3385f5809efbe52537afbb558956761d87414ab9147b204",
+        "focused": "121/121 x2",
+        "retained17": "17/17 x2",
+        "frozen217": "217/217 x2",
+        "frozen295": "295/295 x2",
+        "frozen252": "252/252 x2",
+        "prehash": "18/18",
+        "cycle116_safety": "117/117 x2",
+        "repository_gate": "62/62 x2",
+        "aggregate_tests": 2180,
+        "unsafe_accepts": 0,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "drift": 0,
+        "absolute_host_paths": 0,
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0,
+        "preserved_false_start": "runner CLI arity failure; one corrected run"
+      }
     },
     {
       "task_id": "phase1-workbench-evidence-root-contract-v3-safety-1",
@@ -20990,10 +21033,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle117_pr46_safety",
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-15T03:58:00Z",
       "started_at": "2026-09-15T03:58:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T04:19:55Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v3-1"
       ],
@@ -21008,7 +21051,22 @@
       "desired_outcomes": [
         "Independent PR46 Safety verdict",
         "No scientific/capability/gate promotion"
-      ]
+      ],
+      "output": "FAILED_PLATFORM_FILTERED_NO_TESTS_NO_FINDINGS. Initial exact-head Safety assignment and the single permitted benign QA recovery were both filtered before execution; no independent verdict or artifact was produced.",
+      "error": "Platform policy filter on initial assignment and one permitted recovery; 0 tests, 0 findings.",
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "30f454a427ca0cca28b9e7429583e50a1d766b33",
+        "source_state_blob": "68393a1aa48d749d2e5622e575389a0fd2308497",
+        "source_state_revision": 297,
+        "target_pr": 46,
+        "target_head": "27abfeff7af256c45e72dec8f6d1e432662186ff",
+        "attempts": 2,
+        "tests": 0,
+        "findings": 0,
+        "gate_promotions": 0
+      }
     },
     {
       "task_id": "phase1-workbench-evidence-root-contract-v3-repro-1",
@@ -21017,10 +21075,10 @@
       "role": "reproducibility_reviewer",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle117_pr46_repro",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T03:58:00Z",
       "started_at": "2026-09-15T03:58:00Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T04:19:55Z",
       "dependencies": [
         "phase1-workbench-evidence-root-contract-v3-1"
       ],
@@ -21036,8 +21094,56 @@
       "desired_outcomes": [
         "Independent PR46 Reproducibility verdict",
         "No scientific/capability/gate promotion"
-      ]
+      ],
+      "output": "REJECT_BOUNDED_REPRODUCIBILITY_CONTRACT. Exact PR46 head/tree/manifest and10/10 payloads authenticated; supplied453 reproduced plus second repo147/147. Historical1277-byte rootbf474cfb and package root498a7470 exact; receipts stable across3 environments. Fresh checks per environment:0 unsafe,1 untyped embedded-NUL path error,1 pre-rejection 2097152-byte stdout materialization. Findings C117-REP-001/002.",
+      "error": null,
+      "output_sha256": "9989cdb49b3b338117f9548d612126b2750f117ac02510386d0147e4e2d50767",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "30f454a427ca0cca28b9e7429583e50a1d766b33",
+        "source_state_blob": "68393a1aa48d749d2e5622e575389a0fd2308497",
+        "source_state_revision": 297,
+        "target_pr": 46,
+        "target_head": "27abfeff7af256c45e72dec8f6d1e432662186ff",
+        "target_tree": "e6d2693a429a4995cc00230a9371784e9c3f3000",
+        "payload_commit": "16dab3857f1f3a892928c057a05e456756c1d0dc",
+        "payload_tree": "2c21ee9dfd2284bb3c4b005de6f283dad9a697dd",
+        "manifest_blob": "82f3435a19676e45783c7d28f26cdef7203457ec",
+        "candidate_payloads": "10/10 exact",
+        "package_root": "498a74709db33d578a8b69867107d4d10974c18a818fd3e0221f554bd8eed90b",
+        "historical_preimage_bytes": 1277,
+        "historical_root": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+        "supplied_aggregate": "453/453",
+        "second_repository_gate": "147/147",
+        "environments": 3,
+        "receipt_sha256": "90e83f5f",
+        "unsafe_accepts_per_environment": 0,
+        "untyped_errors_per_environment": 1,
+        "oversize_materializations_per_environment": 1,
+        "materialized_stdout_bytes": 2097152,
+        "documented_limit_bytes": 16384,
+        "findings": [
+          {
+            "id": "C117-REP-001",
+            "severity": "HIGH",
+            "summary": "embedded-NUL repository directory raises untyped ValueError"
+          },
+          {
+            "id": "C117-REP-002",
+            "severity": "HIGH",
+            "summary": "Git stdout is fully materialized before documented size rejection"
+          }
+        ],
+        "evidence_head": "c078a0eed77e0e75bc337b07a2075289c0710f08",
+        "evidence_tree": "a9b8fb5fa1ac0402a993115fae453a80d6a9a8e7",
+        "evidence_manifest_blob": "6426f06871145989f9d3228ac7e50b9103363ce3",
+        "evidence_payload_commit": "a9f2496a6017f9090aaee4cf388e698a436d398a",
+        "evidence_payload_tree": "22ead2e3e4c1639edb4aaad3e81c00a1ce7f9ce8",
+        "evidence_payloads": "31/31",
+        "evidence_root": "9989cdb49b3b338117f9548d612126b2750f117ac02510386d0147e4e2d50767",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T03:58:00Z"
+  "updated_at": "2026-09-15T04:19:55Z"
 }
