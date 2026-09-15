@@ -1,0 +1,35 @@
+{
+  "candidate": "C126-SOURCE-BODY-SHARED-KEY-MAPPING-V13-SAFETY-REVIEW",
+  "findings": [
+    {
+      "cases_per_run": 20,
+      "id": "C126-SAF-001",
+      "severity": "MEDIUM",
+      "summary": "Portable authority-path policy is not enforced: drive/colon, Windows reserved, trailing-dot/space, DEL/C1 and bidi-control paths are accepted."
+    }
+  ],
+  "fresh": {
+    "cases_per_run": 133,
+    "matched_per_run": 113,
+    "runs": 2,
+    "unsafe_accepts_per_run": 20
+  },
+  "key_and_callback_boundary": {
+    "attacker_callback_failures": 0,
+    "cycle125_key_attacks_reproduced_as_typed_rejects": true,
+    "wrong_type_hash_calls": 0
+  },
+  "repository_gate": "101/101 x2",
+  "retained_safety": "339/339 x2",
+  "runtime_id": "/root/cycle126_pr55_safety",
+  "target": {
+    "head": "496535934638c168f0ff3da978c2b9ebf1912019",
+    "manifest_blob": "484ec3b8655d5444c8744d8ba88263a5cc1e97b6",
+    "payload_count": 24,
+    "payload_preimage_bytes": 6211,
+    "payload_root_sha256": "bfad9f1dcec6e7b4a34486099aba4d66f6fb6e90c3260468f6b3daf1dec50ec6",
+    "tree": "44f9051c2d6716b1abbf7f7164feb50e22e36660"
+  },
+  "verdict": "REJECT_BOUNDED_PORTABLE_AUTHORITY_PATH_FAILURE"
+}
+
