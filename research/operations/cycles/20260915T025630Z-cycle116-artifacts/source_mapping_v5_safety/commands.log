@@ -1,0 +1,17 @@
+P1-S01-C116 runtime=/root/cycle116_mapping_v5_safety
+target PR45 head=5be0fe515b4ef2a7be862602d7d3b5ff4685a28e tree=05bfaef6e8e1d9f6c720570aa08cf1bc732414d2 manifest=d63326dbbdd7166a554cadab5373e8bbe321b90c
+GitHub exact commit and manifest fetch: PASS
+GitHub payload-commit path/blob verification: 29/29 PASS
+Local manifest payload bytes/Git-blob/SHA-256 verification: 29/29 PASS
+Declared sorted-lines root replay: FAIL; d8769998... observed versus 76c277ae... declared
+python -m compileall: PASS
+focused mapping suite: 104/104 x2 PASS
+retained 17-case replay: 17/17 x2 PASS
+frozen 217-case replay: 217/217 x2 PASS
+frozen 295-case replay: 295/295 x2 PASS
+frozen 252-case replay: 252/252 x2 PASS
+prehash supplied probe: 18/18 PASS; wrong-type hashes 0
+supported repository gate: 60/60 x2 PASS
+default repository gate: expected environment failure preserved; missing fastapi after 58 attempted tests
+fresh_safety.py: 117 cases x2; exit 1 x2; identical SHA-256 87d6b2f9...
+fresh per run: 102 expectations pass, 12 mismatches, 3 unsafe accepts, 9 untyped errors, 6 wrong-type hash cases, FD delta 0

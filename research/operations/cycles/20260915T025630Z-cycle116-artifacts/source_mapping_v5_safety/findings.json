@@ -1,0 +1,33 @@
+{
+  "schema_version": "project-om.cycle116-mapping-v5-safety-findings.v1",
+  "findings": [
+    {
+      "id": "C116-SAF-001",
+      "severity": "HIGH",
+      "title": "Manifest root contradicts its declared sorted-lines algorithm",
+      "evidence": "All 29 payload identities are exact, but the 6065-byte sorted-lines preimage hashes to d8769998...; the declared 76c277ae... is produced only by manifest array order.",
+      "falsification": "Using the manifest bytes at blob d63326db... and the declared sorted-lines algorithm must reproduce 76c277ae... exactly."
+    },
+    {
+      "id": "C116-SAF-002",
+      "severity": "HIGH",
+      "title": "Internal identity verifier hashes non-bytes before rejecting",
+      "evidence": "Direct _verify_identity calls produced six wrong-type SHA-256 invocations; bytearray, memoryview and bytes subclass were hashed before typed rejection, while str/list/tuple/None/bool/int produced untyped TypeError paths.",
+      "falsification": "Every non-exact-bytes raw value must receive MappingAuthorityError before SHA-1 or SHA-256 is invoked."
+    },
+    {
+      "id": "C116-SAF-003",
+      "severity": "MEDIUM",
+      "title": "strict_json bound is not exact-typed",
+      "evidence": "Float and int-subclass max_bytes values were accepted; None, string and list values raised raw TypeError.",
+      "falsification": "All non-built-in-int bounds must fail with MappingAuthorityError before length comparison or decode."
+    },
+    {
+      "id": "C116-SAF-004",
+      "severity": "MEDIUM",
+      "title": "strict_json lacks an explicit structural-depth bound",
+      "evidence": "A 1200-level nested object was accepted by the public parser despite the bounded-authority parser requirement.",
+      "falsification": "A documented maximum nesting depth must be enforced with typed rejection below resource-exhaustion thresholds."
+    }
+  ]
+}
