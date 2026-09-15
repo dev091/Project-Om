@@ -1,0 +1,8 @@
+python authenticate.py authentication.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python run_acceptance.py  # executed twice
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python frozen235_replay.py supplied-safety235-1.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python frozen235_replay.py supplied-safety235-2.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python retained_metrology31_replay.py supplied-metrology31-1.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python retained_metrology31_replay.py supplied-metrology31-2.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python fresh_safety.py fresh-safety-1.json
+PYTHONHASHSEED=0 LC_ALL=C.UTF-8 TZ=UTC python fresh_safety.py fresh-safety-2.json
