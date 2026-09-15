@@ -1,0 +1,16 @@
+role=safety_ethics_governance::skeptic_red_team
+target_pr=47
+target_head=a75e8809c87788fbcb05ad65433a87091552e98f
+target_tree=feff7f487311e7faf930ea2c7b162293c4821110
+payload_commit=1ed9b91d313d7e0f122c1f1261ee1d551707de64
+payload_tree=a3821976da3c59347710afac86257410f7d6f7c0
+manifest_blob=e24261fcf55daaea45bc87e150a1b81972190a4b
+python=/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python
+environment=PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8
+command_1=python research/operations/cycles/20260915T035727Z-cycle117-artifacts/source_mapping_v6/run_acceptance.py
+command_1_result=PASS supplied aggregate 2180/2180; focused 121/121x2, retained17 17/17x2, frozen217 217/217x2, frozen295 295/295x2, frozen252 252/252x2, prehash 18/18, frozen117 117/117x2, repository 62/62x2
+command_2=python fresh_safety.py fresh-safety-1.json
+command_2_result=217/235 matched; 9 unexpected accepts; 9 untyped errors; 0 false rejects/wrong-type hashes/FD delta
+command_3=python fresh_safety.py fresh-safety-2.json
+command_3_result=217/235 matched; 9 unexpected accepts; 9 untyped errors; 0 false rejects/wrong-type hashes/FD delta; normalized outcomes identical
+root_recomputation=43/43 payload identities; 9032 bytes; 9a52fa6c9b90fba5f3385f5809efbe52537afbb558956761d87414ab9147b204 exact

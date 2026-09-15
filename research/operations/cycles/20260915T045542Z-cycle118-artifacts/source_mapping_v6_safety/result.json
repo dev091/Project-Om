@@ -1,0 +1,68 @@
+{
+  "schema_version": "project-om.cycle118-pr47-mapping-v6-safety-result.v1",
+  "cycle_id": "20260915T045542Z",
+  "task_id": "phase1-source-body-shared-key-mapping-v6-safety-1",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle118_pr47_safety",
+  "source_operations_checkpoint": "2c9a001fb20910fb991181fa47192867a9465243",
+  "source_state_revision": 299,
+  "target": {
+    "pull_request": 47,
+    "head": "a75e8809c87788fbcb05ad65433a87091552e98f",
+    "tree": "feff7f487311e7faf930ea2c7b162293c4821110",
+    "payload_commit": "1ed9b91d313d7e0f122c1f1261ee1d551707de64",
+    "payload_tree": "a3821976da3c59347710afac86257410f7d6f7c0",
+    "manifest_blob": "e24261fcf55daaea45bc87e150a1b81972190a4b"
+  },
+  "authentication": {
+    "remote_payloads_exact": "43/43",
+    "local_payloads_exact": "43/43",
+    "preimage_bytes": 9032,
+    "root_sha256": "9a52fa6c9b90fba5f3385f5809efbe52537afbb558956761d87414ab9147b204",
+    "root_match": true
+  },
+  "supplied_replay": {
+    "status": "PASS",
+    "successful_executions": 2180,
+    "focused": "121/121 x2",
+    "retained17": "17/17 x2",
+    "frozen217": "217/217 x2",
+    "frozen295": "295/295 x2",
+    "frozen252": "252/252 x2",
+    "prehash": "18/18",
+    "frozen117": "117/117 x2",
+    "repository_gate": "62/62 x2"
+  },
+  "fresh_review": {
+    "runs": 2,
+    "cases_per_run": 235,
+    "matched_per_run": 217,
+    "unexpected_accepts_per_run": 9,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 9,
+    "wrong_type_hashes_per_run": 0,
+    "fd_delta_per_run": 0,
+    "normalized_outcome_drift": 0
+  },
+  "findings": [
+    {
+      "id": "C118-SAF-001",
+      "severity": "HIGH",
+      "title": "Depth preflight helper does not enforce its own exact raw-byte and integer boundary",
+      "evidence": "Direct _enforce_json_depth calls accept bytearray, memoryview, bytes/str subclasses, str, list, tuple, bool and int-subclass inputs; None/bool/int raw values and six max_depth wrong types raise untyped TypeError. Per run: 9 unexpected accepts and 9 untyped errors.",
+      "scope": "The public strict_json front door remained fail-closed in this review; the defect is the independently callable internal raw consumer used on the parser trust path.",
+      "falsification_condition": "On a separately versioned exact head, _enforce_json_depth rejects every non-built-in bytes raw value before iteration, requires an exact built-in integer max_depth within a documented range before comparison, and the frozen 235-case matrix passes twice with zero unexpected accept, untyped error, wrong-type hash, FD delta or drift."
+    }
+  ],
+  "gate_state": {
+    "mapping_candidate": "REJECTED_PENDING_REMEDIATION_AND_FRESH_REVIEW",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "verdict": "REJECT_EXACT_HEAD_INTERNAL_DEPTH_BOUNDARY_NOT_FAIL_CLOSED"
+}
