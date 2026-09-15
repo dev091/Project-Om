@@ -51,6 +51,8 @@ def _enforce_portable_repository_path(value: str) -> None:
         codepoint = ord(character)
         if codepoint <= 0x1F or 0x7F <= codepoint <= 0x9F:
             raise EvidenceRootError("PATH_CONTROL_CHARACTER_FORBIDDEN")
+        if character in _BIDI_CONTROLS:
+            raise EvidenceRootError("PATH_BIDI_CONTROL_FORBIDDEN")
         if unicodedata.category(character) == "Cf":
             raise EvidenceRootError("PATH_FORMAT_CONTROL_FORBIDDEN")
     for segment in value.split("/"):
