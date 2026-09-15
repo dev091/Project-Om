@@ -1,0 +1,12 @@
+2026-09-15T01:55:45Z START runtime=/root/cycle115_pr44_safety role=safety_ethics_governance::skeptic_red_team task=phase1-workbench-evidence-root-contract-v2-safety-1
+GET GitHub PR #44; authenticate head a3c336e2ec2e697d328631f193c582790eecfa49 tree eea3879fa649a80874ac92fe9fe2aacab816ed8a
+GET Git commit/tree/blob objects; authenticate payload commit a5dc49b3956a82710ec68e8714c771620ec38350 tree 7e2bed8f9a1c3b95f5a51c1b89bcd2841bbb8917 and manifest blob a46bf263a9fd0f12e53303657c0c62c0430d3cf8
+python authenticate_package.py -> PASS; 7/7 payload path/blob/SHA-256/size exact; package root 1c9b4f3af5590648334e6784d22c8110a81e16368eea3bef89c658ef90131fc0; historical preimage/root 1277/bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856
+python ../pr44v1/test_payload_root.py -> 6/6 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python ../pr44v1/test_payload_root.py -> 6/6 PASS
+python test_payload_root_v2.py -> 20/20 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python test_payload_root_v2.py -> 20/20 PASS
+/workspace/scratch/54c3adaf339c/cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest discover -s tests -v -> 147/147 PASS on unchanged PR44 source/test blob set; existing StarletteDeprecationWarning retained
+python fresh_safety.py -> exit 1; 80 cases; 66 pass; 13 unsafe accepts; 0 false rejects; 1 untyped error; FD delta 0
+TZ=Pacific/Kiritimati PYTHONHASHSEED=97 LC_ALL=C.UTF-8 python fresh_safety.py -> identical exit/counts/bytes; receipt SHA-256 c06adadfbcc52c48499792e3e058dbf44b98c2dbfcb996e510e65be00576bdaf
+2026-09-15T02:09:45Z RESULT verdict=REJECT findings=C115-SAF-001,C115-SAF-002,C115-SAF-003,C115-SAF-004 promotion=0 gate_change=0
