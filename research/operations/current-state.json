@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T015545Z",
-  "manifest_revision": 294,
+  "cycle_id": "20260915T025630Z",
+  "manifest_revision": 295,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -20709,7 +20709,161 @@
         "evidence_payloads": "15/15",
         "evidence_root": "8a7f4f544e90f26f0e8920ab9146e128746151b5e16451de47cf5598fce344c7"
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v5-safety-1",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle116_mapping_v5_safety",
+      "status": "running",
+      "queued_at": "2026-09-15T02:57:00Z",
+      "started_at": "2026-09-15T02:57:00Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v5-1"
+      ],
+      "question": "Does exact PR45 close C114-SAF-001 and remain fail-closed under fresh raw-boundary and authority attacks?",
+      "ownership": "Read-only exact PR45; exclusive review/cycle116-source-mapping-v5-safety branch and cycle116 source_mapping_v5_safety artifacts; independent from Metrology. Lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Authenticate exact head/tree/manifest/payloads and independently recompute root",
+        "Replay all1908 supplied executions including frozen252x2/prehash18/repo60x2",
+        "Fresh attack every raw boundary, manifest/JSON/identity/path/mapping/gate/resource boundary",
+        "Require zero unsafe,false,untyped,FD/outcome drift and wrong-type hashing; byte-identical receipts",
+        "Manifest-last independent verdict; any finding blocks"
+      ],
+      "desired_outcomes": [
+        "Independent mapping-v5 Safety verdict",
+        "No institutional mapping/auth/body/raw/gate promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
+        "source_state_blob": "0659a32001877f69e5762cca1b3e111bd99ce8c4",
+        "source_state_revision": 294,
+        "target_pr": 45,
+        "target_head": "5be0fe515b4ef2a7be862602d7d3b5ff4685a28e",
+        "target_tree": "05bfaef6e8e1d9f6c720570aa08cf1bc732414d2",
+        "payload_commit": "656c606e70efe6a9a97494bbaa97e4a5d1a87507",
+        "payload_tree": "6d59b45a7010bc42298f87d84f3b4d74075d124b",
+        "manifest_blob": "d63326dbbdd7166a554cadab5373e8bbe321b90c",
+        "payload_root": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
+        "independent_from": [
+          "/root/cycle115_mapping_v5",
+          "/root/cycle116_mapping_v5_metrology"
+        ],
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v5-metrology-1",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle116_mapping_v5_metrology",
+      "status": "running",
+      "queued_at": "2026-09-15T02:57:05Z",
+      "started_at": "2026-09-15T02:57:05Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v5-1"
+      ],
+      "question": "Is exact PR45's repository-backed mapping evidence independently reproducible without unexplained host variance?",
+      "ownership": "Read-only exact PR45; exclusive review/cycle116-source-mapping-v5-metrology branch and cycle116 source_mapping_v5_metrology artifacts; independent from Safety. Lead owns ops state/note.",
+      "acceptance_criteria": [
+        "Clean-room authenticate Git objects and independently recompute eligible set/blob IDs/preimage/root twice",
+        "Replay supplied matrices and repository gate on exact checkout",
+        "Test clean checkout,storage order,hash seed,locale,timezone,interpreter path,repeats and resource bounds",
+        "Require exact canonical identity and zero unexplained drift,untyped errors or misclassification",
+        "Manifest-last independent verdict and explicit corrections"
+      ],
+      "desired_outcomes": [
+        "Independent mapping-v5 Metrology verdict",
+        "No scientific/institutional promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
+        "source_state_blob": "0659a32001877f69e5762cca1b3e111bd99ce8c4",
+        "source_state_revision": 294,
+        "target_pr": 45,
+        "target_head": "5be0fe515b4ef2a7be862602d7d3b5ff4685a28e",
+        "target_tree": "05bfaef6e8e1d9f6c720570aa08cf1bc732414d2",
+        "payload_commit": "656c606e70efe6a9a97494bbaa97e4a5d1a87507",
+        "payload_tree": "6d59b45a7010bc42298f87d84f3b4d74075d124b",
+        "manifest_blob": "d63326dbbdd7166a554cadab5373e8bbe321b90c",
+        "payload_root": "76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec",
+        "independent_from": [
+          "/root/cycle115_mapping_v5",
+          "/root/cycle116_mapping_v5_safety"
+        ],
+        "institutional_mapping": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publication": 0,
+        "gate_promotions": 0
+      }
+    },
+    {
+      "task_id": "phase1-workbench-evidence-root-contract-v3-1",
+      "agent_id": "ai_for_science::computational_scientist",
+      "team_id": "ai_for_science",
+      "role": "computational_scientist",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "execution_reference": "/root/cycle116_root_contract_v3",
+      "status": "running",
+      "queued_at": "2026-09-15T02:57:10Z",
+      "started_at": "2026-09-15T02:57:10Z",
+      "finished_at": null,
+      "dependencies": [
+        "phase1-workbench-evidence-root-contract-v2-safety-1",
+        "phase1-workbench-evidence-root-contract-v2-repro-1"
+      ],
+      "question": "Can root-contract v3 close bounded JSON, exact-string/path and immutable Git-acquisition findings without changing workbench semantics?",
+      "ownership": "Exclusive phase1/workbench-evidence-root-contract-v3-cycle116 branch and cycle116 root_contract_v3 artifacts; lead owns ops state/note. No main/PR44/other branch/body/deployment/permission writes.",
+      "acceptance_criteria": [
+        "Bound raw/token/depth/width/string/numeric JSON and reject nonfinite/huge/deep/wide inputs with typed errors",
+        "Require exact built-in strings and portable path policy",
+        "Bind acquisition to immutable Git objects and reject filesystem aliases/traversal",
+        "Replay v1 6x2,v2 20x2,repo147,Safety80x2,Repro24x2 plus new controls",
+        "Manifest-last draft only after zero unsafe,false,untyped,FD/drift"
+      ],
+      "desired_outcomes": [
+        "Reviewable root-contract-v3 candidate or preserved failure",
+        "No workbench/scientific/capability promotion"
+      ],
+      "output": null,
+      "error": null,
+      "output_sha256": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "source_operations_head": "6a75e094ecbae228739cd0924441db1b5a452bde",
+        "source_state_blob": "0659a32001877f69e5762cca1b3e111bd99ce8c4",
+        "source_state_revision": 294,
+        "target_pr": 44,
+        "target_head": "a3c336e2ec2e697d328631f193c582790eecfa49",
+        "safety_evidence_head": "e4a44f009f2212fadab24aec603760d3895a023f",
+        "repro_evidence_head": "52968a9f2b1f4bea428851b24175bdd3a8e2d3c2",
+        "findings": [
+          "C115-SAF-001",
+          "C115-SAF-002",
+          "C115-SAF-003",
+          "C115-SAF-004",
+          "typed-parser-boundary-incomplete"
+        ],
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T02:28:00Z"
+  "updated_at": "2026-09-15T02:57:15Z"
 }
