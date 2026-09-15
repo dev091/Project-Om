@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260915T155556Z",
-  "manifest_revision": 331,
+  "cycle_id": "20260915T165833Z",
+  "manifest_revision": 332,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -23748,7 +23748,56 @@
         ],
         "institutional_mapping": "rejected_pending_mapping_v16_count_provenance"
       }
+    },
+    {
+      "task_id": "phase1-source-body-shared-key-mapping-v16-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Remediate Cycle128 C128-MET-001 on a separately versioned PR57 successor by deriving current repository-gate and aggregate counts from actual executed receipts instead of stale constants, with no weakening of accepted v15 behavior.",
+      "desired_outcomes": [
+        "Mechanically derived count provenance that cannot silently diverge from the executed repository gate",
+        "New bounded v16 candidate preserving PR57 Safety PASS behavior"
+      ],
+      "acceptance_criteria": [
+        "Base exactly on frozen PR57 head 32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac/tree45d87346493ef80c62ebe0fb33aafc67415e0748 and preserve Cycle128 Metrology rejection.",
+        "Reproduce the 71-declared versus126-executed mismatch and published3328/4014 versus correct3438/4124 totals.",
+        "Remove stale duplicated count authority: parse or bind exact machine-readable executed receipts, fail typed on missing/malformed/conflicting counts, derive aggregate mechanically, and test mutation/regression cases.",
+        "Preserve v15 all-Cf and raw-path ordering, exact-key and bounded-input behavior; run focused/boundary/Safety/fresh count tests and full repository gate twice.",
+        "Publish a new feature branch and draft PR with immutable manifest-last evidence; no merge, promotion, raw body publication or physical action."
+      ],
+      "ownership": "Exclusive new v16 feature branch/draft PR and Cycle129 implementation artifacts only; no PR57/prior/main/operations-state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "dependencies": [
+        "phase1-source-body-shared-key-mapping-v15-metrology-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-15T16:59:00.000Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "run_id": "20260915T165833Z-mapping-v16",
+      "execution_reference": "/root/cycle129_mapping_v16",
+      "started_at": "2026-09-15T16:59:00.000Z",
+      "finished_at": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260915T165833Z",
+        "source_operations_head": "ba5910ef01708fb143bc2b5cea938ec2a1d89143",
+        "source_state_blob": "64d5ceab196dca468909a1d77eef317d2e7bcf4d",
+        "source_state_revision": 331,
+        "target_pr": 57,
+        "target_head": "32f9acc6dcaff0cb848fc7e28f4b3b1bcc7cd4ac",
+        "target_tree": "45d87346493ef80c62ebe0fb33aafc67415e0748",
+        "target_manifest_blob": "d5b2c22136bc5adee009edec2d3323675b5c189e",
+        "metrology_result_blob": "a1423f015b70bf699b731343d1c4e0bd87028c3b",
+        "safety_result_blob": "46dc43933b86c1aec4ccd3251be97d12d93e15f6",
+        "acquisitions": "0/4",
+        "authenticated_bodies": "0/4",
+        "raw_publications": 0,
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-15T16:38:00.000Z"
+  "updated_at": "2026-09-15T16:59:00.000Z"
 }
