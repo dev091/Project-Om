@@ -11,8 +11,9 @@ import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-MANIFEST = json.loads((HERE / "artifact-manifest.json").read_text(encoding="utf-8"))
-BOUND = json.loads((HERE / "cycle110-implementer-artifact-manifest.json").read_text(encoding="utf-8"))
+CANDIDATE = HERE / "candidate"
+MANIFEST = json.loads((CANDIDATE / "artifact-manifest.json").read_text(encoding="utf-8"))
+BOUND = json.loads((CANDIDATE / "cycle110-implementer-artifact-manifest.json").read_text(encoding="utf-8"))
 
 
 def git_blob_sha1(raw: bytes) -> str:
@@ -47,7 +48,7 @@ def independent_package_root(payloads: list[dict]) -> str:
 
 
 def load_candidate():
-    spec = importlib.util.spec_from_file_location("candidate", HERE / "root_contract_v3.py")
+    spec = importlib.util.spec_from_file_location("candidate", CANDIDATE / "root_contract_v3.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -68,7 +69,7 @@ def main() -> int:
     module = load_candidate()
     payload_checks = []
     for item in MANIFEST["payloads"]:
-        local = HERE / pathlib.PurePosixPath(item["path"]).name
+        local = CANDIDATE / pathlib.PurePosixPath(item["path"]).name
         raw = local.read_bytes()
         payload_checks.append(
             {
