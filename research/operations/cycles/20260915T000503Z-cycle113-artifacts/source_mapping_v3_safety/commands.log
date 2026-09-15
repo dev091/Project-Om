@@ -1,0 +1,12 @@
+P1-S01-C113-MAPPING-V3-SAFETY runtime=/root/cycle113_mapping_v3_safety
+python cycle113_mapping_v3_safety/authenticate_candidate.py -> EXIT 1; 17/17 payload identities; declared root 543da67c... != recomputed b2cf4d19...
+python -m compileall -q src tests research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3 -> EXIT 0
+python -m unittest tests.test_source_body_shared_key_mapping -> EXIT 0; 17 methods; 69 cases; repeated twice
+python research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3/retained17_replay.py . -> EXIT 0; 17/17; repeated twice
+python research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3/frozen217_replay.py -> EXIT 0; 217/217; repeated twice
+python -m unittest discover -s tests -> EXIT 0; 58/58; repeated twice
+python cycle113_mapping_v3_safety/fresh_safety_harness.py cycle113_mapping_v3_safety/fresh-run-1.json -> EXIT 1; 295 cases; 21 untyped errors
+python cycle113_mapping_v3_safety/fresh_safety_harness.py cycle113_mapping_v3_safety/fresh-run-2.json -> EXIT 1; 295 cases; 21 untyped errors
+python cycle113_mapping_v3_safety/prehash_boundary_probe.py -> EXIT 0; 6/6 wrong-type inputs reached sha256 before typed rejection
+sha256sum fresh-run-1.json fresh-run-2.json -> c0387e08386eb2e4ec36a99c5fb4da51bca36c2ae3eeb69d99080fdb9af2b69f both
+cmp fresh-run-1.json fresh-run-2.json -> EXIT 0

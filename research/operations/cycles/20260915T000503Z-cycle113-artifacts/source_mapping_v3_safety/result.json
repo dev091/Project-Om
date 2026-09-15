@@ -1,0 +1,74 @@
+{
+  "schema_version": "project-om.cycle113-source-mapping-v3-safety-result.v1",
+  "task": "P1-S01-C113-MAPPING-V3-SAFETY",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle113_mapping_v3_safety",
+  "started_at": "2026-09-15T00:17:00Z",
+  "completed_at": "2026-09-15T00:32:00Z",
+  "target": {
+    "pr": 42,
+    "head": "e46a7f86bad39ebe968914556e2907361ea3ea3e",
+    "tree": "6552f6e15da5b36ab8ae186755c614ebbf2090f1",
+    "payload_commit": "e81a72ad2564adb6dc46d8f971b418c70de6232f",
+    "payload_tree": "eedaa633a0bd061f6121f5265991f350de46f50a",
+    "manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c"
+  },
+  "authentication": {
+    "payload_identities": "17/17 exact",
+    "manifest_git_readback": "exact",
+    "declared_payload_root": "543da67c278f975f6fc0a2c13c32b8ea75288d092dea5547dcf60eb91de4044a",
+    "recomputed_payload_root": "b2cf4d19d86211766224f053609154b3a834afdf2c3bdd8bb04b8d7504bdc0ef",
+    "root_match": false
+  },
+  "supplied_replay": {
+    "focused": "69/69 x2 PASS",
+    "retained_cycle111": "17/17 x2 PASS",
+    "frozen_cycle112": "217/217 x2 PASS",
+    "repository_gate": "58/58 x2 PASS",
+    "executions": 722
+  },
+  "fresh_review": {
+    "cases": 295,
+    "runs": 2,
+    "executions": 590,
+    "expected_accepts_per_run": 3,
+    "unsafe_accepts_per_run": 0,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 21,
+    "mismatches_per_run": 21,
+    "fd_delta": 0,
+    "outcome_drift": 0,
+    "receipt_sha256": "c0387e08386eb2e4ec36a99c5fb4da51bca36c2ae3eeb69d99080fdb9af2b69f",
+    "prehash_probe_cases": 6,
+    "wrong_types_reaching_sha256": 6
+  },
+  "findings": [
+    {
+      "id": "C113-SAF-001",
+      "severity": "CRITICAL",
+      "title": "Candidate manifest payload root does not authenticate its own exact payload list",
+      "evidence": "All 17 payload blob/byte/SHA-256 identities match, but the declared algorithm yields b2cf4d19... rather than declared 543da67c....",
+      "falsification": "Reissue a manifest-last candidate whose declared root exactly equals an independent recomputation over the immutable payload list and whose root algorithm is regression-tested."
+    },
+    {
+      "id": "C113-SAF-002",
+      "severity": "HIGH",
+      "title": "External raw evidence parameters are hashed before exact bytes validation",
+      "evidence": "For water_reference_raw, envelope_raw and rights_raw, seven ordinary wrong types per parameter escape as raw TypeError (21 per run); bytearray and memoryview reach sha256 before later typed rejection (6/6 probe cases).",
+      "falsification": "At validate_mapping entry, require type(value) is bytes for all four raw inputs before any len/hash/parser work; replay all 295 cases twice with zero untyped errors and verify the prehash probe observes zero wrong-type hashing."
+    }
+  ],
+  "total_executions": 1318,
+  "verdict": "REJECT_MANIFEST_ROOT_MISMATCH_AND_RAW_INPUT_PREHASH_TYPE_GAP",
+  "gate_state": {
+    "explicit_shared_key_mappings": "0/4 institutionally accepted",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "metrology": "BLOCKED"
+  }
+}
