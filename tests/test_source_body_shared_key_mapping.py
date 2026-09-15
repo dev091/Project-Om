@@ -10,8 +10,8 @@ from src.council.source_mapping import MappingAuthorityError, validate_mapping
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
-V2 = ROOT / "research/operations/cycles/20260914T230400Z-cycle112-artifacts/source_mapping_v2"
-MAPPING = (V2 / "shared-key-mapping.v2.json").read_bytes()
+V3 = ROOT / "research/operations/cycles/20260915T000503Z-cycle113-artifacts/source_mapping_v3"
+MAPPING = (V3 / "shared-key-mapping.v3.json").read_bytes()
 WATER = (HERE / "water-reference.snapshot.json").read_bytes()
 ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
 RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
@@ -196,6 +196,33 @@ class SourceMappingTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(MappingAuthorityError, "^JSON_INTEGER_OUT_OF_RANGE"):
             self.validate(attack)
+
+    def test_numeric_gate_and_retained_failure_fields_require_exact_json_integers(self):
+        structured_attacks = [
+            ("gate_state", "raw_bodies_published", False),
+            ("gate_state", "raw_bodies_published", True),
+            ("gate_state", "gate_promotions", False),
+            ("gate_state", "gate_promotions", True),
+            ("retained_failure", "cycle", False),
+            ("retained_failure", "cycle", True),
+            ("gate_state", "raw_bodies_published", "0"),
+            ("gate_state", "gate_promotions", "-0"),
+            ("retained_failure", "cycle", "95"),
+            ("retained_failure", "cycle", "9.5e1"),
+        ]
+        for parent, field, replacement in structured_attacks:
+            with self.subTest(parent=parent, field=field, replacement=replacement):
+                value = json.loads(MAPPING)
+                value[parent][field] = replacement
+                with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_INTEGER_REQUIRED"):
+                    self.validate(encoded(value))
+
+        float_tokens = [b"0.0", b"-0.0", b"95.0", b"0e0", b"9.5e1"]
+        for token in float_tokens:
+            with self.subTest(token=token):
+                attack = MAPPING.replace(b'"cycle":95', b'"cycle":' + token)
+                with self.assertRaisesRegex(MappingAuthorityError, "^JSON_FLOAT_REJECTED"):
+                    self.validate(attack)
 
 
 if __name__ == "__main__":

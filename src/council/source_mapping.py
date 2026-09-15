@@ -13,7 +13,7 @@ BODY_ID = re.compile(r"^SB-[0-9]{3}$")
 SOURCE_ID = re.compile(r"^SRC-WAT-[0-9]{3}$")
 MAPPING_ID = re.compile(r"^MAP-SB-[0-9]{3}-SRC-WAT-[0-9]{3}$")
 SHARED_KEY = re.compile(r"^WATER-SOURCE-BINDING-[0-9]{3}$")
-DOCUMENT_CANDIDATE_ID = "C112-SOURCE-BODY-SHARED-KEY-MAPPING-V2"
+DOCUMENT_CANDIDATE_ID = "C113-SOURCE-BODY-SHARED-KEY-MAPPING-V3"
 NON_AUTHORITY_NOTICE = (
     "This explicit mapping establishes repository identity only. Rights disposition, "
     "publisher authentication, independent acquisition and source-body bytes remain "
@@ -52,6 +52,13 @@ def _bounded_json_int(value: str) -> int:
         raise MappingAuthorityError("JSON_INTEGER_OUT_OF_RANGE") from exc
 
 
+def _reject_json_float(value: str) -> float:
+    """Reject every JSON float token: this closed authority schema has no float fields."""
+    if type(value) is not str:
+        raise MappingAuthorityError("JSON_FLOAT_TOKEN_REQUIRED")
+    raise MappingAuthorityError("JSON_FLOAT_REJECTED")
+
+
 def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
     if type(raw) is not bytes:
         raise MappingAuthorityError("RAW_BYTES_REQUIRED")
@@ -62,6 +69,7 @@ def strict_json(raw: bytes, *, max_bytes: int = 1_000_000) -> dict[str, Any]:
             raw.decode("utf-8", errors="strict"),
             object_pairs_hook=_reject_duplicate_keys,
             parse_int=_bounded_json_int,
+            parse_float=_reject_json_float,
             parse_constant=lambda value: (_ for _ in ()).throw(
                 MappingAuthorityError("NONFINITE_NUMBER", value)
             ),
@@ -200,13 +208,19 @@ def validate_mapping(
     }, "mapping_document")
     for field in ("schema_version", "candidate_id", "non_authority_notice"):
         _typed_string(document[field], f"mapping_document.{field}")
-    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v2":
+    if document["schema_version"] != "project-om.source-body-shared-key-mapping.v3":
         raise MappingAuthorityError("SCHEMA_VERSION_REJECTED")
     if document["candidate_id"] != DOCUMENT_CANDIDATE_ID:
         raise MappingAuthorityError("CANDIDATE_ID_DRIFT")
     if document["non_authority_notice"] != NON_AUTHORITY_NOTICE:
         raise MappingAuthorityError("NON_AUTHORITY_NOTICE_DRIFT")
-    if document["authority_path"] != {
+    authority_path = document["authority_path"]
+    _exact_keys(authority_path, {
+        "candidate_head", "safety_evidence_head", "metrology_evidence_head",
+    }, "mapping_document.authority_path")
+    for field in ("candidate_head", "safety_evidence_head", "metrology_evidence_head"):
+        _typed_string(authority_path[field], f"mapping_document.authority_path.{field}")
+    if authority_path != {
         "candidate_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
         "safety_evidence_head": "e1f731e8c831b4a388dfc0aad18dced6c7b704c6",
         "metrology_evidence_head": "a595c359e1ad1b7abebe077f1df79ef1d6b9382f",
@@ -286,9 +300,25 @@ def validate_mapping(
         "gate_promotions": 0,
         "phase1": "IN_PROGRESS",
     }
-    if document["gate_state"] != expected_gate:
+    gate_state = document["gate_state"]
+    _exact_keys(gate_state, set(expected_gate), "mapping_document.gate_state")
+    for field in (
+        "accepted_mappings", "publisher_authenticated_first_acquisitions",
+        "publisher_authenticated_independent_second_acquisitions",
+        "source_bodies_authenticated", "phase1",
+    ):
+        _typed_string(gate_state[field], f"mapping_document.gate_state.{field}")
+    for field in ("raw_bodies_published", "gate_promotions"):
+        _typed_integer(gate_state[field], f"mapping_document.gate_state.{field}")
+    if gate_state != expected_gate:
         raise MappingAuthorityError("GATE_STATE_ESCALATION")
     failure = document["retained_failure"]
+    _exact_keys(failure, {
+        "cycle", "status", "commit", "result_blob", "result_sha256",
+    }, "mapping_document.retained_failure")
+    _typed_integer(failure["cycle"], "mapping_document.retained_failure.cycle")
+    for field in ("status", "commit", "result_blob", "result_sha256"):
+        _typed_string(failure[field], f"mapping_document.retained_failure.{field}")
     if failure != {
         "cycle": 95,
         "status": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
