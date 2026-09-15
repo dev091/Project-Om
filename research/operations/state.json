@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 244,
+    "completed": 246,
     "failed": 91,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260915T100347Z",
-  "manifest_revision": 310,
+  "manifest_revision": 311,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22073,7 +22073,7 @@
       "backend": "ChatGPT task-scoped collaboration agent",
       "queued_at": "2026-09-15T10:04:59.723Z",
       "started_at": "2026-09-15T10:04:59.723Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T10:31:47.661Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v9-1"
       ],
@@ -22093,14 +22093,33 @@
         "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
         "derived_aggregate": 3276,
         "observed_assertions": 3958,
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "evidence_head": "dde4dcef7da0308a769d96ad2a6c618deb91f4d8",
+        "evidence_tree": "d87d1483a0abdc300c30a76e12c7fac60b07a778",
+        "evidence_payload_commit": "74a0e76e65d7d3a0bdd1e2ba995f95a4beb11ae6",
+        "evidence_manifest_blob": "4abf75a30a6b6997f43a4d29897b62fd809ba527",
+        "evidence_payloads": "6/6",
+        "evidence_preimage_bytes": 1598,
+        "evidence_root": "2ecce5abc8c924506b49a9b837da27a334af7d3b4a42efc5f8f2b8e16dca4e03",
+        "arithmetic": "2714 + 19*2 + 260*2 + (65-63)*2 = 3276",
+        "total_assertions": 3958,
+        "replay": "accounting16/16x2; focused24/24x2; repo65/65x2",
+        "fresh_accepts_per_environment": 2001,
+        "fresh_typed_rejects_per_environment": 77,
+        "fresh_receipt_sha256": "9a62d901174d0bc0159eabd15bc30db05d201c0cbe62556c2d2fcd64a7de0965",
+        "untyped_errors": 0,
+        "fd_delta": 0,
+        "outcome_drift": 0,
+        "classification_drift": 0,
+        "host_path_drift": 0,
+        "preserved_environment_failure": "Initial /usr/local/bin/python3.12 exit127 missing interpreter; single diagnosed supported-python retry passed."
       },
       "task_id": "phase1-source-body-shared-key-mapping-v9-metrology-1",
       "agent_id": "metrology_verification::reproducibility_reviewer",
       "team_id": "metrology_verification",
       "role": "reproducibility_reviewer",
       "execution_reference": "/root/cycle122_pr51_metrology",
-      "status": "running",
+      "status": "completed",
       "question": "Are frozen exact PR51 roots, mechanically derived3276 count, receipts and typed failures independently reproducible?",
       "ownership": "Read-only PR51; exclusive review/cycle122-pr51-mapping-v9-metrology branch and cycle122 source_mapping_v9_metrology artifacts; independent from Safety.",
       "acceptance_criteria": [
@@ -22113,7 +22132,10 @@
       "desired_outcomes": [
         "Independent exact-head Metrology verdict",
         "No mapping/auth/body/raw/gate promotion"
-      ]
+      ],
+      "output": "PASS_BOUNDED_CANONICAL_REPRODUCIBILITY. Exact76/76 identities and19940-byte root71faf2c2 reproduced twice. Arithmetic3276 exact; total assertions3958. Replay accounting16/16x2,focused24/24x2,repo65/65x2; fresh2001 accepts+77 typed rejects per environment. All error/FD/outcome/classification/host-path drift0. No findings.",
+      "error": null,
+      "output_sha256": "2ecce5abc8c924506b49a9b837da27a334af7d3b4a42efc5f8f2b8e16dca4e03"
     },
     {
       "task_id": "phase1-source-body-shared-key-mapping-v9-safety-recovery-1",
@@ -22122,10 +22144,10 @@
       "role": "skeptic_red_team",
       "backend": "ChatGPT task-scoped collaboration agent",
       "execution_reference": "/root/cycle122_pr51_safety_recovery",
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-15T10:14:51.411Z",
       "started_at": "2026-09-15T10:14:51.411Z",
-      "finished_at": null,
+      "finished_at": "2026-09-15T10:31:47.661Z",
       "dependencies": [
         "phase1-source-body-shared-key-mapping-v9-1",
         "phase1-source-body-shared-key-mapping-v9-safety-1"
@@ -22158,9 +22180,50 @@
         "payload_root": "71faf2c26a06e58e9b29b064e0299bfe1cacd154f28f7617d939e2554f8269f6",
         "derived_aggregate": 3276,
         "initial_failed_task": "phase1-source-body-shared-key-mapping-v9-safety-1",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "evidence_payload_commit": "fca845e9b41b1945e3307bcde89584c031e3a4d8",
+        "evidence_payload_tree": "d1bc9aed59c3efbf50a69e11380db51452dbd860",
+        "evidence_head": "043d193ea537e3af957d1a0cdfb7656df7d1febf",
+        "evidence_tree": "2f340ead53f58a7cf72e7b019823723f16060078",
+        "evidence_manifest_blob": "3067020dc1784141a4e963658ce62aa4226725d1",
+        "evidence_payloads": "24/24",
+        "evidence_preimage_bytes": 6795,
+        "evidence_root": "c10137fbef4dc3c3c2fcc3ec150025c7b4a21afe192604ef0a10dc97ed991922",
+        "result_blob": "7a36bd6c9f4e4b77f4b844cb64350ab78415ae9d",
+        "candidate_replay": "2/2",
+        "candidate_receipt_sha256": "0558d5807062c702acadca86cfdbc2b22138ee65f3f1099bb923c77281e3c521",
+        "fresh": "146 x2",
+        "fresh_matched_per_run": 133,
+        "unexpected_accepts_per_run": 5,
+        "untyped_errors_per_run": 8,
+        "false_rejects": 0,
+        "wrong_type_hashes": 0,
+        "fd_delta": 0,
+        "outcome_drift": 0,
+        "classification_drift": 0,
+        "findings": [
+          {
+            "id": "C122-SAF-REC-001",
+            "severity": "HIGH",
+            "summary": "mutable EXPECTED_COMPONENTS permits compensating authority drift"
+          },
+          {
+            "id": "C122-SAF-REC-002",
+            "severity": "MEDIUM",
+            "summary": "whole-dict equality precedes exact-type checks"
+          },
+          {
+            "id": "C122-SAF-REC-003",
+            "severity": "MEDIUM",
+            "summary": "direct calculator accepts unbounded huge integers"
+          }
+        ],
+        "preserved_auxiliary_failures": "Dependency-incomplete /usr/bin/python3 setup and local harness keyword defect; excluded from target findings."
+      },
+      "output": "REJECT_BOUNDED_EXACT_HEAD_ACCOUNTING_CONFORMANCE. Exact PR51/76 identities/root authenticated. Candidate replay2/2 exact3276 and3958 assertions. Fresh146x2 had133 matched/run,5 unexpected accepts/run and8 untyped errors/run; other counters0. Findings C122-SAF-REC-001 HIGH mutable EXPECTED_COMPONENTS compensating drift; C122-SAF-REC-002 MEDIUM equality-before-exact-type; C122-SAF-REC-003 MEDIUM unbounded huge integers.",
+      "error": null,
+      "output_sha256": "c10137fbef4dc3c3c2fcc3ec150025c7b4a21afe192604ef0a10dc97ed991922"
     }
   ],
-  "updated_at": "2026-09-15T10:14:51.411Z"
+  "updated_at": "2026-09-15T10:31:47.661Z"
 }
