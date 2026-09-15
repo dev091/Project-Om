@@ -6,8 +6,8 @@
   "queued": 13
  },
  "created_at": "2026-09-10T09:41:54.328042+00:00",
- "cycle_id": "20260915T110924Z",
- "manifest_revision": 318,
+ "cycle_id": "20260915T130328Z",
+ "manifest_revision": 319,
  "roster": [
   {
    "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -22722,6 +22722,57 @@
    "status": "completed",
    "task_id": "phase1-source-body-shared-key-mapping-v11-safety-recovery-1",
    "team_id": "safety_ethics_governance"
+  },
+  {
+   "task_id": "phase1-source-body-shared-key-mapping-v12-1",
+   "team_id": "scientific_computing",
+   "role": "computational_scientist",
+   "agent_id": "scientific_computing::computational_scientist",
+   "backend": "ChatGPT task-scoped collaboration agent",
+   "status": "running",
+   "question": "Can mapping v12 make the evidence-root contract mechanically path-sorted and reproducible without changing PR53's independently Safety-passed mapping behavior?",
+   "desired_outcomes": [
+    "Reviewable evidence-contract-only mapping-v12 candidate or preserved failure",
+    "No mapping/authenticated-body/raw-publication/gate promotion"
+   ],
+   "acceptance_criteria": [
+    "Read exact PR53 Metrology rejection and Safety PASS before editing",
+    "Preserve PR53 mapping/accounting behavior byte-for-byte except evidence generator/tests/docs",
+    "Specify one path-sorted canonical JSON-line algorithm with exact path uniqueness/types and LF framing",
+    "Regenerate stored canonical preimage and root mechanically; all declared bytes/SHA-256/Git blob identities exact",
+    "Add regression proving whole-line sorting cannot satisfy the declared path-sort contract",
+    "Replay PR53 suites, root contract controls and repository gate twice with zero unsafe,false,untyped,wrong-hash,FD or drift; manifest-last draft PR only on pass"
+   ],
+   "dependencies": [
+    "phase1-source-body-shared-key-mapping-v11-metrology-1",
+    "phase1-source-body-shared-key-mapping-v11-safety-recovery-1"
+   ],
+   "ownership": "Exclusive phase1/source-body-shared-key-mapping-v12-cycle125 branch and cycle125 source_mapping_v12 artifacts; lead owns operations state/note.",
+   "queued_at": "2026-09-15T13:03:28.000Z",
+   "started_at": "2026-09-15T13:03:28.000Z",
+   "finished_at": null,
+   "execution_reference": "/root/cycle125_mapping_v12",
+   "output": null,
+   "output_sha256": null,
+   "error": null,
+   "provenance": {
+    "repository": "dev091/Project-Om",
+    "source_operations_head": "375c528187d796eb1666702ed5a2dd81af60fc62",
+    "source_state_blob": "da553b9497b3a411c398736c062ddbacc5c17b86",
+    "source_state_revision": 318,
+    "target_pr": 53,
+    "target_head": "278b843247d524af97f51f78a183d32fe0c81f9b",
+    "target_tree": "bbc87f2ee96e994276706670c898013a0c3a5544",
+    "safety_evidence_head": "eb275c1131804e2704035008f26e3c15d76a0ea2",
+    "metrology_evidence_head": "4e67a767f1a3f89b25cdf0a24ca55c82654952bb",
+    "finding": "C124-MET-001",
+    "published_root": "fbe987a4956d5f71b7c749d1babafaa57fcfbe196dd7ee548a133c57dfd511d0",
+    "correct_path_sorted_root": "5e0c7652e352ac10d50376d07d906ad40b1b6d9dd7406ea3ce0a0122ddca6ace",
+    "acquisitions": "0/4",
+    "authenticated_bodies": "0/4",
+    "raw_publications": 0,
+    "gate_promotions": 0
+   }
   }
  ],
  "updated_at": "2026-09-15T10:31:47.661Z"
