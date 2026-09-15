@@ -1,0 +1,58 @@
+{
+  "schema_version": "project-om.cycle116-mapping-v5-metrology-result.v1",
+  "task": "phase1-source-body-shared-key-mapping-v5-metrology-1",
+  "team": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle116_mapping_v5_metrology",
+  "started_at": "2026-09-15T02:56:30Z",
+  "completed_at": "2026-09-15T03:06:52Z",
+  "source": {
+    "operations_checkpoint": "6a75e094ecbae228739cd0924441db1b5a452bde",
+    "state_blob": "0659a32001877f69e5762cca1b3e111bd99ce8c4",
+    "state_revision": 294,
+    "target_head": "5be0fe515b4ef2a7be862602d7d3b5ff4685a28e",
+    "target_tree": "05bfaef6e8e1d9f6c720570aa08cf1bc732414d2",
+    "payload_commit": "656c606e70efe6a9a97494bbaa97e4a5d1a87507",
+    "payload_tree": "6d59b45a7010bc42298f87d84f3b4d74075d124b",
+    "manifest_blob": "d63326dbbdd7166a554cadab5373e8bbe321b90c"
+  },
+  "authentication": {
+    "remote_payload_path_blob_exact": "29/29",
+    "local_payload_bytes_sha256_git_blob_exact": "29/29",
+    "source_test_paths_exact": "34/34",
+    "authority_commit_path_blob_exact": "3/3"
+  },
+  "replay": {
+    "successful_supplied_executions": 1908,
+    "repository_gate": "60/60 x2 PASS supported environment",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "classification_drift": 0
+  },
+  "findings": [
+    {
+      "id": "C116-MET-001",
+      "severity": "CRITICAL",
+      "title": "Manifest payload root does not authenticate its own exact payload rows",
+      "evidence": "The 29 exact rows serialize to the declared 6065-byte preimage but SHA-256 to d8769998..., not declared 76c277ae..., in two independent environment/order runs.",
+      "falsification": "Recompute the documented path-NUL-git_blob-NUL-bytes-NUL-sha256-LF algorithm from the exact published rows and obtain 76c277ae... without changing any row or algorithm."
+    },
+    {
+      "id": "C116-MET-002",
+      "severity": "MEDIUM",
+      "title": "Root-covered test logs contain undeclared absolute host paths",
+      "evidence": "repository-gate-run-1.txt and repository-gate-run-2.txt each bind /workspace/.../.venv-exact/bin/python; no environment-field exclusion is declared.",
+      "falsification": "Publish canonical host-independent test receipts or declare and verify a canonicalization/exclusion policy before hashing."
+    }
+  ],
+  "decision": {
+    "mapping_candidate": "REJECTED_BY_INDEPENDENT_METROLOGY",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "verdict": "REJECT_PAYLOAD_ROOT_MISMATCH_AND_HOST_PATH_CONTAMINATION"
+}

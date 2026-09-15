@@ -1,0 +1,18 @@
+Cycle116 independent Metrology / Reproducibility Reviewer
+target head=5be0fe515b4ef2a7be862602d7d3b5ff4685a28e tree=05bfaef6e8e1d9f6c720570aa08cf1bc732414d2
+payload commit=656c606e70efe6a9a97494bbaa97e4a5d1a87507 tree=6d59b45a7010bc42298f87d84f3b4d74075d124b
+manifest blob=d63326dbbdd7166a554cadab5373e8bbe321b90c
+GitHub exact-ref path authentication: 29/29 manifest payload blobs exact; 34/34 source/test paths exact; 3/3 authority commit/path/blob records exact.
+Local independent byte authentication: 29/29 payload files exact for byte count, SHA-256 and Git blob SHA-1.
+recompute_payload_root.py --seed 9917; PYTHONHASHSEED=0 LC_ALL=C TZ=UTC -> EXIT 1; 29 payloads; 6065 bytes; recomputed d876999899c5ec82207439c315e3ebec885f4b4a234a93bf0131b36012b3d83c != declared 76c277aef41e85150c5830c42de9fac1e62be30d268b9bc0f2295a0fb92adaec.
+recompute_payload_root.py --seed 17; PYTHONHASHSEED=314159 LC_ALL=C.UTF-8 TZ=America/New_York -> EXIT 1; identical corrected root d876999899c5ec82207439c315e3ebec885f4b4a234a93bf0131b36012b3d83c.
+python3 -m unittest tests.test_source_body_shared_key_mapping -v under two environments -> EXIT 0 each; 19 methods / 104 logical cases per run.
+retained17_replay.py . under two environments -> EXIT 0 each; 17/17; 0 mismatches/errors/FD delta.
+frozen217_replay.py under two environments -> EXIT 0 each; 217/217; 0 mismatches/errors/FD delta.
+frozen295_replay.py under two environments -> EXIT 0 each; 295/295; receipt 595f588a... exact.
+frozen252_replay.py under two environments -> EXIT 0 each; 252/252; receipt 7974581f... exact; wrong-type hash calls 0.
+prehash_boundary_probe.py under two environments -> EXIT 0 each; 18/18; wrong-type hash calls 0.
+default python unittest discover -> EXIT 1; 58 passed before missing fastapi; retained.
+supported exact dependency environment unittest discover under two environments -> EXIT 0 each; 60/60.
+1000 positive validations -> EXIT 0; 0.320805 s; FD 4 -> 4; maxrss delta 128 KiB.
+rg root-covered payloads for absolute paths -> two occurrences, repository-gate-run-1.txt:1 and repository-gate-run-2.txt:1.
