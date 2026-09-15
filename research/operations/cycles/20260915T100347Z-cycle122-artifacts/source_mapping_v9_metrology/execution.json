@@ -1,0 +1,43 @@
+{
+  "target": "847662b2566b86ebc450f1748d8f63a6ce75743c",
+  "supported_python": "3.12.14",
+  "platform": "Linux 6.18.44 x86_64 glibc 2.39",
+  "candidate_evidence": {
+    "declared_component_executions": 3276,
+    "independently_derived_component_executions": 3276,
+    "all_observed_assertions": 3958,
+    "candidate_runs": 28,
+    "candidate_failures": {
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "untyped_errors": 0,
+      "wrong_type_hash_calls": 0,
+      "fd_delta": 0,
+      "outcome_drift": 0,
+      "classification_drift": 0
+    },
+    "all_eleven_candidate_receipt_pairs_byte_identical": true
+  },
+  "independent_replay": {
+    "environment_a": "root A; python; PYTHONHASHSEED=0; LC_ALL=C.UTF-8; TZ=UTC",
+    "environment_b": "root B; python3 alias; PYTHONHASHSEED=987654; LC_ALL=C; TZ=America/New_York",
+    "accounting_focus": "16/16 x2 PASS",
+    "focused_mapping_suite": "24/24 x2 PASS",
+    "repository_gate": "65/65 x2 PASS",
+    "fresh_positive_validations": 2000,
+    "fresh_order_independence_accepts": 2,
+    "fresh_typed_mismatch_rejections": 154,
+    "fresh_untyped_errors": 0,
+    "fresh_fd_delta": 0,
+    "fresh_receipt_sha256_a": "9a62d901174d0bc0159eabd15bc30db05d201c0cbe62556c2d2fcd64a7de0965",
+    "fresh_receipt_sha256_b": "9a62d901174d0bc0159eabd15bc30db05d201c0cbe62556c2d2fcd64a7de0965",
+    "host_path_leakage": 0,
+    "classification_or_outcome_drift": 0
+  },
+  "bounds": {
+    "mapping_json_bytes": "covered by focused and full-gate limit tests",
+    "json_depth_and_exact_types": "covered by focused and full-gate tests",
+    "run_timeout_seconds": 120,
+    "fresh_replay_elapsed_ms": [3986.005, 3910.394]
+  }
+}
