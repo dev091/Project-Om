@@ -1,0 +1,11 @@
+test_whole_line_sort_cannot_satisfy_declared_path_sort ... FAIL
+
+AssertionError: path-sorted preimage equaled whole-line-sorted preimage because
+the initial fixture's byte-count ordering accidentally matched its path ordering.
+
+Ran 10 tests in 0.002s
+FAILED (failures=1)
+
+Diagnosis: fixture construction, not contract behavior. The fixture was changed
+so byte-count lexical order opposes exact UTF-8 path order. One permitted retry
+then passed 10/10. No deterministic product failure was rerun unchanged.
