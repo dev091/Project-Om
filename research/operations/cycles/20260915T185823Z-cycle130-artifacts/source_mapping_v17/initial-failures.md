@@ -1,0 +1,7 @@
+# Cycle130 retained failures
+
+The frozen PR58 findings were reproduced before v17 implementation and remain failures of v16. No rejected Cycle129 artifact was modified.
+
+1. Exact sealed command: `python3 -m unittest -q tests.test_count_provenance_v12 tests.test_count_provenance_v13 tests.test_count_provenance_v14 tests.test_count_provenance_v15 tests.test_count_provenance_v16` (SHA-256 `66ff6758254a5c680e9455c5dc1ce88e02210ef5e7062a3dd235626130263f19`). It failed in both preliminary environments with exit 1, four `ModuleNotFoundError`s for the v12-v15 names, and `Ran 21 tests`; elapsed times were 55,117,128 ns (seed 17/UTC) and 47,564,846 ns (seed 991/Pacific-Chatham). This contradicts the sealed v16 64/64 claim.
+2. The independent nine-case v16 metrology reproduction returned 6/9 in each environment. `NOT OK` was accepted; scalar pair `0` escaped as `TypeError`; a three-element tuple escaped as `ValueError`. Exit 1; elapsed times were 51,782,970 ns and 49,179,574 ns.
+3. A preliminary full-repository run under the base interpreter reached 160 tests and failed with one import error because `fastapi` was absent. Command `python3 -m unittest discover -s tests -q` (SHA-256 `de8a708ee431335465b3f1959c93f4904807e1c20de08bc7aa48e6f56081253b`), exit 1, elapsed 475,364,406 ns. The exact source was then tested successfully in two existing isolated dependency environments; this retry does not erase the preliminary failure.
