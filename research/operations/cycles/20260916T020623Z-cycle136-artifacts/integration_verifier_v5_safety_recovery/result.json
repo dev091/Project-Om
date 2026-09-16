@@ -1,0 +1,53 @@
+{
+  "cycle_id": "20260916T020623Z-cycle136",
+  "task_id": "phase1-integration-verifier-v5-safety-recovery-cycle136-3",
+  "run_id": "/root/cycle136_pr65_safety_recovery",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "status": "completed",
+  "verdict": "REJECT_UNPINNED_LINEAGE_UNSAFE_PATHS_UNTYPED_SURROGATE",
+  "topology": {
+    "authenticated": true,
+    "open": true,
+    "draft": true,
+    "merged": false,
+    "head": "4aacfd838e55e3be82df277435a31491b8d54524",
+    "tree": "1470e922ecf01de64a464a37d6e77347f6a1c12e",
+    "ahead_of_rejected_parent": 2,
+    "behind": 0
+  },
+  "reviewer_execution": {
+    "supplied_v5_unit_runs": 2,
+    "supplied_v5_tests_per_run": 13,
+    "supplied_v5_passes_per_run": 13,
+    "supplied_challenge_runs": 2,
+    "supplied_challenges_per_run": 23,
+    "supplied_typed_rejects_per_run": 23,
+    "independent_fresh_runs": 2,
+    "independent_cases_per_run": 10,
+    "expected_positive_accepts_per_run": 1,
+    "unexpected_accepts_per_run": 8,
+    "untyped_errors_per_run": 1,
+    "behavior_drift": 0,
+    "total_test_and_probe_executions": 92
+  },
+  "blocking_findings": [
+    {"id":"S136-01","finding":"Manifest-selected payload_commit is not pinned to the frozen payload commit; a different sibling commit with the same rejected parent verifies.","observed":"unexpected accept in both runs"},
+    {"id":"S136-02","finding":"Publication HEAD is relationally checked but not pinned; a different manifest-only head with the same payload parent and tree verifies.","observed":"unexpected accept in both runs"},
+    {"id":"S136-03","finding":"Safe-path validator accepts Cc controls (LF, TAB, DEL) and terminal space when those paths are repository-backed.","observed":"4 unexpected accepts per run"},
+    {"id":"S136-04","finding":"A lone surrogate reaches UTF-8 encoding and raises untyped UnicodeEncodeError.","observed":"1 untyped error per run; no repository callback"},
+    {"id":"S136-05","finding":"Payload identity does not bind file mode; executable mode 100755 verifies without a declared mode.","observed":"unexpected accept in both runs"},
+    {"id":"S136-06","finding":"Root validation checks only the terminal path; a repository reached through a symlinked parent component verifies.","observed":"unexpected accept in both runs"}
+  ],
+  "supplied_retained_repository_suites": {
+    "status": "inspected_as_manifest_bound_writer_logs_not_counted_as_independent_execution",
+    "reason": "review was already conclusively rejected by fresh exact-code probes"
+  },
+  "gate_boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "merged": false,
+    "scientific_or_physical_certification": false
+  }
+}
+
