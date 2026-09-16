@@ -1,0 +1,90 @@
+{
+  "schema_version": "project-om-src-wat-007-authentication-v1",
+  "repository": "dev091/Project-Om",
+  "cycle_id": "20260916T070157Z-cycle141",
+  "task_id": "phase1-src-wat-007-acquisition-cycle141-1",
+  "authenticated_at_utc": "2026-09-16T07:30:42Z",
+  "outcome": "PASS_INPUT_AUTHENTICATION",
+  "inputs": {
+    "source_operations_head": {
+      "expected": "f8bc4257737c96a64c6fa442c856a3e3a8b61271",
+      "observed": "f8bc4257737c96a64c6fa442c856a3e3a8b61271",
+      "commit_exists": true,
+      "message": "ops(cycle141): complete gate audit and start SRC-WAT-007 acquisition"
+    },
+    "source_state": {
+      "path": "research/operations/state.json",
+      "expected_blob": "40182deeec4b19ff3b8cfe73a3b2ca53ef3d1d5b",
+      "observed_blob": "40182deeec4b19ff3b8cfe73a3b2ca53ef3d1d5b",
+      "expected_revision": 373,
+      "observed_revision": 373,
+      "cycle_id": "20260916T070157Z",
+      "task_status": "running",
+      "task_agent_id": "chemistry_molecular::literature_reviewer"
+    },
+    "source_commit": {
+      "expected": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "observed": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "commit_exists": true,
+      "message": "fix: bind trust manifest review semantics"
+    },
+    "rights_evidence": {
+      "expected_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
+      "observed_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
+      "commit_exists": true,
+      "manifest_path": "research/operations/cycles/20260914T205628Z-cycle110-artifacts/source_body_rights/manifest.json",
+      "manifest_blob": "8dfa2338bed73d9850f4bfd386d67706bfe2de12",
+      "manifest_last": true,
+      "rights_ledger_path": "research/operations/cycles/20260914T205628Z-cycle110-artifacts/source_body_rights/source-rights-ledger.json",
+      "rights_ledger_blob": "aaae1f248e271bd781b85334f4fa6df0280a3f28",
+      "rights_ledger_bytes": 9408,
+      "rights_ledger_sha256_from_manifest": "5da9126289eb773f69fdc600a77b2c83f19a5629043f46b60219225427e181b5"
+    },
+    "trust_manifest": {
+      "path": "src/brahma/pna_trust_manifest.v2.json",
+      "expected_blob": "316db32eedbdb6c14996d281883ed60f8911613d",
+      "observed_blob": "316db32eedbdb6c14996d281883ed60f8911613d",
+      "source_ref": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "schema_version": "project-om-pna-trust-manifest-v2"
+    },
+    "water_manifest": {
+      "path": "benchmarks/water_reference.json",
+      "expected_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "observed_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "source_ref": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "schema_version": "1.1"
+    },
+    "next_task_evidence": {
+      "expected_head": "4fa14357de8c43a3ab599c79868278f63ca91a65",
+      "observed_head": "4fa14357de8c43a3ab599c79868278f63ca91a65",
+      "path": "research/operations/cycles/20260916T070157Z-cycle141-artifacts/phase1_exit_gate_truth_audit/next-task.json",
+      "expected_blob": "dbcc5113a173d1a4f94570dcb7d299777f0bcf75",
+      "observed_blob": "dbcc5113a173d1a4f94570dcb7d299777f0bcf75",
+      "readiness": "READY",
+      "context_note": "The task evidence records its own earlier operations snapshot; the exact current task envelope pins the later operations head and state blob after task start. Both repository objects were authenticated without treating them as equal."
+    }
+  },
+  "source_binding": {
+    "source_id": "SRC-WAT-007",
+    "title": "The Heat of Formation of Water",
+    "author": "Frederick D. Rossini",
+    "publisher": "National Bureau of Standards Journal of Research",
+    "source_class": "NBS_JOURNAL_TECHNICAL_SERIES",
+    "canonical_locator": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+    "doi_path": "https://dx.doi.org/10.6028/jres.006.001",
+    "locator_matches_water_manifest": true,
+    "locator_matches_rights_ledger": true,
+    "publisher_host": "nvlpubs.nist.gov",
+    "publisher_control_expected": "NIST official publication host",
+    "rights_disposition": "RIGHTS_READY_AUTHENTICATION_AND_MAPPING_BLOCKED",
+    "private_repository_full_body_retention": "RIGHTS_SUPPORTED_WITH_CITATION_AND_NIST_COURTESY_NOTICE",
+    "raw_body_republication": "RIGHTS_SUPPORTED_WITH_CITATION_AND_NIST_COURTESY_NOTICE"
+  },
+  "protected_other_sources": [
+    {"source_id": "SRC-WAT-001", "disposition": "WITHHOLD_PENDING_EXPLICIT_PERMISSION"},
+    {"source_id": "SRC-WAT-002", "disposition": "WITHHOLD_PENDING_EXPLICIT_PERMISSION"},
+    {"source_id": "SRC-WAT-003", "disposition": "WITHHOLD_PENDING_EXPLICIT_PERMISSION"}
+  ],
+  "retrieval_authorized_after_authentication": true,
+  "scientific_validation_performed": false
+}
