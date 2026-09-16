@@ -384,9 +384,15 @@ def root_preimage(entries: list[dict[str, object]]) -> bytes:
 
     if type(entries) is not list:
         raise ValueError("entries must be an exact built-in list")
-    material = [dict(entry) for entry in entries]
-    content = bool(material) and set(material[0]) == _PAYLOAD_KEYS
-    checked = validate_entries(material, "entries", content=content)
+    if not entries:
+        raise ValueError("entries must be a non-empty list")
+    # Check nested containers before dict(), set(), schema inspection, or any
+    # other operation that could dispatch caller-controlled methods.
+    for index, entry in enumerate(entries):
+        if type(entry) is not dict:
+            raise TypeError(f"entries[{index}] must be an exact built-in dict")
+    content = set(entries[0]) == _PAYLOAD_KEYS
+    checked = validate_entries(entries, "entries", content=content)
     return b"".join(
         (json.dumps(entry, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
         for entry in checked
