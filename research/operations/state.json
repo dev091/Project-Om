@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260916T000446Z",
-  "manifest_revision": 350,
+  "cycle_id": "20260916T010605Z",
+  "manifest_revision": 351,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25180,7 +25180,48 @@
         "findings": 0,
         "retry_limit_reached": true
       }
+    },
+    {
+      "desired_outcomes": [
+        "Publish a separately versioned verifier-v4 evidence-publication successor that closes Cycle134 Metrology findings",
+        "Preserve PR63 rejection, verified verifier-v3 behavior, missing external bodies and no-promotion boundaries"
+      ],
+      "ownership": "Exclusive Cycle135 verifier-v4 writer. May create one new branch/draft PR and Cycle135 candidate artifacts; no existing PR/source/main/operations-state/deployment/external-message/paid-API/credential/permission/physical writes. Do not move PR1/2/3/48/60/61/62/63 refs.",
+      "dependencies": [
+        "phase1-integration-pr63-metrology-cycle134-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T01:06:05Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T01:06:05Z",
+      "task_id": "phase1-integration-evidence-publication-v4-cycle135-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can verifier-v4 publish a parseable repository-backed evidence manifest with actual frozen-tree blob identities and real-LF root framing while preserving PR63 functional behavior?",
+      "acceptance_criteria": [
+        "Authenticate frozen PR63 and Cycle134 Metrology evidence; reproduce invalid-JSON, 0/26 blob mismatch and false-LF-root failures before remediation.",
+        "Generate valid JSON without trailing bytes; derive actual payload Git blob IDs from the frozen candidate tree; construct the declared root with real LF separators.",
+        "Add regressions that parse the published manifest and read back every declared blob, byte count, SHA-256 and canonical root from the exact frozen head.",
+        "Run affected verifier/integration/root/workbench/startup/full suites twice, compileall and direct real-Git replay; preserve failures and exact counts.",
+        "Publish one new open draft PR frozen head/tree and manifest-last Cycle135 artifacts; keep Phase1 IN_PROGRESS, bodies0/4, promotions0 and no capability claim."
+      ],
+      "run_id": "20260916T010605Z-verifier-v4-writer",
+      "execution_reference": "/root/cycle135_verifier_v4",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T010605Z",
+        "source_operations_head": "cc5cde3b0129e31cab0f9632b51e96e11003d6f7",
+        "source_state_blob": "1c4ae650991cc664e5d19c230407de9cc351828a",
+        "source_state_revision": 350,
+        "target_pr": 63,
+        "target_head": "67ceb3a4ff378f48a47e713f5692b12e3fdb3a68",
+        "target_tree": "61e6b485813979cfcb54c2e912d5eb7e3155fcbe",
+        "cycle134_metrology_result_blob": "7389b842f1bf4f14165192f91b1c955c781d7e83",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T00:37:48Z"
+  "updated_at": "2026-09-16T01:06:05Z"
 }
