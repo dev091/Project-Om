@@ -1,0 +1,73 @@
+{
+  "schema_version": "project-om-official-source-acquisition-receipt-v1",
+  "source_id": "SRC-WAT-007",
+  "attempt": 1,
+  "outcome": "BLOCKED_TLS_INTERCEPTION",
+  "body_request_sent": false,
+  "requested_locator": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+  "publisher_host": "nvlpubs.nist.gov",
+  "direct_path_probe": {
+    "purpose": "robots policy retrieval before source-body retrieval",
+    "requested_locator": "https://nvlpubs.nist.gov/robots.txt",
+    "started_at_utc": "2026-09-16T07:30:43Z",
+    "transport": "direct HTTPS with proxy bypassed",
+    "curl_exit_code": 6,
+    "curl_error": "Could not resolve host: nvlpubs.nist.gov",
+    "http_status": null,
+    "response_bytes": 0,
+    "final_locator": null,
+    "redirect_chain": [],
+    "tls_peer_authenticated": false
+  },
+  "mediated_policy_probe": {
+    "purpose": "determine whether the only available route preserves publisher TLS identity",
+    "requested_locator": "https://nvlpubs.nist.gov/robots.txt",
+    "started_at_utc": "2026-09-16T07:30:50Z",
+    "http_status_observed": 404,
+    "response_bytes_observed": 1380,
+    "final_locator_observed": "https://nvlpubs.nist.gov/robots.txt",
+    "remote_endpoint_observed": "127.0.0.1",
+    "body_trusted": false,
+    "body_retained": false,
+    "reason": "The only available path is an HTTPS interception proxy; its response is not accepted as publisher-authenticated policy evidence."
+  },
+  "publisher_locator_preflight": {
+    "method": "HEAD",
+    "started_at_utc": "2026-09-16T07:31:21Z",
+    "response_at_utc": "2026-09-16T07:31:22Z",
+    "http_status_observed": 200,
+    "final_locator_observed": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+    "redirect_chain_observed": [],
+    "media_type_observed": "application/pdf",
+    "content_length_observed": 3168524,
+    "etag_observed": "\"265b57e4e6fcd1:0\"",
+    "last_modified_observed": "Tue, 31 Jul 2012 18:58:38 GMT",
+    "server_observed": "cloudflare",
+    "observations_trusted_as_body_authentication": false
+  },
+  "tls_observation": {
+    "protocol": "TLSv1.3",
+    "subject": "CN=nvlpubs.nist.gov",
+    "issuer": "C=US, ST=California, L=San Francisco, O=OpenAI, LLC, CN=openai.com",
+    "leaf_certificate_sha256": "06a2fcf8f1e8d9e2b526b4057ddb080693c95e545a2cb01daf26c4bbdb58d4c1",
+    "not_before": "2026-09-14T07:31:04Z",
+    "not_after": "2027-04-01T07:31:04Z",
+    "publisher_public_webpki_chain_observed": false,
+    "authentication_barrier": "TLS terminated by environment intermediary; publisher-controlled end-to-end authentication cannot be established."
+  },
+  "robots_and_terms": {
+    "robots_policy_authenticated": false,
+    "terms_bypassed": false,
+    "access_barrier_respected": true,
+    "stopped_before_get": true
+  },
+  "body": {
+    "bytes_retained": 0,
+    "byte_count": null,
+    "sha256": null,
+    "media_type": null,
+    "published": false
+  },
+  "failure_type": "AUTHENTICATION_BARRIER",
+  "failure_detail": "Direct DNS resolution was unavailable and the fallback route presented an OpenAI-issued interception certificate. Caller/proxy bytes are prohibited, so no source-body GET was sent."
+}
