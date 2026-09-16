@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 308,
+    "completed": 310,
     "failed": 104,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T114508Z",
-  "manifest_revision": 387,
+  "manifest_revision": 388,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -27429,7 +27429,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-12-recovery-cycle145-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T12:01:00Z",
       "started_at": "2026-09-16T12:01:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27459,21 +27459,38 @@
         "target_tree": "8146e4c6b18546798de8b4e55b5049139407fb23",
         "target_payload_commit": "391d7d6b78772a37211c02f4c9ef961b3131b35d",
         "target_manifest_blob": "dab295bfd1ba0cf1f84712dbc4495ed2428edeb6",
-        "evidence_root": "b87d76a32107aa6155a0425a4e0d51bf646b1b1f4fbd78790194c149f702c182",
+        "evidence_root": "4370a5bd760b71f7b96a5cfcc5f44be235f25a7669d3539944eb5037efc5b303",
         "changed_path_root": "e6e0ccf4693810d3e4b04ba5f0f07ce4f39168e24955539ad0f7ba411c265695",
         "basis_pr": 73,
         "basis_head": "c3a2fe7577bd9b1f9c0b5cabfe5a58b4eb154ad3",
         "cycle144_safety_head": "00b176db41400b43cc1172d00090c9f4effc310c",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent bounded safety QA"
-      }
+        "review_scope": "independent bounded safety QA",
+        "verdict": "REJECT",
+        "fresh_cases": 27,
+        "unexpected_accepts_per_run": 12,
+        "untyped_errors_per_run": 1,
+        "false_rejects": 0,
+        "observed_prevalidation_hash_callbacks": 0,
+        "evidence_head": "e5727d084bf8856f4a34655b2790ac216b1e3e98",
+        "evidence_tree": "ffab667b4642334b99be26fd8658a315aaee1e12",
+        "evidence_payload_commit": "06f33eda618a66a1ae94ef9bab62282fb6ea806d",
+        "evidence_payload_tree": "e551874ebc51322dc96be302a78df8db6fad2e41",
+        "evidence_manifest_blob": "5e45fb0204a36e970fd6bb421ff29a3cc82f086b",
+        "evidence_payloads": 8,
+        "runtime_window": "2026-09-16T12:01:00Z--2026-09-16T12:15:49Z"
+      },
+      "finished_at": "2026-09-16T12:15:49Z",
+      "output": "REJECT. Frozen PR74 head57b4dd43bd43a09cf2a8d469b7427aabbb264210 authenticated with17/17 payload,19/19 changed identities and zero drift; all retained matrices and259/259 full tests passed twice. Fresh27-case review twice found12 unexpected accepts and1 untyped error per run,0 false rejects,0 observed prevalidation hashing callbacks: Windows forbidden punctuation,CON::$DATA alias,Unicode bidi/isolate/zero-width controls,canonical JSON NaN acceptance and raw UnicodeEncodeError on lone surrogate. Evidence heade5727d084bf8856f4a34655b2790ac216b1e3e98 manifest5e45fb0204a36e970fd6bb421ff29a3cc82f086b root4370a5bd760b71f7b96a5cfcc5f44be235f25a7669d3539944eb5037efc5b303. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge.",
+      "output_sha256": "0362e51d32b586b72668c680fc7bdf26b2b8d7f2a66c7e256f7f29f6764920a2",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-brahma-water-contract-12-recovery-cycle145-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T12:01:00Z",
       "started_at": "2026-09-16T12:01:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27503,16 +27520,32 @@
         "target_tree": "8146e4c6b18546798de8b4e55b5049139407fb23",
         "target_payload_commit": "391d7d6b78772a37211c02f4c9ef961b3131b35d",
         "target_manifest_blob": "dab295bfd1ba0cf1f84712dbc4495ed2428edeb6",
-        "evidence_root": "b87d76a32107aa6155a0425a4e0d51bf646b1b1f4fbd78790194c149f702c182",
+        "evidence_root": "1ddb642fa909abe76fcafff0e45bfbde28eae21c3b347fc8a9d640cc3d56edf7",
         "changed_path_root": "e6e0ccf4693810d3e4b04ba5f0f07ce4f39168e24955539ad0f7ba411c265695",
         "basis_pr": 73,
         "basis_head": "c3a2fe7577bd9b1f9c0b5cabfe5a58b4eb154ad3",
         "cycle144_safety_head": "00b176db41400b43cc1172d00090c9f4effc310c",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent reproducibility and repository publication replay"
-      }
+        "review_scope": "independent reproducibility and repository publication replay",
+        "verdict": "PASS",
+        "payload_identity": "17/17",
+        "changed_path_identity": "19/19",
+        "server_readback": "20/20",
+        "mismatch_drift": 0,
+        "evidence_head": "615aa25f67a88cfd631ec43db97062a4ba6da49a",
+        "evidence_tree": "ef236cb67722ce3a036df038736c5ec4d459975f",
+        "evidence_payload_commit": "0aa64c5c7d474ed6d8cfcb3c876d9739b56a0ed4",
+        "evidence_payload_tree": "10c2624821858301e78140d2802cf6d1ad1b57b1",
+        "evidence_manifest_blob": "8b7a6bc394a077fc2add877dd61a1435ca1eb8f6",
+        "evidence_payloads": 43,
+        "runtime_window": "2026-09-16T12:01:00Z--2026-09-16T12:18:04Z"
+      },
+      "finished_at": "2026-09-16T12:18:04Z",
+      "output": "PASS exact frozen PR74 head57b4dd43bd43a09cf2a8d469b7427aabbb264210 only. Canonical manifest17/17 payload,19/19 changed paths,20/20 server readback,raw-NUL Git blobs and real-LF roots reproduced with mismatch/drift0. Fresh29/29,historical54/54,implementation15/15,independent52/52 twice with callback,unexpected,false-reject,untyped counters0. Focused18/18,affected75/75,startup3/3,full259/259,compileall0 twice; safe-water7424 bytes identical. Evidence head615aa25f67a88cfd631ec43db97062a4ba6da49a manifest8b7a6bc394a077fc2add877dd61a1435ca1eb8f6 root1ddb642fa909abe76fcafff0e45bfbde28eae21c3b347fc8a9d640cc3d56edf7. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge.",
+      "output_sha256": "61ca023726136dfc1458c7eaa0b7d1c28da086fc77fea73148265ace1afa2409",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T12:01:00Z"
+  "updated_at": "2026-09-16T12:18:04Z"
 }
