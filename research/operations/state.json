@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 287,
-    "failed": 99,
+    "failed": 100,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T025659Z",
-  "manifest_revision": 359,
+  "manifest_revision": 360,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25709,7 +25709,7 @@
       "dependencies": [
         "phase1-integration-immutable-authority-verifier-v6-cycle137-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T03:10:22Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T03:10:22Z",
@@ -25742,9 +25742,63 @@
         "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
         "external_authority_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "FAILED_PLATFORM_FILTERED_ZERO_TESTS_ZERO_ARTIFACTS",
+        "tests": 0,
+        "artifacts": 0,
+        "findings": 0
+      },
+      "finished_at": "2026-09-16T03:18:35Z",
+      "output": "FAILED_PLATFORM_FILTERED_ZERO_TESTS_ZERO_ARTIFACTS. Verifier-v6.1 specialist was blocked before repository testing or publication; no findings or code changes.",
+      "output_sha256": "2c9bd409dd372822b85168ec47a7425a7cfea11884c91ee9c8b819fa96e1bc2b",
+      "error": "Platform content filter blocked the specialist before repository tests or artifact publication."
+    },
+    {
+      "desired_outcomes": [
+        "Run one benign exact-head verifier-v6.1 conformance recovery using the separately pinned operations authority",
+        "Publish a bounded successor only if repository-backed identity and ordinary malformed-input handling are directly demonstrated"
+      ],
+      "ownership": "Exclusive Cycle137 verifier-v6.1 conformance recovery. May create one new branch/draft PR and Cycle137 verifier_v6_1_recovery artifacts. No existing PR/source/main/operations-state/deployment/external-message/paid-API/credential/permission/physical writes. Do not move PR1/2/3/48/60/61/62/63/64/65/67 refs.",
+      "dependencies": [
+        "phase1-integration-external-authority-verifier-v6-1-cycle137-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T03:18:35Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T03:18:35Z",
+      "task_id": "phase1-integration-external-authority-verifier-v6-1-recovery-cycle137-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can a verifier-v6.1 successor use only the separate operations authority for frozen PR67 and demonstrate ordinary exact-identity, framing, path, mode, root and environment conformance on a real repository checkout?",
+      "acceptance_criteria": [
+        "Authenticate PR67 head/tree,payload commit/tree and the operations authority commit/blob/path before any candidate write.",
+        "Treat operations-authority bytes as the sole publication identity source; candidate manifest must not self-assert final publication IDs.",
+        "On a real exact checkout, exercise the known Cycle136 cases as ordinary conformance inputs: alternate revisions, control/nonportable paths, invalid scalar text, mode mismatch, symlinked root components and inherited Git repository variables; preserve observed results.",
+        "Keep closed Git environment,typed pre-operation validation,exact mode/blob/bytes/SHA bindings,closed schemas and repository-derived complete payload equality.",
+        "Run supplied affected suites twice plus compileall/direct real Git with exact counts and retained failures.",
+        "Publish one open draft PR only if all bounded checks pass; otherwise return the exact blocker with zero claims. Keep Phase1 IN_PROGRESS,bodies0/4,promotions0."
+      ],
+      "run_id": "20260916T025659Z-verifier-v6-1-recovery",
+      "execution_reference": "/root/cycle137_verifier_v6_1_recovery",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T025659Z",
+        "source_operations_head": "c662db8a31be92057d0f3b7493af7990cd2bed8c",
+        "source_state_blob": "cb4d7442908568c73aed9b38a74e3ade2c981ff5",
+        "source_state_revision": 359,
+        "target_pr": 67,
+        "target_head": "e93419fb95e077f5936a30074afac3e284ffba99",
+        "target_tree": "caf2ce61d7a53cb6e4356a0347be6700fb5689ab",
+        "target_manifest_blob": "19df208bdb678ea9344cf29df3a4170ccea2d2a2",
+        "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "external_authority_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "transient_retry": 1
       }
     }
   ],
-  "updated_at": "2026-09-16T03:10:22Z"
+  "updated_at": "2026-09-16T03:18:35Z"
 }
