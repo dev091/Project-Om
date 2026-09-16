@@ -1,0 +1,12 @@
+PYTHONDONTWRITEBYTECODE=1 python research/operations/cycles/20260916T150109Z-cycle148-artifacts/brahma_contract_v15/fresh115_replay.py
+PYTHONDONTWRITEBYTECODE=1 python cycle148_safety_holdout.py
+PYTHONDONTWRITEBYTECODE=1 python ../cycle144_helpers/replay_historical54.py . <disjoint-output>
+PYTHONDONTWRITEBYTECODE=1 python ../cycle144_helpers/replay_matrices.py . <disjoint-output>
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v15 tests.test_brahma_contract_v10
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v15 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_council_startup
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py' -v
+PYTHONDONTWRITEBYTECODE=1 python -m compileall -q src tests
+PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference
+
+All fresh matrices and repository suites were executed twice with separate output files.
