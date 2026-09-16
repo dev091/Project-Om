@@ -1,0 +1,13 @@
+python3 cycle146_pr75_safety_review/fresh_safety_review.py  # run a
+python3 cycle146_pr75_safety_review/fresh_safety_review.py  # run b
+python3 cycle145_pr74_safety_review/fresh_local_review.py  # twice, ROOT rebound to exact PR75 source
+python3 cycle144_pr73_safety_review/fresh_safety_review.py  # twice, ROOT rebound to exact PR75 source
+python3 cycle144_helpers/replay_matrices.py cycle146_pr75_safety_exact cycle146_pr75_safety_review/replays
+python3 cycle144_helpers/replay_historical54.py cycle146_pr75_safety_exact cycle146_pr75_safety_review/historical
+python3 cycle144_helpers/replay_historical54.py cycle146_pr75_safety_exact cycle146_pr75_safety_review/historical-b
+python3 -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_brahma_contract_v10  # twice
+python3 -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract  # twice
+python3 -m unittest -v tests.test_council_startup  # twice
+python3 -m unittest discover -s tests -v  # initial combined batch interrupted during full-a by orchestration time budget; one diagnosed recovery ran full-a and full-b independently
+python3 -m compileall -q src tests  # twice
+python3 -m src.simulation.water_reference  # twice
