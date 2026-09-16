@@ -1,0 +1,86 @@
+{
+  "acceptance": {
+    "authority_issued": false,
+    "merged": false,
+    "phase1": "IN_PROGRESS",
+    "promotions": 0
+  },
+  "disposition": "REJECT",
+  "exact_target": {
+    "branch": "feature/phase1-brahma-water-contract-v17-cycle154",
+    "changed_blobs_exact": true,
+    "commit": "8e7383c3c2165bb95c2a6875733a00041e2bcc7c",
+    "parent": "130ab6043774af2dc78c7a7412e5d7c363a358ee",
+    "pull_request": 79,
+    "tree": "096670ab9a5345d1a3a6371eb109a59f800facd6"
+  },
+  "fresh_perturbations": {
+    "cases_per_run": 38,
+    "control_drift_per_run": 0,
+    "failing_cases_per_run": [
+      {
+        "accepted": true,
+        "callbacks": 19,
+        "case": "root_preimage:schema-key-str-subclasses"
+      },
+      {
+        "accepted": true,
+        "callbacks": 19,
+        "case": "root_sha256:schema-key-str-subclasses"
+      }
+    ],
+    "premature_callback_cases_per_run": 2,
+    "runs": 2,
+    "untyped_errors_per_run": 0,
+    "unsafe_accepts_per_run": 2
+  },
+  "local_materialization_limitation": "Both isolated runners contained every exact executable/test blob used by the gates, including all three PR blobs, but omitted 280 immutable historical-evidence blobs from the 402-blob target tree. Complete target tree identity and retained records were authenticated through repository API readback; this is not a byte-for-byte materialization of the entire target Git tree and independently prevents PASS.",
+  "publication_replay": {
+    "changed_path_count": 51,
+    "changed_path_mismatches": 0,
+    "changed_path_root_bytes": 9992,
+    "changed_path_root_sha256": "b6fff3fa8e8093d9029d9bcd58a1bb95b3fecca7716effecb972e82ab6c5e506",
+    "manifest_blob": "1c2c972f089e62af2ddb707edb65bb0ecf99d74d",
+    "payload_count": 48,
+    "payload_mismatches": 0,
+    "payload_root_bytes": 13874,
+    "payload_root_sha256": "3c1b591c834e4b63e4c2f30faa8470ae5f0e3f4ac12a8f0889d7ea7a9fc9398c",
+    "runs": 2,
+    "runs_byte_identical": true
+  },
+  "recovery_required": "Before any new independent review, reject every schema key unless type(key) is str before set(), equality, lookup, copying, or JSON serialization; add the exact key-subclass exploit for both root helpers as a regression and publish a new frozen head.",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle154_v17_metrology",
+  "schema_version": "project-om.cycle154.contract-v17.metrology-result.v1",
+  "tests": {
+    "affected": {
+      "exit_codes": [0, 0],
+      "runs": 2,
+      "tests_per_run": 108
+    },
+    "compileall": {
+      "exit_codes": [0, 0],
+      "runs": 2
+    },
+    "full": {
+      "exit_codes": [0, 0],
+      "runs": 2,
+      "tests_per_run": 292
+    },
+    "initial_host_dependency_failure_retained": "system Python lacked fastapi; one diagnosed retry per checkout used an inspected Python 3.12.14 environment",
+    "valid_root_controls": {
+      "changed_bytes": 102,
+      "changed_root": "22ac0ebb6dd54ebc08a78dbd483d273f11ca8f80008cd0fb7e731e1d726a5d46",
+      "payload_bytes": 376,
+      "payload_root": "9c20a78f72edae9e23e198300500bc2534599525059a8b6be9ccc6d7c4cb1e1e",
+      "stable_twice": true
+    },
+    "water": {
+      "byte_identical": true,
+      "bytes_per_run": 7424,
+      "exit_codes": [0, 0],
+      "runs": 2,
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  }
+}
