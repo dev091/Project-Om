@@ -1,0 +1,24 @@
+started_at=2026-09-16T06:31:22Z
+environment=PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8
+command[verifier_v8]=python -m unittest test_verifier_v8.py 
+result[verifier_v8]=exit:0 stdout_stderr_bytes:114
+command[retained_v7]=python -m unittest retained.test_verifier_v7 
+result[retained_v7]=exit:0 stdout_stderr_bytes:111
+command[retained_v6_1]=env PROJECT_OM_PR67_CHECKOUT=/root/cycle140_pr70_safety/pr67_exact PROJECT_OM_PR67_MANIFEST=/root/cycle140_pr70_safety/retained/target-manifest.json PROJECT_OM_EXTERNAL_AUTHORITY=/root/cycle140_pr70_safety/retained/external-authority.json python -m unittest retained.test_retained_v6_1 
+result[retained_v6_1]=exit:0 stdout_stderr_bytes:111
+command[integration]=python -m unittest tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_improvement_integration 
+result[integration]=exit:0 stdout_stderr_bytes:111
+command[root]=python -m unittest tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15 
+result[root]=exit:0 stdout_stderr_bytes:146
+command[workbench]=python -m unittest tests.test_workbench 
+result[workbench]=exit:0 stdout_stderr_bytes:139
+command[startup]=python -m unittest tests.test_council_startup 
+result[startup]=exit:0 stdout_stderr_bytes:348
+command[full]=python -m unittest discover -s tests 
+result[full]=exit:0 stdout_stderr_bytes:705
+command[compileall]=python -m compileall -q /root/cycle140_pr70_safety/research/operations/cycles/20260916T050725Z-cycle139-artifacts/integration_verifier_v8/verifier_v8.py /root/cycle140_pr70_safety/research/operations/cycles/20260916T050725Z-cycle139-artifacts/integration_verifier_v8/test_verifier_v8.py 
+result[compileall]=exit:0 stdout_stderr_bytes:0
+command[direct]=python -c import\ test_verifier_v8\ as\ T\,\ verifier_v8\ as\ V\;\ print\(V.verify\(T.MANIFEST_RAW\,\ T.OPERATIONS\,\ T.CANDIDATE\)\) 
+result[direct]=exit:0 stdout_stderr_bytes:77
+completed_at=2026-09-16T06:31:33Z
+overall_exit=0

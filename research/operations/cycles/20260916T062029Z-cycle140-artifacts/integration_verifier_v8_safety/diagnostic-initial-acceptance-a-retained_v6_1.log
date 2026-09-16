@@ -1,0 +1,112 @@
+..F..EE.FF..
+======================================================================
+ERROR: test_exact_pr67_external_authority_positive (test_retained_v6_1.VerifierV61Tests.test_exact_pr67_external_authority_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 130, in __init__
+    observed = os.lstat(current)
+               ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cycle140_pr70_safety/cycle137_pr67_exact_v1'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/test_retained_v6_1.py", line 54, in test_exact_pr67_external_authority_positive
+    self.assertEqual(V.verify(MANIFEST_RAW, AUTHORITY_RAW, ROOT), {"payloads": 8, "git_commands": 18})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 306, in verify
+    repo = Repository(root)
+           ^^^^^^^^^^^^^^^^
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 132, in __init__
+    raise VerificationError("ROOT_COMPONENT_LSTAT") from exc
+verifier_v6_1.VerificationError: ROOT_COMPONENT_LSTAT
+
+======================================================================
+ERROR: test_inherited_git_dir_is_ignored (test_retained_v6_1.VerifierV61Tests.test_inherited_git_dir_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 130, in __init__
+    observed = os.lstat(current)
+               ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cycle140_pr70_safety/cycle137_pr67_exact_v1'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/test_retained_v6_1.py", line 110, in test_inherited_git_dir_is_ignored
+    self.assertEqual(V.verify(MANIFEST_RAW, AUTHORITY_RAW, ROOT)["payloads"], 8)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 306, in verify
+    repo = Repository(root)
+           ^^^^^^^^^^^^^^^^
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 132, in __init__
+    raise VerificationError("ROOT_COMPONENT_LSTAT") from exc
+verifier_v6_1.VerificationError: ROOT_COMPONENT_LSTAT
+
+======================================================================
+FAIL: test_complete_payload_set_is_repository_derived (test_retained_v6_1.VerifierV61Tests.test_complete_payload_set_is_repository_derived)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 130, in __init__
+    observed = os.lstat(current)
+               ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cycle140_pr70_safety/cycle137_pr67_exact_v1'
+
+The above exception was the direct cause of the following exception:
+
+verifier_v6_1.VerificationError: ROOT_COMPONENT_LSTAT
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/test_retained_v6_1.py", line 97, in test_complete_payload_set_is_repository_derived
+    with self.assertRaisesRegex(V.VerificationError, "MANIFEST_PAYLOAD_SET"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MANIFEST_PAYLOAD_SET" does not match "ROOT_COMPONENT_LSTAT"
+
+======================================================================
+FAIL: test_manifest_bytes_are_exact_repository_bytes (test_retained_v6_1.VerifierV61Tests.test_manifest_bytes_are_exact_repository_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 130, in __init__
+    observed = os.lstat(current)
+               ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cycle140_pr70_safety/cycle137_pr67_exact_v1'
+
+The above exception was the direct cause of the following exception:
+
+verifier_v6_1.VerificationError: ROOT_COMPONENT_LSTAT
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/test_retained_v6_1.py", line 125, in test_manifest_bytes_are_exact_repository_bytes
+    with self.assertRaisesRegex(V.VerificationError, "MANIFEST_REPOSITORY_BYTES"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "MANIFEST_REPOSITORY_BYTES" does not match "ROOT_COMPONENT_LSTAT"
+
+======================================================================
+FAIL: test_mode_is_repository_bound (test_retained_v6_1.VerifierV61Tests.test_mode_is_repository_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/verifier_v6_1.py", line 130, in __init__
+    observed = os.lstat(current)
+               ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cycle140_pr70_safety/cycle137_pr67_exact_v1'
+
+The above exception was the direct cause of the following exception:
+
+verifier_v6_1.VerificationError: ROOT_COMPONENT_LSTAT
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/cycle140_pr70_safety/test_retained_v6_1.py", line 91, in test_mode_is_repository_bound
+    with self.assertRaisesRegex(V.VerificationError, "TREE_IDENTITY"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "TREE_IDENTITY" does not match "ROOT_COMPONENT_LSTAT"
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+FAILED (failures=3, errors=2)

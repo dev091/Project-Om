@@ -1,0 +1,23 @@
+Authentication:
+git cat-file commit/tree/blob and git ls-tree with --no-replace-objects against the exact local PR70, PR69, and operations object stores
+GitHub read-only PR metadata fetch for PR69 and PR70
+
+Acceptance run a (PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8):
+python -m unittest test_verifier_v8.py
+python -m unittest retained.test_verifier_v7
+env PROJECT_OM_PR67_CHECKOUT=/root/cycle140_pr70_safety/pr67_exact PROJECT_OM_PR67_MANIFEST=/root/cycle140_pr70_safety/retained/target-manifest.json PROJECT_OM_EXTERNAL_AUTHORITY=/root/cycle140_pr70_safety/retained/external-authority.json python -m unittest retained.test_retained_v6_1
+python -m unittest tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_improvement_integration
+python -m unittest tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15
+python -m unittest tests.test_workbench
+python -m unittest tests.test_council_startup
+python -m unittest discover -s tests
+python -m compileall -q verifier_v8.py test_verifier_v8.py
+direct verifier-v8 invocation against exact Git fixtures
+
+Acceptance run b repeated the same commands with PYTHONHASHSEED=8675309 TZ=Pacific/Kiritimati LC_ALL=C.
+
+Defensive conformance:
+Two bounded in-runtime review passes, 78 cases each. Only aggregate category/count evidence is published; construction details are omitted by recovery instruction.
+
+Publication:
+one evidence branch from frozen PR70 head; payload commit first; manifest-only commit last
