@@ -1,0 +1,39 @@
+=== probe_clean_a exit=127 ===
+/bin/bash: line 1: /usr/local/bin/python: No such file or directory
+
+=== probe_clean_b exit=127 ===
+/bin/bash: line 1: /usr/local/bin/python: No such file or directory
+
+=== probe_hostile_a exit=127 ===
+env: ‘/usr/local/bin/python’: No such file or directory
+
+=== probe_hostile_b exit=127 ===
+env: ‘/usr/local/bin/python’: No such file or directory
+
+=== probe_clean_a_recovery exit=1 ===
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle148_metrology_probe.py", line 73, in <module>
+    assert remote_changed == declared_changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+=== probe_clean_b_recovery exit=1 ===
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle148_metrology_probe.py", line 73, in <module>
+    assert remote_changed == declared_changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+=== probe_hostile_a_recovery exit=1 ===
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle148_metrology_probe.py", line 73, in <module>
+    assert remote_changed == declared_changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+=== probe_hostile_b_recovery exit=1 ===
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle148_metrology_probe.py", line 73, in <module>
+    assert remote_changed == declared_changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
