@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Compile isolated reader
+        run: python3 -m py_compile tools/om_context_reader.py tests/test_om_context_reader.py
       - name: Unit and Git fixture tests
         run: python3 -m unittest discover -s tests -p 'test_om_context_reader.py' -v
       - name: Fetch immutable source snapshot (read-only)
