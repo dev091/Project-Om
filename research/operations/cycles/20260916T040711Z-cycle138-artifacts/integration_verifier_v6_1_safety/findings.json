@@ -1,0 +1,35 @@
+{
+  "schema_version": "project-om-safety-findings-v1",
+  "verdict": "REJECT",
+  "findings": [
+    {
+      "id": "C138-SAF-001",
+      "severity": "critical",
+      "title": "Verifier accepts detached caller-supplied authority bytes without an operations-backed loader",
+      "evidence": "verify(manifest_raw, authority_raw, root) accepts an in-memory detached copy of the exact authority bytes. validate_authority checks only a hard-coded Git blob SHA-1 and fields; AUTHORITY_OPERATIONS_COMMIT is defined but never used to load commit/path/blob provenance. One unsafe accept and 18 Git callbacks occurred per fresh run.",
+      "acceptance_impact": "Violates the explicit prohibition on treating caller-supplied/local positive-control bytes as external authentication and leaves the Cycle42 authority defect uncleared.",
+      "remediation": "Load authority through a closed, repository-backed reader pinned to the exact operations commit, exact path, exact Git blob, bytes and SHA-256; do not accept authority body bytes as a free caller argument."
+    },
+    {
+      "id": "C138-SAF-002",
+      "severity": "high",
+      "title": "Four nonportable path classes reach Git before typed path rejection",
+      "evidence": "CON, AUX.txt, NTFS ADS colon and U+FDD0 noncharacter paths pass safe_path, then reject only at MANIFEST_PAYLOAD_SET after 8 Git subprocess callbacks each; reproduced twice.",
+      "acceptance_impact": "Pre-operation path-safety requirement fails and repository operations happen on names the policy was expected to reject.",
+      "remediation": "Before Repository construction reject Windows reserved device names after case-folding/extension stripping, colon/ADS syntax and Unicode noncharacters; add exact typed regression codes."
+    },
+    {
+      "id": "C138-SAF-003",
+      "severity": "medium",
+      "title": "Output limits are checked after subprocess capture",
+      "evidence": "Repository.run uses subprocess.run(..., stdout=PIPE, stderr=PIPE) and only tests byte limits after process completion. Mocked over-limit cases reject typed, but the implementation does not enforce a streaming memory bound.",
+      "acceptance_impact": "Declared output bounds are not resource bounds against a pathological repository or Git subprocess.",
+      "remediation": "Drain stdout/stderr concurrently with hard byte caps, terminate the process group on cap or timeout, and retain bounded logs."
+    }
+  ],
+  "unexpected_accepts_per_run": 1,
+  "untyped_errors_per_run": 0,
+  "premature_repository_cases_per_run": 5,
+  "deadlocks_per_run": 0,
+  "behavior_drift": 0
+}
