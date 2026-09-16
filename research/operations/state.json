@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 290,
+    "completed": 291,
     "failed": 100,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T040711Z",
-  "manifest_revision": 363,
+  "manifest_revision": 364,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25995,7 +25995,7 @@
         "phase1-integration-pr68-safety-cycle138-1",
         "phase1-integration-pr68-metrology-cycle138-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T04:23:42Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T04:23:42Z",
@@ -26032,9 +26032,50 @@
         "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
         "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEWS",
+        "candidate_pr": 69,
+        "candidate_branch": "integration/phase1-pr68-verifier-v7-cycle138",
+        "candidate_head": "3b29017f475cc5531263e025146d1ddb6a457c31",
+        "candidate_tree": "ce8c0958996a1e8263291c281a4485532bcca7d0",
+        "payload_commit": "8099ed0906d2f9c2ffb5f33929374bfd974631d9",
+        "payload_tree": "ed8304848065665f10eabb9eb5a879046eef513b",
+        "manifest_blob": "e2b9fcfcc50416ddc07231e4173217f7b97b5441",
+        "manifest_payloads": 24,
+        "manifest_preimage_bytes": 6689,
+        "manifest_root_sha256": "16698653a2e3b4d6feedaf1e4b7b0f341322ef1d8d638745e04d65500d1651d7",
+        "result_json_blob": "0911f7ed49ba5651c34132ede5b272ab018f53ea",
+        "result_md_blob": "c5ab3eda7277f9e348f58a27591453b249e06ec4",
+        "verifier_blob": "653fcf4caee836d26db946af17187c86079a9daf",
+        "tests_blob": "6f49041e25b7aeaa245dd244fc5473f5659b7c0e",
+        "diagnostic_failures_blob": "b260e17a7c0731fe43793530baf079bcab43fcbe",
+        "reproduced_rejected_v6_1": "8 payloads,18 Git commands",
+        "fresh_v7": "12/12 x2",
+        "retained_v6_1": "12/12 x2",
+        "integration": "12/12 x2",
+        "root_contract": "47/47 x2",
+        "workbench": "40/40 x2",
+        "startup": "3/3 x2",
+        "full_repository": "358/358 x2",
+        "total_suite_executions": 968,
+        "direct_git": "15 payloads,3 operations-authority commands,24 candidate commands x2",
+        "compileall": "exit0 x2",
+        "unexpected_accepts": 0,
+        "untyped_errors": 0,
+        "callbacks_before_validation": 0,
+        "drift": 0,
+        "diagnostic_partial_checkout_failures": [
+          "224 tests with 48 errors",
+          "356 tests with 1 missing-fastapi error"
+        ],
+        "pr_state": "open_draft_unmerged",
+        "runtime_window": "2026-09-16T04:23:42Z--2026-09-16T04:45:25Z"
+      },
+      "finished_at": "2026-09-16T04:45:25Z",
+      "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEWS. Draft PR69 frozen head3b29017f/treece8c0958; payload8099ed09/treeed830484. Reproduced rejected v6.1 caller-authority accept:8 payloads/18 Git commands. v7 loads exact ops commit/path/blob/1026 bytes/SHA and removes caller authority input; typed pre-Git paths,root checks,closed Git env,streaming caps/timeouts. v712x2,retained12x2,integration12x2,root47x2,workbench40x2,startup3x2,full358x2 =968/968; direct15 payloads/3 ops+24 candidate commandsx2;compile0x2,counters0. Manifest24/24,6689-byte root16698653. Diagnostic partial-checkout failures preserved. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge; reviews pending.",
+      "output_sha256": "482eaa1a4a9092915144d75f04d1eda1f5a0c464274117dc69744bb2a4e88857",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T04:23:42Z"
+  "updated_at": "2026-09-16T04:48:44Z"
 }
