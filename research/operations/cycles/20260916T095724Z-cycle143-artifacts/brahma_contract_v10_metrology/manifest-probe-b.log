@@ -1,0 +1,106 @@
+{
+  "corrected_diagnostic_control": {
+    "changed_paths": 42,
+    "payloads": 40,
+    "preimage_bytes": 11475,
+    "root": "0017c4883b1021680a07668e286d6dbaf6779e968832c6d443c09cac30a99c97"
+  },
+  "probes": [
+    {
+      "case": "reverse-payload-order",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "duplicate-payload",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "omit-payload",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "boolean-payload-count",
+      "error": "TypeError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "wrong-root",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "literal-lf-root",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "payload-literal-nul-blob",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "changed-literal-nul-blob",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "omit-changed-path",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "extra-payload-field",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "unsafe-mode",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "duplicate-json-key",
+      "error": "DuplicateKey",
+      "observed": "REJECT"
+    }
+  ],
+  "published_manifest": {
+    "changed_path_count": 42,
+    "changed_path_declared_blobs_matching_literal_nul_bug": 42,
+    "changed_path_git_blob_mismatches": 42,
+    "computed_lf_preimage_bytes": 11475,
+    "computed_lf_root": "0f862303274b38afc3193b43caf9d7aeb7326298084515ab7136ed759c46e1ac",
+    "computed_literal_backslash_n_preimage_bytes": 11515,
+    "computed_literal_backslash_n_root": "f0ff7bf42297f84b115005b3580b9ca8ce6c194d9c1aebd1898ce483e6c516da",
+    "declared_root": "f0ff7bf42297f84b115005b3580b9ca8ce6c194d9c1aebd1898ce483e6c516da",
+    "declared_root_matches_literal_backslash_n": true,
+    "declared_root_preimage_bytes": 11515,
+    "ends_with_literal_backslash_n": true,
+    "json_error": {
+      "message": "Extra data: line 538 column 2 (char 24584)",
+      "type": "JSONDecodeError"
+    },
+    "payload_content_mismatches": 0,
+    "payload_count": 40,
+    "payload_declared_blobs_matching_literal_nul_bug": 40,
+    "payload_git_blob_mismatches": 40,
+    "valid_json": false
+  },
+  "schema_version": "project-om.cycle143.brahma-contract-v10-metrology-probe.v1",
+  "summary": {
+    "decision": "REJECT",
+    "probe_total": 12,
+    "publication_failures": 4,
+    "rejected": 12,
+    "unsafe_accepts": 0
+  },
+  "target": {
+    "expected_manifest_blob": "b6a831fe63599c3f96a175caccd05dd909be7dc1",
+    "manifest_blob": "b6a831fe63599c3f96a175caccd05dd909be7dc1",
+    "manifest_path": "research/operations/cycles/20260916T095724Z-cycle143-artifacts/brahma_contract_v10/artifact-manifest.json",
+    "tree": "7ee2bb2901fd2801291347157a9bc4d2779643c2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "project-om.cycle143.brahma-contract-v10-metrology-attempts.v1",
+  "attempts": [
+    {
+      "operation": "historical54-replay-initial",
+      "runs": 2,
+      "status": "failed",
+      "error": "KeyError: fresh_invalid_total while summarizing the Cycle58 result schema",
+      "diagnosis": "Cycle56 and Cycle58 preserved outputs use different field names; both underlying 12-case replay bodies had completed before summary failed."
+    },
+    {
+      "operation": "historical54-replay-recovery",
+      "runs": 2,
+      "status": "completed",
+      "remediation": "Read both preserved result schemas explicitly; no replay case or candidate source changed."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "project-om.cycle143.brahma-contract-v10-metrology-result.v1",
+  "task_id": "phase1-brahma-contract-v10-metrology-cycle143-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle143_brahma_metrology",
+  "verdict": "REJECT",
+  "target": {
+    "pull_request": 72,
+    "head": "a96abaa8d78be778b932f1052919a71ae0663a84",
+    "tree": "7ee2bb2901fd2801291347157a9bc4d2779643c2",
+    "manifest_blob": "b6a831fe63599c3f96a175caccd05dd909be7dc1",
+    "declared_root": "f0ff7bf42297f84b115005b3580b9ca8ce6c194d9c1aebd1898ce483e6c516da"
+  },
+  "failures": [
+    "The exact manifest blob is invalid JSON: two literal backslash-n bytes follow the closing object.",
+    "The declared root and 11515-byte preimage reproduce only with literal backslash-n separators; real LF framing yields root 0f862303274b38afc3193b43caf9d7aeb7326298084515ab7136ed759c46e1ac over 11475 bytes.",
+    "All 40 artifact payload Git blob IDs mismatch the candidate tree even though bytes and SHA-256 values match.",
+    "All 42 changed-path Git blob IDs mismatch the candidate payload tree. Every declared blob is exactly the erroneous SHA-1 produced by a literal backslash-zero header instead of Git's NUL header."
+  ],
+  "software_replay": {
+    "candidate_functional_tests_green_twice": true,
+    "candidate_attack_replays_green_twice": true,
+    "publication_contract_green": false
+  },
+  "scientific_boundary": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "isotope_identity": "UNRESOLVED",
+    "sample_and_nuclide_balance": "NOT_EVALUATED",
+    "minimum_electricity": "UNKNOWN",
+    "upstream_resources": "UNKNOWN",
+    "solver_and_model_validity": "UNKNOWN",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "promotions": 0,
+    "physical_execution": false,
+    "merged": false,
+    "capability_claim": false
+  },
+  "next_remediation": "Publish contract-v11 from the exact rejected PR72 head with valid JSON, actual Git blob IDs computed using a NUL object header, real LF root framing, and regressions that parse and independently read back every manifest identity before publication.",
+  "finished_at": "2026-09-16T10:37:45Z"
+}
