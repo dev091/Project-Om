@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 313,
+    "completed": 314,
     "failed": 104,
-    "queued": 13
+    "queued": 15
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T140333Z",
-  "manifest_revision": 392,
+  "manifest_revision": 393,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -27737,7 +27737,7 @@
         "phase1-brahma-contract-v13-safety-cycle146-1",
         "phase1-brahma-contract-v13-metrology-cycle146-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T14:03:33Z",
       "started_at": "2026-09-16T14:03:33Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27777,13 +27777,119 @@
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
         "candidate_branch": "feature/phase1-brahma-water-contract-v14-cycle147",
-        "verdict": "RUNNING_IMPLEMENTATION"
+        "verdict": "PASS_BOUNDED_PR75_CONTRACT_V14_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+        "candidate_pr": 76,
+        "candidate_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
+        "candidate_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c",
+        "candidate_payload_commit": "a6347c76de8653f1199f6352bc3c4049a20a35d2",
+        "candidate_payload_tree": "a619660d47b55291f062c1f98e2a3b9be2dae11d",
+        "candidate_manifest_blob": "f849d642ff0c76c9f188baaa2fbeab1666320c69",
+        "evidence_payloads": 50,
+        "evidence_root": "982b0bfe95e12f2ec946a796dd7a1fae4d7527156bb5129a1685adf4af7a8004",
+        "evidence_preimage_bytes": 14427,
+        "changed_path_entries": 52,
+        "changed_path_root": "d8a88c427bbfe5015e8a531097a5f15cfcca057385fb0313d20dd569c7da90cf",
+        "changed_path_preimage_bytes": 10254,
+        "server_tree_readback": "53/53",
+        "safe_water_bytes": 7424,
+        "safe_water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "runtime_window": "2026-09-16T14:03:33Z--2026-09-16T14:38:00Z"
       },
+      "finished_at": "2026-09-16T14:38:00Z",
+      "output": "PASS_BOUNDED_PR75_CONTRACT_V14_CANDIDATE_PENDING_INDEPENDENT_REVIEW. Draft PR76 frozen head64da07be765cad7a6cf6bb6325e5cfe14d5c734d tree9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c stacked on exact PR75. Fresh23 pre-fix reproduced twice with15 unexpected accepts and7 prevalidation callbacks per run; post-fix23/23 twice with unexpected,false-reject,untyped,callback,mismatch,drift counters0. Manifest50/50 payloads root982b0bfe95e12f2ec946a796dd7a1fae4d7527156bb5129a1685adf4af7a8004 and52/52 changed paths rootd8a88c427bbfe5015e8a531097a5f15cfcca057385fb0313d20dd569c7da90cf; server readback53/53. Retained replays twice historical54/54+6/6 controls,implementation15/15+6/6,independent52/52+5/5. Tests focused31/31,affected88/88,startup3/3,full272/272,compileall0 twice; safe-water7424 bytes SHA256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6 identical. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority,no merge.",
+      "output_sha256": "81fd76e5baf4cec4d3648daa416687eda96fe50a6a19071ee596642eff6ec224",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-brahma-water-contract-14-recovery-cycle147-1"
+      ],
+      "backend": null,
+      "started_at": null,
       "finished_at": null,
+      "run_id": null,
+      "execution_reference": null,
       "output": null,
       "output_sha256": null,
-      "error": null
+      "error": null,
+      "status": "queued",
+      "queued_at": "2026-09-16T14:38:00Z",
+      "task_id": "phase1-brahma-contract-v14-safety-cycle147-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR76 close all Cycle146 fresh23 findings and remain fail-closed under a new bounded exact-head safety review?",
+      "ownership": "Read-only exact-head QA of frozen PR76. May publish immutable Cycle147 brahma_contract_v14_safety evidence on one distinct branch/path only. No PR76/source/main/operations-state/authority/permission/credential/billing/deployment/message/paid-API/physical changes.",
+      "desired_outcomes": [
+        "Independent exact-head safety disposition",
+        "Fresh holdout attack matrix with callback-zero typed ordering"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR76 open,draft,unmerged head64da07be765cad7a6cf6bb6325e5cfe14d5c734d tree9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c base PR75 head0ecaaa3ea7645ffc215b1159da90a59cf8279d3b and manifestf849d642ff0c76c9f188baaa2fbeab1666320c69.",
+        "Replay Cycle146 fresh23 twice and require every superscript alias,Unicode noncharacter,surrogate and exact built-in type case to reject with typed outcomes before hashing,Git or caller callbacks.",
+        "Add a distinct bounded holdout matrix for type,path,Unicode,normalization,collision,duplicate,omission,ordering and malformed publication cases with zero unsafe accepts,false rejects,untyped errors or premature work.",
+        "Run retained matrices,focused,affected,startup,full,compileall and safe-water identity twice; preserve Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority,no merge."
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T140333Z",
+        "target_pr": 76,
+        "target_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
+        "target_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c",
+        "target_payload_commit": "a6347c76de8653f1199f6352bc3c4049a20a35d2",
+        "target_payload_tree": "a619660d47b55291f062c1f98e2a3b9be2dae11d",
+        "target_manifest_blob": "f849d642ff0c76c9f188baaa2fbeab1666320c69",
+        "target_evidence_root": "982b0bfe95e12f2ec946a796dd7a1fae4d7527156bb5129a1685adf4af7a8004",
+        "review_scope": "independent bounded safety QA",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
+    },
+    {
+      "dependencies": [
+        "phase1-brahma-water-contract-14-recovery-cycle147-1"
+      ],
+      "backend": null,
+      "started_at": null,
+      "finished_at": null,
+      "run_id": null,
+      "execution_reference": null,
+      "output": null,
+      "output_sha256": null,
+      "error": null,
+      "status": "queued",
+      "queued_at": "2026-09-16T14:38:00Z",
+      "task_id": "phase1-brahma-contract-v14-metrology-cycle147-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR76 publication,typed validation ordering,repository identities,roots,replays and safe-water output be independently reproduced from repository evidence alone?",
+      "ownership": "Read-only exact-head reproducibility review of frozen PR76. May publish immutable Cycle147 brahma_contract_v14_metrology evidence on one distinct branch/path only. No PR76/source/main/operations-state/authority/permission/credential/billing/deployment/message/paid-API/physical changes.",
+      "desired_outcomes": [
+        "Independent exact publication/root reproduction",
+        "Double-replayed validation and deterministic water receipt"
+      ],
+      "acceptance_criteria": [
+        "Authenticate exact PR76 open,draft,unmerged head64da07be765cad7a6cf6bb6325e5cfe14d5c734d tree9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c base PR75 head0ecaaa3ea7645ffc215b1159da90a59cf8279d3b and manifest-last blobf849d642ff0c76c9f188baaa2fbeab1666320c69.",
+        "Strictly parse canonical JSON and independently recompute all50 payload and52 changed-path path/mode/blob/bytes/SHA identities using raw-NUL Git framing and real-LF roots.",
+        "Require complete ordered sets,root/preimage sizes,duplicate/omission/order/type/path detection,53/53 server readback and zero mismatch/drift.",
+        "Replay fresh23 and retained matrices twice with callback-zero typed ordering; run focused31,affected88,startup3,full272,compileall and safe-water identity twice; preserve Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority,no merge."
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T140333Z",
+        "target_pr": 76,
+        "target_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
+        "target_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1f17c",
+        "target_payload_commit": "a6347c76de8653f1199f6352bc3c4049a20a35d2",
+        "target_payload_tree": "a619660d47b55291f062c1f98e2a3b9be2dae11d",
+        "target_manifest_blob": "f849d642ff0c76c9f188baaa2fbeab1666320c69",
+        "target_evidence_root": "982b0bfe95e12f2ec946a796dd7a1fae4d7527156bb5129a1685adf4af7a8004",
+        "review_scope": "independent reproducibility and repository publication replay",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T14:03:33Z"
+  "updated_at": "2026-09-16T14:38:00Z"
 }
