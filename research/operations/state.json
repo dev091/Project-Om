@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 284,
+    "completed": 286,
     "failed": 99,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T020623Z",
-  "manifest_revision": 356,
+  "manifest_revision": 357,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25499,7 +25499,7 @@
       "dependencies": [
         "phase1-integration-repository-manifest-verifier-v5-cycle136-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T02:25:07Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T02:25:07Z",
@@ -25532,15 +25532,41 @@
         "target_tree": "1470e922ecf01de64a464a37d6e77347f6a1c12e",
         "target_manifest_blob": "7c5e971158a8c4c09556b5eae0275094e395bcd7",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "REJECT_ENVIRONMENT_REDIRECTS_REPOSITORY_AUTHORITY",
+        "target_state": "open_draft_unmerged",
+        "manifest_exact": "30/30 blobs,bytes,SHA",
+        "preimage_bytes": 7918,
+        "root_sha256": "9cdd161e25f1a793d496fb65f8c418b8a518f2975bc99896824b37a0caee869c",
+        "supplied_tests": "1060/1060",
+        "compileall": "exit0 x2",
+        "direct_v5": "30 payloads,40 reads x2",
+        "direct_source_map": "233 entries,3 sources x2",
+        "fresh_probes_per_environment": 27,
+        "typed_rejects_per_environment": 22,
+        "accepts_per_environment": 5,
+        "expected_accepts_per_environment": 4,
+        "unsafe_accepts_per_environment": 1,
+        "untyped_errors": 0,
+        "drift": 0,
+        "blocking_finding": "Inherited GIT_DIR redirects Git reads from unrelated repository_root to external exact repository and verifier accepts",
+        "evidence_head": "55f16697be886e174ec61c15d53ac4a957d873a1",
+        "evidence_tree": "4a0f9e4fd64141660fdeda6ddc30074a91d4cbf4",
+        "evidence_manifest_blob": "86a5ebdf9331bed15bb6a4193fc889e94f77efd4",
+        "result_blob": "c661f8a8fe214f8a0ddbb1ea2a7a2237a93fa2c7",
+        "result_json_blob": "44bbc77f1d60c3dd5a09d4d87aa1a94b3debd4bc"
+      },
+      "finished_at": "2026-09-16T02:44:27Z",
+      "output": "REJECT_ENVIRONMENT_REDIRECTS_REPOSITORY_AUTHORITY. Exact30/30 manifest,7918-byte root9cdd161e; supplied1060/1060,compile0x2,direct v5 and source-map233x2. Fresh27 probes/env:22 typed rejects,5 accepts incl4 expected,1 unsafe GIT_DIR redirect,0 untyped,drift0. Evidence head55f16697,manifest86a5ebdf,resultc661f8a8. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "5ed65b7e4859cdfb23a4f7ed6c351d3ebde0b0e675c232051f6e3c5142f84079",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-integration-repository-manifest-verifier-v5-cycle136-1",
         "phase1-integration-pr65-safety-cycle136-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T02:30:38Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T02:30:38Z",
@@ -25572,9 +25598,36 @@
         "target_tree": "1470e922ecf01de64a464a37d6e77347f6a1c12e",
         "target_manifest_blob": "7c5e971158a8c4c09556b5eae0275094e395bcd7",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "REJECT_UNPINNED_LINEAGE_UNSAFE_PATHS_UNTYPED_SURROGATE",
+        "target_state": "open_draft_unmerged",
+        "supplied_unit": "13/13 x2",
+        "supplied_challenges": "23/23 typed rejects x2",
+        "fresh_matrix": "10 x2",
+        "expected_positive_accepts_per_run": 1,
+        "unsafe_accepts_per_run": 8,
+        "untyped_errors_per_run": 1,
+        "reviewer_executions": 92,
+        "drift": 0,
+        "findings": [
+          "unpinned payload sibling revision",
+          "unpinned manifest-only head revision",
+          "LF TAB DEL terminal-space repository paths accepted",
+          "lone surrogate UnicodeEncodeError",
+          "file mode identity omitted",
+          "symlinked ancestor root accepted"
+        ],
+        "evidence_head": "27714a21e8ed9a99a31bded1b8c69d3447e7d20c",
+        "evidence_tree": "9a27c4fda5431e94b8b266faf25bdc079ac95107",
+        "evidence_manifest_blob": "6d0362296f7eababcf0b7461ed695fdca7611896",
+        "result_json_blob": "8d6ffc7319fbbc039a710daba06667cc972ba77c",
+        "result_review_blob": "7bce97bcf28eb44326da7a807773947bb163da65"
+      },
+      "finished_at": "2026-09-16T02:44:27Z",
+      "output": "REJECT_UNPINNED_LINEAGE_UNSAFE_PATHS_UNTYPED_SURROGATE. Supplied unit13/13x2 and challenges23/23x2; fresh10x2 per run1 positive,8 unsafe accepts,1 untyped error,drift0; total92. Blockers sibling payload/head,control/terminal-space paths,lone surrogate,unbound100755 mode,symlinked ancestor. Evidence head27714a21,manifest6d036229,result8d6ffc73. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "6f79821ed7b27ba1469563819398be28d6b6bdc89c44d6c75d64b778bd1d6258",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T02:30:38Z"
+  "updated_at": "2026-09-16T02:44:27Z"
 }
