@@ -1,0 +1,34 @@
+# Cycle141 topology audit command/API log
+source_operations_head=850dcc140aad0ff5b485303ab195145fc84182fb
+state_blob=de99b55bbaeaa3870f2ee44745e64243d586da14
+runtime_id=/root/cycle141_topology_audit
+completed_at=2026-09-16T07:14:18Z
+
+GET /repos/dev091/Project-Om/pulls/{1,2,3,70} # all open,draft,unmerged; exact heads in authentication.json
+GET /repos/dev091/Project-Om/git/commits/{sha}
+GET /repos/dev091/Project-Om/git/trees/{tree}?recursive=1 # PR1 96/75, PR2 109/87, PR3 125/101, PR70 486/418 entries/blobs; truncated=false
+GET /repos/dev091/Project-Om/compare/934fc0194b014b65588191f61ec698ffe1d864d0...d2800e79b6cea92058e587e860553d44f3442fcf # ahead12 behind0 merge_base=PR1
+GET /repos/dev091/Project-Om/compare/5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d...d2800e79b6cea92058e587e860553d44f3442fcf # ahead18 behind0 merge_base=PR2
+GET /repos/dev091/Project-Om/compare/d2800e79b6cea92058e587e860553d44f3442fcf...b444b09de754964258ed648af2b00657c398377c # ahead1533 behind0 merge_base=PR3
+GET /repos/dev091/Project-Om/compare/934fc0194b014b65588191f61ec698ffe1d864d0...b444b09de754964258ed648af2b00657c398377c # ahead1545 behind0
+GET /repos/dev091/Project-Om/compare/5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d...b444b09de754964258ed648af2b00657c398377c # ahead1551 behind0
+
+git merge-base --is-ancestor 934fc0194b014b65588191f61ec698ffe1d864d0 d2800e79b6cea92058e587e860553d44f3442fcf; echo $? # 0
+git merge-base --is-ancestor 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d d2800e79b6cea92058e587e860553d44f3442fcf; echo $? # 0
+git merge-base --is-ancestor d2800e79b6cea92058e587e860553d44f3442fcf b444b09de754964258ed648af2b00657c398377c; echo $? # 0
+git merge-base 934fc0194b014b65588191f61ec698ffe1d864d0 d2800e79b6cea92058e587e860553d44f3442fcf # 934fc0194b014b65588191f61ec698ffe1d864d0
+git merge-base 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d d2800e79b6cea92058e587e860553d44f3442fcf # 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
+git merge-base d2800e79b6cea92058e587e860553d44f3442fcf b444b09de754964258ed648af2b00657c398377c # d2800e79b6cea92058e587e860553d44f3442fcf
+git rev-list --count 934fc0194b014b65588191f61ec698ffe1d864d0..d2800e79b6cea92058e587e860553d44f3442fcf # 12
+git rev-list --count 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d..d2800e79b6cea92058e587e860553d44f3442fcf # 18
+git rev-list --count d2800e79b6cea92058e587e860553d44f3442fcf..b444b09de754964258ed648af2b00657c398377c # 1533
+git cat-file -p d2800e79b6cea92058e587e860553d44f3442fcf # parents 4331fba306b141de4b4ab7ae052e821e52a3dff8, PR1, PR2
+git ls-tree -r {PR1,PR2,PR3,PR70} # compare exact path+mode+blob; containment.json records 41 source paths
+
+GET contents/AGENTS.md?ref=934fc0194b014b65588191f61ec698ffe1d864d0 # 404, absent from recursive tree
+GET contents/skills/workbench/SKILL.md?ref=5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d # 793dd280bcb8c3d34155fb0c36629f004a9d9e0a
+GET contents/validation/phase1-integration-plan.md?ref=d2800e79b6cea92058e587e860553d44f3442fcf # d9ccb6b2d3a0fbb592d91038ed599bffaa1f5ac8
+GET contents/validation/phase1-integration-plan.md?ref=b444b09de754964258ed648af2b00657c398377c # same
+
+local_checkout_failure=fatal: unable to read tree 77a2019b0210b26c2eb4aee233baca2e9785d079
+resolution=authenticated GitHub commit/tree/blob/compare objects; incomplete checkout not used as authority
