@@ -1,0 +1,49 @@
+{
+  "schema": "project-om.cycle132.integration-selection.v1",
+  "cycle_id": "20260915T220753Z-cycle132",
+  "base": {
+    "commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+    "tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+    "reason": "exact PR3 base already preserves exact current PR1 and PR2 parents plus PR3-only integration behavior"
+  },
+  "reviewed_sources": {
+    "pr48": {
+      "commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "selection": "24 exact blobs under the bounded root_contract_v4 artifact namespace"
+    },
+    "pr60": {
+      "commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "artifact_manifest_blob": "ee774927de7b6b1df18380c108a396ad21cbb120",
+      "selection": "108 exact trust-mapping, focused regression and sealed v18 evidence blobs"
+    }
+  },
+  "selection_rules": [
+    "Keep every PR3 blob unless a reviewed bounded namespace explicitly requires an added or replaced blob.",
+    "Keep exact PR2 workbench and self-improvement paths from PR3; do not replace them with branches where those paths are absent.",
+    "Add PR60 source_mapping implementation, its direct tests, retained attack/accounting tests and only the evidence packages those tests bind.",
+    "Add only PR48 root_contract_v4 package; do not replace PR2 workbench code or import unrelated workbench-branch history.",
+    "Exclude the PR60 branch's unrelated operations history from the integration tree; rejected records remain in their authoritative source branch and are not relabelled.",
+    "Do not weaken, delete or edit source tests. Every imported source blob must equal one exact reviewed source-tree blob."
+  ],
+  "path_conflicts": {
+    "pr60_vs_pr3_non_operations_differences": 48,
+    "pr48_vs_pr3_non_operations_differences": 33,
+    "resolution": "PR3 wins overlapping workbench, Brahma, PNA, integration and validation paths; PR60 and PR48 contribute only the bounded namespaces listed above.",
+    "silent_conflict_masking": false,
+    "test_weakening": false
+  },
+  "integrated_file_count": 233,
+  "selected_counts": {
+    "pr3": 101,
+    "pr48": 24,
+    "pr60": 108
+  },
+  "gate_disposition": {
+    "external_bodies_authenticated": "0/4",
+    "promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "scientific_or_physical_certification": false
+  }
+}

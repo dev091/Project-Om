@@ -1,0 +1,33 @@
+{
+  "schema": "project-om.cycle133.integration-verifier-test-summary.v1",
+  "cycle_id": "20260915T230018Z-cycle133",
+  "runtime_id": "/root/cycle133_integration_v2",
+  "pre_fix_reproduction": {
+    "runs": 2,
+    "cases_per_run": 5,
+    "unsafe_accepts_per_run": 4,
+    "untyped_errors_per_run": 1
+  },
+  "commands": [
+    {"name": "verifier_v2", "tests_per_environment": 16, "env_a": "PASS", "env_b": "PASS"},
+    {"name": "focused_integration_workbench", "tests_per_environment": 88, "env_a": "PASS", "env_b": "PASS"},
+    {"name": "root_contract_v4", "tests_per_environment": 26, "env_a": "PASS", "env_b": "PASS"},
+    {"name": "startup", "tests_per_environment": 3, "env_a": "PASS", "env_b": "PASS"},
+    {"name": "full_repository", "tests_per_environment": 358, "env_a": "PASS", "env_b": "PASS"},
+    {"name": "compileall", "env_a_exit": 0, "env_b_exit": 0},
+    {"name": "direct_repository_cli", "env_a_exit": 1, "env_b_exit": 1, "result": "REJECT GIT_COMMAND_FAILED", "cause": "isolated local checkout lacks exact immutable source commit objects", "disposition": "retained; independent replay required on frozen published head with source objects fetched"}
+  ],
+  "successful_test_executions": 982,
+  "calculation": "(16 + 88 + 26 + 3 + 358) * 2 = 982",
+  "unexpected_errors": 0,
+  "test_weakening": false,
+  "reviewed_payload_behavior_changed": false,
+  "gate_boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "scientific_or_physical_certification": false,
+    "merged": false
+  }
+}
+

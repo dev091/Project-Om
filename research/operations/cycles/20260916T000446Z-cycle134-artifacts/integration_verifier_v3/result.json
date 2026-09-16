@@ -1,0 +1,39 @@
+{
+  "schema": "project-om.cycle134.integration-verifier-v3-result.v1",
+  "cycle_id": "20260916T000446Z-cycle134",
+  "task_id": "phase1-integration-source-map-verifier-v3-cycle134-1",
+  "runtime_id": "/root/cycle134_verifier_v3",
+  "rejected_parent": "a93eaa18356d644bb10d19fad995036b10b9db8b",
+  "pre_fix": {
+    "runs": 2,
+    "probes": 26,
+    "unsafe_accepts": 10,
+    "untyped_errors": 10,
+    "deadlocks": 2,
+    "drift": 0
+  },
+  "candidate": {
+    "successful_test_executions": 988,
+    "compileall_exit": [0, 0],
+    "real_git_replays": 2,
+    "verified_entries_per_replay": 233,
+    "verified_sources_per_replay": 3,
+    "unexpected_errors": 0,
+    "drift": 0
+  },
+  "fixes": [
+    "removed public caller-supplied repository reader",
+    "bound Git executable to immutable exact byte length and SHA-256 identity",
+    "required exact built-in bytes and closed boundary schemas",
+    "validated root and every path component for symlinks and type before hashing or Git",
+    "concurrently drained stdout and stderr with retained-byte caps, timeout, and process-group cleanup"
+  ],
+  "verdict": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEW",
+  "gate_boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "scientific_or_physical_certification": false,
+    "merged": false
+  }
+}

@@ -1,0 +1,3204 @@
+{
+  "schema": "project-om.cycle132.integration-source-map.v1",
+  "repository": "dev091/Project-Om",
+  "cycle_id": "20260915T220753Z-cycle132",
+  "task_id": "phase1-integration-pr60-pr48-pr2-cycle132-1",
+  "base": {
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "main_tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+    "pr1_commit": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr1_tree": "43e679a004c91db861c7072438c6e3d86ceee677",
+    "pr2_commit": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr2_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+    "pr3_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+    "pr3_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe"
+  },
+  "reviewed_inputs": {
+    "pr48": {
+      "commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "selection": "exact root_contract_v4 artifact package only; PR3 current PR2 workbench remains authoritative"
+    },
+    "pr60": {
+      "commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "manifest_blob": "ee774927de7b6b1df18380c108a396ad21cbb120",
+      "selection": "source mapping implementation, focused regression chain and sealed v18 evidence package only; unrelated operations history excluded"
+    }
+  },
+  "selection_precedence": [
+    "PR3 exact base preserves current PR2 and PR3-only behavior",
+    "PR60 exact trust-mapping paths override/add only their bounded namespace",
+    "PR48 exact root-contract-v4 package adds only its bounded namespace"
+  ],
+  "file_count": 233,
+  "selected_counts": {
+    "pr3": 101,
+    "pr48": 24,
+    "pr60": 108
+  },
+  "entries": [
+    {
+      "path": ".github/workflows/research99-ci.yml",
+      "mode": "100644",
+      "bytes": 640,
+      "git_blob_sha1": "2641e9b5945c0eecb3c765d658ac2e13b3db48bf",
+      "sha256": "74e72065249d1108b58c896700daaf29f3fcb8417b6f4b44214b06554d4ce3d6",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2877,
+      "git_blob_sha1": "e58f6677f778f58f0df16ad537729c3da39879e1",
+      "sha256": "5c9e30cb7825c83b9677c1a716eb78c74f9be0b8ec1cce93252decb528dbbe5a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 3772,
+      "git_blob_sha1": "b91a2e97a810c1d27e7a762824b13ff573535266",
+      "sha256": "f8a530ec391f663d2f220d4322eca07bba3a391dbf579d3ab2522d38ffe0ee36",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "agents/README.md",
+      "mode": "100644",
+      "bytes": 2118,
+      "git_blob_sha1": "2cbb86a1cb8ecfffda98db76e8c20d9792df237e",
+      "sha256": "188b7de2d2929d6d731578884f21ff2a6008342422774a7a073dbaccfa615364",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "agents/council.yaml",
+      "mode": "100644",
+      "bytes": 1933,
+      "git_blob_sha1": "d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+      "sha256": "75c7c1dfe2109bb7c496bd22e6fa5c5de5f8cc1e4de76e28969c6b0dbe97db8d",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "benchmarks/research99_cases.yaml",
+      "mode": "100644",
+      "bytes": 1656,
+      "git_blob_sha1": "558803a3cdb00f2fc637323c8fbfc81fa2135e92",
+      "sha256": "325ff0007b1d3f6523af40e6dbdc70c17da7913d007530e51b63e67ea22cd839",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "benchmarks/water_reference.json",
+      "mode": "100644",
+      "bytes": 5498,
+      "git_blob_sha1": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "docs/CHAT-WORKBENCH-STAGE1.md",
+      "mode": "100644",
+      "bytes": 4723,
+      "git_blob_sha1": "035fdc1fc265d7b95fc60df552ca1906534aeb9e",
+      "sha256": "4b8595853df7c7b953f6dcb76207fb05688dda015c1ea005698354f4d7a4531a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "docs/architecture.md",
+      "mode": "100644",
+      "bytes": 3815,
+      "git_blob_sha1": "12d5d65145b60ae56ae813278300323c98219b71",
+      "sha256": "f5507491ffda51fcad2e8b74d8fac1b7de2011ede71fd65fe20b7cbf0dc3e6ec",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/brahma-engine.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "git_blob_sha1": "313021d1ba94e542a31566cc9e0e52c6d8c1867a",
+      "sha256": "a0e071023cafddf747780ba31544af160d0781a9768fbe8fc4da23b767a141db",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/mahesh-engine.md",
+      "mode": "100644",
+      "bytes": 1347,
+      "git_blob_sha1": "605bc5c9097a638f3b2a024ed09734dd1eeceec7",
+      "sha256": "f0c6488f6947c122b00ad34e9b98f310ab3add897e05476fdf7014958ecb1b12",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/physics-assumptions.md",
+      "mode": "100644",
+      "bytes": 1520,
+      "git_blob_sha1": "dc57aa423f2d8047f1f83082617493c19ce9ca3a",
+      "sha256": "922969353fce94534ad2a54da7dea6c1f863273692d65ed586fe2a884ea12d44",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/research-roadmap.md",
+      "mode": "100644",
+      "bytes": 2709,
+      "git_blob_sha1": "e7c396797381bf68a8c019b03371284773008b37",
+      "sha256": "7c48f31f9fc15e9d5518bce184e90eccdbcc7ac2b8c6131ba727f661a242e71f",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/safety-governance.md",
+      "mode": "100644",
+      "bytes": 1113,
+      "git_blob_sha1": "c4bbc102983ba2103e7dfa2127b82d90d5540ba7",
+      "sha256": "6da5cd47717a9872e350d384f36663f60ee1f244626a4998c17278f366a0b4be",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/vishnu-engine.md",
+      "mode": "100644",
+      "bytes": 968,
+      "git_blob_sha1": "5b73d8437d5166fc0db648d2752c7092716c6959",
+      "sha256": "dda7259a667cf640dc0d14175e21696b60b8bfaec9931e08dfd3f5de9df28af7",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "docs/vision.md",
+      "mode": "100644",
+      "bytes": 2210,
+      "git_blob_sha1": "2c25dc4c6a17a4fff0f1c6ab1f20383bc94798c7",
+      "sha256": "f3aa40d04e2279f6d942ba165c2bf236f81d3a27abb3d71ec34c1ef94cd77745",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "examples/run_workbench.py",
+      "mode": "100644",
+      "bytes": 2823,
+      "git_blob_sha1": "220fc68881c4dc214acdce974d1da8767f2ee24c",
+      "sha256": "9f8ed55581278fbe7fc99015bdb227a9fc4a845f64a1c101407036b1d45de019",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "examples/self_improvement_cycle.py",
+      "mode": "100644",
+      "bytes": 6636,
+      "git_blob_sha1": "fdbb5d78bbc12c42b219e821cdcc2e3c48bac7d8",
+      "sha256": "6d07972b8eedae7a522f303df6f14a3854d53fac0c0edcf466a1274bb61bc2e3",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "examples/verified_task.py",
+      "mode": "100644",
+      "bytes": 884,
+      "git_blob_sha1": "0737bd63d48d2c9f6bf1ebb3cfe6aeb25010f156",
+      "sha256": "a359374025992b2306135a28023bf0ab8924acc1245cb954922616d8b035f4e2",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "render.yaml",
+      "mode": "100644",
+      "bytes": 300,
+      "git_blob_sha1": "e86080144b53bafe68e225dcfdc500b960fca6d5",
+      "sha256": "fadbafa41913c9fb836dd3294c995725e70404938a81dcda3517f2d1ef73c67c",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "bytes": 102,
+      "git_blob_sha1": "7656d7b21d8eec8fe452fede6681ae02b668815a",
+      "sha256": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/PRACTICAL-99-GATES.md",
+      "mode": "100644",
+      "bytes": 2328,
+      "git_blob_sha1": "933d9fad601f7c6aa9a84c0a92733e7bf37f51b8",
+      "sha256": "54207e57040f4b491898f8f41a313c4d556cd461accd7171775576973bc037b0",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/QUALITY-BENCHMARKS.md",
+      "mode": "100644",
+      "bytes": 3474,
+      "git_blob_sha1": "576d9e56873540d2a83222b391f2c301aa203d7c",
+      "sha256": "d5ce87bc3c288d52313d9e6bf23a03aed5e80fa71e6e5879a4424af628a57e0b",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/README.md",
+      "mode": "100644",
+      "bytes": 4110,
+      "git_blob_sha1": "1d8e8782e6a7fa6e4f71e163330ac22ccc052a84",
+      "sha256": "ab39a2ee261e9f37706d8e873d8fc96f64335b63c3a16a34b1cd95afc8936f43",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/RESEARCH-99-PROTOCOL.md",
+      "mode": "100644",
+      "bytes": 3583,
+      "git_blob_sha1": "3707ff46bf505970d6f1318bb6a15040d3d13cc9",
+      "sha256": "ab4ddfdcdff5f4d4e68646e3c6a9eb1b9347b494779876036162c634841f57cb",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/SIX-MONTH-EXECUTION-PLAN.md",
+      "mode": "100644",
+      "bytes": 8483,
+      "git_blob_sha1": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+      "sha256": "2f0c7d92c8ad0d35d258092cf3c262d29a9c71401b3638dcdf72e8ba5123566a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/cycles/2026-09-10-water-benchmark-evidence.md",
+      "mode": "100644",
+      "bytes": 10262,
+      "git_blob_sha1": "0734083bf54e611c95e9a671f8f810e9959978b2",
+      "sha256": "680ec48cbb894295827c6b1f5241185c06c2ea3ebf260d13c61515ff8a1b036c",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/cycles/2026-09-10-water-reference-output.json",
+      "mode": "100644",
+      "bytes": 7424,
+      "git_blob_sha1": "0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "research/operations/README.md",
+      "mode": "100644",
+      "bytes": 4146,
+      "git_blob_sha1": "f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+      "sha256": "51ad64e5027e1fe25f7bdf5d95e3817b6d0d6e5794933f1f2fbe44cb6d004096",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/WORKBENCH.md",
+      "mode": "100644",
+      "bytes": 4487,
+      "git_blob_sha1": "805d89eaadeab7d6ee92cd5c5e93e2353214ab40",
+      "sha256": "9f8a7beab782587959b4a19fb4e15d1251a76b6f89e52c93903bc162d4236b10",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/automation-prompt.md",
+      "mode": "100644",
+      "bytes": 4115,
+      "git_blob_sha1": "3af181d29a6c343185b0eae76789862a15a4ae51",
+      "sha256": "40e84c115ad1a7f9fee4c585a84d5753b2cabe6dca6a7b046b28135f3e5ffdad",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
+      "mode": "100644",
+      "bytes": 32075,
+      "git_blob_sha1": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+      "sha256": "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping/source-rights-ledger.snapshot.json",
+      "mode": "100644",
+      "bytes": 9408,
+      "git_blob_sha1": "aaae1f248e271bd781b85334f4fa6df0280a3f28",
+      "sha256": "5da9126289eb773f69fdc600a77b2c83f19a5629043f46b60219225427e181b5",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping/water-reference.snapshot.json",
+      "mode": "100644",
+      "bytes": 5498,
+      "git_blob_sha1": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/artifact-manifest.json",
+      "mode": "100644",
+      "bytes": 8604,
+      "git_blob_sha1": "707fb8e4e2cf13dd2a2a784a2d3984264c254d1b",
+      "sha256": "4b271e9f17ecb924c00733b8171b92837e5639585c2f4823f4e44b94e090f0be",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/commands.log",
+      "mode": "100644",
+      "bytes": 2087,
+      "git_blob_sha1": "5f821a536d6f5845621999ca7f5211c97f1da234",
+      "sha256": "7078e028aa85985dbbe81a67eca690d283ac66851ed1c8eb28c1d35d61324e5a",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/cycle110-implementer-artifact-manifest.json",
+      "mode": "100644",
+      "bytes": 2106,
+      "git_blob_sha1": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+      "sha256": "2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/cycle115-matrices-v4-run1.json",
+      "mode": "100644",
+      "bytes": 16167,
+      "git_blob_sha1": "3ed0790ed62017bf830fa0207fabb34f8ccb24a2",
+      "sha256": "a305ab648c54b39304a32c41ba9ae7ca5e81f2c2c30ae19a60dbc77b92f26958",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/cycle115-matrices-v4-run2.json",
+      "mode": "100644",
+      "bytes": 16167,
+      "git_blob_sha1": "3ed0790ed62017bf830fa0207fabb34f8ccb24a2",
+      "sha256": "a305ab648c54b39304a32c41ba9ae7ca5e81f2c2c30ae19a60dbc77b92f26958",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/cycle117-findings-v4-run1.json",
+      "mode": "100644",
+      "bytes": 1182,
+      "git_blob_sha1": "f6ce2031be14f2d200a2faef4aecded655621379",
+      "sha256": "38dba2ba84fce14e291d6a6c5374c065ac865b3c8e0a205ab5d268e5858bdecb",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/cycle117-findings-v4-run2.json",
+      "mode": "100644",
+      "bytes": 1182,
+      "git_blob_sha1": "f6ce2031be14f2d200a2faef4aecded655621379",
+      "sha256": "38dba2ba84fce14e291d6a6c5374c065ac865b3c8e0a205ab5d268e5858bdecb",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/payload-root-algorithm.v4.json",
+      "mode": "100644",
+      "bytes": 1789,
+      "git_blob_sha1": "786ca48fc28a6a250133eff1de8e42e0f4a5b7f6",
+      "sha256": "f4c67fde0b3fc41c63fd03bcc77175a33a660fb75ff8aacc790989310c3fb8e9",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/replay_cycle115_matrices_v4.py",
+      "mode": "100644",
+      "bytes": 8778,
+      "git_blob_sha1": "4fab80e49324bb16720be849bef7175645ae6f1f",
+      "sha256": "854ab046460a53c620e4f48477b942705b45a9a61f1b4cd3242223b4b0e1eebc",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/replay_cycle117_findings_v4.py",
+      "mode": "100644",
+      "bytes": 4151,
+      "git_blob_sha1": "638c117672d36a3848fafdc6e3ff265875459aaa",
+      "sha256": "85ab41c54242ce7d62682c87f7f82f8645359b6a0a5d3bc0ebf8e3b4f0aa1cf6",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/repository-gate.log",
+      "mode": "100644",
+      "bytes": 262,
+      "git_blob_sha1": "d3da6c747b97554091db21289192d8421cf80573",
+      "sha256": "3e1321ed6b93aab6acb413a039cc76a41856423d4b62e368c752429c34f1816b",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/result.md",
+      "mode": "100644",
+      "bytes": 2098,
+      "git_blob_sha1": "2b1d5dbb494809ffe2e0e8c120a1b3ed60097d31",
+      "sha256": "ae898ae38dd6ab2e875747bb4743784cebae77bf8b33d97d74e8b5444c8d9f2c",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/root_contract_v4.py",
+      "mode": "100644",
+      "bytes": 22900,
+      "git_blob_sha1": "01947e5e5c6db03822fe9173a7afd2c828392e59",
+      "sha256": "e0ccadacac264b31e90922cd6081c10f3c75ff2b3133727c45e38716054dbb99",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/source-provenance.json",
+      "mode": "100644",
+      "bytes": 1023,
+      "git_blob_sha1": "fc67324aa93dcdfd298b85a72fc7c33551e1e197",
+      "sha256": "636ea094d31bc0862040a17658f73242b1ae66b9b1c8dd2da6f324c8b9b8f877",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/test_root_contract_v4.py",
+      "mode": "100644",
+      "bytes": 14900,
+      "git_blob_sha1": "26895dd6ecc596ef02056c8ec91ff1ea6653b18f",
+      "sha256": "1b75b6c56ad44600774485898c7d86fa0786f2cb9bff54d9283b6fc327949532",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v1-run1.log",
+      "mode": "100644",
+      "bytes": 104,
+      "git_blob_sha1": "25c0c4e1980886e8d6e190fb95cbff435ac7536c",
+      "sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v1-run2.log",
+      "mode": "100644",
+      "bytes": 104,
+      "git_blob_sha1": "25c0c4e1980886e8d6e190fb95cbff435ac7536c",
+      "sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v2-run1.log",
+      "mode": "100644",
+      "bytes": 119,
+      "git_blob_sha1": "da77d4964aadf6486d26cc458cbe108aef42f290",
+      "sha256": "63d803e8c8b6c49be0cd6b2dde5254d1c89a22e8c72a3337b19422fa80a7d6ac",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v2-run2.log",
+      "mode": "100644",
+      "bytes": 119,
+      "git_blob_sha1": "776c8996445f08d6946c7d901c00648ead07f0a0",
+      "sha256": "35054c4175d30786476bbb477b3cc6289b13df44b6c70461abb31b79257817a7",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v3-run1.log",
+      "mode": "100644",
+      "bytes": 122,
+      "git_blob_sha1": "dabaa6ff4f8bdec6899ae62a455dfe2b8eec011e",
+      "sha256": "75c1841d427aa9fbf3918198bde473a4e154d9921459ac7e2ee2ddf0707d6856",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v3-run2.log",
+      "mode": "100644",
+      "bytes": 122,
+      "git_blob_sha1": "36396c05d8179efeb6f6eb06116359498089c355",
+      "sha256": "5b5a20d5d141e0a7fd4cb79e4a0526f65a0bbc6f4e9578fb1c315a2abebbf440",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v4-run1.log",
+      "mode": "100644",
+      "bytes": 125,
+      "git_blob_sha1": "d7de1176f12843ac16a4e865b24485d646cf2c95",
+      "sha256": "0c9ca370ca08b6d8a5e2cbbcafc53cf98c0e6391e7221197b835b3c7ab5ee613",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/v4-run2.log",
+      "mode": "100644",
+      "bytes": 125,
+      "git_blob_sha1": "a1ea2dff713962a133a86cc40ec01d41d075cc31",
+      "sha256": "31d8486a966b724f7ebbc6a9fcb6a2f2cc24d7c54f11854390673fac0aeeef2a",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/verification.json",
+      "mode": "100644",
+      "bytes": 1884,
+      "git_blob_sha1": "31ef485852afa4a28ba91193aa0d20fcaebb630f",
+      "sha256": "71570b169fbc8fe6ae5808e3ad93c480fee8a6192068490e83c05bcb6293403e",
+      "selected_source": "pr48",
+      "selected_commit": "60e92f7e88773319335c8875dd365c355a317f9b",
+      "selected_tree": "6c18bea62c9a705c30e83941a88e7561227ed2ba",
+      "identical_in": [
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T090428Z-cycle121-artifacts/source_mapping_v9/shared-key-mapping.v9.json",
+      "mode": "100644",
+      "bytes": 3840,
+      "git_blob_sha1": "b89c3a8056f1cc6df95fe23cb0b133d44dea7f53",
+      "sha256": "e9ef4d0a52577e9425a2dddf3dadec8e9cabe08bac510b81ab2e98d0ff204241",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T103425Z-cycle123-artifacts/source_mapping_v10/acceptance_accounting.py",
+      "mode": "100644",
+      "bytes": 3764,
+      "git_blob_sha1": "d406963c007c217357695fe39149432adea93956",
+      "sha256": "735a3b5ad8ce49ef564df4d868dcdd27827806e02f17942f535ff3fa9cfa4e62",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T110924Z-cycle124-artifacts/source_mapping_v11/acceptance_accounting.py",
+      "mode": "100644",
+      "bytes": 5026,
+      "git_blob_sha1": "f931d72cd72e7d80309c725ac32c47d6b188663d",
+      "sha256": "9327daed42d99e1ef6aebfff9711d15d0bc94ce6bd59f940079c5531dbcba99b",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T130328Z-cycle125-artifacts/source_mapping_v12/evidence_root.py",
+      "mode": "100644",
+      "bytes": 4777,
+      "git_blob_sha1": "9719adc5295f91211aa0799ee1643d2b09feb4b4",
+      "sha256": "1942b3ebf186777dd5edbf8eb3d2caa2605830afed23875c65321d0523c0df47",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T133531Z-cycle126-artifacts/source_mapping_v13/evidence_root.py",
+      "mode": "100644",
+      "bytes": 5144,
+      "git_blob_sha1": "f451d853165022cf529407a7a42ef3fe860a7d35",
+      "sha256": "2ad1bc8ec83772ab6a523f73be0699bce0e0cc3f8f9ce2085a7e070d9ec7065e",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T141011Z-cycle127-artifacts/source_mapping_v14/evidence_root.py",
+      "mode": "100644",
+      "bytes": 6628,
+      "git_blob_sha1": "f4ba8add4bee1bb93be89bc21231ef246f1ab23a",
+      "sha256": "04eeef5d2aa19c1d7c906ddf156373a9891febd59fd3ab0f11ed1ae9e33aacd6",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/evidence_root.py",
+      "mode": "100644",
+      "bytes": 7010,
+      "git_blob_sha1": "6814b19567c0229aba1e80df69f8adb36d1e3a0d",
+      "sha256": "bd18db4f0d0b02a4a3b2454365ccf6851c597a3d8e2fdfb50651c58769a13d98",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py",
+      "mode": "100644",
+      "bytes": 10076,
+      "git_blob_sha1": "8cb100362bd42d82e00db261181abb55e4f7101e",
+      "sha256": "18703df959fe5ac772878a8b4d83698633fbd93964fa08d602baca87a0b7e0c5",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-mapping-run-1.txt",
+      "mode": "100644",
+      "bytes": 1016,
+      "git_blob_sha1": "f2b99eccf5e963cf2af94b528b6bbc528a01444b",
+      "sha256": "dfd327fefa6222a5ad6218a36716ee7af099fce2324e877aab9637b8c3bcb284",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py",
+      "mode": "100644",
+      "bytes": 9247,
+      "git_blob_sha1": "c86ab1621c3b4418665c8006de244df43549d9cb",
+      "sha256": "dc1f5c73a9ea388eb1681a978251606ddef2fc7c66b7161cacecf1b1a31fb63f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/artifact-manifest.json",
+      "mode": "100644",
+      "bytes": 8837,
+      "git_blob_sha1": "8537559259fe1451514d6117d30c537ddfcfb2f5",
+      "sha256": "3eb887d9b39dae2a3ac2bef7489b384beb88afd6ec326f411ba897dc818c0f7f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/candidate-repository-gate-run-1.txt",
+      "mode": "100644",
+      "bytes": 213,
+      "git_blob_sha1": "5f61b142afc0094dc44939e1781609a65346b213",
+      "sha256": "3473889ba4bb54229e7528a65c4036ec751d9d8492c684e7d2028f2ef7a74033",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/candidate-repository-gate-run-2.txt",
+      "mode": "100644",
+      "bytes": 230,
+      "git_blob_sha1": "af99efc1c17c654bb7ddaa6ab159fcfb6efd518d",
+      "sha256": "659114d5ea3d8d1432751363f1cc090140b6b58c012ffa0873b1fe4dd4960484",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/compile-run-1.txt",
+      "mode": "100644",
+      "bytes": 111,
+      "git_blob_sha1": "0188beffb75bf5e1dce1da0bd455e37eef3875bf",
+      "sha256": "f4c62d2dc8a40ccf0d9757935ff115eb4472dd4d746b0b84d094226b534272ec",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/compile-run-2.txt",
+      "mode": "100644",
+      "bytes": 128,
+      "git_blob_sha1": "bc5b629bc888b214e3233646eec18a437b519d01",
+      "sha256": "d6f6b1e3e4c581a7ba9df165e0b99c28a44f7d52e77c8be115b5abccb3996ab3",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/count-derivation.json",
+      "mode": "100644",
+      "bytes": 237,
+      "git_blob_sha1": "5a14b52e9962532fedc71f0cdbc0506e7c00fd0d",
+      "sha256": "ff80340255a1ca428ce8c0523cef6ac02891bfaa95afa2f9fd8368d06c51ab95",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/count_provenance.py",
+      "mode": "100644",
+      "bytes": 12672,
+      "git_blob_sha1": "2f8317338e454fff418e6a2d2bf9701d6a0a7f8a",
+      "sha256": "8b5b882f4324b54639747410c720e1130e27cf61b80844602d883a577f189bcc",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/cycle127-boundary-run-1.json",
+      "mode": "100644",
+      "bytes": 224,
+      "git_blob_sha1": "4752e848a02986c9a6c5ce2148b896ced710516f",
+      "sha256": "5a4c26d1388fb238026fa1ead06d0fdc7b168e1eae60a2edf8b8a84ea6e226c5",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/cycle127-boundary-run-2.json",
+      "mode": "100644",
+      "bytes": 241,
+      "git_blob_sha1": "364a3813d6c3a4316ffce76226bc264c65c74c42",
+      "sha256": "2b711f1083172dcf6778bf090f478305a86b51b7783383d7b04f1866e42a2c9a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/focused-v12-v16-run-1.txt",
+      "mode": "100644",
+      "bytes": 354,
+      "git_blob_sha1": "aacc0488b4f59d1aee5f08582f9297291ba8abd5",
+      "sha256": "4d727af11dd1b9b5dd98162bb3a5130f3532b0bd5c2815a09641b7c286b2d81c",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/focused-v12-v16-run-2.txt",
+      "mode": "100644",
+      "bytes": 371,
+      "git_blob_sha1": "2014c4198ca3f6612af59c38be3870914c3efe8a",
+      "sha256": "86fbbea365bf26fa054379e6166a754248266320ba3a36dfb259262fef890a48",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/fresh-count-suite-run-1.txt",
+      "mode": "100644",
+      "bytes": 226,
+      "git_blob_sha1": "77aa7eaca5aec870c89a6c20101fc6af8efe664c",
+      "sha256": "00260b77cf925a9faaeef053624bea9a72a580604b43fa445c52528bca5888a4",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/fresh-count-suite-run-2.txt",
+      "mode": "100644",
+      "bytes": 243,
+      "git_blob_sha1": "ea1fa97e1b4859c8925fa6c0554fcb96d527b2eb",
+      "sha256": "6d383cb223569aba54cccc21398a08766cf26e32bd74ee9aff3e7a3c741b6b13",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/initial-failures.md",
+      "mode": "100644",
+      "bytes": 1028,
+      "git_blob_sha1": "60f865c377fd8dbf80aa7ff07edb0de6565d5454",
+      "sha256": "22e2d38e8d2c064810a460ec357dd05502006bc51f4d8a3f6868f466d5a30644",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/repository-gate-receipt-1.json",
+      "mode": "100644",
+      "bytes": 734,
+      "git_blob_sha1": "a73430d226cd3433984a0937690b0a68941235ca",
+      "sha256": "54a2979ea98b9795d6c858f0e02dcedaf4aeb67ed730497a84a977ad28c45252",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/repository-gate-receipt-2.json",
+      "mode": "100644",
+      "bytes": 734,
+      "git_blob_sha1": "c93f9c01c1a2afc3c858a0cdb439442d91807abf",
+      "sha256": "50af03f36a22e4a784729dedbb1cf5064a78cc903a7e151c0b94de4447e9732b",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/repository-gate-run-1.txt",
+      "mode": "100644",
+      "bytes": 114,
+      "git_blob_sha1": "16430f38d00e409f449726d4321a262e0448603f",
+      "sha256": "0815b967625abbcf9e016425ce5c3b9625efaf2fd591abdd4c3d56e904df7be9",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/repository-gate-run-2.txt",
+      "mode": "100644",
+      "bytes": 114,
+      "git_blob_sha1": "16430f38d00e409f449726d4321a262e0448603f",
+      "sha256": "0815b967625abbcf9e016425ce5c3b9625efaf2fd591abdd4c3d56e904df7be9",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/reproduce.md",
+      "mode": "100644",
+      "bytes": 1367,
+      "git_blob_sha1": "8cb183b32ae98c32abeeaf330ad61d1e75c6a14b",
+      "sha256": "e71f47819594d5f1ba46df07d0980ffcdcf9f079e22e90e3efdf8ccd2797e38f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/result.json",
+      "mode": "100644",
+      "bytes": 590,
+      "git_blob_sha1": "4652d279573b63106219735fc35953ee59a876ab",
+      "sha256": "fe3925170939660bc2bfab6bc789b1cb1b90e5427ee901d842eaf6b455791330",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/result.md",
+      "mode": "100644",
+      "bytes": 1465,
+      "git_blob_sha1": "e093c41da27a9873fb82916c41b4bbeeedab18bd",
+      "sha256": "4cc1868ffc5e60ed0a289429c232f897446dbb7c5bf9ebab5203040e60aa8859",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/retained-components-receipt.json",
+      "mode": "100644",
+      "bytes": 531,
+      "git_blob_sha1": "6e31eb58e79629439e822898a97258674cce126f",
+      "sha256": "a871ae9359920f28fee6d30687a4e554e97a28cc582d68b40b386a60ae18a341",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/retained-safety339-run-1.json",
+      "mode": "100644",
+      "bytes": 167,
+      "git_blob_sha1": "7aae7226875058caf87c22a9bddd662d99282781",
+      "sha256": "9c5fe93c6579def42e7a2f7323816016fa94f6c9c87557566d11b1c2935ee7c6",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/retained-safety339-run-2.json",
+      "mode": "100644",
+      "bytes": 184,
+      "git_blob_sha1": "228a5327e51796673aee3c8ef5cecda39b95ef1e",
+      "sha256": "e4503ab146ea811737670eb7afd4a503ad9ae9f6f1a6fff3bf495960a389904b",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/source-provenance.json",
+      "mode": "100644",
+      "bytes": 847,
+      "git_blob_sha1": "2e4c3c90064ebc4fa96469509ebcf3e3cc1face9",
+      "sha256": "f0fc5dd60e4347f936523cbe03c967853a3d10201f8d125cebeeb272160c74dd",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T165833Z-cycle129-artifacts/source_mapping_v16/test-results.json",
+      "mode": "100644",
+      "bytes": 898,
+      "git_blob_sha1": "5d2168ed3c68b2042501d351324e6074c00033b0",
+      "sha256": "ca3907ebf85d37a987c337b395d1abdd588445376d9bae1cf9246eb5b314cd1e",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/artifact-manifest.json",
+      "mode": "100644",
+      "bytes": 4766,
+      "git_blob_sha1": "64c2c4411caf4b12128e583cd711a4ac0be759b6",
+      "sha256": "4edb1bcc9dfadd2a794d1d945e0fba4e19e1934b0bfe6a77e66a1cf3deefaf06",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/count-derivation.json",
+      "mode": "100644",
+      "bytes": 237,
+      "git_blob_sha1": "5a14b52e9962532fedc71f0cdbc0506e7c00fd0d",
+      "sha256": "ff80340255a1ca428ce8c0523cef6ac02891bfaa95afa2f9fd8368d06c51ab95",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/count_provenance.py",
+      "mode": "100644",
+      "bytes": 14641,
+      "git_blob_sha1": "26511589985f08a7fe743a766894be8860f92cc9",
+      "sha256": "f19a3a1b39cf6a59cf9012e71a8f744c54ada29ddb408517f5f0ed62d28c4802",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/execution-contract.json",
+      "mode": "100644",
+      "bytes": 2040,
+      "git_blob_sha1": "788ec8f5c781a7da37163b1a7feedb653b2e0ee1",
+      "sha256": "41d008ce72efc5ec4a93cd185867dc160f246ffe269409c0334f187ddedfb90a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/initial-failures.md",
+      "mode": "100644",
+      "bytes": 1436,
+      "git_blob_sha1": "781c2f68caf68de5cc6c78a2947e5123d741fdb7",
+      "sha256": "a409e609c2cf994c3c5cdfce69e20b1fc01bc99c16a451240ad18e1da64114ab",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/repository-gate-receipt-1.json",
+      "mode": "100644",
+      "bytes": 990,
+      "git_blob_sha1": "e653595ef5d63a4bc52b4407bfac4c8aed7651cd",
+      "sha256": "7a09d9a84612fd897243811c3b836e568d7034a1e581fe476d312eebae9bf6f2",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/repository-gate-receipt-2.json",
+      "mode": "100644",
+      "bytes": 990,
+      "git_blob_sha1": "c0ddf6f2ee3d9a0ff19159f0e1b04b0d506e46de",
+      "sha256": "2c7804b2ff270ca221d754df1ee0ef620bbc72f2580936668f89351cc7db5ce2",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/reproduce.md",
+      "mode": "100644",
+      "bytes": 1567,
+      "git_blob_sha1": "e113cd1a1289d43285944221d7f0e6bf0d88943b",
+      "sha256": "5dbc682ec1f19b4585aa9db435b8b33c23e9d9c28901017b6ff0e1c7f9cb4cdd",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/result.json",
+      "mode": "100644",
+      "bytes": 575,
+      "git_blob_sha1": "a14fb746982ebc8fab38c02e554404136b16ec1e",
+      "sha256": "6ec10828d97a242cee7bdf4faa4cdf644cf775fbb336133e8e0b5e116b9bcf6c",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/result.md",
+      "mode": "100644",
+      "bytes": 1569,
+      "git_blob_sha1": "04d802123e345a62ba56ce472ceff041a0119011",
+      "sha256": "2b3382a06a63da6e34817fab302b75ee33fe424f820f4d9155341ac0c90046ca",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/retained-components-receipt.json",
+      "mode": "100644",
+      "bytes": 531,
+      "git_blob_sha1": "6c997ec1f9adf6ff10d923322e8870e600cde318",
+      "sha256": "f5cbd8c122cff775bed3359a964be457564e7e4521b0a495a1402e64edd746cd",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/source-provenance.json",
+      "mode": "100644",
+      "bytes": 1024,
+      "git_blob_sha1": "cf6e5e14a447dcb2341b9a8250e0e0dc80ddb064",
+      "sha256": "ba5cc12dee3967a238ebea7ef7924550d59fb532fbcd5e734b97910ad8b71598",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/test-results.json",
+      "mode": "100644",
+      "bytes": 7043,
+      "git_blob_sha1": "1ff28f217d0d186f6401e4e01bd9f1fc39eb7ee5",
+      "sha256": "65d11c399c152088445e1719db93d34457c56dc299fc0d2f7376466c06ac489a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/verify_accounting.py",
+      "mode": "100644",
+      "bytes": 1071,
+      "git_blob_sha1": "10251306b04185f8adf28b90455d62d35adfac3a",
+      "sha256": "08c966d2090c996ffb0cf37183c89dc708bee51885760d90647ae277cb9b57e5",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-accounting.log",
+      "mode": "100644",
+      "bytes": 237,
+      "git_blob_sha1": "e9bec398ae91b58e4d2f8fe100eed0f912a2499a",
+      "sha256": "7b3ddf1fb4ec0bb1e0a79ae1f63f32fd7a171c3fe0214a0a963a4a4fdabc9200",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-compileall.log",
+      "mode": "100644",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-corrected-focus100.log",
+      "mode": "100644",
+      "bytes": 99,
+      "git_blob_sha1": "fe6893e01461903452a32105825b972f5409567f",
+      "sha256": "b4c7f3426d6fb2758373bc5179da441b0f72f4101cdfd9ca01bb447877fe53fa",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-cycle127-boundary192.log",
+      "mode": "100644",
+      "bytes": 166,
+      "git_blob_sha1": "3ef2d25a2de0d26d0dd422dad6e04ae1e14de0db",
+      "sha256": "613e17b770f8cb115f0c5695ed705e4e4b7afdf28a99bdf0698e9408e75e9473",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-cycle130-metrology104.log",
+      "mode": "100644",
+      "bytes": 145,
+      "git_blob_sha1": "995c90f6bf41c0e64564d51be01b2fa818d5e5dd",
+      "sha256": "718f4da7ff93ea2c3f6f4e0b2059c5260a62de4c58809a82986eddf421a6d967",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-cycle130-safety470.log",
+      "mode": "100644",
+      "bytes": 202,
+      "git_blob_sha1": "945282105b7d1b87fb03bbbef9b4384115a71d85",
+      "sha256": "f33b603aea0abd1cf8edd6ad2919144e4216d4303528356bc8618b7b5b0d25f3",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-full-repository179.log",
+      "mode": "100644",
+      "bytes": 407,
+      "git_blob_sha1": "4d7a0bdbd6199e72be2ea7d79d3251d986af64b1",
+      "sha256": "719074f79edbfdb16cb9b3a5b55f835d80558d3b92b8486b8e7ae104881fc16f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-historical-gate143.log",
+      "mode": "100644",
+      "bytes": 407,
+      "git_blob_sha1": "ba9d006cd193111d0587c9fa8a52762c2610a265",
+      "sha256": "86f03a5be455a4f30b8582ef2004a0079c4c583f3fd8d33dc108a99bbebda925",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-retained-safety339.log",
+      "mode": "100644",
+      "bytes": 108,
+      "git_blob_sha1": "f94a4108c798ba37a846ebe45670ae32e63c5274",
+      "sha256": "dff3cc26e60cd70a7327d99e228efcd8e2ba530007a9cc7a6ed349d8a0144c37",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/a-v18.log",
+      "mode": "100644",
+      "bytes": 98,
+      "git_blob_sha1": "b7a838febaf84c0109ac4430aa22b15c68bd1d4d",
+      "sha256": "14dee11e89cd306e805a3598d71b3b5442a9851ba4a6089d3f63a9f7d5f10a12",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/artifact-manifest.json",
+      "mode": "100644",
+      "bytes": 14613,
+      "git_blob_sha1": "ee774927de7b6b1df18380c108a396ad21cbb120",
+      "sha256": "aabc5d484b35b7bedebdd4b66bcc8de8e709f22b331d74b5978bdba3902fba3f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-accounting.log",
+      "mode": "100644",
+      "bytes": 237,
+      "git_blob_sha1": "e9bec398ae91b58e4d2f8fe100eed0f912a2499a",
+      "sha256": "7b3ddf1fb4ec0bb1e0a79ae1f63f32fd7a171c3fe0214a0a963a4a4fdabc9200",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-compileall.log",
+      "mode": "100644",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-corrected-focus100.log",
+      "mode": "100644",
+      "bytes": 99,
+      "git_blob_sha1": "713462d0e1151bc565c735387be46ed045175249",
+      "sha256": "e36be4030d237fc6d207261be1a4110d790812704653130290f8cfa21ec511af",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-cycle127-boundary192.log",
+      "mode": "100644",
+      "bytes": 166,
+      "git_blob_sha1": "3ef2d25a2de0d26d0dd422dad6e04ae1e14de0db",
+      "sha256": "613e17b770f8cb115f0c5695ed705e4e4b7afdf28a99bdf0698e9408e75e9473",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-cycle130-metrology104.log",
+      "mode": "100644",
+      "bytes": 145,
+      "git_blob_sha1": "995c90f6bf41c0e64564d51be01b2fa818d5e5dd",
+      "sha256": "718f4da7ff93ea2c3f6f4e0b2059c5260a62de4c58809a82986eddf421a6d967",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-cycle130-safety470.log",
+      "mode": "100644",
+      "bytes": 202,
+      "git_blob_sha1": "945282105b7d1b87fb03bbbef9b4384115a71d85",
+      "sha256": "f33b603aea0abd1cf8edd6ad2919144e4216d4303528356bc8618b7b5b0d25f3",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-full-repository179.log",
+      "mode": "100644",
+      "bytes": 414,
+      "git_blob_sha1": "d9c1063bb0ca09406ea5a02b8cbc3e12ff4e1bc6",
+      "sha256": "591797f737253090abfb6ed320cb9fdacd931d7fafef7fa9ec5319a1f057e77a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-historical-gate143.log",
+      "mode": "100644",
+      "bytes": 414,
+      "git_blob_sha1": "151755acaa0650febf70f62d2cfd8fdd67bb9473",
+      "sha256": "b52063a118aa9751d371aa7322f6a23600dad710819dd219d9e72c8839c32061",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-retained-safety339.log",
+      "mode": "100644",
+      "bytes": 108,
+      "git_blob_sha1": "f94a4108c798ba37a846ebe45670ae32e63c5274",
+      "sha256": "dff3cc26e60cd70a7327d99e228efcd8e2ba530007a9cc7a6ed349d8a0144c37",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/b-v18.log",
+      "mode": "100644",
+      "bytes": 98,
+      "git_blob_sha1": "a9bc7c134a7269642531a92d706717de25f753c4",
+      "sha256": "eb62a28ff64caf5c2ee50c1c271c9317e22a5b60d5541ce1c8108435bf6d19e5",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/build_test_inventory.py",
+      "mode": "100644",
+      "bytes": 2767,
+      "git_blob_sha1": "7897fe1917e856834d4e53141fd54e953822d8f6",
+      "sha256": "e539b3dee891914380d0fcf6594ffbef0bd146acca62c339a9b9b380a7bd68cc",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/count-derivation.json",
+      "mode": "100644",
+      "bytes": 366,
+      "git_blob_sha1": "af016a2dbbe2ca0b51ff95ad53151f511fb3b9c9",
+      "sha256": "aac56f1b33e2ce83043de55920a7d05cc1acaa5aa3f5da77cfb058bd9321a674",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/count_provenance.py",
+      "mode": "100644",
+      "bytes": 20787,
+      "git_blob_sha1": "6173adf80c3df1790f17e6abf34f53f355d2cf4c",
+      "sha256": "900ba3b86565e4cdbfa8b5a598c73bc232f648cebb5b6dad3e3b4f52150b34af",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/execution-contract.json",
+      "mode": "100644",
+      "bytes": 1966,
+      "git_blob_sha1": "ba4bd2fcb9076fb48df3963052ddf24f3ece327e",
+      "sha256": "ca61b3b976e7139e9bf57a6ce812a7f87c4c8c39a38160b0494d3f17fac711eb",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/initial-failures.md",
+      "mode": "100644",
+      "bytes": 1498,
+      "git_blob_sha1": "9ef4ad274fe7e00d850b8c58977dbf3576221b28",
+      "sha256": "a49877ae83add406deaf66b648239548b65807a5f72b28868afa07952be15d9b",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/initial-historical-gate-run-1.txt",
+      "mode": "100644",
+      "bytes": 438,
+      "git_blob_sha1": "ea836d28e4da21f0d91e2e8666998ef92dfb974c",
+      "sha256": "5d3f5cd98b22388bc925a42ff5459dfa1afcce6f4d5bba5208213df11186d04c",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/initial-historical-gate-run-2.txt",
+      "mode": "100644",
+      "bytes": 416,
+      "git_blob_sha1": "9b5b897bd2a1a4e4648d53baf00530a74e5fb375",
+      "sha256": "4f2e7bd8e0b08c8d56ddcabb35a889aa79a2a81540a3e2fc9fa87fa41ed74b54",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/initial-safety-v17.json",
+      "mode": "100644",
+      "bytes": 129835,
+      "git_blob_sha1": "ffeeea6f870ef2f034c7e3c85eca2668aaad6265",
+      "sha256": "43a6ce697f4681e0c9d396a21e78b981e3ce56c6689ebdf9925ca7d29a74109f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/initial-safety-v17.log",
+      "mode": "100644",
+      "bytes": 202,
+      "git_blob_sha1": "740c77ce3437ef06d6f35172467595df64590217",
+      "sha256": "47ccc11478d8dac9ad42d9395c3a23e43aea04d3ceef9820c06052c77b808e36",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/repository-gate-receipt-1.json",
+      "mode": "100644",
+      "bytes": 1306,
+      "git_blob_sha1": "55e72bd3ac4d6267a8b4f74292bd1f99187a7fbd",
+      "sha256": "8e1112562e70bcdbb09629b2942464cc57043224ec91544cb59739cd8b2db81f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/repository-gate-receipt-2.json",
+      "mode": "100644",
+      "bytes": 1306,
+      "git_blob_sha1": "2e649f6eac62cfb5f0b8823e52cde4a501bf8697",
+      "sha256": "0d33248106331de10d648cbe4fca0df89938dd678587ef15efa7261da1f689ef",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/repository-gate-run-1.txt",
+      "mode": "100644",
+      "bytes": 114,
+      "git_blob_sha1": "7afd0f13bab14ac9111748050c9d6ec00d7d48da",
+      "sha256": "14138d8f2479727443c6429d3981e5cf9d9774d7e83d7e209b29dfe54e8b5c91",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/repository-gate-run-2.txt",
+      "mode": "100644",
+      "bytes": 114,
+      "git_blob_sha1": "7afd0f13bab14ac9111748050c9d6ec00d7d48da",
+      "sha256": "14138d8f2479727443c6429d3981e5cf9d9774d7e83d7e209b29dfe54e8b5c91",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/reproduce.md",
+      "mode": "100644",
+      "bytes": 1249,
+      "git_blob_sha1": "d4cfb98027f0bc26ebaaff65a31af89028454dbb",
+      "sha256": "9e09826ad4bfc1ff43d0fe22033be8fee339ca1ff1bbf5112ae25b2911325bb6",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/result.json",
+      "mode": "100644",
+      "bytes": 385,
+      "git_blob_sha1": "2a6c2457b2835efab7fc2c893243d8675e97f19f",
+      "sha256": "ebb674dc94f8e246eb0381543f7c33fbe66a135343b8f1e4970528495b97a3fd",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/result.md",
+      "mode": "100644",
+      "bytes": 1695,
+      "git_blob_sha1": "7459cc47da1751397ccccdf615098ddfc76c6db5",
+      "sha256": "d551a494305c1da5251b2aac31f3cc2d73602d7671523f06e9917a7377532add",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/retained-components-receipt.json",
+      "mode": "100644",
+      "bytes": 531,
+      "git_blob_sha1": "f89facb85e962a6d4304afbf5c8ad0b98fe59d75",
+      "sha256": "28e3c11b6713892e3088173342734abd0461ff1d93be4ec6ca7bade6b8800f84",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/retained-cycle130-metrology104.py",
+      "mode": "100644",
+      "bytes": 11941,
+      "git_blob_sha1": "55df4b64e734fadc09896aba5e3091d7e2b5f4f5",
+      "sha256": "aac7387be2b90c377071ac40365b655d1080d5dc72f75241b617eca672bbe25d",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/retained-cycle130-safety470.py",
+      "mode": "100644",
+      "bytes": 17164,
+      "git_blob_sha1": "ae19a2c888e4965b464492b83150e992b33b36e7",
+      "sha256": "0e7a645cb9f1e8b493d5fe5b59690ab35eccf7ba8cd44b97d359980cfcce8132",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/source-provenance.json",
+      "mode": "100644",
+      "bytes": 1060,
+      "git_blob_sha1": "28ba77d9cf9f4b321d1f00c4dc6d38bcc551b1bf",
+      "sha256": "1cec8aba752c81155d1cd4ad26b6fcf1e184cf55a606f6422bfd78fe28948b95",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/test-inventory.json",
+      "mode": "100644",
+      "bytes": 12545,
+      "git_blob_sha1": "475f8ff3d165277dc3339a2f9223323c729a2b8e",
+      "sha256": "d8705250db5f7038ee2eaffb7fc4c17ee1f1d22ca07bab6c5bddd0f7acdb8ccb",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/test-results.json",
+      "mode": "100644",
+      "bytes": 1297,
+      "git_blob_sha1": "ebe85a09238c4680934a7395f204f76fc2352412",
+      "sha256": "a0d9b55a63f2330737f2a19fba279650c444153e0f5e86e0b502fab37eb955ab",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18/verify_accounting.py",
+      "mode": "100644",
+      "bytes": 771,
+      "git_blob_sha1": "79f7bfb43127a6bac34df367f1cba206da0759ad",
+      "sha256": "3e13a42a5b003848c2bab6544317e637dd0915bd081e7fee92463869085fb87a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/evaluation-authority.json",
+      "mode": "100644",
+      "bytes": 4080,
+      "git_blob_sha1": "dc24300d99c75253bcaac4f3e11ad96799fe7a57",
+      "sha256": "8c7095a74d685604496d54b3bbc3784fe4da4b88fe492dadd58dd26b118c122b",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "research/operations/execution-state.json",
+      "mode": "100644",
+      "bytes": 119851,
+      "git_blob_sha1": "9f3ca5d71d095f97ddc4500a6ca31fd71e6b0f1c",
+      "sha256": "9c498e63f6d09ef1ec96c18a6055332fe76ace6f0d9445ab174d3715043d1817",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/self-improvement-policy.json",
+      "mode": "100644",
+      "bytes": 217,
+      "git_blob_sha1": "9b30b6e644c7dcfd5c9557c8f320dbf8feeafc77",
+      "sha256": "6cf0e49eea211ca91868470a94523e025965d56775d4490e4aa3f365e63685bc",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "research/operations/session-execution.json",
+      "mode": "100644",
+      "bytes": 750,
+      "git_blob_sha1": "a414cf1bc69d0db8077b6435346165d512dc6c43",
+      "sha256": "c20e52db34f696a6da7c8fe7ff8584bd303758a3d1f18aff2d1e32ecfc0624b5",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "research/operations/team-backlog.json",
+      "mode": "100644",
+      "bytes": 4121,
+      "git_blob_sha1": "c5355c058b50aeb3696fd3ad6d59214516341025",
+      "sha256": "c107d8eebaf841da9a437c173cc0c9fe1dd9fe699a442840ff887006f939ec10",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "skills/registry.yaml",
+      "mode": "100644",
+      "bytes": 2000,
+      "git_blob_sha1": "9395feb9a2b0e996800e40c7a34a17a48e849667",
+      "sha256": "c0a686af0e4119232342e41f932d6176e4a7d649c8f3fe793f9cb92b253a96b8",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "skills/research-council/SKILL.md",
+      "mode": "100644",
+      "bytes": 4222,
+      "git_blob_sha1": "a21d362b720a01311fe179d68e4fab57f81f2873",
+      "sha256": "a96b9d7e9c6c86aab6c374a04d4833a6194b66500ada78122dbc3ab1b50367cc",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "skills/self-improvement/SKILL.md",
+      "mode": "100644",
+      "bytes": 3263,
+      "git_blob_sha1": "de8b6b9541d75047c2306c916448cb833b3ed7ec",
+      "sha256": "3dc81a9bf7d72e234d84795cf1269667f296f13a3856f740a89609a88f55e499",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "skills/workbench/SKILL.md",
+      "mode": "100644",
+      "bytes": 3637,
+      "git_blob_sha1": "793dd280bcb8c3d34155fb0c36629f004a9d9e0a",
+      "sha256": "5a829da8ff92339b8646d9b0d1288be96986bf79f8ca993e53f91221f2d6bb86",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/core.py",
+      "mode": "100644",
+      "bytes": 3498,
+      "git_blob_sha1": "9df1ac78227bf8f8e27a54fd3f5f790a640cb603",
+      "sha256": "ddc8e652cc2b409e13b5ba6c044832853e7d4ce73d5dc833e89dc506e0f10b82",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/decomposition.py",
+      "mode": "100644",
+      "bytes": 1514,
+      "git_blob_sha1": "8ac43724ac10d9be68ba270e467b1495fe9ad669",
+      "sha256": "945b43ec67909ea7c0f705f7dde1ec29e24129e849f6ff825787275e69a1395a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/brahma/feasibility.py",
+      "mode": "100644",
+      "bytes": 1072,
+      "git_blob_sha1": "47d1b22fc551dd5e9c24dbb4e13023860cc66e16",
+      "sha256": "360631958eb49acd3e4f2c6654b96a1211104bac8d5a80f91aec3616c264eb6d",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/pna.py",
+      "mode": "100644",
+      "bytes": 24004,
+      "git_blob_sha1": "5d9634a55c8331f20c21847ec138aa089d0b945a",
+      "sha256": "5fb046f09976a143c9718ea77f19d7061f9bf558f87f7340ddbb32da08c070e8",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/pna_trust.py",
+      "mode": "100644",
+      "bytes": 11123,
+      "git_blob_sha1": "547011413d7ac65fcfea24d0d7fb6a92f938159b",
+      "sha256": "ec1d5aa050644f5b1fc4fc2b840bc505029d96c47e2809d842d2c17186b34718",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/pna_trust_manifest.v2.json",
+      "mode": "100644",
+      "bytes": 3100,
+      "git_blob_sha1": "316db32eedbdb6c14996d281883ed60f8911613d",
+      "sha256": "239cf83950286ccc26495baa84eea7c8e259fdff72a14f862a51e749000db56b",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/provenance.py",
+      "mode": "100644",
+      "bytes": 836,
+      "git_blob_sha1": "8baa0a09788decc333ccd3228d82365514cd6f73",
+      "sha256": "676582ff24a38221aadb38a6d9c3c2f634bb3bb68b6683aae03b2d9d795c33fd",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/brahma/schemas.py",
+      "mode": "100644",
+      "bytes": 12476,
+      "git_blob_sha1": "e8966a74d2d94a2228ded551c5f82508f52f36c8",
+      "sha256": "13ecdd19c4fe908050e0915a46bbbaf5e613686292ea61303108bc535de39d3f",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/council/__init__.py",
+      "mode": "100644",
+      "bytes": 43,
+      "git_blob_sha1": "9d6f9c9bafd4526eeafb0e3cbd252c1a04db3dbd",
+      "sha256": "704f2dadfb1bda69b2b8e88bfe1c186282e2e76743bb1754e63d04f713b2c27d",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/api.py",
+      "mode": "100644",
+      "bytes": 670,
+      "git_blob_sha1": "633a8beabfc595e2d1b51d2cf16c52aff15ebadd",
+      "sha256": "11fc22928f98fbcd2980aba8c6808c3b8f7999acd7b03d87f39d46d4c1250c53",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/benchmark.py",
+      "mode": "100644",
+      "bytes": 1150,
+      "git_blob_sha1": "2d447cd33fbbbdd6dfa76548bc74b72d9602aa76",
+      "sha256": "66ba23bfb847132f37d04f38d0a8fc06bb22c9a08b10b870a262297ad3ca0101",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/calibration.py",
+      "mode": "100644",
+      "bytes": 824,
+      "git_blob_sha1": "62e187f78ff59fc85468dcf01686b0d5c9ce54dc",
+      "sha256": "3d37b62f393519953dc32a91c62bd77e475942097d9ec473925828e7b87a7091",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/evidence.py",
+      "mode": "100644",
+      "bytes": 31063,
+      "git_blob_sha1": "acd2983dedc9753c351d9de1f02b502596416711",
+      "sha256": "dc8e59d61e0c3b6bfbe0f67e5180ad82e7ab8dccbb0b61961aecc0243a852c93",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/council/executor.py",
+      "mode": "100644",
+      "bytes": 1622,
+      "git_blob_sha1": "bfe737eb2d65e43ed1ed36b14da272cc8c510e5a",
+      "sha256": "ee3c26015f9c7b7cf219e7650afa3927e73990a5bbf88fe3143b67733b67688e",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/improvement_ledger.py",
+      "mode": "100644",
+      "bytes": 4643,
+      "git_blob_sha1": "af19a7ed09bfec10fd0ec72c9b942ff477878456",
+      "sha256": "89a758fec3cdf4d4221d14043ff48067d75c7bbf5c1b9163fee741518d75213e",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/council/literature.py",
+      "mode": "100644",
+      "bytes": 1046,
+      "git_blob_sha1": "f1e40a4e2b2314f07d51a42aa19640794199c3c5",
+      "sha256": "62362b075cd2bec6ac8805bdc3f84beaa04db4dfac4e42cc1d52624957a8a568",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/operations.py",
+      "mode": "100644",
+      "bytes": 14589,
+      "git_blob_sha1": "184c49cc8f145f1cb6e4a840a0045b1776751199",
+      "sha256": "3c8f30bd515415c63456eae166fe62f67aef37e5e0eb50b8ce87e9def1df03a8",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/council/orchestrator.py",
+      "mode": "100644",
+      "bytes": 5298,
+      "git_blob_sha1": "9df57f7604547fcd84c3b9a60ade3eff3d2f9edf",
+      "sha256": "d73fd797cbe0eebbca613f911a29fd9ff5895493205b749973895738f3bb2b13",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/council/parallel_executor.py",
+      "mode": "100644",
+      "bytes": 6723,
+      "git_blob_sha1": "d83029eb34fb9506183f0054f9a28ed573990cc7",
+      "sha256": "dba0ce9fcc6ce78d9a9b222c0b01e3ead9065df83ba61c62a09d8f6ab3f4f423",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/council/physics_verifier.py",
+      "mode": "100644",
+      "bytes": 758,
+      "git_blob_sha1": "60dd9cb77ea5a641f0c75b00d0cc6f4c5aaefc84",
+      "sha256": "784d58943f995e298b2a1eeb7b332e17677749db6e2361217cdf221fe3d72805",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/quality.py",
+      "mode": "100644",
+      "bytes": 2293,
+      "git_blob_sha1": "566105c21cfe0ed1acaeeb4ca4a4b468192f6eb1",
+      "sha256": "001cb68bb11f6fddb4972c21dfa3a08dd4522ad1d6b6a6d5ec2a62c8ef2c061a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/council/quorum.py",
+      "mode": "100644",
+      "bytes": 1727,
+      "git_blob_sha1": "82bb1acd1f64d1745e63e02a79a90cb7b955bd6d",
+      "sha256": "b86a002613cc1e69dfba165861433ec645e9d7baf722726a7f2a2ce272245b10",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/registry.py",
+      "mode": "100644",
+      "bytes": 1974,
+      "git_blob_sha1": "65daf407ead188d101c4ed5be63f0426dcc4ef67",
+      "sha256": "c4fc27c26ec981c5cd207ea1985e67c4cc7fcc37574c796d386f39c0066eaac9",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/repository_trust.py",
+      "mode": "100644",
+      "bytes": 11905,
+      "git_blob_sha1": "01e7c248c976065fbc5ea3e3f32b7ae66cd1b409",
+      "sha256": "a73118632c7c62723a69a18d7d1517df2fb73f1cec67780d55bd350dd1013e36",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/council/reproducibility.py",
+      "mode": "100644",
+      "bytes": 1488,
+      "git_blob_sha1": "0991b9d0dafc271cd89fbbc5fa7e2ebe7d4ca6a6",
+      "sha256": "d611ab2c24baa36614f8eba19ffc23469e40aa90d2010f77e1708fab6c038e81",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/router.py",
+      "mode": "100644",
+      "bytes": 2704,
+      "git_blob_sha1": "ac6ed83de9753dd1375adad4baa16a8435b2bf20",
+      "sha256": "b1f0617cc48895c91dd0989ea211aed85e3d70cbbbfdaa9e3f2b0043ebbae385",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/self_improvement.py",
+      "mode": "100644",
+      "bytes": 17242,
+      "git_blob_sha1": "7ffb6ebc451c5eac398257c42bfc86ef3506f1ec",
+      "sha256": "67d8d57c294ae7c4c82a1201b164368bb8b8eb477dd5b9fad435f81524302865",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/council/skills.py",
+      "mode": "100644",
+      "bytes": 1314,
+      "git_blob_sha1": "d946e36a31895598ace81ef9153d073221504936",
+      "sha256": "81cb42397a497809b0cbda4df1cce2bcfb6320daa5cf3776638c742830bdb4b1",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/source_mapping.py",
+      "mode": "100644",
+      "bytes": 20313,
+      "git_blob_sha1": "7d11014cd4deb9e75bd91843dcb9553766be0fef",
+      "sha256": "b63799fd17df24df944ba9286a97c0b44a2554d3eb6fdeeeb10a7a36e9dc97af",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/council/workbench.py",
+      "mode": "100644",
+      "bytes": 34125,
+      "git_blob_sha1": "343aa0d3b6feb34e68815b92cace1d7241525f7f",
+      "sha256": "951e76eda244804e5bdd37601a8d828cb5ba6aa34390bbf8769fd7f0616fca94",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "src/mahesh/core.py",
+      "mode": "100644",
+      "bytes": 854,
+      "git_blob_sha1": "abd541ebdd4964977fe8de0205392e26a1fa24de",
+      "sha256": "a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/om_dsl/ocs.schema.json",
+      "mode": "100644",
+      "bytes": 1420,
+      "git_blob_sha1": "76f505bcd44d90f5a787b275404b5ed3e12057a3",
+      "sha256": "76a9f89c41c1b749bf6782a71a4b28ecfd79894e4beb0d489b7a7ca71578be8a",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/simulation/registry.py",
+      "mode": "100644",
+      "bytes": 1032,
+      "git_blob_sha1": "28da3015c072365e69886744e6481e6a9aaef75c",
+      "sha256": "375d01b5e3e46574bd57eb26479b01d423428adbed64a7ceb9d1288bf5d8c97c",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "src/simulation/water_reference.py",
+      "mode": "100644",
+      "bytes": 15621,
+      "git_blob_sha1": "792bbccf85519c75a85c8b999380395acc9ddaa6",
+      "sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "src/vishnu/core.py",
+      "mode": "100644",
+      "bytes": 739,
+      "git_blob_sha1": "18f43d9838a0a8ae13485de4e0d700a62706c92d",
+      "sha256": "e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/fixtures/pna/cycle40_review_harness.py",
+      "mode": "100644",
+      "bytes": 24920,
+      "git_blob_sha1": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/fixtures/pna/cycle40_sources.json",
+      "mode": "100644",
+      "bytes": 8182,
+      "git_blob_sha1": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_acceptance_accounting_v10.py",
+      "mode": "100644",
+      "bytes": 4367,
+      "git_blob_sha1": "0f7cf08b70ef4a101d9d1af3addb6ffe6f8e269c",
+      "sha256": "9c94906fb5884caf3a5115ecd0b87212ff6eabbf90ad7733df8a2eecbd9c6c94",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_acceptance_accounting_v11.py",
+      "mode": "100644",
+      "bytes": 5448,
+      "git_blob_sha1": "252d49d7c91aa3842cb9ec2ae201c1d206918a7f",
+      "sha256": "2007a9c512764e1588b00a6c76ba4a58d399273006aa8de70fd74ecd097866cd",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_brahma_phase1.py",
+      "mode": "100644",
+      "bytes": 1524,
+      "git_blob_sha1": "898c86585e71a937ab435c56e8c6844f0391edcc",
+      "sha256": "c50c7f5e9b8df70494f97f4b8c651fdf56b54ac7c595a43da479059ebafaffbe",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_council_startup.py",
+      "mode": "100644",
+      "bytes": 1562,
+      "git_blob_sha1": "561af0108602912c2c9964d543533d6829f39fdc",
+      "sha256": "da45e6eb39542fa79339a7a763d8965a45edf5c09e31e35fd3bc37cb145d2781",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_count_provenance_v16.py",
+      "mode": "100644",
+      "bytes": 9795,
+      "git_blob_sha1": "54e11bf8823bbe6b3fcb1075e4a66fa7c53764c6",
+      "sha256": "f4644b310c3abfe0b5678052169d0012bb27fb1a4ef4b3c1b6a447e2cc7f7f36",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_count_provenance_v17.py",
+      "mode": "100644",
+      "bytes": 15222,
+      "git_blob_sha1": "be2c6485cd9365e7b4d3994e33bfe976d20bc67a",
+      "sha256": "5ffbf23f8d730f1b5bd596fdbe60a366d4e66873dce384349bc49566753434e7",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_count_provenance_v18.py",
+      "mode": "100644",
+      "bytes": 13805,
+      "git_blob_sha1": "49f7b6fc9bfd0def972d4aad479f062d8cfbfcde",
+      "sha256": "be50ad75edba67cd8890511ca54ddaf2ab65e4917ea555254b97c8525d75f0c8",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_contract.py",
+      "mode": "100644",
+      "bytes": 18234,
+      "git_blob_sha1": "e4ea958060b9aa057067a5900748fadea9689fb3",
+      "sha256": "eaeda3f097f0c77ef6f309a9f7466feb29265bd609a7b2c12743932fbd354dfe",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_redteam_cycle8.py",
+      "mode": "100644",
+      "bytes": 11755,
+      "git_blob_sha1": "d1d759e368d4db8532c3d8c32954e9ff18ad2d22",
+      "sha256": "d4fa080ef1396bbe1109b05b008e3a03c5ba68d214b650c27a336e8f1a0691f2",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_root_v12.py",
+      "mode": "100644",
+      "bytes": 5659,
+      "git_blob_sha1": "d7e9211b7b0f1f62e9702455513b447e5a940165",
+      "sha256": "c99e6494a88a09ae0b4dfd0555bcc37996c24a01a9232e60f131681c9c39fa1a",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_root_v13.py",
+      "mode": "100644",
+      "bytes": 7904,
+      "git_blob_sha1": "867644dc7476022129b0f7abd6416acf817e6d06",
+      "sha256": "d0d12ab6d114c59a7f88d013f9569493657f5ea23b813c924e1304a88d1b46e0",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_root_v14.py",
+      "mode": "100644",
+      "bytes": 11127,
+      "git_blob_sha1": "51a32819bfa266d2a4130ada413bbd7a4d6ed27e",
+      "sha256": "d874f7c0569f6524f662281bda84bc6d867c3d2c479d00dce80591db3bbcafd0",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_evidence_root_v15.py",
+      "mode": "100644",
+      "bytes": 7323,
+      "git_blob_sha1": "2004dbb8add9807d0784dae8caa6271fe0b94646",
+      "sha256": "677ea5079d42d529d3ff7dd53367ccee0461f232e3501e9801027b4525e942d3",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_improvement_integration.py",
+      "mode": "100644",
+      "bytes": 3074,
+      "git_blob_sha1": "b89fd52d0da6e2fa9d1fae016ed0f32075c1957d",
+      "sha256": "282c9fb195efd8f04bc64a7357996fa82196cc4836ebd0fc5675f324e0465dfa",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "tests/test_integrity_regressions.py",
+      "mode": "100644",
+      "bytes": 4049,
+      "git_blob_sha1": "983f822251ce3b548cc322acd2e1892f728ff116",
+      "sha256": "55414adf98203a081c06434b74b33af7f159c5f7bdab35e9ba3086ab03f9cee2",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_operations.py",
+      "mode": "100644",
+      "bytes": 12254,
+      "git_blob_sha1": "6df5baf180e8f28da33b30cf7bc0360e728ddb18",
+      "sha256": "b526a3d6ce051746122fe0b1598815c8175019e22da6812b19a5c65c4a6a7d06",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_parallel_executor.py",
+      "mode": "100644",
+      "bytes": 6468,
+      "git_blob_sha1": "b929a8ec37e6ec51bdd8b7949e15f43e68937eb4",
+      "sha256": "f62755196eb06b5336e4b855c67cf8c486ae9b92099f5f5083f9a085b8d8e050",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_phase1_combined.py",
+      "mode": "100644",
+      "bytes": 6085,
+      "git_blob_sha1": "1435acd5711536a7a9facc8dcc726f858baae364",
+      "sha256": "0a64d05db66986c72b236254e12d708d3b6182fb4da4d745fd9715080f855d44",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_phase1_parallel_combined.py",
+      "mode": "100644",
+      "bytes": 6892,
+      "git_blob_sha1": "0125e95789c899af0d840c13e9159a1e0dcb1687",
+      "sha256": "8702a49f5286258f1281a6a6080954531ebacd25e7648db02948e775613db475",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_pna_contract.py",
+      "mode": "100644",
+      "bytes": 33642,
+      "git_blob_sha1": "e1b5ca21c64f487f86580f6c61027affeb8df538",
+      "sha256": "da5b69974bcbed0b5f3964d611323bfc05f5efc6e02f1a948a3fca209d5fee60",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_repository_trust.py",
+      "mode": "100644",
+      "bytes": 6003,
+      "git_blob_sha1": "ad92597ac6144da728a871eed7a2576146a35fad",
+      "sha256": "9b36b54540edf7cc96b724a355d66f6b0d153e9aa437ecf77cbd61dbda0d34e2",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "tests/test_research_stack.py",
+      "mode": "100644",
+      "bytes": 2118,
+      "git_blob_sha1": "668765d892b1b3b1a327fdd38aa180694140c310",
+      "sha256": "2a5cfb075bc33484553c8d2be10170a1d776b88af07cf3d6b085c4ff65b1ae62",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_self_improvement.py",
+      "mode": "100644",
+      "bytes": 15142,
+      "git_blob_sha1": "7551a0bdce7790b5f3d1280aa347446507179068",
+      "sha256": "0f4d1cb5668e1097df0b618cb19070cbb3d837cf05327305abaa94e5bfe6f17c",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "tests/test_source_body_shared_key_mapping.py",
+      "mode": "100644",
+      "bytes": 17989,
+      "git_blob_sha1": "79aea8f4ba67ee82e469b4ce8ed2e04a28e4f638",
+      "sha256": "4e2ef7b8c7ac5c6729b1c8ffa01d92df38a33cdf95efed8d69182a4b7cb27e4f",
+      "selected_source": "pr60",
+      "selected_commit": "b633ec2611728e2042bee2bb81c049a473c533a2",
+      "selected_tree": "99f5a691b7ede2018e6dfbed422d15a7ad03da78",
+      "identical_in": [
+        "pr60"
+      ]
+    },
+    {
+      "path": "tests/test_water_reference.py",
+      "mode": "100644",
+      "bytes": 9664,
+      "git_blob_sha1": "0d074260343de0a1f6e1afe35be60fc6809d08e5",
+      "sha256": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "tests/test_workbench.py",
+      "mode": "100644",
+      "bytes": 24047,
+      "git_blob_sha1": "7ba8ffa95e9ab6082c7cce908064a43f4417300d",
+      "sha256": "0568b4c7a44c62d0e27663ff637345fe4a4d96e3861d9cd89a6b3d7e2d3f4b68",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "validation/2026-09-08-practical-96-gap-audit.md",
+      "mode": "100644",
+      "bytes": 4217,
+      "git_blob_sha1": "83098e1c7426617fa83a2fb5d5ba95edf9d3e8a6",
+      "sha256": "5d03f513db6c33b8c247414fffde117ae436a0d4bd62a52de8fc268f44b298e6",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "validation/2026-09-10-council-runtime-review.md",
+      "mode": "100644",
+      "bytes": 15602,
+      "git_blob_sha1": "8fa2c6c1222afd8ac2b6e838ad6f0e7edb3477f4",
+      "sha256": "d7ab6f77b08229da9342a0df64a32d527490147bc4b5b3a86edf9109116af28c",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "validation/2026-09-10-execution-validation.json",
+      "mode": "100644",
+      "bytes": 674,
+      "git_blob_sha1": "53f5ecb8bc314d1dc6b3bdbe00f2b6db48d05bdc",
+      "sha256": "3755992f8d43c809f60d2213e32c1c11f9b6395444ae893bff92890bed30c1d7",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "validation/CHATGPT-COUNCIL-LIVE-STATUS.md",
+      "mode": "100644",
+      "bytes": 2835,
+      "git_blob_sha1": "7732e02e5b8d24ad9f2ffa58ee94167f8f84179c",
+      "sha256": "c3c51937a1216de019537bc3bfb5720bb3d24f29fdbf9395400c5176641fa8c5",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "validation/phase1-integration-plan.md",
+      "mode": "100644",
+      "bytes": 3644,
+      "git_blob_sha1": "d9ccb6b2d3a0fbb592d91038ed599bffaa1f5ac8",
+      "sha256": "986c97a5fce9b8c321a096268eb080b512841be9f43bc3b572f6f8532be74b0d",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3"
+      ]
+    },
+    {
+      "path": "validation/phase1-status.md",
+      "mode": "100644",
+      "bytes": 1789,
+      "git_blob_sha1": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+      "sha256": "df35b0c9bb216f3b64737a5627352b48a6ff27fe78f7cf8430a951d342c06586",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48",
+        "pr60"
+      ]
+    },
+    {
+      "path": "validation/self-improvement-2026-09-11.json",
+      "mode": "100644",
+      "bytes": 2911,
+      "git_blob_sha1": "92abe4a08bd1306da174077a789accd829c89aba",
+      "sha256": "7e7ed37fe5d4c1d8c3fbf0e2aab21e882a3be01f7c1b9fa45d9709ce79427afb",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "validation/self-improvement-2026-09-11.md",
+      "mode": "100644",
+      "bytes": 7215,
+      "git_blob_sha1": "2617bcdf5bf30705d940ffccf8e7b8018902994d",
+      "sha256": "afa47751efd92ece715cc1599b131bd3bed1229497329fb0644b1f9ee37c38e6",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    },
+    {
+      "path": "validation/workbench-2026-09-11.json",
+      "mode": "100644",
+      "bytes": 1739,
+      "git_blob_sha1": "64398dae71f6f67659d26ea94009efbc7799761f",
+      "sha256": "f57b34d4d0ea9aeb2465cabf78f02ecb14dff6f22ccda86afae4aded688feb25",
+      "selected_source": "pr3",
+      "selected_commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "selected_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "identical_in": [
+        "pr3",
+        "pr48"
+      ]
+    }
+  ],
+  "gate_boundaries": {
+    "external_bodies_authenticated": "0/4",
+    "promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "scientific_or_physical_certification": false
+  }
+}
