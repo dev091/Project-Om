@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260916T010605Z",
-  "manifest_revision": 353,
+  "cycle_id": "20260916T020623Z",
+  "manifest_revision": 354,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25377,7 +25377,51 @@
       "output": "REJECT_VERIFIER_CONTRACT_EXACT_PUBLICATION_BYTES_PASS. Exact manifest valid5068-byte JSON;12/12 blobs,bytes,SHA exact;3178-byte LF root ffd49399. Fresh publication16/16,probes26/26,functional988/988,compile0x2,real-Git233x2. Four unsafe accepts/env: extra LF,duplicate,omission,reversed order; drift0. Evidence head9da517e2,manifest967a07f5,result2ad5d5e3. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
       "output_sha256": "3a1191d27f05dd0c31635760ca917efabe30eb8324e793a200fb4e2f70c50bee",
       "error": null
+    },
+    {
+      "desired_outcomes": [
+        "Publish a separately versioned verifier-v5 successor that closes all Cycle135 Safety and Metrology findings",
+        "Preserve PR64 rejection, exact fresh functional evidence, missing external bodies and no-promotion boundaries"
+      ],
+      "ownership": "Exclusive Cycle136 verifier-v5 writer. May create one new branch/draft PR and Cycle136 candidate artifacts; no existing PR/source/main/operations-state/deployment/external-message/paid-API/credential/permission/physical writes. Do not move PR1/2/3/48/60/61/62/63/64 refs.",
+      "dependencies": [
+        "phase1-integration-pr64-safety-cycle135-1",
+        "phase1-integration-pr64-metrology-cycle135-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T02:06:23Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T02:06:23Z",
+      "task_id": "phase1-integration-repository-manifest-verifier-v5-cycle136-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can verifier-v5 replace caller-supplied tree authority with an immutable repository-backed loader and enforce exact canonical manifest bytes, closed types/schema, safe complete paths and bound lineage?",
+      "acceptance_criteria": [
+        "Authenticate frozen PR64 and both Cycle135 independent rejection artifacts; reproduce all Safety and Metrology unsafe accepts/untyped errors before remediation.",
+        "Use a repository-backed loader pinned to declared repository/commit/tree; no caller-supplied authenticated mapping can establish authority.",
+        "Require exactly one terminal LF, duplicate-key rejection, closed top-level/payload schemas, exact primitive types, sorted unique safe paths and exact equality to repository-derived payload paths.",
+        "Bind repository, commit, tree, rejected parent lineage, root algorithm, publication-last flag and gate fields; translate malformed input to typed errors before repository operations.",
+        "Add regressions for every Cycle135 finding and run affected publication/verifier/integration/root/workbench/startup/full suites twice, compileall and direct real-Git; retain failures and exact counts.",
+        "Publish one new open draft PR frozen head/tree and manifest-last Cycle136 artifacts; keep Phase1 IN_PROGRESS,bodies0/4,promotions0 and no capability claim."
+      ],
+      "run_id": "20260916T020623Z-verifier-v5-writer",
+      "execution_reference": "/root/cycle136_verifier_v5",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T020623Z",
+        "source_operations_head": "7806e408daeb4c27fe9277ea945fbb2517942afa",
+        "source_state_blob": "eb4ed00d7d39c6e8e7f6aef0ae1926163c1686c8",
+        "source_state_revision": 353,
+        "target_pr": 64,
+        "target_head": "15fbaf8551b5fadcff86d41186d788e69e26066a",
+        "target_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
+        "cycle135_safety_result_blob": "c3f0fd2cc80352fae876df1f74b37f6382349f32",
+        "cycle135_metrology_result_blob": "2ad5d5e3d642d7a030424eb5a3eaaf2985351ea4",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T01:27:46Z"
+  "updated_at": "2026-09-16T02:06:23Z"
 }
