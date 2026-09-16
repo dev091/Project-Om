@@ -1,0 +1,18 @@
+2026-09-16T23:18:25Z create two isolated review checkouts from the exact PR78 source snapshot
+2026-09-16T23:19:30Z GitHub commit/ref/tree/blob readback for PR79 head 8e7383c3c2165bb95c2a6875733a00041e2bcc7c
+git hash-object src/council/artifact_manifest.py tests/test_artifact_manifest_contract_v17.py docs/contract-v17-root-helper-policy.md
+# e49c0c09d68ac16cbb1fa21b4799a3bbc013b554 256d8ff09f46670e2a04e2a8f3108609d5696dc4 f6c535b510991d1abfcb3d191138915f3ba72f5a both checkouts
+timeout 60s python cycle154_safety_matrix.py
+# exit 0 twice; 60 cases/run; matrix SHA-256 f9828b881a49f1bd01a9b3af57a6c237e3d8c687074f38e4f2bd05e9a293f4a7 both
+timeout 60s python -m unittest tests.test_artifact_manifest_contract_v17 -v
+# 8/8 PASS, exit 0 twice
+timeout 120s python -m unittest discover -s tests -v
+# initial attempt: 290 tests ran, missing fastapi import error, exit 1 twice; retained
+python -m pip install -r requirements.txt
+# dependency remediation completed successfully
+timeout 120s python -m unittest discover -s tests -v
+# one allowed diagnosed retry: 292/292 PASS, exit 0 twice
+timeout 60s python -m compileall -q src tests
+# exit 0 twice, empty logs
+timeout 60s python -m src.simulation.water_reference
+# exit 0 twice; 7424 bytes; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6; byte-identical
