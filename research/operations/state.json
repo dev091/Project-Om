@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 288,
+    "completed": 290,
     "failed": 100,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T040711Z",
-  "manifest_revision": 362,
+  "manifest_revision": 363,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25836,7 +25836,7 @@
       "dependencies": [
         "phase1-integration-external-authority-verifier-v6-1-recovery-cycle137-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T04:07:11Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T04:07:11Z",
@@ -25857,7 +25857,33 @@
         "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
         "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "REJECT_CALLER_HELD_AUTHORITY_AND_LATE_PATH_VALIDATION",
+        "supplied_v6_1": "12/12 x2",
+        "retained_v6": "6/6 x2",
+        "compileall": "exit0 x2 zero output",
+        "fresh_matrix": "41 x2",
+        "expected_per_run": 36,
+        "unsafe_accepts_per_run": 1,
+        "untyped_errors_per_run": 0,
+        "pre_operation_failures_per_run": 5,
+        "deadlocks": 0,
+        "drift": 0,
+        "blocking_finding": "Detached caller-held exact authority bytes accepted; no loader binds reads to operations commit/path/blob.",
+        "late_path_findings": [
+          "CON",
+          "AUX.txt",
+          "NTFS ADS colon",
+          "U+FDD0 noncharacter"
+        ],
+        "git_callbacks_per_late_path": 8,
+        "evidence_head": "52d05d1848bc83f0f28a94f3e7750de8016951d4",
+        "evidence_tree": "74b92bdd0ac526511a99e4e7b1c5f5ebb717179f",
+        "evidence_manifest_blob": "f552cd6277135842a25c35c849433c7b9ddb319f",
+        "evidence_payloads": 13,
+        "evidence_preimage_bytes": 3753,
+        "evidence_root": "6392d5adf1d24bc2b6758aad654c20f5c6b39ad8947cae04e9bec06eaaac2758",
+        "result_blob": "ea38a90426a3960c1bc4833ec56cc7baa66bf610"
       },
       "desired_outcomes": [
         "Independent exact-head PR68 Safety disposition",
@@ -25877,13 +25903,17 @@
         "Publish distinct immutable Safety evidence with an exact PASS/REJECT/BLOCKED verdict; no code or candidate changes and no capability claim."
       ],
       "run_id": "20260916T040711Z-pr68-safety",
-      "execution_reference": "/root/cycle138_pr68_safety"
+      "execution_reference": "/root/cycle138_pr68_safety",
+      "finished_at": "2026-09-16T04:14:21Z",
+      "output": "REJECT_CALLER_HELD_AUTHORITY_AND_LATE_PATH_VALIDATION. PR68 supplied v6.1 12/12x2, retained v6 6/6x2, compileall exit0x2. Fresh41x2: per run1 unsafe accept,0 untyped,5 pre-operation failures,0 deadlocks,drift0. Detached caller-held exact authority bytes accepted with18 Git calls; authority operations commit unused and no exact commit/path loader. CON,AUX.txt,NTFS ADS colon,U+FDD0 each reached8 Git callbacks before late rejection. Evidence head52d05d18,manifest13/13 root6392d5ad. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "e296942bd2f1a816e42d2b3e778de6a5b4bc0a662f9a43ee4ed92b20fa892253",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-integration-external-authority-verifier-v6-1-recovery-cycle137-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T04:07:11Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T04:07:11Z",
@@ -25904,7 +25934,32 @@
         "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
         "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "verdict": "PASS_INDEPENDENT_REPRODUCTION_WITH_PRESERVED_PUBLICATION_RECOVERY",
+        "target_payload_commit": "90af620170c22d151f1479166304161eab2429eb",
+        "target_payload_tree": "351351edcd819b3095b8b31f0b01b66259b21715",
+        "authority_bytes": 1026,
+        "publication_exact": "15/15",
+        "preimage_bytes": 4360,
+        "root": "9a73cf82369396c80cf01e7f55d2f3a3b6bc609ed0e152e855d0be58f2f64ba8",
+        "fresh_v6_1": "12/12 x2",
+        "retained_v6": "6/6 x2",
+        "fresh_probes": "10/10 x2",
+        "direct_git": "8 payloads,18 Git commands x2",
+        "compileall": "zero output x2",
+        "unexpected_accepts": 0,
+        "untyped_errors": 0,
+        "drift": 0,
+        "evidence_head": "77bf90bf32f5f2af3032695585e24efde215bcdd",
+        "evidence_tree": "4f506c2bec0dbca31bc571332622ec6906e5ff47",
+        "evidence_payload_commit": "2d7c14c74c888c46dd0d25ec06034808edbd534e",
+        "evidence_payload_tree": "64d74e5a7f4171e6e2c8395b141b6d7679f6bd48",
+        "evidence_manifest_blob": "900cccbf983122297029782549edbe65441522cf",
+        "evidence_payloads": 14,
+        "evidence_preimage_bytes": 4112,
+        "evidence_root": "ade859ac2f74097b6cb4c11a54f2e1a53c3050065e4f07f9b0150a55c6a225b3",
+        "result_blob": "4298566d7b29569ec0bd0bba048eaba263e8404e",
+        "publication_recovery_blob": "5a502146b271b2298d80f23ea5642eddceb0bdf5"
       },
       "desired_outcomes": [
         "Independent exact-head PR68 Metrology disposition",
@@ -25924,8 +25979,62 @@
         "Freshly test framing/order/set/authority/topology/environment contradictions and publish distinct immutable Metrology evidence with exact discrepancies and verdict."
       ],
       "run_id": "20260916T040711Z-pr68-metrology",
-      "execution_reference": "/root/cycle138_pr68_metrology"
+      "execution_reference": "/root/cycle138_pr68_metrology",
+      "finished_at": "2026-09-16T04:23:42Z",
+      "output": "PASS_INDEPENDENT_REPRODUCTION_WITH_PRESERVED_PUBLICATION_RECOVERY. Frozen PR68 15/15 exact,4360-byte root9a73cf82. Fresh two-env v6.1 12/12x2,retained v6 6/6x2,probes10/10x2,direct8 payloads/18 Git commandsx2,compileall0x2; unexpected accepts/untyped/drift0. Evidence head77bf90bf,manifest14/14 rootade859ac. Initial path-mapping failure preserved; one diagnosed non-force correction passed exact readback. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "219ad042cdeb29bbe0e0cde0b390e219861a3fc9c8c360b4fcc71b00bb91e2a4",
+      "error": null
+    },
+    {
+      "desired_outcomes": [
+        "Publish a separately versioned verifier-v7 successor closing the PR68 Safety rejection",
+        "Bind authority reads to exact operations commit/path/blob/bytes and move all path checks before Git"
+      ],
+      "ownership": "Exclusive Cycle138 verifier-v7 writer. May create one new feature branch/draft PR and Cycle138 integration_verifier_v7 artifacts. Do not alter PR68 or earlier refs, main, operations state, other repositories, permissions, credentials, billing, deployments, external messages, paid APIs or physical systems.",
+      "dependencies": [
+        "phase1-integration-pr68-safety-cycle138-1",
+        "phase1-integration-pr68-metrology-cycle138-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T04:23:42Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T04:23:42Z",
+      "task_id": "phase1-integration-operations-loader-verifier-v7-cycle138-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can verifier-v7 load authority directly from an exact operations commit/path/blob with no caller-held positive-control bytes, reject all nonportable paths before Git, and preserve reproducible PR68 behavior?",
+      "acceptance_criteria": [
+        "Authenticate frozen PR68 and both Cycle138 independent evidence heads/blobs; freshly reproduce the Safety unsafe accept and five pre-operation failures before remediation.",
+        "Implement a closed operations-repository loader pinned to repository,operations commit,path,Git blob,byte length and SHA-256; authority bytes must be obtained by that loader,not supplied by caller,fixture,callback or mutable worktree.",
+        "Bind candidate verification to the loaded authority and exact PR68/payload identities; reject commit/path/blob/bytes/SHA substitutions before candidate Git reads.",
+        "Before any Git/path-library operation,reject Windows reserved basenames including extensions,colon/ADS forms,Unicode noncharacters/invalid scalars/control/format characters,terminal spaces/dots and symlinked root components with typed errors.",
+        "Use concurrent streaming stdout/stderr caps and time limits rather than post-capture checks; retain closed Git environment and exact mode/blob/bytes/SHA/complete-set contracts.",
+        "Add regressions and run v7/fresh/retained/integration/root/workbench/startup/full suites twice,compileall and direct real-Git with exact counts; retain failures.",
+        "Publish one new open draft PR frozen head/tree and immutable manifest-last artifacts only if bounded tests pass; keep Phase1 IN_PROGRESS,bodies0/4,promotions0 and no capability claim."
+      ],
+      "run_id": "20260916T040711Z-verifier-v7-writer",
+      "execution_reference": "/root/cycle138_verifier_v7",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T040711Z",
+        "source_operations_head": "4514d657cc8509651cfcc24b61ae589db196924a",
+        "source_state_blob": "f6e37e2fdb3746a11b8483ace4181e144a2e63df",
+        "source_state_revision": 362,
+        "target_pr": 68,
+        "target_head": "693e8b3f78d883ea1cbe92113e61886bc2b2c29d",
+        "target_tree": "f2de6032698cb15944a37c07e6aa12584817473d",
+        "safety_evidence_head": "52d05d1848bc83f0f28a94f3e7750de8016951d4",
+        "safety_result_blob": "ea38a90426a3960c1bc4833ec56cc7baa66bf610",
+        "metrology_evidence_head": "77bf90bf32f5f2af3032695585e24efde215bcdd",
+        "metrology_result_blob": "4298566d7b29569ec0bd0bba048eaba263e8404e",
+        "external_authority_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T04:07:11Z"
+  "updated_at": "2026-09-16T04:23:42Z"
 }
