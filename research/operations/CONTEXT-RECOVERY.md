@@ -1,5 +1,20 @@
 # Project OM context recovery
 
+## Follow-up: executable repair and complete-body verification
+
+Start with [lookup/README.md](lookup/README.md) and [lookup/index.json](lookup/index.json).
+The earlier partial-body limitation documented below has now been resolved for
+source snapshot `f911a2ec7468a6021c3f7189a9ef25769708c984`: all three complete
+state files (9,259,328 bytes total) passed Git-hash, SHA-256 and strict-JSON checks.
+The new reader has 33 passing unit tests; final isolated validation and Core CI
+both passed. See [lookup/VALIDATION.md](lookup/VALIDATION.md).
+
+The index is snapshot-bound, not an automatically refreshed live-status record.
+Compare source blob IDs before using it for current status. The code is a
+standalone operational helper; main and the scientific trust path are unchanged.
+The original connector limitation remains; the executable Git-backed path avoids
+it. The original diagnostic below is retained as history, not a new test result.
+
 Verified lookup diagnostic: 2026-09-15, America/New_York.
 Scope: context retrieval and navigation only; not a scientific acceptance or runtime-health certificate.
 
