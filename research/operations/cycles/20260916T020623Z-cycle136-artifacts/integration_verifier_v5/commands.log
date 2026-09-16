@@ -1,0 +1,22 @@
+Cycle136 verifier-v5 bounded execution commands
+
+Pre-fix, twice:
+PYTHONPATH=. python redteam_v4.py
+
+Environment A:
+Python 3.12.14, PYTHONHASHSEED=17, TZ=UTC, LANG=C.UTF-8
+Environment B:
+Python 3.12.14, PYTHONHASHSEED=941, TZ=Pacific/Honolulu, LANG=C
+
+Each supported environment:
+python test_manifest_verifier_v5.py -v
+python postfix_challenges_v5.py
+python test_verify_source_map_v3.py -v
+python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+python test_root_contract_v4.py -v
+python -m unittest -v tests.test_council_startup
+python -m unittest discover -s tests -p 'test_*.py' -v
+python -m compileall -q src tests examples verifier-v3-directory verifier-v5-directory
+python verify_source_map_v3.py
+
+No paid API, deployment, physical action, permission/billing change or merge occurred.
