@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 284,
-    "failed": 98,
+    "failed": 99,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T020623Z",
-  "manifest_revision": 355,
+  "manifest_revision": 356,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25452,7 +25452,7 @@
       "dependencies": [
         "phase1-integration-repository-manifest-verifier-v5-cycle136-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T02:25:07Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T02:25:07Z",
@@ -25485,8 +25485,15 @@
         "target_tree": "1470e922ecf01de64a464a37d6e77347f6a1c12e",
         "target_manifest_blob": "7c5e971158a8c4c09556b5eae0275094e395bcd7",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "FAILED_PLATFORM_FILTERED_ZERO_TESTS_ZERO_FINDINGS",
+        "tests": 0,
+        "findings": 0
+      },
+      "finished_at": "2026-09-16T02:30:38Z",
+      "output": "FAILED_PLATFORM_FILTERED_ZERO_TESTS_ZERO_FINDINGS. Initial PR65 Safety run was blocked before repository testing or artifact publication.",
+      "output_sha256": "11eaee8c0499fedc10008cf91e0ae7adadbf2fe2d52d0efd5354448ecf2b21fb",
+      "error": "Platform content filter blocked the initial Safety specialist before tests/findings."
     },
     {
       "dependencies": [
@@ -25527,7 +25534,47 @@
         "authenticated_bodies": "0/4",
         "gate_promotions": 0
       }
+    },
+    {
+      "dependencies": [
+        "phase1-integration-repository-manifest-verifier-v5-cycle136-1",
+        "phase1-integration-pr65-safety-cycle136-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T02:30:38Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T02:30:38Z",
+      "desired_outcomes": [
+        "Independent exact-head verifier-v5 defensive conformance disposition after one platform-filtered attempt"
+      ],
+      "ownership": "Read-only exact PR65 defensive conformance recovery; artifacts only at distinct Cycle136 integration_verifier_v5_safety_recovery path. No candidate/source/main/state/external writes.",
+      "task_id": "phase1-integration-pr65-safety-recovery-cycle136-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR65 conform to its exact canonical repository-manifest contract for ordinary malformed inputs and bounded execution?",
+      "acceptance_criteria": [
+        "Authenticate exact PR65 and30-payload manifest/topology.",
+        "Run benign conformance matrix covering exact framing,schema,types,unique ordered safe paths,complete repository set,lineage and bounded execution twice.",
+        "Require typed rejection with no prevalidation callbacks/errors/drift and replay supplied repository tests.",
+        "Publish exact verdict or preserve filtered failure; no source/candidate/state changes."
+      ],
+      "run_id": "20260916T020623Z-pr65-safety-recovery",
+      "execution_reference": "/root/cycle136_pr65_safety_recovery",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T020623Z",
+        "source_operations_head": "751118a43a6588df633fcb17b3a19016d07bc873",
+        "source_state_blob": "4bb75cb49c0eb6dbc448b07cc7644580bdffcee1",
+        "source_state_revision": 355,
+        "target_pr": 65,
+        "target_head": "4aacfd838e55e3be82df277435a31491b8d54524",
+        "target_tree": "1470e922ecf01de64a464a37d6e77347f6a1c12e",
+        "target_manifest_blob": "7c5e971158a8c4c09556b5eae0275094e395bcd7",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T02:25:07Z"
+  "updated_at": "2026-09-16T02:30:38Z"
 }
