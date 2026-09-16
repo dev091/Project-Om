@@ -13,13 +13,20 @@ from __future__ import annotations
 
 from hashlib import sha1, sha256
 import json
-from pathlib import PurePosixPath
+import re
 from typing import Iterable, Mapping
+import unicodedata
 
 
 _PAYLOAD_KEYS = frozenset({"bytes", "git_blob_sha1", "mode", "path", "sha256"})
 _CHANGED_KEYS = frozenset({"git_blob_sha1", "mode", "path"})
 _HEX = frozenset("0123456789abcdef")
+_WINDOWS_RESERVED = frozenset(
+    {"CON", "PRN", "AUX", "NUL", "CLOCK$", "CONIN$", "CONOUT$"}
+    | {f"COM{number}" for number in range(1, 10)}
+    | {f"LPT{number}" for number in range(1, 10)}
+)
+_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 
 
 def git_blob_sha1(data: bytes) -> str:
@@ -68,6 +75,44 @@ def _hex(value: object, length: int, name: str) -> str:
     return value
 
 
+def _exact_nonnegative_int(value: object, name: str) -> int:
+    """Reject booleans, floats and ``int`` subclasses before other work."""
+
+    if type(value) is not int or value < 0:
+        raise TypeError(f"{name} must be an exact non-negative integer")
+    return value
+
+
+def _validate_path(path: object, name: str) -> str:
+    """Validate original repository-relative path text without normalizing it."""
+
+    if not isinstance(path, str) or not path or "\\" in path:
+        raise ValueError(f"{name} is invalid")
+    if unicodedata.normalize("NFC", path) != path:
+        raise ValueError(f"{name} must use NFC Unicode normalization")
+    if path.startswith("/") or _CONTROL_RE.search(path):
+        raise ValueError(f"{name} is not a portable repository-relative path")
+    components = path.split("/")
+    if any(component in {"", ".", ".."} for component in components):
+        raise ValueError(f"{name} contains an empty, dot or parent component")
+    for component in components:
+        if component.endswith((".", " ")):
+            raise ValueError(f"{name} has a trailing dot or space")
+        folded = component.casefold()
+        if folded == ".git":
+            raise ValueError(f"{name} contains repository metadata")
+        stem = component.split(".", 1)[0].upper()
+        if stem in _WINDOWS_RESERVED:
+            raise ValueError(f"{name} contains a portable reserved name")
+    return path
+
+
+def _portable_path_key(path: str) -> str:
+    """Return the cross-platform collision key for an already valid path."""
+
+    return unicodedata.normalize("NFC", path).casefold()
+
+
 def validate_entries(entries: object, name: str, *, content: bool = True) -> tuple[dict[str, object], ...]:
     """Validate a complete sorted identity sequence without duplicates."""
 
@@ -79,18 +124,11 @@ def validate_entries(entries: object, name: str, *, content: bool = True) -> tup
         expected = _PAYLOAD_KEYS if content else _CHANGED_KEYS
         if not isinstance(item, dict) or set(item) != expected:
             raise ValueError(f"{name}[{index}] has an invalid schema")
-        path = item["path"]
-        if not isinstance(path, str) or not path or "\\" in path:
-            raise ValueError(f"{name}[{index}].path is invalid")
-        pure = PurePosixPath(path)
-        if pure.is_absolute() or any(part in {"", ".", ".."} for part in pure.parts):
-            raise ValueError(f"{name}[{index}].path is not repository-relative")
+        path = _validate_path(item["path"], f"{name}[{index}].path")
         if item["mode"] != "100644":
             raise ValueError(f"{name}[{index}].mode must be 100644")
         if content:
-            if (not isinstance(item["bytes"], int) or isinstance(item["bytes"], bool)
-                    or item["bytes"] < 0):
-                raise ValueError(f"{name}[{index}].bytes is invalid")
+            _exact_nonnegative_int(item["bytes"], f"{name}[{index}].bytes")
             _hex(item["sha256"], 64, f"{name}[{index}].sha256")
         _hex(item["git_blob_sha1"], 40, f"{name}[{index}].git_blob_sha1")
         paths.append(path)
@@ -99,17 +137,21 @@ def validate_entries(entries: object, name: str, *, content: bool = True) -> tup
         raise ValueError(f"{name} paths must be strictly sorted")
     if len(paths) != len(set(paths)):
         raise ValueError(f"{name} paths must be unique")
+    portable_keys = [_portable_path_key(path) for path in paths]
+    if len(portable_keys) != len(set(portable_keys)):
+        raise ValueError(f"{name} paths collide under portable Unicode case-folding")
     return tuple(normalized)
 
 
 def identity_entry(path: str, data: bytes) -> dict[str, object]:
     """Build one exact mode-0644 identity entry."""
 
+    checked_path = _validate_path(path, "identity.path")
     draft = {
         "bytes": len(data),
         "git_blob_sha1": git_blob_sha1(data),
         "mode": "100644",
-        "path": path,
+        "path": checked_path,
         "sha256": sha256(data).hexdigest(),
     }
     return validate_entries([draft], "identity")[0]
@@ -137,11 +179,26 @@ def root_sha256(entries: Iterable[Mapping[str, object]]) -> tuple[str, int]:
 def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object]:
     """Verify counts, exact roots, changed paths and payload identities."""
 
+    if not isinstance(manifest, Mapping):
+        raise TypeError("manifest must be a mapping")
+    expected_payload_count = _exact_nonnegative_int(
+        manifest.get("artifact_payload_count"), "artifact_payload_count"
+    )
+    expected_changed_count = _exact_nonnegative_int(
+        manifest.get("changed_path_count"), "changed_path_count"
+    )
+    expected_payload_bytes = _exact_nonnegative_int(
+        manifest.get("root_preimage_bytes"), "root_preimage_bytes"
+    )
+    expected_changed_bytes = _exact_nonnegative_int(
+        manifest.get("changed_path_root_preimage_bytes"),
+        "changed_path_root_preimage_bytes",
+    )
     payloads = validate_entries(manifest.get("artifact_payloads"), "artifact_payloads")
     changed = validate_entries(manifest.get("changed_paths"), "changed_paths", content=False)
-    if manifest.get("artifact_payload_count") != len(payloads):
+    if expected_payload_count != len(payloads):
         raise ValueError("artifact_payload_count mismatch")
-    if manifest.get("changed_path_count") != len(changed):
+    if expected_changed_count != len(changed):
         raise ValueError("changed_path_count mismatch")
     payload_root, payload_bytes = root_sha256(payloads)
     changed_preimage = b"".join(
@@ -151,11 +208,11 @@ def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object
     changed_root, changed_bytes = sha256(changed_preimage).hexdigest(), len(changed_preimage)
     if manifest.get("artifact_payload_root_sha256") != payload_root:
         raise ValueError("artifact payload root mismatch")
-    if manifest.get("root_preimage_bytes") != payload_bytes:
+    if expected_payload_bytes != payload_bytes:
         raise ValueError("artifact payload preimage length mismatch")
     if manifest.get("changed_path_root_sha256") != changed_root:
         raise ValueError("changed path root mismatch")
-    if manifest.get("changed_path_root_preimage_bytes") != changed_bytes:
+    if expected_changed_bytes != changed_bytes:
         raise ValueError("changed path preimage length mismatch")
     payload_by_path = {entry["path"]: entry for entry in payloads}
     changed_by_path = {entry["path"]: entry for entry in changed}
