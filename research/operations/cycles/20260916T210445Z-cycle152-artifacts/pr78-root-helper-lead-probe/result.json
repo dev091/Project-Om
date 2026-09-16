@@ -1,0 +1,118 @@
+{
+  "schema_version": "project-om.cycle152.pr78-root-helper-lead-probe.v1",
+  "cycle_id": "20260916T210445Z",
+  "classification": "LEAD_PROBE_FAIL_NOT_INDEPENDENT_REVIEW",
+  "repository": "dev091/Project-Om",
+  "pull_request": 78,
+  "exact_head": "130ab6043774af2dc78c7a7412e5d7c363a358ee",
+  "source_path": "src/council/artifact_manifest.py",
+  "source_git_blob_sha1": "59b92cac0581b6f8dfbfba2bcb861881dd7077cd",
+  "fetched_source_sha256": "137e7398703f4fb67b88a7970d31384b8521cb9963456fe4def4c23eb02aced9",
+  "executed_probe_sha256": "a922f6ac575b1b4d361859e1dfb4809d7e00540edd3de5ef4a632334b281fa1a",
+  "environment": {
+    "python": "3.12.14",
+    "kernel": "Linux 6.18.44 x86_64"
+  },
+  "commands": [
+    "python -m py_compile cycle152_probe_artifact_manifest.py cycle152_probe.py",
+    "python cycle152_probe.py",
+    "python cycle152_probe.py",
+    "sha256sum cycle152_probe_artifact_manifest.py cycle152_probe.py"
+  ],
+  "compile_exit": 0,
+  "runs": [
+    {
+      "run": 1,
+      "exit": 0,
+      "results": [
+        {
+          "name": "root_preimage_custom_mapping_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 6
+        },
+        {
+          "name": "root_preimage_custom_pairs_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 1
+        },
+        {
+          "name": "root_sha256_custom_mapping_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 6
+        },
+        {
+          "name": "root_sha256_custom_pairs_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 1
+        },
+        {
+          "name": "validate_entries_custom_mapping_control",
+          "outcome": "rejected",
+          "error_type": "TypeError",
+          "callbacks_delta": 0
+        },
+        {
+          "name": "validate_entries_custom_pairs_control",
+          "outcome": "rejected",
+          "error_type": "TypeError",
+          "callbacks_delta": 0
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "exit": 0,
+      "results": [
+        {
+          "name": "root_preimage_custom_mapping_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 6
+        },
+        {
+          "name": "root_preimage_custom_pairs_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 1
+        },
+        {
+          "name": "root_sha256_custom_mapping_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 6
+        },
+        {
+          "name": "root_sha256_custom_pairs_entry",
+          "outcome": "accepted",
+          "error_type": null,
+          "callbacks_delta": 1
+        },
+        {
+          "name": "validate_entries_custom_mapping_control",
+          "outcome": "rejected",
+          "error_type": "TypeError",
+          "callbacks_delta": 0
+        },
+        {
+          "name": "validate_entries_custom_pairs_control",
+          "outcome": "rejected",
+          "error_type": "TypeError",
+          "callbacks_delta": 0
+        }
+      ]
+    }
+  ],
+  "affected_scope": "Direct root_preimage/root_sha256 helper calls with an exact built-in outer list containing a non-dict custom Mapping or iterable-of-pairs entry. verify_manifest_contract first validates exact built-in dict entries and was not shown bypassed by this probe.",
+  "root_cause": "root_preimage copies every entry with dict(entry) before validate_entries checks exact entry types.",
+  "acceptance_blocker": true,
+  "required_remediation": [
+    "Reject every nested entry whose exact type is not built-in dict before dict(), set(), truth-testing, hashing, or serialization.",
+    "Add callback-count regressions for custom Mapping and iterable-of-pairs entries to both root_preimage and root_sha256.",
+    "Retain validate_entries controls and rerun affected/full repository gates twice on a separately versioned candidate.",
+    "Require fresh exact-head independent Safety and Metrology reviews after the corrected head is frozen."
+  ]
+}
