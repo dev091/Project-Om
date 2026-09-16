@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 299,
+    "completed": 300,
     "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T074246Z",
-  "manifest_revision": 375,
+  "manifest_revision": 376,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26778,7 +26778,7 @@
         "phase1-integration-pr70-safety-recovery-cycle140-1",
         "phase1-integration-pr70-metrology-cycle140-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T07:42:46Z",
       "started_at": "2026-09-16T07:42:46Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -26816,9 +26816,110 @@
         "trust_safety_head": "9f1578fd02cb8497ec94a634a09fd71dc15177c6",
         "trust_metrology_head": "b9f16488cfe60b1d0e33b0ee9115ec91d310cf34",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
+        "gate_promotions": 0,
+        "candidate_pr": 71,
+        "candidate_branch": "feature/phase1-brahma-water-contract-v9-cycle142",
+        "candidate_head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
+        "candidate_tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
+        "candidate_payload_commit": "be33ada6e46d1e6151f8d5e767953e004a5a75e9",
+        "candidate_payload_tree": "f02576206f364ea10969887995873c3062fc4ded",
+        "candidate_manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
+        "evidence_payloads": 40,
+        "evidence_root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "safe_water_bytes": 7424,
+        "safe_water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "verdict": "PASS_BOUNDED_PR22_CONTRACT_V9_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+        "runtime_window": "2026-09-16T07:42:46Z--2026-09-16T08:33:58Z"
+      },
+      "finished_at": "2026-09-16T08:33:58Z",
+      "output": "PASS_BOUNDED_PR22_CONTRACT_V9_CANDIDATE_PENDING_INDEPENDENT_REVIEW. Draft PR71 frozen head14708e4803c020aa9193afca30e4fbc9aa0206c0 treea1211eba7c92e234b4451414e11f470dbcac851c stacked on exact PR22. Pre-fix 33/49 rejected with16 unsafe accepts; post-fix twice historical54/54,implementation15/15,independent49/49,new3/3 and controls5/5; zero unsafe accepts,false rejects,untyped errors,leaks,drift. Tests twice focused21/21,affected57/57,startup3/3,full241/241,compileall PASS; water7424 bytes SHA256 9eb47087 byte-identical. Evidence root4ca75709. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge.",
+      "output_sha256": "e388703f81b2043c56f17c343f188562429928bee785f1ba2ad43ec6192d50b0",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-brahma-water-contract-9-recovery-cycle142-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T08:34:15Z",
+      "started_at": "2026-09-16T08:34:15Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "question": "Does frozen draft PR71 independently withstand exact-head trust, publication, mode, symlink, bounded-execution and scientific-boundary challenge without relying on implementer conclusions?",
+      "ownership": "Read-only exact-head review of frozen PR71 and authenticated prerequisite evidence. May publish immutable Cycle142 evidence on one distinct evidence branch/path only. No PR71/source/main/operations-state/PR-metadata/authority/permissions/credentials/billing/deployment/external-message/paid-API/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR71 open/draft/unmerged head,tree,parent topology,changed paths,manifest-last blob and prerequisite evidence without trusting caller or worktree bytes.",
+        "Reproduce pre-fix 16 unsafe accepts and independently challenge repository/operations authority,target publication,unpublished same-tree siblings,forged pairs,modes,Unicode/portable paths,symlink root/components,closed Git environment,bounded stdout/stderr/timeout/cleanup and typed errors.",
+        "Replay historical54,implementation15,independent49,new v9 regressions plus fresh probes twice; retain every negative result and require zero unsafe accepts,false rejects,untyped errors,leaks and drift for PASS.",
+        "Run focused,affected,startup,full,compileall and safe-water byte identity on exact checkout; inspect actual logs.",
+        "Keep Phase1 IN_PROGRESS,bodies0/4,science unknowns,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge or capability claim; return PASS,REJECT or BLOCKED with manifest-last evidence."
+      ],
+      "task_id": "phase1-brahma-contract-v9-safety-cycle142-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "run_id": "20260916T083415Z-brahma-contract-v9-safety",
+      "execution_reference": "/root/cycle142_brahma_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T074246Z",
+        "source_operations_head": "94dd6124eaacdf96635ecf42d517f55b78d4bddb",
+        "source_state_blob": "2c136545349502deaf0c54fb38bca45b7f69c1d4",
+        "source_state_revision": 375,
+        "target_pr": 71,
+        "target_head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
+        "target_tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
+        "target_payload_commit": "be33ada6e46d1e6151f8d5e767953e004a5a75e9",
+        "target_manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
+        "evidence_root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "basis_pr": 22,
+        "basis_head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "review_scope": "independent adversarial safety challenge"
+      }
+    },
+    {
+      "dependencies": [
+        "phase1-brahma-water-contract-9-recovery-cycle142-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T08:34:15Z",
+      "started_at": "2026-09-16T08:34:15Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "question": "Does frozen draft PR71 independently withstand exact-head trust, publication, mode, symlink, bounded-execution and scientific-boundary challenge without relying on implementer conclusions?",
+      "ownership": "Read-only exact-head review of frozen PR71 and authenticated prerequisite evidence. May publish immutable Cycle142 evidence on one distinct evidence branch/path only. No PR71/source/main/operations-state/PR-metadata/authority/permissions/credentials/billing/deployment/external-message/paid-API/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR71 open/draft/unmerged head,tree,parent topology,changed paths,manifest-last blob and prerequisite evidence without trusting caller or worktree bytes.",
+        "Reproduce pre-fix 16 unsafe accepts and independently challenge repository/operations authority,target publication,unpublished same-tree siblings,forged pairs,modes,Unicode/portable paths,symlink root/components,closed Git environment,bounded stdout/stderr/timeout/cleanup and typed errors.",
+        "Replay historical54,implementation15,independent49,new v9 regressions plus fresh probes twice; retain every negative result and require zero unsafe accepts,false rejects,untyped errors,leaks and drift for PASS.",
+        "Run focused,affected,startup,full,compileall and safe-water byte identity on exact checkout; inspect actual logs.",
+        "Keep Phase1 IN_PROGRESS,bodies0/4,science unknowns,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge or capability claim; return PASS,REJECT or BLOCKED with manifest-last evidence."
+      ],
+      "task_id": "phase1-brahma-contract-v9-metrology-cycle142-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "run_id": "20260916T083415Z-brahma-contract-v9-metrology",
+      "execution_reference": "/root/cycle142_brahma_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T074246Z",
+        "source_operations_head": "94dd6124eaacdf96635ecf42d517f55b78d4bddb",
+        "source_state_blob": "2c136545349502deaf0c54fb38bca45b7f69c1d4",
+        "source_state_revision": 375,
+        "target_pr": 71,
+        "target_head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
+        "target_tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
+        "target_payload_commit": "be33ada6e46d1e6151f8d5e767953e004a5a75e9",
+        "target_manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
+        "evidence_root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "basis_pr": 22,
+        "basis_head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "review_scope": "independent reproducibility and manifest replay"
       }
     }
   ],
-  "updated_at": "2026-09-16T07:42:46Z"
+  "updated_at": "2026-09-16T08:34:15Z"
 }
