@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 298,
+    "completed": 299,
     "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T070157Z",
-  "manifest_revision": 373,
+  "manifest_revision": 374,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26713,7 +26713,7 @@
       "dependencies": [
         "phase1-exit-gate-truth-audit-cycle141-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T07:27:35Z",
       "started_at": "2026-09-16T07:27:35Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -26745,9 +26745,33 @@
         "next_task_head": "4fa14357de8c43a3ab599c79868278f63ca91a65",
         "next_task_blob": "dbcc5113a173d1a4f94570dcb7d299777f0bcf75",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "BLOCKED",
+        "locator": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+        "publisher": "NIST/NBS",
+        "rights_and_locator_authenticated": true,
+        "direct_dns": "FAILED",
+        "reachable_tls": "OpenAI TLS interception certificate",
+        "tls_leaf_sha256": "06a2fcf8f1e8d9e2b526b4057ddb080693c95e545a2cb01daf26c4bbdb58d4c1",
+        "pdf_get_performed": false,
+        "body_retained": false,
+        "second_acquisition": false,
+        "blocking_reason": "No direct DNS plus end-to-end public-WebPKI TLS path; proxy body trust prohibited",
+        "evidence_branch": "evidence/cycle141-src-wat-007-acquisition-1",
+        "evidence_head": "a78b30c625df3fb6eae0e6fc8095e48d3aa40fff",
+        "evidence_tree": "7cee01e21fc9c5ce1d0707d3bf1489725b6e715a",
+        "evidence_payload_commit": "6e66e758d92d9b489cd27d6b2949eeb7462077bc",
+        "evidence_payload_tree": "3a88b920c88bd00274b18faf30e36b39d2a317f4",
+        "evidence_manifest_blob": "42275a91f89f454afc714c5ec7079e562ef52922",
+        "evidence_root": "b21fe41c079b38cb2decfe53a503120c746e6932158de7c88bc5f339f6048728",
+        "next_dependency": "Direct DNS plus end-to-end public-WebPKI TLS to NIST; then two exact acquisitions and independent Safety/Metrology",
+        "runtime_window": "2026-09-16T07:27:35Z--2026-09-16T07:37:38Z"
+      },
+      "finished_at": "2026-09-16T07:37:38Z",
+      "output": "BLOCKED_DIRECT_PUBLIC_WEBPKI_UNAVAILABLE. Pinned inputs and official NIST locator authenticated; direct DNS failed and the only reachable HTTPS route presented an OpenAI TLS-interception certificate,so retrieval stopped before PDF GET. No body retained; no second acquisition manufactured; bodies0/4 and SRC-WAT-001/002/003 remain WITHHOLD_PENDING_EXPLICIT_PERMISSION. Evidence head a78b30c6,manifest root b21fe41c.",
+      "output_sha256": "c778f8c4e971a69ddc34b2bc671296c57ceb99580c24353acac365cd7a2c86f1",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T07:27:35Z"
+  "updated_at": "2026-09-16T07:37:38Z"
 }
