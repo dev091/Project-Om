@@ -10,12 +10,12 @@
     {
       "id": "P1-G1",
       "gate": "Core CI green on latest Phase 1 commit",
-      "status": "PASS",
+      "status": "UNVERIFIED",
       "evidence": [
-        "main 9a6265a503dcaf2e56298927355859e9e8aa6b9c",
-        "workflow run 34462432778 completed/success"
+        "current main 9a6265a503dcaf2e56298927355859e9e8aa6b9c has successful workflow run 34462432778",
+        "PR70 b444b09de754964258ed648af2b00657c398377c has zero Actions workflow runs"
       ],
-      "scope": "current main only; PR70 has zero workflow runs"
+      "finding": "Main's older green run and Cycle140 local/independent suite passes do not establish Core CI on the latest reviewed Phase1 candidate."
     },
     {
       "id": "P1-G2",
@@ -80,9 +80,9 @@
     }
   ],
   "rollup": {
-    "pass": 5,
+    "pass": 4,
     "reject": 2,
-    "unverified": 0,
+    "unverified": 1,
     "blocked": 0,
     "all_pass": false
   }

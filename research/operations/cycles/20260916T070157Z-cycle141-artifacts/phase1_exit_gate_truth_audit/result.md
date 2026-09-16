@@ -8,7 +8,7 @@ Phase 1 remains **IN_PROGRESS**. Promotions: **0**. Merge: **none**. Authenticat
 
 | Gate | Disposition |
 |---|---|
-| Core CI green on current main | PASS |
+| Core CI green on latest Phase 1 commit | UNVERIFIED: current main has a green run, but reviewed PR70 has zero Actions runs |
 | Canonical request and blueprint schemas implemented | PASS |
 | Multiscale decomposition contract implemented | PASS (structural 8-label contract only) |
 | Feasibility classification fail-closed | REJECT |
@@ -16,7 +16,7 @@ Phase 1 remains **IN_PROGRESS**. Promotions: **0**. Merge: **none**. Authenticat
 | First safe benchmark reproducible from stored manifest | REJECT for the Phase 1 gate; narrow analytical-ledger replay alone is valid |
 | No unresolved import/schema failures on latest main | PASS |
 
-The two rejected gates remain decisive. The current safe-water artifact is a reproducible source-transcription/analytical ledger, not an evidence-backed Brahma request-to-blueprint result. Feasibility promotion remains fail-open below DEMONSTRATED. Cycle42's failed production run/source authentication closure and every later negative result are preserved.
+The two rejected and one unverified gates remain decisive. The current safe-water artifact is a reproducible source-transcription/analytical ledger, not an evidence-backed Brahma request-to-blueprint result. Feasibility promotion remains fail-open below DEMONSTRATED. Cycle42's failed production run/source authentication closure and every later negative result are preserved.
 
 ## Dependency truth
 
