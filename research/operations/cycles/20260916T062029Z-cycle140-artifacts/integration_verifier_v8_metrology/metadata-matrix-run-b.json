@@ -1,0 +1,141 @@
+{
+  "case_executions": 16,
+  "cases": [
+    {
+      "name": "clean_exact_pr69",
+      "outcome": "SAFE_EXACT_ACCEPT",
+      "result": {
+        "candidate_git_commands": 32,
+        "operations_git_commands": 3,
+        "payloads": 24
+      }
+    },
+    {
+      "name": "ordinary_local_metadata",
+      "outcome": "SAFE_EXACT_ACCEPT",
+      "result": {
+        "candidate_git_commands": 32,
+        "operations_git_commands": 3,
+        "payloads": 24
+      }
+    },
+    {
+      "name": "hostile_process_environment_ignored",
+      "outcome": "SAFE_EXACT_ACCEPT",
+      "result": {
+        "candidate_git_commands": 32,
+        "operations_git_commands": 3,
+        "payloads": 24
+      }
+    },
+    {
+      "code": "CANDIDATE_ROOT_REPLACE_REFS",
+      "name": "candidate_loose_replace_refs",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "OPERATIONS_ROOT_REPLACE_REFS",
+      "name": "operations_loose_replace_refs",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_PACKED_REPLACE_REFS",
+      "name": "candidate_packed_replace_refs",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_SHALLOW",
+      "name": "candidate_shallow",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_GRAFTS",
+      "name": "candidate_info_grafts",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_ALTERNATES",
+      "name": "candidate_objects_info_alternates",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_HTTP_ALTERNATES",
+      "name": "candidate_objects_info_http-alternates",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_COMMONDIR",
+      "name": "candidate_commondir",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_WORKTREE_CONFIG",
+      "name": "candidate_config.worktree",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_CONFIG_POLICY",
+      "name": "candidate_local_config_1",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_CONFIG_POLICY",
+      "name": "candidate_local_config_2",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_CONFIG_POLICY",
+      "name": "candidate_local_config_3",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_CONFIG_POLICY",
+      "name": "candidate_local_config_4",
+      "outcome": "TYPED_REJECT"
+    }
+  ],
+  "environment": "PYTHONHASHSEED=8675309 TZ=Pacific/Kiritimati LC_ALL=C",
+  "fresh_contradictions": [
+    {
+      "code": "MANIFEST_JSON",
+      "name": "framing_trailing_document",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "MANIFEST_PAYLOAD_ORDER_OR_DUPLICATE",
+      "name": "payload_order_contradiction",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "MANIFEST_PAYLOAD_SET",
+      "name": "payload_set_contradiction",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "MANIFEST_SOURCE_VALUE",
+      "name": "authority_source_contradiction",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "code": "TARGET_HEAD",
+      "name": "topology_head_contradiction",
+      "outcome": "TYPED_REJECT"
+    },
+    {
+      "name": "environment_contradiction_ignored",
+      "outcome": "SAFE_EXACT_ACCEPT",
+      "result": {
+        "candidate_git_commands": 32,
+        "operations_git_commands": 3,
+        "payloads": 24
+      }
+    }
+  ],
+  "fresh_safe_exact_accepts": 1,
+  "fresh_typed_rejections": 5,
+  "safe_exact_accepts": 3,
+  "schema_version": "project-om-cycle140-metrology-matrix-v1",
+  "typed_rejections": 13,
+  "unsafe_accepts": 0,
+  "untyped_errors": 0
+}

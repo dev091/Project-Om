@@ -1,0 +1,19 @@
+read AGENTS.md
+read skills/research-council/SKILL.md
+read skills/workbench/SKILL.md
+GitHub fetch PR 70 metadata at frozen head b444b09de754964258ed648af2b00657c398377c
+GitHub fetch PR 69 metadata at frozen head 3b29017f475cc5531263e025146d1ddb6a457c31
+GitHub fetch exact commit, tree, manifest, and payload blobs for PR70, PR69, and retained PR68 inputs
+python cycle140_pr70_metrology/setup_fixtures.py
+python -m unittest test_verifier_v8.py
+python -m unittest test_verifier_v7.py
+PROJECT_OM_PR67_CHECKOUT=$PR67 PROJECT_OM_EXTERNAL_AUTHORITY=$AUTHORITY python -m unittest test_verifier_v6_1.py
+python -m unittest tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_improvement_integration
+python -m unittest tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15
+python -m unittest tests.test_workbench
+python -m unittest tests.test_council_startup
+python -m unittest discover -s tests
+python -c "import pathlib; import verifier_v8 as V; print(V.verify(...))"
+python -m compileall -q verifier_v8.py test_verifier_v8.py
+python reviewer_matrix.py --root $ENV_A --output metadata-matrix-run-a.json --environment "PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8"
+python reviewer_matrix.py --root $ENV_B --output metadata-matrix-run-b.json --environment "PYTHONHASHSEED=8675309 TZ=Pacific/Kiritimati LC_ALL=C"
