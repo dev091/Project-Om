@@ -1,5 +1,9 @@
 # Project Om research operations
 
+## Context lookup — start here
+
+Read [CONTEXT-RECOVERY.md](CONTEXT-RECOVERY.md) first for project identity, authoritative source pointers, freshness checks and the verified large-file fallback. The operations state ledgers are multi-megabyte files; a blank file-reader response is not evidence that project context was lost. Prefer compact documents and the specific dated checkpoint needed. Resolve current branch refs before reporting current progress. This recovery entry point does not replace execution state, certify a phase, or prove live agents.
+
 ## Requested outcome and operating mode
 
 Rahul authorized the existing Om Research Council to work on the six-month plan and requested ongoing day-and-night research. The council contains 13 domain teams and eight specialist roles per team (104 logical roles). Those definitions remain authoritative in agents/council.yaml.
