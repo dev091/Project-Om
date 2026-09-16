@@ -1,0 +1,182 @@
+{
+  "schema": "project-om.cycle132.integration-test-summary.v1",
+  "cycle_id": "20260915T220753Z-cycle132",
+  "runtime_id": "/root/cycle132_integration_writer",
+  "initial_failures_preserved": [
+    {
+      "operation": "focused dual-environment integration suite",
+      "envs": [
+        "a",
+        "b"
+      ],
+      "result": "88 tests, 5 errors per environment",
+      "cause": "fresh extracted source trees lacked a Git HEAD required by the current PR2 workbench's repository-identity tests",
+      "remediation": "initialized isolated local Git test checkouts without changing candidate bytes; single retry passed"
+    },
+    {
+      "operation": "startup suite",
+      "envs": [
+        "a",
+        "b"
+      ],
+      "result": "import error before test execution",
+      "cause": "fresh standard-library environments lacked dependencies declared by requirements.txt",
+      "remediation": "created separate venvs, installed exact allowed requirement ranges, single retry passed"
+    },
+    {
+      "operation": "environment B offline dependency install",
+      "envs": [
+        "b"
+      ],
+      "result": "failed: no locally built wheel cache",
+      "cause": "--no-index cannot use pip HTTP cache entries",
+      "remediation": "single normal requirements install used cached/downloaded packages and passed"
+    }
+  ],
+  "commands": [
+    {
+      "name": "compileall",
+      "command": "python -m compileall -q src research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4 research/operations/cycles/20260915T200940Z-cycle131-artifacts/source_mapping_v18",
+      "env_a": {
+        "exit_code": 0
+      },
+      "env_b": {
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "focused",
+      "command": "python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18",
+      "env_a": {
+        "result": "88/88 PASS",
+        "exit_code": 0
+      },
+      "env_b": {
+        "result": "88/88 PASS",
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "root_contract_v4",
+      "command": "python research/operations/cycles/20260915T045542Z-cycle118-artifacts/root_contract_v4/test_root_contract_v4.py -v",
+      "env_a": {
+        "result": "26/26 PASS",
+        "exit_code": 0
+      },
+      "env_b": {
+        "result": "26/26 PASS",
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "startup",
+      "command": ".venv/bin/python -m unittest -v tests.test_council_startup",
+      "env_a": {
+        "result": "3/3 PASS",
+        "exit_code": 0
+      },
+      "env_b": {
+        "result": "3/3 PASS",
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "full_repository",
+      "command": ".venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v",
+      "env_a": {
+        "result": "358/358 PASS",
+        "exit_code": 0
+      },
+      "env_b": {
+        "result": "358/358 PASS",
+        "exit_code": 0
+      }
+    }
+  ],
+  "aggregate_successful_test_executions": 950,
+  "calculation": "(88 + 26 + 3 + 358) * 2 = 950",
+  "environment_records": {
+    "a": "37fdddd8eba59aefa7c4c609e89682cafbe86636\nPython 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]\nannotated-doc==0.0.5\nannotated-types==0.8.0\nanyio==4.15.1\ncertifi==2026.7.22\nclick==8.5.0\nfastapi==0.141.1\nh11==0.16.0\nhttpcore==1.0.9\nhttptools==0.8.0\nhttpx==0.28.1\nidna==3.19\npydantic==2.13.5\npydantic_core==2.46.5\npython-dotenv==1.2.3\nPyYAML==6.0.3\nstarlette==1.6.0\ntyping-inspection==0.4.4\ntyping_extensions==4.16.0\nuvicorn==0.53.0\nuvloop==0.22.1\nwatchfiles==1.2.0\nwebsockets==17.1\n",
+    "b": "37fdddd8eba59aefa7c4c609e89682cafbe86636\nPython 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]\nannotated-doc==0.0.5\nannotated-types==0.8.0\nanyio==4.15.1\ncertifi==2026.7.22\nclick==8.5.0\nfastapi==0.141.1\nh11==0.16.0\nhttpcore==1.0.9\nhttptools==0.8.0\nhttpx==0.28.1\nidna==3.19\npydantic==2.13.5\npydantic_core==2.46.5\npython-dotenv==1.2.3\nPyYAML==6.0.3\nstarlette==1.6.0\ntyping-inspection==0.4.4\ntyping_extensions==4.16.0\nuvicorn==0.53.0\nuvloop==0.22.1\nwatchfiles==1.2.0\nwebsockets==17.1\n"
+  },
+  "logs": [
+    {
+      "path": "focused_env_a.log",
+      "bytes": 13762,
+      "sha256": "743b3285fadab1245b024c3d7e5961e2fe63ae6fed76530399eb25924049ed7a",
+      "git_blob_sha1": "780bf1da348fe87bd6a164f8af87d629957012eb"
+    },
+    {
+      "path": "focused_env_b.log",
+      "bytes": 13762,
+      "sha256": "4d4b2e4b076e47ee09a64bcaaf5a19363b814158c825a05f73e8316c100eca14",
+      "git_blob_sha1": "a6e1b0eb9fd025d11487209d3d8839c65927888b"
+    },
+    {
+      "path": "full_repository_env_a.log",
+      "bytes": 53923,
+      "sha256": "46cd9a7e8932f7ee1767935bd44671c1b791276ad993918035074a4c7fec4e48",
+      "git_blob_sha1": "51ad2f9d4ab58a8ab35f957d0d83231a0f3ac41e"
+    },
+    {
+      "path": "full_repository_env_b.log",
+      "bytes": 53923,
+      "sha256": "d9e822449795837c42bd1262ba790f76ec5233272792fb0a3de70b216a1a95ed",
+      "git_blob_sha1": "3d997905dd9d4f50608246f3c24ad64e9d0f1ea0"
+    },
+    {
+      "path": "initial_focused_env_a.log",
+      "bytes": 20474,
+      "sha256": "359477d20b99a073180b70006c31028c6a391716bf86277f17cf8c51cc18e05d",
+      "git_blob_sha1": "c8e7a640a74c0ae842bb20bf782921b0ec23dca1"
+    },
+    {
+      "path": "initial_focused_env_b.log",
+      "bytes": 20474,
+      "sha256": "f118148f7fbc616963c1031a06070a00cf55b351c7f4ce18a2ff7f13c5da4814",
+      "git_blob_sha1": "36885eda4795866283a58852fe32bcbac07fb817"
+    },
+    {
+      "path": "initial_startup_env_a.log",
+      "bytes": 939,
+      "sha256": "2326073e6080f6137a3f95344c84432d988e23a91c9b0ee842bc196b16072699",
+      "git_blob_sha1": "d98cacd03f87791b076706ae713d8a80b26e6eb2"
+    },
+    {
+      "path": "initial_startup_env_b.log",
+      "bytes": 939,
+      "sha256": "fb96f9c6ba3d51ccc94003ac0272b6048ef74c11b731852d83d4a622a0203ad7",
+      "git_blob_sha1": "4d5670d809ac50a012b58255a9e22e9f7129d535"
+    },
+    {
+      "path": "root_contract_env_a.log",
+      "bytes": 3435,
+      "sha256": "99a4cd045e0ba95dc393771a6d2e30bc1e4ed70c37b0bbf80bd0e724ce1be103",
+      "git_blob_sha1": "fc6039e514ab6e901c78e884cc0908fc8b479c7a"
+    },
+    {
+      "path": "root_contract_env_b.log",
+      "bytes": 3435,
+      "sha256": "501c9536773a519002ad910b202a011c31c673460d621ff56b938d5a04715728",
+      "git_blob_sha1": "f90804b9210ab37ed4c3d674be271711be7a3bf9"
+    },
+    {
+      "path": "startup_env_a.log",
+      "bytes": 855,
+      "sha256": "40d8af18cdd26e2862dac1cddc904af99e98a96837cc65366396298fd3b372e4",
+      "git_blob_sha1": "402c742c7508bbd52bce68e519145a9bcce656d3"
+    },
+    {
+      "path": "startup_env_b.log",
+      "bytes": 855,
+      "sha256": "0f6d76ab29e5b9b63549c1e33aa0f00274231d53829c6eb93f7efa3df63e76e7",
+      "git_blob_sha1": "d696f97386ebb220a4665c1970a304b01e9340c1"
+    }
+  ],
+  "gate_boundaries": {
+    "external_bodies_authenticated": "0/4",
+    "promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "scientific_or_physical_certification": false
+  }
+}
