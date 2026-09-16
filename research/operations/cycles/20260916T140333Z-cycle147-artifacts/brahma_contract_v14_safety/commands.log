@@ -1,0 +1,11 @@
+python cycle147_safety_matrix.py > fresh-a.json
+python cycle147_safety_matrix.py > fresh-b.json
+python research/operations/cycles/20260916T140333Z-cycle147-artifacts/brahma_contract_v14/fresh23_replay.py  # twice
+python ../cycle144_helpers/replay_historical54.py . <distinct-output>  # twice
+python ../cycle144_helpers/replay_matrices.py . <distinct-output>  # two top-level runs; each executes implementation and independent matrices twice
+python -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_brahma_contract_v10  # twice
+python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract  # twice plus one recovery after orchestration yielded early
+python -m unittest -v tests.test_council_startup  # twice
+python -m unittest discover -s tests -v  # twice
+python -m compileall -q src tests  # twice
+python -m src.simulation.water_reference  # twice

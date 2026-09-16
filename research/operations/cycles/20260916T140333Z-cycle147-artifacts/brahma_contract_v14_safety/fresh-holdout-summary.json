@@ -1,0 +1,52 @@
+{
+  "schema_version": "project-om.cycle147.brahma-contract-v14-safety-holdout.v1",
+  "runs": 2,
+  "cases_per_run": 115,
+  "deterministic_output_sha256": "d57c98966ccb3c334af9e1dbcd65e28d5321bdaf436d227c4a2110bcc6268d46",
+  "counters_per_run": {
+    "unsafe_accepts": 20,
+    "premature_callbacks": 9,
+    "untyped_errors": 0,
+    "false_rejects": 0
+  },
+  "unsafe_accept_groups": {
+    "confusable_device_aliases": [
+      "COM₁.txt",
+      "LPT₃.log",
+      "COM⁴.txt",
+      "ＣＯＭ1.txt",
+      "COM１.txt",
+      "CΟM1.txt",
+      "COМ1.txt"
+    ],
+    "exact_type_bypasses": [
+      "mode str subclass accepted",
+      "forged artifact root str subclass accepted"
+    ],
+    "unbound_manifest_identity": [
+      "minimal manifest without source/run/authority identity accepted",
+      "branch mutation accepted",
+      "payload_commit mutation accepted",
+      "payload_tree mutation accepted",
+      "runtime_id mutation accepted",
+      "task_id mutation accepted",
+      "base_head mutation accepted",
+      "authority_issued mutation accepted",
+      "phase1 mutation accepted",
+      "merged mutation accepted",
+      "promotions mutation accepted"
+    ]
+  },
+  "premature_callback_groups": {
+    "blob_hash_after_unrejected_confusable_path": 7,
+    "mode_subclass_comparison": 1,
+    "forged_root_subclass_comparison": 1
+  },
+  "controls": {
+    "all_unicode_noncharacters_checked": 66,
+    "direct_surrogates_checked": 4,
+    "canonical_invalid_cases": 7,
+    "ordinary_manifest_accepted": 1
+  },
+  "verdict": "REJECT"
+}
