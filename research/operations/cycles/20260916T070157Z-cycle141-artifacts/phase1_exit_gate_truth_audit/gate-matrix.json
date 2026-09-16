@@ -1,0 +1,89 @@
+{
+  "schema_version": "project-om-phase1-exit-gate-matrix-v1",
+  "repository": "dev091/Project-Om",
+  "as_of_operations_head": "89eb0925514754a63519218f8a01d20362c9ac06",
+  "phase1": "IN_PROGRESS",
+  "promotions": 0,
+  "merged": false,
+  "capability_claim": false,
+  "gates": [
+    {
+      "id": "P1-G1",
+      "gate": "Core CI green on latest Phase 1 commit",
+      "status": "PASS",
+      "evidence": [
+        "main 9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "workflow run 34462432778 completed/success"
+      ],
+      "scope": "current main only; PR70 has zero workflow runs"
+    },
+    {
+      "id": "P1-G2",
+      "gate": "Canonical request and blueprint schemas implemented",
+      "status": "PASS",
+      "evidence": [
+        "PR1 tree 43e679a004c91db861c7072438c6e3d86ceee677",
+        "src/brahma/schemas.py blob e8966a74d2d94a2228ded551c5f82508f52f36c8"
+      ],
+      "scope": "schema existence only"
+    },
+    {
+      "id": "P1-G3",
+      "gate": "Multiscale decomposition contract implemented",
+      "status": "PASS",
+      "evidence": [
+        "src/brahma/decomposition.py blob 8ac43724ac10d9be68ba270e467b1495fe9ad669",
+        "tests/test_brahma_phase1.py blob 898c86585e71a937ab435c56e8c6844f0391edcc"
+      ],
+      "scope": "eight ordered labels only; evidence-populated coverage remains 0/8"
+    },
+    {
+      "id": "P1-G4",
+      "gate": "Feasibility classification is fail-closed",
+      "status": "REJECT",
+      "evidence": [
+        "Cycle51 readiness terminal blob 88552e6b16422a8948c2744dce72002797ee33ce",
+        "PR1 src/brahma/schemas.py blob e8966a74d2d94a2228ded551c5f82508f52f36c8"
+      ],
+      "finding": "Unreceipted ENGINEERING_FEASIBLE/FRONTIER, negative/nonfinite energy and an empty promoted blueprint were accepted. Cycle42 and later negative results remain preserved."
+    },
+    {
+      "id": "P1-G5",
+      "gate": "Provenance fingerprint implemented",
+      "status": "PASS",
+      "evidence": [
+        "src/brahma/provenance.py blob 8baa0a09788decc333ccd3228d82365514cd6f73",
+        "tests/test_brahma_phase1.py blob 898c86585e71a937ab435c56e8c6844f0391edcc"
+      ],
+      "scope": "deterministic software fingerprint only; not external-source/scientific authentication"
+    },
+    {
+      "id": "P1-G6",
+      "gate": "First safe benchmark reproducible from a stored manifest",
+      "status": "REJECT",
+      "evidence": [
+        "water manifest blob 7d58dd94c81368396115dd7de4c29222291778ca",
+        "water golden blob 0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
+        "Cycle51 readiness terminal blob 88552e6b16422a8948c2744dce72002797ee33ce"
+      ],
+      "finding": "Narrow analytical ledger reproduces byte-identically at SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6, but is not a Brahma blueprint, solver, experiment or capability; source bodies remain 0/4."
+    },
+    {
+      "id": "P1-G7",
+      "gate": "No unresolved import/schema failures on latest main",
+      "status": "PASS",
+      "evidence": [
+        "main 9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "workflow run 34462432778 completed/success"
+      ],
+      "scope": "current main only; no certification of unmerged candidates"
+    }
+  ],
+  "rollup": {
+    "pass": 5,
+    "reject": 2,
+    "unverified": 0,
+    "blocked": 0,
+    "all_pass": false
+  }
+}

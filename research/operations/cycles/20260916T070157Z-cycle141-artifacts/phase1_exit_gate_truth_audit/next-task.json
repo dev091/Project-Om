@@ -1,0 +1,37 @@
+{
+  "schema_version": "project-om-next-bounded-task-v1",
+  "readiness": "READY",
+  "dependency_order": 1,
+  "team_id": "chemistry_molecular",
+  "role": "literature_reviewer",
+  "agent_id": "chemistry_molecular::literature_reviewer",
+  "source_commit": "934fc0194b014b65588191f61ec698ffe1d864d0",
+  "immutable_inputs": {
+    "operations_head": "89eb0925514754a63519218f8a01d20362c9ac06",
+    "rights_evidence_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
+    "trust_manifest_blob": "316db32eedbdb6c14996d281883ed60f8911613d",
+    "water_manifest_blob": "7d58dd94c81368396115dd7de4c29222291778ca"
+  },
+  "question": "Can the already rights-cleared NIST/NBS primary water-calorimetry body SRC-WAT-007 be independently acquired and byte-authenticated through a publisher-controlled path, without relabelling the three permission-blocked SRD69 bodies or claiming scientific validation?",
+  "ownership": "Read-only official-source acquisition/provenance assessment for SRC-WAT-007. May publish immutable evidence on one new evidence branch. No source/candidate/main/operations-state/PR-metadata changes; no permission requests, external messages, paid APIs, credentials/billing/permissions, deployment or physical action.",
+  "acceptance_tests": [
+    "Authenticate source commit 934fc0194b014b65588191f61ec698ffe1d864d0, operations head 89eb0925514754a63519218f8a01d20362c9ac06, rights evidence head 4ca6c442cde4464de7a72fc4677253627b9d5643 and exact SRC-WAT-007 locator before retrieval.",
+    "Acquire only from the official publisher-controlled HTTPS path with no proxy/caller body trust; retain status, final locator/redirect chain, UTC time, media type, exact bytes/count/SHA-256.",
+    "Obtain a second independent authenticated acquisition and require exact body equality or a typed mismatch; do not manufacture independence.",
+    "Bind source ID, locator, publisher, rights disposition, receipts and body into manifest-last immutable evidence; malformed/missing/mismatched inputs fail closed.",
+    "Keep SRC-WAT-001/002/003 WITHHOLD_PENDING_EXPLICIT_PERMISSION. Keep overall bodies 0/4 unless every required first/second/full SRC-WAT-007 binding passes; no promotion/merge/capability claim."
+  ],
+  "expected_artifacts": [
+    "authentication.json",
+    "first-acquisition.json",
+    "second-acquisition.json",
+    "body bytes only if rights and both acquisitions permit",
+    "comparison.json",
+    "rights-and-scope.md",
+    "result.json",
+    "result.md",
+    "artifact-manifest.json (last)"
+  ],
+  "downstream_on_pass": "Fresh independent Safety and Metrology review of exact SRC-WAT-007 package only. Vishnu, Mahesh, Brahma blueprint and Phase1 remain closed.",
+  "scientific_boundary": "One byte-authenticated publisher response proves provenance for one body only; not scientific truth, isotope composition, energy requirement, solver capability, physical process or institutional capability."
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "project-om-phase1-dependency-assessment-v1",
+  "phase1": "IN_PROGRESS",
+  "promotions": 0,
+  "assessments": [
+    {
+      "area": "External source-body acquisitions",
+      "status": "BLOCKED",
+      "facts": [
+        "authenticated bodies 0/4",
+        "SRC-WAT-007 rights supported with citation/courtesy",
+        "SRC-WAT-001/002/003 withheld pending explicit permission",
+        "mapping/first/second/full bindings all 0/4"
+      ],
+      "evidence": [
+        "Cycle95 rights evidence head 4ca6c442cde4464de7a72fc4677253627b9d5643",
+        "PR1 trust manifest blob 316db32eedbdb6c14996d281883ed60f8911613d"
+      ]
+    },
+    {
+      "area": "Vishnu verification / v0.1 freeze",
+      "status": "REJECT",
+      "facts": [
+        "src/vishnu/core.py always returns passed=false with rules not implemented",
+        "no blueprint verification/tolerance recomputation/sign-off"
+      ],
+      "evidence": [
+        "src/vishnu/core.py blob 18f43d9838a0a8ae13485de4e0d700a62706c92d",
+        "Cycle51 readiness blob 88552e6b16422a8948c2744dce72002797ee33ce"
+      ]
+    },
+    {
+      "area": "Mahesh verification",
+      "status": "REJECT",
+      "facts": [
+        "canonical state DIGITAL_ONLY",
+        "returns ALLOW_SIMULATION even for physical_execution=true",
+        "no hazard/legal/misuse receipts"
+      ],
+      "evidence": [
+        "src/mahesh/core.py blob abd541ebdd4964977fe8de0205392e26a1fa24de",
+        "Cycle51 readiness blob 88552e6b16422a8948c2744dce72002797ee33ce"
+      ]
+    },
+    {
+      "area": "Brahma safe-water request-to-blueprint",
+      "status": "REJECT",
+      "facts": [
+        "generic schemas/eight-label shell exist",
+        "evidence-populated scales 0/8; seven unresolved nodes",
+        "zero evidence-derived pathways",
+        "claim/source/support ledger not blueprint-bound",
+        "resource/energy ledger standalone and partial",
+        "promotion fail-open below DEMONSTRATED"
+      ],
+      "evidence": [
+        "PR1 core.py blob 9df1ac78227bf8f8e27a54fd3f5f790a640cb603",
+        "Cycle51 readiness blob 88552e6b16422a8948c2744dce72002797ee33ce"
+      ]
+    },
+    {
+      "area": "Reproducible safe-water benchmark prerequisites",
+      "status": "BLOCKED",
+      "facts": [
+        "stored manifest/golden narrow replay PASS",
+        "blueprint-level stored golden/receipt absent",
+        "isotope/sample composition UNVERIFIED",
+        "minimum electricity/upstream resources UNVERIFIED/null",
+        "quantum/kinetic/dynamic solver UNVERIFIED/none",
+        "Vishnu REJECT",
+        "Mahesh REJECT",
+        "external bodies 0/4"
+      ],
+      "evidence": [
+        "water golden blob 0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
+        "Cycle51 readiness blob 88552e6b16422a8948c2744dce72002797ee33ce"
+      ]
+    }
+  ],
+  "negative_evidence_policy": "Cycle42 failed production-authentication closure and every later rejection remain failed/preserved. Green tests and Cycle140 verifier-v8 PASS prove bounded software conformance only."
+}
