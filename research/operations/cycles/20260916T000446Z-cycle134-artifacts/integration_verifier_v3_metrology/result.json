@@ -1,0 +1,75 @@
+{
+  "schema": "project-om.cycle134.integration-verifier-v3-metrology-result.v1",
+  "cycle_id": "20260916T000446Z-cycle134",
+  "task_id": "phase1-integration-pr63-metrology-cycle134-1",
+  "runtime_id": "/root/cycle134_pr63_metrology",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "target": {
+    "pull_request": 63,
+    "commit": "67ceb3a4ff378f48a47e713f5692b12e3fdb3a68",
+    "tree": "61e6b485813979cfcb54c2e912d5eb7e3155fcbe",
+    "rejected_parent": "a93eaa18356d644bb10d19fad995036b10b9db8b"
+  },
+  "supplied_replay": {
+    "environments": 2,
+    "verifier_per_environment": 19,
+    "focused_per_environment": 88,
+    "root_contract_per_environment": 26,
+    "startup_per_environment": 3,
+    "full_repository_per_environment": 358,
+    "successful_test_executions": 988,
+    "compileall_exit": [0, 0],
+    "real_git_replays": 2,
+    "verified_entries_per_replay": 233,
+    "verified_sources_per_replay": 3,
+    "drift": 0
+  },
+  "independent_source_map_replay": {
+    "entries": 233,
+    "unique_paths": 233,
+    "utf8_path_ordered": true,
+    "selected_counts": {"pr3": 101, "pr48": 24, "pr60": 108},
+    "source_identity_mismatches": 0,
+    "local_byte_mismatches": 0
+  },
+  "fresh_review": {
+    "initial_runs": 2,
+    "initial_passes_per_run": 12,
+    "initial_failures_per_run": 1,
+    "diagnosis": "reviewer expected GIT_COMMAND_FAILED, while git rev-parse echoed an unresolved expression and candidate failed closed earlier as typed GIT_STDOUT_LIMIT",
+    "recovery_runs": 2,
+    "recovery_tests_per_run": 13,
+    "recovery_passes": 26,
+    "drift": 0
+  },
+  "git_executable": {
+    "path": "/usr/bin/git",
+    "bytes": 4066232,
+    "sha256": "2a8c18fbf43da9f692d75474c72bea9dfd796c260b0f3dfe456376abc3bbd668",
+    "path_environment_independent": true
+  },
+  "manifest_audit": {
+    "published_blob": "c5eb84c2fc5dc1fc746d72b699e39968fbab3a09",
+    "published_bytes": 9642,
+    "published_sha256": "0fb14f5a1920501252dace2b58668379694af1178c1c86786389c320697dc1a8",
+    "valid_json": false,
+    "invalid_suffix": "literal backslash-n after closing object",
+    "payloads": 26,
+    "byte_count_matches": 26,
+    "sha256_matches": 26,
+    "git_blob_sha1_matches": 0,
+    "declared_preimage_bytes": 6895,
+    "declared_root": "44bb086570d53be9ad3153bbc9e87018e6278bfb387c716b05f5a1a72b1487d8",
+    "correct_lf_preimage_bytes": 6869,
+    "correct_lf_root": "cbaa935af3512255320b52888ef46fd3f8aa0677308a696a6d48faf860a1536b",
+    "declared_root_reproduced_by": "compact JSON plus literal backslash-n bytes per line"
+  },
+  "verdict": "REJECT_EVIDENCE_MANIFEST_INVALID_AND_GIT_BLOBS_UNBOUND",
+  "gate_boundaries": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "promotions": 0,
+    "scientific_or_physical_certification": false,
+    "merged": false
+  }
+}

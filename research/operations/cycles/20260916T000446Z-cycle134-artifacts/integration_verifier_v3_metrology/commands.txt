@@ -1,0 +1,14 @@
+Environment A: PYTHONHASHSEED=17 TZ=UTC LANG=C.UTF-8; supported venv A.
+Environment B: PYTHONHASHSEED=941 TZ=Pacific/Honolulu LANG=C; supported venv B.
+
+Each environment executed:
+- python test_verify_source_map_v3.py -v
+- python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+- python root_contract_v4/test_root_contract_v4.py -v
+- python -m unittest -v tests.test_council_startup
+- python -m unittest discover -s tests -p 'test_*.py' -v
+- python -m compileall -q src tests examples verifier-v3-directory
+- python verify_source_map_v3.py
+- REVIEW_ROOT=<exact checkout> python fresh_metrology.py
+
+GitHub connector reads authenticated PR #63 metadata, Git commits 67ceb3a4/f5b9b0b9, recursive tree 61e6b485, and exact candidate files. No Safety output was read.
