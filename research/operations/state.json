@@ -2,13 +2,13 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 319,
-    "failed": 104,
-    "queued": 13,
-    "running": 1
+    "failed": 105,
+    "queued": 15,
+    "running": 0
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T160016Z",
-  "manifest_revision": 405,
+  "manifest_revision": 406,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -28175,7 +28175,7 @@
         "phase1-brahma-contract-v15-safety-cycle148-1",
         "phase1-brahma-contract-v15-metrology-cycle148-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T16:00:16Z",
       "started_at": "2026-09-16T16:00:16Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -28209,9 +28209,128 @@
         "metrology_evidence_head": "397f833d876f938ca4ddb1bff683feddae8d48f4",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "candidate_branch": "feature/phase1-brahma-water-contract-v16-cycle149"
-      }
+        "candidate_branch": "feature/phase1-brahma-water-contract-v16-cycle149",
+        "attempt_status": "FAILED_POST_PUBLICATION_RUNTIME_LIMIT",
+        "retry_exhausted": true,
+        "candidate_pr": 78,
+        "candidate_head": "130ab6043774af2dc78c7a7412e5d7c363a358ee",
+        "candidate_tree": "26fefc1e0ec6f38e38b48979a6e2bcbd88cbd63c",
+        "candidate_payload_commit": "b55984c5d7369940521f7616ba573702c3e6c2da",
+        "candidate_payload_tree": "8338417b41ef65415e3a27dfb657eea53b985e20",
+        "candidate_manifest_blob": "1c2c972f089e62af2ddb707edb65bb0ecf99d74d",
+        "candidate_result_blob": "57aeeafaebac16024d63639e94f09130c6ba9b1c",
+        "candidate_status": "PUBLISHED_UNREVIEWED",
+        "review_gate": "BLOCKED_QUEUED"
+      },
+      "finished_at": "2026-09-16T18:04:54Z",
+      "output": "FAILED_POST_PUBLICATION_RUNTIME_LIMIT. The actual computational-scientist run published bounded draft PR78 head130ab6043774af2dc78c7a7412e5d7c363a358ee tree26fefc1e0ec6f38e38b48979a6e2bcbd88cbd63c with immutable implementation evidence and tests, but the collaboration runtime returned an account usage-limit error before lifecycle completion. Candidate is preserved, not accepted; no review, authority, promotion or merge. Exact-head Safety and Metrology remain queued.",
+      "output_sha256": "e8238424912426a2a4dcc6b4bf12a75a15485dd9b7b1592f05ad4be2013bcf04",
+      "error": "Collaboration runtime usage limit reached after PR78/evidence publication; no transient retry attempted because the reported reset is 2026-09-19."
+    },
+    {
+      "task_id": "phase1-brahma-contract-v16-safety-cycle149-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "status": "queued",
+      "queued_at": "2026-09-16T18:04:54Z",
+      "started_at": null,
+      "finished_at": null,
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "dependencies": [
+        "phase1-brahma-water-contract-16-recovery-cycle149-1"
+      ],
+      "question": "Independently challenge frozen PR78 exact head for unsafe accepts, premature callbacks, container/type bypasses, root-preimage iterable abuse, Unicode-confusable device aliases, repository authority drift and retained-regression integrity.",
+      "ownership": "Read-only exact-head Safety review of PR78. May publish immutable Cycle149 brahma_contract_v16_safety evidence at one distinct path only. No source/PR/main/operations-state/authority/permission/credential/billing/deployment/message/paid-API/physical changes.",
+      "desired_outcomes": [
+        "Independent exact-head Safety PASS/REJECT/BLOCKED disposition",
+        "Fresh deterministic holdout and callback-zero typed rejection evidence"
+      ],
+      "acceptance_criteria": [
+        "Authenticate PR78 open,draft,unmerged exact head/tree/payload/manifest from repository evidence before testing.",
+        "Replay Cycle148 fresh20 and retained matrices twice; require zero unsafe accepts,false rejects,untyped errors,premature callbacks or drift.",
+        "Create a fresh holdout challenging exact built-in containers,arbitrary iterables,closed Unicode device-confusable policy,closed schema,framing,path and repository authority.",
+        "Run focused,affected,startup,full,compileall and safe-water identity twice; inspect logs and publish immutable manifest-last evidence.",
+        "Return PASS,REJECT or BLOCKED; preserve Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority/no merge."
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T160016Z",
+        "source_operations_head": "376e84599bcd4a1b884202d33ad30106da0864d9",
+        "source_state_blob": "adee74649a7d55e596f93d99e7c3e96dbd81d51f",
+        "source_state_revision": 405,
+        "target_pr": 78,
+        "target_head": "130ab6043774af2dc78c7a7412e5d7c363a358ee",
+        "target_tree": "26fefc1e0ec6f38e38b48979a6e2bcbd88cbd63c",
+        "target_payload_commit": "b55984c5d7369940521f7616ba573702c3e6c2da",
+        "target_payload_tree": "8338417b41ef65415e3a27dfb657eea53b985e20",
+        "target_manifest_blob": "1c2c972f089e62af2ddb707edb65bb0ecf99d74d",
+        "target_payload_root": "3c1b591c834e4b63e4c2f30faa8470ae5f0e3f4ac12a8f0889d7ea7a9fc9398c",
+        "target_changed_path_root": "b6fff3fa8e8093d9029d9bcd58a1bb95b3fecca7716effecb972e82ab6c5e506",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "candidate_status": "open_draft_unmerged_unreviewed",
+        "review_scope": "independent bounded safety challenge",
+        "blocked_by": "runtime usage limit; unexecuted"
+      },
+      "output": null,
+      "output_sha256": null,
+      "error": null
+    },
+    {
+      "task_id": "phase1-brahma-contract-v16-metrology-cycle149-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "status": "queued",
+      "queued_at": "2026-09-16T18:04:54Z",
+      "started_at": null,
+      "finished_at": null,
+      "backend": null,
+      "run_id": null,
+      "execution_reference": null,
+      "dependencies": [
+        "phase1-brahma-water-contract-16-recovery-cycle149-1"
+      ],
+      "question": "Independently reproduce frozen PR78 publication, manifest identities, roots, retained replays and safe-water receipt from repository evidence alone.",
+      "ownership": "Read-only exact-head reproducibility review of PR78. May publish immutable Cycle149 brahma_contract_v16_metrology evidence at one distinct path only. No source/PR/main/operations-state/authority/permission/credential/billing/deployment/message/paid-API/physical changes.",
+      "desired_outcomes": [
+        "Independent exact publication/root reproduction",
+        "Double-replayed validation and deterministic water receipt"
+      ],
+      "acceptance_criteria": [
+        "Authenticate PR78 open,draft,unmerged exact head/tree/payload/manifest from repository evidence before testing.",
+        "Strictly parse canonical JSON and recompute every payload and changed-path path/mode/blob/bytes/SHA identity using raw-NUL Git framing and real-LF roots.",
+        "Challenge duplicate/omission/order/type/path/container/root-preimage and repository readback drift with a fresh independent perturbation set.",
+        "Replay retained matrices and focused,affected,startup,full,compileall and safe-water twice; publish immutable manifest-last evidence.",
+        "Return PASS,REJECT or BLOCKED; preserve Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority/no merge."
+      ],
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T160016Z",
+        "source_operations_head": "376e84599bcd4a1b884202d33ad30106da0864d9",
+        "source_state_blob": "adee74649a7d55e596f93d99e7c3e96dbd81d51f",
+        "source_state_revision": 405,
+        "target_pr": 78,
+        "target_head": "130ab6043774af2dc78c7a7412e5d7c363a358ee",
+        "target_tree": "26fefc1e0ec6f38e38b48979a6e2bcbd88cbd63c",
+        "target_payload_commit": "b55984c5d7369940521f7616ba573702c3e6c2da",
+        "target_payload_tree": "8338417b41ef65415e3a27dfb657eea53b985e20",
+        "target_manifest_blob": "1c2c972f089e62af2ddb707edb65bb0ecf99d74d",
+        "target_payload_root": "3c1b591c834e4b63e4c2f30faa8470ae5f0e3f4ac12a8f0889d7ea7a9fc9398c",
+        "target_changed_path_root": "b6fff3fa8e8093d9029d9bcd58a1bb95b3fecca7716effecb972e82ab6c5e506",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "candidate_status": "open_draft_unmerged_unreviewed",
+        "review_scope": "independent reproducibility and repository publication replay",
+        "blocked_by": "runtime usage limit; unexecuted"
+      },
+      "output": null,
+      "output_sha256": null,
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T16:00:16Z"
+  "updated_at": "2026-09-16T18:04:54Z"
 }
