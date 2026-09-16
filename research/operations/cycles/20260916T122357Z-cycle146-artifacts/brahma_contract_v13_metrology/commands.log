@@ -1,0 +1,11 @@
+python3 cycle146_pr75_metrology_scripts/verify_publication.py cycle146_pr75_metrology_exact3
+python3 cycle146_pr75_metrology_scripts/fresh27.py  # twice
+python3 cycle146_pr75_metrology_scripts/fresh29.py  # twice
+python3 cycle144_helpers/replay_matrices.py cycle146_pr75_metrology_exact3 <fresh-output>  # twice
+python3 cycle144_helpers/replay_historical54.py cycle146_pr75_metrology_exact3 <fresh-output>  # twice
+python3 -m unittest -q tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_brahma_contract_v10  # twice
+python3 -m unittest -q tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract  # twice
+python3 -m unittest -q tests.test_council_startup  # twice
+python3 -m unittest discover -s tests -q  # twice
+python3 -m compileall -q src tests  # twice
+python3 -m src.simulation.water_reference  # twice; stdout byte count and SHA-256 independently checked
