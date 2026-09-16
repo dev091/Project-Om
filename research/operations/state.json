@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 311,
+    "completed": 313,
     "failed": 104,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T122357Z",
-  "manifest_revision": 390,
+  "manifest_revision": 391,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -27619,7 +27619,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-13-recovery-cycle146-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T12:40:00Z",
       "started_at": "2026-09-16T12:40:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27648,21 +27648,37 @@
         "target_tree": "c4b0352fc37d429df2b009a12a212d94842b1b75",
         "target_payload_commit": "c0c1fef15910ec95a6565a8ecfe47345e2963ecf",
         "target_manifest_blob": "2f1a6ac97464af09804acb403472da727d9a1d6e",
-        "evidence_root": "7622b2fb455b060b53a20f215fd3c779bb2de32c7cac8edc80dbef3e108545ca",
+        "evidence_root": "3b02aaebc4362f8e8f4456ad701a1e34b486e1ee4f5a862afb828584f8e31fdc",
         "changed_path_root": "be763435a1ac6acb3700d625ddd11395504186818b86c8edfa97add085f8e022",
         "basis_pr": 74,
         "basis_head": "57b4dd43bd43a09cf2a8d469b7427aabbb264210",
         "cycle145_safety_head": "e5727d084bf8856f4a34655b2790ac216b1e3e98",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent bounded safety QA"
-      }
+        "review_scope": "independent bounded safety QA",
+        "verdict": "REJECT",
+        "fresh_cases": 23,
+        "unexpected_accepts_per_run": 15,
+        "prevalidation_callbacks_per_run": 7,
+        "false_rejects": 0,
+        "untyped_errors": 0,
+        "evidence_head": "19ab47a5dde9e89916b6a9f4e7c373ea37e4575e",
+        "evidence_tree": "2ad918c9ce5cff0c902efaac97c37d1bf92d8be4",
+        "evidence_manifest_blob": "263778156666c94437832ccd3e682280b9d30293",
+        "evidence_payloads": 19,
+        "transient_retry": "one interrupted combined batch preserved; one diagnosed recovery completed full-a/full-b",
+        "runtime_window": "2026-09-16T12:40:00Z--2026-09-16T13:18:51Z"
+      },
+      "finished_at": "2026-09-16T13:18:51Z",
+      "output": "REJECT. Frozen PR75 head0ecaaa3ea7645ffc215b1159da90a59cf8279d3b authenticated; retained fresh27/29 and266/266 full tests passed twice. Fresh23-case matrix twice found15 unexpected accepts and7 prevalidation callbacks per run,0 false rejects/untyped errors: superscript COM/LPT device aliases,Unicode noncharacters,bytes/str subclasses invoking special methods,and direct surrogates reaching blob hashing. One interrupted combined batch was preserved; single diagnosed recovery completed full-a/full-b PASS. Evidence head19ab47a5dde9e89916b6a9f4e7c373ea37e4575e manifest263778156666c94437832ccd3e682280b9d30293 root3b02aaebc4362f8e8f4456ad701a1e34b486e1ee4f5a862afb828584f8e31fdc. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge.",
+      "output_sha256": "998aa46a75aa341afa212e75e92787415e9734ece3f5951d4965a982ae4fb909",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-brahma-water-contract-13-recovery-cycle146-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T12:40:00Z",
       "started_at": "2026-09-16T12:40:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27692,16 +27708,30 @@
         "target_tree": "c4b0352fc37d429df2b009a12a212d94842b1b75",
         "target_payload_commit": "c0c1fef15910ec95a6565a8ecfe47345e2963ecf",
         "target_manifest_blob": "2f1a6ac97464af09804acb403472da727d9a1d6e",
-        "evidence_root": "7622b2fb455b060b53a20f215fd3c779bb2de32c7cac8edc80dbef3e108545ca",
+        "evidence_root": "87aca652163bf6724412d3839933e73899d4a5520a8878ccd31920295b61f903",
         "changed_path_root": "be763435a1ac6acb3700d625ddd11395504186818b86c8edfa97add085f8e022",
         "basis_pr": 74,
         "basis_head": "57b4dd43bd43a09cf2a8d469b7427aabbb264210",
         "cycle145_safety_head": "e5727d084bf8856f4a34655b2790ac216b1e3e98",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent reproducibility and repository publication replay"
-      }
+        "review_scope": "independent reproducibility and repository publication replay",
+        "verdict": "PASS",
+        "payload_identity": "13/13",
+        "changed_path_identity": "15/15",
+        "mismatch_drift": 0,
+        "evidence_head": "6e1c7cc4236d53017469da3d85d3ee845f22b7e2",
+        "evidence_tree": "c01d8f6c31f861923d8b9d55e6d54bbdf798b4be",
+        "evidence_payload_commit": "b50e59d371de836abdeb88c5a215d1365a5f72ee",
+        "evidence_payload_tree": "ef81999d215884990c42153cb281f78e6a2fcaa1",
+        "evidence_manifest_blob": "946f7c339400e964b4efeeb397259fdfa859c828",
+        "runtime_window": "2026-09-16T12:40:00Z--2026-09-16T13:24:48Z"
+      },
+      "finished_at": "2026-09-16T13:24:48Z",
+      "output": "PASS exact frozen PR75 head0ecaaa3ea7645ffc215b1159da90a59cf8279d3b only. Canonical manifest13/13 payload,15/15 changed paths,raw-NUL Git identities,real-LF roots and server tree reproduced with mismatch/drift0. Fresh27/27,fresh29/29,historical54/54,implementation15/15,independent52/52 twice with callbacks,unexpected,untyped,false-reject counters0. Focused25/25,affected82/82,startup3/3,full266/266,compileall0 twice; safe-water7424 bytes identical. Evidence head6e1c7cc4236d53017469da3d85d3ee845f22b7e2 manifest946f7c339400e964b4efeeb397259fdfa859c828 root87aca652163bf6724412d3839933e73899d4a5520a8878ccd31920295b61f903. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge.",
+      "output_sha256": "c2959c5d4b3b287fc4c85f352927fd93a2cb31a742dd5a6c00d7471488b18726",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T12:40:00Z"
+  "updated_at": "2026-09-16T13:24:48Z"
 }
