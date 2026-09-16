@@ -27,6 +27,15 @@ _WINDOWS_RESERVED = frozenset(
     | {f"LPT{number}" for number in range(1, 10)}
 )
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
+_PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
+_DEFAULT_IGNORABLE_RANGES = (
+    (0x00AD, 0x00AD), (0x034F, 0x034F), (0x061C, 0x061C),
+    (0x115F, 0x1160), (0x17B4, 0x17B5), (0x180B, 0x180F),
+    (0x200B, 0x200F), (0x202A, 0x202E), (0x2060, 0x206F),
+    (0x3164, 0x3164), (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF),
+    (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
+    (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF),
+)
 
 
 def git_blob_sha1(data: bytes) -> str:
@@ -47,6 +56,12 @@ def _object_no_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
+def _reject_nonfinite_json(token: str) -> object:
+    """Reject Python's non-standard NaN and infinity JSON extensions."""
+
+    raise ValueError(f"non-finite JSON constant is forbidden: {token}")
+
+
 def parse_canonical_json(raw: bytes) -> dict[str, object]:
     """Parse one canonical UTF-8 JSON object terminated by exactly one LF."""
 
@@ -56,13 +71,25 @@ def parse_canonical_json(raw: bytes) -> dict[str, object]:
         raise ValueError("manifest must end with exactly one LF")
     try:
         text = raw.decode("utf-8", errors="strict")
-        value = json.loads(text, object_pairs_hook=_object_no_duplicates)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        value = json.loads(
+            text,
+            object_pairs_hook=_object_no_duplicates,
+            parse_constant=_reject_nonfinite_json,
+        )
+    except (UnicodeDecodeError, UnicodeEncodeError, json.JSONDecodeError) as exc:
         raise ValueError("manifest must be valid UTF-8 JSON") from exc
     if not isinstance(value, dict):
         raise ValueError("manifest root must be an object")
-    canonical = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False)
-                 + "\n").encode("utf-8")
+    try:
+        canonical = (json.dumps(
+            value,
+            indent=2,
+            sort_keys=True,
+            ensure_ascii=False,
+            allow_nan=False,
+        ) + "\n").encode("utf-8", errors="strict")
+    except (UnicodeEncodeError, ValueError) as exc:
+        raise ValueError("manifest contains a non-canonical JSON value") from exc
     if raw != canonical:
         raise ValueError("manifest bytes are not canonical JSON with real LF framing")
     return value
@@ -83,6 +110,11 @@ def _exact_nonnegative_int(value: object, name: str) -> int:
     return value
 
 
+def _is_default_ignorable(character: str) -> bool:
+    codepoint = ord(character)
+    return any(start <= codepoint <= end for start, end in _DEFAULT_IGNORABLE_RANGES)
+
+
 def _validate_path(path: object, name: str) -> str:
     """Validate original repository-relative path text without normalizing it."""
 
@@ -92,6 +124,10 @@ def _validate_path(path: object, name: str) -> str:
         raise ValueError(f"{name} must use NFC Unicode normalization")
     if path.startswith("/") or _CONTROL_RE.search(path):
         raise ValueError(f"{name} is not a portable repository-relative path")
+    if any(character in _PORTABLE_FORBIDDEN for character in path):
+        raise ValueError(f"{name} contains a portable-host forbidden character")
+    if any(_is_default_ignorable(character) for character in path):
+        raise ValueError(f"{name} contains a default-ignorable Unicode character")
     components = path.split("/")
     if any(component in {"", ".", ".."} for component in components):
         raise ValueError(f"{name} contains an empty, dot or parent component")
