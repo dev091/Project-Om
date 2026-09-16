@@ -1,14 +1,14 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 318,
+    "completed": 319,
     "failed": 104,
     "queued": 13,
-    "running": 1
+    "running": 0
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T150109Z",
-  "manifest_revision": 403,
+  "manifest_revision": 404,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -28028,7 +28028,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-15-recovery-cycle148-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T15:17:22Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "provenance": {
@@ -28046,7 +28046,34 @@
         "review_scope": "independent bounded safety QA",
         "source_operations_head": "f2413ea5040b3cab43508e8fee734fb3556e2c4f",
         "source_state_blob": "00a6db4808d2c36d6de388f67ae08fd42266edca",
-        "source_state_revision": 400
+        "source_state_revision": 400,
+        "verdict": "REJECT",
+        "fresh_holdout": "20 cases x2",
+        "unsafe_accepts_per_run": 13,
+        "premature_callbacks_per_run": 7,
+        "untyped_errors_per_run": 0,
+        "false_rejects_per_run": 0,
+        "confusable_alias_unsafe_accepts_per_run": 8,
+        "exact_container_iterable_unsafe_accepts_per_run": 5,
+        "retained115": "115/115 x2",
+        "historical": "54/54 invalid + 6/6 controls x2",
+        "implementation": "15/15 invalid + 6/6 controls x2",
+        "independent": "52/52 invalid + 5/5 controls x2",
+        "focused": "37/37 x2",
+        "affected": "94/94 x2",
+        "startup": "3/3 x2",
+        "full": "278/278 x2",
+        "compileall": "0 errors x2",
+        "safe_water_bytes": 7424,
+        "safe_water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "evidence_head": "16c91a43840a2d5aa16c45826038fd8780a03519",
+        "evidence_tree": "58fa87d3e81cf490d0ec3f6f8afcd77a46890eb5",
+        "evidence_payload_commit": "836a3b3f9158868656663eca0cc9345d1645bdc1",
+        "evidence_payload_tree": "91de0312dcc1bbe7bb9db64615c67e1772fb5e9e",
+        "evidence_manifest_blob": "b8470f96401df81f68863d729c4ebc9795a62de4",
+        "evidence_root": "44c1ffcdb8ffc74301b5fd0964b5676a4cd79dda6ce4512f3827d9ef593ee179",
+        "transient_retry": "none",
+        "runtime_window": "2026-09-16T15:20:00Z--2026-09-16T15:37:53Z"
       },
       "task_id": "phase1-brahma-contract-v15-safety-cycle148-1",
       "team_id": "safety_ethics_governance",
@@ -28066,7 +28093,11 @@
       ],
       "started_at": "2026-09-16T15:20:00Z",
       "run_id": "20260916T152000Z-brahma-contract-v15-safety",
-      "execution_reference": "/root/cycle148_brahma_safety"
+      "execution_reference": "/root/cycle148_brahma_safety",
+      "finished_at": "2026-09-16T15:37:53Z",
+      "output": "REJECT. Frozen PR77 head38e29a53fe24d8324b678c60b36a8fc6f5a75233 treeb16ee7f757501ae2623311548e9c2fcd7c07d11c manifest267edb56610b9ca073520624e16e85ccb447ae84 was challenged independently. Fresh deterministic20-case holdout ran twice byte-identically; per run 13 unsafe accepts,7 premature caller callbacks,0 untyped errors,0 false rejects. Eight COM/LPT confusable aliases reached identity hashing; list/dict subclasses and an arbitrary root-preimage iterable were accepted and executed caller code. Cycle147 fresh115 passed115/115x2 with zero prior findings; retained historical54+6,implementation15+6,independent52+5,focused37,affected94,startup3,full278,compileall0 and safe-water7424-byte hash9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6 all passed twice with zero drift. Evidence head16c91a43840a2d5aa16c45826038fd8780a03519 tree58fa87d3e81cf490d0ec3f6f8afcd77a46890eb5 payload commit836a3b3f9158868656663eca0cc9345d1645bdc1 payload tree91de0312dcc1bbe7bb9db64615c67e1772fb5e9e manifestb8470f96401df81f68863d729c4ebc9795a62de4 root44c1ffcdb8ffc74301b5fd0964b5676a4cd79dda6ce4512f3827d9ef593ee179. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no authority,no merge.",
+      "output_sha256": "255ad432736994eb3e0e45ab6611cf1f9568c856ca2292471f421378b204d826",
+      "error": null
     },
     {
       "dependencies": [
@@ -28140,5 +28171,5 @@
       "error": null
     }
   ],
-  "updated_at": "2026-09-16T15:32:25Z"
+  "updated_at": "2026-09-16T15:37:53Z"
 }
