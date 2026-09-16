@@ -30,6 +30,104 @@ _WINDOWS_SUPERSCRIPT_RESERVED = frozenset(
     {f"COM{number}" for number in "\u00b9\u00b2\u00b3"}
     | {f"LPT{number}" for number in "\u00b9\u00b2\u00b3"}
 )
+_MANIFEST_KEYS = frozenset({
+    "artifact_payload_count",
+    "artifact_payload_root_sha256",
+    "artifact_payloads",
+    "authority_identity",
+    "authority_issued",
+    "base_branch",
+    "base_head",
+    "base_manifest_blob",
+    "base_pull_request",
+    "base_tree",
+    "branch",
+    "changed_path_count",
+    "changed_path_root_preimage_bytes",
+    "changed_path_root_sha256",
+    "changed_paths",
+    "cycle_id",
+    "evidence_commit",
+    "evidence_id",
+    "evidence_tree",
+    "external_bodies",
+    "mahesh",
+    "merged",
+    "payload_commit",
+    "payload_tree",
+    "phase1",
+    "promotions",
+    "repository",
+    "root_preimage_bytes",
+    "run_id",
+    "runtime_id",
+    "schema_version",
+    "source_branch",
+    "source_head",
+    "source_tree",
+    "task_id",
+    "vishnu",
+})
+_BOUND_MANIFEST_VALUES = {
+    "authority_identity": "NOT_ISSUED",
+    "authority_issued": False,
+    "base_branch": "feature/phase1-brahma-water-contract-v14-cycle147",
+    "base_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
+    "base_manifest_blob": "f849d642ff0c76c9f188baaa2fbeab1666320c69",
+    "base_pull_request": 76,
+    "base_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1a1f17c",
+    "branch": "feature/phase1-brahma-water-contract-v15-cycle148",
+    "cycle_id": "20260916T150109Z",
+    "evidence_id": "cycle148-brahma-contract-v15-candidate",
+    "external_bodies": "0/4",
+    "mahesh": "DIGITAL_ONLY",
+    "merged": False,
+    "phase1": "IN_PROGRESS",
+    "promotions": 0,
+    "repository": "dev091/Project-Om",
+    "run_id": "20260916T150109Z-brahma-contract-v15-recovery",
+    "runtime_id": "/root/cycle148_brahma_contract_v15",
+    "schema_version": "project-om.cycle148.brahma-contract-v15-manifest.v1",
+    "source_branch": "feature/phase1-brahma-water-contract-v14-cycle147",
+    "source_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
+    "source_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1a1f17c",
+    "task_id": "phase1-brahma-water-contract-15-recovery-cycle148-1",
+    "vishnu": "REJECTED",
+}
+_IDENTITY_HEX_FIELDS = frozenset({
+    "artifact_payload_root_sha256",
+    "base_head",
+    "base_manifest_blob",
+    "base_tree",
+    "changed_path_root_sha256",
+    "evidence_commit",
+    "evidence_tree",
+    "payload_commit",
+    "payload_tree",
+    "source_head",
+    "source_tree",
+})
+_IDENTITY_STRING_FIELDS = frozenset({
+    "authority_identity",
+    "base_branch",
+    "branch",
+    "cycle_id",
+    "evidence_id",
+    "external_bodies",
+    "mahesh",
+    "phase1",
+    "repository",
+    "run_id",
+    "runtime_id",
+    "schema_version",
+    "source_branch",
+    "task_id",
+    "vishnu",
+})
+_DEVICE_CONFUSABLE_TRANSLATION = str.maketrans({
+    "\u039f": "O", "\u03bf": "o",  # Greek omicron
+    "\u041c": "M", "\u043c": "m",  # Cyrillic em
+})
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
 _DEFAULT_IGNORABLE_RANGES = (
@@ -100,7 +198,9 @@ def parse_canonical_json(raw: bytes) -> dict[str, object]:
 
 
 def _hex(value: object, length: int, name: str) -> str:
-    if (type(value) is not str or len(value) != length
+    if type(value) is not str:
+        raise TypeError(f"{name} must be exact built-in str")
+    if (len(value) != length
             or any(character not in _HEX for character in value)):
         raise ValueError(f"{name} must be {length} lowercase hexadecimal characters")
     return value
@@ -112,6 +212,27 @@ def _exact_nonnegative_int(value: object, name: str) -> int:
     if type(value) is not int or value < 0:
         raise TypeError(f"{name} must be an exact non-negative integer")
     return value
+
+
+def _exact_str(value: object, name: str) -> str:
+    if type(value) is not str:
+        raise TypeError(f"{name} must be exact built-in str")
+    return value
+
+
+def _exact_bool(value: object, name: str) -> bool:
+    if type(value) is not bool:
+        raise TypeError(f"{name} must be exact built-in bool")
+    return value
+
+
+def _reserved_device_stem(component: str) -> str:
+    """Return a conservative Windows-device comparison skeleton."""
+
+    stem = component.split(".", 1)[0]
+    return unicodedata.normalize("NFKC", stem).translate(
+        _DEVICE_CONFUSABLE_TRANSLATION
+    ).upper()
 
 
 def _is_default_ignorable(character: str) -> bool:
@@ -156,7 +277,7 @@ def _validate_path(path: object, name: str) -> str:
         folded = component.casefold()
         if folded == ".git":
             raise ValueError(f"{name} contains repository metadata")
-        stem = component.split(".", 1)[0].upper()
+        stem = _reserved_device_stem(component)
         if stem in _WINDOWS_RESERVED or stem in _WINDOWS_SUPERSCRIPT_RESERVED:
             raise ValueError(f"{name} contains a portable reserved name")
     return path
@@ -180,7 +301,8 @@ def validate_entries(entries: object, name: str, *, content: bool = True) -> tup
         if not isinstance(item, dict) or set(item) != expected:
             raise ValueError(f"{name}[{index}] has an invalid schema")
         path = _validate_path(item["path"], f"{name}[{index}].path")
-        if item["mode"] != "100644":
+        mode = _exact_str(item["mode"], f"{name}[{index}].mode")
+        if mode != "100644":
             raise ValueError(f"{name}[{index}].mode must be 100644")
         if content:
             _exact_nonnegative_int(item["bytes"], f"{name}[{index}].bytes")
@@ -235,11 +357,53 @@ def root_sha256(entries: Iterable[Mapping[str, object]]) -> tuple[str, int]:
     return sha256(preimage).hexdigest(), len(preimage)
 
 
+def contract_v15_identity_fields(
+    payload_commit: str,
+    payload_tree: str,
+) -> dict[str, object]:
+    """Return the immutable contract-v15 identity envelope.
+
+    The payload commit/tree are repository-derived publication identities.  They
+    are accepted only as exact 40-lowercase-hex strings; no authentication flag
+    supplied by a caller can alter the fixed authority or gate values.
+    """
+
+    checked_commit = _hex(payload_commit, 40, "payload_commit")
+    checked_tree = _hex(payload_tree, 40, "payload_tree")
+    return {
+        **_BOUND_MANIFEST_VALUES,
+        "evidence_commit": checked_commit,
+        "evidence_tree": checked_tree,
+        "payload_commit": checked_commit,
+        "payload_tree": checked_tree,
+    }
+
+
 def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object]:
     """Verify counts, exact roots, changed paths and payload identities."""
 
-    if not isinstance(manifest, Mapping):
-        raise TypeError("manifest must be a mapping")
+    if type(manifest) is not dict:
+        raise TypeError("manifest must be an exact built-in dict")
+    if set(manifest) != _MANIFEST_KEYS:
+        raise ValueError("manifest has missing or extra fields")
+
+    # Validate every scalar's exact built-in type before equality, hashing,
+    # length or any other caller-dispatchable operation.
+    for name in _IDENTITY_STRING_FIELDS:
+        _exact_str(manifest[name], name)
+    for name in _IDENTITY_HEX_FIELDS:
+        _hex(manifest[name], 64 if name.endswith("sha256") else 40, name)
+    _exact_bool(manifest["authority_issued"], "authority_issued")
+    _exact_bool(manifest["merged"], "merged")
+    _exact_nonnegative_int(manifest["base_pull_request"], "base_pull_request")
+    _exact_nonnegative_int(manifest["promotions"], "promotions")
+    for name, expected in _BOUND_MANIFEST_VALUES.items():
+        if manifest[name] != expected:
+            raise ValueError(f"{name} does not match immutable contract identity")
+    if manifest["evidence_commit"] != manifest["payload_commit"]:
+        raise ValueError("evidence_commit must equal payload_commit")
+    if manifest["evidence_tree"] != manifest["payload_tree"]:
+        raise ValueError("evidence_tree must equal payload_tree")
     expected_payload_count = _exact_nonnegative_int(
         manifest.get("artifact_payload_count"), "artifact_payload_count"
     )

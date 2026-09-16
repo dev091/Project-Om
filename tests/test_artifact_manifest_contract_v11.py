@@ -7,6 +7,7 @@ import json
 import unittest
 
 from src.council.artifact_manifest import (
+    contract_v15_identity_fields,
     git_blob_sha1,
     identity_entry,
     parse_canonical_json,
@@ -29,6 +30,7 @@ class ArtifactManifestContractV11Tests(unittest.TestCase):
         ]
         changed_root, changed_size = root_sha256(changed)
         return {
+            **contract_v15_identity_fields("2" * 40, "3" * 40),
             "artifact_payload_count": 1,
             "artifact_payload_root_sha256": root_sha256(entries[:1])[0],
             "artifact_payloads": entries[:1],
@@ -37,7 +39,6 @@ class ArtifactManifestContractV11Tests(unittest.TestCase):
             "changed_path_root_sha256": changed_root,
             "changed_paths": changed,
             "root_preimage_bytes": len(root_preimage(entries[:1])),
-            "schema_version": "project-om.cycle144.artifact-manifest.v1",
         }
 
     def test_git_blob_identity_uses_raw_nul_header(self) -> None:
