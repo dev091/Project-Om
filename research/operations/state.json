@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 281,
+    "completed": 283,
     "failed": 98,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T010605Z",
-  "manifest_revision": 352,
+  "manifest_revision": 353,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25247,7 +25247,7 @@
       "dependencies": [
         "phase1-integration-evidence-publication-v4-cycle135-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T01:13:39Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T01:13:39Z",
@@ -25280,14 +25280,36 @@
         "target_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
         "target_manifest_blob": "059f481177ac082c831e21582463736944364ce3",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "REJECT_FAIL_OPEN_MANIFEST_VERIFIER",
+        "target_state": "open_draft_unmerged",
+        "positive_manifest": "12/12 blobs and sizes",
+        "positive_root": {
+          "bytes": 3178,
+          "sha256": "ffd493997d89f8af983824a389ff54e641e31867b495ef610c7d6c145cd5f52c"
+        },
+        "supplied_tests": "16/16",
+        "fresh_probes": "23 x2",
+        "unsafe_accepts_per_run": 21,
+        "untyped_errors_per_run": 2,
+        "repository_operations": 0,
+        "full_repository_reexecuted": false,
+        "evidence_head": "08e50433ab5f01f95de7575e6eb8dfa47545f4a1",
+        "evidence_tree": "56a16fb0028a797bba8e5fbd1b848f0e3134d518",
+        "evidence_manifest_blob": "fc2b8ad2000392f867cc122a9e3f6ba0b96dc342",
+        "result_blob": "c3f0fd2cc80352fae876df1f74b37f6382349f32",
+        "result_json_blob": "15fc84eb001e74cbc04610a0d01e0b0dd4b031c8"
+      },
+      "finished_at": "2026-09-16T01:27:46Z",
+      "output": "REJECT_FAIL_OPEN_MANIFEST_VERIFIER. Exact PR64 publication positive:12/12 blobs and sizes,3178-byte LF root ffd49399,supplied16/16. Fresh23 probes x2 produced per run21 unsafe accepts and2 untyped errors; caller-fabricated tree and noncanonical/partial/path/lineage forms pass. Full repository not fresh. Evidence head08e50433,manifestfc2b8ad2,resultc3f0fd2c. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "6da39c7f43c653e5af3dfb6d3a058a954b00edac258a89a26f501f548a6e4ff4",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-integration-evidence-publication-v4-cycle135-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T01:13:39Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T01:13:39Z",
@@ -25320,9 +25342,42 @@
         "target_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
         "target_manifest_blob": "059f481177ac082c831e21582463736944364ce3",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "REJECT_VERIFIER_CONTRACT_EXACT_PUBLICATION_BYTES_PASS",
+        "target_state": "open_draft_unmerged",
+        "manifest_valid_json": true,
+        "manifest_bytes": 5068,
+        "blob_matches": "12/12",
+        "byte_matches": "12/12",
+        "sha256_matches": "12/12",
+        "preimage_bytes": 3178,
+        "root_sha256": "ffd493997d89f8af983824a389ff54e641e31867b495ef610c7d6c145cd5f52c",
+        "publication_tests": "16/16",
+        "independent_probes": "26/26",
+        "functional_replay": "988/988 fresh",
+        "compileall": "exit0 x2",
+        "direct_git": "PASS x2,233 entries,3 sources",
+        "unsafe_accepts_per_environment": 4,
+        "unsafe_cases": [
+          "extra terminal LF",
+          "duplicate path with recomputed root",
+          "omitted payload with recomputed count/root",
+          "reversed noncanonical payload list"
+        ],
+        "untyped_errors": 0,
+        "drift": 0,
+        "evidence_head": "9da517e2eacc1eb4e9aa553ee7c838cdb2d7be28",
+        "evidence_tree": "397fce2b19cf440541d92a899c1a92e2a63cb046",
+        "evidence_payload_commit": "666aa28723758708f03a7fb3d7ce8ed566636bda",
+        "evidence_payload_tree": "3e97f248b2db4bb43ac65cfabf7af4f67a193ffe",
+        "evidence_manifest_blob": "967a07f54cb61f7955cf610a8a78167395ae3e7d",
+        "result_blob": "2ad5d5e3d642d7a030424eb5a3eaaf2985351ea4"
+      },
+      "finished_at": "2026-09-16T01:27:46Z",
+      "output": "REJECT_VERIFIER_CONTRACT_EXACT_PUBLICATION_BYTES_PASS. Exact manifest valid5068-byte JSON;12/12 blobs,bytes,SHA exact;3178-byte LF root ffd49399. Fresh publication16/16,probes26/26,functional988/988,compile0x2,real-Git233x2. Four unsafe accepts/env: extra LF,duplicate,omission,reversed order; drift0. Evidence head9da517e2,manifest967a07f5,result2ad5d5e3. Phase1 IN_PROGRESS,bodies0/4,promotions0.",
+      "output_sha256": "3a1191d27f05dd0c31635760ca917efabe30eb8324e793a200fb4e2f70c50bee",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T01:13:39Z"
+  "updated_at": "2026-09-16T01:27:46Z"
 }
