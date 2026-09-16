@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 291,
-    "failed": 100,
+    "completed": 293,
+    "failed": 101,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T050725Z",
-  "manifest_revision": 365,
+  "manifest_revision": 366,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26080,7 +26080,7 @@
       "dependencies": [
         "phase1-integration-operations-loader-verifier-v7-cycle138-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T05:07:25Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T05:07:25Z",
@@ -26105,7 +26105,9 @@
         "authority_bytes": 1026,
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "pr_state": "open_draft_unmerged"
+        "pr_state": "open_draft_unmerged",
+        "attempt_status": "interrupted_after_testing_before_publication",
+        "recovery_task_id": "phase1-integration-pr69-safety-recovery-cycle139-1"
       },
       "task_id": "phase1-integration-pr69-safety-cycle139-1",
       "team_id": "safety_ethics_governance",
@@ -26121,13 +26123,17 @@
         "Publish distinct immutable Safety evidence with exact PASS/REJECT/BLOCKED verdict; no code/candidate changes and no capability claim."
       ],
       "run_id": "20260916T050725Z-pr69-safety",
-      "execution_reference": "/root/cycle139_pr69_safety"
+      "execution_reference": "/root/cycle139_pr69_safety",
+      "finished_at": "2026-09-16T05:25:00Z",
+      "output": "INTERRUPTED_PLATFORM_FILTER after authenticated checkout and test execution; no final verdict/artifact published in this attempt. Single diagnosed recovery authorized.",
+      "output_sha256": "955565839931fc3f53977fe548407586b305e018ad9faf6c54126d8ab13a263d",
+      "error": "Platform content filter interrupted final report; exact recovery used narrower defensive conformance wording."
     },
     {
       "dependencies": [
         "phase1-integration-operations-loader-verifier-v7-cycle138-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T05:07:25Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T05:07:25Z",
@@ -26152,7 +26158,38 @@
         "authority_bytes": 1026,
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "pr_state": "open_draft_unmerged"
+        "pr_state": "open_draft_unmerged",
+        "verdict": "PASS_INDEPENDENT_REPRODUCTION",
+        "publication_exact": "24/24",
+        "authority_git_commands": 3,
+        "canonical_preimage_bytes": 6689,
+        "canonical_root": "16698653a2e3b4d6feedaf1e4b7b0f341322ef1d8d638745e04d65500d1651d7",
+        "suite_executions": "484 x2 = 968/968",
+        "direct_git": "15 payloads,3 operations commands,24 candidate commands x2",
+        "compileall": "zero output x2",
+        "contradictions": "7 x2",
+        "unexpected_accepts": 0,
+        "untyped_errors": 0,
+        "drift": 0,
+        "evidence_branch": "evidence/cycle139-pr69-metrology-20260916t050725z",
+        "evidence_head": "add65566d4781df5913dde12aa75c87c991cd27e",
+        "evidence_tree": "5874d8de78065ce7fe89055a149a0f4525258b96",
+        "evidence_payload_commit": "626ce929fda1b1f99deb479d43490aa32d725a8f",
+        "evidence_payload_tree": "c67258aadfd6a57679200415b029217c78f556fc",
+        "evidence_manifest_blob": "be2679725bf4514752978d93bb49005a794025aa",
+        "evidence_manifest_bytes": 10383,
+        "evidence_manifest_sha256": "4aa32657ce67f9fdeaae180020b886542ba7b8481650de890db4065fa7feb716",
+        "evidence_payloads": 28,
+        "evidence_preimage_bytes": 8165,
+        "evidence_root": "e3ca1bc3a821168e0b4b637fd2cbba76b11a129b72437941dcae0d128f965eae",
+        "result_json_blob": "176c212b5ace9921c0f4252a5b69c8b2ce3e49b7",
+        "result_md_blob": "76634c83ebedfaed006efe38f91c9136f68a583b",
+        "commands_blob": "0ee8b6f110fb9c70a8efc2cebd36933b35eae15d",
+        "execution_audit_blob": "13ab3921cc8ca2e522027ae07c693b48df5c8c3c",
+        "setup_failures": [
+          "missing runtime-level exact repository",
+          "wrong direct manifest"
+        ]
       },
       "task_id": "phase1-integration-pr69-metrology-cycle139-1",
       "team_id": "metrology_verification",
@@ -26168,8 +26205,122 @@
         "Freshly test framing/order/set/authority/topology/environment contradictions and publish distinct immutable Metrology evidence with exact discrepancies and verdict."
       ],
       "run_id": "20260916T050725Z-pr69-metrology",
-      "execution_reference": "/root/cycle139_pr69_metrology"
+      "execution_reference": "/root/cycle139_pr69_metrology",
+      "finished_at": "2026-09-16T05:30:58Z",
+      "output": "PASS_INDEPENDENT_REPRODUCTION. Frozen PR69 24/24 exact,6689-byte root16698653; authority1026 bytes via3 Git commands. Two env variants 484x2=968/968; direct15 payloads/3 ops+24 candidate commandsx2;compileall0x2;contradictions7x2;unexpected accepts/untyped/drift0. Evidence headadd65566,manifest28 payloads root e3ca1bc3. Two setup errors retained and excluded. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge.",
+      "output_sha256": "5b837712fe72afce617eeef03ad163b1e98ec210cad46b59c7e4b0f2a9753805",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-operations-loader-verifier-v7-cycle138-1",
+        "phase1-integration-pr69-safety-cycle139-1"
+      ],
+      "status": "completed",
+      "queued_at": "2026-09-16T05:25:00Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T05:25:00Z",
+      "task_id": "phase1-integration-pr69-safety-recovery-cycle139-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Defensive exact-head PR69 fail-closed recovery after a platform-filtered report.",
+      "ownership": "Read-only exact PR69 Safety recovery; immutable evidence only at Cycle139 integration_verifier_v7_safety path. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "acceptance_criteria": [
+        "Reuse authenticated exact checkout and completed defensive conformance runs.",
+        "Publish bounded non-weaponized defect statement and exact evidence manifest-last.",
+        "Keep Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge/capability claim."
+      ],
+      "run_id": "20260916T050725Z-pr69-safety-recovery",
+      "execution_reference": "/root/cycle139_pr69_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T050725Z",
+        "source_operations_head": "97c6593cc82853fa1013464bc234f248ef21efc7",
+        "source_state_blob": "2bf751921131c78db656bcfdc2bd5e85c05d519b",
+        "source_state_revision": 365,
+        "target_pr": 69,
+        "target_head": "3b29017f475cc5531263e025146d1ddb6a457c31",
+        "target_tree": "ce8c0958996a1e8263291c281a4485532bcca7d0",
+        "verdict": "REJECT_REPOSITORY_METADATA_CAN_ALTER_IDENTITY_TRAVERSAL",
+        "supplied_suite_executions": 968,
+        "direct": "x2",
+        "compileall": "x2 zero output",
+        "fresh_matrix": "72 x2",
+        "typed_rejects": 134,
+        "safe_exact_accepts": 4,
+        "unsafe_accepts": 2,
+        "pre_callback_type_errors": 2,
+        "premature_callbacks": 0,
+        "deadlocks": 0,
+        "leaked_descendants": 0,
+        "drift": 0,
+        "cleanup_passes": 2,
+        "evidence_branch": "evidence/cycle139-pr69-safety-review",
+        "evidence_head": "155e16cb838719884ae71347ac38b7274cff21b2",
+        "evidence_tree": "a918a548717dbec38edfe9d2e6da76194eb7045d",
+        "evidence_payload_commit": "66a6bfa62a2b359a18bb198cd28aa53c58d4ba06",
+        "evidence_payload_tree": "dca0b08cc53aba4be231a4d067e7267c5e02f7ee",
+        "evidence_manifest_blob": "4aa31b6f95a9ce1fb50fbcedb4ed3365739e5e24",
+        "evidence_manifest_bytes": 11531,
+        "evidence_manifest_sha256": "bc41e3c89e3e60295acb2e45a148a7bebb3891b6629c9d69370b37e566346f4a",
+        "evidence_payloads": 28,
+        "evidence_preimage_bytes": 8019,
+        "evidence_root": "7e12174d3f4f2d0a85c5d32eb28c0ec8d81c23869b8a5e4388fd4d91f3142476",
+        "result_blob": "8757608797de3ac8b456c01d1fe11d3b7ead8322",
+        "command_record_blob": "2b9cb72589b9d8e12dee48d8b7c448a37e0b1e8f",
+        "first_attempt": "platform-filtered and separately failed-preserved",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      },
+      "finished_at": "2026-09-16T05:38:03Z",
+      "output": "REJECT_REPOSITORY_METADATA_CAN_ALTER_IDENTITY_TRAVERSAL. Frozen PR69 supplied suites 968/968, direct x2, compileall x2. Fresh 72x2=144:134 typed rejects,4 safe accepts,2 unsafe accepts,2 pre-callback TypeErrors,0 premature callbacks/deadlocks/leaks/drift,2 cleanup passes. Candidate-controlled repository metadata altered identity traversal while v7 returned exact positive 15 payloads/3 operations/24 candidate commands. Evidence head155e16cb,manifest28 payloads root7e12174d. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge.",
+      "output_sha256": "a7192b3a38b0ef7cae42343aad9a26f5599b1b33e7a251c5498aad8a91edc0c4",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-pr69-safety-recovery-cycle139-1",
+        "phase1-integration-pr69-metrology-cycle139-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T05:42:23Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T05:42:23Z",
+      "task_id": "phase1-integration-metadata-isolation-verifier-v8-cycle139-1",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "question": "Can verifier-v8 make commit/object traversal independent of candidate-controlled repository metadata while preserving exact operations authority,topology,path and streaming contracts?",
+      "ownership": "Exclusive Cycle139 verifier-v8 writer. May create one new feature branch/draft PR and Cycle139 integration_verifier_v8 artifacts. Do not alter PR69 or earlier refs,main,operations state,other repositories,permissions,credentials,billing,deployments,external messages,paid APIs or physical systems.",
+      "acceptance_criteria": [
+        "Authenticate frozen PR69 and both Cycle139 evidence heads/blobs; reproduce the two repository-metadata unsafe accepts before remediation.",
+        "Disable or reject replace-object,shallow,graft,alternates and repository-local/global/system configuration mechanisms that can change identity/object traversal; bind ordinary object reads to exact bytes and topology without trusting candidate metadata.",
+        "Preserve exact operations commit/path/blob/body loader,closed environment,pre-Git path validation,root-component checks,mode/blob/bytes/SHA/complete-set contracts and streaming caps/timeouts.",
+        "Add focused regressions for both Safety failures and ordinary metadata variations; require typed fail-closed behavior before unsafe candidate traversal.",
+        "Run v8,fresh/retained/integration/root/workbench/startup/full suites twice,compileall and direct real-Git with exact counts; retain failures.",
+        "Publish one new open draft PR frozen head/tree and immutable manifest-last artifacts only if bounded tests pass; Phase1 IN_PROGRESS,bodies0/4,promotions0,no capability claim."
+      ],
+      "run_id": "20260916T050725Z-verifier-v8-writer",
+      "execution_reference": "/root/cycle139_verifier_v8",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T050725Z",
+        "source_operations_head": "97c6593cc82853fa1013464bc234f248ef21efc7",
+        "source_state_blob": "2bf751921131c78db656bcfdc2bd5e85c05d519b",
+        "source_state_revision": 365,
+        "target_pr": 69,
+        "target_head": "3b29017f475cc5531263e025146d1ddb6a457c31",
+        "target_tree": "ce8c0958996a1e8263291c281a4485532bcca7d0",
+        "safety_evidence_head": "155e16cb838719884ae71347ac38b7274cff21b2",
+        "safety_result_blob": "8757608797de3ac8b456c01d1fe11d3b7ead8322",
+        "metrology_evidence_head": "add65566d4781df5913dde12aa75c87c991cd27e",
+        "metrology_result_blob": "76634c83ebedfaed006efe38f91c9136f68a583b",
+        "blocking_verdict": "REJECT_REPOSITORY_METADATA_CAN_ALTER_IDENTITY_TRAVERSAL",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T05:07:25Z"
+  "updated_at": "2026-09-16T05:42:23Z"
 }
