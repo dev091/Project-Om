@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 303,
+    "completed": 304,
     "failed": 104,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T095724Z",
-  "manifest_revision": 381,
+  "manifest_revision": 382,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -27071,7 +27071,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-10-recovery-cycle143-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T10:17:00Z",
       "started_at": "2026-09-16T10:17:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27101,13 +27101,31 @@
         "target_tree": "7ee2bb2901fd2801291347157a9bc4d2779643c2",
         "target_payload_commit": "9cc3c8fb32dc5994f58813d9898964facb2a1df7",
         "target_manifest_blob": "b6a831fe63599c3f96a175caccd05dd909be7dc1",
-        "evidence_root": "f0ff7bf42297f84b115005b3580b9ca8ce6c194d9c1aebd1898ce483e6c516da",
+        "evidence_root": "34650e9dc42ac2bcbf67d19d7dcfa91a44ed1007412cbbd8de13f7ad5758a136",
         "basis_pr": 71,
         "basis_head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent reproducibility and manifest replay"
-      }
+        "review_scope": "independent reproducibility and manifest replay",
+        "verdict": "REJECT",
+        "correct_lf_root": "0f862303274b38afc3193b43caf9d7aeb7326298084515ab7136ed759c46e1ac",
+        "correct_lf_preimage_bytes": 11475,
+        "payload_blob_mismatches": "40/40",
+        "changed_path_blob_mismatches": "42/42",
+        "publication_manifest_valid_json": false,
+        "evidence_head": "1f7a8458d0c088f3b5947b13a463c121ec9f2e47",
+        "evidence_tree": "8fac8a5694c59f64f8d825f39b9f9c19f26b4e16",
+        "evidence_payload_commit": "af527923f3e97259ed5d91680de6b29d613bcaaf",
+        "evidence_payload_tree": "c52e1963be10373028510794c44150ece7c0f6ab",
+        "evidence_manifest_blob": "de046f911e2ea845d3052f33407ac991e3e905a1",
+        "evidence_payloads": 62,
+        "evidence_preimage_bytes": 18275,
+        "runtime_window": "2026-09-16T10:17:00Z--2026-09-16T10:43:30Z"
+      },
+      "finished_at": "2026-09-16T10:43:30Z",
+      "output": "REJECT. Frozen PR72 exact head/tree remained open,draft,unmerged. Functional checks twice focused5/5,affected62/62,startup3/3,full246/246,compileall0,water7424 bytes identical; retained replays green. Publication invalid: manifest invalid JSON due terminal literal backslash-n; declared root uses literal backslash-n framing versus correct LF root0f862303; payload blob IDs mismatch40/40 and changed-path blob IDs42/42 because literal backslash-zero replaced Git NUL header. Evidence head1f7a8458,manifest62 payloads root34650e9d. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0.",
+      "output_sha256": "a704694c4927b83bd0ef9a3d1f81a3ba3a2ec731e377ed24b4de8bb65c88a1e6",
+      "error": null
     },
     {
       "dependencies": [
@@ -27159,5 +27177,5 @@
       "error": "Platform cybersecurity-risk content filter; recovery exhausted without execution evidence."
     }
   ],
-  "updated_at": "2026-09-16T10:22:00Z"
+  "updated_at": "2026-09-16T10:43:30Z"
 }
