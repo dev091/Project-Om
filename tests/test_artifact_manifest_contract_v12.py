@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from src.council.artifact_manifest import (
+    contract_v15_identity_fields,
     identity_entry,
     root_sha256,
     validate_entries,
@@ -42,6 +43,7 @@ class ArtifactManifestContractV12Tests(unittest.TestCase):
         changed_root, changed_bytes = root_sha256(changed)
         payload_root, payload_bytes = root_sha256(payload)
         return {
+            **contract_v15_identity_fields("2" * 40, "3" * 40),
             "artifact_payload_count": 1,
             "artifact_payload_root_sha256": payload_root,
             "artifact_payloads": payload,
