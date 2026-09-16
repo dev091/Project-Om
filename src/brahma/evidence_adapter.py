@@ -7,8 +7,12 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import selectors
+import signal
 import stat
 import subprocess
+import time
+import unicodedata
 
 from .schemas import EvidenceState, _identifier, _linked_ids
 
@@ -18,12 +22,23 @@ _MANIFEST_PATH = "src/brahma/evidence_package_manifest.v2.json"
 _SOURCE_BODY_LIMIT = "EXTERNAL_RESPONSE_BYTES_NOT_AUTHENTICATED"
 _CANONICAL_ORIGIN = "https://github.com/dev091/Project-Om.git"
 _AUTHORIZED_BASIS_REVISION = "c60e3c73caf693f6698973698999481d97a4a042"
+_AUTHORIZED_TARGET_REVISION = "7ed090e40f0c3afd0246f72adfc92556e2c6ba39"
+_AUTHORIZED_TARGET_TREE = "17705a04a057e6551ab8f560589b62e6320a89a6"
 _OPERATIONS_TRUST_ANCHOR = "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4"
 _OPERATIONS_AUTHORITY_REF = "refs/heads/om-research-operations"
+_OPERATIONS_AUTHORITY_COMMIT = "8610c735f62efb7b91f10813ab8f2cfbf6ee5221"
+_OPERATIONS_AUTHORITY_TREE = "fb515ba05dedef51b26deee5938f11b418e41d89"
 _AUTHORITY_PATH = (
     "research/operations/authorities/"
     "20260912T185656Z-pr22-b01-b04-remediation.json"
 )
+_OPERATIONS_AUTHORITY_BLOB = "eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259"
+_OPERATIONS_AUTHORITY_BYTES = 1182
+_OPERATIONS_AUTHORITY_SHA256 = (
+    "fba01deac6328e66a5c27f784391fb252e79ba57cc7a11aff0f17f8219253c55"
+)
+_MAX_OUTPUT = 1 << 20
+_COMMAND_TIMEOUT = 10.0
 _AUTHORITY_KEYS = {
     "authority_branch", "disposition", "issued_from_checkpoint", "repository",
     "schema_version", "status", "target", "task_id",
@@ -67,64 +82,256 @@ def _canonical(payload: object) -> bytes:
     return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode() + b"\n"
 
 
-def _git(root: Path, *args: str) -> bytes:
-    env = {
-        "HOME": "/nonexistent", "LANG": "C", "LC_ALL": "C",
-        "PATH": "/usr/bin:/bin", "GIT_CONFIG_GLOBAL": "/dev/null",
-        "GIT_CONFIG_NOSYSTEM": "1", "GIT_NO_REPLACE_OBJECTS": "1",
-        "GIT_TERMINAL_PROMPT": "0",
-    }
-    result = subprocess.run(("/usr/bin/git", "-C", str(root), *args),
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            timeout=5, check=False, env=env)
-    if result.returncode:
-        raise ValueError("repository authority could not authenticate the Git object")
-    return result.stdout
+def _bounded(command: list[str], *, env: dict[str, str], cap: int = _MAX_OUTPUT,
+             timeout: float = _COMMAND_TIMEOUT) -> bytes:
+    """Drain both pipes concurrently, with hard byte/time bounds and group cleanup."""
 
-
-def _reject_url_rewrites(root: Path) -> None:
-    """Fail closed when any Git configuration scope can rewrite transport URLs."""
-
-    env = {
-        "HOME": os.environ.get("HOME", "/nonexistent"),
-        "LANG": "C", "LC_ALL": "C", "PATH": "/usr/bin:/bin",
-        "GIT_CONFIG_NOSYSTEM": "0", "GIT_NO_REPLACE_OBJECTS": "1",
-        "GIT_TERMINAL_PROMPT": "0",
-    }
-    result = subprocess.run(
-        ("/usr/bin/git", "-C", str(root), "config", "--show-origin", "--get-regexp",
-         r"^url\..*\.insteadOf$"),
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5, check=False, env=env,
-    )
-    if result.returncode not in {0, 1}:
-        raise ValueError("Git URL rewrite configuration could not be audited")
-    if result.returncode == 0 and result.stdout.strip():
-        raise ValueError("Git URL rewrite configuration is forbidden in every scope")
-
-
-def _require_regular_repository_file(root: Path, path: str, head: str) -> tuple[str, bytes]:
-    """Bind a working regular file to its authenticated Git mode, blob and bytes."""
-
-    candidate = root / path
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, env=env, start_new_session=True)
+    assert process.stdout is not None and process.stderr is not None
+    selector = selectors.DefaultSelector()
+    selector.register(process.stdout, selectors.EVENT_READ, "stdout")
+    selector.register(process.stderr, selectors.EVENT_READ, "stderr")
+    chunks = {"stdout": bytearray(), "stderr": bytearray()}
+    deadline = time.monotonic() + timeout
     try:
-        metadata = candidate.lstat()
-        resolved = candidate.resolve(strict=True)
-        resolved.relative_to(root)
-    except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
-        raise ValueError("repository path is missing, linked, or outside the repository") from exc
-    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
-        raise ValueError("repository path must be a regular non-symlink file")
-    record = _git(root, "ls-tree", head, "--", path).decode().rstrip("\n")
-    fields = record.split(None, 3)
-    if len(fields) != 4 or fields[0] != "100644" or fields[1] != "blob":
-        raise ValueError("repository path must have authenticated regular-file Git mode 100644")
-    if fields[3] != path:
-        raise ValueError("repository path identity is ambiguous")
-    blob = fields[2]
-    committed = _git(root, "show", f"{head}:{path}")
-    if candidate.read_bytes() != committed:
-        raise ValueError("working repository file differs from exact repository HEAD")
-    return blob, committed
+        while selector.get_map():
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise ValueError("bounded Git command timed out")
+            events = selector.select(min(remaining, 0.1))
+            if not events and process.poll() is not None:
+                events = [(key, selectors.EVENT_READ) for key in selector.get_map().values()]
+            for key, _event in events:
+                block = os.read(key.fileobj.fileno(), 65536)
+                if not block:
+                    selector.unregister(key.fileobj)
+                    continue
+                target = chunks[key.data]
+                if len(target) + len(block) > cap:
+                    raise ValueError("bounded Git command exceeded output limit")
+                target.extend(block)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0 or process.wait(timeout=remaining):
+            raise ValueError("repository authority could not authenticate the Git object")
+        return bytes(chunks["stdout"])
+    except (ValueError, subprocess.TimeoutExpired):
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except (OSError, ProcessLookupError):
+            pass
+        process.wait()
+        raise ValueError("repository authority command failed closed")
+    finally:
+        selector.close()
+        process.stdout.close()
+        process.stderr.close()
+
+
+def _validate_root(value: str | Path, name: str) -> Path:
+    raw = os.fspath(value)
+    if not isinstance(raw, str) or not os.path.isabs(raw):
+        raise ValueError(f"{name} must be an absolute repository path")
+    current = os.path.sep
+    for component in [part for part in raw.split(os.path.sep) if part]:
+        current = os.path.join(current, component)
+        try:
+            metadata = os.lstat(current)
+        except OSError as exc:
+            raise ValueError(f"{name} path component is missing") from exc
+        if stat.S_ISLNK(metadata.st_mode):
+            raise ValueError(f"{name} path component must not be a symlink")
+    root = Path(raw)
+    for relative in (".git", ".git/objects"):
+        metadata = (root / relative).lstat()
+        if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISDIR(metadata.st_mode):
+            raise ValueError(f"{name} Git metadata must be direct directories")
+    return root
+
+
+def _regular_bytes(path: Path, name: str, cap: int) -> bytes:
+    try:
+        metadata = path.lstat()
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > cap:
+            raise ValueError(f"{name} must be a bounded regular file")
+        with path.open("rb", buffering=0) as stream:
+            body = stream.read(cap + 1)
+    except OSError as exc:
+        raise ValueError(f"{name} could not be read") from exc
+    if len(body) > cap:
+        raise ValueError(f"{name} exceeded its byte limit")
+    return body
+
+
+def _validate_git_config(git_dir: Path, name: str) -> None:
+    body = _regular_bytes(git_dir / "config", f"{name} config", 65536)
+    try:
+        text = body.decode("utf-8", "strict")
+    except UnicodeError as exc:
+        raise ValueError(f"{name} Git config must be UTF-8") from exc
+    section: str | None = None
+    allowed = {
+        "core": {"repositoryformatversion", "filemode", "bare", "logallrefupdates",
+                 "ignorecase", "precomposeunicode", "symlinks"},
+        "remote": {"url", "pushurl", "fetch", "mirror", "tagopt"},
+        "branch": {"remote", "merge", "rebase", "description"},
+        "user": {"name", "email", "signingkey"},
+    }
+    section_pattern = re.compile(r'\[([A-Za-z0-9.-]+)(?:\s+"[^"\\]*")?\]\Z')
+    setting_pattern = re.compile(r"([A-Za-z][A-Za-z0-9.-]*)(?:\s*=\s*(.*))?\Z")
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("#", ";")):
+            continue
+        match = section_pattern.fullmatch(line)
+        if match:
+            section = match.group(1).lower()
+            if section not in allowed:
+                raise ValueError(f"{name} Git config contains a forbidden section")
+            continue
+        match = setting_pattern.fullmatch(line)
+        if section is None or match is None or raw_line.rstrip().endswith("\\"):
+            raise ValueError(f"{name} Git config is not closed")
+        if match.group(1).lower() not in allowed[section]:
+            raise ValueError(f"{name} Git config contains a forbidden setting")
+
+
+def _closed_git_environment(git_dir: Path) -> dict[str, str]:
+    env = {key: value for key, value in os.environ.items()
+           if key in {"SYSTEMROOT", "WINDIR", "TMP", "TEMP", "TMPDIR"}}
+    env.update({
+        "PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8", "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
+        "GIT_NO_REPLACE_OBJECTS": "1", "GIT_SHALLOW_FILE": "/dev/null",
+        "GIT_OBJECT_DIRECTORY": str(git_dir / "objects"), "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_TERMINAL_PROMPT": "0", "GIT_PROTOCOL_FROM_USER": "0",
+    })
+    return env
+
+
+def _reject_caller_global_url_rewrites() -> None:
+    """Reject global transport rewrites, while never using caller config as authority."""
+
+    home = os.environ.get("HOME")
+    if not home:
+        return
+    path = Path(home) / ".gitconfig"
+    if not path.exists() and not path.is_symlink():
+        return
+    body = _regular_bytes(path, "caller global Git config", 65536)
+    try:
+        text = body.decode("utf-8", "strict")
+    except UnicodeError as exc:
+        raise ValueError("caller global Git config must be UTF-8") from exc
+    if re.search(r'(?im)^\s*\[url\s+"', text):
+        raise ValueError("caller global Git URL rewrites are forbidden")
+
+
+class _GitRepository:
+    """Metadata-isolated reader for an ordinary, self-contained Git checkout."""
+
+    def __init__(self, value: str | Path, name: str):
+        self.root = _validate_root(value, name)
+        self.git_dir = self.root / ".git"
+        self.name = name
+        for relative in ("commondir", "config.worktree", "shallow", "info/grafts",
+                         "objects/info/alternates", "objects/info/http-alternates",
+                         "refs/replace"):
+            if (self.git_dir / relative).exists() or (self.git_dir / relative).is_symlink():
+                raise ValueError(f"{name} contains forbidden traversal metadata")
+        _validate_git_config(self.git_dir, name)
+        packed = self.git_dir / "packed-refs"
+        if packed.exists() and b" refs/replace/" in _regular_bytes(
+                packed, f"{name} packed refs", _MAX_OUTPUT):
+            raise ValueError(f"{name} contains a packed replacement ref")
+        self.head_ref: str | None = None
+        self.head = self._resolve_head()
+
+    def _resolve_head(self) -> str:
+        raw = _regular_bytes(self.git_dir / "HEAD", f"{self.name} HEAD", 512)
+        value = raw.decode("ascii", "strict").strip()
+        if value.startswith("ref: "):
+            reference = value[5:]
+            if not re.fullmatch(r"refs/(?:heads|tags)/[A-Za-z0-9._/-]+", reference):
+                raise ValueError(f"{self.name} HEAD ref is invalid")
+            self.head_ref = reference
+            loose = self.git_dir.joinpath(*reference.split("/"))
+            if loose.exists():
+                value = _regular_bytes(loose, f"{self.name} HEAD ref", 128).decode().strip()
+            else:
+                packed = _regular_bytes(self.git_dir / "packed-refs",
+                                        f"{self.name} packed refs", _MAX_OUTPUT)
+                matches = [line.split(" ", 1)[0] for line in packed.decode().splitlines()
+                           if line.endswith(" " + reference)]
+                if len(matches) != 1:
+                    raise ValueError(f"{self.name} HEAD ref is ambiguous")
+                value = matches[0]
+        if not _REVISION.fullmatch(value):
+            raise ValueError(f"{self.name} HEAD must be an exact commit")
+        return value
+
+    def run(self, *arguments: str, cap: int = _MAX_OUTPUT) -> bytes:
+        command = ["/usr/bin/git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null",
+                   "-c", "core.commitGraph=false", "-c", "core.multiPackIndex=false",
+                   "--git-dir=" + str(self.git_dir), "--work-tree=" + str(self.root),
+                   *arguments]
+        return _bounded(command, env=_closed_git_environment(self.git_dir), cap=cap)
+
+    def canonical_origin(self) -> str:
+        urls = self.run("remote", "get-url", "--all", "origin", cap=4096).decode().splitlines()
+        aliases = {_CANONICAL_ORIGIN, "git@github.com:dev091/Project-Om.git"}
+        if len(urls) != 1 or urls[0].strip() not in aliases:
+            raise ValueError(f"{self.name} origin is not the fixed Project Om repository")
+        return _CANONICAL_ORIGIN
+
+    def commit(self, revision: str) -> tuple[str, tuple[str, ...]]:
+        raw = self.run("cat-file", "commit", revision, cap=65536)
+        header = raw.split(b"\n\n", 1)[0].splitlines()
+        trees = [line[5:].decode() for line in header if line.startswith(b"tree ")]
+        parents = tuple(line[7:].decode() for line in header if line.startswith(b"parent "))
+        if len(trees) != 1 or not _REVISION.fullmatch(trees[0]) or any(
+                not _REVISION.fullmatch(parent) for parent in parents):
+            raise ValueError(f"{self.name} commit topology is invalid")
+        return trees[0], parents
+
+    def entry(self, revision: str, path: str) -> tuple[str, str]:
+        raw = self.run("ls-tree", "-z", revision, "--", path, cap=4096)
+        records = [record for record in raw.split(b"\0") if record]
+        if len(records) != 1:
+            raise ValueError(f"{self.name} path identity is ambiguous")
+        try:
+            header, found = records[0].split(b"\t", 1)
+            mode, kind, blob = header.decode("ascii").split(" ")
+            found_path = found.decode("utf-8", "strict")
+        except (ValueError, UnicodeError) as exc:
+            raise ValueError(f"{self.name} path identity is invalid") from exc
+        if kind != "blob" or found_path != path or not _REVISION.fullmatch(blob):
+            raise ValueError(f"{self.name} path identity is invalid")
+        return mode, blob
+
+    def worktree_blob(self, revision: str, path: str, cap: int = _MAX_OUTPUT) -> tuple[str, bytes]:
+        safe = _safe_path(path, "repository path")
+        current = self.root
+        parts = PurePosixPath(safe).parts
+        for component in parts[:-1]:
+            current = current / component
+            metadata = current.lstat()
+            if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISDIR(metadata.st_mode):
+                raise ValueError("repository path component must be a direct directory")
+        leaf = current / parts[-1]
+        metadata = leaf.lstat()
+        if (stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode)
+                or stat.S_IMODE(metadata.st_mode) != 0o644):
+            raise ValueError("repository path must be a mode-0644 regular non-symlink file")
+        mode, blob = self.entry(revision, safe)
+        if mode != "100644":
+            raise ValueError("repository path must have authenticated Git mode 100644")
+        committed = self.run("cat-file", "blob", blob, cap=cap + 1)
+        working = _regular_bytes(leaf, "repository path", cap)
+        if working != committed:
+            raise ValueError("working repository file differs from authenticated blob bytes")
+        return blob, committed
 
 
 def _require_keys(value: dict[str, object], expected: set[str], name: str) -> None:
@@ -134,27 +341,18 @@ def _require_keys(value: dict[str, object], expected: set[str], name: str) -> No
         raise ValueError(f"{name} schema mismatch; missing={missing}, unknown={unknown}")
 
 
-def _repository_origin(root: Path) -> str:
-    _reject_url_rewrites(root)
-    urls = _git(root, "remote", "get-url", "--all", "origin").decode().splitlines()
-    if len(urls) != 1:
-        raise ValueError("repository origin must have one unambiguous URL")
-    raw = urls[0].strip()
-    aliases = {
-        _CANONICAL_ORIGIN: _CANONICAL_ORIGIN,
-        "git@github.com:dev091/Project-Om.git": _CANONICAL_ORIGIN,
-    }
-    try:
-        return aliases[raw]
-    except KeyError as exc:
-        raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
-
-
 def _safe_path(value: object, name: str) -> str:
-    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value:
         raise ValueError(f"{name} must be a safe repository-relative path")
+    for character in value:
+        point = ord(character)
+        if (0xD800 <= point <= 0xDFFF or 0xFDD0 <= point <= 0xFDEF
+                or (point & 0xFFFF) in {0xFFFE, 0xFFFF}
+                or unicodedata.category(character) in {"Cc", "Cf", "Cs"}):
+            raise ValueError(f"{name} contains a nonportable character")
     path = PurePosixPath(value)
-    if path.is_absolute() or ".." in path.parts:
+    if path.is_absolute() or any(part in {"", ".", ".."} or part.endswith((" ", "."))
+                                for part in path.parts):
         raise ValueError(f"{name} must be a safe repository-relative path")
     return str(path)
 
@@ -217,53 +415,33 @@ def _issue(values: dict[str, object]) -> EvidencePackageReceipt:
     return receipt
 
 
-def _load_operations_authority(
-    target_root: Path,
-    authority_repository_root: str | Path,
-) -> dict[str, object]:
-    authority_root = Path(authority_repository_root).resolve()
-    authority_head = _git(authority_root, "rev-parse", "HEAD").decode().strip()
-    authority_tree = _git(authority_root, "rev-parse", "HEAD^{tree}").decode().strip()
-    authority_ref = _git(authority_root, "symbolic-ref", "--quiet", "HEAD").decode().strip()
-    authority_origin = _repository_origin(authority_root)
-    selected_ref = _git(
-        authority_root, "show-ref", "--hash", "--verify", _OPERATIONS_AUTHORITY_REF
-    ).decode().strip()
-    if (
-        authority_ref != _OPERATIONS_AUTHORITY_REF
-        or authority_origin != _CANONICAL_ORIGIN
-        or selected_ref != authority_head
-        or not _REVISION.fullmatch(authority_head)
-    ):
-        raise ValueError("operations authority commit/tree/ref/origin is not exact")
-    ancestry = subprocess.run(
-        ("/usr/bin/git", "-C", str(authority_root), "merge-base", "--is-ancestor",
-         _OPERATIONS_TRUST_ANCHOR, authority_head),
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5, check=False,
-        env={"HOME": "/nonexistent", "LANG": "C", "LC_ALL": "C",
-             "PATH": "/usr/bin:/bin", "GIT_CONFIG_GLOBAL": "/dev/null",
-             "GIT_CONFIG_NOSYSTEM": "1", "GIT_NO_REPLACE_OBJECTS": "1",
-             "GIT_TERMINAL_PROMPT": "0"},
+def _load_operations_authority(target: _GitRepository,
+                               authority_repository_root: str | Path) -> dict[str, object]:
+    authority_repository = _GitRepository(authority_repository_root, "operations authority")
+    authority_repository.canonical_origin()
+    if authority_repository.head != _OPERATIONS_AUTHORITY_COMMIT:
+        raise ValueError("operations authority HEAD is not the immutable publication")
+    if authority_repository.head_ref != _OPERATIONS_AUTHORITY_REF:
+        raise ValueError("operations authority ref is not the immutable publication ref")
+    authority_tree, authority_parents = authority_repository.commit(
+        _OPERATIONS_AUTHORITY_COMMIT
     )
-    if ancestry.returncode or authority_head == _OPERATIONS_TRUST_ANCHOR:
-        raise ValueError("operations authority is not a descendant of the immutable rejection anchor")
-
-    target_head = _git(target_root, "rev-parse", "HEAD").decode().strip()
-    target_tree = _git(target_root, "rev-parse", "HEAD^{tree}").decode().strip()
-    target_parent = _git(target_root, "rev-parse", "HEAD^").decode().strip()
-    authority_parent = _git(authority_root, "rev-parse", "HEAD^").decode().strip()
-    if authority_parent != _OPERATIONS_TRUST_ANCHOR:
-        raise ValueError("operations authority must be issued directly from the rejection anchor")
-    authority_path = _AUTHORITY_PATH
-    authority_blob, authority_bytes = _require_regular_repository_file(
-        authority_root, authority_path, authority_head
+    if (authority_tree != _OPERATIONS_AUTHORITY_TREE
+            or authority_parents != (_OPERATIONS_TRUST_ANCHOR,)):
+        raise ValueError("operations authority commit topology is not exact")
+    authority_blob, authority_bytes = authority_repository.worktree_blob(
+        _OPERATIONS_AUTHORITY_COMMIT, _AUTHORITY_PATH, _OPERATIONS_AUTHORITY_BYTES
     )
+    if (authority_blob != _OPERATIONS_AUTHORITY_BLOB
+            or len(authority_bytes) != _OPERATIONS_AUTHORITY_BYTES
+            or sha256(authority_bytes).hexdigest() != _OPERATIONS_AUTHORITY_SHA256):
+        raise ValueError("operations authority path/blob/bytes identity mismatch")
     authority = _load_json(authority_bytes, "operations authority")
     _require_keys(authority, _AUTHORITY_KEYS, "operations authority")
-    target = authority.get("target")
-    if not isinstance(target, dict):
+    target_record = authority.get("target")
+    if not isinstance(target_record, dict):
         raise ValueError("operations authority target must be an object")
-    _require_keys(target, _AUTHORITY_TARGET_KEYS, "operations authority target")
+    _require_keys(target_record, _AUTHORITY_TARGET_KEYS, "operations authority target")
     if authority.get("schema_version") != "project-om.brahma-water-authority.v1":
         raise ValueError("unsupported operations authority schema")
     expected_top = {
@@ -276,39 +454,37 @@ def _load_operations_authority(
     }
     if any(authority.get(key) != value for key, value in expected_top.items()):
         raise ValueError("operations authority policy fields mismatch")
-    target = authority["target"]
-    assert isinstance(target, dict)
-    pull_request = target.get("pull_request")
+    authority_target = authority["target"]
+    assert isinstance(authority_target, dict)
+    target_tree, target_parents = target.commit(_AUTHORIZED_TARGET_REVISION)
     if (
-        target.get("revision") != target_head
-        or target.get("tree") != target_tree
-        or target.get("parent") != _AUTHORIZED_BASIS_REVISION
-        or not isinstance(pull_request, int) or isinstance(pull_request, bool)
-        or pull_request <= 18
+        target.head != _AUTHORIZED_TARGET_REVISION
+        or target_tree != _AUTHORIZED_TARGET_TREE
+        or target_parents != (_AUTHORIZED_BASIS_REVISION,)
+        or authority_target.get("revision") != _AUTHORIZED_TARGET_REVISION
+        or authority_target.get("tree") != _AUTHORIZED_TARGET_TREE
+        or authority_target.get("parent") != _AUTHORIZED_BASIS_REVISION
+        or authority_target.get("pull_request") != 22
     ):
-        raise ValueError("operations authority does not select the exact candidate identity")
-    trusted = target.get("trusted_path_blobs")
+        raise ValueError("operations authority does not select exact published PR22")
+    trusted = authority_target.get("trusted_path_blobs")
     if not isinstance(trusted, dict) or set(trusted) != _TRUSTED_CURRENT_PATHS:
-        raise ValueError("operations authority must bind every trusted candidate path")
-    actual_trusted = {
-        path: _git(target_root, "rev-parse", f"{target_head}:{path}").decode().strip()
-        for path in sorted(_TRUSTED_CURRENT_PATHS)
-    }
+        raise ValueError("operations authority must bind every trusted target path")
+    actual_trusted = {path: target.entry(_AUTHORIZED_TARGET_REVISION, path)[1]
+                      for path in sorted(_TRUSTED_CURRENT_PATHS)}
     if trusted != actual_trusted:
-        raise ValueError("operations authority candidate path/blob map mismatch")
-    if target_parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("candidate is not a direct remediation child of rejected PR #18")
+        raise ValueError("operations authority target path/blob map mismatch")
     return {
         "payload": authority,
-        "revision": authority_head,
+        "revision": _OPERATIONS_AUTHORITY_COMMIT,
         "tree": authority_tree,
         "ref": _OPERATIONS_AUTHORITY_REF,
-        "path": authority_path,
+        "path": _AUTHORITY_PATH,
         "blob": authority_blob,
         "sha256": sha256(authority_bytes).hexdigest(),
-        "repository_root": str(authority_root),
+        "repository_root": str(authority_repository.root),
         "target_tree": target_tree,
-        "target_pull_request": pull_request,
+        "target_pull_request": 22,
     }
 
 
@@ -319,15 +495,13 @@ def load_evidence_package(
 ) -> EvidencePackageReceipt:
     """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
 
-    root = Path(repository_root).resolve()
-    canonical_origin = _repository_origin(root)
-    operations_authority = _load_operations_authority(root, authority_repository_root)
-    head = _git(root, "rev-parse", "HEAD").decode().strip()
-    if not _REVISION.fullmatch(head):
-        raise ValueError("repository HEAD must be an exact commit SHA")
-    manifest_blob, manifest_bytes = _require_regular_repository_file(
-        root, _MANIFEST_PATH, head
-    )
+    repository = _GitRepository(repository_root, "target repository")
+    _reject_caller_global_url_rewrites()
+    repository.canonical_origin()
+    root = repository.root
+    operations_authority = _load_operations_authority(repository, authority_repository_root)
+    head = repository.head
+    manifest_blob, manifest_bytes = repository.worktree_blob(head, _MANIFEST_PATH)
     manifest = _load_json(manifest_bytes, "evidence manifest")
     _require_keys(manifest, _MANIFEST_KEYS, "evidence manifest")
     if manifest.get("schema_version") != "project-om.brahma-evidence-manifest.v3":
@@ -336,9 +510,6 @@ def load_evidence_package(
         raise ValueError("evidence manifest repository identity mismatch")
     if manifest.get("revision_policy") != "EXACT_CURRENT_HEAD":
         raise ValueError("manifest must bind the exact current repository revision")
-    parent = _git(root, "rev-parse", f"{head}^").decode().strip()
-    if parent != _AUTHORIZED_BASIS_REVISION:
-        raise ValueError("repository HEAD is not a direct remediation child of rejected PR #15")
     expected_authority = {
         "canonical_repository_origin": _CANONICAL_ORIGIN,
         "operations_trust_anchor": _OPERATIONS_TRUST_ANCHOR,
@@ -346,7 +517,7 @@ def load_evidence_package(
         "authorized_basis_revision": _AUTHORIZED_BASIS_REVISION,
         "candidate_policy": "DIRECT_CHILD_AUTHORITY_SELECTS_EXACT_CURRENT_REVISION",
     }
-    if manifest.get("authority") != expected_authority or canonical_origin != _CANONICAL_ORIGIN:
+    if manifest.get("authority") != expected_authority:
         raise ValueError("manifest lacks the fixed operations-backed repository authority")
 
     package_path = _safe_path(manifest.get("package_path"), "package_path")
@@ -355,7 +526,7 @@ def load_evidence_package(
         raise ValueError("package_blob must be an exact Git blob ID")
     if not isinstance(package_sha, str) or not _DIGEST.fullmatch(package_sha):
         raise ValueError("package_sha256 must be a nonzero digest")
-    actual_blob, package_bytes = _require_regular_repository_file(root, package_path, head)
+    actual_blob, package_bytes = repository.worktree_blob(head, package_path)
     if actual_blob != package_blob or sha256(package_bytes).hexdigest() != package_sha:
         raise ValueError("package revision/path/blob/bytes mismatch")
     package = _load_json(package_bytes, "evidence package")
@@ -373,7 +544,7 @@ def load_evidence_package(
         path = _safe_path(raw_path, "code path")
         if not isinstance(expected_blob, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_blob):
             raise ValueError("code blob identity must be exact")
-        actual, _committed = _require_regular_repository_file(root, path, head)
+        actual, _committed = repository.worktree_blob(head, path)
         if actual != expected_blob:
             raise ValueError("contract code revision/path/blob/bytes mismatch")
         checked_code.append((path, expected_blob))
@@ -415,7 +586,7 @@ def load_evidence_package(
         raise ValueError("repository package PNA boundary is missing or promoted")
 
     values: dict[str, object] = {
-        "repository": "dev091/Project-Om", "canonical_repository_origin": canonical_origin,
+        "repository": "dev091/Project-Om", "canonical_repository_origin": _CANONICAL_ORIGIN,
         "repository_root": str(root),
         "operations_authority_commit": operations_authority["revision"],
         "operations_authority_tree": operations_authority["tree"],
