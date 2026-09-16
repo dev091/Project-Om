@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 280,
+    "completed": 281,
     "failed": 98,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T010605Z",
-  "manifest_revision": 351,
+  "manifest_revision": 352,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25190,7 +25190,7 @@
       "dependencies": [
         "phase1-integration-pr63-metrology-cycle134-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T01:06:05Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T01:06:05Z",
@@ -25219,9 +25219,110 @@
         "target_tree": "61e6b485813979cfcb54c2e912d5eb7e3155fcbe",
         "cycle134_metrology_result_blob": "7389b842f1bf4f14165192f91b1c955c781d7e83",
         "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_PUBLICATION_CANDIDATE_REQUIRES_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEW",
+        "candidate_pr": 64,
+        "candidate_branch": "integration/phase1-pr63-verifier-v4-cycle135",
+        "candidate_head": "15fbaf8551b5fadcff86d41186d788e69e26066a",
+        "candidate_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
+        "payload_commit": "25ab185a367f7fd09ff5b959071239bf71f16f45",
+        "payload_tree": "1aedfb2477b349a9afeb9af6ac8eee5b354d1275",
+        "manifest_blob": "059f481177ac082c831e21582463736944364ce3",
+        "manifest_payloads": 12,
+        "manifest_preimage_bytes": 3178,
+        "manifest_root_sha256": "ffd493997d89f8af983824a389ff54e641e31867b495ef610c7d6c145cd5f52c",
+        "result_json_blob": "f8ad426ff696076ec088f43a263674e1ee0e2ce0",
+        "result_md_blob": "332fedd5894120ef30410b6a7a192e3b780e5feb",
+        "publication_tests": "16/16",
+        "compileall": "exit0",
+        "full_repository_reexecuted": false,
+        "pr_state": "open_draft_unmerged"
+      },
+      "finished_at": "2026-09-16T01:13:39Z",
+      "output": "PASS_BOUNDED_PUBLICATION_CANDIDATE_REQUIRES_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEW. Draft PR64 frozen head15fbaf85/tree65e8c404. PR63 failures reproduced. Manifest valid JSON,12/12 exact payload-tree blobs and sizes,3178-byte LF preimage,rootffd49399. Publication16/16 PASS,compile0. Full exact-head functional replay pending because writer had no authenticated checkout. Bodies0/4,promotions0,Phase1 IN_PROGRESS.",
+      "output_sha256": "5ddb0479c68988cfc8690f365f23ad2c54a30b48ba3a73165f9910ae27c0553b",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-evidence-publication-v4-cycle135-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T01:13:39Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T01:13:39Z",
+      "desired_outcomes": [
+        "Independent exact-head verifier-v4 Safety disposition",
+        "Preserve PR63 rejection and all no-promotion boundaries"
+      ],
+      "ownership": "Read-only exact PR64 Safety review; artifacts only at distinct Cycle135 integration_verifier_v4_safety path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr64-safety-cycle135-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR64 evidence publication fail closed against malformed manifests, forged blob/byte/root bindings and lineage substitution while preserving verifier-v3 safety boundaries?",
+      "acceptance_criteria": [
+        "Authenticate exact PR64/PR63 ancestry and12-payload manifest/tree identities.",
+        "Replay Cycle134 publication failures twice and expand defensive JSON/type/order/blob/byte/hash/root/lineage probes; require zero unsafe accepts or untyped errors.",
+        "Replay supplied publication tests and inspect exact-head verifier/integration/full behavior when checkout permits; distinguish retained lineage from new execution.",
+        "Publish immutable distinct Safety evidence with exact verdict; no code/candidate/state changes."
+      ],
+      "run_id": "20260916T010605Z-pr64-safety",
+      "execution_reference": "/root/cycle135_pr64_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T010605Z",
+        "source_operations_head": "0e0a1a99f1c9183e003deef5dd6971d944602896",
+        "source_state_blob": "379786f8faeb6189b71fc5f5e792f6990542e549",
+        "source_state_revision": 351,
+        "target_pr": 64,
+        "target_head": "15fbaf8551b5fadcff86d41186d788e69e26066a",
+        "target_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
+        "target_manifest_blob": "059f481177ac082c831e21582463736944364ce3",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
+    },
+    {
+      "dependencies": [
+        "phase1-integration-evidence-publication-v4-cycle135-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T01:13:39Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T01:13:39Z",
+      "desired_outcomes": [
+        "Independent exact-head verifier-v4 reproducibility disposition",
+        "Mechanically verify valid JSON, frozen-tree blobs, LF root and functional lineage"
+      ],
+      "ownership": "Read-only exact PR64 Metrology review; artifacts only at distinct Cycle135 integration_verifier_v4_metrology path. No candidate/source/PR metadata/main/state/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr64-metrology-cycle135-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR64s 12-payload repository-backed manifest,3178-byte LF root and inherited unchanged verifier behavior be independently reproduced without trusting candidate summaries?",
+      "acceptance_criteria": [
+        "Authenticate exact PR64/PR63 ancestry, payload commit/tree, manifest-last head and open-draft state.",
+        "Independently parse manifest; read exact frozen payload-tree blobs; recompute12/12 blob/byte/SHA bindings and3178-byte LF root.",
+        "Run publication tests twice and, if checkout permits, exact verifier19/focused88/root26/startup3/full358 twice, compileall and direct Git; report exact fresh vs inherited counts.",
+        "Freshly test framing/order/schema/blob/root/lineage contradictions and environment sensitivity; publish distinct immutable Metrology evidence."
+      ],
+      "run_id": "20260916T010605Z-pr64-metrology",
+      "execution_reference": "/root/cycle135_pr64_metrology",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T010605Z",
+        "source_operations_head": "0e0a1a99f1c9183e003deef5dd6971d944602896",
+        "source_state_blob": "379786f8faeb6189b71fc5f5e792f6990542e549",
+        "source_state_revision": 351,
+        "target_pr": 64,
+        "target_head": "15fbaf8551b5fadcff86d41186d788e69e26066a",
+        "target_tree": "65e8c40466cd7baa83c9329de8c10932d6836adc",
+        "target_manifest_blob": "059f481177ac082c831e21582463736944364ce3",
+        "authenticated_bodies": "0/4",
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-16T01:06:05Z"
+  "updated_at": "2026-09-16T01:13:39Z"
 }
