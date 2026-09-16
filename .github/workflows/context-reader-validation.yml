@@ -1,0 +1,42 @@
+name: Context Reader Validation
+on:
+  push:
+    branches: [fix/context-reader-20260915]
+    paths:
+      - tools/om_context_reader.py
+      - tests/test_om_context_reader.py
+      - .github/workflows/context-reader-validation.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit and Git fixture tests
+        run: python3 -m unittest discover -s tests -p 'test_om_context_reader.py' -v
+      - name: Fetch immutable source snapshot (read-only)
+        run: git fetch --no-tags --depth=1 origin 751118a43a6588df633fcb17b3a19016d07bc873
+      - name: Validate all three complete ledger blobs
+        run: python3 tools/om_context_reader.py --repo . --ref 751118a43a6588df633fcb17b3a19016d07bc873 --output "$RUNNER_TEMP/om-context-audit"
+      - name: Bounded, byte-verified real-state query
+        run: python3 tools/om_context_reader.py --repo . --ref 751118a43a6588df633fcb17b3a19016d07bc873 --path research/operations/execution-state.json --pointer /roster --limit 1
+      - name: Print bounded audit summaries
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,hashlib
+          print('READER_SHA256',hashlib.sha256(pathlib.Path('tools/om_context_reader.py').read_bytes()).hexdigest())
+          for p in sorted((pathlib.Path(os.environ['RUNNER_TEMP'])/'om-context-audit').glob('*.json')):
+              print('AUDIT_FILE',p.name)
+              print(p.read_text())
+          PY
+      - name: Preserve exact source bodies and audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: om-context-audit
+          path: ${{ runner.temp }}/om-context-audit/
+          retention-days: 7
+          if-no-files-found: error
