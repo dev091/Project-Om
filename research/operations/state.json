@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 296,
+    "completed": 297,
     "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T070157Z",
-  "manifest_revision": 371,
+  "manifest_revision": 372,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26566,7 +26566,7 @@
         "phase1-integration-pr70-metrology-cycle140-1",
         "phase1-integration-pr70-safety-recovery-cycle140-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T07:01:57Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T07:01:57Z",
@@ -26600,8 +26600,45 @@
         "pr70_metrology_evidence_head": "b9f16488cfe60b1d0e33b0ee9115ec91d310cf34",
         "pr70_metrology_result_blob": "71c1090f90000c1bd7734ed94fcd4b90003aaf29",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "NO_SUCCESSOR_NEEDED",
+        "pr1_tree": "43e679a004c91db861c7072438c6e3d86ceee677",
+        "pr2_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+        "pr3_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+        "pr70_tree": "a9b32a2412ecbb58e06e4aae16f2421d5331cd38",
+        "ancestry": {
+          "pr1_to_pr3": "source+12,behind0",
+          "pr2_to_pr3": "source+18,behind0",
+          "pr3_to_pr70": "source+1533,behind0"
+        },
+        "exact_blob_inclusion": {
+          "pr1": "19/19 in PR3 and PR70",
+          "pr2": "22/22 in PR3 and PR70",
+          "pr3": "101/101 in PR70"
+        },
+        "overlap_paths": 0,
+        "integration_plan_blob": "d9ccb6b2d3a0fbb592d91038ed599bffaa1f5ac8",
+        "static_inventory": {
+          "pr1": "9 modules/99 methods",
+          "pr2": "10/139",
+          "pr3": "16/220",
+          "pr70": "26/358"
+        },
+        "discrepancy": "AGENTS.md absent at PR1 exact head; introduced by PR2 and exact in PR3/PR70",
+        "evidence_branch": "evidence/cycle141-integration-topology-audit-1",
+        "evidence_head": "d626628bac6700b3ce60cbdb3875a9584f156f47",
+        "evidence_tree": "3051e73b8d741698ffb3dc770b1635f25c338de6",
+        "evidence_payload_commit": "94483c290d39382d9be94ef616d32e6f413d428e",
+        "evidence_payload_tree": "2432daa5f2231f3da37ac719facb7a6a7442776a",
+        "evidence_manifest_blob": "f51e32c71e37d217353e5e3521b7adae3cc61723",
+        "evidence_payloads": 7,
+        "evidence_root": "59312d25c50bc4c076f6a1496a32283e996ab197a1c4b7fa074e07f58c1de738",
+        "runtime_window": "2026-09-16T07:01:57Z--2026-09-16T07:16:16Z"
+      },
+      "finished_at": "2026-09-16T07:16:16Z",
+      "output": "NO_SUCCESSOR_NEEDED. PR3 contains exact PR1 and PR2 heads; PR70 descends from PR3 and preserves PR1 19/19,PR2 22/22,PR3 101/101 exact blobs plus identical integration-plan blob. Static inventories PR1 9/99,PR2 10/139,PR3 16/220,PR70 26/358. Cycle140 verifier-v8 Safety and Metrology PASS evidence bind exact PR70; scope remains bounded. Evidence head d626628b,manifest7 payloads,root59312d25. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge.",
+      "output_sha256": "7928825513de39aa22e7210aa6551da3ada863637b80c6c8f12776f144846290",
+      "error": null
     },
     {
       "dependencies": [
@@ -26642,5 +26679,5 @@
       }
     }
   ],
-  "updated_at": "2026-09-16T07:12:46Z"
+  "updated_at": "2026-09-16T07:16:16Z"
 }
