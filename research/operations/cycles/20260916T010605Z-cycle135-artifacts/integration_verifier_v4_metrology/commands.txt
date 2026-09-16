@@ -1,0 +1,17 @@
+Environment A: Python 3.12.14; PYTHONHASHSEED=17 TZ=UTC LANG=C.UTF-8.
+Environment B: Python 3.12.14; PYTHONHASHSEED=941 TZ=Pacific/Honolulu LANG=C.
+
+Candidate publication and independent probes, each environment:
+- python -m unittest -v test_manifest_v4.py
+- python -m unittest -v fresh_publication_metrology.py
+
+Exact-parent functional replay, each environment:
+- python test_verify_source_map_v3.py -v
+- python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+- python test_root_contract_v4.py -v
+- python -m unittest -v tests.test_council_startup
+- python -m unittest discover -s tests -p 'test_*.py' -v
+- python -m compileall -q src tests examples verifier-v3-directory
+- python verify_source_map_v3.py
+
+GitHub connector reads authenticated PR #64 metadata, exact commits/trees/compare, the payload directory, exact manifest blob, and every declared payload blob. No Safety result was read or shared before this independent verdict.

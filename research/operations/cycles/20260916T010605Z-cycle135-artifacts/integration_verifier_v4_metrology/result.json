@@ -1,0 +1,20 @@
+{
+  "schema": "project-om.cycle135.pr64-metrology-review.v1",
+  "cycle_id": "20260916T010605Z-cycle135",
+  "task_id": "phase1-integration-pr64-metrology-cycle135-1",
+  "runtime_id": "/root/cycle135_pr64_metrology",
+  "candidate_head": "15fbaf8551b5fadcff86d41186d788e69e26066a",
+  "exact_publication": {"json": "PASS", "payload_identities": "12/12", "preimage_bytes": 3178, "root": "ffd493997d89f8af983824a389ff54e641e31867b495ef610c7d6c145cd5f52c"},
+  "fresh_tests": {"publication": "16/16", "metrology_probes": "26/26", "functional": "988/988", "compileall": "0x2", "direct_git": "PASSx2 entries=233 sources=3"},
+  "blocking_findings": [
+    "verify_manifest accepts an extra real LF after the required terminal LF",
+    "verify_manifest accepts a duplicate payload path when count and root are recomputed",
+    "verify_manifest accepts omission of a payload when count and root are recomputed",
+    "verify_manifest accepts noncanonical reversed payload record order"
+  ],
+  "unexpected_accepts_per_environment": 4,
+  "untyped_errors": 0,
+  "drift": 0,
+  "verdict": "REJECT_VERIFIER_CONTRACT_EXACT_PUBLICATION_BYTES_PASS",
+  "gate_boundaries": {"phase1": "IN_PROGRESS", "authenticated_external_bodies": "0/4", "promotions": 0, "merged": false}
+}
