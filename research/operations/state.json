@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 293,
+    "completed": 294,
     "failed": 101,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T050725Z",
-  "manifest_revision": 366,
+  "manifest_revision": 367,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26283,7 +26283,7 @@
         "phase1-integration-pr69-safety-recovery-cycle139-1",
         "phase1-integration-pr69-metrology-cycle139-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T05:42:23Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T05:42:23Z",
@@ -26306,9 +26306,9 @@
       "provenance": {
         "repository": "dev091/Project-Om",
         "cycle_id": "20260916T050725Z",
-        "source_operations_head": "97c6593cc82853fa1013464bc234f248ef21efc7",
-        "source_state_blob": "2bf751921131c78db656bcfdc2bd5e85c05d519b",
-        "source_state_revision": 365,
+        "source_operations_head": "52bf62c999db7ff9be5fd9490afee6f7c20d21c5",
+        "source_state_blob": "4aec51b87418a4e2feba84a2dc2a07f9733fe767",
+        "source_state_revision": 366,
         "target_pr": 69,
         "target_head": "3b29017f475cc5531263e025146d1ddb6a457c31",
         "target_tree": "ce8c0958996a1e8263291c281a4485532bcca7d0",
@@ -26318,9 +26318,49 @@
         "metrology_result_blob": "76634c83ebedfaed006efe38f91c9136f68a583b",
         "blocking_verdict": "REJECT_REPOSITORY_METADATA_CAN_ALTER_IDENTITY_TRAVERSAL",
         "authenticated_bodies": "0/4",
-        "gate_promotions": 0
-      }
+        "gate_promotions": 0,
+        "verdict": "PASS_BOUNDED_VERIFIER_V8_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+        "candidate_pr": 70,
+        "candidate_branch": "integration/phase1-pr69-verifier-v8-cycle139",
+        "candidate_head": "b444b09de754964258ed648af2b00657c398377c",
+        "candidate_tree": "a9b32a2412ecbb58e06e4aae16f2421d5331cd38",
+        "payload_commit": "f40a8ad929fcd36503e1f9caadad6e040b5a37a5",
+        "payload_tree": "dc42edcd39e0a58d67993ba4a9e7ff51ef9bc6ba",
+        "manifest_blob": "3170fc7a9e6674f3809cfd2850a0e5bfa52a7425",
+        "manifest_bytes": 5047,
+        "manifest_sha256": "949952c493c68412a3adfa2bb79877257bf4ad996367570870512611dd8c4b1e",
+        "manifest_payloads": 12,
+        "manifest_preimage_bytes": 3386,
+        "manifest_root": "13b2fe97be77ccb73dd2bce400d8917425ab87178708f1064f305cce9eceda88",
+        "result_blob": "5b071c7845edfd08298b7d459433b6072ebfb866",
+        "tests_blob": "c00775545f8494b79b46607f0866aca549f4e778",
+        "verifier_blob": "340d63adb5f32d91259d62d103bd4b1f1cedadce",
+        "reproduced_rejected_v7": "2/2 unsafe accepts at 15 payloads,3 operations commands,24 candidate commands",
+        "metadata_matrix_executions": 32,
+        "typed_rejects": 26,
+        "safe_exact_accepts": 6,
+        "unsafe_accepts": 0,
+        "untyped_errors": 0,
+        "premature_callbacks": 0,
+        "deadlocks": 0,
+        "leaks": 0,
+        "drift": 0,
+        "acceptance_per_run": 499,
+        "total_suite_executions": 998,
+        "compileall": "2/2",
+        "direct_git": "2/2 at 24 payloads,3 operations commands,32 candidate commands",
+        "diagnostic_setup_failures": [
+          "aggregate import path failure",
+          "fresh runtime missing local .git"
+        ],
+        "pr_state": "open_draft_unmerged",
+        "runtime_window": "2026-09-16T05:52:04Z--2026-09-16T06:10:06Z"
+      },
+      "finished_at": "2026-09-16T06:10:06Z",
+      "output": "PASS_BOUNDED_VERIFIER_V8_CANDIDATE_PENDING_INDEPENDENT_REVIEW. Draft PR70 frozen headb444b09d/treea9b32a24; payloadf40a8ad9/treedc42edcd. Reproduced rejected v7 metadata traversal accept2/2 at15 payloads/3 ops/24 candidate commands. v8 metadata matrix32:26 typed rejects,6 safe accepts,0 unsafe/untyped/premature/deadlock/leak/drift. Acceptance499/run x2=998/998;compileall2/2;direct real-Git2/2 at24/3/32. Manifest12 payloads,3386-byte root13b2fe97. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge; independent reviews pending.",
+      "output_sha256": "b88b091635be527127b88aca7b392ce11117ac0462fa4f98c523ece2dbd742fe",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T05:42:23Z"
+  "updated_at": "2026-09-16T06:12:33Z"
 }
