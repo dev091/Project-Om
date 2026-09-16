@@ -1,0 +1,62 @@
+{
+  "schema_version": "project-om.cycle142-brahma-contract-v9-independent-metrology.v1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "runtime_id": "/root/cycle142_brahma_metrology",
+  "target": {
+    "pull_request": 71,
+    "head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
+    "tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
+    "manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
+    "artifact_payload_root_sha256": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa"
+  },
+  "authentication": {
+    "open": true,
+    "draft": true,
+    "unmerged": true,
+    "exact_topology": true,
+    "manifest_only_final_commit": true,
+    "payloads_exact": "40/40",
+    "artifact_identity_mismatches": 0,
+    "operations_authority_repository_authenticated": true,
+    "proposed_external_authority_used": false
+  },
+  "reproduction": {
+    "pre_fix": "33/49 invalid rejected, 16 unsafe accepts, 8/8 controls",
+    "historical": "54/54 twice",
+    "implementation": "15/15 twice",
+    "independent_v9": "52/52 twice",
+    "manifest_probes": "10/10 twice",
+    "focused": "21/21 twice",
+    "affected": "57/57 twice",
+    "startup": "3/3 twice",
+    "full": "241/241 twice",
+    "compileall": "0 errors twice",
+    "water": "7424 bytes, SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6, byte-identical"
+  },
+  "blockers": [
+    {
+      "id": "C142-MET-B01",
+      "severity": "BLOCKING",
+      "finding": "Deleting a trusted worktree leaf before verification raises FileNotFoundError from worktree_blob leaf lstat instead of a typed ValueError or TypeError.",
+      "fresh_runs": "2/2",
+      "untyped_errors_per_run": 1
+    },
+    {
+      "id": "C142-MET-B02",
+      "severity": "BLOCKING",
+      "finding": "Deleting a trusted worktree parent directory before verification raises FileNotFoundError from worktree_blob parent lstat instead of a typed ValueError or TypeError.",
+      "fresh_runs": "2/2",
+      "untyped_errors_per_run": 1
+    }
+  ],
+  "scientific_boundary": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_external_bodies": "0/4",
+    "unknowns_explicit": true,
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "promotions": 0,
+    "physical_or_scientific_capability_claim": false
+  },
+  "verdict": "REJECT"
+}

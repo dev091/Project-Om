@@ -1,0 +1,26 @@
+{
+  "schema_version": "project-om.cycle142-brahma-contract-v9-metrology-attempts.v1",
+  "attempts": [
+    {
+      "ids": ["replay-a", "replay-b"],
+      "status": "BLOCKED_INVALID_LOCAL_SETUP",
+      "error": "target repository origin is not the fixed Project Om repository",
+      "tests_completed": 0,
+      "diagnosis": "the isolated target clone retained a local-path origin"
+    },
+    {
+      "id": "replay-c",
+      "status": "COMPLETED_WITH_DISCREPANCY",
+      "invalid_rejected": "52/52",
+      "controls": "5/5",
+      "finding": "one non-regular-file case surfaced FileNotFoundError rather than ValueError; replay output drifted from replay-d"
+    },
+    {
+      "id": "replay-d",
+      "status": "COMPLETED",
+      "invalid_rejected": "52/52",
+      "controls": "5/5",
+      "unsafe_accepts": 0
+    }
+  ]
+}

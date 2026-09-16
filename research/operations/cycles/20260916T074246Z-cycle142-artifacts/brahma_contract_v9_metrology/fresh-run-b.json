@@ -1,0 +1,67 @@
+{
+  "control": {
+    "changed_paths": 44,
+    "mismatches": 0,
+    "payloads": 40,
+    "preimage_bytes": 11075,
+    "root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa"
+  },
+  "probes": [
+    {
+      "case": "reverse-payload-order",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "duplicate-payload",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "omit-payload",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "wrong-root",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "boolean-count",
+      "error": "TypeError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "payload-extra-field",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "changed-path-reverse",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "changed-path-omit",
+      "error": "ValueError",
+      "observed": "REJECT"
+    },
+    {
+      "case": "duplicate-json-key",
+      "error": "DuplicateKey",
+      "observed": "REJECT"
+    },
+    {
+      "case": "payload-extra-lf",
+      "error": "IdentityMismatch",
+      "observed": "REJECT"
+    }
+  ],
+  "schema_version": "project-om.cycle142-brahma-contract-v9-metrology-fresh.v1",
+  "summary": {
+    "rejected": 10,
+    "total": 10,
+    "unsafe_accepts": 0
+  }
+}
