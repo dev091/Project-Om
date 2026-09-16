@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 294,
-    "failed": 101,
+    "completed": 296,
+    "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T062029Z",
-  "manifest_revision": 368,
+  "manifest_revision": 369,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26365,7 +26365,7 @@
       "dependencies": [
         "phase1-integration-metadata-isolation-verifier-v8-cycle139-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T06:20:29Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T06:20:29Z",
@@ -26390,7 +26390,9 @@
         "authority_bytes": 1026,
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "pr_state": "open_draft_unmerged"
+        "pr_state": "open_draft_unmerged",
+        "attempt_status": "interrupted_after_testing_before_publication",
+        "recovery_task_id": "phase1-integration-pr70-safety-recovery-cycle140-1"
       },
       "task_id": "phase1-integration-pr70-safety-cycle140-1",
       "team_id": "safety_ethics_governance",
@@ -26406,13 +26408,17 @@
         "Publish distinct immutable manifest-last Safety evidence with exact PASS/REJECT/BLOCKED verdict and counters; no code or capability claim."
       ],
       "run_id": "20260916T062029Z-pr70-safety",
-      "execution_reference": "/root/cycle140_pr70_safety"
+      "execution_reference": "/root/cycle140_pr70_safety",
+      "finished_at": "2026-09-16T06:35:00Z",
+      "output": "INTERRUPTED_PLATFORM_FILTER after exact PR70 review execution; no final artifact published in this attempt. Single diagnosed recovery completed.",
+      "output_sha256": "52f1355dd66346c9c77042836c2fccbded6c9e250b963587e633c98801949356",
+      "error": "Platform filter interrupted final response; recovered once with narrow benign code-quality scope."
     },
     {
       "dependencies": [
         "phase1-integration-metadata-isolation-verifier-v8-cycle139-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T06:20:29Z",
       "backend": "ChatGPT task-scoped collaboration agent",
       "started_at": "2026-09-16T06:20:29Z",
@@ -26437,7 +26443,34 @@
         "authority_bytes": 1026,
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "pr_state": "open_draft_unmerged"
+        "pr_state": "open_draft_unmerged",
+        "verdict": "PASS_INDEPENDENT_REPRODUCTION",
+        "publication_exact": "12/12",
+        "canonical_preimage_bytes": 3386,
+        "canonical_root": "13b2fe97be77ccb73dd2bce400d8917425ab87178708f1064f305cce9eceda88",
+        "authority_git_commands": 3,
+        "suite_executions": "499 x2 = 998",
+        "direct_git": "24 payloads,3 operations commands,32 candidate commands x2",
+        "compileall": "2/2",
+        "metadata_matrix_executions": 32,
+        "typed_rejects": 26,
+        "safe_exact_accepts": 6,
+        "unsafe_accepts": 0,
+        "untyped_errors": 0,
+        "evidence_branch": "review/cycle140-pr70-metrology-20260916T062029Z",
+        "evidence_head": "b9f16488cfe60b1d0e33b0ee9115ec91d310cf34",
+        "evidence_tree": "338d20416364bea9398e8f4a8e67e02bc8eb408a",
+        "evidence_payload_commit": "8ebb788cc5df8eb693b979f721e387548b6c9f67",
+        "evidence_payload_tree": "9f9a0db5c145dc33800b395ffc71c1c0ef818517",
+        "evidence_manifest_blob": "93e2e30a8282d7380735da0288fc3b0b08aedf7e",
+        "evidence_manifest_bytes": 5519,
+        "evidence_payloads": 12,
+        "evidence_root": "5cf2c616ca3eea41912ab7899c262359b7fb3af994bcaf76cdd1ad0ce907c99e",
+        "result_json_blob": "3bdc809dd6c929596cb0c74fb07fdd71407403cb",
+        "result_md_blob": "71c1090f90000c1bd7734ed94fcd4b90003aaf29",
+        "commands_blob": "c06c780268e6a66e7690fad2433940cc5dfaca78",
+        "diagnostic_failures_retained": true,
+        "runtime_window": "2026-09-16T06:20:29Z--2026-09-16T06:46:01Z"
       },
       "task_id": "phase1-integration-pr70-metrology-cycle140-1",
       "team_id": "metrology_verification",
@@ -26453,8 +26486,81 @@
         "Freshly test metadata/framing/order/set/authority/topology/environment contradictions and publish distinct immutable manifest-last Metrology evidence with discrepancies and verdict."
       ],
       "run_id": "20260916T062029Z-pr70-metrology",
-      "execution_reference": "/root/cycle140_pr70_metrology"
+      "execution_reference": "/root/cycle140_pr70_metrology",
+      "finished_at": "2026-09-16T06:46:01Z",
+      "output": "PASS_INDEPENDENT_REPRODUCTION. PR70 12/12 exact,3386-byte root13b2fe97; authority exact1026 bytes via3 operations commands. Two environments499/runx2=998;direct24/3/32x2;compileall2;metadata matrix32 with26 typed rejects,6 safe accepts,0 unsafe/untyped. Evidence headb9f16488 root5cf2c616. Diagnostics retained. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge.",
+      "output_sha256": "7a19fd4d0692bafb02c3e5cd14e4eeb9d81dffff0f16ace53e4beda85c90feed",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-metadata-isolation-verifier-v8-cycle139-1",
+        "phase1-integration-pr70-safety-cycle140-1"
+      ],
+      "status": "completed",
+      "queued_at": "2026-09-16T06:35:00Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T06:35:00Z",
+      "task_id": "phase1-integration-pr70-safety-recovery-cycle140-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Benign exact-head PR70 safety-contract recovery after platform-filtered response.",
+      "ownership": "Read-only exact PR70 Safety recovery; immutable evidence only under Cycle140 integration_verifier_v8_safety. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "acceptance_criteria": [
+        "Reuse authenticated exact checkout and completed bounded code-quality conformance.",
+        "Publish non-weaponized PASS/REJECT/BLOCKED with exact manifest-last evidence.",
+        "Preserve first filtered attempt separately; Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge."
+      ],
+      "run_id": "20260916T062029Z-pr70-safety-recovery",
+      "execution_reference": "/root/cycle140_pr70_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T062029Z",
+        "source_operations_head": "9c3075f5e12250d40d1844ecab4b738ffd05a9b7",
+        "source_state_blob": "3c9102d3a016cc74e8b5ccc46907de9ac5b991dc",
+        "source_state_revision": 368,
+        "target_pr": 70,
+        "target_head": "b444b09de754964258ed648af2b00657c398377c",
+        "target_tree": "a9b32a2412ecbb58e06e4aae16f2421d5331cd38",
+        "verdict": "PASS_BOUNDED_VERIFIER_V8_SAFETY_CONTRACT",
+        "acceptance": "499 x2 = 998",
+        "compileall": "2/2",
+        "direct_git": "24 payloads,3 operations commands,32 candidate commands x2",
+        "conformance_executions": 156,
+        "typed_rejects": 144,
+        "safe_exact_accepts": 12,
+        "unsafe_accepts": 0,
+        "untyped_errors": 0,
+        "premature_callbacks": 0,
+        "deadlocks": 0,
+        "leaks": 0,
+        "drift": 0,
+        "reproduced_rejected_v7": "2/2",
+        "evidence_branch": "evidence/cycle140-pr70-safety-review-1",
+        "evidence_head": "9f1578fd02cb8497ec94a634a09fd71dc15177c6",
+        "evidence_tree": "f54dc691565f8ec4ebef526c98dc1baea6c6227a",
+        "evidence_payload_commit": "4335e6be004e853b221cb2c0cea028b2a98706d9",
+        "evidence_payload_tree": "ccb89ec0a3c77df2983dc5f6b5c7b963b88f6f9",
+        "evidence_manifest_blob": "6643fa43d472034a29a8cd7e2bde82843643e645",
+        "evidence_manifest_bytes": 17551,
+        "evidence_manifest_sha256": "6591cb0b53f7e23f8b262c701a12fdd8979b8d339217fb4ddeac8f6b26016244",
+        "evidence_payloads": 46,
+        "evidence_preimage_bytes": 13684,
+        "evidence_root": "04754b8c0f5b1e0960918e1da628c464d9da33ee41a4bdbb382f2ef5c1feb0ba",
+        "result_json_blob": "23a0407db6593373675c00137bc04abdf1f9d5c7",
+        "result_md_blob": "4996299160a9d2f1e34ec13be9523d657e65db47",
+        "commands_blob": "cf1dfaf872f879334f5f335587312f1193bc322c",
+        "first_attempt": "platform-filtered and separately failed-preserved",
+        "runtime_window": "2026-09-16T06:20:29Z--2026-09-16T06:46:15Z",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      },
+      "finished_at": "2026-09-16T06:46:15Z",
+      "output": "PASS_BOUNDED_VERIFIER_V8_SAFETY_CONTRACT. PR70 acceptance499/runx2=998;compileall2/2;direct24 payloads/3 operations/32 candidate commandsx2. Defensive conformance156:144 typed rejects,12 safe exact accepts,0 unsafe/untyped/premature/deadlock/leak/drift. Retained v7 defect reproduced2/2 and v8 rejected before candidate Git. Evidence head9f1578fd,manifest46 payloads root04754b8c. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge.",
+      "output_sha256": "f896ce8e3515c8ade5d5572a5ce7138e9538f8677f37ddf43f96a2fd9bfb9cf5",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T06:20:29Z"
+  "updated_at": "2026-09-16T06:49:29Z"
 }
