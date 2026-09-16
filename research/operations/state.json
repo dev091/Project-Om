@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 297,
+    "completed": 298,
     "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T070157Z",
-  "manifest_revision": 372,
+  "manifest_revision": 373,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26645,7 +26645,7 @@
         "phase1-integration-pr70-metrology-cycle140-1",
         "phase1-integration-pr70-safety-recovery-cycle140-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T07:12:46Z",
       "started_at": "2026-09-16T07:12:46Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -26675,9 +26675,79 @@
         "pr3_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
         "pr70_head": "b444b09de754964258ed648af2b00657c398377c",
         "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "verdict": "GATES_OPEN_NEXT_TASK_READY",
+        "gate_dispositions": {
+          "core_ci": "UNVERIFIED",
+          "canonical_schemas": "PASS",
+          "structural_decomposition": "PASS_STRUCTURE_ONLY_0/8_EVIDENCE",
+          "fail_closed_feasibility": "REJECT",
+          "provenance_fingerprint": "PASS_DETERMINISTIC_ONLY",
+          "safe_benchmark": "REJECT",
+          "current_main_import_schema": "PASS",
+          "source_bodies": "BLOCKED_0/4",
+          "vishnu": "REJECT",
+          "mahesh": "REJECT_DIGITAL_ONLY",
+          "brahma_blueprint": "REJECT",
+          "science_unknowns": "UNVERIFIED"
+        },
+        "evidence_branch": "evidence/cycle141-phase1-exit-gate-truth-audit-1",
+        "evidence_head": "4fa14357de8c43a3ab599c79868278f63ca91a65",
+        "evidence_tree": "a652597c797e864b53f5432c2c7462f18d162741",
+        "evidence_payload_commit": "eda0a52b4e0cda55045cb424d1cd229a745737b0",
+        "evidence_payload_tree": "3541209745e2131ee3bba58104dd9b1be0fa6e47",
+        "evidence_payloads": 6,
+        "evidence_manifest_blob": "34deae0da8a9123a6b1a8d94e5cea6e2b375c412",
+        "evidence_root": "898fc46aa508c09b662d5b6392cab220c90878d48bc9e5d9d8126d8941a7ff06",
+        "gate_matrix_blob": "60893865c2a103d01d3ece38664ca25100cf68ba",
+        "result_blob": "2ac2026338afdf5fb7dc11d585967388ab614930",
+        "next_task_blob": "dbcc5113a173d1a4f94570dcb7d299777f0bcf75",
+        "runtime_window": "2026-09-16T07:12:46Z--2026-09-16T07:27:35Z"
+      },
+      "finished_at": "2026-09-16T07:27:35Z",
+      "output": "GATES_OPEN_NEXT_TASK_READY. Phase1 remains IN_PROGRESS. Canonical schemas,structural decomposition contract,provenance fingerprint and current-main import/schema gates pass; core CI is unverified on PR70; feasibility,first safe benchmark,Vishnu,Mahesh and evidence-backed Brahma gates remain rejected. Bodies0/4,promotions0. Next ready: rights-cleared SRC-WAT-007 publisher-path acquisition only. Evidence head4fa14357,manifest6 payloads,root898fc46a.",
+      "output_sha256": "cab2dc00d74a29132d23fa3980dfb21e6ab12c20bb47f89f582d7cc981aff56e",
+      "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-exit-gate-truth-audit-cycle141-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T07:27:35Z",
+      "started_at": "2026-09-16T07:27:35Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "task_id": "phase1-src-wat-007-acquisition-cycle141-1",
+      "team_id": "chemistry_molecular",
+      "role": "literature_reviewer",
+      "agent_id": "chemistry_molecular::literature_reviewer",
+      "question": "Can the already rights-cleared NIST/NBS primary water-calorimetry body SRC-WAT-007 be independently acquired and byte-authenticated through a publisher-controlled path,without relabelling permission-blocked bodies or claiming scientific validation?",
+      "ownership": "Read-only official-source acquisition/provenance assessment for SRC-WAT-007. May publish immutable evidence under Cycle141 src_wat_007_acquisition on one evidence branch. No source/candidate/main/operations-state/PR-metadata changes; no permission requests,external messages,paid APIs,credentials/billing/permissions,deployment or physical action.",
+      "acceptance_criteria": [
+        "Authenticate source commit,operations head,rights evidence head,trust/water manifest blobs and exact SRC-WAT-007 locator before retrieval.",
+        "Acquire only from official publisher-controlled HTTPS path with no proxy/caller body trust; retain status,final locator/redirect chain,UTC time,media type,exact bytes/count/SHA-256.",
+        "Obtain a second independent authenticated acquisition and require exact body equality or typed mismatch; do not manufacture independence.",
+        "Bind source ID,locator,publisher,rights disposition,receipts and body into manifest-last immutable evidence; malformed/missing/mismatched inputs fail closed.",
+        "Keep SRC-WAT-001/002/003 WITHHOLD_PENDING_EXPLICIT_PERMISSION. Keep overall bodies0/4 unless every required first/second/full SRC-WAT-007 binding passes; no promotion/merge/capability claim."
+      ],
+      "run_id": "20260916T070157Z-src-wat-007-acquisition",
+      "execution_reference": "/root/cycle141_src_wat_007",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T070157Z",
+        "source_operations_head": "9d0dd0458cc7db2b5be6f0c0803e89b17bd47624",
+        "source_state_blob": "33b799df57f3eb75d129701d809e002a14f49880",
+        "source_state_revision": 372,
+        "source_commit": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "rights_evidence_head": "4ca6c442cde4464de7a72fc4677253627b9d5643",
+        "trust_manifest_blob": "316db32eedbdb6c14996d281883ed60f8911613d",
+        "water_manifest_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+        "next_task_head": "4fa14357de8c43a3ab599c79868278f63ca91a65",
+        "next_task_blob": "dbcc5113a173d1a4f94570dcb7d299777f0bcf75",
+        "authenticated_bodies": "0/4",
         "gate_promotions": 0
       }
     }
   ],
-  "updated_at": "2026-09-16T07:16:16Z"
+  "updated_at": "2026-09-16T07:27:35Z"
 }
