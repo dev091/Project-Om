@@ -1,0 +1,17 @@
+python3 cycle144_pr73_metrology/independent_metrology.py cycle144_pr73_metrology_exact_v2 cycle144_pr73_metrology/run-a/publication.json
+python3 cycle144_pr73_metrology/independent_metrology.py cycle144_pr73_metrology_exact_v2 cycle144_pr73_metrology/run-b/publication.json
+python3 cycle144_helpers/replay_matrices.py cycle144_pr73_metrology_exact_v2 cycle144_pr73_metrology/matrices
+python3 cycle144_helpers/replay_historical54.py cycle144_pr73_metrology_exact_v2 cycle144_pr73_metrology/historical-a
+python3 cycle144_helpers/replay_historical54.py cycle144_pr73_metrology_exact_v2 cycle144_pr73_metrology/historical-b
+python3 -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_brahma_contract_v10
+python3 -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract
+python3 -m unittest -v tests.test_council_startup
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q src tests
+python3 -m src.simulation.water_reference
+
+The publication replay, repository suites, compileall and water command were run twice.
+The retained implementation and independent commands each execute their a/b repetitions.
+The first historical-b process was interrupted by the outer execution window after the
+first historical run had completed. It was preserved separately; one diagnosed retry
+completed and matched historical-a byte for byte.
