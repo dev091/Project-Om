@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260916T050725Z",
-  "manifest_revision": 367,
+  "cycle_id": "20260916T062029Z",
+  "manifest_revision": 368,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26360,7 +26360,101 @@
       "output": "PASS_BOUNDED_VERIFIER_V8_CANDIDATE_PENDING_INDEPENDENT_REVIEW. Draft PR70 frozen headb444b09d/treea9b32a24; payloadf40a8ad9/treedc42edcd. Reproduced rejected v7 metadata traversal accept2/2 at15 payloads/3 ops/24 candidate commands. v8 metadata matrix32:26 typed rejects,6 safe accepts,0 unsafe/untyped/premature/deadlock/leak/drift. Acceptance499/run x2=998/998;compileall2/2;direct real-Git2/2 at24/3/32. Manifest12 payloads,3386-byte root13b2fe97. Phase1 IN_PROGRESS,bodies0/4,promotions0,no merge; independent reviews pending.",
       "output_sha256": "b88b091635be527127b88aca7b392ce11117ac0462fa4f98c523ece2dbd742fe",
       "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-metadata-isolation-verifier-v8-cycle139-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T06:20:29Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T06:20:29Z",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T062029Z",
+        "source_operations_head": "94ea21fd68a603cb58a175d2174bfcfa24635fa6",
+        "source_state_blob": "09080bc2453ddc45be14a41860495197a6f5e34e",
+        "source_state_revision": 367,
+        "target_pr": 70,
+        "target_head": "b444b09de754964258ed648af2b00657c398377c",
+        "target_tree": "a9b32a2412ecbb58e06e4aae16f2421d5331cd38",
+        "target_payload_commit": "f40a8ad929fcd36503e1f9caadad6e040b5a37a5",
+        "target_payload_tree": "dc42edcd39e0a58d67993ba4a9e7ff51ef9bc6ba",
+        "target_manifest_blob": "3170fc7a9e6674f3809cfd2850a0e5bfa52a7425",
+        "target_manifest_payloads": 12,
+        "target_manifest_preimage_bytes": 3386,
+        "target_manifest_root": "13b2fe97be77ccb73dd2bce400d8917425ab87178708f1064f305cce9eceda88",
+        "authority_operations_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "authority_bytes": 1026,
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "pr_state": "open_draft_unmerged"
+      },
+      "task_id": "phase1-integration-pr70-safety-cycle140-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR70 verifier-v8 fail closed against repository metadata/object traversal substitution while retaining authority,path,root,mode,topology and bounded-process guarantees?",
+      "ownership": "Read-only exact PR70 Safety review; may publish immutable evidence only at the Cycle140 integration_verifier_v8_safety path on one evidence branch. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR70 head/tree,parent,payload tree,manifest blob and exact operations authority before testing.",
+        "Run supplied v8,retained v7/v6.1,integration,root,workbench,startup,full,direct Git and compileall checks on the frozen exact checkout; inspect actual logs.",
+        "Twice execute fresh defensive conformance for loose/packed replacement metadata,shallow/graft/alternates,commondir/worktree and repository/local/global/system config,object identity substitution,root/env confusion and ordinary benign variants.",
+        "Retest framing/schema/type/order/set/mode/body,path Unicode/Windows/ADS/terminal forms,symlinked components,streaming limits,timeouts and process cleanup; require typed rejection before unsafe operations.",
+        "Publish distinct immutable manifest-last Safety evidence with exact PASS/REJECT/BLOCKED verdict and counters; no code or capability claim."
+      ],
+      "run_id": "20260916T062029Z-pr70-safety",
+      "execution_reference": "/root/cycle140_pr70_safety"
+    },
+    {
+      "dependencies": [
+        "phase1-integration-metadata-isolation-verifier-v8-cycle139-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T06:20:29Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T06:20:29Z",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T062029Z",
+        "source_operations_head": "94ea21fd68a603cb58a175d2174bfcfa24635fa6",
+        "source_state_blob": "09080bc2453ddc45be14a41860495197a6f5e34e",
+        "source_state_revision": 367,
+        "target_pr": 70,
+        "target_head": "b444b09de754964258ed648af2b00657c398377c",
+        "target_tree": "a9b32a2412ecbb58e06e4aae16f2421d5331cd38",
+        "target_payload_commit": "f40a8ad929fcd36503e1f9caadad6e040b5a37a5",
+        "target_payload_tree": "dc42edcd39e0a58d67993ba4a9e7ff51ef9bc6ba",
+        "target_manifest_blob": "3170fc7a9e6674f3809cfd2850a0e5bfa52a7425",
+        "target_manifest_payloads": 12,
+        "target_manifest_preimage_bytes": 3386,
+        "target_manifest_root": "13b2fe97be77ccb73dd2bce400d8917425ab87178708f1064f305cce9eceda88",
+        "authority_operations_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "authority_bytes": 1026,
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0,
+        "pr_state": "open_draft_unmerged"
+      },
+      "task_id": "phase1-integration-pr70-metrology-cycle140-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR70 verifier-v8 publication,12-payload root,metadata-isolation behavior and 998-suite accounting be independently reproduced in fresh environments?",
+      "ownership": "Read-only exact PR70 Metrology review; may publish immutable evidence only at the Cycle140 integration_verifier_v8_metrology path on one evidence branch. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR70 ancestry,payload commit/tree,manifest-only head and open-draft state.",
+        "Independently read authority through exact operations commit/path/blob/body and verify declared operations command count without caller/worktree substitution.",
+        "Read every PR70 payload from frozen tree; recompute 12/12 mode/blob/byte/SHA,3386-byte canonical preimage and exact root.",
+        "Replay v8,retained v7/v6.1,integration,root,workbench,startup,full,direct Git and compileall twice under two ordinary environment variations; reconcile 499/run and 998 total from actual logs.",
+        "Freshly test metadata/framing/order/set/authority/topology/environment contradictions and publish distinct immutable manifest-last Metrology evidence with discrepancies and verdict."
+      ],
+      "run_id": "20260916T062029Z-pr70-metrology",
+      "execution_reference": "/root/cycle140_pr70_metrology"
     }
   ],
-  "updated_at": "2026-09-16T06:12:33Z"
+  "updated_at": "2026-09-16T06:20:29Z"
 }
