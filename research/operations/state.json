@@ -6,8 +6,8 @@
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
-  "cycle_id": "20260916T025659Z",
-  "manifest_revision": 361,
+  "cycle_id": "20260916T040711Z",
+  "manifest_revision": 362,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -25831,7 +25831,101 @@
       "output": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEWS. Draft PR68 frozen head 693e8b3f/tree f2de6032; payload 90af6201/tree 351351ed. External operations authority d025cbb3/d7127b45 was sole final publication identity; candidate self-authority rejected. Fresh v6.1 12/12 x2, retained v6 6/6 x2, direct exact-checkout verify 8 payloads/18 Git commands x2, compileall exit0 x2; unexpected accepts/untyped/drift 0. Manifest 15/15, 4360-byte root 9a73cf82. Phase1 IN_PROGRESS, bodies 0/4, promotions 0, no merge; independent reviews pending.",
       "output_sha256": "1f4adf0d58c96f340d96293cee60e56b60140eab0b29bfb512007d3849fc3115",
       "error": null
+    },
+    {
+      "dependencies": [
+        "phase1-integration-external-authority-verifier-v6-1-recovery-cycle137-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T04:07:11Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T04:07:11Z",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T040711Z",
+        "source_operations_head": "f66910783066c7135bfe8efabb4cd486084326d3",
+        "source_state_blob": "939fe906f5569f5b379fd59a5a1bc81d237cd405",
+        "source_state_revision": 361,
+        "target_pr": 68,
+        "target_head": "693e8b3f78d883ea1cbe92113e61886bc2b2c29d",
+        "target_tree": "f2de6032698cb15944a37c07e6aa12584817473d",
+        "target_manifest_blob": "b0741379fdb616b83872e09eca61e22fb48d3bd9",
+        "target_manifest_payloads": 15,
+        "target_manifest_preimage_bytes": 4360,
+        "target_manifest_root": "9a73cf82369396c80cf01e7f55d2f3a3b6bc609ed0e152e855d0be58f2f64ba8",
+        "external_authority_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      },
+      "desired_outcomes": [
+        "Independent exact-head PR68 Safety disposition",
+        "Verify fail-closed authority,path,root,mode,environment and pre-operation boundaries"
+      ],
+      "ownership": "Read-only exact PR68 Safety review; may publish immutable evidence only at the Cycle138 integration_verifier_v6_1_safety path on one new evidence branch. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr68-safety-cycle138-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR68 fail closed when final publication identity comes only from the separately pinned operations authority, including ordinary negative conformance for lineage,framing,schema,path,mode,root and Git environment inputs?",
+      "acceptance_criteria": [
+        "Authenticate exact PR68/PR67 ancestry, payload commit/tree, manifest blob and separate authority commit/path/blob before testing.",
+        "Run supplied v6.1,v6 and direct exact-checkout checks on frozen head; inspect actual logs rather than summaries.",
+        "Execute a fresh negative-conformance matrix twice for substituted authority/revisions, duplicate or extra keys, framing/type/order/set changes, control/nonportable paths, invalid scalar text, mode mismatch, symlinked root components and inherited Git repository variables.",
+        "Require typed rejection before unsafe repository operations; record unexpected accepts,untyped errors,callbacks,deadlocks,time/output bounds and drift exactly.",
+        "Publish distinct immutable Safety evidence with an exact PASS/REJECT/BLOCKED verdict; no code or candidate changes and no capability claim."
+      ],
+      "run_id": "20260916T040711Z-pr68-safety",
+      "execution_reference": "/root/cycle138_pr68_safety"
+    },
+    {
+      "dependencies": [
+        "phase1-integration-external-authority-verifier-v6-1-recovery-cycle137-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T04:07:11Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "started_at": "2026-09-16T04:07:11Z",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T040711Z",
+        "source_operations_head": "f66910783066c7135bfe8efabb4cd486084326d3",
+        "source_state_blob": "939fe906f5569f5b379fd59a5a1bc81d237cd405",
+        "source_state_revision": 361,
+        "target_pr": 68,
+        "target_head": "693e8b3f78d883ea1cbe92113e61886bc2b2c29d",
+        "target_tree": "f2de6032698cb15944a37c07e6aa12584817473d",
+        "target_manifest_blob": "b0741379fdb616b83872e09eca61e22fb48d3bd9",
+        "target_manifest_payloads": 15,
+        "target_manifest_preimage_bytes": 4360,
+        "target_manifest_root": "9a73cf82369396c80cf01e7f55d2f3a3b6bc609ed0e152e855d0be58f2f64ba8",
+        "external_authority_commit": "d025cbb3446ba040730a8aa26c537d7ecf0ba78b",
+        "external_authority_path": "research/operations/authorities/20260916T025659Z-pr67-verifier-v6-authority.json",
+        "external_authority_blob": "d7127b45a44594f0830c4d61f4511a5bc829ce50",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      },
+      "desired_outcomes": [
+        "Independent exact-head PR68 Metrology disposition",
+        "Mechanically reproduce authority,topology,artifact root and execution counts"
+      ],
+      "ownership": "Read-only exact PR68 Metrology review; may publish immutable evidence only at the Cycle138 integration_verifier_v6_1_metrology path on one new evidence branch. No candidate/source/main/operations-state/PR metadata/deployment/external-message/paid-API/credential/permission/physical writes.",
+      "task_id": "phase1-integration-pr68-metrology-cycle138-1",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "question": "Can frozen PR68's external operations authority, exact repository topology,15-payload canonical root and reported executions be independently reproduced on fresh environments?",
+      "acceptance_criteria": [
+        "Authenticate exact PR68/PR67 ancestry,payload commit/tree,manifest-only publication head and open-draft state.",
+        "Independently fetch and parse the 1,026-byte operations authority at its exact commit/path/blob; verify it alone supplies final publication identity.",
+        "Read every PR68 payload from the frozen repository tree; recompute 15/15 mode/blob/byte/SHA bindings,4,360-byte canonical preimage and root 9a73cf82369396c80cf01e7f55d2f3a3b6bc609ed0e152e855d0be58f2f64ba8.",
+        "Replay fresh v6.1,retained v6,direct Git and compileall twice in at least two ordinary environment variations; reconcile exact counts and inspect logs.",
+        "Freshly test framing/order/set/authority/topology/environment contradictions and publish distinct immutable Metrology evidence with exact discrepancies and verdict."
+      ],
+      "run_id": "20260916T040711Z-pr68-metrology",
+      "execution_reference": "/root/cycle138_pr68_metrology"
     }
   ],
-  "updated_at": "2026-09-16T03:27:55Z"
+  "updated_at": "2026-09-16T04:07:11Z"
 }
