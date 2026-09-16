@@ -1,0 +1,36 @@
+{
+  "blocking_findings": [
+    {
+      "condition": "GIT_DIR inherited by pinned /usr/bin/git redirects all repository reads away from the validated repository_root",
+      "falsification": "clear/reject repository-affecting Git environment variables and execute Git with a closed environment anchored to an authenticated absolute git-dir/work-tree; the same probe must typed-reject before any alternate repository read",
+      "id": "C136-M01",
+      "observed_per_environment": {
+        "unsafe_accepts": 1,
+        "untyped_errors": 0
+      },
+      "reproduction": "set GIT_DIR to the exact candidate .git directory; pass an empty unrelated directory as repository_root; verify_manifest accepts",
+      "severity": "blocking"
+    }
+  ],
+  "gate_boundaries": {
+    "authenticated_external_bodies": "0/4",
+    "merged": false,
+    "phase1": "IN_PROGRESS",
+    "promotions": 0,
+    "scientific_or_physical_certification": false
+  },
+  "manifest": {
+    "mismatches": 0,
+    "payloads": 30,
+    "preimage_bytes": 7918,
+    "root": "9cdd161e25f1a793d496fb65f8c418b8a518f2975bc99896824b37a0caee869c"
+  },
+  "supplied_replay": {
+    "drift": 0,
+    "failures": 0,
+    "tests": 1060,
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "verdict": "REJECT_ENVIRONMENT_REDIRECTS_REPOSITORY_AUTHORITY"
+}

@@ -1,0 +1,13 @@
+Cycle136 independent Metrology commands
+Two environments: Python 3.12.14; A PYTHONHASHSEED=17 TZ=UTC LANG=C.UTF-8; B PYTHONHASHSEED=941 TZ=Pacific/Honolulu LANG=C
+python test_manifest_verifier_v5.py -v
+python postfix_challenges_v5.py
+python test_verify_source_map_v3.py -v
+python -m unittest -v tests.test_phase1_combined tests.test_phase1_parallel_combined tests.test_workbench tests.test_source_body_shared_key_mapping tests.test_count_provenance_v18
+python test_root_contract_v4.py -v
+python -m unittest -v tests.test_council_startup
+python -m unittest discover -s tests -p test_*.py -v
+python -m compileall -q src tests examples verifier-v3 verifier-v5
+python verify_source_map_v3.py
+python verify_cycle136_exact.py
+python cycle136_fresh_metrology.py

@@ -1,0 +1,164 @@
+[
+  {
+    "code": "",
+    "expected": "ACCEPT",
+    "name": "positive_fixture",
+    "observed": "ACCEPT"
+  },
+  {
+    "code": "MANIFEST_FRAMING",
+    "expected": "TYPED_REJECT",
+    "name": "framing_crlf",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_JSON",
+    "expected": "TYPED_REJECT",
+    "name": "framing_bom",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_FRAMING",
+    "expected": "TYPED_REJECT",
+    "name": "framing_terminal_tab",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_SCHEMA",
+    "expected": "TYPED_REJECT",
+    "name": "schema_missing_verdict",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_GATE_BOUNDARIES_SCHEMA",
+    "expected": "TYPED_REJECT",
+    "name": "schema_extra_gate_key",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_PAYLOAD_COUNT_TYPE",
+    "expected": "TYPED_REJECT",
+    "name": "type_float_payload_count",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "PAYLOAD_0_BYTES_TYPE",
+    "expected": "TYPED_REJECT",
+    "name": "type_string_payload_bytes",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_DUPLICATE_KEY",
+    "expected": "TYPED_REJECT",
+    "name": "duplicate_nested_payload_key",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "PAYLOAD_0_PATH_ABSOLUTE_OR_SEPARATOR",
+    "expected": "TYPED_REJECT",
+    "name": "path_backslash",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "PAYLOAD_0_PATH_DRIVE",
+    "expected": "TYPED_REJECT",
+    "name": "path_drive",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "PAYLOAD_0_PATH_SEGMENT",
+    "expected": "TYPED_REJECT",
+    "name": "path_empty_segment",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "PAYLOAD_0_PATH_SCOPE",
+    "expected": "TYPED_REJECT",
+    "name": "path_self_manifest",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_PAYLOAD_ORDER",
+    "expected": "TYPED_REJECT",
+    "name": "set_extra_declared",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "GIT_COMMAND_FAILED",
+    "expected": "TYPED_REJECT",
+    "name": "commit_missing_object",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "GIT_PAYLOAD_TREE_VALUE",
+    "expected": "TYPED_REJECT",
+    "name": "tree_wrong_value",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_REJECTED_PARENT_COMMIT_VALUE",
+    "expected": "TYPED_REJECT",
+    "name": "parent_wrong_value",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_PAYLOAD_ROOT_FORMAT",
+    "expected": "TYPED_REJECT",
+    "name": "root_uppercase_hex",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_GATE_BOUNDARIES_VALUE",
+    "expected": "TYPED_REJECT",
+    "name": "gate_bodies_changed",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "GATE_PROMOTIONS_TYPE",
+    "expected": "TYPED_REJECT",
+    "name": "gate_promotions_bool",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_GATE_BOUNDARIES_VALUE",
+    "expected": "TYPED_REJECT",
+    "name": "gate_merged_true",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "MANIFEST_GATE_BOUNDARIES_VALUE",
+    "expected": "TYPED_REJECT",
+    "name": "gate_certification_true",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "",
+    "expected": "ACCEPT_EQUIVALENT_CONTENT",
+    "name": "publication_alternate_commit_metadata",
+    "observed": "ACCEPT"
+  },
+  {
+    "code": "GIT_PUBLICATION_LAST_DIFF",
+    "expected": "TYPED_REJECT",
+    "name": "publication_second_parent",
+    "observed": "TYPED_REJECT"
+  },
+  {
+    "code": "",
+    "expected": "ACCEPT_EQUIVALENT_CONTENT",
+    "name": "publication_manifest_mode_100755",
+    "observed": "ACCEPT"
+  },
+  {
+    "code": "",
+    "expected": "ACCEPT_EQUIVALENT_OBJECT_GRAPH",
+    "name": "repository_symlink_ancestor",
+    "observed": "ACCEPT"
+  },
+  {
+    "code": "",
+    "expected": "TYPED_REJECT",
+    "name": "repository_root_overridden_by_git_dir",
+    "observed": "ACCEPT"
+  }
+]

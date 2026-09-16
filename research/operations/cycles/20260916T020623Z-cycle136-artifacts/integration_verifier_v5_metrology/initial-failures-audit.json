@@ -1,0 +1,33 @@
+{
+  "attempts": [
+    {
+      "command": "python -m unittest -v tests.test_council_startup",
+      "diagnosis": "unsupported host omitted declared FastAPI dependency",
+      "environment": "primary runtime Python 3.12.14",
+      "error": "ModuleNotFoundError: No module named 'fastapi'",
+      "exit": 1
+    },
+    {
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "diagnosis": "same missing FastAPI dependency; no code failure",
+      "environment": "primary runtime Python 3.12.14",
+      "error": "test_council_startup import failed",
+      "exit": 1,
+      "tests_run": 356
+    },
+    {
+      "command": "python verify_source_map_v3.py",
+      "diagnosis": "checkout object graph was not the authenticated frozen repository checkout",
+      "environment": "non-exact local candidate reconstruction",
+      "error": "REJECT GIT_STDOUT_LIMIT",
+      "exit": 1
+    }
+  ],
+  "attempts_retained": 3,
+  "classification": "source transcription; retained negative execution evidence; not relabeled accepted",
+  "single_recovery": {
+    "action": "used the two existing supported Cycle132 virtual environments and the authenticated exact PR63 checkout",
+    "network_install": false,
+    "result": "all required suites and direct repository verification passed twice"
+  }
+}
