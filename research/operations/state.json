@@ -1,13 +1,13 @@
 {
   "council": "Om Research Council",
   "counts": {
-    "completed": 300,
+    "completed": 302,
     "failed": 102,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T074246Z",
-  "manifest_revision": 376,
+  "manifest_revision": 377,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -26840,7 +26840,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-9-recovery-cycle142-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T08:34:15Z",
       "started_at": "2026-09-16T08:34:15Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -26870,19 +26870,37 @@
         "target_tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
         "target_payload_commit": "be33ada6e46d1e6151f8d5e767953e004a5a75e9",
         "target_manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
-        "evidence_root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "evidence_root": "d1fdc1e673ff9391c8b3ff6fb10980639e6c636d337229302613ce2af7f9028a",
         "basis_pr": 22,
         "basis_head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent adversarial safety challenge"
-      }
+        "review_scope": "independent adversarial safety challenge",
+        "verdict": "REJECT",
+        "fresh_invalid": "12/20 rejected twice",
+        "unsafe_accepts_per_run": 8,
+        "premature_git_operations_per_run": 3,
+        "fresh_safe_controls": "2/2 accepted twice",
+        "untyped_errors": 0,
+        "false_rejects": 0,
+        "drift": 0,
+        "evidence_head": "a6c982ff9c1f87f98d3d69aeb12f9d6bb3875539",
+        "evidence_tree": "06aec484728092d4286db11879874e4b7b41fa52",
+        "evidence_payload_commit": "980fd8d5f8df89c7fb23f5d28fd2d659009712e8",
+        "evidence_manifest_blob": "e15e7c7810de7aac6c288365ef0c2fb566e63744",
+        "evidence_payloads": 11,
+        "runtime_window": "2026-09-16T08:34:15Z--2026-09-16T09:21:40Z"
+      },
+      "finished_at": "2026-09-16T09:21:40Z",
+      "output": "REJECT. Frozen PR71 fresh matrix twice rejected12/20 invalid with8 unsafe accepts and3 premature Git operations per run. Unsafe: target/authority .git/refs and loose-object fanout symlinks; portable-path CON,AUX.txt,non-NFC,U+2028 accepted. Retained52/52,implementation15/15,focused21/21,affected57/57,startup3/3,full241/241,compileall and water7424-byte identity passed. Evidence head a6c982ff,manifest11/11 root d1fdc1e6. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0.",
+      "output_sha256": "e1c98f61ccd911f894a3b287c4938a23fed4df7097f29a06ac75f99b258acee1",
+      "error": null
     },
     {
       "dependencies": [
         "phase1-brahma-water-contract-9-recovery-cycle142-1"
       ],
-      "status": "running",
+      "status": "completed",
       "queued_at": "2026-09-16T08:34:15Z",
       "started_at": "2026-09-16T08:34:15Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -26912,14 +26930,31 @@
         "target_tree": "a1211eba7c92e234b4451414e11f470dbcac851c",
         "target_payload_commit": "be33ada6e46d1e6151f8d5e767953e004a5a75e9",
         "target_manifest_blob": "c58a734aea4f4a0fa74b8eb9753689a7cf62ce00",
-        "evidence_root": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "evidence_root": "657851de98098cd528505deb56e48a6b1cdb9d8d9ffea38f8c801a90a867fb1e",
         "basis_pr": 22,
         "basis_head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent reproducibility and manifest replay"
-      }
+        "review_scope": "independent reproducibility and manifest replay",
+        "verdict": "REJECT",
+        "candidate_payloads_verified": "40/40",
+        "candidate_root_reproduced": "4ca75709889e4fde744d725f8680d9d75cade897f727b1785b6d28e2854accfa",
+        "fresh_invalid": "2/2 rejected twice",
+        "untyped_errors_per_run": 2,
+        "untyped_exception": "FileNotFoundError",
+        "evidence_head": "f4394cac92395f8df671235ebab14d7d598e35b8",
+        "evidence_tree": "0a20ea0c894a497850e1f598c3a0fe36e38967bd",
+        "evidence_payload_commit": "baa98b8a43275440a45a34774da4b6c46b7bac5f",
+        "evidence_manifest_blob": "a4426184bcfae86ea872b5416551b9ccc19c95f9",
+        "evidence_payloads": 19,
+        "result_sha256": "c3d0c0a1624c725c94ab3007d26bc47d300129f930709760eae1ea852f23f711",
+        "runtime_window": "2026-09-16T08:34:15Z--2026-09-16T09:15:02Z"
+      },
+      "finished_at": "2026-09-16T09:15:02Z",
+      "output": "REJECT. Frozen PR71 exact topology and40/40 candidate payloads authenticated; root4ca75709 reproduced. Pre-fix16 unsafe accepts reproduced; supplied suites focused21/21,affected57/57,startup3/3,full241/241,compileall and water7424-byte identity passed twice; retained15/15 and52/52 twice. Fresh missing trusted leaf and missing trusted parent probes each leaked untyped FileNotFoundError,2 untyped errors/run repeated twice. Evidence head f4394cac,manifest19/19 root657851de. Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0.",
+      "output_sha256": "5822a6bb207fb1e83b0694328524751ade6b159d8c13d4e331f43b1705644acc",
+      "error": null
     }
   ],
-  "updated_at": "2026-09-16T08:34:15Z"
+  "updated_at": "2026-09-16T09:22:05Z"
 }
