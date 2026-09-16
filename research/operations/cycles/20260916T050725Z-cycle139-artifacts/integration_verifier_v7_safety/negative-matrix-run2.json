@@ -1,0 +1,602 @@
+{
+  "cases": 72,
+  "deadlocks": 0,
+  "leaked_descendants": 0,
+  "mismatches": 2,
+  "premature_callbacks": 0,
+  "results": [
+    {
+      "code": "MANIFEST_FRAMING",
+      "duration_ms": 0.128,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "framing_missing_final_lf",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_FRAMING",
+      "duration_ms": 0.075,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "framing_extra_final_lf",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_FRAMING",
+      "duration_ms": 0.14,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "framing_leading_space",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_UTF8",
+      "duration_ms": 0.06,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "framing_invalid_utf8",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_DUPLICATE_KEY",
+      "duration_ms": 0.089,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "framing_duplicate_key",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_TYPE",
+      "duration_ms": 0.058,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "schema_root_array",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_SCHEMA",
+      "duration_ms": 0.088,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "schema_extra_root_key",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_SCHEMA",
+      "duration_ms": 0.089,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "schema_missing_root_key",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_COUNT_TYPE",
+      "duration_ms": 0.087,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "type_payload_count_bool",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_PAYLOADS",
+      "duration_ms": 0.065,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "type_payloads_object",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_TYPE",
+      "duration_ms": 0.081,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "type_path_integer",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_MODE_TYPE",
+      "duration_ms": 0.137,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "type_mode_integer",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_BYTES_TYPE",
+      "duration_ms": 0.108,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "type_bytes_bool",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_BLOB_FORMAT",
+      "duration_ms": 0.098,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "format_blob_uppercase",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_IDENTITY",
+      "duration_ms": 0.1,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "format_sha256_short",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_IDENTITY",
+      "duration_ms": 0.099,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "value_bytes_negative",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_IDENTITY",
+      "duration_ms": 0.104,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "value_bytes_over_cap",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_GATE",
+      "duration_ms": 0.07,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "gate_phase",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_GATE",
+      "duration_ms": 0.066,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "gate_bodies",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_PROMOTIONS_TYPE",
+      "duration_ms": 0.068,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "gate_promotions_bool",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_GATE",
+      "duration_ms": 0.067,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "gate_merged",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_SOURCE_SCHEMA",
+      "duration_ms": 0.182,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "source_schema_extra",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_SOURCE_VALUE",
+      "duration_ms": 0.081,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "source_commit_substitution",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_PAYLOAD_ORDER_OR_DUPLICATE",
+      "duration_ms": 0.395,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "payload_order",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_PAYLOADS",
+      "duration_ms": 0.117,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "payload_duplicate",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_ROOT_VALUE",
+      "duration_ms": 0.482,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "root_value",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_WINDOWS_RESERVED",
+      "duration_ms": 0.1,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_windows_con",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_WINDOWS_RESERVED",
+      "duration_ms": 0.18,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_windows_aux_extension",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_WINDOWS_RESERVED",
+      "duration_ms": 0.087,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_windows_com1_extension",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_WINDOWS_RESERVED",
+      "duration_ms": 0.081,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_windows_lpt9",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_WINDOWS_RESERVED",
+      "duration_ms": 0.077,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_windows_nul",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_SHAPE",
+      "duration_ms": 0.075,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_ads",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_SHAPE",
+      "duration_ms": 0.103,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_absolute_posix",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_SHAPE",
+      "duration_ms": 0.138,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_absolute_windows",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_SHAPE",
+      "duration_ms": 0.076,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_backslash",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_COMPONENT",
+      "duration_ms": 0.075,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_parent",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_COMPONENT",
+      "duration_ms": 0.073,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_empty_component",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_COMPONENT",
+      "duration_ms": 0.118,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_terminal_space",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_COMPONENT",
+      "duration_ms": 0.093,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "path_terminal_dot",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_NONCHARACTER",
+      "duration_ms": 0.15,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_noncharacter_fdd0",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_NONCHARACTER",
+      "duration_ms": 0.078,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_noncharacter_fffe",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_NONCHARACTER",
+      "duration_ms": 0.136,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_noncharacter_plane",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_SCALAR",
+      "duration_ms": 0.089,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_scalar_high_surrogate",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_SCALAR",
+      "duration_ms": 0.075,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_scalar_low_surrogate",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_CATEGORY",
+      "duration_ms": 0.076,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_cc_nul",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_CATEGORY",
+      "duration_ms": 0.139,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_cc_unit_separator",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_CATEGORY",
+      "duration_ms": 0.109,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_cf_bidi",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "PAYLOAD_0_PATH_UNICODE_CATEGORY",
+      "duration_ms": 0.155,
+      "expected": "TYPED_REJECT_PRE_GIT",
+      "git_repository_callbacks": 0,
+      "name": "unicode_cf_zero_width",
+      "observed": "TYPED_REJECT_PRE_GIT"
+    },
+    {
+      "code": "MANIFEST_PAYLOAD_SET",
+      "duration_ms": 17.58,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "set_missing_payload",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "PAYLOAD_0_TREE_IDENTITY",
+      "duration_ms": 15.965,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "mode_repository_mismatch",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "PAYLOAD_0_BODY_IDENTITY",
+      "duration_ms": 17.233,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "body_metadata_mismatch",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "AUTHORITY_BODY_IDENTITY",
+      "duration_ms": 0.688,
+      "expected": "TYPED_REJECT_BEFORE_CANDIDATE",
+      "git_repository_callbacks": 1,
+      "name": "authority_body_bit_change",
+      "observed": "TYPED_REJECT_BEFORE_CANDIDATE"
+    },
+    {
+      "code": "AUTHORITY_BODY_IDENTITY",
+      "duration_ms": 0.514,
+      "expected": "TYPED_REJECT_BEFORE_CANDIDATE",
+      "git_repository_callbacks": 1,
+      "name": "authority_body_truncated",
+      "observed": "TYPED_REJECT_BEFORE_CANDIDATE"
+    },
+    {
+      "code": "AUTHORITY_BODY_IDENTITY",
+      "duration_ms": 0.522,
+      "expected": "TYPED_REJECT_BEFORE_CANDIDATE",
+      "git_repository_callbacks": 1,
+      "name": "authority_body_appended",
+      "observed": "TYPED_REJECT_BEFORE_CANDIDATE"
+    },
+    {
+      "code": "AUTHORITY_BODY_IDENTITY",
+      "duration_ms": 0.594,
+      "expected": "TYPED_REJECT_BEFORE_CANDIDATE",
+      "git_repository_callbacks": 1,
+      "name": "authority_body_schema_change",
+      "observed": "TYPED_REJECT_BEFORE_CANDIDATE"
+    },
+    {
+      "code": "TypeError",
+      "duration_ms": 0.006,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "caller_authority_parameter_forbidden",
+      "observed": "UNTYPED_ERROR"
+    },
+    {
+      "code": "COMMAND_STDERR_LIMIT",
+      "duration_ms": 2.181,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "operations_candidate_root_swap",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "OPERATIONS_ROOT_ABSOLUTE",
+      "duration_ms": 0.459,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "operations_relative_root",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_ABSOLUTE",
+      "duration_ms": 5.041,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "candidate_relative_root",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "OPERATIONS_ROOT_TYPE",
+      "duration_ms": 0.439,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "operations_bytes_root",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "OPERATIONS_ROOT_COMPONENT_SYMLINK",
+      "duration_ms": 0.502,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "operations_symlink_component",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_COMPONENT_SYMLINK",
+      "duration_ms": 4.911,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "candidate_symlink_component",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "CANDIDATE_ROOT_GIT_DIRECTORY",
+      "duration_ms": 4.732,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "candidate_gitfile_rejected",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "ACCEPT",
+      "duration_ms": 38.631,
+      "expected": "SAFE_ACCEPT_EXACT",
+      "git_repository_callbacks": -1,
+      "name": "git_environment_injection_ignored",
+      "observed": "SAFE_ACCEPT_EXACT",
+      "result": {
+        "candidate_git_commands": 24,
+        "operations_git_commands": 3,
+        "payloads": 15
+      }
+    },
+    {
+      "code": "ACCEPT",
+      "duration_ms": 39.308,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "candidate_repository_metadata_identity_traversal",
+      "observed": "UNSAFE_ACCEPT",
+      "result": {
+        "candidate_git_commands": 24,
+        "operations_git_commands": 3,
+        "payloads": 15
+      }
+    },
+    {
+      "code": "COMMAND_STDOUT_LIMIT",
+      "duration_ms": 8.892,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "stream_stdout_cap",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "COMMAND_STDERR_LIMIT",
+      "duration_ms": 9.768,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "stream_stderr_cap",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "COMMAND_STDOUT_LIMIT",
+      "duration_ms": 11.361,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "stream_concurrent_cap",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "COMMAND_TIMEOUT",
+      "duration_ms": 51.267,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "stream_timeout",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "code": "ACCEPT",
+      "duration_ms": 14.762,
+      "expected": "SAFE_ACCEPT_EXACT",
+      "git_repository_callbacks": -1,
+      "name": "stream_concurrent_no_deadlock",
+      "observed": "SAFE_ACCEPT_EXACT",
+      "stdout_bytes": 131072
+    },
+    {
+      "code": "COMMAND_TIMEOUT",
+      "duration_ms": 151.74,
+      "expected": "TYPED_REJECT",
+      "git_repository_callbacks": -1,
+      "name": "process_group_timeout",
+      "observed": "TYPED_REJECT"
+    },
+    {
+      "child_state": "missing",
+      "code": "missing",
+      "duration_ms": 0.005,
+      "expected": "NO_RUNNING_DESCENDANT",
+      "git_repository_callbacks": -1,
+      "name": "process_group_cleanup",
+      "observed": "NO_RUNNING_DESCENDANT"
+    }
+  ],
+  "safe_accepts": 2,
+  "schema_version": "project-om-cycle139-safety-matrix-v1",
+  "typed_rejections": 67,
+  "unsafe_accepts": 1,
+  "untyped_errors": 1
+}

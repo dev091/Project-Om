@@ -1,0 +1,27 @@
+Read-only connector authentication:
+  GitHub profile and dev091/Project-Om repository metadata
+  PR 69 metadata
+  Git data commits 3b29017f475cc5531263e025146d1ddb6a457c31, 8099ed0906d2f9c2ffb5f33929374bfd974631d9, d025cbb3446ba040730a8aa26c537d7ecf0ba78b, 97c6593cc82853fa1013464bc234f248ef21efc7
+  blobs e2b9fcfcc50416ddc07231e4173217f7b97b5441, d7127b45a44594f0830c4d61f4511a5bc829ce50, 2bf751921131c78db656bcfdc2bd5e85c05d519b
+
+Exact local commands (each suite command ran twice):
+  PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_verifier_v7.py
+  PROJECT_OM_PR67_CHECKOUT=<exact-pr67> PROJECT_OM_PR67_MANIFEST=<exact-manifest> PROJECT_OM_EXTERNAL_AUTHORITY=<exact-authority> PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_retained_v6_1.py
+  python -m unittest tests/test_phase1_combined.py tests/test_phase1_parallel_combined.py tests/test_improvement_integration.py
+  python -m unittest tests/test_evidence_root_v12.py tests/test_evidence_root_v13.py tests/test_evidence_root_v14.py tests/test_evidence_root_v15.py
+  python -m unittest tests/test_workbench.py
+  python -m unittest tests/test_council_startup.py
+  python -m unittest discover -s tests
+  python -m compileall -q src tests examples skills research/operations/cycles/20260916T040711Z-cycle138-artifacts/integration_verifier_v7
+  PYTHONPATH=<exact-v7-directory> python <direct-verification>
+  PYTHONDONTWRITEBYTECODE=1 python <cycle139-defensive-matrix>
+  git rev-parse HEAD^{commit}
+  git rev-parse HEAD^{tree}
+  git rev-parse HEAD^
+  git rev-parse 8099ed0906d2f9c2ffb5f33929374bfd974631d9^{tree}
+  git ls-tree -r -z 8099ed0906d2f9c2ffb5f33929374bfd974631d9 -- research/operations/cycles/20260916T040711Z-cycle138-artifacts/integration_verifier_v7/
+  git cat-file blob e2b9fcfcc50416ddc07231e4173217f7b97b5441
+  git cat-file blob d7127b45a44594f0830c4d61f4511a5bc829ce50
+
+Defensive matrix source SHA-256: 9bcf37dcec80f73a18d42d32df7dc5f2e117b8e9379649c5757f81c0b6c3d443
+The matrix source is not published because the recovery scope requires the blocking defect to be recorded without weaponization. Both complete normalized result logs are retained.
