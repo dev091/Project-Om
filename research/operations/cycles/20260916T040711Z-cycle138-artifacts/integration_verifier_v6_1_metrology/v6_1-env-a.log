@@ -1,30 +1,17 @@
-# Cycle 138 independent verifier-v6.1 metrology review
+test_authority_exact_blob_and_closed_schema (test_verifier_v6_1.VerifierV61Tests.test_authority_exact_blob_and_closed_schema) ... ok
+test_candidate_publication_self_authority_forbidden (test_verifier_v6_1.VerifierV61Tests.test_candidate_publication_self_authority_forbidden) ... ok
+test_complete_payload_set_is_repository_derived (test_verifier_v6_1.VerifierV61Tests.test_complete_payload_set_is_repository_derived) ... ok
+test_cycle136_unsafe_paths_typed_before_git (test_verifier_v6_1.VerifierV61Tests.test_cycle136_unsafe_paths_typed_before_git) ... ok
+test_exact_framing_duplicate_and_types (test_verifier_v6_1.VerifierV61Tests.test_exact_framing_duplicate_and_types) ... ok
+test_exact_pr67_external_authority_positive (test_verifier_v6_1.VerifierV61Tests.test_exact_pr67_external_authority_positive) ... ok
+test_inherited_git_dir_is_ignored (test_verifier_v6_1.VerifierV61Tests.test_inherited_git_dir_is_ignored) ... ok
+test_lone_surrogate_typed_before_git (test_verifier_v6_1.VerifierV61Tests.test_lone_surrogate_typed_before_git) ... ok
+test_manifest_bytes_are_exact_repository_bytes (test_verifier_v6_1.VerifierV61Tests.test_manifest_bytes_are_exact_repository_bytes) ... ok
+test_mode_is_repository_bound (test_verifier_v6_1.VerifierV61Tests.test_mode_is_repository_bound) ... ok
+test_sibling_payload_revision_rejected_before_git (test_verifier_v6_1.VerifierV61Tests.test_sibling_payload_revision_rejected_before_git) ... ok
+test_symlinked_root_component_rejected (test_verifier_v6_1.VerifierV61Tests.test_symlinked_root_component_rejected) ... ok
 
-- Task: `phase1-integration-pr68-metrology-cycle138-1`
-- Runtime: `/root/cycle138_pr68_metrology`
-- Role: `metrology_verification::reproducibility_reviewer`
-- Frozen PR #68: head `693e8b3f78d883ea1cbe92113e61886bc2b2c29d`, tree `f2de6032698cb15944a37c07e6aa12584817473d`
-- Verdict: **PASS**
+----------------------------------------------------------------------
+Ran 12 tests in 0.136s
 
-## Independent authentication
-
-PR #68 remained open, draft and unmerged at the frozen head. Its final commit has payload parent `90af620170c22d151f1479166304161eab2429eb` / tree `351351edcd819b3095b8b31f0b01b66259b21715`; that payload commit has PR #67 head `e93419fb95e077f5936a30074afac3e284ffba99` as its sole parent. The separately published operations authority at commit `d025cbb3446ba040730a8aa26c537d7ecf0ba78b` was independently read as blob `d7127b45a44594f0830c4d61f4511a5bc829ce50`, exactly 1,026 bytes. Candidate publication placeholders are zero; the external authority alone supplies PR #67 final publication head/tree.
-
-The PR #68 payload tree contains exactly the declared 15 payloads under the review prefix. Independent blob reads reproduced 15/15 modes, blob IDs, byte counts and SHA-256 values. Canonical JSONL preimage is 4,360 bytes and recomputed root is `9a73cf82369396c80cf01e7f55d2f3a3b6bc609ed0e152e855d0be58f2f64ba8`.
-
-## Fresh execution
-
-Two ordinary isolated repository copies used different hash seeds, timezones and locales; the second also inherited hostile Git configuration variables.
-
-- verifier-v6.1: **12/12 PASS ×2**
-- retained verifier-v6: **6/6 PASS ×2**
-- independent metrology probes: **10/10 PASS ×2**
-- direct exact verification: **8 payloads / 18 Git commands ×2**
-- compileall: **0 output bytes ×2**
-- unexpected accepts, untyped errors and drift: **0**
-
-Fresh contradictions covered authority byte drift, candidate self-authority, reversed/duplicate/omitted payloads, framing, schema and type errors, poisoned Git environment, and repository-derived topology/tree checks. All negative cases failed closed.
-
-## Scope
-
-This passes the independent metrology gate for this exact PR #68 head only. It does not merge code, authenticate the missing external source bodies, certify scientific capability, or promote a candidate. Phase 1 remains `IN_PROGRESS`; authenticated external bodies remain `0/4`; promotions remain `0`.
+OK

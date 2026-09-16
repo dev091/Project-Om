@@ -1,5 +1,17 @@
-# Reproduce Cycle 138 verifier-v6.1 metrology review
+test_authority_exact_blob_and_closed_schema (test_verifier_v6_1.VerifierV61Tests.test_authority_exact_blob_and_closed_schema) ... ok
+test_candidate_publication_self_authority_forbidden (test_verifier_v6_1.VerifierV61Tests.test_candidate_publication_self_authority_forbidden) ... ok
+test_complete_payload_set_is_repository_derived (test_verifier_v6_1.VerifierV61Tests.test_complete_payload_set_is_repository_derived) ... ok
+test_cycle136_unsafe_paths_typed_before_git (test_verifier_v6_1.VerifierV61Tests.test_cycle136_unsafe_paths_typed_before_git) ... ok
+test_exact_framing_duplicate_and_types (test_verifier_v6_1.VerifierV61Tests.test_exact_framing_duplicate_and_types) ... ok
+test_exact_pr67_external_authority_positive (test_verifier_v6_1.VerifierV61Tests.test_exact_pr67_external_authority_positive) ... ok
+test_inherited_git_dir_is_ignored (test_verifier_v6_1.VerifierV61Tests.test_inherited_git_dir_is_ignored) ... ok
+test_lone_surrogate_typed_before_git (test_verifier_v6_1.VerifierV61Tests.test_lone_surrogate_typed_before_git) ... ok
+test_manifest_bytes_are_exact_repository_bytes (test_verifier_v6_1.VerifierV61Tests.test_manifest_bytes_are_exact_repository_bytes) ... ok
+test_mode_is_repository_bound (test_verifier_v6_1.VerifierV61Tests.test_mode_is_repository_bound) ... ok
+test_sibling_payload_revision_rejected_before_git (test_verifier_v6_1.VerifierV61Tests.test_sibling_payload_revision_rejected_before_git) ... ok
+test_symlinked_root_component_rejected (test_verifier_v6_1.VerifierV61Tests.test_symlinked_root_component_rejected) ... ok
 
-Use exact PR #67 checkout `e93419fb95e077f5936a30074afac3e284ffba99`, exact PR #68 reviewer sources, and external authority blob `d7127b45a44594f0830c4d61f4511a5bc829ce50`.
+----------------------------------------------------------------------
+Ran 12 tests in 0.134s
 
-Run the v6.1 suite, retained-v6 loader and `metrology-probes.py` once with `PYTHONHASHSEED=0 TZ=UTC LC_ALL=C`, then again with `PYTHONHASHSEED=17 TZ=America/New_York LC_ALL=C.UTF-8`. In the second environment also set hostile inherited `GIT_DIR` and `GIT_CONFIG_*` values. Run `python -m compileall -q` twice. Expected totals are 12, 6 and 10 tests per environment, direct result `{"payloads":8,"git_commands":18}`, and zero compile output.
+OK
