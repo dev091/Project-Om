@@ -14,7 +14,7 @@ from __future__ import annotations
 from hashlib import sha1, sha256
 import json
 import re
-from typing import Iterable, Mapping
+from typing import Mapping
 import unicodedata
 
 
@@ -68,7 +68,7 @@ _MANIFEST_KEYS = frozenset({
     "task_id",
     "vishnu",
 })
-_BOUND_MANIFEST_VALUES = {
+_BOUND_MANIFEST_VALUES_V15 = {
     "authority_identity": "NOT_ISSUED",
     "authority_issued": False,
     "base_branch": "feature/phase1-brahma-water-contract-v14-cycle147",
@@ -92,6 +92,32 @@ _BOUND_MANIFEST_VALUES = {
     "source_head": "64da07be765cad7a6cf6bb6325e5cfe14d5c734d",
     "source_tree": "9102f53e23f9e49e4a2b83d3dfd10ae3e1a1f17c",
     "task_id": "phase1-brahma-water-contract-15-recovery-cycle148-1",
+    "vishnu": "REJECTED",
+}
+_BOUND_MANIFEST_VALUES_V16 = {
+    "authority_identity": "NOT_ISSUED",
+    "authority_issued": False,
+    "base_branch": "feature/phase1-brahma-water-contract-v15-cycle148",
+    "base_head": "38e29a53fe24d8324b678c60b36a8fc6f5a75233",
+    "base_manifest_blob": "267edb56610b9ca073520624e16e85ccb447ae84",
+    "base_pull_request": 77,
+    "base_tree": "b16ee7f757501ae2623311548e9c2fcd7c07d11c",
+    "branch": "feature/phase1-brahma-water-contract-v16-cycle149",
+    "cycle_id": "20260916T160016Z",
+    "evidence_id": "cycle149-brahma-contract-v16-candidate",
+    "external_bodies": "0/4",
+    "mahesh": "DIGITAL_ONLY",
+    "merged": False,
+    "phase1": "IN_PROGRESS",
+    "promotions": 0,
+    "repository": "dev091/Project-Om",
+    "run_id": "20260916T160016Z-brahma-contract-v16-recovery",
+    "runtime_id": "/root/cycle149_brahma_contract_v16",
+    "schema_version": "project-om.cycle149.brahma-contract-v16-manifest.v1",
+    "source_branch": "feature/phase1-brahma-water-contract-v15-cycle148",
+    "source_head": "38e29a53fe24d8324b678c60b36a8fc6f5a75233",
+    "source_tree": "b16ee7f757501ae2623311548e9c2fcd7c07d11c",
+    "task_id": "phase1-brahma-water-contract-16-recovery-cycle149-1",
     "vishnu": "REJECTED",
 }
 _IDENTITY_HEX_FIELDS = frozenset({
@@ -127,6 +153,15 @@ _IDENTITY_STRING_FIELDS = frozenset({
 _DEVICE_CONFUSABLE_TRANSLATION = str.maketrans({
     "\u039f": "O", "\u03bf": "o",  # Greek omicron
     "\u041c": "M", "\u043c": "m",  # Cyrillic em
+    # Closed Cycle149 policy: these exact characters are device-name skeleton
+    # aliases.  This table is repository-owned and cannot be extended by a
+    # caller-supplied transform.
+    "\u041e": "O", "\u0421": "C",  # Cyrillic O / Es
+    "\u039c": "M", "\u03f9": "C", "\u03a3": "C",  # Greek Mu / lunate sigma (NFKC Sigma)
+    "\u0555": "O",                    # Armenian Oh
+    "\u0420": "P", "\u0422": "T",  # Cyrillic Er / Te
+    "\u03a1": "P",                    # Greek Rho
+    "\u13de": "C",                    # Cherokee Tle (C-like glyph)
 })
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
@@ -292,13 +327,19 @@ def _portable_path_key(path: str) -> str:
 def validate_entries(entries: object, name: str, *, content: bool = True) -> tuple[dict[str, object], ...]:
     """Validate a complete sorted identity sequence without duplicates."""
 
-    if not isinstance(entries, list) or not entries:
+    # Exact built-ins are required before truth testing, iteration or copying;
+    # list/dict subclasses may execute caller code from special methods.
+    if type(entries) is not list:
+        raise TypeError(f"{name} must be an exact built-in list")
+    if not entries:
         raise ValueError(f"{name} must be a non-empty list")
     normalized: list[dict[str, object]] = []
     paths: list[str] = []
     for index, item in enumerate(entries):
         expected = _PAYLOAD_KEYS if content else _CHANGED_KEYS
-        if not isinstance(item, dict) or set(item) != expected:
+        if type(item) is not dict:
+            raise TypeError(f"{name}[{index}] must be an exact built-in dict")
+        if set(item) != expected:
             raise ValueError(f"{name}[{index}] has an invalid schema")
         path = _validate_path(item["path"], f"{name}[{index}].path")
         mode = _exact_str(item["mode"], f"{name}[{index}].mode")
@@ -338,9 +379,11 @@ def identity_entry(path: str, data: bytes) -> dict[str, object]:
     return validate_entries([draft], "identity")[0]
 
 
-def root_preimage(entries: Iterable[Mapping[str, object]]) -> bytes:
+def root_preimage(entries: list[dict[str, object]]) -> bytes:
     """Return canonical JSON records framed by real LF bytes."""
 
+    if type(entries) is not list:
+        raise ValueError("entries must be an exact built-in list")
     material = [dict(entry) for entry in entries]
     content = bool(material) and set(material[0]) == _PAYLOAD_KEYS
     checked = validate_entries(material, "entries", content=content)
@@ -350,7 +393,7 @@ def root_preimage(entries: Iterable[Mapping[str, object]]) -> bytes:
     )
 
 
-def root_sha256(entries: Iterable[Mapping[str, object]]) -> tuple[str, int]:
+def root_sha256(entries: list[dict[str, object]]) -> tuple[str, int]:
     """Return SHA-256 and byte length of the real-LF root preimage."""
 
     preimage = root_preimage(entries)
@@ -371,7 +414,24 @@ def contract_v15_identity_fields(
     checked_commit = _hex(payload_commit, 40, "payload_commit")
     checked_tree = _hex(payload_tree, 40, "payload_tree")
     return {
-        **_BOUND_MANIFEST_VALUES,
+        **_BOUND_MANIFEST_VALUES_V15,
+        "evidence_commit": checked_commit,
+        "evidence_tree": checked_tree,
+        "payload_commit": checked_commit,
+        "payload_tree": checked_tree,
+    }
+
+
+def contract_v16_identity_fields(
+    payload_commit: str,
+    payload_tree: str,
+) -> dict[str, object]:
+    """Return the immutable contract-v16 identity envelope."""
+
+    checked_commit = _hex(payload_commit, 40, "payload_commit")
+    checked_tree = _hex(payload_tree, 40, "payload_tree")
+    return {
+        **_BOUND_MANIFEST_VALUES_V16,
         "evidence_commit": checked_commit,
         "evidence_tree": checked_tree,
         "payload_commit": checked_commit,
@@ -397,7 +457,14 @@ def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object
     _exact_bool(manifest["merged"], "merged")
     _exact_nonnegative_int(manifest["base_pull_request"], "base_pull_request")
     _exact_nonnegative_int(manifest["promotions"], "promotions")
-    for name, expected in _BOUND_MANIFEST_VALUES.items():
+    schema_version = manifest["schema_version"]
+    if schema_version == _BOUND_MANIFEST_VALUES_V15["schema_version"]:
+        bound_values = _BOUND_MANIFEST_VALUES_V15
+    elif schema_version == _BOUND_MANIFEST_VALUES_V16["schema_version"]:
+        bound_values = _BOUND_MANIFEST_VALUES_V16
+    else:
+        raise ValueError("schema_version is not a supported immutable contract")
+    for name, expected in bound_values.items():
         if manifest[name] != expected:
             raise ValueError(f"{name} does not match immutable contract identity")
     if manifest["evidence_commit"] != manifest["payload_commit"]:
@@ -423,7 +490,7 @@ def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object
         raise ValueError("artifact_payload_count mismatch")
     if expected_changed_count != len(changed):
         raise ValueError("changed_path_count mismatch")
-    payload_root, payload_bytes = root_sha256(payloads)
+    payload_root, payload_bytes = root_sha256(list(payloads))
     changed_preimage = b"".join(
         (json.dumps(entry, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
         for entry in changed
