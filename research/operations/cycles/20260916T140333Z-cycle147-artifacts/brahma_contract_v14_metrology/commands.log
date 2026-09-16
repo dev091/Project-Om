@@ -1,0 +1,15 @@
+GitHub GET PR #76 metadata
+GitHub GET git/commits/64da07be765cad7a6cf6bb6325e5cfe14d5c734d
+GitHub GET git/trees/9102f53e23f9e49e4a2b83d3dfd10ae3e1a1f17c?recursive=1
+GitHub fetch blob f849d642ff0c76c9f188baaa2fbeab1666320c69
+independent local git-hash comparison against all 299 remote blobs
+python research/operations/cycles/20260916T140333Z-cycle147-artifacts/brahma_contract_v14_metrology/independent_manifest_probe.py  # twice
+python research/operations/cycles/20260916T140333Z-cycle147-artifacts/brahma_contract_v14/fresh23_replay.py  # twice
+python ../cycle144_helpers/replay_historical54.py . <disjoint-output>  # twice
+python ../cycle144_helpers/replay_matrices.py . <disjoint-output>  # two complete runs plus one preserved transient interrupted run and one recovery
+python -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_brahma_contract_v10  # twice
+python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract  # twice
+python -m unittest -v tests.test_council_startup  # twice
+python -m unittest discover -s tests -v  # twice
+python -m compileall -q src tests  # twice
+python -m src.simulation.water_reference | tee >(sha256sum >&2) | wc -c  # twice, no file output
