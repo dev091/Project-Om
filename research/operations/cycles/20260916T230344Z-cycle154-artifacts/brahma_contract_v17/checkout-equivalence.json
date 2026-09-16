@@ -1,0 +1,33 @@
+{
+  "schema_version": "project-om.cycle154.executable-snapshot-equivalence.v1",
+  "candidate_commit": "8e7383c3c2165bb95c2a6875733a00041e2bcc7c",
+  "candidate_tree": "096670ab9a5345d1a3a6371eb109a59f800facd6",
+  "candidate_blob_count": 402,
+  "local_baseline_blob_count": 179,
+  "local_baseline_to_candidate": {
+    "missing_candidate_blobs": 282,
+    "missing_historical_evidence_blobs": 280,
+    "missing_new_blobs_present_as_local_worktree_files": 2,
+    "unexpected_missing_paths": 0,
+    "different_baseline_paths": ["src/council/artifact_manifest.py"],
+    "different_path_present_as_exact_candidate_worktree_file": true
+  },
+  "exact_candidate_worktree_files": {
+    "src/council/artifact_manifest.py": {
+      "git_blob_sha1": "e49c0c09d68ac16cbb1fa21b4799a3bbc013b554",
+      "bytes": 20958,
+      "sha256": "0abd7e7b911a9277548e9cac5990cb75158e9289a6bdd8de319f3a99586de657"
+    },
+    "tests/test_artifact_manifest_contract_v17.py": {
+      "git_blob_sha1": "256d8ff09f46670e2a04e2a8f3108609d5696dc4",
+      "bytes": 4860,
+      "sha256": "544f7c4732137d02c9f02bdbb6aa4cdcc251e6f83b66dbfa6231a468dfd5af22"
+    },
+    "docs/contract-v17-root-helper-policy.md": {
+      "git_blob_sha1": "f6c535b510991d1abfcb3d191138915f3ba72f5a",
+      "bytes": 808,
+      "sha256": "ec2c3c2e34452349c1fde47de6e0878c701bb69528460c3f3a762f2b44d30b64"
+    }
+  },
+  "limitation": "The local runner materialized the exact executable and test snapshot but omitted 280 immutable historical evidence blobs. GitHub readback authenticated the complete candidate tree and all three changed blobs. This is not a byte-for-byte materialization of every historical evidence file in the Git tree."
+}

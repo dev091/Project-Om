@@ -1,0 +1,14 @@
+2026-09-16T23:12:03Z preflight: operations head a540ec2db30df2195e6523dca6de186805670aaa; PR78 head 130ab6043774af2dc78c7a7412e5d7c363a358ee; no contract-v17 branch; exit 0
+2026-09-16T23:15:28Z publish: PR79 head 8e7383c3c2165bb95c2a6875733a00041e2bcc7c tree 096670ab9a5345d1a3a6371eb109a59f800facd6; exit 0
+python -m unittest -v <13 affected modules> # run a: 108/108, exit 0
+python -m unittest -v <13 affected modules> # run b: 108/108, exit 0
+system python -m unittest discover -s tests -p 'test_*.py' -v # run a: 290 tests, 1 import error (fastapi missing), exit 1; retained
+system python -m unittest discover -s tests -p 'test_*.py' -v # run b: 290 tests, 1 import error (fastapi missing), exit 1; retained
+inspected venv python -m unittest discover -s tests -p 'test_*.py' -v # diagnostic retry a: 292/292, exit 0
+inspected venv python -m unittest discover -s tests -p 'test_*.py' -v # diagnostic retry b: 292/292, exit 0
+inspected venv python -m unittest -v tests.test_council_startup # runs a/b: 3/3 each, exits 0/0
+inspected venv python -m compileall -q src tests # runs a/b: exits 0/0
+inspected venv python -m src.simulation.water_reference # runs a/b: exits 0/0, 7424 bytes each, byte-identical
+python callback_probe.py <exact PR78 source> # four unsafe accepts reproduced, exit 0
+python callback_probe.py <exact PR79 source> # runs a/b: six typed rejects, zero callbacks each, exits 0/0
+git diff --check # exit 0
