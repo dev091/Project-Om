@@ -39,6 +39,7 @@ _OPERATIONS_AUTHORITY_SHA256 = (
 )
 _MAX_OUTPUT = 1 << 20
 _COMMAND_TIMEOUT = 10.0
+_MAX_METADATA_COMPONENTS = 100_000
 _AUTHORITY_KEYS = {
     "authority_branch", "disposition", "issued_from_checkpoint", "repository",
     "schema_version", "status", "target", "task_id",
@@ -128,6 +129,45 @@ def _bounded(command: list[str], *, env: dict[str, str], cap: int = _MAX_OUTPUT,
         process.stderr.close()
 
 
+def _direct_metadata_tree(path: Path, name: str) -> None:
+    """Reject symlinks and special files throughout a required metadata tree.
+
+    This uses ``scandir``/``stat(..., follow_symlinks=False)`` only.  It runs for
+    both repositories before any Git subprocess is permitted, so a malformed
+    authority repository cannot cause operations against an otherwise-valid
+    target repository first.
+    """
+
+    pending = [path]
+    seen = 0
+    while pending:
+        current = pending.pop()
+        try:
+            metadata = current.lstat()
+        except OSError as exc:
+            raise ValueError(f"{name} metadata component is missing") from exc
+        if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISDIR(metadata.st_mode):
+            raise ValueError(f"{name} metadata component must be a direct directory")
+        try:
+            entries = list(os.scandir(current))
+        except OSError as exc:
+            raise ValueError(f"{name} metadata directory could not be read") from exc
+        for entry in entries:
+            seen += 1
+            if seen > _MAX_METADATA_COMPONENTS:
+                raise ValueError(f"{name} metadata component limit exceeded")
+            try:
+                item = entry.stat(follow_symlinks=False)
+            except OSError as exc:
+                raise ValueError(f"{name} metadata component could not be inspected") from exc
+            if stat.S_ISLNK(item.st_mode):
+                raise ValueError(f"{name} metadata component must not be a symlink")
+            if stat.S_ISDIR(item.st_mode):
+                pending.append(Path(entry.path))
+            elif not stat.S_ISREG(item.st_mode):
+                raise ValueError(f"{name} metadata component must be regular")
+
+
 def _validate_root(value: str | Path, name: str) -> Path:
     raw = os.fspath(value)
     if not isinstance(raw, str) or not os.path.isabs(raw):
@@ -142,10 +182,16 @@ def _validate_root(value: str | Path, name: str) -> Path:
         if stat.S_ISLNK(metadata.st_mode):
             raise ValueError(f"{name} path component must not be a symlink")
     root = Path(raw)
-    for relative in (".git", ".git/objects"):
-        metadata = (root / relative).lstat()
+    for relative in (".git", ".git/objects", ".git/objects/info",
+                     ".git/objects/pack", ".git/refs"):
+        try:
+            metadata = (root / relative).lstat()
+        except OSError as exc:
+            raise ValueError(f"{name} Git metadata component is missing") from exc
         if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISDIR(metadata.st_mode):
             raise ValueError(f"{name} Git metadata must be direct directories")
+    _direct_metadata_tree(root / ".git/refs", f"{name} refs")
+    _direct_metadata_tree(root / ".git/objects", f"{name} objects")
     return root
 
 
@@ -231,8 +277,8 @@ def _reject_caller_global_url_rewrites() -> None:
 class _GitRepository:
     """Metadata-isolated reader for an ordinary, self-contained Git checkout."""
 
-    def __init__(self, value: str | Path, name: str):
-        self.root = _validate_root(value, name)
+    def __init__(self, value: str | Path, name: str, *, root_validated: bool = False):
+        self.root = Path(value) if root_validated else _validate_root(value, name)
         self.git_dir = self.root / ".git"
         self.name = name
         for relative in ("commondir", "config.worktree", "shallow", "info/grafts",
@@ -316,11 +362,17 @@ class _GitRepository:
         parts = PurePosixPath(safe).parts
         for component in parts[:-1]:
             current = current / component
-            metadata = current.lstat()
+            try:
+                metadata = current.lstat()
+            except OSError as exc:
+                raise ValueError("repository path component is missing") from exc
             if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISDIR(metadata.st_mode):
                 raise ValueError("repository path component must be a direct directory")
         leaf = current / parts[-1]
-        metadata = leaf.lstat()
+        try:
+            metadata = leaf.lstat()
+        except OSError as exc:
+            raise ValueError("repository path is missing") from exc
         if (stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode)
                 or stat.S_IMODE(metadata.st_mode) != 0o644):
             raise ValueError("repository path must be a mode-0644 regular non-symlink file")
@@ -344,16 +396,23 @@ def _require_keys(value: dict[str, object], expected: set[str], name: str) -> No
 def _safe_path(value: object, name: str) -> str:
     if not isinstance(value, str) or not value or "\\" in value or ":" in value:
         raise ValueError(f"{name} must be a safe repository-relative path")
+    if unicodedata.normalize("NFC", value) != value:
+        raise ValueError(f"{name} must use NFC Unicode normalization")
     for character in value:
         point = ord(character)
         if (0xD800 <= point <= 0xDFFF or 0xFDD0 <= point <= 0xFDEF
                 or (point & 0xFFFF) in {0xFFFE, 0xFFFF}
-                or unicodedata.category(character) in {"Cc", "Cf", "Cs"}):
+                or unicodedata.category(character) in {"Cc", "Cf", "Cs", "Zl", "Zp"}):
             raise ValueError(f"{name} contains a nonportable character")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in {"", ".", ".."} or part.endswith((" ", "."))
                                 for part in path.parts):
         raise ValueError(f"{name} must be a safe repository-relative path")
+    devices = {"CON", "PRN", "AUX", "NUL"}
+    devices.update(f"COM{number}" for number in range(1, 10))
+    devices.update(f"LPT{number}" for number in range(1, 10))
+    if any(part.split(".", 1)[0].upper() in devices for part in path.parts):
+        raise ValueError(f"{name} contains a reserved device name")
     return str(path)
 
 
@@ -416,9 +475,7 @@ def _issue(values: dict[str, object]) -> EvidencePackageReceipt:
 
 
 def _load_operations_authority(target: _GitRepository,
-                               authority_repository_root: str | Path) -> dict[str, object]:
-    authority_repository = _GitRepository(authority_repository_root, "operations authority")
-    authority_repository.canonical_origin()
+                               authority_repository: _GitRepository) -> dict[str, object]:
     if authority_repository.head != _OPERATIONS_AUTHORITY_COMMIT:
         raise ValueError("operations authority HEAD is not the immutable publication")
     if authority_repository.head_ref != _OPERATIONS_AUTHORITY_REF:
@@ -495,11 +552,20 @@ def load_evidence_package(
 ) -> EvidencePackageReceipt:
     """Authenticate fixed manifest, exact HEAD, paths, blobs, bytes and identities."""
 
-    repository = _GitRepository(repository_root, "target repository")
+    # Validate both roots and every required refs/object component before the
+    # first Git subprocess.  Neither caller order nor a valid target may make a
+    # malformed authority path operationally observable.
+    target_root = _validate_root(repository_root, "target repository")
+    authority_root = _validate_root(authority_repository_root, "operations authority")
+    repository = _GitRepository(target_root, "target repository", root_validated=True)
+    authority_repository = _GitRepository(
+        authority_root, "operations authority", root_validated=True
+    )
     _reject_caller_global_url_rewrites()
     repository.canonical_origin()
+    authority_repository.canonical_origin()
     root = repository.root
-    operations_authority = _load_operations_authority(repository, authority_repository_root)
+    operations_authority = _load_operations_authority(repository, authority_repository)
     head = repository.head
     manifest_blob, manifest_bytes = repository.worktree_blob(head, _MANIFEST_PATH)
     manifest = _load_json(manifest_bytes, "evidence manifest")
