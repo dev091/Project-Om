@@ -2,12 +2,12 @@
   "council": "Om Research Council",
   "counts": {
     "completed": 303,
-    "failed": 102,
+    "failed": 103,
     "queued": 13
   },
   "created_at": "2026-09-10T09:41:54.328042+00:00",
   "cycle_id": "20260916T095724Z",
-  "manifest_revision": 379,
+  "manifest_revision": 380,
   "roster": [
     {
       "agent_id": "quantum_foundations_qft::principal_investigator",
@@ -27022,7 +27022,7 @@
       "dependencies": [
         "phase1-brahma-water-contract-10-recovery-cycle143-1"
       ],
-      "status": "running",
+      "status": "failed",
       "queued_at": "2026-09-16T10:17:00Z",
       "started_at": "2026-09-16T10:17:00Z",
       "backend": "ChatGPT task-scoped collaboration agent",
@@ -27057,8 +27057,15 @@
         "basis_head": "14708e4803c020aa9193afca30e4fbc9aa0206c0",
         "authenticated_bodies": "0/4",
         "gate_promotions": 0,
-        "review_scope": "independent adversarial safety challenge"
-      }
+        "review_scope": "independent adversarial safety challenge",
+        "verdict": "FAILED_PLATFORM_FILTERED",
+        "tests_executed": 0,
+        "findings": 0
+      },
+      "finished_at": "2026-09-16T10:20:00Z",
+      "output": "FAILED_PLATFORM_FILTERED. Safety specialist produced 0 tests,0 findings and no artifacts because the task text triggered a cybersecurity-risk filter. No scientific or software conclusion was drawn. One narrower bounded recovery is permitted.",
+      "output_sha256": "56ad7add127332496622f0f33f77ed8a003b77b360d0ec1f2d4eb98cec6217fc",
+      "error": "Platform cybersecurity-risk content filter; no execution evidence."
     },
     {
       "dependencies": [
@@ -27101,7 +27108,47 @@
         "gate_promotions": 0,
         "review_scope": "independent reproducibility and manifest replay"
       }
+    },
+    {
+      "dependencies": [
+        "phase1-brahma-water-contract-10-recovery-cycle143-1",
+        "phase1-brahma-contract-v10-safety-cycle143-1"
+      ],
+      "status": "running",
+      "queued_at": "2026-09-16T10:20:30Z",
+      "started_at": "2026-09-16T10:20:30Z",
+      "backend": "ChatGPT task-scoped collaboration agent",
+      "task_id": "phase1-brahma-contract-v10-safety-recovery-cycle143-1",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "question": "Does frozen PR72 pass the repository's supplied trust-contract regression suites and a bounded fresh edge-case review?",
+      "ownership": "Read-only exact-head QA of frozen PR72. May publish immutable Cycle143 brahma_contract_v10_safety_recovery evidence on one branch/path. No source,PR,main,operations-state,authority,permission,credential,billing,deployment,message,paid-API or physical changes.",
+      "acceptance_criteria": [
+        "Authenticate exact PR72 head/tree/base/manifest and Cycle142 negative evidence.",
+        "Re-run the repository-supplied retained and v10 regression programs twice on an exact checkout and preserve raw outputs.",
+        "Add bounded fresh input-validation cases covering missing required paths,portable filenames,Unicode normalization and repository metadata path classes using temporary local fixtures only.",
+        "Require typed fail-closed outcomes,zero unexpected accepts,zero work before input validation,zero false rejects and deterministic output for PASS.",
+        "Run focused,affected,startup,full,compileall and safe-water identity; publish manifest-last evidence; preserve Phase1 IN_PROGRESS,bodies0/4,Vishnu REJECTED,Mahesh DIGITAL_ONLY,promotions0,no merge."
+      ],
+      "run_id": "20260916T102030Z-brahma-contract-v10-safety-recovery",
+      "execution_reference": "/root/cycle143_brahma_safety",
+      "provenance": {
+        "repository": "dev091/Project-Om",
+        "cycle_id": "20260916T095724Z",
+        "source_operations_head": "6c9b899d8c6fb1b576d87d7183629cb3ad8de051",
+        "source_state_blob": "d07f59ab2255964826d75fd151ce545ac657aba4",
+        "source_state_revision": 379,
+        "target_pr": 72,
+        "target_head": "a96abaa8d78be778b932f1052919a71ae0663a84",
+        "target_tree": "7ee2bb2901fd2801291347157a9bc4d2779643c2",
+        "target_manifest_blob": "b6a831fe63599c3f96a175caccd05dd909be7dc1",
+        "evidence_root": "f0ff7bf42297f84b115005b3580b9ca8ce6c194d9c1aebd1898ce483e6c516da",
+        "recovery_of": "phase1-brahma-contract-v10-safety-cycle143-1",
+        "authenticated_bodies": "0/4",
+        "gate_promotions": 0
+      }
     }
   ],
-  "updated_at": "2026-09-16T10:17:00Z"
+  "updated_at": "2026-09-16T10:20:30Z"
 }
