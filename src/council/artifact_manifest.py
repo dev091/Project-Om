@@ -26,6 +26,10 @@ _WINDOWS_RESERVED = frozenset(
     | {f"COM{number}" for number in range(1, 10)}
     | {f"LPT{number}" for number in range(1, 10)}
 )
+_WINDOWS_SUPERSCRIPT_RESERVED = frozenset(
+    {f"COM{number}" for number in "\u00b9\u00b2\u00b3"}
+    | {f"LPT{number}" for number in "\u00b9\u00b2\u00b3"}
+)
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
 _DEFAULT_IGNORABLE_RANGES = (
@@ -41,8 +45,8 @@ _DEFAULT_IGNORABLE_RANGES = (
 def git_blob_sha1(data: bytes) -> str:
     """Return the Git SHA-1 for exact blob *data* using a raw NUL header."""
 
-    if not isinstance(data, bytes):
-        raise TypeError("Git blob input must be bytes")
+    if type(data) is not bytes:
+        raise TypeError("Git blob input must be exact built-in bytes")
     header = b"blob " + str(len(data)).encode("ascii") + b"\0"
     return sha1(header + data).hexdigest()
 
@@ -65,8 +69,8 @@ def _reject_nonfinite_json(token: str) -> object:
 def parse_canonical_json(raw: bytes) -> dict[str, object]:
     """Parse one canonical UTF-8 JSON object terminated by exactly one LF."""
 
-    if not isinstance(raw, bytes):
-        raise TypeError("manifest input must be bytes")
+    if type(raw) is not bytes:
+        raise TypeError("manifest input must be exact built-in bytes")
     if not raw.endswith(b"\n") or raw.endswith(b"\n\n"):
         raise ValueError("manifest must end with exactly one LF")
     try:
@@ -96,7 +100,7 @@ def parse_canonical_json(raw: bytes) -> dict[str, object]:
 
 
 def _hex(value: object, length: int, name: str) -> str:
-    if (not isinstance(value, str) or len(value) != length
+    if (type(value) is not str or len(value) != length
             or any(character not in _HEX for character in value)):
         raise ValueError(f"{name} must be {length} lowercase hexadecimal characters")
     return value
@@ -115,11 +119,26 @@ def _is_default_ignorable(character: str) -> bool:
     return any(start <= codepoint <= end for start, end in _DEFAULT_IGNORABLE_RANGES)
 
 
+def _is_surrogate_or_noncharacter(character: str) -> bool:
+    """Return whether *character* cannot belong to a portable identity path."""
+
+    codepoint = ord(character)
+    return (
+        0xD800 <= codepoint <= 0xDFFF
+        or 0xFDD0 <= codepoint <= 0xFDEF
+        or (codepoint & 0xFFFF) in {0xFFFE, 0xFFFF}
+    )
+
+
 def _validate_path(path: object, name: str) -> str:
     """Validate original repository-relative path text without normalizing it."""
 
-    if not isinstance(path, str) or not path or "\\" in path:
+    if type(path) is not str:
+        raise TypeError(f"{name} must be exact built-in str")
+    if not path or "\\" in path:
         raise ValueError(f"{name} is invalid")
+    if any(_is_surrogate_or_noncharacter(character) for character in path):
+        raise ValueError(f"{name} contains a surrogate or Unicode noncharacter")
     if unicodedata.normalize("NFC", path) != path:
         raise ValueError(f"{name} must use NFC Unicode normalization")
     if path.startswith("/") or _CONTROL_RE.search(path):
@@ -138,7 +157,7 @@ def _validate_path(path: object, name: str) -> str:
         if folded == ".git":
             raise ValueError(f"{name} contains repository metadata")
         stem = component.split(".", 1)[0].upper()
-        if stem in _WINDOWS_RESERVED:
+        if stem in _WINDOWS_RESERVED or stem in _WINDOWS_SUPERSCRIPT_RESERVED:
             raise ValueError(f"{name} contains a portable reserved name")
     return path
 
@@ -182,6 +201,10 @@ def validate_entries(entries: object, name: str, *, content: bool = True) -> tup
 def identity_entry(path: str, data: bytes) -> dict[str, object]:
     """Build one exact mode-0644 identity entry."""
 
+    if type(path) is not str:
+        raise TypeError("identity.path must be exact built-in str")
+    if type(data) is not bytes:
+        raise TypeError("identity data must be exact built-in bytes")
     checked_path = _validate_path(path, "identity.path")
     draft = {
         "bytes": len(data),
