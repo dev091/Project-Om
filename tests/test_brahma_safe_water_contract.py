@@ -27,6 +27,7 @@ from src.brahma.schemas import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+TARGET_ROOT = ROOT
 AUTHORITY_REL = (
     "research/operations/authorities/"
     "20260912T185656Z-pr22-b01-b04-remediation.json"
@@ -60,14 +61,58 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
 
     @classmethod
     def _materialize_exact_authority(cls):
-        """Materialize an authority descendant selecting this exact candidate HEAD."""
+        """Materialize only the pinned external authority publication objects."""
 
         global AUTHORITY_COMMIT, AUTHORITY_TREE, AUTHORITY_BLOB
         root = cls.authority_root
         subprocess.run(("/usr/bin/git", "init", "-q", str(root)), check=True)
         cls._git_object(root, "config", "user.name", "cycle61-authority-fixture")
         cls._git_object(root, "config", "user.email", "fixture@example.invalid")
-        anchor_tree_body = "".join([
+        authority_raw = (ROOT / "tests/fixtures/brahma/pr22-authority.json").read_text()
+        path = root / AUTHORITY_REL
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(authority_raw)
+        AUTHORITY_BLOB = cls._git_object(root, "hash-object", "-w", str(path))
+        assert AUTHORITY_BLOB == "eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259"
+        authorities_tree_body = "".join([
+            "100644 blob d0118a52cdf4026f36c6065928f7874b4b95337c\t20260912T135551Z-pr10-water-target.json\n",
+            "100644 blob d26aaf9cd970dd08ea6437173657e6e03a217458\t20260912T155925Z-pr12-b01-b05-remediation.json\n",
+            "100644 blob e33ea6bfe9cf83c6d8bcb127a4ee6b11ba02e7b9\t20260912T155925Z-pr14-water-target.json\n",
+            "100644 blob 60591a21cd6615051a7bae5dde12ebaf225d1f01\t20260912T163112Z-pr16-water-target.json\n",
+            "100644 blob 1cc337bc541af7c65d7560699522a96c034deb81\t20260912T180017Z-pr18-brahma-water-target.json\n",
+            "100644 blob eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259\t20260912T185656Z-pr22-b01-b04-remediation.json\n",
+        ])
+        authorities_tree = cls._git_object(root, "mktree", "--missing",
+                                           input_text=authorities_tree_body)
+        assert authorities_tree == "9dfa014f45daf92843254b0137a658d2f1e8269b"
+        operations_tree_body = "".join([
+            "100644 blob f8ba29947361f087cc5e63eb625c1c6b97ceaa3a\tREADME.md\n",
+            "100644 blob 0074ad2a973f12b24c99774ffae6357e2639d9d2\tactivation.json\n",
+            f"040000 tree {authorities_tree}\tauthorities\n",
+            "100644 blob 3af181d29a6c343185b0eae76789862a15a4ae51\tautomation-prompt.md\n",
+            "040000 tree 4ca94dde8f175ef57462a6c8e9cbf584b5ccc4c1\tcycles\n",
+            "100644 blob 39a88c2fdf5263c01fdd0b9492f9965270537d03\texecution-state.json\n",
+            "040000 tree 09080d3171618a8417a3999509264bcd26b454fc\tresults\n",
+            "040000 tree dcbf3e557043f587465a875f39889dc2b4ac9eea\truns\n",
+            "100644 blob a414cf1bc69d0db8077b6435346165d512dc6c43\tsession-execution.json\n",
+            "100644 blob c5355c058b50aeb3696fd3ad6d59214516341025\tteam-backlog.json\n",
+        ])
+        operations_tree = cls._git_object(root, "mktree", "--missing",
+                                          input_text=operations_tree_body)
+        assert operations_tree == "3fe6bbfc4c12b5f7d3374519a437f3f172dc5567"
+        research_tree_body = "".join([
+            "100644 blob 933d9fad601f7c6aa9a84c0a92733e7bf37f51b8\tPRACTICAL-99-GATES.md\n",
+            "100644 blob 576d9e56873540d2a83222b391f2c301aa203d7c\tQUALITY-BENCHMARKS.md\n",
+            "100644 blob 1d8e8782e6a7fa6e4f71e163330ac22ccc052a84\tREADME.md\n",
+            "100644 blob 3707ff46bf505970d6f1318bb6a15040d3d13cc9\tRESEARCH-99-PROTOCOL.md\n",
+            "100644 blob 7e167ace4db01204fe509c30a4baa36e38fe3f67\tSIX-MONTH-EXECUTION-PLAN.md\n",
+            "040000 tree b9b3d35f5081bd4bb821e5dbe3d20839f4685fdd\tcycles\n",
+            f"040000 tree {operations_tree}\toperations\n",
+        ])
+        research_tree = cls._git_object(root, "mktree", "--missing",
+                                        input_text=research_tree_body)
+        assert research_tree == "05a7da4e232d62be83ae3c88cf908becff5ee639"
+        authority_tree_body = "".join([
             "040000 tree 77a2019b0210b26c2eb4aee233baca2e9785d079\t.github\n",
             "100644 blob b91a2e97a810c1d27e7a762824b13ff573535266\tREADME.md\n",
             "040000 tree b2b44ae9252b506381828f600253df5129944032\tagents\n",
@@ -75,15 +120,15 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             "040000 tree 974729dbe6b56ebcec0f06d5b6df4d699ea1e786\tdocs\n",
             "100644 blob e86080144b53bafe68e225dcfdc500b960fca6d5\trender.yaml\n",
             "100644 blob 7656d7b21d8eec8fe452fede6681ae02b668815a\trequirements.txt\n",
-            "040000 tree 544f54c73d49ff929478ea60f7bd7736236967d7\tresearch\n",
+            f"040000 tree {research_tree}\tresearch\n",
             "040000 tree 255bf6f37da3aa47fded1e54b678899c55bf6ad7\tskills\n",
             "040000 tree 0c258c92b960d58637590ce468272eab26c3f23f\tsrc\n",
             "040000 tree 92200191f4cc677e361f5e516a102f5ebbc07498\ttests\n",
             "040000 tree d3223adc9dff478939b7ba1d11b8d49020f8076c\tvalidation\n",
         ])
-        assert cls._git_object(
-            root, "mktree", "--missing", input_text=anchor_tree_body
-        ) == "26d9f74faf5326df6e288a374d0a927a9662d6c7"
+        AUTHORITY_TREE = cls._git_object(root, "mktree", "--missing",
+                                         input_text=authority_tree_body)
+        assert AUTHORITY_TREE == "fb515ba05dedef51b26deee5938f11b418e41d89"
         anchor = (
             "tree 26d9f74faf5326df6e288a374d0a927a9662d6c7\n"
             "parent 98b2ce3ef9210ecc11bddcfd3f474df145c00d87\n"
@@ -96,40 +141,34 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         )
         assert actual_anchor == TRUST_ANCHOR
 
-        head = cls._git_object(ROOT, "rev-parse", "HEAD")
-        tree = cls._git_object(ROOT, "rev-parse", "HEAD^{tree}")
-        parent = cls._git_object(ROOT, "rev-parse", "HEAD^")
-        trusted = {
-            path: cls._git_object(ROOT, "rev-parse", f"{head}:{path}")
-            for path in TRUSTED_PATHS
-        }
-        authority = {
-            "authority_branch": "om-research-operations",
-            "disposition": "CANDIDATE_ONLY",
-            "issued_from_checkpoint": TRUST_ANCHOR,
-            "repository": "dev091/Project-Om",
-            "schema_version": "project-om.brahma-water-authority.v1",
-            "status": "AUTHORIZED_FOR_INDEPENDENT_REVIEW",
-            "target": {"parent": parent, "pull_request": 22, "revision": head,
-                       "tree": tree, "trusted_path_blobs": trusted},
-            "task_id": "phase1-brahma-water-contract-7/ai_for_science::computational_scientist",
-        }
-        path = root / AUTHORITY_REL
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(authority, sort_keys=True, separators=(",", ":")) + "\n")
-        AUTHORITY_BLOB = cls._git_object(root, "hash-object", "-w", str(path))
-        cls._git_object(root, "add", AUTHORITY_REL)
-        AUTHORITY_TREE = cls._git_object(root, "write-tree")
-        AUTHORITY_COMMIT = cls._git_object(
-            root, "commit-tree", AUTHORITY_TREE, "-p", TRUST_ANCHOR,
-            input_text="ops: authorize exact PR22 remediation candidate\n",
+        authority_commit = (
+            "tree fb515ba05dedef51b26deee5938f11b418e41d89\n"
+            "parent 1522450e30dde7a07b91fbb2e34d9bc9e1212ee4\n"
+            "author Rahul Dev Verseya <74716369+dev091@users.noreply.github.com> 1789242792 -0400\n"
+            "committer Rahul Dev Verseya <74716369+dev091@users.noreply.github.com> 1789242792 -0400\n\n"
+            "ops(cycle61): authorize PR22 and start Safety review"
         )
+        AUTHORITY_COMMIT = cls._git_object(root, "hash-object", "-t", "commit", "-w",
+                                           "--stdin", input_text=authority_commit)
+        assert AUTHORITY_COMMIT == "8610c735f62efb7b91f10813ab8f2cfbf6ee5221"
         cls._git_object(root, "update-ref", "refs/heads/om-research-operations", AUTHORITY_COMMIT)
         cls._git_object(root, "symbolic-ref", "HEAD", "refs/heads/om-research-operations")
         cls._git_object(root, "remote", "add", "origin", "https://github.com/dev091/Project-Om.git")
 
     @classmethod
     def setUpClass(cls):
+        global TARGET_ROOT
+        cls._target_tmp = tempfile.TemporaryDirectory(
+            prefix="project-om-brahma-pr22-control-"
+        )
+        cls.target_root = Path(cls._target_tmp.name) / "target"
+        subprocess.run(("/usr/bin/git", "clone", "-q", "--no-hardlinks", str(ROOT),
+                        str(cls.target_root)), check=True)
+        subprocess.run(("/usr/bin/git", "-C", str(cls.target_root), "checkout", "-q",
+                        "--detach", "7ed090e40f0c3afd0246f72adfc92556e2c6ba39"), check=True)
+        subprocess.run(("/usr/bin/git", "-C", str(cls.target_root), "remote", "set-url",
+                        "origin", "https://github.com/dev091/Project-Om.git"), check=True)
+        TARGET_ROOT = cls.target_root
         cls._authority_tmp = tempfile.TemporaryDirectory(
             prefix="project-om-brahma-authority-control-"
         )
@@ -139,10 +178,11 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls._authority_tmp.cleanup()
+        cls._target_tmp.cleanup()
 
     def setUp(self):
         self.receipt = load_evidence_package(
-            ROOT, authority_repository_root=self.authority_root
+            TARGET_ROOT, authority_repository_root=self.authority_root
         )
         self.engine = SafeWaterBrahmaEngine(code_revision=self.receipt.code_revision)
         self.blueprint = self.engine.plan(SafeWaterRequest("REQ:WAT:C53:CONTROL"), self.receipt)
@@ -184,11 +224,11 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                 check=True,
             )
             with self.assertRaises((TypeError, ValueError)):
-                load_evidence_package(ROOT, authority_repository_root=root)
+                load_evidence_package(TARGET_ROOT, authority_repository_root=root)
 
     def test_cycle57_exact_operations_authority_attacks_reject(self):
         with self.assertRaises(TypeError):
-            load_evidence_package(ROOT)  # type: ignore[call-arg]
+            load_evidence_package(TARGET_ROOT)  # type: ignore[call-arg]
         valid_raw = (self.authority_root / AUTHORITY_REL).read_text()
         valid = json.loads(valid_raw)
         revoked = json.loads(valid_raw)
@@ -222,7 +262,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         )
         try:
             with self.assertRaises(ValueError):
-                load_evidence_package(ROOT, authority_repository_root=self.authority_root)
+                load_evidence_package(TARGET_ROOT, authority_repository_root=self.authority_root)
         finally:
             subprocess.run(
                 ("/usr/bin/git", "-C", str(self.authority_root), "remote", "set-url",
@@ -240,7 +280,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         )
         try:
             with self.assertRaises((TypeError, ValueError)):
-                load_evidence_package(ROOT, authority_repository_root=self.authority_root)
+                load_evidence_package(TARGET_ROOT, authority_repository_root=self.authority_root)
         finally:
             subprocess.run(
                 ("/usr/bin/git", "-C", str(self.authority_root), "symbolic-ref", "HEAD",
@@ -250,18 +290,18 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         for relative in TRUSTED_PATHS:
             if not relative.startswith("src/brahma/") or relative.endswith("manifest.v2.json"):
                 continue
-            path = ROOT / relative
+            path = TARGET_ROOT / relative
             original = path.read_bytes()
             try:
                 path.write_bytes(original + b"\n# Cycle 58 dependency mutation\n")
                 with self.subTest(path=relative), self.assertRaises((TypeError, ValueError)):
-                    load_evidence_package(ROOT, authority_repository_root=self.authority_root)
+                    load_evidence_package(TARGET_ROOT, authority_repository_root=self.authority_root)
             finally:
                 path.write_bytes(original)
 
     def test_cycle61_external_target_git_config_and_file_mode_attacks_reject(self):
         rewrite_key = "url.https://example.invalid/intercept/.insteadOf"
-        for repository in (self.authority_root, ROOT):
+        for repository in (self.authority_root, TARGET_ROOT):
             subprocess.run(
                 ("/usr/bin/git", "-C", str(repository), "config", "--local", "--add",
                  rewrite_key, "https://github.com/"), check=True,
@@ -269,7 +309,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             try:
                 with self.subTest(repository=str(repository)), self.assertRaises(ValueError):
                     load_evidence_package(
-                        ROOT, authority_repository_root=self.authority_root
+                        TARGET_ROOT, authority_repository_root=self.authority_root
                     )
             finally:
                 subprocess.run(
@@ -277,7 +317,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                      "--unset-all", rewrite_key), check=False,
                 )
 
-        target = ROOT / "src/brahma/schemas.py"
+        target = TARGET_ROOT / "src/brahma/schemas.py"
         original = target.read_bytes()
         with tempfile.TemporaryDirectory(prefix="project-om-c61-external-") as tmp:
             external = Path(tmp) / "schemas.py"
@@ -287,7 +327,7 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             try:
                 with self.assertRaises(ValueError):
                     load_evidence_package(
-                        ROOT, authority_repository_root=self.authority_root
+                        TARGET_ROOT, authority_repository_root=self.authority_root
                     )
             finally:
                 target.unlink()
@@ -300,9 +340,9 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
             self._git_object(sibling, "config", "user.email", "fixture@example.invalid")
             alternate = sibling / ".git/objects/info/alternates"
             alternate.parent.mkdir(parents=True, exist_ok=True)
-            alternate.write_text(str((ROOT / ".git/objects").resolve()) + "\n")
-            tree = self._git_object(ROOT, "rev-parse", "HEAD^{tree}")
-            parent = self._git_object(ROOT, "rev-parse", "HEAD^")
+            alternate.write_text(str((TARGET_ROOT / ".git/objects").resolve()) + "\n")
+            tree = self._git_object(TARGET_ROOT, "rev-parse", "HEAD^{tree}")
+            parent = self._git_object(TARGET_ROOT, "rev-parse", "HEAD^")
             self._git_object(sibling, "read-tree", tree)
             self._git_object(sibling, "checkout-index", "-a", "-f")
             commit = self._git_object(
@@ -324,13 +364,13 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="project-om-contract-regression-") as tmp:
             root = Path(tmp)
             tracked = subprocess.run(
-                ("/usr/bin/git", "-C", str(ROOT), "ls-files"), check=True,
+                ("/usr/bin/git", "-C", str(TARGET_ROOT), "ls-files"), check=True,
                 capture_output=True, text=True,
             ).stdout.splitlines()
             for rel in tracked:
                 target = root / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(ROOT / rel, target)
+                shutil.copy2(TARGET_ROOT / rel, target)
             package_path = root / "research/evidence/packages/safe-water-cycle53.v1.json"
             package = json.loads(package_path.read_text())
             if physical_scope:
@@ -390,14 +430,14 @@ class BrahmaSafeWaterContractTests(unittest.TestCase):
                          "c60e3c73caf693f6698973698999481d97a4a042")
         self.assertEqual(self.receipt.authorized_target_revision,
                          subprocess.run(
-                             ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD"),
+                             ("/usr/bin/git", "-C", str(TARGET_ROOT), "rev-parse", "HEAD"),
                              check=True, capture_output=True, text=True,
                          ).stdout.strip())
         self.assertEqual(self.receipt.authorized_target_pull_request, 22)
         self.assertEqual(
             self.receipt.authorized_target_tree,
             subprocess.run(
-                ("/usr/bin/git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"),
+                ("/usr/bin/git", "-C", str(TARGET_ROOT), "rev-parse", "HEAD^{tree}"),
                 check=True, capture_output=True, text=True,
             ).stdout.strip(),
         )
