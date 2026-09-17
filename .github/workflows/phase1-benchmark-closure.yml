@@ -1,0 +1,98 @@
+name: Phase1 Bounded Benchmark Closure
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  verify-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      CONTEXT_SOURCE: e02b481f04c6ddd31a0ad192b90166bd0092c1af
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind exact head and install declared runtime dependencies
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          mkdir -p "$RUNNER_TEMP/phase1-closure"
+          python -m pip install -r requirements.txt
+          python -m pip freeze > "$RUNNER_TEMP/phase1-closure/dependencies.txt"
+      - name: Verify declared successor delta against reviewed PR89
+        run: python tools/verify_phase1_candidate.py --ref "$EXPECTED_HEAD" > "$RUNNER_TEMP/phase1-closure/delta.json"
+      - name: Compile and run closure regression tests twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m compileall -q src tests tools
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m unittest -v tests.test_phase1_benchmark_route tests.test_phase1_candidate tests.test_context_publication 2>&1 | tee "$RUNNER_TEMP/phase1-closure/targeted-${seed}.log"
+          done
+      - name: Reproduce complete request-to-blueprint and unchanged reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m src.brahma.phase1_benchmark > "$RUNNER_TEMP/phase1-closure/blueprint-${seed}.json"
+            PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/phase1-closure/water-${seed}.json"
+            cmp "$RUNNER_TEMP/phase1-closure/water-${seed}.json" research/cycles/2026-09-10-water-reference-output.json
+          done
+          cmp "$RUNNER_TEMP/phase1-closure/blueprint-0.json" "$RUNNER_TEMP/phase1-closure/blueprint-1.json"
+      - name: Verify complete coherent context publication bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/om_context_reader.py --repo . --ref "$CONTEXT_SOURCE" --output "$RUNNER_TEMP/phase1-closure/context"
+          python tools/validate_context_publication.py --bundle "$RUNNER_TEMP/phase1-closure/context" --source-commit "$CONTEXT_SOURCE" > "$RUNNER_TEMP/phase1-closure/context-validation.json"
+      - name: Preserve immutable tested source and result receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD
+          git diff --cached --exit-code
+          git archive --format=tar HEAD > "$RUNNER_TEMP/phase1-closure/candidate.tar"
+          python - <<'PY'
+          import hashlib,json,os,platform,subprocess,unicodedata
+          from pathlib import Path
+          from src.brahma.phase1_benchmark import encode
+          out=Path(os.environ['RUNNER_TEMP'])/'phase1-closure'
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert head==os.environ['EXPECTED_HEAD']
+          raw=(out/'blueprint-0.json').read_bytes()
+          result=json.loads(raw)
+          digest=result.pop('run_sha256')
+          assert digest==hashlib.sha256(encode(result)).hexdigest()
+          assert result['declared_code_revision']==head
+          assert result['verification']['passed'] is True
+          assert result['verification']['scientific_acceptance'] is False
+          assert result['gates']['source_bodies_authenticated']=='0/4'
+          assert result['gates']['physical_execution'] is False
+          assert result['gates']['promotions']==0
+          receipt={'schema':'om-phase1-closure-ci/v1','head':head,
+              'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+              'python':platform.python_version(),'unicode_database':unicodedata.unidata_version,
+              'blueprint_bytes':len(raw),'blueprint_sha256':hashlib.sha256(raw).hexdigest(),
+              'same_blueprint_twice':raw==(out/'blueprint-1.json').read_bytes(),
+              'unchanged_tracked_checkout':True,'independent_review':False,
+              'source_bodies_authenticated':'0/4','phase1_certified':False}
+          receipt['artifacts']=[{'path':str(p.relative_to(out)), 'bytes':p.stat().st_size,
+              'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.rglob('*')) if p.is_file()]
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+          print(json.dumps(receipt,indent=2,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-bounded-closure-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/phase1-closure/
+          if-no-files-found: error
+          retention-days: 7

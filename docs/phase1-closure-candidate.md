@@ -1,5 +1,16 @@
 # Phase 1 additive closure candidate
 
+## Reconciled canonical-route successor
+
+The preview-only layout and execution descriptions below are the historical
+PR90 b423956b8237ca232d3bd3a59681ae397644edea checkpoint. The same workstream
+now also includes the canonical-object adapter described in
+`docs/phase1-benchmark-route.md`. All preview runtime files/tests remain intact;
+three original PR89 paths are explicitly modified for core methods/status and
+nineteen combined additions are declared by the current successor auditor.
+The inherited workflow uses that current auditor, not a weakened old donor check.
+No previous review or CI result is transferred to the new head.
+
 ## Delivered code, not a Phase 1 completion declaration
 
 Base: reviewed PR89 `b260c839bbe0c62ef8848c330a44b57a6d221557`. The Cycle158

@@ -55,6 +55,15 @@ class BrahmaEngine:
             provenance_fingerprint=fingerprint,
         )
 
+    def plan_benchmark(self, request_json: bytes) -> dict:
+        """Run the closed digital water benchmark without upgrading evidence authority.
+
+        Generic plan() keeps its conservative unsupported-target behavior.
+        This explicit route produces a reproducible, unprivileged candidate.
+        """
+        from .phase1_benchmark import build
+        return build(request_json, code_revision=self.code_revision)
+
     def enumerate_candidate_pathways(self, request: BrahmaResearchRequest) -> list[CandidatePathway]:
         # Phase 1 deliberately returns no invented pathway. Domain/evidence
         # adapters will populate this in later Phase 1 increments.

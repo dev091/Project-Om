@@ -28,8 +28,8 @@ jobs:
           git cat-file -e '7ed090e40f0c3afd0246f72adfc92556e2c6ba39^{commit}'
           python -m pip install -r requirements.txt
           mkdir -p "$RUNNER_TEMP/closure"
-      - name: Preserve reviewed base and validate declared additions
-        run: python tools/verify_phase1_successor.py --output "$RUNNER_TEMP/closure/layout.json"
+      - name: Verify reconciled canonical-route delta without rewriting historical checks
+        run: python tools/verify_phase1_candidate.py --ref "$(git rev-parse HEAD)" > "$RUNNER_TEMP/closure/layout.json"
       - name: Compile and test complete repository twice
         shell: bash
         run: |
