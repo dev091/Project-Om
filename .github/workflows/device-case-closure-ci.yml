@@ -12,6 +12,8 @@ jobs:
   exact-head-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/project-om-python-cache
     steps:
       - name: Checkout exact PR head
         uses: actions/checkout@v4
