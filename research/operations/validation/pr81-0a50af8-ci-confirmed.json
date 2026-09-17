@@ -1,0 +1,56 @@
+{
+  "schema": "om-ci-evidence-recheck/v1",
+  "repository": "dev091/Project-Om",
+  "pull_request": 81,
+  "verified_at": "2026-09-16T20:44:43-04:00",
+  "verification_kind": "CURRENT_TURN_VERIFICATION_OF_EXISTING_CI_NOT_LOCAL_FULL_SUITE_RERUN",
+  "head_sha": "0a50af8d2352ec45eddb42aac2d4ff7bc0a9c5ef",
+  "base_sha": "69a5de2428ba87c999f55435b8ff8f6d9e5a7636",
+  "run_id": 35167639529,
+  "job_id": 105032195893,
+  "artifact_id": 10474519599,
+  "archive_sha256": "e2ff77cddd80c8037ccdff5f15839f4ee936bec73e1d8de0849af4d90c44492c",
+  "log_sha256": "2023f7f119ba2739c260df73241101168083339ff54764dc114c6a1c1efe801c",
+  "log_bytes": 55766,
+  "test_summary": {
+    "run": 314,
+    "passed": 314,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 30.505,
+    "case_closure_regressions_in_total": 15,
+    "retained_v18_tests_in_total": 7
+  },
+  "checks": {
+    "archive_digest_matches_GitHub": true,
+    "unique_test_count_matches_summary": true,
+    "every_test_reports_ok": true,
+    "exact_head_checkout_step": "GITHUB_JOB_STEP_SUCCESS",
+    "historical_fixture_step": "GITHUB_JOB_STEP_SUCCESS",
+    "compilation": "GITHUB_JOB_STEP_SUCCESS",
+    "full_suite_step": "GITHUB_JOB_STEP_SUCCESS"
+  },
+  "audit_note": "Initial one-line matcher found 309 inline ok lines and stopped. Five successful tests interleave Git diagnostics before standalone ok. Block-aware reconciliation and the final unittest summary confirm all 314; the downloaded source log was not edited.",
+  "work_attribution": "PR81 repair and CI were already present when this turn inspected GitHub. This pass reviewed the patch, verified the returned completed job, downloaded and hash-checked the existing CI artifact, and reconciled its test results. No duplicate repair, fresh independent reviewer, or local full-suite execution is claimed.",
+  "gate_scope": "SOFTWARE_TEST_EVIDENCE_ONLY_NOT_SAFETY_METROLOGY_ACCEPTANCE",
+  "remaining": [
+    "fresh independent exact-head Safety review",
+    "fresh independent exact-head Metrology review",
+    "benchmark external source-body gate; last read PR record says 0/4",
+    "governed integration into main"
+  ],
+  "unchanged": {
+    "pr80_rejection_preserved": true,
+    "main_not_changed": true,
+    "research_schedules_not_changed": true,
+    "canonical_ledgers_not_overwritten": true,
+    "phase1_not_certified": true,
+    "physical_execution_not_authorized": true
+  },
+  "evidence_urls": [
+    "https://github.com/dev091/Project-Om/pull/81",
+    "https://github.com/dev091/Project-Om/actions/runs/35167639529",
+    "https://api.github.com/repos/dev091/Project-Om/actions/artifacts/10474519599"
+  ]
+}
