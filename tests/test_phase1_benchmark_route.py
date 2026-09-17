@@ -65,12 +65,12 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         fingerprint = blueprint.pop('provenance_fingerprint')
         self.assertEqual(fingerprint, sha256(encode({'run': run, 'blueprint': blueprint})).hexdigest())
 
-    def test_new_request_or_revision_changes_provenance(self):
+    def test_pinned_request_is_required_and_revision_changes_provenance(self):
         a = build(self.raw, code_revision=REV)
         self.doc['request_id'] = 'REQ:WAT:DIFFERENT:v1'
-        b = build(encode(self.doc), code_revision=REV)
+        with self.assertRaisesRegex(ValueError, 'PINNED_REQUEST_BYTES_REQUIRED'):
+            build(encode(self.doc), code_revision=REV)
         c = build(self.raw, code_revision='c' * 40)
-        self.assertNotEqual(a['run_sha256'], b['run_sha256'])
         self.assertNotEqual(a['run_sha256'], c['run_sha256'])
 
     def test_unknowns_and_missing_sources_remain_explicit(self):
@@ -233,6 +233,20 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         def alter_pathway_inputs(run):
             run['blueprint']['pathways'][0]['required_inputs'] = ['2 mol H2', '1 mol O2']
 
+        def promote_node_evidence_kind(run):
+            run['blueprint']['decomposition_graph'][0]['properties']['evidence_kind'] = \
+                'EXPERIMENTALLY_VERIFIED'
+
+        def claim_arbitrary_matter_pathway(run):
+            run['blueprint']['pathways'][0]['description'] = \
+                'Arbitrary matter creation was experimentally demonstrated.'
+
+        def clear_pathway_uncertainties(run):
+            run['blueprint']['pathways'][0]['uncertainties'] = []
+
+        def change_request_target(run):
+            run['blueprint']['request']['target_name'] = 'arbitrary matter'
+
         def remove_unknown(run, value):
             run['blueprint']['missing_knowledge'].remove(value)
             run['blueprint']['pathways'][0]['blockers'].remove(value)
@@ -245,6 +259,8 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
             change_source_url, empty_assumption_links, empty_contradiction_links,
             add_orphan_claim, add_orphan_source, add_orphan_assumption,
             add_orphan_contradiction, alter_nested_assumption, alter_pathway_inputs,
+            promote_node_evidence_kind, claim_arbitrary_matter_pathway,
+            clear_pathway_uncertainties, change_request_target,
             lambda r: remove_unknown(r, 'isotopic_composition_and_sample_provenance'),
             lambda r: remove_unknown(r, 'validated_quantum_kinetic_or_dynamic_solver'),
             lambda r: remove_unknown(r, 'immutable_retrieved_source_bytes'),
