@@ -83,6 +83,22 @@ GitHub reviewer identities. Do not invent assignments or complete review tasks
 on behalf of nonexistent independent workers. Keep missing evidence explicit;
 link any real handoff to the exact tested commit and preserve prior rejections.
 
+### Current repair candidate — recorded September 16, 2026 ET
+
+Read [the compact PR82 review handoff](research/operations/checkpoints/pr82-review-handoff.json)
+and [tracking issue #83](https://github.com/dev091/Project-Om/issues/83) before
+selecting the queued Cycle155 filename-repair task. PR81 already contains the
+repair; PR82 inherits it and adds repeat-run CI. Reconcile through the existing
+lifecycle before duplicating implementation; do not silently complete an
+unexecuted role task or change a historical rejection.
+
+The handoff pins head `68072972ac31f04b8d729bd0414a377467df3a4f` and records
+verified CI separately from independent review. Re-fetch the candidate head,
+base, tree, submitted reviews and current operations records before using it.
+At this checkpoint both independent review tasks are **not started/unassigned**.
+A newer disposition or changed head invalidates this snapshot. This navigation
+change does not update the scheduler or replace canonical ledgers.
+
 This entry point does not change connector internals, agent schedules, canonical
 ledgers, scientific acceptance, authority, deployment, or main. Research roles,
 past run receipts and successful software tests do not certify live 24/7 workers.
