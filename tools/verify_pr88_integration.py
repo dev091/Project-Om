@@ -23,6 +23,11 @@ SELECTION_SHA256 = 'c6e0422ef9f5cb09fb99bce879bca67a9e5c8e0c68a836535dd2489cc2e7
 HELPER_PATHS = frozenset({
     'tools/verify_pr88_integration.py', 'tests/test_pr88_integration.py',
     '.github/workflows/pr88-integration-closure.yml', 'docs/pr88-completion-plan.md',
+    # Preserve the parallel PR87 audit lineage in this one review candidate.
+    '.github/workflows/source-mapping-integration.yml',
+    'tools/verify_source_mapping_integration.py',
+    'tests/test_source_mapping_integration.py',
+    'validation/source-mapping-108-selection.json',
 })
 GOLDEN = 'research/cycles/2026-09-10-water-reference-output.json'
 WATER = 'benchmarks/water_reference.json'

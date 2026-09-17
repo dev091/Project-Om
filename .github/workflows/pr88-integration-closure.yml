@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - tools/verify_pr88_integration.py
+      - tools/verify_source_mapping_integration.py
       - tests/test_pr88_integration.py
       - docs/pr88-completion-plan.md
       - .github/workflows/pr88-integration-closure.yml
@@ -37,6 +38,8 @@ jobs:
           cmp "$RUNNER_TEMP/pr88-audit-0.json" "$RUNNER_TEMP/pr88-audit-1.json"
           git diff --exit-code
           git diff --cached --exit-code
+      - name: Verify retained parallel auditor against combined tree
+        run: python tools/verify_source_mapping_integration.py --output "$RUNNER_TEMP/pr87-audit"
       - name: Save minimal exact input replay material
         if: always()
         shell: bash
@@ -52,5 +55,6 @@ jobs:
             ${{ runner.temp }}/pr88-audit-*.json
             ${{ runner.temp }}/pr88-selection.json
             ${{ runner.temp }}/pr88-checkout.tar
+            ${{ runner.temp }}/pr87-audit/assembly.json
           if-no-files-found: error
           retention-days: 7

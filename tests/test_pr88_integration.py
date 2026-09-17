@@ -119,6 +119,22 @@ class IntegrationAuditTests(unittest.TestCase):
         self.check()
         self.assertEqual(before, (self.base, self.source, self.target, self.selected))
 
+    def test_parallel_auditors_share_exact_support_allowlist(self):
+        from tools.verify_source_mapping_integration import SUPPORT
+        self.assertEqual(a.HELPER_PATHS, SUPPORT)
+        self.assertEqual(len(SUPPORT), 8)
+
+    def test_reconciled_support_still_rejects_unlisted_file(self):
+        from tools.verify_source_mapping_integration import check_layout, SUPPORT
+        base = {p: (m, 'blob', h) for p, (m, h) in self.base.items()}
+        source = {p: (m, 'blob', h) for p, (m, h) in self.source.items()}
+        target = {p: (m, 'blob', h) for p, (m, h) in self.target.items()}
+        target.update({p: ('100644', 'blob', '2' * 40) for p in SUPPORT})
+        self.assertEqual(check_layout(base, source, target, [self.row]), [])
+        target['unreviewed.py'] = ('100644', 'blob', '3' * 40)
+        with self.assertRaisesRegex(ValueError, 'UNREVIEWED_EXTRA_PATHS'):
+            check_layout(base, source, target, [self.row])
+
     def test_actual_git_blob_and_tree_not_worktree(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
