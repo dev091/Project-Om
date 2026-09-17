@@ -1,0 +1,61 @@
+{
+  "schema_version": "project-om.review-handoff.v1",
+  "repository": "dev091/Project-Om",
+  "recorded_date_local": "2026-09-16",
+  "timezone": "America/New_York",
+  "scope": "operational-navigation-and-review-handoff-not-canonical-state",
+  "observed_operations_commit": "452a20851547bcfcb5544766562c0c0503183177",
+  "tracking_issue": 83,
+  "candidate": {
+    "pr": 82,
+    "head": "68072972ac31f04b8d729bd0414a377467df3a4f",
+    "tree": "a1b2c212fdbce122350bda51d00325efa02bd30e",
+    "branch": "fix/cycle155-ci-reproducibility-20260916",
+    "base_head": "0a50af8d2352ec45eddb42aac2d4ff7bc0a9c5ef",
+    "stack": [82, 81, 80],
+    "draft": true,
+    "merged": false
+  },
+  "ci": {
+    "run_id": 35167813611,
+    "conclusion": "success",
+    "artifact_id": 10475591293,
+    "artifact_bytes": 16334,
+    "artifact_sha256": "28248f988ea88348679c9406e90a1848edc600086a8ca521c01d5ffab5b5b4b5",
+    "artifact_digest_matched_api": true,
+    "complete_receipt_and_logs_verified": true,
+    "log_head_and_tree_matched": true,
+    "tests_per_run": [314, 314],
+    "pythonhashseeds": [0, 1],
+    "distinct_tests": 314,
+    "new_full_suite_run_in_this_session": false,
+    "independent_acceptance": false
+  },
+  "review_tasks": [
+    {"team_id": "safety_ethics_governance", "role": "skeptic_red_team", "state": "NOT_STARTED", "runtime_id": null, "reviewer": null, "target_pr": 82},
+    {"team_id": "metrology_verification", "role": "reproducibility_reviewer", "state": "NOT_STARTED", "runtime_id": null, "reviewer": null, "target_pr": 82}
+  ],
+  "dispatch_blocker": "No independent-specialist execution tool or verified independent reviewer identity available in this session. Issue 83 is a work item, not an executed review.",
+  "reconciliation": {
+    "prior_checkpoint": "research/operations/cycles/20260917T000034Z-cycle155-contract-v18-independent-reviews.md",
+    "prior_checkpoint_blob": "d3f3e16d8904cb6514c84ebe1dc6e50a685a36cc",
+    "observation": "Cycle155 queues another filename repair. PR81 already contains that repair and PR82 inherits it. Reconcile the queued task before making duplicate changes; canonical task state has not been rewritten.",
+    "prior_pr80_safety": "REJECT",
+    "prior_pr80_metrology": "PASS_ONLY_FOR_PR80",
+    "current_formal_reviews_observed": 0
+  },
+  "freshness_rules": [
+    "Resolve current main and operations refs, then fetch PR82 and current review/CI records before using this checkpoint.",
+    "If candidate head, tree or base differs, or a newer disposition exists, reconcile and regenerate this handoff; do not inherit approval.",
+    "Reconcile with canonical lifecycle records; this file does not replace them. Do not record a specialist start without an actual runtime.",
+    "Use compact context entry points and exact paths first. A failed metadata/body route is not a general lookup outage."
+  ],
+  "remaining_gates": ["independent_exact_head_safety", "independent_exact_head_metrology", "authenticated_external_source_bodies", "governed_integration"],
+  "recorded_project_gates": {"phase1": "IN_PROGRESS", "vishnu": "REJECTED", "mahesh": "DIGITAL_ONLY", "external_source_bodies_verified": 0, "external_source_bodies_required": 4},
+  "authority_issued": false,
+  "promotions": 0,
+  "main_changed": false,
+  "schedules_changed": false,
+  "independent_agents_launched": 0,
+  "voice_or_memory_backend_repair_claimed": false
+}
