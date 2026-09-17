@@ -1,0 +1,143 @@
+{
+  "schema_version": "project-om.cycle155.contract-v18-metrology-run-envelopes.v1",
+  "cycle_id": "20260917T000034Z",
+  "runtime_id": "/root/cycle155_contract_v18_metrology",
+  "candidate_head": "69a5de2428ba87c999f55435b8ff8f6d9e5a7636",
+  "candidate_tree": "a0445b2d9e7f4bc00d216308bbbafd32ac468be1",
+  "runs": [
+    {
+      "id": "fresh-a",
+      "started_at": "2026-09-17T00:28:39.370Z",
+      "finished_at": "2026-09-17T00:28:39.415Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python ../cycle155-metrology-review/fresh_metrology_review.py",
+      "output_bytes": 13941,
+      "output_sha256": "b7563be11f57f32324a24346caa85709df51627b200cb20366f299ff2e2f9ed4"
+    },
+    {
+      "id": "fresh-b",
+      "started_at": "2026-09-17T00:28:39.416Z",
+      "finished_at": "2026-09-17T00:28:39.456Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python ../cycle155-metrology-review/fresh_metrology_review.py",
+      "output_bytes": 13941,
+      "output_sha256": "b7563be11f57f32324a24346caa85709df51627b200cb20366f299ff2e2f9ed4"
+    },
+    {
+      "id": "affected-selection-mismatch-a",
+      "started_at": "2026-09-17T00:28:54.904Z",
+      "finished_at": "2026-09-17T00:29:17.261Z",
+      "exit": 0,
+      "classification": "retained_nonacceptance_selection_mismatch",
+      "tests": 99,
+      "output_bytes": 24104,
+      "output_sha256": "d3781eaea2db0c019ae2a8266ecf43cec16a3a9fef7e87fc58b67e44dce6867d"
+    },
+    {
+      "id": "affected-selection-mismatch-b",
+      "started_at": "2026-09-17T00:29:17.265Z",
+      "finished_at": "2026-09-17T00:29:40.092Z",
+      "exit": 0,
+      "classification": "retained_nonacceptance_selection_mismatch",
+      "tests": 99,
+      "output_bytes": 24104,
+      "output_sha256": "65905dd67b33c0a51fe2ce859f317d968d9d81d57c92a0ebfed170338f8d2351"
+    },
+    {
+      "id": "affected-a",
+      "started_at": "2026-09-17T00:31:22.783Z",
+      "finished_at": "2026-09-17T00:31:45.581Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v15 tests.test_artifact_manifest_contract_v16 tests.test_artifact_manifest_contract_v17 tests.test_artifact_manifest_contract_v18 tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract",
+      "tests": 115,
+      "output_bytes": 26568,
+      "output_sha256": "f9c69c7113416631dacf4b5fad81a3b475c0560f7a8c88284095e3bddc854bfd"
+    },
+    {
+      "id": "affected-b",
+      "started_at": "2026-09-17T00:31:45.584Z",
+      "finished_at": "2026-09-17T00:32:08.371Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest -v tests.test_artifact_manifest_contract_v11 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v15 tests.test_artifact_manifest_contract_v16 tests.test_artifact_manifest_contract_v17 tests.test_artifact_manifest_contract_v18 tests.test_brahma_contract_v9 tests.test_brahma_contract_v10 tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_evidence_contract",
+      "tests": 115,
+      "output_bytes": 26568,
+      "output_sha256": "1c9438310d6ab2f8fdfedabe66713b54d604170a15f9d512ed367dd16d295f1c"
+    },
+    {
+      "id": "full-a",
+      "started_at": "2026-09-17T00:29:40.094Z",
+      "finished_at": "2026-09-17T00:30:08.945Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest discover -s tests -p test_*.py -v",
+      "tests": 299,
+      "output_bytes": 52097,
+      "output_sha256": "d5bc4a4b3b342057e05c9f9bf2c3362cc3b80bb9539499e514f00d459ac97c70"
+    },
+    {
+      "id": "full-b",
+      "started_at": "2026-09-17T00:30:08.948Z",
+      "finished_at": "2026-09-17T00:30:37.030Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest discover -s tests -p test_*.py -v",
+      "tests": 299,
+      "output_bytes": 52097,
+      "output_sha256": "746cd27415b194521804c396a404db0901ccef4c249b2f0c0e7bc89bf0f82ce5"
+    },
+    {
+      "id": "startup-a",
+      "started_at": "2026-09-17T00:32:20.695Z",
+      "finished_at": "2026-09-17T00:32:21.059Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest -v tests.test_council_startup",
+      "tests": 3,
+      "output_bytes": 803,
+      "output_sha256": "ebb224e53a41fc4947e6219cce1ac719af46bb9afe26bdc5d6ab28ca4cd1976f"
+    },
+    {
+      "id": "startup-b",
+      "started_at": "2026-09-17T00:32:21.140Z",
+      "finished_at": "2026-09-17T00:32:21.458Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m unittest -v tests.test_council_startup",
+      "tests": 3,
+      "output_bytes": 803,
+      "output_sha256": "ebb224e53a41fc4947e6219cce1ac719af46bb9afe26bdc5d6ab28ca4cd1976f"
+    },
+    {
+      "id": "compileall-a",
+      "started_at": "2026-09-17T00:32:21.061Z",
+      "finished_at": "2026-09-17T00:32:21.100Z",
+      "exit": 0,
+      "command": "python -m compileall -q src tests",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "compileall-b",
+      "started_at": "2026-09-17T00:32:21.460Z",
+      "finished_at": "2026-09-17T00:32:21.494Z",
+      "exit": 0,
+      "command": "python -m compileall -q src tests",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "water-a",
+      "started_at": "2026-09-17T00:32:21.102Z",
+      "finished_at": "2026-09-17T00:32:21.137Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m src.simulation.water_reference",
+      "output_bytes": 7424,
+      "output_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    {
+      "id": "water-b",
+      "started_at": "2026-09-17T00:32:21.496Z",
+      "finished_at": "2026-09-17T00:32:21.531Z",
+      "exit": 0,
+      "command": "PYTHONPATH=. python -m src.simulation.water_reference",
+      "output_bytes": 7424,
+      "output_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  ]
+}
