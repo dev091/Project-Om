@@ -4,6 +4,8 @@ from decimal import getcontext
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -73,6 +75,32 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
             build(encode(self.doc), code_revision=REV)
         with self.assertRaisesRegex(ValueError, 'CODE_REVISION_NOT_TRUSTED_CHECKOUT'):
             build(self.raw, code_revision='c' * 40)
+
+    def test_untracked_checkout_cannot_mint_revision_or_build(self):
+        with tempfile.TemporaryDirectory() as parent:
+            checkout = Path(parent) / 'isolated-checkout'
+            subprocess.run(
+                ['git', '-C', str(REQUEST.parents[1]), 'worktree', 'add',
+                 '--detach', str(checkout), 'HEAD'],
+                check=True, capture_output=True, timeout=60)
+            try:
+                untracked = checkout / 'nested' / 'untracked-authority-gap.txt'
+                untracked.parent.mkdir()
+                untracked.write_text('not repository authority\n', encoding='utf-8')
+                status = subprocess.check_output(
+                    ['git', '-C', str(checkout), 'status', '--porcelain=v1',
+                     '--untracked-files=all'], text=True, timeout=10)
+                self.assertEqual('?? nested/untracked-authority-gap.txt\n', status)
+                with patch('src.brahma.phase1_benchmark.ROOT', checkout):
+                    with self.assertRaisesRegex(ValueError, 'TRUSTED_CHECKOUT_DIRTY'):
+                        trusted_checkout_revision()
+                    with self.assertRaisesRegex(ValueError, 'TRUSTED_CHECKOUT_DIRTY'):
+                        build(self.raw, code_revision=REV)
+            finally:
+                subprocess.run(
+                    ['git', '-C', str(REQUEST.parents[1]), 'worktree', 'remove',
+                     '--force', str(checkout)],
+                    check=True, capture_output=True, timeout=60)
 
     def test_unknowns_and_missing_sources_remain_explicit(self):
         run = build(self.raw, code_revision=REV)
