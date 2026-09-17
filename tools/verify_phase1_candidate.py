@@ -14,7 +14,10 @@ import subprocess
 
 BASE = 'b260c839bbe0c62ef8848c330a44b57a6d221557'
 BASE_TREE = 'bcb128c197ee825a3410981167b98f11fdbbc34c'
-CHANGED = frozenset({'src/brahma/core.py', 'src/vishnu/core.py', 'validation/phase1-status.md'})
+CHANGED = frozenset({
+    'src/brahma/core.py', 'src/vishnu/core.py',
+    'tests/test_phase1_parallel_combined.py', 'validation/phase1-status.md',
+})
 ADDED = frozenset({
     'src/brahma/phase1_benchmark.py', 'src/vishnu/water_accounting.py',
     'benchmarks/phase1_safe_water_request.json', 'docs/phase1-benchmark-route.md',
