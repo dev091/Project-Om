@@ -9,6 +9,7 @@ import subprocess
 MAIN = "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
 PR93 = "ff7790c7e4656c5f8422f35b1f8dce7d1b32d356"
 PR92 = "488e45c475792d1dbd12133b93b11b7a2b2be961"
+MERGE_ROOT = "d2f69b21c2d59b46cc1c9e6da7ba130f49d61c45"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -58,8 +59,12 @@ def audit(root: Path, ref: str) -> dict:
     if git(root, "rev-parse", "HEAD").decode().strip() != ref:
         raise ValueError("CHECKOUT_HEAD_MISMATCH")
     parents = git(root, "show", "-s", "--format=%P", ref).decode().strip().split()
-    if parents != [PR93, PR92]:
-        raise ValueError("EXACT_ORDERED_PARENTS_REQUIRED")
+    if parents != [MERGE_ROOT]:
+        raise ValueError("SINGLE_DIAGNOSTIC_SUCCESSOR_PARENT_REQUIRED")
+    merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
+    if merge_parents != [PR93, PR92]:
+        raise ValueError("MERGE_ROOT_EXACT_ORDERED_PARENTS_REQUIRED")
+    git(root, "merge-base", "--is-ancestor", MERGE_ROOT, ref)
     main, pr93, pr92, candidate = (tree(root, x) for x in (MAIN, PR93, PR92, ref))
     paths = set(main) | set(pr93) | set(pr92) | set(candidate)
     mismatches = []
@@ -89,6 +94,8 @@ def audit(root: Path, ref: str) -> dict:
         "head": ref,
         "tree": git(root, "rev-parse", ref + "^{tree}").decode().strip(),
         "parents": parents,
+        "merge_root": MERGE_ROOT,
+        "merge_root_parents": merge_parents,
         "main": MAIN,
         "input_blob_counts": {"pr93": len(pr93), "pr92": len(pr92)},
         "candidate_blob_count": len(candidate),

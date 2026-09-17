@@ -61,7 +61,7 @@ jobs:
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/closure/water-${seed}.json"
             cmp research/cycles/2026-09-10-water-reference-output.json "$RUNNER_TEMP/closure/water-${seed}.json"
           done
-          cmp "$RUNNER_TEMP/closure/preview-0.json" "$RUNNER_TEMP/closure/preview-1.json"
+          cmp "$RUNNER_TEMP/closure/preview-86753097.json" "$RUNNER_TEMP/closure/preview-8675309.json"
           status=0
           python -m src.brahma.phase1 --require-acceptance > "$RUNNER_TEMP/closure/acceptance.json" || status=$?
           test "$status" -eq 3
@@ -86,7 +86,7 @@ jobs:
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           assert head==os.environ['EXPECTED_HEAD']
           runs=[]
-          for seed in (0,1):
+          for seed in (17,8675309):
               raw=(out/f'full-{seed}.log').read_bytes()
               text=raw.decode('utf-8')
               counts=re.findall(r'^Ran (\d+) tests? in .+$',text,re.MULTILINE)
@@ -94,8 +94,8 @@ jobs:
               assert re.search(r'^OK$',text,re.MULTILINE)
               runs.append({'seed':seed,'tests':int(counts[0]),'log_sha256':hashlib.sha256(raw).hexdigest()})
           assert runs[0]['tests']==runs[1]['tests']
-          raw=(out/'preview-0.json').read_bytes()
-          assert raw==(out/'preview-1.json').read_bytes()
+          raw=(out/'preview-86753097.json').read_bytes()
+          assert raw==(out/'preview-8675309.json').read_bytes()
           preview=json.loads(raw)
           expected=preview.pop('report_sha256')
           canonical=(json.dumps(preview,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False)+'\n').encode()

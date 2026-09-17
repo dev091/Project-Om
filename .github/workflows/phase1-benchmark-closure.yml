@@ -46,7 +46,7 @@ jobs:
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/phase1-closure/water-${seed}.json"
             cmp "$RUNNER_TEMP/phase1-closure/water-${seed}.json" research/cycles/2026-09-10-water-reference-output.json
           done
-          cmp "$RUNNER_TEMP/phase1-closure/blueprint-0.json" "$RUNNER_TEMP/phase1-closure/blueprint-1.json"
+          cmp "$RUNNER_TEMP/phase1-closure/blueprint-86753097.json" "$RUNNER_TEMP/phase1-closure/blueprint-8675309.json"
       - name: Verify complete coherent context publication bundle
         shell: bash
         run: |
@@ -67,7 +67,7 @@ jobs:
           out=Path(os.environ['RUNNER_TEMP'])/'phase1-closure'
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           assert head==os.environ['EXPECTED_HEAD']
-          raw=(out/'blueprint-0.json').read_bytes()
+          raw=(out/'blueprint-86753097.json').read_bytes()
           result=json.loads(raw)
           digest=result.pop('run_sha256')
           assert digest==hashlib.sha256(encode(result)).hexdigest()
@@ -81,7 +81,7 @@ jobs:
               'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
               'python':platform.python_version(),'unicode_database':unicodedata.unidata_version,
               'blueprint_bytes':len(raw),'blueprint_sha256':hashlib.sha256(raw).hexdigest(),
-              'same_blueprint_twice':raw==(out/'blueprint-1.json').read_bytes(),
+              'same_blueprint_twice':raw==(out/'blueprint-8675309.json').read_bytes(),
               'unchanged_tracked_checkout':True,'independent_review':False,
               'source_bodies_authenticated':'0/4','phase1_certified':False}
           receipt['artifacts']=[{'path':str(p.relative_to(out)), 'bytes':p.stat().st_size,
