@@ -119,6 +119,73 @@ def _canonical_required_inputs(accounting: dict) -> list[str]:
     return [f"{inputs['hydrogen_mol']} mol H2", f"{inputs['oxygen_mol']} mol O2"]
 
 
+def _canonical_request() -> tuple[dict, str, str]:
+    """Return the complete generic request and identities from pinned request bytes."""
+    raw = _read(REQUEST, 16384)
+    request = parse_request(raw)
+    return primitive(request.as_generic()), request.request_id, sha256(raw).hexdigest()
+
+
+def _canonical_unknowns(manifest: dict) -> tuple[str, ...]:
+    return tuple(manifest['unknowns']) + ('validated_quantum_kinetic_or_dynamic_solver',)
+
+
+def _canonical_uncertainties(unknowns: tuple[str, ...]) -> list[ResearchUncertainty]:
+    return [ResearchUncertainty(
+        item=value, source='Declared reference limitation',
+        impact='Not resolved by arithmetic verification',
+    ) for value in unknowns]
+
+
+def _canonical_decomposition(
+        expected_claims: list[dict], expected_sources: list[dict],
+        expected_assumptions: list[dict], expected_contradictions: list[dict],
+) -> list[DecompositionNode]:
+    levels = (
+        ('product', 'one mole liquid water analytical target', 'APPLICABLE'),
+        ('system', 'no physical system', 'NOT_APPLICABLE'),
+        ('component', 'no fabricated apparatus', 'NOT_APPLICABLE'),
+        ('material', 'liquid water reference material', 'APPLICABLE'),
+        ('molecular', 'neutral H2O molecular identity', 'APPLICABLE'),
+        ('elemental', 'hydrogen and oxygen inventory', 'APPLICABLE'),
+        ('atomic', 'hydrogen and oxygen identities; sample isotopes unresolved', 'APPLICABLE'),
+        ('quantum_physical_model', 'no quantum, kinetic or dynamic solver', 'UNKNOWN'),
+    )
+    links = {
+        'claim_ids': tuple(x['claim_id'] for x in expected_claims),
+        'source_ids': tuple(x['source_id'] for x in expected_sources),
+        'assumption_ids': tuple(x['assumption_id'] for x in expected_assumptions),
+        'contradiction_ids': tuple(x['contradiction_id'] for x in expected_contradictions),
+    }
+    graph = []
+    parent = None
+    for level, name, applicability in levels:
+        node_id = 'NODE:WAT:' + level.upper() + ':v1'
+        graph.append(DecompositionNode(node_id, level, name, parent, {
+            'applicability': applicability, **links,
+            'evidence_kind': 'REFERENCE_TRANSCRIPTION_ONLY',
+            'publisher_body_authenticated': False,
+        }, EvidenceState.SPECULATIVE))
+        parent = node_id
+    return graph
+
+
+def _canonical_pathway(
+        accounting: dict, assumptions: list[ResearchAssumption],
+        uncertainties: list[ResearchUncertainty], unknowns: tuple[str, ...],
+) -> CandidatePathway:
+    return CandidatePathway(
+        pathway_id='PATH:WAT:ANALYTICAL:v1',
+        name='Existing-feedstock analytical endpoint',
+        description='Reference accounting only; not a synthesis protocol or predicted reaction rate.',
+        evidence_state=EvidenceState.SPECULATIVE,
+        required_inputs=tuple(_canonical_required_inputs(accounting)),
+        estimated_energy_j=None, estimated_cost_usd=None, equipment=(),
+        assumptions=tuple(assumptions), uncertainties=tuple(uncertainties),
+        blockers=unknowns,
+    )
+
+
 def validate_candidate_run(run: dict) -> None:
     """Recompute the closed Phase-1 candidate contract before publication.
 
@@ -150,6 +217,12 @@ def validate_candidate_run(run: dict) -> None:
     manifest = strict_json(reference_raw, max_bytes=65536)
     expected_sources, expected_claims, expected_assumptions, expected_contradictions = \
         _canonical_evidence(manifest)
+    expected_request, expected_request_id, expected_request_sha256 = _canonical_request()
+    if blueprint.get('request') != expected_request:
+        raise Phase1InputError('CANONICAL_PINNED_REQUEST_MISMATCH')
+    if candidate.get('request_id') != expected_request_id or \
+            candidate.get('request_raw_sha256') != expected_request_sha256:
+        raise Phase1InputError('PINNED_REQUEST_PROVENANCE_MISMATCH')
 
     sources = _unique_ids(candidate.get('source_ledger'), 'source_id', 'SRC')
     claims = _unique_ids(candidate.get('claim_ledger'), 'claim_id', 'CLM')
@@ -168,41 +241,29 @@ def validate_candidate_run(run: dict) -> None:
     graph = blueprint.get('decomposition_graph')
     if not isinstance(graph, list) or [n.get('level') for n in graph] != list(_LEVELS):
         raise Phase1InputError('EIGHT_TYPED_SCALE_LEVELS_REQUIRED')
-    nodes = _unique_ids(graph, 'node_id', 'NODE')
-    previous = None
-    for node in graph:
-        if node.get('parent_id') != previous:
-            raise Phase1InputError('DECOMPOSITION_PARENT_LINK_MISMATCH')
-        previous = node['node_id']
-        properties = node.get('properties')
-        if not isinstance(properties, dict):
-            raise Phase1InputError('TYPED_NODE_PROPERTIES_REQUIRED')
-        for key, authority in (('claim_ids', [x['claim_id'] for x in expected_claims]),
-                               ('source_ids', [x['source_id'] for x in expected_sources]),
-                               ('assumption_ids', [x['assumption_id'] for x in expected_assumptions]),
-                               ('contradiction_ids', [x['contradiction_id'] for x in expected_contradictions])):
-            linked = properties.get(key)
-            if linked != authority:
-                raise Phase1InputError('NODE_REFERENTIAL_INTEGRITY:' + key)
-        if node.get('evidence_state') != 'SPECULATIVE' or properties.get('publisher_body_authenticated') is not False:
-            raise Phase1InputError('UNSUPPORTED_NODE_PROMOTION')
-    if len(nodes) != 8:
-        raise Phase1InputError('UNIQUE_SCALE_NODE_REQUIRED')
+    _unique_ids(graph, 'node_id', 'NODE')
+    expected_graph = primitive(_canonical_decomposition(
+        expected_claims, expected_sources, expected_assumptions, expected_contradictions))
+    if graph != expected_graph:
+        raise Phase1InputError('CANONICAL_DECOMPOSITION_GRAPH_MISMATCH')
 
     pathways = blueprint.get('pathways')
     path_ids = _unique_ids(pathways, 'pathway_id', 'PATH')
     if len(path_ids) != 1:
         raise Phase1InputError('ONE_BOUNDED_PATHWAY_REQUIRED')
     pathway = pathways[0]
-    if pathway.get('evidence_state') != 'SPECULATIVE' or pathway.get('estimated_energy_j') is not None \
-            or pathway.get('estimated_cost_usd') is not None or pathway.get('equipment') != []:
-        raise Phase1InputError('UNSUPPORTED_PATHWAY_PROMOTION_OR_INVENTED_RESOURCE')
-    blockers = pathway.get('blockers')
-    if pathway.get('assumptions') != expected_assumptions or not isinstance(blockers, list) \
-            or not _REQUIRED_UNKNOWNS <= set(blockers):
-        raise Phase1InputError('PATHWAY_EVIDENCE_OR_UNKNOWNS_INCOMPLETE')
-    if blueprint.get('evidence_state') != 'SPECULATIVE' or not _REQUIRED_UNKNOWNS <= set(blueprint.get('missing_knowledge', [])):
-        raise Phase1InputError('BLUEPRINT_PROMOTION_OR_UNKNOWNS_INCOMPLETE')
+    expected_unknowns = _canonical_unknowns(manifest)
+    expected_uncertainties = _canonical_uncertainties(expected_unknowns)
+    canonical_assumption_objects = [ResearchAssumption(**record) for record in expected_assumptions]
+    expected_pathway = primitive(_canonical_pathway(
+        candidate.get('reference_accounting'), canonical_assumption_objects,
+        expected_uncertainties, expected_unknowns))
+    if pathway != expected_pathway:
+        raise Phase1InputError('CANONICAL_PATHWAY_MISMATCH')
+    if blueprint.get('uncertainties') != primitive(expected_uncertainties) or \
+            blueprint.get('missing_knowledge') != list(expected_unknowns) or \
+            blueprint.get('evidence_state') != 'SPECULATIVE':
+        raise Phase1InputError('CANONICAL_BLUEPRINT_UNKNOWNS_MISMATCH')
 
     ledger = candidate.get('resource_ledger')
     accounting = candidate.get('reference_accounting')
@@ -306,6 +367,9 @@ def build(request_raw: bytes, *, code_revision: str,
     if type(code_revision) is not str or re.fullmatch(r'[0-9a-f]{40}', code_revision) is None or code_revision == '0' * 40:
         raise Phase1InputError('EXACT_CODE_REVISION_REQUIRED')
     request = parse_request(request_raw)
+    pinned_request_raw = _read(REQUEST, 16384)
+    if sha256(request_raw).digest() != sha256(pinned_request_raw).digest():
+        raise Phase1InputError('PINNED_REQUEST_BYTES_REQUIRED')
     raw = _read(REFERENCE) if reference_raw is None else reference_raw
     if type(raw) is not bytes or sha256(raw).hexdigest() != REFERENCE_SHA256:
         raise Phase1InputError('REFERENCE_BYTES_MISMATCH')
@@ -326,43 +390,11 @@ def build(request_raw: bytes, *, code_revision: str,
     sources, claims, canonical_assumptions, canonical_contradictions = _canonical_evidence(manifest)
     assumptions = [ResearchAssumption(**record) for record in canonical_assumptions]
     contradictions = [ContradictionRecord(**record) for record in canonical_contradictions]
-    all_claims = tuple(c['claim_id'] for c in claims)
-    all_sources = tuple(s['source_id'] for s in sources)
-    unknowns = tuple(manifest['unknowns']) + ('validated_quantum_kinetic_or_dynamic_solver',)
-    uncertainties = [ResearchUncertainty(item=u, source='Declared reference limitation',
-                                        impact='Not resolved by arithmetic verification')
-                     for u in unknowns]
-    levels = (
-        ('product', 'one mole liquid water analytical target', 'APPLICABLE'),
-        ('system', 'no physical system', 'NOT_APPLICABLE'),
-        ('component', 'no fabricated apparatus', 'NOT_APPLICABLE'),
-        ('material', 'liquid water reference material', 'APPLICABLE'),
-        ('molecular', 'neutral H2O molecular identity', 'APPLICABLE'),
-        ('elemental', 'hydrogen and oxygen inventory', 'APPLICABLE'),
-        ('atomic', 'hydrogen and oxygen identities; sample isotopes unresolved', 'APPLICABLE'),
-        ('quantum_physical_model', 'no quantum, kinetic or dynamic solver', 'UNKNOWN'),
-    )
-    graph = []
-    parent = None
-    for level, name, applicability in levels:
-        node_id = 'NODE:WAT:' + level.upper() + ':v1'
-        graph.append(DecompositionNode(node_id, level, name, parent, {
-            'applicability': applicability, 'claim_ids': all_claims,
-            'source_ids': all_sources, 'assumption_ids': tuple(a.assumption_id for a in assumptions),
-            'contradiction_ids': ('CTR:WAT:SOURCE_BODY:v1',),
-            'evidence_kind': 'REFERENCE_TRANSCRIPTION_ONLY',
-            'publisher_body_authenticated': False,
-        }, EvidenceState.SPECULATIVE))
-        parent = node_id
-    pathway = CandidatePathway(
-        pathway_id='PATH:WAT:ANALYTICAL:v1', name='Existing-feedstock analytical endpoint',
-        description='Reference accounting only; not a synthesis protocol or predicted reaction rate.',
-        evidence_state=EvidenceState.SPECULATIVE,
-        required_inputs=tuple(_canonical_required_inputs(accounting)),
-        estimated_energy_j=None, estimated_cost_usd=None, equipment=(),
-        assumptions=tuple(assumptions), uncertainties=tuple(uncertainties),
-        blockers=unknowns,
-    )
+    unknowns = _canonical_unknowns(manifest)
+    uncertainties = _canonical_uncertainties(unknowns)
+    graph = _canonical_decomposition(
+        claims, sources, canonical_assumptions, canonical_contradictions)
+    pathway = _canonical_pathway(accounting, assumptions, uncertainties, unknowns)
     resource_ledger = {
         'ledger_id': 'LEDGER:WAT:ACCOUNTING:v1',
         'boundary': manifest['boundary'], 'outputs': accounting['outputs'],
