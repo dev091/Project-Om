@@ -10,14 +10,15 @@ from unittest.mock import patch
 from src.brahma.core import BrahmaEngine
 from src.brahma.schemas import BrahmaResearchRequest
 from src.brahma.phase1_benchmark import (
-    build, encode, parse_request, validate_candidate_run, REQUEST, REFERENCE,
+    build, encode, parse_request, trusted_checkout_revision,
+    validate_candidate_run, REQUEST, REFERENCE,
 )
 from src.mahesh.core import GovernanceDecision, SafetyDecision
 from src.vishnu.core import VishnuEngine
 from src.vishnu.water_accounting import verify_reference_accounting
 from src.simulation.water_reference import evaluate, load_manifest
 
-REV = 'b260c839bbe0c62ef8848c330a44b57a6d221557'
+REV = trusted_checkout_revision()
 
 
 class Phase1BenchmarkRouteTests(unittest.TestCase):
@@ -65,13 +66,13 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         fingerprint = blueprint.pop('provenance_fingerprint')
         self.assertEqual(fingerprint, sha256(encode({'run': run, 'blueprint': blueprint})).hexdigest())
 
-    def test_pinned_request_is_required_and_revision_changes_provenance(self):
-        a = build(self.raw, code_revision=REV)
+    def test_pinned_request_and_trusted_checkout_revision_are_required(self):
+        build(self.raw, code_revision=REV)
         self.doc['request_id'] = 'REQ:WAT:DIFFERENT:v1'
         with self.assertRaisesRegex(ValueError, 'PINNED_REQUEST_BYTES_REQUIRED'):
             build(encode(self.doc), code_revision=REV)
-        c = build(self.raw, code_revision='c' * 40)
-        self.assertNotEqual(a['run_sha256'], c['run_sha256'])
+        with self.assertRaisesRegex(ValueError, 'CODE_REVISION_NOT_TRUSTED_CHECKOUT'):
+            build(self.raw, code_revision='c' * 40)
 
     def test_unknowns_and_missing_sources_remain_explicit(self):
         run = build(self.raw, code_revision=REV)
@@ -247,6 +248,54 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         def change_request_target(run):
             run['blueprint']['request']['target_name'] = 'arbitrary matter'
 
+        def add_root_capability_claim(run):
+            run['capability_claim'] = 'arbitrary matter creation'
+
+        def add_blueprint_capability_claim(run):
+            run['blueprint']['capability_claim'] = 'arbitrary matter creation'
+
+        def promote_quantity_evidence(run):
+            run['resource_ledger']['quantity_evidence'] = 'EXPERIMENTALLY_VERIFIED'
+
+        def claim_free_energy_measured(run):
+            run['resource_ledger']['energy_kind'] = 'FREE_ENERGY_MEASURED'
+
+        def clear_resource_source_uncertainty(run):
+            run['resource_ledger']['source_uncertainty'] = {}
+
+        def replace_resource_ledger_id(run):
+            run['resource_ledger']['ledger_id'] = 'LEDGER:WAT:REPLACED:v1'
+
+        def add_resource_release_authorized(run):
+            run['resource_ledger']['release_authorized'] = True
+
+        def add_mahesh_release_authorized(run):
+            run['mahesh_verification']['release_authorized'] = True
+
+        def add_mahesh_physical_capability_claim(run):
+            run['mahesh_verification']['capability_claim'] = 'physical execution safe'
+
+        def replace_schema_version(run):
+            run['schema_version'] = 'om-phase1-arbitrary/v9'
+
+        def replace_scope(run):
+            run['scope'] = 'ARBITRARY_MATTER_PHYSICAL_EXECUTION'
+
+        def replace_declared_revision(run):
+            run['declared_code_revision'] = 'c' * 40
+
+        def add_unknown_node_property(run):
+            run['blueprint']['decomposition_graph'][0]['properties']['release_authorized'] = True
+
+        def add_unknown_accounting_key(run):
+            run['reference_accounting']['capability_claim'] = 'physical production'
+
+        def remove_resource_ledger_id(run):
+            del run['resource_ledger']['ledger_id']
+
+        def remove_mahesh_reason(run):
+            del run['mahesh_verification']['reason']
+
         def remove_unknown(run, value):
             run['blueprint']['missing_knowledge'].remove(value)
             run['blueprint']['pathways'][0]['blockers'].remove(value)
@@ -261,6 +310,14 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
             add_orphan_contradiction, alter_nested_assumption, alter_pathway_inputs,
             promote_node_evidence_kind, claim_arbitrary_matter_pathway,
             clear_pathway_uncertainties, change_request_target,
+            add_root_capability_claim, add_blueprint_capability_claim,
+            promote_quantity_evidence, claim_free_energy_measured,
+            clear_resource_source_uncertainty, replace_resource_ledger_id,
+            add_resource_release_authorized, add_mahesh_release_authorized,
+            add_mahesh_physical_capability_claim, replace_schema_version,
+            replace_scope, replace_declared_revision, add_unknown_node_property,
+            add_unknown_accounting_key, remove_resource_ledger_id,
+            remove_mahesh_reason,
             lambda r: remove_unknown(r, 'isotopic_composition_and_sample_provenance'),
             lambda r: remove_unknown(r, 'validated_quantum_kinetic_or_dynamic_solver'),
             lambda r: remove_unknown(r, 'immutable_retrieved_source_bytes'),
