@@ -10,6 +10,7 @@ MAIN = "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
 PR93 = "ff7790c7e4656c5f8422f35b1f8dce7d1b32d356"
 PR92 = "488e45c475792d1dbd12133b93b11b7a2b2be961"
 MERGE_ROOT = "d2f69b21c2d59b46cc1c9e6da7ba130f49d61c45"
+PREVIOUS_CORRECTION = "42e59bb5ae5188f4276979b5be681c9096683b6c"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -59,7 +60,7 @@ def audit(root: Path, ref: str) -> dict:
     if git(root, "rev-parse", "HEAD").decode().strip() != ref:
         raise ValueError("CHECKOUT_HEAD_MISMATCH")
     parents = git(root, "show", "-s", "--format=%P", ref).decode().strip().split()
-    if parents != [MERGE_ROOT]:
+    if parents != [PREVIOUS_CORRECTION]:
         raise ValueError("SINGLE_DIAGNOSTIC_SUCCESSOR_PARENT_REQUIRED")
     merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
     if merge_parents != [PR93, PR92]:

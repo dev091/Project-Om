@@ -27,7 +27,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/phase1-closure"
           python -m pip install -r requirements.txt
           python -m pip freeze > "$RUNNER_TEMP/phase1-closure/dependencies.txt"
-      - name: Verify exact two-parent integration and byte preservation
+      - name: Verify exact integration and byte preservation
         run: python tools/verify_phase1_integration.py --ref "$EXPECTED_HEAD" > "$RUNNER_TEMP/phase1-closure/delta.json"
       - name: Compile and run closure regression tests twice
         shell: bash
@@ -46,7 +46,7 @@ jobs:
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/phase1-closure/water-${seed}.json"
             cmp "$RUNNER_TEMP/phase1-closure/water-${seed}.json" research/cycles/2026-09-10-water-reference-output.json
           done
-          cmp "$RUNNER_TEMP/phase1-closure/blueprint-86753097.json" "$RUNNER_TEMP/phase1-closure/blueprint-8675309.json"
+          cmp "$RUNNER_TEMP/phase1-closure/blueprint-17.json" "$RUNNER_TEMP/phase1-closure/blueprint-8675309.json"
       - name: Verify complete coherent context publication bundle
         shell: bash
         run: |
@@ -67,7 +67,7 @@ jobs:
           out=Path(os.environ['RUNNER_TEMP'])/'phase1-closure'
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           assert head==os.environ['EXPECTED_HEAD']
-          raw=(out/'blueprint-86753097.json').read_bytes()
+          raw=(out/'blueprint-17.json').read_bytes()
           result=json.loads(raw)
           digest=result.pop('run_sha256')
           assert digest==hashlib.sha256(encode(result)).hexdigest()
