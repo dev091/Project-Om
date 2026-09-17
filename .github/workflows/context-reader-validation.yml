@@ -8,8 +8,6 @@ on:
       - .github/workflows/context-reader-validation.yml
 permissions:
   contents: read
-env:
-  SOURCE_COMMIT: f911a2ec7468a6021c3f7189a9ef25769708c984
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -20,8 +18,20 @@ jobs:
         run: python3 -m py_compile tools/om_context_reader.py tests/test_om_context_reader.py
       - name: Unit and Git fixture tests
         run: python3 -m unittest discover -s tests -p 'test_om_context_reader.py' -v
-      - name: Fetch immutable source snapshot (read-only)
-        run: git fetch --no-tags --depth=1 origin "$SOURCE_COMMIT"
+      - name: Resolve operations branch once and pin immutable source
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/om-research-operations
+          SOURCE_COMMIT="$(git rev-parse 'FETCH_HEAD^{commit}')"
+          export SOURCE_COMMIT
+          python3 - <<'PY'
+          import importlib.util, os
+          spec = importlib.util.spec_from_file_location('reader', 'tools/om_context_reader.py')
+          reader = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(reader)
+          reader.require_ref(os.environ['SOURCE_COMMIT'])
+          PY
+          printf 'SOURCE_COMMIT=%s\n' "$SOURCE_COMMIT" >> "$GITHUB_ENV"
+          printf 'PINNED_OPERATIONS_COMMIT=%s\n' "$SOURCE_COMMIT"
       - name: Validate all three complete ledger blobs
         run: python3 tools/om_context_reader.py --repo . --ref "$SOURCE_COMMIT" --output "$RUNNER_TEMP/om-context-audit"
       - name: Bounded, byte-verified real-state query
