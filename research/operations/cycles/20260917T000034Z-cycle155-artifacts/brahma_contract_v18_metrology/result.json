@@ -1,0 +1,86 @@
+{
+  "schema_version": "project-om.cycle155.contract-v18-independent-metrology-result.v1",
+  "repository": "dev091/Project-Om",
+  "cycle_id": "20260917T000034Z",
+  "task_id": "phase1-brahma-water-contract-v18-cycle155-review/metrology_verification::reproducibility_reviewer",
+  "run_id": "20260917T000034Z-brahma-contract-v18-metrology-review",
+  "runtime_id": "/root/cycle155_contract_v18_metrology",
+  "status": "completed",
+  "verdict": "PASS",
+  "classification": "PASS_INDEPENDENT_METROLOGY",
+  "started_at": "2026-09-17T00:25:28.020Z",
+  "finished_at": "2026-09-17T00:37:27.807Z",
+  "candidate": {
+    "pull_request": 80,
+    "commit": "69a5de2428ba87c999f55435b8ff8f6d9e5a7636",
+    "tree": "a0445b2d9e7f4bc00d216308bbbafd32ac468be1",
+    "sole_parent": "8e7383c3c2165bb95c2a6875733a00041e2bcc7c",
+    "draft": true,
+    "merged": false,
+    "changed_blobs": {
+      "src/council/artifact_manifest.py": "af536beba603426c0d7c2d95f01489951d3b3ebb",
+      "tests/test_artifact_manifest_contract_v18.py": "c75aa139e0f9da8758019d6ebcdd0ccbca141d9f",
+      "docs/contract-v18-schema-key-policy.md": "7c709eeec0d0e8dfff4133d790b1b60d468c21db"
+    }
+  },
+  "exact_materialization": {
+    "remote_tree_truncated": false,
+    "remote_blobs": 404,
+    "local_files": 404,
+    "missing": 0,
+    "extra": 0,
+    "mismatched": 0,
+    "index_tree": "a0445b2d9e7f4bc00d216308bbbafd32ac468be1",
+    "candidate_tree_manifest_root_sha256": "46fc56b633389178fb8961d0c6d491c0a8891d5bbc801bcbd21d5482704cf422",
+    "candidate_tree_manifest_preimage_bytes": 74244,
+    "changed_path_manifest_root_sha256": "b22325e07ac47bdb8bf6b8cd658c51b61bfce68eca3a2e657727406baf35aa41",
+    "changed_path_manifest_preimage_bytes": 412
+  },
+  "fresh_independent_perturbations": {
+    "runs": 2,
+    "cases_per_run": 93,
+    "unexpected_accepts_per_run": 0,
+    "premature_callbacks_per_run": 0,
+    "untyped_errors_per_run": 0,
+    "false_rejects_per_run": 0,
+    "control_drift_per_run": 0,
+    "byte_identical_results": true,
+    "result_sha256": "b7563be11f57f32324a24346caa85709df51627b200cb20366f299ff2e2f9ed4",
+    "coverage": [
+      "all 37 top-level manifest keys as callback-bearing str subclasses",
+      "all five payload schema keys in a later entry across both root helpers and full-manifest verification",
+      "all three changed-path schema keys in full-manifest verification",
+      "exact-list and exact-dict subclass boundaries",
+      "missing/tampered evidence, payload, source/run/authority identity and count/root fields",
+      "canonical JSON LF, duplicate-key, non-finite, canonical-spacing and exact-bytes behavior",
+      "deterministic valid payload, changed-path, manifest and canonical-JSON controls"
+    ]
+  },
+  "replays": {
+    "affected": "115/115 twice, exit 0/0",
+    "full": "299/299 twice, exit 0/0",
+    "startup": "3/3 twice, exit 0/0",
+    "compileall": "exit 0/0",
+    "safe_water": "7424 bytes twice, byte-identical, SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "retained_nonacceptance_runs": [
+    "The first affected selection passed 99 tests twice but mistakenly substituted the 3-test startup module for the 19-test evidence-contract module. It is preserved as a selection mismatch and is not acceptance evidence. One diagnosed corrected selection then passed the intended 115 tests twice."
+  ],
+  "implementer_evidence_observation": {
+    "commit": "4aa48bfadc68e39f406220188849c1f7c01878c4",
+    "lifecycle_and_result_readback": true,
+    "sha256_index_lines": 73,
+    "artifact_directory_blobs": 77,
+    "note": "The implementer SHA-256 list is an index rather than a complete self-covering artifact manifest. This review did not treat it as authority; it rebuilt an independent exact candidate manifest and self-contained run envelopes."
+  },
+  "phase1": "IN_PROGRESS",
+  "external_bodies": "0/4",
+  "vishnu": "REJECTED",
+  "mahesh": "DIGITAL_ONLY",
+  "authority_issued": false,
+  "promotions": 0,
+  "limitations": [
+    "This PASS is only the independent Metrology software/reproducibility gate for frozen PR #80.",
+    "Safety must reach an independent exact-head verdict; no authority, evidence promotion, merge, external-source authentication, deployment or physical/scientific capability is implied."
+  ]
+}
