@@ -1,0 +1,104 @@
+name: Phase1 Bounded Closure
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+env:
+  CONTEXT_SOURCE: e02b481f04c6ddd31a0ad192b90166bd0092c1af
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact head and existing dependencies
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git cat-file -e '7ed090e40f0c3afd0246f72adfc92556e2c6ba39^{commit}'
+          python -m pip install -r requirements.txt
+          mkdir -p "$RUNNER_TEMP/closure"
+      - name: Preserve reviewed base and validate declared additions
+        run: python tools/verify_phase1_successor.py --output "$RUNNER_TEMP/closure/layout.json"
+      - name: Compile and test complete repository twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m compileall -q src tests tools
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/closure/full-${seed}.log"
+          done
+      - name: Preview replay and strict non-acceptance behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m src.brahma.phase1 > "$RUNNER_TEMP/closure/preview-${seed}.json"
+            PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/closure/water-${seed}.json"
+            cmp research/cycles/2026-09-10-water-reference-output.json "$RUNNER_TEMP/closure/water-${seed}.json"
+          done
+          cmp "$RUNNER_TEMP/closure/preview-0.json" "$RUNNER_TEMP/closure/preview-1.json"
+          status=0
+          python -m src.brahma.phase1 --require-acceptance > "$RUNNER_TEMP/closure/acceptance.json" || status=$?
+          test "$status" -eq 3
+      - name: Generate and validate coherent full-context bundle
+        run: |
+          set -eu
+          python tools/om_context_reader.py --repo . --ref "$CONTEXT_SOURCE" --output "$RUNNER_TEMP/closure/context"
+          python tools/validate_context_publication.py --bundle "$RUNNER_TEMP/closure/context" --source-commit "$CONTEXT_SOURCE" > "$RUNNER_TEMP/closure/context-validation.json"
+      - name: Exact-source archive and validation receipt
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          git diff --cached --exit-code
+          git archive --format=tar.gz HEAD > "$RUNNER_TEMP/closure/candidate.tar.gz"
+          python - <<'PY'
+          import hashlib,json,os,platform,re,subprocess,unicodedata
+          from pathlib import Path
+          out=Path(os.environ['RUNNER_TEMP'])/'closure'
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert head==os.environ['EXPECTED_HEAD']
+          runs=[]
+          for seed in (0,1):
+              raw=(out/f'full-{seed}.log').read_bytes()
+              text=raw.decode('utf-8')
+              counts=re.findall(r'^Ran (\d+) tests? in .+$',text,re.MULTILINE)
+              assert len(counts)==1 and int(counts[0])>0
+              assert re.search(r'^OK$',text,re.MULTILINE)
+              runs.append({'seed':seed,'tests':int(counts[0]),'log_sha256':hashlib.sha256(raw).hexdigest()})
+          assert runs[0]['tests']==runs[1]['tests']
+          raw=(out/'preview-0.json').read_bytes()
+          assert raw==(out/'preview-1.json').read_bytes()
+          preview=json.loads(raw)
+          expected=preview.pop('report_sha256')
+          canonical=(json.dumps(preview,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False)+'\n').encode()
+          assert hashlib.sha256(canonical).hexdigest()==expected
+          assert preview['readiness']['phase1_complete'] is False
+          receipt={'head':head,'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+            'python':platform.python_version(),'unicode_database':unicodedata.unidata_version,'runs':runs,
+            'preview_sha256':hashlib.sha256(raw).hexdigest(),'preview_bytes':len(raw),'acceptance_exit':3,
+            'source_bodies_authenticated':0,'phase1_complete':False,'independent_review':False,
+            'context_source':os.environ['CONTEXT_SOURCE'],'tracked_checkout_unchanged':True}
+          (out/'validation.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-closure-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/closure/
+          if-no-files-found: error
+          retention-days: 7
