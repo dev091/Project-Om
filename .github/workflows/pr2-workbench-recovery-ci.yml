@@ -2,7 +2,9 @@ name: PR2 workbench recovery exact-head CI
 
 on:
   push:
-    branches: [phase1/workbench-recovery-cycle160]
+    branches:
+      - phase1/workbench-recovery-cycle160
+      - phase1/workbench-import-closure-cycle161
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
       - name: Compile
         run: python -m compileall -q src examples tests
       - name: Focused recovery regressions
-        run: python -m unittest -v tests.test_cycle160_workbench_recovery tests.test_repository_trust tests.test_self_improvement tests.test_institutional_workbench
+        run: python -m unittest -v tests.test_cycle161_dynamic_import_closure tests.test_cycle160_workbench_recovery tests.test_repository_trust tests.test_self_improvement tests.test_institutional_workbench
       - name: Full repository tests seed 17
         env:
           PYTHONHASHSEED: '17'
