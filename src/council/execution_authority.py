@@ -84,11 +84,125 @@ def _module_paths(module: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(result))
 
 
+_DYNAMIC_IMPORT_MODULES = frozenset({"builtins", "importlib"})
+_DYNAMIC_IMPORT_ATTRIBUTES = frozenset({"__import__", "import_module"})
+_REFLECTIVE_CALLS = frozenset({"__import__", "eval", "exec", "globals", "locals"})
+
+
+def _assigned_names(node: ast.AST) -> set[str]:
+    if isinstance(node, ast.Name):
+        return {node.id}
+    if isinstance(node, (ast.Tuple, ast.List)):
+        return set().union(*(_assigned_names(item) for item in node.elts))
+    return set()
+
+
+def _contains_name(node: ast.AST, names: frozenset[str] | set[str]) -> bool:
+    return any(isinstance(item, ast.Name) and item.id in names for item in ast.walk(node))
+
+
+def _reject_dynamic_import_syntax(path: str, tree: ast.AST) -> None:
+    """Reject reflective import mechanisms before an authority can be minted.
+
+    Protected execution is deliberately a small trusted-code profile.  Static
+    imports remain eligible for exact closure derivation; reflective import
+    APIs and aliases are not eligible because their dependency set cannot be
+    established from the committed AST.
+    """
+    nodes = tuple(ast.walk(tree))
+    for node in nodes:
+        if isinstance(node, ast.Import):
+            if any(
+                alias.name.split(".", 1)[0] in _DYNAMIC_IMPORT_MODULES
+                for alias in node.names
+            ):
+                raise ValueError(
+                    f"dynamic imports are not allowed in execution closure: {path}"
+                )
+        elif isinstance(node, ast.ImportFrom):
+            if (node.module or "").split(".", 1)[0] in _DYNAMIC_IMPORT_MODULES:
+                raise ValueError(
+                    f"dynamic imports are not allowed in execution closure: {path}"
+                )
+
+    # Track values obtained from reflective lookup or import attributes, then
+    # reject calls through any alias.  Iterate so ``a = getattr(...); b = a``
+    # is handled without trusting statement order or caller declarations.
+    suspect_aliases: set[str] = set()
+    assignments: list[tuple[set[str], ast.AST]] = []
+    for node in nodes:
+        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr)):
+            if isinstance(node, ast.Assign):
+                targets = set().union(*(_assigned_names(item) for item in node.targets))
+                value = node.value
+            else:
+                targets = _assigned_names(node.target)
+                value = node.value
+            assignments.append((targets, value))
+
+    changed = True
+    while changed:
+        changed = False
+        for targets, value in assignments:
+            reflective_lookup = (
+                isinstance(value, ast.Call)
+                and isinstance(value.func, ast.Name)
+                and value.func.id == "getattr"
+            )
+            import_attribute = (
+                isinstance(value, ast.Attribute)
+                and value.attr in _DYNAMIC_IMPORT_ATTRIBUTES
+            )
+            import_name = isinstance(value, ast.Name) and (
+                value.id in _DYNAMIC_IMPORT_ATTRIBUTES
+                or value.id in suspect_aliases
+            )
+            builtin_lookup = isinstance(value, ast.Subscript) and _contains_name(
+                value, frozenset({"__builtins__"})
+            )
+            if (reflective_lookup or import_attribute or import_name or builtin_lookup):
+                before = len(suspect_aliases)
+                suspect_aliases.update(targets)
+                changed = changed or len(suspect_aliases) != before
+
+    for node in nodes:
+        if not isinstance(node, ast.Call):
+            continue
+        if isinstance(node.func, ast.Name) and (
+            node.func.id in _REFLECTIVE_CALLS or node.func.id in suspect_aliases
+        ):
+            raise ValueError(
+                f"dynamic imports are not allowed in execution closure: {path}"
+            )
+        if (
+            isinstance(node.func, ast.Attribute)
+            and node.func.attr in _DYNAMIC_IMPORT_ATTRIBUTES
+        ):
+            raise ValueError(
+                f"dynamic imports are not allowed in execution closure: {path}"
+            )
+        if (
+            isinstance(node.func, ast.Call)
+            and isinstance(node.func.func, ast.Name)
+            and node.func.func.id == "getattr"
+        ):
+            raise ValueError(
+                f"dynamic imports are not allowed in execution closure: {path}"
+            )
+        if isinstance(node.func, ast.Subscript) and _contains_name(
+            node.func, frozenset({"__builtins__", "globals", "locals"})
+        ):
+            raise ValueError(
+                f"dynamic imports are not allowed in execution closure: {path}"
+            )
+
+
 def _imports(path: str, source: bytes) -> tuple[str, ...]:
     try:
         tree = ast.parse(source, filename=path)
     except (SyntaxError, UnicodeDecodeError) as exc:
         raise ValueError(f"execution source is not parseable Python: {path}") from exc
+    _reject_dynamic_import_syntax(path, tree)
     modules = []
     package = list(Path(path).with_suffix("").parts[:-1])
     for node in ast.walk(tree):
@@ -104,13 +218,6 @@ def _imports(path: str, source: bytes) -> tuple[str, ...]:
             modules.append(module)
             # ``from package import module`` may load the named submodule.
             modules.extend(f"{module}.{alias.name}" for alias in node.names if alias.name != "*")
-        elif isinstance(node, ast.Call):
-            direct = isinstance(node.func, ast.Name) and node.func.id == "__import__"
-            indirect = (isinstance(node.func, ast.Attribute)
-                        and isinstance(node.func.value, ast.Name)
-                        and node.func.value.id == "importlib")
-            if direct or indirect:
-                raise ValueError(f"dynamic imports are not allowed in execution closure: {path}")
     return tuple(modules)
 
 
