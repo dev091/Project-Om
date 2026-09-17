@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from hashlib import sha1, sha256
 import json
+from pathlib import Path
 import re
 from typing import Mapping
 import unicodedata
@@ -150,23 +151,107 @@ _IDENTITY_STRING_FIELDS = frozenset({
     "task_id",
     "vishnu",
 })
+_DEVICE_PROFILE_PATH = (
+    Path(__file__).with_name("data") / "confusables-18.0.0-ascii.txt"
+)
+_DEVICE_PROFILE_BYTES = 30_724
+_DEVICE_PROFILE_SHA256 = (
+    "722d2d268509b77425a95da411696b0a276821a77810bcd8f7a34fc8ff7781ab"
+)
+_DEVICE_PROFILE_HEADERS = (
+    "# project-om-unicode-confusable-profile/v1",
+    "# upstream_url=https://www.unicode.org/Public/security/latest/confusables.txt",
+    "# upstream=Unicode UTS #39 confusables.txt",
+    "# version=18.0.0",
+    "# date=2026-08-06, 01:05:35 GMT",
+    "# access_date_utc=2026-09-17",
+    "# upstream_bytes=763128",
+    "# upstream_sha256=6ed3ee967c9dfdf6677d563c9985182fbc50a2efb7d6059cd57b2e2ce18f5b92",
+    "# selection=single-code-point source rows with entirely ASCII target sequences",
+    "# entries=2269",
+    "# runtime_network=forbidden",
+)
+_DEVICE_PROFILE_ROW_RE = re.compile(
+    r"^(?P<source>[0-9A-F]{6});(?P<target>[0-9A-F]{4}(?: [0-9A-F]{4})*)$"
+)
+
+
+def _load_device_confusable_translation() -> dict[int, str]:
+    """Load the immutable repository-owned Unicode device-name profile.
+
+    The committed profile is generated from the pinned UTS #39 v18.0.0 source
+    identified in its exact headers.  Its bytes and generated identity are
+    verified before parsing.  There is no runtime network lookup or caller-
+    supplied mapping, and any profile drift fails import closed.
+    """
+
+    raw = _DEVICE_PROFILE_PATH.read_bytes()
+    if len(raw) != _DEVICE_PROFILE_BYTES:
+        raise RuntimeError("Unicode device profile byte length mismatch")
+    if sha256(raw).hexdigest() != _DEVICE_PROFILE_SHA256:
+        raise RuntimeError("Unicode device profile SHA-256 mismatch")
+    try:
+        text = raw.decode("ascii", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError("Unicode device profile must be exact ASCII") from exc
+    if not text.endswith("\n"):
+        raise RuntimeError("Unicode device profile must end with LF")
+    lines = text.splitlines()
+    if tuple(lines[:len(_DEVICE_PROFILE_HEADERS)]) != _DEVICE_PROFILE_HEADERS:
+        raise RuntimeError("Unicode device profile provenance headers mismatch")
+    rows = lines[len(_DEVICE_PROFILE_HEADERS):]
+    if len(rows) != 2_269:
+        raise RuntimeError("Unicode device profile entry count mismatch")
+    translation: dict[int, str] = {}
+    for row in rows:
+        match = _DEVICE_PROFILE_ROW_RE.fullmatch(row)
+        if match is None:
+            raise RuntimeError("Unicode device profile contains a malformed row")
+        source = int(match.group("source"), 16)
+        target = "".join(
+            chr(int(piece, 16)) for piece in match.group("target").split()
+        )
+        if source > 0x10FFFF or 0xD800 <= source <= 0xDFFF:
+            raise RuntimeError("Unicode device profile source is not a scalar")
+        if not target.isascii():
+            raise RuntimeError("Unicode device profile target must be ASCII")
+        if source in translation:
+            raise RuntimeError("Unicode device profile contains a duplicate source")
+        translation[source] = target
+    return translation
+
+
+_DEVICE_PROFILE_TRANSLATION = _load_device_confusable_translation()
+
+# Retain the reviewed Cycle149/Cycle155 case-closed comparison exactly.  The
+# v20 profile is an additional boundary, not a semantic replacement for these
+# previously accepted regressions.
 _DEVICE_CONFUSABLE_TRANSLATION = str.maketrans({
     "\u039f": "O", "\u03bf": "o",  # Greek omicron
     "\u041c": "M", "\u043c": "m",  # Cyrillic em
-    # Closed Cycle149 policy: these exact characters are device-name skeleton
-    # aliases.  This table is repository-owned and cannot be extended by a
-    # caller-supplied transform.
     "\u041e": "O", "\u0421": "C",  # Cyrillic O / Es
-    "\u039c": "M", "\u03f9": "C", "\u03a3": "C",  # Greek Mu / lunate sigma (NFKC Sigma)
+    "\u039c": "M", "\u03f9": "C", "\u03a3": "C",  # Greek Mu / lunate sigma
     "\u0555": "O",                    # Armenian Oh
     "\u0420": "P", "\u0422": "T",  # Cyrillic Er / Te
     "\u03a1": "P",                    # Greek Rho
-    "\u13de": "C",                    # Existing Cherokee Tle policy
-    # Cycle155's seventh recorded fixture is small SE (U+AB9E), not small TLE.
-    # Its uppercase is U+13CE; include it explicitly in this closed project
-    # policy rather than claiming it was covered by the existing TLE entry.
-    "\u13ce": "C",                    # Cherokee Se (Cycle155 explicit alias)
+    "\u13de": "C",                    # Cherokee Tle
+    "\u13ce": "C",                    # Cherokee Se
 })
+
+
+def _device_confusable_skeleton(value: str) -> str:
+    """Return the pinned project profile's UTS #39-style ASCII skeleton."""
+
+    decomposed = unicodedata.normalize("NFD", value)
+    mapped = decomposed.translate(_DEVICE_PROFILE_TRANSLATION)
+    return unicodedata.normalize("NFD", mapped).casefold()
+
+
+_WINDOWS_RESERVED_SKELETONS = frozenset(
+    _device_confusable_skeleton(variant)
+    for value in _WINDOWS_RESERVED | _WINDOWS_SUPERSCRIPT_RESERVED
+    for variant in {value, value.lower(), value.upper(), value.casefold()}
+)
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
 _DEFAULT_IGNORABLE_RANGES = (
@@ -295,18 +380,27 @@ def _preflight_entry_key_boundaries(entries: object, name: str) -> None:
 
 
 def _reserved_device_stem(component: str) -> str:
-    """Return the repository-owned, case-closed device comparison skeleton.
+    """Return the repository-owned device comparison key.
 
-    Apply case closure before the closed confusable table. Otherwise a lowercase
-    character can uppercase into a mapped code point only after translation and
-    escape the reserved-name check. This comparison never rewrites stored paths
-    and is a conservative project policy, not an OS filename equivalence claim.
+    This retains the established case-closed comparison. The additional v18.0.0
+    skeleton boundary is applied separately by ``_validate_path`` so callers
+    and existing root identities observe no path rewriting.
     """
 
     stem = component.split(".", 1)[0]
     return unicodedata.normalize("NFKC", stem).upper().translate(
         _DEVICE_CONFUSABLE_TRANSLATION
     ).upper()
+
+
+def _device_profile_keys(component: str) -> frozenset[str]:
+    """Return case-closed profile keys without accepting caller transforms."""
+
+    stem = component.split(".", 1)[0]
+    if stem.isascii():
+        return frozenset()
+    variants = {stem, stem.lower(), stem.upper(), stem.casefold()}
+    return frozenset(_device_confusable_skeleton(value) for value in variants)
 
 
 def _is_default_ignorable(character: str) -> bool:
@@ -352,7 +446,11 @@ def _validate_path(path: object, name: str) -> str:
         if folded == ".git":
             raise ValueError(f"{name} contains repository metadata")
         stem = _reserved_device_stem(component)
-        if stem in _WINDOWS_RESERVED or stem in _WINDOWS_SUPERSCRIPT_RESERVED:
+        if (stem in _WINDOWS_RESERVED
+                or stem in _WINDOWS_SUPERSCRIPT_RESERVED
+                or not _device_profile_keys(component).isdisjoint(
+                    _WINDOWS_RESERVED_SKELETONS
+                )):
             raise ValueError(f"{name} contains a portable reserved name")
     return path
 
