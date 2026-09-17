@@ -1,7 +1,7 @@
-"""Authenticate the exact evaluator/worker/module bytes before every spawn.
+"""Authenticate the complete repository-Python execution closure before spawn.
 
-This binds trusted-code execution to Git objects.  It is provenance checking, not
-an untrusted-code sandbox or a signature scheme.
+This binds inspected trusted-code execution to exact Git objects.  It is
+provenance checking, not an untrusted-code sandbox or a signature scheme.
 """
 from __future__ import annotations
 
@@ -9,30 +9,37 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
+import ast
 import json
-import os
 import re
 import stat
 import subprocess
 
 
 _HEX40 = re.compile(r"[0-9a-f]{40}")
+REQUIRED_EXECUTION_ROOTS = frozenset({
+    "examples/isolated_candidate_worker.py",
+    "examples/run_institutional_evaluation.py",
+})
+# Compatibility/export for callers that construct a minimal authenticated tree.
+# The loader derives and enforces the closure instead of trusting this constant.
 REQUIRED_EXECUTION_PATHS = frozenset({
     "examples/isolated_candidate_worker.py",
     "examples/run_institutional_evaluation.py",
     "examples/self_improvement_cycle.py",
+    "src/council/__init__.py",
     "src/council/execution_authority.py",
     "src/council/improvement_ledger.py",
     "src/council/institutional_ledger.py",
     "src/council/isolated_validation.py",
+    "src/council/repository_trust.py",
     "src/council/self_improvement.py",
 })
 
 
-def _git(root: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
+def _git(root: Path, *args: str) -> bytes:
     return subprocess.run(
-        ["git", "-C", str(root), *args], input=input_bytes, check=True,
-        stdin=subprocess.PIPE if input_bytes is not None else subprocess.DEVNULL,
+        ["git", "-C", str(root), *args], check=True, stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     ).stdout
 
@@ -56,6 +63,75 @@ def _current_bytes(root: Path, relative: str) -> bytes:
     return current.read_bytes()
 
 
+def _exists_at_revision(root: Path, revision: str, path: str) -> bool:
+    completed = subprocess.run(
+        ["git", "-C", str(root), "cat-file", "-e", f"{revision}:{path}"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return completed.returncode == 0
+
+
+def _module_paths(module: str) -> tuple[str, ...]:
+    """Return executable repository paths implied by one absolute import."""
+    if not (module == "src" or module.startswith("src.")
+            or module == "examples" or module.startswith("examples.")):
+        return ()
+    parts = module.split(".")
+    result = []
+    for index in range(1, len(parts)):
+        result.append("/".join(parts[:index]) + "/__init__.py")
+    result.extend(("/".join(parts) + ".py", "/".join(parts) + "/__init__.py"))
+    return tuple(dict.fromkeys(result))
+
+
+def _imports(path: str, source: bytes) -> tuple[str, ...]:
+    try:
+        tree = ast.parse(source, filename=path)
+    except (SyntaxError, UnicodeDecodeError) as exc:
+        raise ValueError(f"execution source is not parseable Python: {path}") from exc
+    modules = []
+    package = list(Path(path).with_suffix("").parts[:-1])
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                keep = max(0, len(package) - node.level + 1)
+                prefix = package[:keep]
+                module = ".".join((*prefix, *((node.module or "").split("."))))
+            else:
+                module = node.module or ""
+            modules.append(module)
+            # ``from package import module`` may load the named submodule.
+            modules.extend(f"{module}.{alias.name}" for alias in node.names if alias.name != "*")
+        elif isinstance(node, ast.Call):
+            direct = isinstance(node.func, ast.Name) and node.func.id == "__import__"
+            indirect = (isinstance(node.func, ast.Attribute)
+                        and isinstance(node.func.value, ast.Name)
+                        and node.func.value.id == "importlib")
+            if direct or indirect:
+                raise ValueError(f"dynamic imports are not allowed in execution closure: {path}")
+    return tuple(modules)
+
+
+def _execution_closure(root: Path, revision: str) -> frozenset[str]:
+    pending = list(REQUIRED_EXECUTION_ROOTS)
+    seen: set[str] = set()
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        if not _exists_at_revision(root, revision, path):
+            raise ValueError(f"execution root/import missing from exact revision: {path}")
+        seen.add(path)
+        source = _git(root, "show", f"{revision}:{path}")
+        for module in _imports(path, source):
+            for candidate in _module_paths(module):
+                if _exists_at_revision(root, revision, candidate) and candidate not in seen:
+                    pending.append(candidate)
+    return frozenset(seen)
+
+
 @dataclass(frozen=True)
 class ExecutionAuthority:
     root: Path
@@ -74,6 +150,9 @@ def authenticate_execution_files(authority: ExecutionAuthority) -> tuple[dict[st
     """Recheck Git blob, recorded digest/size and mutable current bytes."""
     if not isinstance(authority, ExecutionAuthority):
         raise ValueError("verified ExecutionAuthority required")
+    if {row["path"] for row in authority.files} != _execution_closure(
+            authority.root, authority.revision):
+        raise ValueError("execution authority no longer matches transitive closure")
     checked = []
     for row in authority.files:
         path = row["path"]
@@ -100,7 +179,7 @@ def load_execution_authority(root: str | Path, *, revision: str,
         value = json.loads(manifest)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError("invalid execution authority manifest") from exc
-    if value.get("schema_version") != "3.0" or value.get("repository") != "dev091/Project-Om":
+    if value.get("schema_version") != "4.0" or value.get("repository") != "dev091/Project-Om":
         raise ValueError("unsupported execution authority manifest")
     rows = value.get("execution_files")
     if not isinstance(rows, list):
@@ -116,8 +195,10 @@ def load_execution_authority(root: str | Path, *, revision: str,
                 or type(row["size_bytes"]) is not int or row["size_bytes"] < 1):
             raise ValueError("invalid execution file digest or size")
         paths.add(path); parsed.append(dict(row))
-    if paths != REQUIRED_EXECUTION_PATHS:
-        raise ValueError("execution authority does not bind the complete required path set")
+    closure = _execution_closure(root, resolved)
+    if paths != closure:
+        missing, extra = sorted(closure - paths), sorted(paths - closure)
+        raise ValueError(f"execution manifest does not bind transitive closure; missing={missing}, extra={extra}")
     work_manifest = _current_bytes(root, manifest_path)
     if work_manifest != manifest:
         raise ValueError("current execution authority manifest differs from source revision")
