@@ -1,11 +1,9 @@
 name: Device Case Closure Validation
 
+# Cover stacked PRs and every changed path, not only the original repair files.
 on:
   pull_request:
-    paths:
-      - 'src/council/artifact_manifest.py'
-      - 'tests/test_artifact_manifest_case_closure.py'
-      - '.github/workflows/device-case-closure-ci.yml'
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -30,6 +28,7 @@ jobs:
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          set -eu
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           git rev-parse HEAD
           git cat-file -e '7ed090e40f0c3afd0246f72adfc92556e2c6ba39^{commit}'
@@ -37,16 +36,76 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Compile council modules
         run: python -m compileall -q src
-      - name: Run complete repository tests
+      - name: Run complete repository tests twice
         shell: bash
         run: |
           set -euo pipefail
-          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee case-closure-tests.log
-      - name: Save test log
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "case-closure-tests-${seed}.log"
+          done
+      - name: Verify unchanged checkout and write exact-head receipt
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          git diff --cached --exit-code
+          python - <<'PY'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import re
+          import subprocess
+          import unicodedata
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          head = git("rev-parse", "HEAD")
+          if head != os.environ["EXPECTED_HEAD"]:
+              raise SystemExit("Checkout moved away from the expected PR head")
+          runs = []
+          for seed in (0, 1):
+              path = Path(f"case-closure-tests-{seed}.log")
+              data = path.read_bytes()
+              text = data.decode("utf-8", errors="strict")
+              counts = re.findall(r"^Ran (\d+) tests? in .+$", text, re.MULTILINE)
+              if len(counts) != 1 or int(counts[0]) <= 0:
+                  raise SystemExit(f"Missing, empty or ambiguous test summary: {path}")
+              if not re.search(r"^OK$", text, re.MULTILINE):
+                  raise SystemExit(f"Not an unqualified passing suite: {path}")
+              runs.append({
+                  "pythonhashseed": seed, "tests": int(counts[0]),
+                  "result": "PASS", "log": str(path),
+                  "log_bytes": len(data), "log_sha256": sha256(data).hexdigest(),
+              })
+          if runs[0]["tests"] != runs[1]["tests"]:
+              raise SystemExit("Test discovery count changed between repeated runs")
+          receipt = {
+              "schema_version": "project-om.exact-head-ci.v1",
+              "head": head, "tree": git("rev-parse", "HEAD^{tree}"),
+              "python": platform.python_version(),
+              "unicode_database": unicodedata.unidata_version,
+              "runs": runs,
+              "tracked_checkout_unchanged": True,
+              "evidence_scope": "automated-software-tests-only",
+              "independent_safety_metrology_acceptance": False,
+              "authority_issued": False, "promotions": 0,
+          }
+          output = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          Path("case-closure-validation.json").write_text(output, encoding="utf-8")
+          print(output)
+          PY
+      - name: Save test logs and validation receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: device-case-closure-${{ github.event.pull_request.head.sha }}
-          path: case-closure-tests.log
-          if-no-files-found: warn
+          path: |
+            case-closure-tests-*.log
+            case-closure-validation.json
+          if-no-files-found: error
           retention-days: 7
