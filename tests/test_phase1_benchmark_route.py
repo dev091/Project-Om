@@ -179,6 +179,60 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
             run['resource_ledger']['outputs']['minimum_electricity_kJ'] = '0'
             run['reference_accounting']['outputs']['minimum_electricity_kJ'] = '0'
 
+        def alter_vishnu_checks(run):
+            checks = list(run['verification']['checks'])
+            checks[0] = 'CALLER_SUPPLIED_CHECK'
+            run['verification']['checks'] = checks
+
+        def alter_vishnu_errors(run):
+            run['verification']['errors'] = ('CALLER_SUPPLIED_ERROR',)
+
+        def change_claim_statement(run):
+            run['claim_ledger'][0]['statement'] = 'Unsupported material capability claim.'
+
+        def change_claim_label(run):
+            run['claim_ledger'][0]['evidence_kind'] = 'EXPERIMENTALLY_VERIFIED'
+
+        def change_source_title(run):
+            run['source_ledger'][0]['title'] = 'Caller supplied title'
+
+        def change_source_url(run):
+            run['source_ledger'][0]['url'] = 'https://example.invalid/caller'
+
+        def empty_assumption_links(run):
+            run['blueprint']['assumptions'][0]['claim_ids'] = []
+            run['blueprint']['assumptions'][0]['source_ids'] = []
+
+        def empty_contradiction_links(run):
+            run['blueprint']['contradictions'][0]['claim_ids'] = []
+            run['blueprint']['contradictions'][0]['source_ids'] = []
+
+        def add_orphan_claim(run):
+            record = deepcopy(run['claim_ledger'][0])
+            record['claim_id'] = 'CLM:WAT:ORPHAN:v1'
+            run['claim_ledger'].append(record)
+
+        def add_orphan_source(run):
+            record = deepcopy(run['source_ledger'][0])
+            record['source_id'] = 'SRC:WAT:ORPHAN:v1'
+            run['source_ledger'].append(record)
+
+        def add_orphan_assumption(run):
+            record = deepcopy(run['blueprint']['assumptions'][0])
+            record['assumption_id'] = 'ASM:WAT:ORPHAN:v1'
+            run['blueprint']['assumptions'].append(record)
+
+        def add_orphan_contradiction(run):
+            record = deepcopy(run['blueprint']['contradictions'][0])
+            record['contradiction_id'] = 'CTR:WAT:ORPHAN:v1'
+            run['blueprint']['contradictions'].append(record)
+
+        def alter_nested_assumption(run):
+            run['blueprint']['pathways'][0]['assumptions'][0]['statement'] = 'Caller override'
+
+        def alter_pathway_inputs(run):
+            run['blueprint']['pathways'][0]['required_inputs'] = ['2 mol H2', '1 mol O2']
+
         def remove_unknown(run, value):
             run['blueprint']['missing_knowledge'].remove(value)
             run['blueprint']['pathways'][0]['blockers'].remove(value)
@@ -186,6 +240,11 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         attacks = (
             duplicate_claim, dangling_source, duplicate_node, promote_pathway,
             remove_gate, nonfinite_quantity, negative_feedstock, invent_energy,
+            alter_vishnu_checks, alter_vishnu_errors,
+            change_claim_statement, change_claim_label, change_source_title,
+            change_source_url, empty_assumption_links, empty_contradiction_links,
+            add_orphan_claim, add_orphan_source, add_orphan_assumption,
+            add_orphan_contradiction, alter_nested_assumption, alter_pathway_inputs,
             lambda r: remove_unknown(r, 'isotopic_composition_and_sample_provenance'),
             lambda r: remove_unknown(r, 'validated_quantum_kinetic_or_dynamic_solver'),
             lambda r: remove_unknown(r, 'immutable_retrieved_source_bytes'),

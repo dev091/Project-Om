@@ -86,6 +86,39 @@ def _unique_ids(records, key: str, prefix: str) -> set[str]:
     return set(values)
 
 
+def _canonical_evidence(manifest: dict) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    """Derive the complete serialized evidence ledger from pinned reference bytes."""
+    source_ids = {s['source_id']: s['source_id'].replace('SRC-WAT-', 'SRC:WAT:') + ':v1'
+                  for s in manifest['sources']}
+    claim_ids = {c['claim_id']: c['claim_id'].replace('CLM-WAT-', 'CLM:WAT:') + ':v1'
+                 for c in manifest['claims']}
+    sources = [{'source_id': source_ids[s['source_id']], 'legacy_source_id': s['source_id'],
+                'title': s['title'], 'url': s['url'], 'source_type': s['source_type'],
+                'publisher_body_authenticated': False} for s in manifest['sources']]
+    claims = [{'claim_id': claim_ids[c['claim_id']], 'legacy_claim_id': c['claim_id'],
+               'statement': c['statement'], 'source_ids': [source_ids[x] for x in c['source_ids']],
+               'evidence_kind': 'TRANSCRIBED_REFERENCE_NOT_AUTHENTICATED_BODY'}
+              for c in manifest['claims']]
+    all_claims, all_sources = tuple(claim_ids.values()), tuple(source_ids.values())
+    assumptions = [primitive(ResearchAssumption(
+        statement=value, rationale='Declared analytical boundary: ' + key,
+        critical=True, assumption_id='ASM:WAT:' + key.upper() + ':v1',
+        claim_ids=all_claims, source_ids=all_sources,
+    )) for key, value in manifest['assumptions'].items()]
+    contradictions = [primitive(ContradictionRecord(
+        claim='Reference values are usable only within the stated transcription scope',
+        conflicting_claim='Source mapping alone establishes publisher authentication',
+        contradiction_id='CTR:WAT:SOURCE_BODY:v1', claim_ids=all_claims,
+        source_ids=all_sources, dissent='Mapping 4/4 is not source authentication 4/4.',
+    ))]
+    return sources, claims, assumptions, contradictions
+
+
+def _canonical_required_inputs(accounting: dict) -> list[str]:
+    inputs = accounting['inputs']
+    return [f"{inputs['hydrogen_mol']} mol H2", f"{inputs['oxygen_mol']} mol O2"]
+
+
 def validate_candidate_run(run: dict) -> None:
     """Recompute the closed Phase-1 candidate contract before publication.
 
@@ -111,21 +144,26 @@ def validate_candidate_run(run: dict) -> None:
     if not isinstance(revision, str) or re.fullmatch(r'[0-9a-f]{40}', revision) is None or revision == '0' * 40:
         raise Phase1InputError('DECLARED_CODE_REVISION_MISMATCH')
 
+    reference_raw = _read(REFERENCE)
+    if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
+        raise Phase1InputError('CHECKED_REFERENCE_BYTES_MISMATCH')
+    manifest = strict_json(reference_raw, max_bytes=65536)
+    expected_sources, expected_claims, expected_assumptions, expected_contradictions = \
+        _canonical_evidence(manifest)
+
     sources = _unique_ids(candidate.get('source_ledger'), 'source_id', 'SRC')
     claims = _unique_ids(candidate.get('claim_ledger'), 'claim_id', 'CLM')
-    if len(sources) != 4 or any(x.get('publisher_body_authenticated') is not False
-                                for x in candidate['source_ledger']):
-        raise Phase1InputError('SOURCE_BODY_AUTHORITY_MUST_REMAIN_0_OF_4')
-    for claim in candidate['claim_ledger']:
-        linked = claim.get('source_ids')
-        if not isinstance(linked, list) or not linked or len(linked) != len(set(linked)) or not set(linked) <= sources:
-            raise Phase1InputError('CLAIM_SOURCE_REFERENTIAL_INTEGRITY')
+    if candidate['source_ledger'] != expected_sources:
+        raise Phase1InputError('CANONICAL_SOURCE_LEDGER_MISMATCH')
+    if candidate['claim_ledger'] != expected_claims:
+        raise Phase1InputError('CANONICAL_CLAIM_LEDGER_MISMATCH')
 
     assumptions = _unique_ids(blueprint.get('assumptions'), 'assumption_id', 'ASM')
     contradictions = _unique_ids(blueprint.get('contradictions'), 'contradiction_id', 'CTR')
-    for record in blueprint['assumptions'] + blueprint['contradictions']:
-        if not set(record.get('claim_ids', ())) <= claims or not set(record.get('source_ids', ())) <= sources:
-            raise Phase1InputError('EVIDENCE_REFERENTIAL_INTEGRITY')
+    if blueprint['assumptions'] != expected_assumptions:
+        raise Phase1InputError('CANONICAL_ASSUMPTION_LEDGER_MISMATCH')
+    if blueprint['contradictions'] != expected_contradictions:
+        raise Phase1InputError('CANONICAL_CONTRADICTION_LEDGER_MISMATCH')
 
     graph = blueprint.get('decomposition_graph')
     if not isinstance(graph, list) or [n.get('level') for n in graph] != list(_LEVELS):
@@ -139,10 +177,12 @@ def validate_candidate_run(run: dict) -> None:
         properties = node.get('properties')
         if not isinstance(properties, dict):
             raise Phase1InputError('TYPED_NODE_PROPERTIES_REQUIRED')
-        for key, authority in (('claim_ids', claims), ('source_ids', sources),
-                               ('assumption_ids', assumptions), ('contradiction_ids', contradictions)):
+        for key, authority in (('claim_ids', [x['claim_id'] for x in expected_claims]),
+                               ('source_ids', [x['source_id'] for x in expected_sources]),
+                               ('assumption_ids', [x['assumption_id'] for x in expected_assumptions]),
+                               ('contradiction_ids', [x['contradiction_id'] for x in expected_contradictions])):
             linked = properties.get(key)
-            if not isinstance(linked, list) or not linked or len(linked) != len(set(linked)) or not set(linked) <= authority:
+            if linked != authority:
                 raise Phase1InputError('NODE_REFERENTIAL_INTEGRITY:' + key)
         if node.get('evidence_state') != 'SPECULATIVE' or properties.get('publisher_body_authenticated') is not False:
             raise Phase1InputError('UNSUPPORTED_NODE_PROMOTION')
@@ -157,9 +197,9 @@ def validate_candidate_run(run: dict) -> None:
     if pathway.get('evidence_state') != 'SPECULATIVE' or pathway.get('estimated_energy_j') is not None \
             or pathway.get('estimated_cost_usd') is not None or pathway.get('equipment') != []:
         raise Phase1InputError('UNSUPPORTED_PATHWAY_PROMOTION_OR_INVENTED_RESOURCE')
-    nested_assumptions = {x.get('assumption_id') for x in pathway.get('assumptions', [])}
     blockers = pathway.get('blockers')
-    if nested_assumptions != assumptions or not isinstance(blockers, list) or not _REQUIRED_UNKNOWNS <= set(blockers):
+    if pathway.get('assumptions') != expected_assumptions or not isinstance(blockers, list) \
+            or not _REQUIRED_UNKNOWNS <= set(blockers):
         raise Phase1InputError('PATHWAY_EVIDENCE_OR_UNKNOWNS_INCOMPLETE')
     if blueprint.get('evidence_state') != 'SPECULATIVE' or not _REQUIRED_UNKNOWNS <= set(blueprint.get('missing_knowledge', [])):
         raise Phase1InputError('BLUEPRINT_PROMOTION_OR_UNKNOWNS_INCOMPLETE')
@@ -195,10 +235,8 @@ def validate_candidate_run(run: dict) -> None:
             raise Phase1InputError('TYPED_FINITE_FEEDSTOCK_REQUIRED:' + key) from None
         if not value.is_finite() or value <= 0:
             raise Phase1InputError('NONFINITE_OR_NONPOSITIVE_FEEDSTOCK:' + key)
-
-    reference_raw = _read(REFERENCE)
-    if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
-        raise Phase1InputError('CHECKED_REFERENCE_BYTES_MISMATCH')
+    if pathway.get('required_inputs') != _canonical_required_inputs(accounting):
+        raise Phase1InputError('PATHWAY_INPUT_ACCOUNTING_BINDING_MISMATCH')
     replay = VishnuEngine().verify_water_accounting(reference_raw, encode(accounting))
     if not replay.passed:
         raise Phase1InputError('REPLAYED_ACCOUNTING_REJECTED:' + ';'.join(replay.errors))
@@ -206,11 +244,8 @@ def validate_candidate_run(run: dict) -> None:
     verification = candidate.get('verification')
     mahesh = candidate.get('mahesh_verification')
     gates = candidate.get('gates')
-    if not isinstance(verification, dict) or verification.get('passed') is not True or any(
-        verification.get(key) is not False for key in (
-            'scientific_acceptance', 'release_authorized', 'physical_execution',
-            'source_authentication_performed')):
-        raise Phase1InputError('BOUNDED_VISHNU_OUTCOME_REQUIRED')
+    if verification != primitive(asdict(replay)):
+        raise Phase1InputError('VISHNU_REPLAY_MISMATCH')
     if not isinstance(mahesh, dict) or mahesh.get('decision') != 'ALLOW_SIMULATION' \
             or mahesh.get('physical_execution') is not False or not isinstance(mahesh.get('reason'), str) \
             or not mahesh['reason'].strip():
@@ -288,29 +323,11 @@ def build(request_raw: bytes, *, code_revision: str,
             mahesh_decision.decision is not GovernanceDecision.ALLOW_SIMULATION or \
             not isinstance(mahesh_decision.reason, str) or not mahesh_decision.reason.strip():
         raise Phase1InputError('MAHESH_SIMULATION_ONLY_DECISION_REQUIRED')
-    source_ids = {s['source_id']: s['source_id'].replace('SRC-WAT-', 'SRC:WAT:') + ':v1'
-                  for s in manifest['sources']}
-    claim_ids = {c['claim_id']: c['claim_id'].replace('CLM-WAT-', 'CLM:WAT:') + ':v1'
-                 for c in manifest['claims']}
-    claims = [{'claim_id': claim_ids[c['claim_id']], 'legacy_claim_id': c['claim_id'],
-               'statement': c['statement'], 'source_ids': [source_ids[x] for x in c['source_ids']],
-               'evidence_kind': 'TRANSCRIBED_REFERENCE_NOT_AUTHENTICATED_BODY'}
-              for c in manifest['claims']]
-    sources = [{'source_id': source_ids[s['source_id']], 'legacy_source_id': s['source_id'],
-                'title': s['title'], 'url': s['url'], 'source_type': s['source_type'],
-                'publisher_body_authenticated': False} for s in manifest['sources']]
-    all_claims, all_sources = tuple(claim_ids.values()), tuple(source_ids.values())
-    assumptions = [ResearchAssumption(
-        statement=value, rationale='Declared analytical boundary: ' + key,
-        critical=True, assumption_id='ASM:WAT:' + key.upper() + ':v1',
-        claim_ids=all_claims, source_ids=all_sources,
-    ) for key, value in manifest['assumptions'].items()]
-    contradictions = [ContradictionRecord(
-        claim='Reference values are usable only within the stated transcription scope',
-        conflicting_claim='Source mapping alone establishes publisher authentication',
-        contradiction_id='CTR:WAT:SOURCE_BODY:v1', claim_ids=all_claims,
-        source_ids=all_sources, dissent='Mapping 4/4 is not source authentication 4/4.',
-    )]
+    sources, claims, canonical_assumptions, canonical_contradictions = _canonical_evidence(manifest)
+    assumptions = [ResearchAssumption(**record) for record in canonical_assumptions]
+    contradictions = [ContradictionRecord(**record) for record in canonical_contradictions]
+    all_claims = tuple(c['claim_id'] for c in claims)
+    all_sources = tuple(s['source_id'] for s in sources)
     unknowns = tuple(manifest['unknowns']) + ('validated_quantum_kinetic_or_dynamic_solver',)
     uncertainties = [ResearchUncertainty(item=u, source='Declared reference limitation',
                                         impact='Not resolved by arithmetic verification')
@@ -341,7 +358,7 @@ def build(request_raw: bytes, *, code_revision: str,
         pathway_id='PATH:WAT:ANALYTICAL:v1', name='Existing-feedstock analytical endpoint',
         description='Reference accounting only; not a synthesis protocol or predicted reaction rate.',
         evidence_state=EvidenceState.SPECULATIVE,
-        required_inputs=('1 mol H2', '0.5 mol O2'),
+        required_inputs=tuple(_canonical_required_inputs(accounting)),
         estimated_energy_j=None, estimated_cost_usd=None, equipment=(),
         assumptions=tuple(assumptions), uncertainties=tuple(uncertainties),
         blockers=unknowns,

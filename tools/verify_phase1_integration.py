@@ -13,6 +13,8 @@ MERGE_ROOT = "d2f69b21c2d59b46cc1c9e6da7ba130f49d61c45"
 PREVIOUS_CORRECTION = "42e59bb5ae5188f4276979b5be681c9096683b6c"
 PR95 = "5132404fb232c47959bc63e8b631d49d2733e65d"
 PR95_TREE = "a6c7b9538c55da7dd174eded7aa0b64b024046fc"
+PR96 = "52e4a2c22fc1331a0cde1784623012c85593fefa"
+PR96_TREE = "98b0985732fb5de4f300e05bd17cfc6d34c92ab9"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -71,7 +73,7 @@ def audit(root: Path, ref: str) -> dict:
         if parents != [PREVIOUS_CORRECTION]:
             raise ValueError("SINGLE_DIAGNOSTIC_SUCCESSOR_PARENT_REQUIRED")
         successor_owned = frozenset()
-    else:
+    elif ref == PR96:
         if parents != [PR95]:
             raise ValueError("BRAHMA_SUCCESSOR_MUST_DIRECTLY_PARENT_PR95")
         if git(root, "rev-parse", PR95 + "^{tree}").decode().strip() != PR95_TREE:
@@ -83,6 +85,19 @@ def audit(root: Path, ref: str) -> dict:
         changed = {path for path in pr95 if pr95[path] != candidate_for_delta[path]}
         if changed != set(BRAHMA_SUCCESSOR_OWNED):
             raise ValueError("BRAHMA_SUCCESSOR_DELTA_MISMATCH:" + ",".join(sorted(changed)))
+        successor_owned = BRAHMA_SUCCESSOR_OWNED
+    else:
+        if parents != [PR96]:
+            raise ValueError("BRAHMA_RECOVERY_MUST_DIRECTLY_PARENT_REJECTED_PR96")
+        if git(root, "rev-parse", PR96 + "^{tree}").decode().strip() != PR96_TREE:
+            raise ValueError("PR96_TREE_MISMATCH")
+        pr96 = tree(root, PR96)
+        candidate_for_delta = tree(root, ref)
+        if set(pr96) != set(candidate_for_delta):
+            raise ValueError("BRAHMA_RECOVERY_PATH_SET_CHANGED")
+        changed = {path for path in pr96 if pr96[path] != candidate_for_delta[path]}
+        if changed != set(BRAHMA_SUCCESSOR_OWNED):
+            raise ValueError("BRAHMA_RECOVERY_DELTA_MISMATCH:" + ",".join(sorted(changed)))
         successor_owned = BRAHMA_SUCCESSOR_OWNED
     merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
     if merge_parents != [PR93, PR92]:
@@ -112,7 +127,7 @@ def audit(root: Path, ref: str) -> dict:
         for p in sorted(CONFLICTS_USE_PR92)
     }
     return {
-        "schema": "om-phase1-cycle165-integration/v1",
+        "schema": "om-phase1-cycle167-integration/v1",
         "status": "PASS_EXACT_TWO_PARENT_INTEGRATION",
         "head": ref,
         "tree": git(root, "rev-parse", ref + "^{tree}").decode().strip(),
@@ -128,6 +143,7 @@ def audit(root: Path, ref: str) -> dict:
         "integration_owned": sorted(INTEGRATION_OWNED),
         "brahma_successor_owned": sorted(successor_owned),
         "pr95": PR95,
+        "rejected_pr96": PR96,
         "carrier_workflow_imported": False,
         "independent_review": False,
         "phase1_complete": False,
