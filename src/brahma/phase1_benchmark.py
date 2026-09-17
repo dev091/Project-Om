@@ -150,18 +150,24 @@ def _git(*arguments: str, text: bool = False) -> bytes | str:
         text=text, timeout=10, env=_git_environment())
 
 
-def _launch_receipt(revision: str, authority: str) -> dict:
-    """Return deterministic receipt fields; ephemeral handoff data is excluded."""
-    if authority not in {'AUTHORITATIVE_LAUNCHER',
-                         'NON_AUTHORITATIVE_DIRECT_LIBRARY'}:
-        raise Phase1InputError('INVALID_LAUNCH_AUTHORITY')
+def _execution_metadata(revision: str, reported_mode: str) -> dict:
+    """Return deterministic content metadata, never execution authority.
+
+    A same-user Python process can reproduce every field in this object.  The
+    object therefore describes content and a caller-reported route only; it
+    cannot authenticate which process produced the output.  Exact-head
+    acceptance remains external to this JSON document.
+    """
+    if reported_mode not in {'ISOLATED_LAUNCHER_REPORTED',
+                             'DIRECT_LIBRARY_REPORTED'}:
+        raise Phase1InputError('INVALID_REPORTED_EXECUTION_MODE')
     tree = str(_git('rev-parse', revision + '^{tree}', text=True)).strip()
     body = {
-        'schema': 'om-phase1-launch-receipt/v1',
-        'authority': authority,
-        'launch_mode': ('ISOLATED_ONE_SHOT_FD_FRESH_CACHE'
-                        if authority == 'AUTHORITATIVE_LAUNCHER'
-                        else 'DIRECT_LIBRARY_NON_AUTHORITATIVE'),
+        'schema': 'om-phase1-execution-metadata/v1',
+        'authentication': 'NONE_OUTPUT_CANNOT_AUTHENTICATE_PROCESS',
+        'reported_mode': reported_mode,
+        'reported_mode_is_authoritative': False,
+        'external_acceptance_required': True,
         'declared_code_revision': revision,
         'declared_tree': tree,
         'repository_root_binding': 'GIT_TOPLEVEL_EQUALS_TRACKED_LAUNCHER_ROOT',
@@ -169,35 +175,33 @@ def _launch_receipt(revision: str, authority: str) -> dict:
         'launcher_sha256': sha256(AUTHORITY_LAUNCHER.read_bytes()).hexdigest(),
         'benchmark_path': 'src/brahma/phase1_benchmark.py',
         'benchmark_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
-        'cache_policy': ('PARENT_CREATED_EMPTY_EXTERNAL_PREFIX'
-                         if authority == 'AUTHORITATIVE_LAUNCHER'
-                         else 'NOT_PROVEN'),
+        'reported_cache_policy': ('PARENT_CREATED_EMPTY_EXTERNAL_PREFIX'
+                                  if reported_mode == 'ISOLATED_LAUNCHER_REPORTED'
+                                  else 'NOT_PROVEN'),
         'python_isolated': bool(sys.flags.isolated),
     }
-    body['receipt_sha256'] = sha256(encode(body)).hexdigest()
+    body['metadata_sha256'] = sha256(encode(body)).hexdigest()
     return body
 
 
-def _current_launch_receipt(revision: str) -> dict:
-    supplied = globals().get('_PROJECT_OM_LAUNCH_RECEIPT')
+def _current_execution_metadata(revision: str) -> dict:
+    supplied = globals().get('_PROJECT_OM_EXECUTION_METADATA')
     if supplied is None:
-        return _launch_receipt(revision, 'NON_AUTHORITATIVE_DIRECT_LIBRARY')
-    expected = _launch_receipt(revision, 'AUTHORITATIVE_LAUNCHER')
+        return _execution_metadata(revision, 'DIRECT_LIBRARY_REPORTED')
+    expected = _execution_metadata(revision, 'ISOLATED_LAUNCHER_REPORTED')
     if supplied != expected:
-        raise Phase1InputError('LAUNCH_RECEIPT_CONTEXT_MISMATCH')
+        raise Phase1InputError('EXECUTION_METADATA_CONTEXT_MISMATCH')
     return expected
 
 
 def validate_authoritative_launch_receipt(run: dict) -> None:
-    """Require the deterministic receipt minted after the private handoff."""
-    if not isinstance(run, dict):
-        raise Phase1InputError('RUN_OBJECT_REQUIRED')
-    revision = run.get('declared_code_revision')
-    if not isinstance(revision, str):
-        raise Phase1InputError('DECLARED_CODE_REVISION_REQUIRED')
-    expected = _launch_receipt(revision, 'AUTHORITATIVE_LAUNCHER')
-    if run.get('launch_receipt') != expected:
-        raise Phase1InputError('AUTHORITATIVE_LAUNCH_RECEIPT_REQUIRED')
+    """Reject legacy output-contained authority claims without exception.
+
+    Kept as an explicit fail-closed compatibility boundary so no consumer can
+    silently interpret a v1 receipt or v1-style reseal as process provenance.
+    """
+    del run
+    raise Phase1InputError('OUTPUT_CONTAINED_PROVENANCE_NOT_AUTHORITY')
 
 
 def trusted_checkout_revision() -> str:
@@ -384,11 +388,13 @@ def validate_candidate_run(run: dict) -> None:
     trusted_revision = trusted_checkout_revision()
     if candidate.get('declared_code_revision') != trusted_revision:
         raise Phase1InputError('DECLARED_CODE_REVISION_NOT_TRUSTED_CHECKOUT')
-    receipt = candidate.get('launch_receipt')
-    direct = _launch_receipt(trusted_revision, 'NON_AUTHORITATIVE_DIRECT_LIBRARY')
-    authoritative = _launch_receipt(trusted_revision, 'AUTHORITATIVE_LAUNCHER')
-    if receipt not in (direct, authoritative):
-        raise Phase1InputError('CANONICAL_LAUNCH_RECEIPT_MISMATCH')
+    metadata = candidate.get('execution_metadata')
+    direct = _execution_metadata(trusted_revision, 'DIRECT_LIBRARY_REPORTED')
+    launcher = _execution_metadata(trusted_revision, 'ISOLATED_LAUNCHER_REPORTED')
+    if metadata not in (direct, launcher):
+        raise Phase1InputError('CANONICAL_EXECUTION_METADATA_MISMATCH')
+    if 'launch_receipt' in candidate or 'authority' in metadata:
+        raise Phase1InputError('LEGACY_OUTPUT_AUTHORITY_FORBIDDEN')
 
     reference_raw = _read(REFERENCE)
     if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
@@ -591,7 +597,7 @@ def _build_unvalidated(request_raw: bytes, *, code_revision: str,
         'schema_version': 'om-phase1-benchmark-run/v1',
         'scope': 'DIGITAL_REFERENCE_BLUEPRINT_CANDIDATE',
         'declared_code_revision': code_revision,
-        'launch_receipt': _current_launch_receipt(code_revision),
+        'execution_metadata': _current_execution_metadata(code_revision),
         'reference_raw_sha256': sha256(raw).hexdigest(),
         'request_raw_sha256': sha256(request_raw).hexdigest(),
         'request_id': request.request_id,

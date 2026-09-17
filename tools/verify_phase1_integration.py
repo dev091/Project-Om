@@ -25,6 +25,9 @@ PR101 = "03010d68807f4e89fa4b82c5d3d88d2b3b0cc6fc"
 PR101_TREE = "2b67404a4a77d44ea89fee16065b5f62ba90c41f"
 PR103 = "eb2bf7aeddc7abdf88dfce2ab74b07f833a099ee"
 PR103_TREE = "47a1bb8431575726574ccab15f1d1a56ec7c20c5"
+FAILED_PR104 = "2f8626ab3cb1b416880dee3c7c4a17a40d2f58e3"
+PR105 = "80a97fc9df54c73e1ddf837803049f6d9bcaab04"
+PR105_TREE = "e1a3a0a3a3548cc24d9edaab43eaf2203887e0e1"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -176,7 +179,7 @@ def audit(root: Path, ref: str) -> dict:
         if changed != set(CACHE_FREE_AUTHORITY_OWNED):
             raise ValueError("BRAHMA_CACHE_FREE_AUTHORITY_DELTA_MISMATCH:" + ",".join(sorted(changed)))
         successor_owned = CACHE_FREE_AUTHORITY_OWNED
-    else:
+    elif ref == PR105:
         if parents != [PR103]:
             raise ValueError("BRAHMA_LAUNCH_RECEIPT_MUST_DIRECTLY_PARENT_REJECTED_PR103")
         if git(root, "rev-parse", PR103 + "^{tree}").decode().strip() != PR103_TREE:
@@ -191,6 +194,22 @@ def audit(root: Path, ref: str) -> dict:
         # The expected-integration comparison must also exempt every bounded
         # authority delta already inherited from PR103.  The exact four-file
         # comparison above remains the only delta permitted in this successor.
+        successor_owned = CACHE_FREE_AUTHORITY_OWNED | LAUNCH_RECEIPT_OWNED
+    else:
+        if parents != [PR105]:
+            raise ValueError(
+                "BRAHMA_NONAUTHENTICATING_METADATA_MUST_DIRECTLY_PARENT_REJECTED_PR105")
+        if git(root, "rev-parse", PR105 + "^{tree}").decode().strip() != PR105_TREE:
+            raise ValueError("PR105_TREE_MISMATCH")
+        pr105 = tree(root, PR105)
+        candidate_for_delta = tree(root, ref)
+        if set(candidate_for_delta) != set(pr105):
+            raise ValueError("BRAHMA_NONAUTHENTICATING_METADATA_PATH_SET_CHANGED")
+        changed = {path for path in pr105 if pr105[path] != candidate_for_delta[path]}
+        if changed != set(LAUNCH_RECEIPT_OWNED):
+            raise ValueError(
+                "BRAHMA_NONAUTHENTICATING_METADATA_DELTA_MISMATCH:" +
+                ",".join(sorted(changed)))
         successor_owned = CACHE_FREE_AUTHORITY_OWNED | LAUNCH_RECEIPT_OWNED
     merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
     if merge_parents != [PR93, PR92]:
@@ -220,7 +239,7 @@ def audit(root: Path, ref: str) -> dict:
         for p in sorted(CONFLICTS_USE_PR92)
     }
     return {
-        "schema": "om-phase1-cycle172-integration/v1",
+        "schema": "om-phase1-cycle173-integration/v1",
         "status": "PASS_EXACT_TWO_PARENT_INTEGRATION",
         "head": ref,
         "tree": git(root, "rev-parse", ref + "^{tree}").decode().strip(),
@@ -242,6 +261,8 @@ def audit(root: Path, ref: str) -> dict:
         "rejected_pr99": PR99,
         "rejected_pr101": PR101,
         "rejected_pr103": PR103,
+        "failed_pr104": FAILED_PR104,
+        "rejected_pr105": PR105,
         "carrier_workflow_imported": False,
         "independent_review": False,
         "phase1_complete": False,
