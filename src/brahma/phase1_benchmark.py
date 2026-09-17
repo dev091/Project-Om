@@ -70,6 +70,40 @@ def encode(value) -> bytes:
                        separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
 
 
+def trusted_checkout_revision() -> str:
+    """Return the revision authenticated by this clean repository checkout.
+
+    A syntactically valid caller string is not revision authority.  This check
+    fails closed outside a clean Git checkout and also binds this executable's
+    bytes to the returned commit.
+    """
+    try:
+        top = Path(subprocess.check_output(
+            ['git', '-C', str(ROOT), 'rev-parse', '--show-toplevel'],
+            text=True, timeout=10).strip()).resolve()
+        if top != ROOT.resolve():
+            raise Phase1InputError('TRUSTED_CHECKOUT_ROOT_MISMATCH')
+        revision = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'rev-parse', 'HEAD'],
+            text=True, timeout=10).strip()
+        if re.fullmatch(r'[0-9a-f]{40}', revision) is None:
+            raise Phase1InputError('TRUSTED_CHECKOUT_REVISION_UNAVAILABLE')
+        for command in (['diff', '--exit-code', 'HEAD'],
+                        ['diff', '--cached', '--exit-code']):
+            subprocess.run(['git', '-C', str(ROOT), *command], check=True,
+                           capture_output=True, timeout=10)
+        tracked = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show',
+             revision + ':src/brahma/phase1_benchmark.py'], timeout=10)
+        if tracked != Path(__file__).read_bytes():
+            raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH')
+        return revision
+    except Phase1InputError:
+        raise
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise Phase1InputError('TRUSTED_CHECKOUT_REVISION_UNAVAILABLE') from exc
+
+
 def _unique_ids(records, key: str, prefix: str) -> set[str]:
     if not isinstance(records, list) or not records:
         raise Phase1InputError(f'{key.upper()}_LEDGER_REQUIRED')
@@ -194,7 +228,8 @@ def validate_candidate_run(run: dict) -> None:
     """
     if not isinstance(run, dict):
         raise Phase1InputError('RUN_OBJECT_REQUIRED')
-    candidate = json.loads(encode(run))
+    closed_run = json.loads(encode(run))
+    candidate = json.loads(encode(closed_run))
     digest = candidate.pop('run_sha256', None)
     if not isinstance(digest, str) or digest != sha256(encode(candidate)).hexdigest():
         raise Phase1InputError('RUN_PROVENANCE_MISMATCH')
@@ -207,9 +242,9 @@ def validate_candidate_run(run: dict) -> None:
         raise Phase1InputError('BLUEPRINT_PROVENANCE_MISMATCH')
     if candidate.get('reference_raw_sha256') != REFERENCE_SHA256:
         raise Phase1InputError('REFERENCE_PROVENANCE_MISMATCH')
-    revision = candidate.get('declared_code_revision')
-    if not isinstance(revision, str) or re.fullmatch(r'[0-9a-f]{40}', revision) is None or revision == '0' * 40:
-        raise Phase1InputError('DECLARED_CODE_REVISION_MISMATCH')
+    trusted_revision = trusted_checkout_revision()
+    if candidate.get('declared_code_revision') != trusted_revision:
+        raise Phase1InputError('DECLARED_CODE_REVISION_NOT_TRUSTED_CHECKOUT')
 
     reference_raw = _read(REFERENCE)
     if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
@@ -326,6 +361,15 @@ def validate_candidate_run(run: dict) -> None:
     if gates != required_gates:
         raise Phase1InputError('CLOSED_NON_ACCEPTANCE_GATES_REQUIRED')
 
+    # One final canonical equality closes every container and nested schema.
+    # This prevents a newly added key from silently becoming an authority even
+    # when it is not yet known to one of the defense-in-depth checks above.
+    expected_run = json.loads(encode(_build_unvalidated(
+        _read(REQUEST, 16384), code_revision=trusted_revision,
+        reference_raw=reference_raw)))
+    if closed_run != expected_run:
+        raise Phase1InputError('COMPLETE_CANONICAL_RUN_MISMATCH')
+
 
 def _read(path: Path, limit: int = 65536) -> bytes:
     if path.is_symlink() or not path.is_file():
@@ -357,13 +401,9 @@ def parse_request(raw: bytes) -> SafeWaterRequest:
     return SafeWaterRequest(request_id=rid)
 
 
-def build(request_raw: bytes, *, code_revision: str,
-          reference_raw: bytes | None = None) -> dict:
-    """Build an unprivileged candidate; code_revision is provenance, not authority.
-
-    CLI binds this field to its clean Git checkout. API callers supply a declared
-    identity, which must never be treated as independently authenticated evidence.
-    """
+def _build_unvalidated(request_raw: bytes, *, code_revision: str,
+                       reference_raw: bytes | None = None) -> dict:
+    """Construct canonical bytes; callers must use :func:`build`."""
     if type(code_revision) is not str or re.fullmatch(r'[0-9a-f]{40}', code_revision) is None or code_revision == '0' * 40:
         raise Phase1InputError('EXACT_CODE_REVISION_REQUIRED')
     request = parse_request(request_raw)
@@ -435,6 +475,17 @@ def build(request_raw: bytes, *, code_revision: str,
                                         provenance_fingerprint=fingerprint)
     payload['blueprint'] = primitive(blueprint)
     payload['run_sha256'] = sha256(encode(payload)).hexdigest()
+    return payload
+
+
+def build(request_raw: bytes, *, code_revision: str,
+          reference_raw: bytes | None = None) -> dict:
+    """Build only when caller provenance matches the clean trusted checkout."""
+    trusted_revision = trusted_checkout_revision()
+    if code_revision != trusted_revision:
+        raise Phase1InputError('CODE_REVISION_NOT_TRUSTED_CHECKOUT')
+    payload = _build_unvalidated(
+        request_raw, code_revision=trusted_revision, reference_raw=reference_raw)
     validate_candidate_run(payload)
     return payload
 
