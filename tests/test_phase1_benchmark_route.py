@@ -3,8 +3,12 @@ from copy import deepcopy
 from decimal import getcontext
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import py_compile
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -101,6 +105,86 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
                     ['git', '-C', str(REQUEST.parents[1]), 'worktree', 'remove',
                      '--force', str(checkout)],
                     check=True, capture_output=True, timeout=60)
+
+    def test_authoritative_launcher_rejects_ignored_altered_bytecode(self):
+        root = REQUEST.parents[1]
+        launcher = Path('tools/run_phase1_benchmark.py')
+        with tempfile.TemporaryDirectory() as parent:
+            checkout = Path(parent) / 'isolated-checkout'
+            subprocess.run(
+                ['git', '-C', str(root), 'worktree', 'add', '--detach',
+                 str(checkout), 'HEAD'], check=True, capture_output=True,
+                timeout=60)
+            try:
+                command = [sys.executable, '-I', str(checkout / launcher)]
+                clean = subprocess.run(command, cwd=checkout, check=True,
+                                       capture_output=True, text=True, timeout=60)
+                baseline = json.loads(clean.stdout)
+                self.assertEqual('NOT_ACCEPTED', baseline['gates']['acceptance_state'])
+
+                source = checkout / 'src/brahma/phase1_benchmark.py'
+                original = source.read_bytes()
+                altered = original.replace(b"'NOT_ACCEPTED'", b"'CACHE_MARKER'")
+                self.assertNotEqual(original, altered)
+                self.assertEqual(len(original), len(altered))
+                stamp = 1_700_000_000
+                source.write_bytes(altered)
+                os.utime(source, (stamp, stamp))
+                cache = source.parent / '__pycache__' / (
+                    source.stem + '.' + sys.implementation.cache_tag + '.pyc')
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                py_compile.compile(
+                    str(source), cfile=str(cache), doraise=True,
+                    invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+                source.write_bytes(original)
+                os.utime(source, (stamp, stamp))
+
+                status = subprocess.check_output(
+                    ['git', '-C', str(checkout), 'status', '--porcelain=v1',
+                     '--untracked-files=all'], text=True, timeout=10)
+                self.assertIn('?? src/brahma/__pycache__/', status)
+                unignored = subprocess.run(command, cwd=checkout, check=False,
+                                           capture_output=True, text=True, timeout=60)
+                self.assertEqual(2, unignored.returncode)
+                self.assertIn('REPOSITORY_BYTECODE_PRESENT', unignored.stderr)
+
+                exclude = Path(parent) / 'exclude'
+                exclude.write_text('__pycache__/\n*.py[cod]\n', encoding='utf-8')
+                ignored_env = dict(os.environ)
+                ignored_env.update({
+                    'GIT_CONFIG_COUNT': '1',
+                    'GIT_CONFIG_KEY_0': 'core.excludesFile',
+                    'GIT_CONFIG_VALUE_0': str(exclude),
+                })
+                ignored_status = subprocess.check_output(
+                    ['git', '-C', str(checkout), 'status', '--porcelain=v1',
+                     '--untracked-files=all'], text=True, timeout=10,
+                    env=ignored_env)
+                self.assertEqual('', ignored_status)
+                ignored = subprocess.run(command, cwd=checkout, check=False,
+                                         capture_output=True, text=True, timeout=60,
+                                         env=ignored_env)
+                self.assertEqual(2, ignored.returncode)
+                self.assertIn('REPOSITORY_BYTECODE_PRESENT', ignored.stderr)
+
+                shutil.rmtree(cache.parent)
+                nested_pyo = checkout / 'nested/cache.pyo'
+                nested_pyo.parent.mkdir()
+                nested_pyo.write_bytes(b'benign-cache-marker')
+                pyo = subprocess.run(command, cwd=checkout, check=False,
+                                     capture_output=True, text=True, timeout=60)
+                self.assertEqual(2, pyo.returncode)
+                self.assertIn('REPOSITORY_BYTECODE_PRESENT:nested/cache.pyo', pyo.stderr)
+                nested_pyo.unlink()
+                nested_pyo.parent.rmdir()
+
+                replay = subprocess.run(command, cwd=checkout, check=True,
+                                        capture_output=True, text=True, timeout=60)
+                self.assertEqual(clean.stdout, replay.stdout)
+            finally:
+                subprocess.run(
+                    ['git', '-C', str(root), 'worktree', 'remove', '--force',
+                     str(checkout)], check=True, capture_output=True, timeout=60)
 
     def test_unknowns_and_missing_sources_remain_explicit(self):
         run = build(self.raw, code_revision=REV)

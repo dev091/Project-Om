@@ -21,6 +21,8 @@ PR98 = "44093d48c9ae6f74cb59970e111fcefa860b5276"
 PR98_TREE = "7659b3b14eee1ac88bf0edb3201c78589ebe3801"
 PR99 = "766fea904c2802bd8f9c8c2fd4e6e6559556f14c"
 PR99_TREE = "b0c143cc9e41ae654f564e83bbe340bd510014e8"
+PR101 = "03010d68807f4e89fa4b82c5d3d88d2b3b0cc6fc"
+PR101_TREE = "2b67404a4a77d44ea89fee16065b5f62ba90c41f"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -42,6 +44,12 @@ BRAHMA_SUCCESSOR_OWNED = frozenset({
     "tools/verify_phase1_integration.py",
 })
 UNTRACKED_AUTHORITY_OWNED = BRAHMA_SUCCESSOR_OWNED | frozenset({".gitignore"})
+CACHE_FREE_AUTHORITY_OWNED = UNTRACKED_AUTHORITY_OWNED | frozenset({
+    ".github/workflows/device-case-closure-ci.yml",
+    ".github/workflows/phase1-benchmark-closure.yml",
+    ".github/workflows/phase1-closure.yml",
+    "tools/run_phase1_benchmark.py",
+})
 
 
 def git(root: Path, *args: str) -> bytes:
@@ -132,7 +140,7 @@ def audit(root: Path, ref: str) -> dict:
         if changed != set(BRAHMA_SUCCESSOR_OWNED):
             raise ValueError("BRAHMA_CLOSED_SCHEMA_DELTA_MISMATCH:" + ",".join(sorted(changed)))
         successor_owned = BRAHMA_SUCCESSOR_OWNED
-    else:
+    elif ref == PR101:
         if parents != [PR99]:
             raise ValueError("BRAHMA_UNTRACKED_AUTHORITY_MUST_DIRECTLY_PARENT_REJECTED_PR99")
         if git(root, "rev-parse", PR99 + "^{tree}").decode().strip() != PR99_TREE:
@@ -146,6 +154,20 @@ def audit(root: Path, ref: str) -> dict:
         if changed != set(UNTRACKED_AUTHORITY_OWNED):
             raise ValueError("BRAHMA_UNTRACKED_AUTHORITY_DELTA_MISMATCH:" + ",".join(sorted(changed)))
         successor_owned = UNTRACKED_AUTHORITY_OWNED
+    else:
+        if parents != [PR101]:
+            raise ValueError("BRAHMA_CACHE_FREE_AUTHORITY_MUST_DIRECTLY_PARENT_REJECTED_PR101")
+        if git(root, "rev-parse", PR101 + "^{tree}").decode().strip() != PR101_TREE:
+            raise ValueError("PR101_TREE_MISMATCH")
+        pr101 = tree(root, PR101)
+        candidate_for_delta = tree(root, ref)
+        if set(candidate_for_delta) != set(pr101) | {"tools/run_phase1_benchmark.py"}:
+            raise ValueError("BRAHMA_CACHE_FREE_AUTHORITY_PATH_SET_CHANGED")
+        changed = {path for path in set(pr101) | set(candidate_for_delta)
+                   if pr101.get(path) != candidate_for_delta.get(path)}
+        if changed != set(CACHE_FREE_AUTHORITY_OWNED):
+            raise ValueError("BRAHMA_CACHE_FREE_AUTHORITY_DELTA_MISMATCH:" + ",".join(sorted(changed)))
+        successor_owned = CACHE_FREE_AUTHORITY_OWNED
     merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
     if merge_parents != [PR93, PR92]:
         raise ValueError("MERGE_ROOT_EXACT_ORDERED_PARENTS_REQUIRED")
@@ -174,7 +196,7 @@ def audit(root: Path, ref: str) -> dict:
         for p in sorted(CONFLICTS_USE_PR92)
     }
     return {
-        "schema": "om-phase1-cycle170-integration/v1",
+        "schema": "om-phase1-cycle171-integration/v1",
         "status": "PASS_EXACT_TWO_PARENT_INTEGRATION",
         "head": ref,
         "tree": git(root, "rev-parse", ref + "^{tree}").decode().strip(),
@@ -194,6 +216,7 @@ def audit(root: Path, ref: str) -> dict:
         "rejected_pr97": PR97,
         "rejected_pr98": PR98,
         "rejected_pr99": PR99,
+        "rejected_pr101": PR101,
         "carrier_workflow_imported": False,
         "independent_review": False,
         "phase1_complete": False,

@@ -11,6 +11,7 @@ jobs:
     env:
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
       CONTEXT_SOURCE: e02b481f04c6ddd31a0ad192b90166bd0092c1af
+      PYTHONPYCACHEPREFIX: /tmp/project-om-python-cache-benchmark
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           for seed in 17 8675309; do
-            PYTHONHASHSEED="$seed" python -m src.brahma.phase1_benchmark > "$RUNNER_TEMP/phase1-closure/blueprint-${seed}.json"
+            PYTHONHASHSEED="$seed" python -I tools/run_phase1_benchmark.py > "$RUNNER_TEMP/phase1-closure/blueprint-${seed}.json"
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/phase1-closure/water-${seed}.json"
             cmp "$RUNNER_TEMP/phase1-closure/water-${seed}.json" research/cycles/2026-09-10-water-reference-output.json
           done
