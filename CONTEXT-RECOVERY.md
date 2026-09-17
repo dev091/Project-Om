@@ -3,6 +3,43 @@
 Repository: `dev091/Project-Om`.
 This root file is a navigation alias, not a live status record or a new research ledger.
 
+## Capability check — BEFORE a context lookup
+
+Documentation checked on 2026-09-16 (America/New_York): OpenAI's Apps help page
+states that Voice mode does not support apps. Its ChatGPT Voice page separately
+states that Live does not initially support connected apps or plugins and cannot
+currently find or add files from the ChatGPT Library. These are interface
+capability limits, not evidence of a GitHub outage or a damaged repository.
+Actual exposed tools and returned results determine what this session can do.
+Do not assume every voice experience has identical capabilities forever.
+
+Official references:
+- https://help.openai.com/en/articles/11487775-connectors-in-chatgpt
+- https://help.openai.com/en/articles/20001274
+
+1. Check whether the current session exposes the connected GitHub actions. When
+   available, discover and invoke them; do not claim the repository is unavailable
+   from memory or from an unrelated personal-context search failure.
+2. If the required action is absent in the current interface, report
+   `CAPABILITY_UNAVAILABLE`. Do not pretend to execute a lookup, announce an
+   unobserved failure, or repeatedly retry an unavailable action. Continue with
+   already-visible verified context, explicitly labelled with its checkpoint.
+   Use a tool-enabled text conversation for new GitHub reads and writes. Moving
+   to that interface is not a code repair of the Voice runtime.
+3. If a real action returns an authorization/reconnection requirement, stop at
+   that barrier. Do not bypass permissions, request secrets in chat, or change
+   credentials to disguise the error.
+4. If an available file reader returns blank content for a nonempty file,
+   distinguish `BODY_UNAVAILABLE_FROM_READER` from a missing path, an auth error,
+   or an unavailable tool. Follow the validated large-file route below.
+5. Record the actual tool, repository, path/ref, response classification, and
+   successful alternative. Never replace a successful GitHub read with the
+   unsupported blanket statement "lookup failed".
+
+A repository document or Python helper cannot enable an unavailable ChatGPT
+Voice app/plugin capability. Do not claim this navigation change repaired
+OpenAI's internal service or guarantees future uptime.
+
 ## Verified entry points
 
 On `om-research-operations`, read:
@@ -35,6 +72,16 @@ physical fabrication or arbitrary matter creation.
 - Report the actual failed tool/path/ref and error. Do not repeat an unchanged
   failed read indefinitely or replace a successful repository read with a
   generic memory-lookup failure.
+
+## Review handoff is not approval
+
+For a candidate PR, fetch its current exact head, CI conclusion, submitted
+reviews, and requested reviewers separately. A green CI run is not independent
+Safety/Metrology acceptance. An empty review/request list does not establish an
+active reviewer or a self-running approval process. Role definitions are not
+GitHub reviewer identities. Do not invent assignments or complete review tasks
+on behalf of nonexistent independent workers. Keep missing evidence explicit;
+link any real handoff to the exact tested commit and preserve prior rejections.
 
 This entry point does not change connector internals, agent schedules, canonical
 ledgers, scientific acceptance, authority, deployment, or main. Research roles,
