@@ -200,7 +200,7 @@ class ExecutionSourceAuthorityTests(unittest.TestCase):
                                            cwd=self.root, text=True).strip()
             rows.append({"path": relative, "git_blob_sha": blob,
                          "sha256": sha256(content).hexdigest(), "size_bytes": len(content)})
-        manifest = {"schema_version": "3.0", "repository": "dev091/Project-Om",
+        manifest = {"schema_version": "4.0", "repository": "dev091/Project-Om",
                     "execution_files": rows}
         path = self.root / "research/operations/execution-source-authority.json"
         path.parent.mkdir(parents=True, exist_ok=True)
