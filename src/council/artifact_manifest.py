@@ -161,7 +161,11 @@ _DEVICE_CONFUSABLE_TRANSLATION = str.maketrans({
     "\u0555": "O",                    # Armenian Oh
     "\u0420": "P", "\u0422": "T",  # Cyrillic Er / Te
     "\u03a1": "P",                    # Greek Rho
-    "\u13de": "C",                    # Cherokee Tle (C-like glyph)
+    "\u13de": "C",                    # Existing Cherokee Tle policy
+    # Cycle155's seventh recorded fixture is small SE (U+AB9E), not small TLE.
+    # Its uppercase is U+13CE; include it explicitly in this closed project
+    # policy rather than claiming it was covered by the existing TLE entry.
+    "\u13ce": "C",                    # Cherokee Se (Cycle155 explicit alias)
 })
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
@@ -291,10 +295,16 @@ def _preflight_entry_key_boundaries(entries: object, name: str) -> None:
 
 
 def _reserved_device_stem(component: str) -> str:
-    """Return a conservative Windows-device comparison skeleton."""
+    """Return the repository-owned, case-closed device comparison skeleton.
+
+    Apply case closure before the closed confusable table. Otherwise a lowercase
+    character can uppercase into a mapped code point only after translation and
+    escape the reserved-name check. This comparison never rewrites stored paths
+    and is a conservative project policy, not an OS filename equivalence claim.
+    """
 
     stem = component.split(".", 1)[0]
-    return unicodedata.normalize("NFKC", stem).translate(
+    return unicodedata.normalize("NFKC", stem).upper().translate(
         _DEVICE_CONFUSABLE_TRANSLATION
     ).upper()
 
