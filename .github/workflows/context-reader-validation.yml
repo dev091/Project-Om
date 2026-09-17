@@ -4,20 +4,31 @@ on:
     branches: [fix/context-reader-20260915]
     paths:
       - tools/om_context_reader.py
+      - tools/om_context_preflight.py
       - tests/test_om_context_reader.py
+      - tests/test_om_context_preflight.py
       - .github/workflows/context-reader-validation.yml
 permissions:
   contents: read
+  actions: read
+  pull-requests: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Compile isolated reader
-        run: python3 -m py_compile tools/om_context_reader.py tests/test_om_context_reader.py
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify exact code head
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Compile reader and preflight
+        run: python3 -m py_compile tools/om_context_reader.py tools/om_context_preflight.py tests/test_om_context_reader.py tests/test_om_context_preflight.py
       - name: Unit and Git fixture tests
-        run: python3 -m unittest discover -s tests -p 'test_om_context_reader.py' -v
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests -p 'test_om_context*.py' -v 2>&1 | tee "$RUNNER_TEMP/om-preflight-tests.log"
       - name: Resolve operations branch once and pin immutable source
         run: |
           git fetch --no-tags --depth=1 origin refs/heads/om-research-operations
@@ -32,6 +43,21 @@ jobs:
           PY
           printf 'SOURCE_COMMIT=%s\n' "$SOURCE_COMMIT" >> "$GITHUB_ENV"
           printf 'PINNED_OPERATIONS_COMMIT=%s\n' "$SOURCE_COMMIT"
+      - name: Live read-only preflight against current Project OM refs and PR81
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          status=0
+          python3 tools/om_context_preflight.py --pr 81 > "$RUNNER_TEMP/om-preflight-live.json" || status=$?
+          cat "$RUNNER_TEMP/om-preflight-live.json"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          python3 - <<'PY'
+          import json, os, pathlib
+          report = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'om-preflight-live.json').read_text())
+          if report['refs']['om-research-operations'] != os.environ['SOURCE_COMMIT']:
+              raise SystemExit('SOURCE_MOVED_BETWEEN_PIN_AND_PREFLIGHT: rerun required; no current-state certification')
+          PY
       - name: Validate all three complete ledger blobs
         run: python3 tools/om_context_reader.py --repo . --ref "$SOURCE_COMMIT" --output "$RUNNER_TEMP/om-context-audit"
       - name: Bounded, byte-verified real-state query
@@ -41,16 +67,20 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,pathlib,hashlib
-          print('READER_SHA256',hashlib.sha256(pathlib.Path('tools/om_context_reader.py').read_bytes()).hexdigest())
+          for name in ('tools/om_context_reader.py','tools/om_context_preflight.py','tests/test_om_context_preflight.py'):
+              print('CODE_SHA256',name,hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest())
           for p in sorted((pathlib.Path(os.environ['RUNNER_TEMP'])/'om-context-audit').glob('*.json')):
               print('AUDIT_FILE',p.name)
               print(p.read_text())
           PY
-      - name: Preserve exact source bodies and audit outputs
+      - name: Preserve exact source bodies, live preflight and test outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: om-context-audit
-          path: ${{ runner.temp }}/om-context-audit/
+          path: |
+            ${{ runner.temp }}/om-context-audit/
+            ${{ runner.temp }}/om-preflight-live.json
+            ${{ runner.temp }}/om-preflight-tests.log
           retention-days: 7
           if-no-files-found: error
