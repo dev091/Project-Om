@@ -27,26 +27,26 @@ jobs:
           mkdir -p "$RUNNER_TEMP/phase1-closure"
           python -m pip install -r requirements.txt
           python -m pip freeze > "$RUNNER_TEMP/phase1-closure/dependencies.txt"
-      - name: Verify declared successor delta against reviewed PR89
-        run: python tools/verify_phase1_candidate.py --ref "$EXPECTED_HEAD" > "$RUNNER_TEMP/phase1-closure/delta.json"
+      - name: Verify exact integration and byte preservation
+        run: python tools/verify_phase1_integration.py --ref "$EXPECTED_HEAD" > "$RUNNER_TEMP/phase1-closure/delta.json"
       - name: Compile and run closure regression tests twice
         shell: bash
         run: |
           set -euo pipefail
           python -m compileall -q src tests tools
-          for seed in 0 1; do
+          for seed in 17 8675309; do
             PYTHONHASHSEED="$seed" python -m unittest -v tests.test_phase1_benchmark_route tests.test_phase1_candidate tests.test_context_publication 2>&1 | tee "$RUNNER_TEMP/phase1-closure/targeted-${seed}.log"
           done
       - name: Reproduce complete request-to-blueprint and unchanged reference
         shell: bash
         run: |
           set -euo pipefail
-          for seed in 0 1; do
+          for seed in 17 8675309; do
             PYTHONHASHSEED="$seed" python -m src.brahma.phase1_benchmark > "$RUNNER_TEMP/phase1-closure/blueprint-${seed}.json"
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/phase1-closure/water-${seed}.json"
             cmp "$RUNNER_TEMP/phase1-closure/water-${seed}.json" research/cycles/2026-09-10-water-reference-output.json
           done
-          cmp "$RUNNER_TEMP/phase1-closure/blueprint-0.json" "$RUNNER_TEMP/phase1-closure/blueprint-1.json"
+          cmp "$RUNNER_TEMP/phase1-closure/blueprint-17.json" "$RUNNER_TEMP/phase1-closure/blueprint-8675309.json"
       - name: Verify complete coherent context publication bundle
         shell: bash
         run: |
@@ -67,7 +67,7 @@ jobs:
           out=Path(os.environ['RUNNER_TEMP'])/'phase1-closure'
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           assert head==os.environ['EXPECTED_HEAD']
-          raw=(out/'blueprint-0.json').read_bytes()
+          raw=(out/'blueprint-17.json').read_bytes()
           result=json.loads(raw)
           digest=result.pop('run_sha256')
           assert digest==hashlib.sha256(encode(result)).hexdigest()
@@ -81,7 +81,7 @@ jobs:
               'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
               'python':platform.python_version(),'unicode_database':unicodedata.unidata_version,
               'blueprint_bytes':len(raw),'blueprint_sha256':hashlib.sha256(raw).hexdigest(),
-              'same_blueprint_twice':raw==(out/'blueprint-1.json').read_bytes(),
+              'same_blueprint_twice':raw==(out/'blueprint-8675309.json').read_bytes(),
               'unchanged_tracked_checkout':True,'independent_review':False,
               'source_bodies_authenticated':'0/4','phase1_certified':False}
           receipt['artifacts']=[{'path':str(p.relative_to(out)), 'bytes':p.stat().st_size,

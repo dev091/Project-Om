@@ -28,26 +28,40 @@ jobs:
           git cat-file -e '7ed090e40f0c3afd0246f72adfc92556e2c6ba39^{commit}'
           python -m pip install -r requirements.txt
           mkdir -p "$RUNNER_TEMP/closure"
-      - name: Verify reconciled canonical-route delta without rewriting historical checks
-        run: python tools/verify_phase1_candidate.py --ref "$(git rev-parse HEAD)" > "$RUNNER_TEMP/closure/layout.json"
+      - name: Verify exact integration and byte preservation
+        run: python tools/verify_phase1_integration.py --ref "$(git rev-parse HEAD)" > "$RUNNER_TEMP/closure/layout.json"
       - name: Compile and test complete repository twice
         shell: bash
         run: |
           set -euo pipefail
           python -m compileall -q src tests tools
-          for seed in 0 1; do
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -m unittest -v \
+              tests.test_repository_trust \
+              tests.test_source_body_shared_key_mapping \
+              tests.test_source_mapping_integration \
+              tests.test_cycle160_workbench_recovery \
+              tests.test_cycle161_dynamic_import_closure \
+              tests.test_workbench \
+              tests.test_institutional_workbench \
+              tests.test_phase1_benchmark_route \
+              tests.test_brahma_safe_water_contract \
+              tests.test_phase1_parallel_combined \
+              2>&1 | tee "$RUNNER_TEMP/closure/focused-${seed}.log"
+          done
+          for seed in 17 8675309; do
             PYTHONHASHSEED="$seed" python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/closure/full-${seed}.log"
           done
       - name: Preview replay and strict non-acceptance behavior
         shell: bash
         run: |
           set -euo pipefail
-          for seed in 0 1; do
+          for seed in 17 8675309; do
             PYTHONHASHSEED="$seed" python -m src.brahma.phase1 > "$RUNNER_TEMP/closure/preview-${seed}.json"
             PYTHONHASHSEED="$seed" python -m src.simulation.water_reference > "$RUNNER_TEMP/closure/water-${seed}.json"
             cmp research/cycles/2026-09-10-water-reference-output.json "$RUNNER_TEMP/closure/water-${seed}.json"
           done
-          cmp "$RUNNER_TEMP/closure/preview-0.json" "$RUNNER_TEMP/closure/preview-1.json"
+          cmp "$RUNNER_TEMP/closure/preview-17.json" "$RUNNER_TEMP/closure/preview-8675309.json"
           status=0
           python -m src.brahma.phase1 --require-acceptance > "$RUNNER_TEMP/closure/acceptance.json" || status=$?
           test "$status" -eq 3
@@ -72,7 +86,7 @@ jobs:
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           assert head==os.environ['EXPECTED_HEAD']
           runs=[]
-          for seed in (0,1):
+          for seed in (17,8675309):
               raw=(out/f'full-{seed}.log').read_bytes()
               text=raw.decode('utf-8')
               counts=re.findall(r'^Ran (\d+) tests? in .+$',text,re.MULTILINE)
@@ -80,8 +94,8 @@ jobs:
               assert re.search(r'^OK$',text,re.MULTILINE)
               runs.append({'seed':seed,'tests':int(counts[0]),'log_sha256':hashlib.sha256(raw).hexdigest()})
           assert runs[0]['tests']==runs[1]['tests']
-          raw=(out/'preview-0.json').read_bytes()
-          assert raw==(out/'preview-1.json').read_bytes()
+          raw=(out/'preview-17.json').read_bytes()
+          assert raw==(out/'preview-8675309.json').read_bytes()
           preview=json.loads(raw)
           expected=preview.pop('report_sha256')
           canonical=(json.dumps(preview,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False)+'\n').encode()

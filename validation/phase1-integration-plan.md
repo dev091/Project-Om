@@ -1,66 +1,60 @@
-# Phase 1 integration and critical-path work packet
+# Phase 1 Cycle 165 isolated integration packet
 
-## Pinned reviewed inputs
+## Frozen inputs and ancestry
 
-- Unchanged main: `9a6265a503dcaf2e56298927355859e9e8aa6b9c`.
-- Existing integration branch: `integration/phase1-pr1-pr2-20260911`.
-- Previous integration head: `4331fba306b141de4b4ab7ae052e821e52a3dff8`.
-- Reviewed PR #1 head: `934fc0194b014b65588191f61ec698ffe1d864d0`.
-- Reviewed PR #2 head: `5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d`.
-- PR #1 independent review evidence remains on the operations branch at Cycle 46
-  commit `db730a26755199f101a7cbab1a0254cf516d37d3`.
-- PR #2 independent Metrology evidence is pinned on the operations branch at
-  commit `f5f6dcab65370aa655fc77a453642d540d52eb37`.
+- Main remains untouched at `9a6265a503dcaf2e56298927355859e9e8aa6b9c`.
+- Reviewed source-mapping/Brahma lineage: PR #93 `ff7790c7e4656c5f8422f35b1f8dce7d1b32d356`.
+  It is four commits ahead of and zero behind reviewed PR #89
+  `b260c839bbe0c62ef8848c330a44b57a6d221557`.
+- Independently reviewed workbench recovery bytes: PR #92
+  `488e45c475792d1dbd12133b93b11b7a2b2be961`.
+- PR #94 `3af1c606e474a772e69b024bde387566e977f9df` is CI/review
+  evidence only. Its carrier workflow blob `57b7d22a...` is forbidden here.
 
-The integration commit containing this packet must retain the previous PR #3
-head as first parent and the exact PR #1 and PR #2 heads as additional parents.
-The current PR #1 and PR #2 deltas from main have no overlapping paths. Existing
-PR #3-only parallel-executor documentation and tests are retained. The obsolete
-PR #1 v1 trust manifest is not retained; the exact reviewed v2 manifest and
-loader from PR #1 are used.
+The integration commit must have the exact ordered parents PR #93 then PR #92.
+This preserves both histories without rewriting either source branch.
 
-## Combined software scope
+## Three-way resolution
 
-The candidate includes the complete current PR #1 PNA, source/run trust,
-evidence, operations and water-reference changes, plus the complete current PR
-#2 repository authority, self-improvement, workbench, evaluation-evidence and
-learning-ledger changes. No caller-supplied authentication flag or unverified
-source body can establish provenance. Missing source-body evidence stays
-explicitly unavailable. Workbench evidence publication remains atomic and
-requires the declared evaluation and exact ledger row/head.
+The recursive, non-truncated source trees contain 552 PR #93 blobs and 170 PR
+#92 blobs. Relative to main, PR #93 changes 501 paths and PR #92 changes 105.
+Eighty-three PR #92 changes are non-conflicting additions. Four paths differ on
+both sides and deliberately take the independently reviewed PR #92 version:
 
-The retained PR #3-only parallel executor is a bounded software component. Its
-threads, adapters, command processes and CI runners are not independent research
-agents and do not establish model execution, scientific correctness, production
-readiness or institutional capability.
+- `research/operations/evaluation-authority.json`
+- `skills/workbench/SKILL.md`
+- `src/council/repository_trust.py`
+- `src/council/self_improvement.py`
 
-## Required acceptance evidence
+These four files bind the recovered callable/import/ledger controls. All other
+paths follow deterministic main-based three-way resolution. Integration-owned
+edits are limited to this plan, the combined source-identity test, the two
+existing exact-head workflows and the read-only integration verifier.
 
-1. Authenticate the exact main, PR #1, PR #2 and prior PR #3 heads, trees, open
-   draft PR states, review records and operations evidence revisions.
-2. Verify every PR #1 and PR #2 changed-path blob against its reviewed source
-   head, with no conflicting changed paths and no omitted source or test.
-3. Run focused PNA/source-trust/evidence/operations/water tests and reproduce the
-   checked water golden byte-for-byte.
-4. Run focused repository-authority/self-improvement/workbench/ledger tests,
-   including evidence-package semantic contradictions and failure preservation.
-5. Run retained PR #3 integration and parallel-executor tests, startup checks,
-   source compilation and the full combined test suite.
-6. Inspect the exact published PR #3 head's CI run, job, checkout revision and
-   logs. A queued workflow or local-only pass is insufficient.
+The original PR #92 workflow blob `85eb4fc0...` is preserved byte-for-byte.
+The PR #94 carrier workflow is not imported.
 
-Any conflict, missing artifact, false acceptance, false rejection, failed test
-or non-reproducible output rejects this candidate and must remain recorded.
-Historical failed runs and missing bytes are not reconstructed or relabelled.
+## Required exact-head evidence
 
-## Closed gates and boundaries
+1. Verify exact ordered parents and complete recursive three-way blob resolution.
+2. Compile `src`, `tests` and `tools`.
+3. Run focused repository trust, source mapping, Cycle 160/161 workbench,
+   institutional ledger, Brahma route and safe-water suites under hash seeds 17
+   and 8675309.
+4. Run full unittest discovery twice under those same seeds.
+5. Reproduce the checked 7,424-byte safe-water golden byte-for-byte.
+6. Inspect the exact pull-request head/tree and decoded GitHub Actions logs.
+7. Obtain fresh independent Safety and Metrology integration reviews before any
+   merge or acceptance.
 
-This deliverable is bounded software integration only. Phase 1 remains
-`IN_PROGRESS`; Vishnu/contract freeze remains `REJECTED`; Mahesh remains
-`DIGITAL_ONLY`. Green tests cannot certify scientific, institutional,
-production or physical capability, cannot demonstrate arbitrary matter
-creation, and cannot resolve isotope, energy, solver or source-body unknowns.
+Any head movement, undeclared conflict, blob mismatch, missing historical object,
+failed/omitted test or water mismatch rejects this candidate.
 
-No merge to main, source-branch rewrite, forced ref update, deployment, paid
-model/API call, credential or permission change, external message or physical
-action is authorized by this packet.
+## Boundaries
+
+This is bounded analytical software integration. Source bodies remain
+authenticated `0/4`; Phase 1 remains `IN_PROGRESS`; Vishnu scientific
+acceptance and Mahesh physical execution are not granted. Green tests do not
+certify scientific, institutional, production or physical capability. No main
+merge, deployment, permission/credential/billing change, paid API call, model
+weight update, external message or physical action is authorized.
