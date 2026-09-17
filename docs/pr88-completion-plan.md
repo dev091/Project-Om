@@ -54,7 +54,8 @@ The helper writes reports only outside the checkout. It fetches nothing,
 imports no research outputs, and grants no scientific/physical/release authority.
 Operational execution uses the existing inspected source-mapping validator and
 analytical water CLI, after verifying the exact integrated file identities.
-Only these four new audit/plan files are permitted beyond the selected set.
+Only the eight explicitly listed PR87/PR88 audit/support files are permitted
+beyond the selected set. Generic extra-path rejection remains active.
 
 ## Context and status discipline
 
@@ -67,3 +68,18 @@ review handoff without modifying canonical ledgers or claiming unstarted tasks.
 
 No schedules, credentials, payments, hardware, external messages, main merge,
 review acceptance or phase completion are authorized by these audit files.
+
+## Parallel-candidate reconciliation
+
+PR87 at `294235acce6b89907b4dbf605a4e5ea5b94d7a9f` and the initial PR88
+at `0fbfba19afc6652f6fc490281a5edf183c1d0c88` contain identical bytes for
+all 525 common tracked paths (417 base + 108 selected). Their only differences
+are four audit/support files on each branch. The combined candidate keeps both
+histories and all eight support files, with symmetric explicit support lists in
+the two layout auditors. No source-mapping, Unicode, context, water, scientific
+fixture, or golden-output file changes. Fresh combined-head CI and reviews are
+required. This is candidate assembly, not a merge of either PR into main.
+
+Use PR88's final frozen SHA as the proposed combined review target. The prior
+532-test PR87 and 543-test PR88 receipts stay historical, not relabelled as the
+new suite. Never count the shared 108 files twice or repeat their assembly.
