@@ -88,14 +88,19 @@ def trusted_checkout_revision() -> str:
             text=True, timeout=10).strip()
         if re.fullmatch(r'[0-9a-f]{40}', revision) is None:
             raise Phase1InputError('TRUSTED_CHECKOUT_REVISION_UNAVAILABLE')
-        for command in (['diff', '--exit-code', 'HEAD'],
-                        ['diff', '--cached', '--exit-code']):
-            subprocess.run(['git', '-C', str(ROOT), *command], check=True,
-                           capture_output=True, timeout=10)
+        # Porcelain v1 is the complete checkout-authority boundary: tracked
+        # staged/unstaged changes and every non-ignored untracked path reject.
+        # Git-ignored generated files remain outside this boundary by Git's
+        # own ignore policy and cannot mint executable authority.
+        status = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'status', '--porcelain=v1',
+             '--untracked-files=all'], timeout=10)
+        if status:
+            raise Phase1InputError('TRUSTED_CHECKOUT_DIRTY')
         tracked = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show',
              revision + ':src/brahma/phase1_benchmark.py'], timeout=10)
-        if tracked != Path(__file__).read_bytes():
+        if tracked != (ROOT / 'src/brahma/phase1_benchmark.py').read_bytes():
             raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH')
         return revision
     except Phase1InputError:
