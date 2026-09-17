@@ -12,9 +12,11 @@ from decimal import Decimal
 from enum import Enum
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from collections.abc import Mapping
 
 from src.council.source_mapping import strict_json
@@ -31,10 +33,60 @@ ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / 'benchmarks/water_reference.json'
 REFERENCE_SHA256 = 'a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e'
 REQUEST = ROOT / 'benchmarks/phase1_safe_water_request.json'
+AUTHORITY_LAUNCHER = ROOT / 'tools/run_phase1_benchmark.py'
 
 
 class Phase1InputError(ValueError):
     pass
+
+
+def repository_bytecode_paths(root: Path = ROOT) -> tuple[str, ...]:
+    """Return repository-worktree bytecode/cache paths without following links."""
+    root = root.resolve()
+    found: set[str] = set()
+    for directory, names, files in os.walk(root, followlinks=False):
+        here = Path(directory)
+        if here == root:
+            names[:] = [name for name in names if name != '.git']
+        for name in tuple(names):
+            if name == '__pycache__':
+                found.add((here / name).relative_to(root).as_posix() + '/')
+                names.remove(name)
+        for name in files:
+            if Path(name).suffix.lower() in {'.pyc', '.pyo'}:
+                found.add((here / name).relative_to(root).as_posix())
+    return tuple(sorted(found))
+
+
+_CACHE_PREFIX_AT_IMPORT = sys.pycache_prefix
+
+
+def _require_external_cache_prefix() -> None:
+    """Require Python cache lookup/write to be outside the repository tree."""
+    if _CACHE_PREFIX_AT_IMPORT is None or sys.pycache_prefix != _CACHE_PREFIX_AT_IMPORT:
+        raise Phase1InputError('EXTERNAL_PYTHON_CACHE_PREFIX_REQUIRED')
+    root = ROOT.resolve()
+    prefix = Path(sys.pycache_prefix).resolve()
+    try:
+        prefix.relative_to(root)
+    except ValueError:
+        return
+    raise Phase1InputError('PYTHON_CACHE_PREFIX_INSIDE_REPOSITORY')
+
+
+def _only_untracked_bytecode_status(status: bytes) -> bool:
+    """Allow test-created caches only when this process cannot read them."""
+    rows = status.decode('utf-8', errors='strict').splitlines()
+    if not rows:
+        return False
+    for row in rows:
+        if not row.startswith('?? '):
+            return False
+        path = row[3:].replace('\\', '/')
+        parts = path.rstrip('/').split('/')
+        if '__pycache__' not in parts and Path(path).suffix.lower() not in {'.pyc', '.pyo'}:
+            return False
+    return True
 
 
 _LEVELS = (
@@ -78,6 +130,16 @@ def trusted_checkout_revision() -> str:
     bytes to the returned commit.
     """
     try:
+        _require_external_cache_prefix()
+        # The supported launcher uses an isolated child and rejects these paths
+        # before import.  Repeat that scan in isolated mode as defense in depth.
+        # Non-isolated library tests still require a cache prefix established at
+        # interpreter startup, so repository bytecode cannot be a lookup input.
+        if sys.flags.isolated:
+            caches = repository_bytecode_paths(ROOT)
+            if caches:
+                raise Phase1InputError(
+                    'REPOSITORY_BYTECODE_PRESENT:' + ','.join(caches))
         top = Path(subprocess.check_output(
             ['git', '-C', str(ROOT), 'rev-parse', '--show-toplevel'],
             text=True, timeout=10).strip()).resolve()
@@ -95,13 +157,15 @@ def trusted_checkout_revision() -> str:
         status = subprocess.check_output(
             ['git', '-C', str(ROOT), 'status', '--porcelain=v1',
              '--untracked-files=all'], timeout=10)
-        if status:
+        if status and (sys.flags.isolated or not _only_untracked_bytecode_status(status)):
             raise Phase1InputError('TRUSTED_CHECKOUT_DIRTY')
-        tracked = subprocess.check_output(
-            ['git', '-C', str(ROOT), 'show',
-             revision + ':src/brahma/phase1_benchmark.py'], timeout=10)
-        if tracked != (ROOT / 'src/brahma/phase1_benchmark.py').read_bytes():
-            raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH')
+        for path in (Path('src/brahma/phase1_benchmark.py'),
+                     Path('tools/run_phase1_benchmark.py')):
+            tracked = subprocess.check_output(
+                ['git', '-C', str(ROOT), 'show', revision + ':' + path.as_posix()],
+                timeout=10)
+            if tracked != (ROOT / path).read_bytes():
+                raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH:' + path.as_posix())
         return revision
     except Phase1InputError:
         raise

@@ -10,6 +10,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONPYCACHEPREFIX: /tmp/project-om-python-cache-closure
     steps:
       - uses: actions/checkout@v4
         with:
