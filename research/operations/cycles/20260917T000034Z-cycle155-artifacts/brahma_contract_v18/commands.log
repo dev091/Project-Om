@@ -1,0 +1,19 @@
+2026-09-17T00:00:34Z preflight: ops head 031f4ab96a1d74df065f75dafe9f4a204f47ced0; PR79 head 8e7383c3c2165bb95c2a6875733a00041e2bcc7c; no contract-v18 branch/PR; exit 0
+materialize exact PR79 tree 096670ab9a5345d1a3a6371eb109a59f800facd6: 402/402 blobs, missing 0, mismatch 0; exit 0
+pre-fix matrices initial invocation: ModuleNotFoundError src because exact checkout was absent from PYTHONPATH; exit 1; diagnosed once
+pre-fix Safety fresh60 runs a/b against exact PR79: 5 unsafe accepts, 5 callback cases, 31 callbacks each; exits 0/0
+pre-fix Metrology fresh38 runs a/b against exact PR79: 2 unsafe accepts, 2 callback cases each; exits 1/1 as designed
+post-fix Safety fresh60 runs a/b: 60 cases, 0 unsafe accepts/callbacks/untyped errors/false rejects; exits 0/0
+post-fix Metrology fresh38 runs a/b: 38 cases, 0 unsafe accepts/callbacks/untyped errors/control drift; exits 0/0
+retained fresh115 runs a/b: 115 cases, zero failure counters; exits 0/0
+retained fresh20 runs a/b: 20 cases, zero failure counters; exits 0/0
+affected initial runs a/b: exact bytes but missing historical Git objects, 89 executed tests plus 3 setup errors each; exits 1/1; retained
+full initial runs a/b: exact bytes but missing historical Git objects/HEAD, 273 executed tests plus 8 errors each; exits 1/1; retained
+diagnosis: hydrate inspected prior Git history without changing source bytes; exact historical commit 7ed090e40f057a0bd6ce850748a52d1144743f84 became checkout-reachable
+python -m unittest -v <14 affected modules> runs a/b: 115/115 each; exits 0/0
+python -m unittest discover -s tests -p test_*.py -v runs a/b: 299/299 each; exits 0/0
+python -m unittest -v tests.test_council_startup runs a/b: 3/3 each; exits 0/0
+python -m compileall -q src tests runs a/b: exits 0/0
+python -m src.simulation.water_reference runs a/b: exits 0/0; 7424 bytes each; byte-identical; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+2026-09-17T00:18:44Z publish draft PR80: head 69a5de2428ba87c999f55435b8ff8f6d9e5a7636; tree a0445b2d9e7f4bc00d216308bbbafd32ac468be1; parent 8e7383c3c2165bb95c2a6875733a00041e2bcc7c; exit 0
+2026-09-17T00:19:48Z PR/commit/tree/blob readback: open draft, unmerged, 404 blobs, exact source/test/doc blobs; exit 0
