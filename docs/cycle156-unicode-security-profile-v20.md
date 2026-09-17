@@ -13,6 +13,8 @@ bytes with SHA-256
 The applicable Unicode License v3 was retrieved from
 `https://www.unicode.org/license.txt`: 1,995 bytes, SHA-256
 `e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96`.
+Its exact copyright and permission notice is retained in associated
+documentation at `docs/unicode-license-v3.txt`.
 
 The committed profile contains all 2,269 single-code-point rows whose target
 sequence is entirely ASCII. Its repository bytes have an independent pinned

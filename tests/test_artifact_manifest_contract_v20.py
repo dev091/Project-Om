@@ -82,6 +82,12 @@ class ContractV20UnicodeProfileTests(unittest.TestCase):
         self.assertEqual(am._ASCII_CONFUSABLE_PROFILE[0x039D], "N")
         with self.assertRaises(TypeError):
             am._ASCII_CONFUSABLE_PROFILE[0x039D] = "X"
+        license_bytes = Path("docs/unicode-license-v3.txt").read_bytes()
+        self.assertEqual(len(license_bytes), 1995)
+        self.assertEqual(
+            sha256(license_bytes).hexdigest(),
+            "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+        )
 
     def test_candidate_and_reference_use_the_same_transformation(self) -> None:
         for candidate, reference in (
