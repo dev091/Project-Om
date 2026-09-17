@@ -68,8 +68,14 @@ class BrahmaContractV9Tests(unittest.TestCase):
             subprocess.run(("/usr/bin/git", "clone", "-q", "--no-hardlinks",
                             str(self.target), str(sibling)), check=True)
             tree = self.git(sibling, "rev-parse", TARGET + "^{tree}")
-            commit = self.git(sibling, "commit-tree", tree, "-p", PARENT,
-                              input_text="unpublished same-tree sibling\n")
+            # The temporary fixture must not depend on a developer's global
+            # Git identity. These settings apply to this one command only.
+            commit = self.git(
+                sibling, "-c", "user.name=Project OM Test Fixture",
+                "-c", "user.email=fixture@project-om.invalid",
+                "commit-tree", tree, "-p", PARENT,
+                input_text="unpublished same-tree sibling\n",
+            )
             self.git(sibling, "update-ref", "HEAD", commit)
             with self.assertRaises(ValueError):
                 self.load(target=sibling)

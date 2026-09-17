@@ -89,6 +89,14 @@ class BrahmaContractV10Tests(unittest.TestCase):
                 target, authority = self._pair(root)
                 repository = target if which == "target" else authority
                 objects = repository / ".git/objects"
+                # A packed clone need not contain a loose-object fanout. Create
+                # an inert blob in this disposable fixture, not in source/main.
+                fixture_blob = subprocess.run(
+                    ("/usr/bin/git", "-C", str(repository), "hash-object", "-w", "--stdin"),
+                    input=b"Project OM loose-object fanout test fixture\n",
+                    stdout=subprocess.PIPE, check=True,
+                ).stdout.decode("ascii").strip()
+                self.assertTrue((objects / fixture_blob[:2] / fixture_blob[2:]).is_file())
                 fanouts = sorted(path for path in objects.iterdir()
                                   if path.is_dir() and len(path.name) == 2)
                 self.assertTrue(fanouts)
