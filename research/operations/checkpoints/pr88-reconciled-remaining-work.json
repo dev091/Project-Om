@@ -1,0 +1,90 @@
+{
+  "schema": "project-om.remaining-work-handoff/v1",
+  "repository": "dev091/Project-Om",
+  "execution_scope": "LEAD_ASSISTANT_CODE_AND_AUTOMATED_VALIDATION_NOT_INDEPENDENT_REVIEW",
+  "candidate_pr": 88,
+  "candidate_branch": "integration/pr86-source-mapping-cycle158",
+  "candidate_head": "46223a92b0984fdf8b2ba47d9d7454b3eb1fd76d",
+  "candidate_tree": "62d81bff59dcfbeebd06b9a3b03d69671183d378",
+  "candidate_parents": [
+    "0fbfba19afc6652f6fc490281a5edf183c1d0c88",
+    "294235acce6b89907b4dbf605a4e5ea5b94d7a9f"
+  ],
+  "base_pr86": "35475a9b28bc927ce6eaac77b399498294b2215e",
+  "main_at_preflight": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "completed": {
+    "parallel_pr87_pr88_candidate_reconciliation": true,
+    "shared_file_identities_preserved": 525,
+    "pr86_files_preserved": 417,
+    "selected_files_verified": 108,
+    "selected_bytes_verified": 521919,
+    "support_files": 8,
+    "final_tracked_files": 533,
+    "full_tests_per_run": 556,
+    "full_runs": 2,
+    "full_failures": 0,
+    "full_errors": 0,
+    "full_skips": 0,
+    "local_auditor_tests": 35,
+    "mapping_ids_validated": "4/4",
+    "water_golden_match_twice": true,
+    "water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "independent_review_or_phase_completion": false
+  },
+  "evidence": {
+    "full_ci_run": 35177578977,
+    "full_ci_job": 105062559018,
+    "full_ci_artifact": 10479026954,
+    "full_ci_archive_sha256": "91288fae7ebe82cce6cc2707cecb3da2772d688ccd53df14517c1b837cfca2cb",
+    "closure_ci_run": 35177578954,
+    "closure_ci_job": 105062558873,
+    "closure_artifact": 10479252556,
+    "closure_archive_sha256": "29cbc022f696f9fcde3dd6291109f653297ece4eef97fdf58f7b3b4647da851f",
+    "full_logs": [
+      "e275459bbf22706594fa0ac431d09dea3190f4d9f8768cb242131f4e3b83b247",
+      "9110353643fa43f86910c0f417dab067dfa2f9c4128359bb266133d882d3d64c"
+    ],
+    "downloaded_archives_rehashed": true,
+    "downloaded_tree_reconstructed": true
+  },
+  "remaining": [
+    {
+      "id": "REVIEW-INTEGRATION",
+      "status": "NOT_EXECUTED_IN_THIS_PASS",
+      "acceptance": "Real independent Safety and Metrology receipts on the exact candidate SHA/tree; no transfer of PR86 approval. Both audit helpers are diagnostics for an inspected checkout, not untrusted-code sandboxes.",
+      "depends_on": []
+    },
+    {
+      "id": "SOURCE-RIGHTS-001-003",
+      "status": "REQUIRES_DOCUMENTED_RIGHTS_BASIS",
+      "acceptance": "Applicable documented permission/license or separately reviewed lawful alternative for full SRD69 body retention; preserve historical metadata fixtures.",
+      "depends_on": []
+    },
+    {
+      "id": "SOURCE-AUTH-004",
+      "status": "NOT_AUTHENTICATED",
+      "acceptance": "Publisher-authenticated Rossini/NBS source receipt and independently acquired corroboration with exact body-ID/source-ID binding; citations and required notice retained.",
+      "depends_on": []
+    },
+    {
+      "id": "SOURCE-EVIDENCE-SUCCESSOR",
+      "status": "NOT_IMPLEMENTED",
+      "acceptance": "Introduce new versioned evidence without rewriting historical zero-count mapping fixtures; validate source-specific provenance and rights.",
+      "depends_on": ["SOURCE-RIGHTS-001-003", "SOURCE-AUTH-004"]
+    },
+    {
+      "id": "PHASE1-ACCEPTANCE",
+      "status": "IN_PROGRESS",
+      "acceptance": "Reconcile source, scientific benchmark, fresh review and maintainer integration gates; do not infer phase completion from CI.",
+      "depends_on": ["REVIEW-INTEGRATION", "SOURCE-EVIDENCE-SUCCESSOR"]
+    }
+  ],
+  "review_runtime_started_by_this_pass": false,
+  "source_bodies_authenticated": "0/4",
+  "main_merged": false,
+  "canonical_ledgers_changed": false,
+  "schedules_changed": false,
+  "physical_execution": false,
+  "paid_infrastructure_created": false,
+  "next_action": "Review the reconciled PR88 exact head and close source rights/authentication work in parallel; do not repeat the 108-file assembly."
+}
