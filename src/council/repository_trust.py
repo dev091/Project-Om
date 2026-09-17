@@ -58,8 +58,33 @@ class _CandidateProof:
     """Opaque process-local proof bound to one complete candidate identity."""
 
     identity: tuple[Any, ...]
+    callable_state_sha256: str
     token: object
     authority: Any
+
+
+def _callable_state(value: Callable[..., float]) -> str:
+    """Hash the execution-relevant state of a supported callable.
+
+    Repository authentication binds code bytes, but ``functools.partial`` keeps
+    mutable ``keywords``.  Recompute this digest immediately before evaluation so
+    a caller cannot change execution while retaining an old proof.
+    """
+    target = value.func if isinstance(value, partial) else inspect.unwrap(value)
+    state = {
+        "module": getattr(target, "__module__", None),
+        "qualname": getattr(target, "__qualname__", None),
+        "partial_args": list(value.args) if isinstance(value, partial) else [],
+        "partial_keywords": dict(value.keywords or {}) if isinstance(value, partial) else {},
+        "defaults": list(getattr(target, "__defaults__", None) or ()),
+        "kwdefaults": dict(getattr(target, "__kwdefaults__", None) or {}),
+        "closure": [cell.cell_contents for cell in (getattr(target, "__closure__", None) or ())],
+        "function_attributes": dict(getattr(target, "__dict__", {})),
+    }
+    try:
+        return _digest(state)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("candidate callable state is not canonically bindable") from exc
 
 
 @dataclass(frozen=True)
@@ -85,13 +110,18 @@ class RepositoryAuthority:
         proof = getattr(candidate, "_repository_proof", None)
         if not self.verified or not isinstance(proof, _CandidateProof) or proof.token is not _VERIFIED_AUTHORITY_TOKEN:
             return False
+        try:
+            callable_state_sha256 = _callable_state(candidate.predict)
+        except (TypeError, ValueError):
+            return False
         expected = (
             self.authority_id, self.source_revision, candidate.identity_sha256,
             candidate.source_path, candidate.callable_qualname, candidate.config_sha256,
             candidate.dependencies_sha256, candidate.source_sha256, candidate.version,
             candidate.predict,
         )
-        return proof.identity == expected
+        return (proof.identity == expected
+                and proof.callable_state_sha256 == callable_state_sha256)
 
     @property
     def verified(self) -> bool:
@@ -137,12 +167,13 @@ class RepositoryAuthority:
             "version": spec["version"],
         }
         identity_sha = _digest(identity)
+        callable_state_sha256 = _callable_state(predict)
         proof = _CandidateProof((
             self.authority_id, self.source_revision, identity_sha, relative,
             spec["callable_qualname"], config_sha, dependency_sha,
             self.files[relative].sha256, spec["version"],
             predict,
-        ), _VERIFIED_AUTHORITY_TOKEN, self)
+        ), callable_state_sha256, _VERIFIED_AUTHORITY_TOKEN, self)
         return candidate_type(
             spec["version"], self.files[relative].sha256, predict,
             authority_id=self.authority_id,

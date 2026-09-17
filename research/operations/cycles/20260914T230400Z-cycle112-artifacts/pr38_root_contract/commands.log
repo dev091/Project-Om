@@ -1,0 +1,12 @@
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# Initial run: 0 tests; setUpClass FileNotFound because the exact code-candidate checkout predates PR #38 evidence publication. Added the byte-exact published manifest copy; no target or algorithm change.
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# Second run: 6 tests, 1 failed; the independently guessed preimage byte-count expectation was wrong (1166 vs actual 1277). Root digest itself matched. Corrected the expectation from the emitted canonical preimage; no algorithm or root change.
+python -m compileall -q research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract
+python research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/recompute_payload_root.py research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/cycle110-implementer-artifact-manifest.json --expect bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+python -m unittest discover -s tests
+git hash-object research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/cycle110-implementer-artifact-manifest.json
+sha256sum research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/cycle110-implementer-artifact-manifest.json
+wc -c research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/cycle110-implementer-artifact-manifest.json

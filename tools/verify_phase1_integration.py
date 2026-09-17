@@ -1,0 +1,116 @@
+"""Verify Cycle 165's exact two-parent integration without changing source authority."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+
+MAIN = "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+PR93 = "ff7790c7e4656c5f8422f35b1f8dce7d1b32d356"
+PR92 = "488e45c475792d1dbd12133b93b11b7a2b2be961"
+PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
+PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
+CONFLICTS_USE_PR92 = frozenset({
+    "research/operations/evaluation-authority.json",
+    "skills/workbench/SKILL.md",
+    "src/council/repository_trust.py",
+    "src/council/self_improvement.py",
+})
+INTEGRATION_OWNED = frozenset({
+    ".github/workflows/phase1-benchmark-closure.yml",
+    ".github/workflows/phase1-closure.yml",
+    "tests/test_phase1_parallel_combined.py",
+    "tools/verify_phase1_integration.py",
+    "validation/phase1-integration-plan.md",
+})
+
+
+def git(root: Path, *args: str) -> bytes:
+    return subprocess.check_output(["git", "-C", str(root), *args], timeout=60)
+
+
+def tree(root: Path, ref: str) -> dict[str, tuple[str, str, str]]:
+    result = {}
+    for row in git(root, "ls-tree", "-rz", "--full-tree", "-r", ref).split(b"\0"):
+        if row:
+            metadata, path = row.split(b"\t", 1)
+            result[path.decode("utf-8")] = tuple(metadata.decode("ascii").split())
+    return result
+
+
+def expected_entry(path, main, pr93, pr92):
+    base, left, right = main.get(path), pr93.get(path), pr92.get(path)
+    if right == base:
+        return left
+    if left == base:
+        return right
+    if left == right:
+        return left
+    if path not in CONFLICTS_USE_PR92:
+        raise ValueError("UNDECLARED_THREE_WAY_CONFLICT:" + path)
+    return right
+
+
+def audit(root: Path, ref: str) -> dict:
+    if not isinstance(ref, str) or re.fullmatch(r"[0-9a-f]{40}", ref) is None:
+        raise ValueError("EXACT_HEAD_REQUIRED")
+    if git(root, "rev-parse", "HEAD").decode().strip() != ref:
+        raise ValueError("CHECKOUT_HEAD_MISMATCH")
+    parents = git(root, "show", "-s", "--format=%P", ref).decode().strip().split()
+    if parents != [PR93, PR92]:
+        raise ValueError("EXACT_ORDERED_PARENTS_REQUIRED")
+    main, pr93, pr92, candidate = (tree(root, x) for x in (MAIN, PR93, PR92, ref))
+    paths = set(main) | set(pr93) | set(pr92) | set(candidate)
+    mismatches = []
+    for path in sorted(paths - INTEGRATION_OWNED):
+        expected = expected_entry(path, main, pr93, pr92)
+        if candidate.get(path) != expected:
+            mismatches.append(path)
+    if mismatches:
+        raise ValueError("MERGE_BYTE_MISMATCH:" + ",".join(mismatches))
+    for path in INTEGRATION_OWNED:
+        entry = candidate.get(path)
+        if entry is None or entry[0] != "100644" or entry[1] != "blob":
+            raise ValueError("INTEGRATION_REGULAR_BLOB_REQUIRED:" + path)
+    if candidate[".github/workflows/pr2-workbench-recovery-ci.yml"][2] != PR92_WORKFLOW:
+        raise ValueError("PR92_WORKFLOW_NOT_PRESERVED")
+    if PR94_CARRIER_WORKFLOW in {entry[2] for entry in candidate.values()}:
+        raise ValueError("PR94_CARRIER_WORKFLOW_IMPORTED")
+    exact_pr93 = sum(candidate.get(p) == v for p, v in pr93.items())
+    exact_pr92 = sum(candidate.get(p) == v for p, v in pr92.items())
+    conflicts = {
+        p: {"pr93": pr93[p][2], "chosen_pr92": pr92[p][2]}
+        for p in sorted(CONFLICTS_USE_PR92)
+    }
+    return {
+        "schema": "om-phase1-cycle165-integration/v1",
+        "status": "PASS_EXACT_TWO_PARENT_INTEGRATION",
+        "head": ref,
+        "tree": git(root, "rev-parse", ref + "^{tree}").decode().strip(),
+        "parents": parents,
+        "main": MAIN,
+        "input_blob_counts": {"pr93": len(pr93), "pr92": len(pr92)},
+        "candidate_blob_count": len(candidate),
+        "exact_pr93_entries": exact_pr93,
+        "exact_pr92_entries": exact_pr92,
+        "conflicts": conflicts,
+        "integration_owned": sorted(INTEGRATION_OWNED),
+        "carrier_workflow_imported": False,
+        "independent_review": False,
+        "phase1_complete": False,
+        "source_bodies_authenticated": "0/4",
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path("."))
+    parser.add_argument("--ref", required=True)
+    args = parser.parse_args()
+    try:
+        result = audit(args.repo, args.ref)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}))
+        raise SystemExit(2)
+    print(json.dumps(result, sort_keys=True, indent=2))
