@@ -4,7 +4,6 @@ Uses exact rational arithmetic as a second implementation of the existing
 reference ledger. This is an algorithmic cross-check, not independent research.
 """
 from __future__ import annotations
-from decimal import Decimal, localcontext
 from fractions import Fraction
 from typing import Any
 
@@ -12,6 +11,8 @@ from typing import Any
 def verify_reference(manifest: dict, observed: dict) -> dict[str, Any]:
     checks: dict[str, bool] = {}
     try:
+        if type(manifest) is not dict or type(observed) is not dict:
+            raise TypeError("REFERENCE_OBJECTS_REQUIRED")
         source = {s["source_id"]: s for s in manifest["sources"]}
         inputs = manifest["inputs"]
         h, o, w = (Fraction(inputs[k]) for k in
@@ -31,6 +32,8 @@ def verify_reference(manifest: dict, observed: dict) -> dict[str, Any]:
             "heat_into_surroundings_kJ": -dh,
         }
         outputs = observed["outputs"]
+        if type(outputs) is not dict:
+            raise TypeError("OUTPUT_OBJECT_REQUIRED")
         checks["closed_output_fields"] = set(outputs) == set(expected) | {
             "minimum_electricity_kJ", "upstream_energy_kJ"}
         for key, value in expected.items():

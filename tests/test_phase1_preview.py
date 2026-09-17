@@ -88,3 +88,11 @@ class PreviewTests(unittest.TestCase):
         from src.brahma.core import BrahmaEngine
         from src.brahma.schemas import BrahmaResearchRequest
         self.assertEqual(BrahmaEngine().plan(BrahmaResearchRequest("Research", "water")).pathways, [])
+    def test_nonobject_output_rejects_without_crashing(self):
+        for outputs in ([], ["water_mol"], "water_mol", 1, True):
+            broken=copy.deepcopy(self.report["reference_result"]); broken["outputs"]=outputs
+            self.assertEqual(verify_reference(json.loads(self.raw[1]),broken)["result"],"REJECT")
+    def test_nonobject_inputs_reject_without_crashing(self):
+        for value in ([], "reference", 1, True, None):
+            self.assertEqual(verify_reference(value,self.report["reference_result"])["result"],"REJECT")
+            self.assertEqual(verify_reference(json.loads(self.raw[1]),value)["result"],"REJECT")
