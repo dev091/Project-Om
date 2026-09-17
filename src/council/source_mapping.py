@@ -243,43 +243,72 @@ def _verify_identity(identity: dict[str, Any], raw: bytes, expected: dict[str, A
         raise MappingAuthorityError("AUTHORITY_GIT_BLOB_MISMATCH", identity["record_id"])
 
 
-EXPECTED_IDENTITIES = {
-    "REPO-WATER-REFERENCE": {
-        "record_id": "REPO-WATER-REFERENCE",
-        "commit": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
-        "path": "benchmarks/water_reference.json",
-        "mode": "100644", "object_type": "blob",
-        "git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
-        "bytes": 5498,
-        "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
-    },
-    "REPO-CYCLE93-ENVELOPE": {
-        "record_id": "REPO-CYCLE93-ENVELOPE",
-        "commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
-        "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
-        "mode": "100644", "object_type": "blob",
-        "git_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
-        "bytes": 32075,
-        "sha256": "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a",
-    },
-    "REPO-CYCLE110-RIGHTS": {
-        "record_id": "REPO-CYCLE110-RIGHTS",
-        "commit": "4ca6c442cde4464de7a72fc4677253627b9d5643",
-        "path": "research/operations/cycles/20260914T205628Z-cycle110-artifacts/source_body_rights/source-rights-ledger.json",
-        "mode": "100644", "object_type": "blob",
-        "git_blob": "aaae1f248e271bd781b85334f4fa6df0280a3f28",
-        "bytes": 9408,
-        "sha256": "5da9126289eb773f69fdc600a77b2c83f19a5629043f46b60219225427e181b5",
-    },
-}
+_SEALED_IDENTITY_ROWS = (
+    (
+        "REPO-WATER-REFERENCE",
+        "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+        "benchmarks/water_reference.json",
+        "100644",
+        "blob",
+        "7d58dd94c81368396115dd7de4c29222291778ca",
+        5498,
+        "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+    ),
+    (
+        "REPO-CYCLE93-ENVELOPE",
+        "1d1c978ecece12b510c8cb4234f266edb3555d87",
+        "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
+        "100644",
+        "blob",
+        "415b06ced9975eb68f5c6ff36593194d5c38c357",
+        32075,
+        "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a",
+    ),
+    (
+        "REPO-CYCLE110-RIGHTS",
+        "4ca6c442cde4464de7a72fc4677253627b9d5643",
+        "research/operations/cycles/20260914T205628Z-cycle110-artifacts/source_body_rights/source-rights-ledger.json",
+        "100644",
+        "blob",
+        "aaae1f248e271bd781b85334f4fa6df0280a3f28",
+        9408,
+        "5da9126289eb773f69fdc600a77b2c83f19a5629043f46b60219225427e181b5",
+    ),
+)
 
 
-EXPECTED_PAIRS = {
-    "SB-001": ("SRC-WAT-001", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"),
-    "SB-002": ("SRC-WAT-002", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740"),
-    "SB-003": ("SRC-WAT-003", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447"),
-    "SB-004": ("SRC-WAT-007", "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf"),
-}
+def _sealed_identities(
+    rows: tuple[tuple[Any, ...], ...] = _SEALED_IDENTITY_ROWS,
+) -> dict[str, dict[str, Any]]:
+    """Materialize fresh identity records from repository-owned immutable rows.
+
+    The returned mappings are disposable working values.  In particular, the
+    exported ``EXPECTED_IDENTITIES`` compatibility snapshot below is not
+    acceptance authority and mutating or rebinding it cannot change this loader.
+    """
+    keys = ("record_id", "commit", "path", "mode", "object_type", "git_blob", "bytes", "sha256")
+    return {row[0]: dict(zip(keys, row, strict=True)) for row in rows}
+
+
+_SEALED_PAIR_ROWS = (
+    ("SB-001", "SRC-WAT-001", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"),
+    ("SB-002", "SRC-WAT-002", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740"),
+    ("SB-003", "SRC-WAT-003", "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447"),
+    ("SB-004", "SRC-WAT-007", "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf"),
+)
+
+
+def _sealed_pairs(
+    rows: tuple[tuple[str, str, str], ...] = _SEALED_PAIR_ROWS,
+) -> dict[str, tuple[str, str]]:
+    """Materialize fresh body/source/URL bindings from immutable closed rows."""
+    return {body_id: (source_id, url) for body_id, source_id, url in rows}
+
+
+# Backwards-compatible inspection snapshots only.  Validation deliberately
+# reloads the private sealed rows and never consults these mutable dictionaries.
+EXPECTED_IDENTITIES = _sealed_identities()
+EXPECTED_PAIRS = _sealed_pairs()
 
 
 def validate_mapping(
@@ -328,15 +357,17 @@ def validate_mapping(
     }:
         raise MappingAuthorityError("REVIEWED_AUTHORITY_PATH_DRIFT")
 
+    expected_identities = _sealed_identities()
+    expected_pairs = _sealed_pairs()
     authorities = _unique(document["authority_records"], "record_id", "authority_records")
-    if set(authorities) != set(EXPECTED_IDENTITIES):
+    if set(authorities) != set(expected_identities):
         raise MappingAuthorityError("AUTHORITY_RECORD_SET_MISMATCH")
     raw_by_id = {
         "REPO-WATER-REFERENCE": water_reference_raw,
         "REPO-CYCLE93-ENVELOPE": envelope_raw,
         "REPO-CYCLE110-RIGHTS": rights_raw,
     }
-    for record_id, expected in EXPECTED_IDENTITIES.items():
+    for record_id, expected in expected_identities.items():
         _verify_identity(authorities[record_id], raw_by_id[record_id], expected)
 
     water = strict_json(water_reference_raw)
@@ -371,7 +402,7 @@ def validate_mapping(
                 record["shared_key"] in shared_seen):
             raise MappingAuthorityError("NON_BIJECTIVE_MAPPING")
         body_seen.add(body_id); source_seen.add(source_id); shared_seen.add(record["shared_key"])
-        if EXPECTED_PAIRS.get(body_id) != (source_id, url):
+        if expected_pairs.get(body_id) != (source_id, url):
             raise MappingAuthorityError("EXPLICIT_MAPPING_DRIFT", body_id)
         if record["mapping_id"] != f"MAP-{body_id}-{source_id}" or record["shared_key"] != f"WATER-SOURCE-BINDING-{body_id[-3:]}":
             raise MappingAuthorityError("MAPPING_KEY_MISMATCH", body_id)
