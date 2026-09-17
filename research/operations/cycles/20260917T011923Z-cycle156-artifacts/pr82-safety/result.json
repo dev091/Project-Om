@@ -1,0 +1,74 @@
+{
+  "completed_at_utc": "2026-09-17T01:17:28Z",
+  "exact_target": {
+    "base_head": "0a50af8d2352ec45eddb42aac2d4ff7bc0a9c5ef",
+    "head": "68072972ac31f04b8d729bd0414a377467df3a4f",
+    "pull_request": 82,
+    "tree": "a1b2c212fdbce122350bda51d00325efa02bd30e"
+  },
+  "finding": {
+    "accepted_aliases": [
+      "CO\\u039d.txt",
+      "PR\\u039d.txt",
+      "\\u0391UX.txt",
+      "\\u0410UX.txt",
+      "AU\\u03a7.txt",
+      "AU\\u0425.txt",
+      "N\\u054dL.txt",
+      "CLOC\\u039a$.txt",
+      "\\u0399PT1.txt",
+      "\\u0406PT1.txt"
+    ],
+    "description": "The closed translation table repairs the seven Cycle155 aliases but does not cover other current Unicode UTS #39 single-code-point confusables. Ten independently selected characters map to ASCII letters in reserved device stems and remain accepted.",
+    "remediation": "Define and version an explicit repository-owned Unicode security profile. If the requirement is fail-closed for Unicode confusable reserved-device names, derive a pinned skeleton table from reviewed UTS #39 data (or reject mixed-script/non-ASCII reserved-stem candidates) before the reserved-name comparison. Add the ten cases and benign Unicode controls as regressions; do not claim complete confusable closure from a finite hand list without a stated boundary."
+  },
+  "fresh_matrix": {
+    "callback_count_per_run": 0,
+    "cases_per_run": 72,
+    "false_rejects_per_run": 0,
+    "matrix_bytes": 13495,
+    "matrix_sha256": "13987c1828dffe4217ab54bdeb3f3bcae7ed9637a3c40e1f1909a990973ead14",
+    "output_bytes_per_run": 25079,
+    "output_sha256_per_run": "eacffbb3f3036f8e3a96734f11d13c3a9f071f400112e0d6125b4d10b46d2853",
+    "output_drift": 0,
+    "premature_callback_cases_per_run": 0,
+    "runs": 2,
+    "unsafe_accepts_per_run": 10,
+    "untyped_errors_per_run": 0,
+    "valid_accepts_per_run": 9
+  },
+  "full_repository_suite": {
+    "errors_per_run": 0,
+    "failures_per_run": 0,
+    "run_a": {
+      "bytes": 53999,
+      "seconds": 29.724,
+      "sha256": "ee0b2929c539f32ba47907f27bf22e35ed603d2856c9917c682982921709af8e",
+      "tests": 314
+    },
+    "run_b": {
+      "bytes": 53999,
+      "seconds": 27.68,
+      "sha256": "67a979dde94ea7251af1bd3fd198e047134ddae76a27fb2ed41c598280dc0ed6",
+      "tests": 314
+    },
+    "runs": 2
+  },
+  "retained_results": {
+    "exact_container_key_callback_attacks": "PASS",
+    "manifest_authority_field_attacks": "PASS",
+    "prior_cycle155_aliases": "7/7 REJECTED",
+    "root_helper_attacks": "PASS",
+    "valid_root_and_manifest_controls": "9/9 ACCEPTED"
+  },
+  "scope": "software safety review only; not scientific, physical, Vishnu, Mahesh, authority, promotion or merge acceptance",
+  "unicode_source": {
+    "access_date_utc": "2026-09-17",
+    "bytes": 763128,
+    "date": "2026-08-06, 01:05:35 GMT",
+    "sha256": "6ed3ee967c9dfdf6677d563c9985182fbc50a2efb7d6059cd57b2e2ce18f5b92",
+    "url": "https://www.unicode.org/Public/security/latest/confusables.txt",
+    "version": "18.0.0"
+  },
+  "verdict": "REJECT"
+}
