@@ -11,6 +11,8 @@ PR93 = "ff7790c7e4656c5f8422f35b1f8dce7d1b32d356"
 PR92 = "488e45c475792d1dbd12133b93b11b7a2b2be961"
 MERGE_ROOT = "d2f69b21c2d59b46cc1c9e6da7ba130f49d61c45"
 PREVIOUS_CORRECTION = "42e59bb5ae5188f4276979b5be681c9096683b6c"
+PR95 = "5132404fb232c47959bc63e8b631d49d2733e65d"
+PR95_TREE = "a6c7b9538c55da7dd174eded7aa0b64b024046fc"
 PR94_CARRIER_WORKFLOW = "57b7d22a75a2f2c3fd2b3cccbf644e7e3a0871c4"
 PR92_WORKFLOW = "85eb4fc0c11a783f35f330993b66ea7d07d15c75"
 CONFLICTS_USE_PR92 = frozenset({
@@ -25,6 +27,11 @@ INTEGRATION_OWNED = frozenset({
     "tests/test_phase1_parallel_combined.py",
     "tools/verify_phase1_integration.py",
     "validation/phase1-integration-plan.md",
+})
+BRAHMA_SUCCESSOR_OWNED = frozenset({
+    "src/brahma/phase1_benchmark.py",
+    "tests/test_phase1_benchmark_route.py",
+    "tools/verify_phase1_integration.py",
 })
 
 
@@ -60,8 +67,23 @@ def audit(root: Path, ref: str) -> dict:
     if git(root, "rev-parse", "HEAD").decode().strip() != ref:
         raise ValueError("CHECKOUT_HEAD_MISMATCH")
     parents = git(root, "show", "-s", "--format=%P", ref).decode().strip().split()
-    if parents != [PREVIOUS_CORRECTION]:
-        raise ValueError("SINGLE_DIAGNOSTIC_SUCCESSOR_PARENT_REQUIRED")
+    if ref == PR95:
+        if parents != [PREVIOUS_CORRECTION]:
+            raise ValueError("SINGLE_DIAGNOSTIC_SUCCESSOR_PARENT_REQUIRED")
+        successor_owned = frozenset()
+    else:
+        if parents != [PR95]:
+            raise ValueError("BRAHMA_SUCCESSOR_MUST_DIRECTLY_PARENT_PR95")
+        if git(root, "rev-parse", PR95 + "^{tree}").decode().strip() != PR95_TREE:
+            raise ValueError("PR95_TREE_MISMATCH")
+        pr95 = tree(root, PR95)
+        candidate_for_delta = tree(root, ref)
+        if set(pr95) != set(candidate_for_delta):
+            raise ValueError("BRAHMA_SUCCESSOR_PATH_SET_CHANGED")
+        changed = {path for path in pr95 if pr95[path] != candidate_for_delta[path]}
+        if changed != set(BRAHMA_SUCCESSOR_OWNED):
+            raise ValueError("BRAHMA_SUCCESSOR_DELTA_MISMATCH:" + ",".join(sorted(changed)))
+        successor_owned = BRAHMA_SUCCESSOR_OWNED
     merge_parents = git(root, "show", "-s", "--format=%P", MERGE_ROOT).decode().strip().split()
     if merge_parents != [PR93, PR92]:
         raise ValueError("MERGE_ROOT_EXACT_ORDERED_PARENTS_REQUIRED")
@@ -69,7 +91,7 @@ def audit(root: Path, ref: str) -> dict:
     main, pr93, pr92, candidate = (tree(root, x) for x in (MAIN, PR93, PR92, ref))
     paths = set(main) | set(pr93) | set(pr92) | set(candidate)
     mismatches = []
-    for path in sorted(paths - INTEGRATION_OWNED):
+    for path in sorted(paths - INTEGRATION_OWNED - successor_owned):
         expected = expected_entry(path, main, pr93, pr92)
         if candidate.get(path) != expected:
             mismatches.append(path)
@@ -104,6 +126,8 @@ def audit(root: Path, ref: str) -> dict:
         "exact_pr92_entries": exact_pr92,
         "conflicts": conflicts,
         "integration_owned": sorted(INTEGRATION_OWNED),
+        "brahma_successor_owned": sorted(successor_owned),
+        "pr95": PR95,
         "carrier_workflow_imported": False,
         "independent_review": False,
         "phase1_complete": False,

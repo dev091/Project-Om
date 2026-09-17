@@ -9,7 +9,10 @@ from unittest.mock import patch
 
 from src.brahma.core import BrahmaEngine
 from src.brahma.schemas import BrahmaResearchRequest
-from src.brahma.phase1_benchmark import build, encode, parse_request, REQUEST, REFERENCE
+from src.brahma.phase1_benchmark import (
+    build, encode, parse_request, validate_candidate_run, REQUEST, REFERENCE,
+)
+from src.mahesh.core import GovernanceDecision, SafetyDecision
 from src.vishnu.core import VishnuEngine
 from src.vishnu.water_accounting import verify_reference_accounting
 from src.simulation.water_reference import evaluate, load_manifest
@@ -117,6 +120,91 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
         with patch('src.brahma.phase1_benchmark.water_reference.evaluate',return_value=original):
             with self.assertRaisesRegex(ValueError,'ACCOUNTING_REJECTED'):
                 build(self.raw,code_revision=REV)
+
+    @staticmethod
+    def _reseal(run):
+        candidate = deepcopy(run)
+        body = deepcopy(candidate['blueprint'])
+        body.pop('provenance_fingerprint', None)
+        envelope = deepcopy(candidate)
+        envelope.pop('run_sha256', None)
+        envelope.pop('blueprint', None)
+        candidate['blueprint']['provenance_fingerprint'] = sha256(
+            encode({'run': envelope, 'blueprint': body})
+        ).hexdigest()
+        envelope = deepcopy(candidate)
+        envelope.pop('run_sha256', None)
+        candidate['run_sha256'] = sha256(encode(envelope)).hexdigest()
+        return candidate
+
+    def test_mahesh_interface_is_executed_and_overgrant_rejects(self):
+        with patch('src.brahma.phase1_benchmark.MaheshEngine.evaluate',
+                   side_effect=RuntimeError('MAHESH_NOT_REACHED')):
+            with self.assertRaisesRegex(RuntimeError, 'MAHESH_NOT_REACHED'):
+                build(self.raw, code_revision=REV)
+        overgrant = SafetyDecision(GovernanceDecision.ALLOW_BENIGN_EXECUTION,
+                                   'caller requested execution')
+        with patch('src.brahma.phase1_benchmark.MaheshEngine.evaluate',
+                   return_value=overgrant):
+            with self.assertRaisesRegex(ValueError, 'MAHESH_SIMULATION_ONLY'):
+                build(self.raw, code_revision=REV)
+
+    def test_resealed_semantic_attacks_reject(self):
+        baseline = build(self.raw, code_revision=REV)
+
+        def duplicate_claim(run):
+            run['claim_ledger'][1]['claim_id'] = run['claim_ledger'][0]['claim_id']
+
+        def dangling_source(run):
+            run['claim_ledger'][0]['source_ids'] = ['SRC:WAT:MISSING:v1']
+
+        def duplicate_node(run):
+            run['blueprint']['decomposition_graph'][1]['node_id'] = \
+                run['blueprint']['decomposition_graph'][0]['node_id']
+
+        def promote_pathway(run):
+            run['blueprint']['pathways'][0]['evidence_state'] = 'ENGINEERING-FEASIBLE'
+
+        def remove_gate(run):
+            del run['gates']['acceptance_state']
+
+        def nonfinite_quantity(run):
+            run['resource_ledger']['outputs']['water_mass_g'] = 'NaN'
+            run['reference_accounting']['outputs']['water_mass_g'] = 'NaN'
+
+        def negative_feedstock(run):
+            run['reference_accounting']['inputs']['hydrogen_mol'] = '-1'
+
+        def invent_energy(run):
+            run['resource_ledger']['outputs']['minimum_electricity_kJ'] = '0'
+            run['reference_accounting']['outputs']['minimum_electricity_kJ'] = '0'
+
+        def remove_unknown(run, value):
+            run['blueprint']['missing_knowledge'].remove(value)
+            run['blueprint']['pathways'][0]['blockers'].remove(value)
+
+        attacks = (
+            duplicate_claim, dangling_source, duplicate_node, promote_pathway,
+            remove_gate, nonfinite_quantity, negative_feedstock, invent_energy,
+            lambda r: remove_unknown(r, 'isotopic_composition_and_sample_provenance'),
+            lambda r: remove_unknown(r, 'validated_quantum_kinetic_or_dynamic_solver'),
+            lambda r: remove_unknown(r, 'immutable_retrieved_source_bytes'),
+        )
+        for attack in attacks:
+            candidate = deepcopy(baseline)
+            attack(candidate)
+            with self.subTest(attack=attack), self.assertRaises(ValueError):
+                validate_candidate_run(self._reseal(candidate))
+
+    def test_artifact_and_provenance_mismatch_reject(self):
+        run = build(self.raw, code_revision=REV)
+        run['run_sha256'] = 'f' * 64
+        with self.assertRaisesRegex(ValueError, 'RUN_PROVENANCE_MISMATCH'):
+            validate_candidate_run(run)
+        run = build(self.raw, code_revision=REV)
+        run['reference_raw_sha256'] = 'f' * 64
+        with self.assertRaisesRegex(ValueError, 'REFERENCE_PROVENANCE_MISMATCH'):
+            validate_candidate_run(self._reseal(run))
 
 
 class WaterAccountingVerificationTests(unittest.TestCase):

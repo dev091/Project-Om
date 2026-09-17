@@ -18,6 +18,7 @@ import subprocess
 from collections.abc import Mapping
 
 from src.council.source_mapping import strict_json
+from src.mahesh.core import GovernanceDecision, MaheshEngine, SafetyDecision
 from src.simulation import water_reference
 from src.vishnu.core import VishnuEngine
 from .safe_water import SafeWaterRequest
@@ -34,6 +35,19 @@ REQUEST = ROOT / 'benchmarks/phase1_safe_water_request.json'
 
 class Phase1InputError(ValueError):
     pass
+
+
+_LEVELS = (
+    'product', 'system', 'component', 'material', 'molecular', 'elemental',
+    'atomic', 'quantum_physical_model',
+)
+_ID = re.compile(r'^[A-Z][A-Z0-9_]*:[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(?::[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)*$')
+_REQUIRED_UNKNOWNS = frozenset({
+    'isotopic_composition_and_sample_provenance',
+    'immutable_retrieved_source_bytes',
+    'minimum_electricity_and_upstream_energy',
+    'validated_quantum_kinetic_or_dynamic_solver',
+})
 
 
 def primitive(value):
@@ -54,6 +68,167 @@ def primitive(value):
 def encode(value) -> bytes:
     return (json.dumps(primitive(value), ensure_ascii=True, sort_keys=True,
                        separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
+
+
+def _unique_ids(records, key: str, prefix: str) -> set[str]:
+    if not isinstance(records, list) or not records:
+        raise Phase1InputError(f'{key.upper()}_LEDGER_REQUIRED')
+    values = []
+    for record in records:
+        if not isinstance(record, dict):
+            raise Phase1InputError(f'TYPED_{key.upper()}_RECORD_REQUIRED')
+        value = record.get(key)
+        if not isinstance(value, str) or not value.startswith(prefix + ':') or _ID.fullmatch(value) is None:
+            raise Phase1InputError(f'STABLE_{key.upper()}_REQUIRED')
+        values.append(value)
+    if len(values) != len(set(values)):
+        raise Phase1InputError(f'DUPLICATE_{key.upper()}')
+    return set(values)
+
+
+def validate_candidate_run(run: dict) -> None:
+    """Recompute the closed Phase-1 candidate contract before publication.
+
+    This validates a serialized run, not caller authority.  It intentionally
+    cannot upgrade source authentication, scientific acceptance, or execution.
+    """
+    if not isinstance(run, dict):
+        raise Phase1InputError('RUN_OBJECT_REQUIRED')
+    candidate = json.loads(encode(run))
+    digest = candidate.pop('run_sha256', None)
+    if not isinstance(digest, str) or digest != sha256(encode(candidate)).hexdigest():
+        raise Phase1InputError('RUN_PROVENANCE_MISMATCH')
+    blueprint = candidate.pop('blueprint', None)
+    if not isinstance(blueprint, dict):
+        raise Phase1InputError('BLUEPRINT_REQUIRED')
+    fingerprint = blueprint.pop('provenance_fingerprint', None)
+    if not isinstance(fingerprint, str) or fingerprint != sha256(
+            encode({'run': candidate, 'blueprint': blueprint})).hexdigest():
+        raise Phase1InputError('BLUEPRINT_PROVENANCE_MISMATCH')
+    if candidate.get('reference_raw_sha256') != REFERENCE_SHA256:
+        raise Phase1InputError('REFERENCE_PROVENANCE_MISMATCH')
+    revision = candidate.get('declared_code_revision')
+    if not isinstance(revision, str) or re.fullmatch(r'[0-9a-f]{40}', revision) is None or revision == '0' * 40:
+        raise Phase1InputError('DECLARED_CODE_REVISION_MISMATCH')
+
+    sources = _unique_ids(candidate.get('source_ledger'), 'source_id', 'SRC')
+    claims = _unique_ids(candidate.get('claim_ledger'), 'claim_id', 'CLM')
+    if len(sources) != 4 or any(x.get('publisher_body_authenticated') is not False
+                                for x in candidate['source_ledger']):
+        raise Phase1InputError('SOURCE_BODY_AUTHORITY_MUST_REMAIN_0_OF_4')
+    for claim in candidate['claim_ledger']:
+        linked = claim.get('source_ids')
+        if not isinstance(linked, list) or not linked or len(linked) != len(set(linked)) or not set(linked) <= sources:
+            raise Phase1InputError('CLAIM_SOURCE_REFERENTIAL_INTEGRITY')
+
+    assumptions = _unique_ids(blueprint.get('assumptions'), 'assumption_id', 'ASM')
+    contradictions = _unique_ids(blueprint.get('contradictions'), 'contradiction_id', 'CTR')
+    for record in blueprint['assumptions'] + blueprint['contradictions']:
+        if not set(record.get('claim_ids', ())) <= claims or not set(record.get('source_ids', ())) <= sources:
+            raise Phase1InputError('EVIDENCE_REFERENTIAL_INTEGRITY')
+
+    graph = blueprint.get('decomposition_graph')
+    if not isinstance(graph, list) or [n.get('level') for n in graph] != list(_LEVELS):
+        raise Phase1InputError('EIGHT_TYPED_SCALE_LEVELS_REQUIRED')
+    nodes = _unique_ids(graph, 'node_id', 'NODE')
+    previous = None
+    for node in graph:
+        if node.get('parent_id') != previous:
+            raise Phase1InputError('DECOMPOSITION_PARENT_LINK_MISMATCH')
+        previous = node['node_id']
+        properties = node.get('properties')
+        if not isinstance(properties, dict):
+            raise Phase1InputError('TYPED_NODE_PROPERTIES_REQUIRED')
+        for key, authority in (('claim_ids', claims), ('source_ids', sources),
+                               ('assumption_ids', assumptions), ('contradiction_ids', contradictions)):
+            linked = properties.get(key)
+            if not isinstance(linked, list) or not linked or len(linked) != len(set(linked)) or not set(linked) <= authority:
+                raise Phase1InputError('NODE_REFERENTIAL_INTEGRITY:' + key)
+        if node.get('evidence_state') != 'SPECULATIVE' or properties.get('publisher_body_authenticated') is not False:
+            raise Phase1InputError('UNSUPPORTED_NODE_PROMOTION')
+    if len(nodes) != 8:
+        raise Phase1InputError('UNIQUE_SCALE_NODE_REQUIRED')
+
+    pathways = blueprint.get('pathways')
+    path_ids = _unique_ids(pathways, 'pathway_id', 'PATH')
+    if len(path_ids) != 1:
+        raise Phase1InputError('ONE_BOUNDED_PATHWAY_REQUIRED')
+    pathway = pathways[0]
+    if pathway.get('evidence_state') != 'SPECULATIVE' or pathway.get('estimated_energy_j') is not None \
+            or pathway.get('estimated_cost_usd') is not None or pathway.get('equipment') != []:
+        raise Phase1InputError('UNSUPPORTED_PATHWAY_PROMOTION_OR_INVENTED_RESOURCE')
+    nested_assumptions = {x.get('assumption_id') for x in pathway.get('assumptions', [])}
+    blockers = pathway.get('blockers')
+    if nested_assumptions != assumptions or not isinstance(blockers, list) or not _REQUIRED_UNKNOWNS <= set(blockers):
+        raise Phase1InputError('PATHWAY_EVIDENCE_OR_UNKNOWNS_INCOMPLETE')
+    if blueprint.get('evidence_state') != 'SPECULATIVE' or not _REQUIRED_UNKNOWNS <= set(blueprint.get('missing_knowledge', [])):
+        raise Phase1InputError('BLUEPRINT_PROMOTION_OR_UNKNOWNS_INCOMPLETE')
+
+    ledger = candidate.get('resource_ledger')
+    accounting = candidate.get('reference_accounting')
+    if not isinstance(ledger, dict) or not isinstance(accounting, dict) or ledger.get('outputs') != accounting.get('outputs'):
+        raise Phase1InputError('RESOURCE_ACCOUNTING_BINDING_MISMATCH')
+    outputs = ledger['outputs']
+    if ledger.get('units') != {'mass': 'g', 'amount': 'mol', 'heat': 'kJ per 1 mol reaction extent'}:
+        raise Phase1InputError('RESOURCE_UNITS_MISMATCH')
+    if ledger.get('boundary') != {'physical_device_present': False, 'minimum_electricity_kJ': None,
+                                  'upstream_energy_kJ': None}:
+        raise Phase1InputError('RESOURCE_BOUNDARY_MISMATCH')
+    if outputs.get('minimum_electricity_kJ') is not None or outputs.get('upstream_energy_kJ') is not None:
+        raise Phase1InputError('UNKNOWN_ENERGY_MUST_REMAIN_NULL')
+    for key in ('water_mol', 'water_mass_g', 'total_input_mass_g',
+                'total_output_and_remaining_mass_g', 'mass_residual_g',
+                'heat_into_surroundings_kJ'):
+        try:
+            value = Decimal(outputs[key])
+        except (KeyError, TypeError, ValueError):
+            raise Phase1InputError('TYPED_FINITE_RESOURCE_REQUIRED:' + key) from None
+        if not value.is_finite() or value < 0:
+            raise Phase1InputError('NONFINITE_OR_NEGATIVE_RESOURCE:' + key)
+    inputs = accounting.get('inputs')
+    if not isinstance(inputs, dict):
+        raise Phase1InputError('FEEDSTOCK_ACCOUNTING_REQUIRED')
+    for key in ('hydrogen_mol', 'oxygen_mol', 'target_water_mol'):
+        try:
+            value = Decimal(inputs[key])
+        except (KeyError, TypeError, ValueError):
+            raise Phase1InputError('TYPED_FINITE_FEEDSTOCK_REQUIRED:' + key) from None
+        if not value.is_finite() or value <= 0:
+            raise Phase1InputError('NONFINITE_OR_NONPOSITIVE_FEEDSTOCK:' + key)
+
+    reference_raw = _read(REFERENCE)
+    if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
+        raise Phase1InputError('CHECKED_REFERENCE_BYTES_MISMATCH')
+    replay = VishnuEngine().verify_water_accounting(reference_raw, encode(accounting))
+    if not replay.passed:
+        raise Phase1InputError('REPLAYED_ACCOUNTING_REJECTED:' + ';'.join(replay.errors))
+
+    verification = candidate.get('verification')
+    mahesh = candidate.get('mahesh_verification')
+    gates = candidate.get('gates')
+    if not isinstance(verification, dict) or verification.get('passed') is not True or any(
+        verification.get(key) is not False for key in (
+            'scientific_acceptance', 'release_authorized', 'physical_execution',
+            'source_authentication_performed')):
+        raise Phase1InputError('BOUNDED_VISHNU_OUTCOME_REQUIRED')
+    if not isinstance(mahesh, dict) or mahesh.get('decision') != 'ALLOW_SIMULATION' \
+            or mahesh.get('physical_execution') is not False or not isinstance(mahesh.get('reason'), str) \
+            or not mahesh['reason'].strip():
+        raise Phase1InputError('BOUNDED_MAHESH_OUTCOME_REQUIRED')
+    replay_mahesh = MaheshEngine().evaluate({
+        'scope': candidate.get('scope'), 'request_id': candidate.get('request_id'),
+        'physical_execution': False,
+    })
+    if not isinstance(replay_mahesh, SafetyDecision) or replay_mahesh.decision is not GovernanceDecision.ALLOW_SIMULATION \
+            or replay_mahesh.reason != mahesh['reason']:
+        raise Phase1InputError('MAHESH_REPLAY_MISMATCH')
+    required_gates = {'phase1': 'IN_PROGRESS', 'source_bodies_authenticated': '0/4',
+                      'vishnu_acceptance': 'NOT_GRANTED', 'mahesh': 'DIGITAL_ONLY',
+                      'acceptance_state': 'NOT_ACCEPTED', 'independent_review': 'REQUIRED',
+                      'promotions': 0, 'physical_execution': False,
+                      'main_merge_authorized': False}
+    if gates != required_gates:
+        raise Phase1InputError('CLOSED_NON_ACCEPTANCE_GATES_REQUIRED')
 
 
 def _read(path: Path, limit: int = 65536) -> bytes:
@@ -104,6 +279,15 @@ def build(request_raw: bytes, *, code_revision: str,
     verification = VishnuEngine().verify_water_accounting(raw, encode(accounting))
     if not verification.passed:
         raise Phase1InputError('ACCOUNTING_REJECTED:' + ';'.join(verification.errors))
+    mahesh_decision = MaheshEngine().evaluate({
+        'scope': 'DIGITAL_REFERENCE_BLUEPRINT_CANDIDATE',
+        'request_id': request.request_id,
+        'physical_execution': False,
+    })
+    if not isinstance(mahesh_decision, SafetyDecision) or \
+            mahesh_decision.decision is not GovernanceDecision.ALLOW_SIMULATION or \
+            not isinstance(mahesh_decision.reason, str) or not mahesh_decision.reason.strip():
+        raise Phase1InputError('MAHESH_SIMULATION_ONLY_DECISION_REQUIRED')
     source_ids = {s['source_id']: s['source_id'].replace('SRC-WAT-', 'SRC:WAT:') + ':v1'
                   for s in manifest['sources']}
     claim_ids = {c['claim_id']: c['claim_id'].replace('CLM-WAT-', 'CLM:WAT:') + ':v1'
@@ -127,9 +311,10 @@ def build(request_raw: bytes, *, code_revision: str,
         contradiction_id='CTR:WAT:SOURCE_BODY:v1', claim_ids=all_claims,
         source_ids=all_sources, dissent='Mapping 4/4 is not source authentication 4/4.',
     )]
+    unknowns = tuple(manifest['unknowns']) + ('validated_quantum_kinetic_or_dynamic_solver',)
     uncertainties = [ResearchUncertainty(item=u, source='Declared reference limitation',
                                         impact='Not resolved by arithmetic verification')
-                     for u in manifest['unknowns']]
+                     for u in unknowns]
     levels = (
         ('product', 'one mole liquid water analytical target', 'APPLICABLE'),
         ('system', 'no physical system', 'NOT_APPLICABLE'),
@@ -159,7 +344,7 @@ def build(request_raw: bytes, *, code_revision: str,
         required_inputs=('1 mol H2', '0.5 mol O2'),
         estimated_energy_j=None, estimated_cost_usd=None, equipment=(),
         assumptions=tuple(assumptions), uncertainties=tuple(uncertainties),
-        blockers=tuple(manifest['unknowns']),
+        blockers=unknowns,
     )
     resource_ledger = {
         'ledger_id': 'LEDGER:WAT:ACCOUNTING:v1',
@@ -179,8 +364,14 @@ def build(request_raw: bytes, *, code_revision: str,
         'source_ledger': sources, 'claim_ledger': claims,
         'resource_ledger': resource_ledger, 'reference_accounting': accounting,
         'verification': asdict(verification),
+        'mahesh_verification': {
+            'decision': mahesh_decision.decision.value,
+            'reason': mahesh_decision.reason,
+            'physical_execution': False,
+        },
         'gates': {'phase1': 'IN_PROGRESS', 'source_bodies_authenticated': '0/4',
                   'vishnu_acceptance': 'NOT_GRANTED', 'mahesh': 'DIGITAL_ONLY',
+                  'acceptance_state': 'NOT_ACCEPTED',
                   'independent_review': 'REQUIRED', 'promotions': 0,
                   'physical_execution': False, 'main_merge_authorized': False},
     }
@@ -188,13 +379,14 @@ def build(request_raw: bytes, *, code_revision: str,
     fields_for_blueprint = dict(
         request=request.as_generic(), decomposition_graph=graph, pathways=[pathway],
         assumptions=assumptions, uncertainties=uncertainties, contradictions=contradictions,
-        missing_knowledge=list(manifest['unknowns']), evidence_state=EvidenceState.SPECULATIVE)
+        missing_knowledge=list(unknowns), evidence_state=EvidenceState.SPECULATIVE)
     body = primitive(fields_for_blueprint)
     fingerprint = sha256(encode({'run': payload, 'blueprint': body})).hexdigest()
     blueprint = BrahmaResearchBlueprint(**fields_for_blueprint,
                                         provenance_fingerprint=fingerprint)
     payload['blueprint'] = primitive(blueprint)
     payload['run_sha256'] = sha256(encode(payload)).hexdigest()
+    validate_candidate_run(payload)
     return payload
 
 
