@@ -15,6 +15,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import stat
 import subprocess
 import sys
 from collections.abc import Mapping
@@ -122,6 +124,82 @@ def encode(value) -> bytes:
                        separators=(',', ':'), allow_nan=False) + '\n').encode('utf-8')
 
 
+def _trusted_git_executable() -> Path:
+    """Resolve Git from the host default path, never from caller PATH."""
+    candidate = shutil.which('git', path=os.defpath)
+    if candidate is None:
+        raise Phase1InputError('TRUSTED_GIT_UNAVAILABLE')
+    try:
+        resolved = Path(candidate).resolve(strict=True)
+        info = resolved.stat()
+    except OSError as exc:
+        raise Phase1InputError('TRUSTED_GIT_UNAVAILABLE') from exc
+    if not stat.S_ISREG(info.st_mode) or not os.access(resolved, os.X_OK):
+        raise Phase1InputError('TRUSTED_GIT_NOT_EXECUTABLE_REGULAR_FILE')
+    return resolved
+
+
+def _git_environment() -> dict[str, str]:
+    return {'PATH': os.defpath, 'LC_ALL': 'C', 'LANG': 'C',
+            'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': os.devnull}
+
+
+def _git(*arguments: str, text: bool = False) -> bytes | str:
+    return subprocess.check_output(
+        [str(_trusted_git_executable()), '-C', str(ROOT), *arguments],
+        text=text, timeout=10, env=_git_environment())
+
+
+def _launch_receipt(revision: str, authority: str) -> dict:
+    """Return deterministic receipt fields; ephemeral handoff data is excluded."""
+    if authority not in {'AUTHORITATIVE_LAUNCHER',
+                         'NON_AUTHORITATIVE_DIRECT_LIBRARY'}:
+        raise Phase1InputError('INVALID_LAUNCH_AUTHORITY')
+    tree = str(_git('rev-parse', revision + '^{tree}', text=True)).strip()
+    body = {
+        'schema': 'om-phase1-launch-receipt/v1',
+        'authority': authority,
+        'launch_mode': ('ISOLATED_ONE_SHOT_FD_FRESH_CACHE'
+                        if authority == 'AUTHORITATIVE_LAUNCHER'
+                        else 'DIRECT_LIBRARY_NON_AUTHORITATIVE'),
+        'declared_code_revision': revision,
+        'declared_tree': tree,
+        'repository_root_binding': 'GIT_TOPLEVEL_EQUALS_TRACKED_LAUNCHER_ROOT',
+        'launcher_path': 'tools/run_phase1_benchmark.py',
+        'launcher_sha256': sha256(AUTHORITY_LAUNCHER.read_bytes()).hexdigest(),
+        'benchmark_path': 'src/brahma/phase1_benchmark.py',
+        'benchmark_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
+        'cache_policy': ('PARENT_CREATED_EMPTY_EXTERNAL_PREFIX'
+                         if authority == 'AUTHORITATIVE_LAUNCHER'
+                         else 'NOT_PROVEN'),
+        'python_isolated': bool(sys.flags.isolated),
+    }
+    body['receipt_sha256'] = sha256(encode(body)).hexdigest()
+    return body
+
+
+def _current_launch_receipt(revision: str) -> dict:
+    supplied = globals().get('_PROJECT_OM_LAUNCH_RECEIPT')
+    if supplied is None:
+        return _launch_receipt(revision, 'NON_AUTHORITATIVE_DIRECT_LIBRARY')
+    expected = _launch_receipt(revision, 'AUTHORITATIVE_LAUNCHER')
+    if supplied != expected:
+        raise Phase1InputError('LAUNCH_RECEIPT_CONTEXT_MISMATCH')
+    return expected
+
+
+def validate_authoritative_launch_receipt(run: dict) -> None:
+    """Require the deterministic receipt minted after the private handoff."""
+    if not isinstance(run, dict):
+        raise Phase1InputError('RUN_OBJECT_REQUIRED')
+    revision = run.get('declared_code_revision')
+    if not isinstance(revision, str):
+        raise Phase1InputError('DECLARED_CODE_REVISION_REQUIRED')
+    expected = _launch_receipt(revision, 'AUTHORITATIVE_LAUNCHER')
+    if run.get('launch_receipt') != expected:
+        raise Phase1InputError('AUTHORITATIVE_LAUNCH_RECEIPT_REQUIRED')
+
+
 def trusted_checkout_revision() -> str:
     """Return the revision authenticated by this clean repository checkout.
 
@@ -140,30 +218,22 @@ def trusted_checkout_revision() -> str:
             if caches:
                 raise Phase1InputError(
                     'REPOSITORY_BYTECODE_PRESENT:' + ','.join(caches))
-        top = Path(subprocess.check_output(
-            ['git', '-C', str(ROOT), 'rev-parse', '--show-toplevel'],
-            text=True, timeout=10).strip()).resolve()
+        top = Path(str(_git('rev-parse', '--show-toplevel', text=True)).strip()).resolve()
         if top != ROOT.resolve():
             raise Phase1InputError('TRUSTED_CHECKOUT_ROOT_MISMATCH')
-        revision = subprocess.check_output(
-            ['git', '-C', str(ROOT), 'rev-parse', 'HEAD'],
-            text=True, timeout=10).strip()
+        revision = str(_git('rev-parse', 'HEAD', text=True)).strip()
         if re.fullmatch(r'[0-9a-f]{40}', revision) is None:
             raise Phase1InputError('TRUSTED_CHECKOUT_REVISION_UNAVAILABLE')
         # Porcelain v1 is the complete checkout-authority boundary: tracked
         # staged/unstaged changes and every non-ignored untracked path reject.
         # Git-ignored generated files remain outside this boundary by Git's
         # own ignore policy and cannot mint executable authority.
-        status = subprocess.check_output(
-            ['git', '-C', str(ROOT), 'status', '--porcelain=v1',
-             '--untracked-files=all'], timeout=10)
+        status = _git('status', '--porcelain=v1', '--untracked-files=all')
         if status and (sys.flags.isolated or not _only_untracked_bytecode_status(status)):
             raise Phase1InputError('TRUSTED_CHECKOUT_DIRTY')
         for path in (Path('src/brahma/phase1_benchmark.py'),
                      Path('tools/run_phase1_benchmark.py')):
-            tracked = subprocess.check_output(
-                ['git', '-C', str(ROOT), 'show', revision + ':' + path.as_posix()],
-                timeout=10)
+            tracked = _git('show', revision + ':' + path.as_posix())
             if tracked != (ROOT / path).read_bytes():
                 raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH:' + path.as_posix())
         return revision
@@ -314,6 +384,11 @@ def validate_candidate_run(run: dict) -> None:
     trusted_revision = trusted_checkout_revision()
     if candidate.get('declared_code_revision') != trusted_revision:
         raise Phase1InputError('DECLARED_CODE_REVISION_NOT_TRUSTED_CHECKOUT')
+    receipt = candidate.get('launch_receipt')
+    direct = _launch_receipt(trusted_revision, 'NON_AUTHORITATIVE_DIRECT_LIBRARY')
+    authoritative = _launch_receipt(trusted_revision, 'AUTHORITATIVE_LAUNCHER')
+    if receipt not in (direct, authoritative):
+        raise Phase1InputError('CANONICAL_LAUNCH_RECEIPT_MISMATCH')
 
     reference_raw = _read(REFERENCE)
     if sha256(reference_raw).hexdigest() != REFERENCE_SHA256:
@@ -516,6 +591,7 @@ def _build_unvalidated(request_raw: bytes, *, code_revision: str,
         'schema_version': 'om-phase1-benchmark-run/v1',
         'scope': 'DIGITAL_REFERENCE_BLUEPRINT_CANDIDATE',
         'declared_code_revision': code_revision,
+        'launch_receipt': _current_launch_receipt(code_revision),
         'reference_raw_sha256': sha256(raw).hexdigest(),
         'request_raw_sha256': sha256(request_raw).hexdigest(),
         'request_id': request.request_id,
@@ -564,18 +640,8 @@ def main() -> int:
     parser.add_argument('--request', type=Path, default=REQUEST)
     args = parser.parse_args()
     try:
-        revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'],
-                                            text=True, timeout=10).strip()
-        for command in (['diff', '--exit-code', 'HEAD'], ['diff', '--cached', '--exit-code']):
-            subprocess.run(['git', '-C', str(ROOT), *command], check=True,
-                           capture_output=True, timeout=10)
-        # Require this entry point to be tracked at the declared revision.
-        tracked = subprocess.check_output(['git', '-C', str(ROOT), 'show',
-            revision + ':src/brahma/phase1_benchmark.py'], timeout=10)
-        if tracked != Path(__file__).read_bytes():
-            raise Phase1InputError('EXECUTABLE_CHECKOUT_MISMATCH')
-        from .core import BrahmaEngine
-        run = BrahmaEngine(code_revision=revision).plan_benchmark(_read(args.request, 16384))
+        revision = trusted_checkout_revision()
+        run = build(_read(args.request, 16384), code_revision=revision)
         print(encode(run).decode('utf-8'), end='')
         return 0
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
