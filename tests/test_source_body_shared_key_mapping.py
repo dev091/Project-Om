@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import pathlib
 import unittest
@@ -107,6 +108,87 @@ class SourceMappingTests(unittest.TestCase):
         water["sources"][0]["url"] = water["sources"][1]["url"]
         self.rejected(water=encoded(water))
         self.rejected(water=WATER + b" ")
+
+    def test_exported_compatibility_tables_cannot_reauthorize_changed_repository_records(self):
+        """Regression for the exact public-table rebinding/mutation bypass.
+
+        The attack makes internally consistent water, rights and mapping bytes,
+        including new caller-declared Git identity fields, while retaining the
+        document's old reviewed authority heads.  Exported inspection snapshots
+        must not become acceptance authority through mutation or rebinding.
+        """
+        import src.council.source_mapping as target
+
+        changed_url = "https://example.invalid/benign-research-copy"
+        water = json.loads(WATER)
+        rights = json.loads(RIGHTS)
+        mapping = json.loads(MAPPING)
+        water["sources"][0]["url"] = changed_url
+        for record in rights["sources"]:
+            if record["source_id"] == "SRC-WAT-001":
+                record["canonical_url"] = changed_url
+        for record in mapping["mapping_records"]:
+            if record["body_id"] == "SB-001":
+                record["canonical_url"] = changed_url
+        water_raw = encoded(water)
+        rights_raw = encoded(rights)
+
+        attacker_identities = copy.deepcopy(target.EXPECTED_IDENTITIES)
+        for record_id, raw, commit, path in (
+            ("REPO-WATER-REFERENCE", water_raw, "1" * 40, "caller/water.json"),
+            ("REPO-CYCLE110-RIGHTS", rights_raw, "2" * 40, "caller/rights.json"),
+        ):
+            attacker_identities[record_id] = {
+                "record_id": record_id,
+                "commit": commit,
+                "path": path,
+                "mode": "100644",
+                "object_type": "blob",
+                "git_blob": target.git_blob_sha1(raw),
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+        authority_by_id = {
+            record["record_id"]: record for record in mapping["authority_records"]
+        }
+        for record_id in ("REPO-WATER-REFERENCE", "REPO-CYCLE110-RIGHTS"):
+            authority_by_id[record_id].update(attacker_identities[record_id])
+        mapping_raw = encoded(mapping)
+        attacker_pairs = copy.deepcopy(target.EXPECTED_PAIRS)
+        attacker_pairs["SB-001"] = ("SRC-WAT-001", changed_url)
+
+        original_identities = target.EXPECTED_IDENTITIES
+        original_pairs = target.EXPECTED_PAIRS
+        try:
+            attacks = ("mutate", "rebind")
+            for attack in attacks:
+                with self.subTest(attack=attack):
+                    target.EXPECTED_IDENTITIES = copy.deepcopy(original_identities)
+                    target.EXPECTED_PAIRS = copy.deepcopy(original_pairs)
+                    if attack == "mutate":
+                        target.EXPECTED_IDENTITIES.clear()
+                        target.EXPECTED_IDENTITIES.update(copy.deepcopy(attacker_identities))
+                        target.EXPECTED_PAIRS.clear()
+                        target.EXPECTED_PAIRS.update(copy.deepcopy(attacker_pairs))
+                    else:
+                        target.EXPECTED_IDENTITIES = copy.deepcopy(attacker_identities)
+                        target.EXPECTED_PAIRS = copy.deepcopy(attacker_pairs)
+                    with self.assertRaisesRegex(
+                        MappingAuthorityError, "^AUTHORITY_IDENTITY_DRIFT"
+                    ):
+                        target.validate_mapping(
+                            mapping_raw,
+                            water_reference_raw=water_raw,
+                            envelope_raw=ENVELOPE,
+                            rights_raw=rights_raw,
+                        )
+        finally:
+            target.EXPECTED_IDENTITIES = original_identities
+            target.EXPECTED_PAIRS = original_pairs
+
+        # The unchanged repository-sealed fixture stays mapping-only after both
+        # attacks; this does not promote any source-body authentication gate.
+        self.assertEqual(4, self.validate().accepted_mappings)
 
     def test_body_slot_must_remain_unavailable_unverified(self):
         for field, replacement in [
