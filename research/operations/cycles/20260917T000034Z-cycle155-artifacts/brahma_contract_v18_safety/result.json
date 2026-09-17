@@ -1,0 +1,31 @@
+{
+  "cycle_id": "20260917T000034Z",
+  "finding": {
+    "accepted_paths": ["сon.txt", "сom1.txt", "lрт1.txt", "lρt1.txt", "ϲom1.txt", "cօm1.txt", "ꮞom1.txt"],
+    "description": "The reserved-device skeleton translates selected confusables before uppercasing, so lowercase confusables that uppercase into mapped code points bypass the table and are accepted.",
+    "remediation": "Apply case closure before confusable translation, or use one repository-owned closed skeleton mapping that covers both cases, then reject every resulting CON/COM1/LPT1 alias before publication. Retain these seven paths as regressions."
+  },
+  "fresh_matrix": {
+    "callback_count_per_run": 0,
+    "cases_per_run": 86,
+    "false_rejects_per_run": 0,
+    "output_drift": 0,
+    "premature_callback_cases_per_run": 0,
+    "run_a_sha256": "ccde00483058fea0148a75ac8f32b81e9e62c71170074fe48abff9905843b8be",
+    "run_b_sha256": "ccde00483058fea0148a75ac8f32b81e9e62c71170074fe48abff9905843b8be",
+    "runs": 2,
+    "unsafe_accepts_per_run": 7,
+    "untyped_errors_per_run": 0,
+    "valid_accepts_per_run": 8
+  },
+  "identity": {
+    "blobs_verified": 404,
+    "blobs_mismatched": 0,
+    "commit": "69a5de2428ba87c999f55435b8ff8f6d9e5a7636",
+    "parent": "8e7383c3c2165bb95c2a6875733a00041e2bcc7c",
+    "tree": "a0445b2d9e7f4bc00d216308bbbafd32ac468be1"
+  },
+  "retained_suite": {"runs": 2, "tests_per_run": 53, "failures_per_run": 0, "errors_per_run": 0},
+  "runtime_id": "/root/cycle155_contract_v18_safety",
+  "verdict": "REJECT"
+}

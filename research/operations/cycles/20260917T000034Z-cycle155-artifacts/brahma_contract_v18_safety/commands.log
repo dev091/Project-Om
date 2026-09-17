@@ -1,0 +1,22 @@
+runtime=/root/cycle155_contract_v18_safety
+cycle=20260917T000034Z
+target_commit=69a5de2428ba87c999f55435b8ff8f6d9e5a7636
+target_tree=a0445b2d9e7f4bc00d216308bbbafd32ac468be1
+target_parent=8e7383c3c2165bb95c2a6875733a00041e2bcc7c
+
+github_get_pr_info dev091/Project-Om#80
+github_fetch /git/commits/69a5de2428ba87c999f55435b8ff8f6d9e5a7636
+github_fetch /git/trees/a0445b2d9e7f4bc00d216308bbbafd32ac468be1?recursive=1
+github_fetch_blob af536beba603426c0d7c2d95f01489951d3b3ebb
+github_fetch_blob c75aa139e0f9da8758019d6ebcdd0ccbca141d9f
+github_fetch_blob 7c709eeec0d0e8dfff4133d790b1b60d468c21db
+
+complete_checkout_readback=404/404 exact,0 mismatches,2937580 bytes
+PYTHONPATH=cycle155-safety-exact python cycle155-safety-evidence/fresh-adversarial.py
+run-a/fresh.json sha256=ccde00483058fea0148a75ac8f32b81e9e62c71170074fe48abff9905843b8be
+run-b/fresh.json sha256=ccde00483058fea0148a75ac8f32b81e9e62c71170074fe48abff9905843b8be
+fresh-adversarial.py sha256=205b31b64c48cf5bccc112f7956f0bcb95efb16a4d73faa458e093811f9d0218
+artifact_manifest.py sha256=a53f240fa3bd1677a0282ffc1edd552ca7db9638d3c5408f5ec4d5d5859217bd
+python -m unittest discover -s tests -p 'test_artifact_manifest_contract_v*.py' -v
+run-a/retained.log sha256=cc7e1f0fb309ab55688672960d7206a766d0b0de6bd3bb57c46f5d957a425109 exit=0 tests=53
+run-b/retained.log sha256=7a5e35f6463c57573bec4250d3cdd8a92779678b76d62788ce2113a6004dc30b exit=0 tests=53
