@@ -187,6 +187,8 @@ def git_blob_sha1(data: bytes) -> str:
 def _object_no_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
     result: dict[str, object] = {}
     for key, value in pairs:
+        if type(key) is not str:
+            raise TypeError("JSON object key must be exact built-in str")
         if key in result:
             raise ValueError(f"duplicate JSON key: {key}")
         result[key] = value
@@ -261,6 +263,33 @@ def _exact_bool(value: object, name: str) -> bool:
     return value
 
 
+def _require_exact_str_keys(value: dict[object, object], name: str) -> None:
+    """Reject caller-owned key subclasses before mapping operations.
+
+    Iteration over an exact built-in ``dict`` yields its stored key objects
+    without invoking their ``__hash__`` or ``__eq__`` methods.  The type check
+    therefore happens before schema sets, equality, lookup, copying, hashing,
+    or JSON serialization can dispatch caller-controlled key callbacks.
+    """
+
+    for key in value:
+        if type(key) is not str:
+            raise TypeError(f"{name} keys must be exact built-in str")
+
+
+def _preflight_entry_key_boundaries(entries: object, name: str) -> None:
+    """Check a complete entry sequence before inspecting any entry schema."""
+
+    if type(entries) is not list:
+        raise TypeError(f"{name} must be an exact built-in list")
+    if not entries:
+        raise ValueError(f"{name} must be a non-empty list")
+    for index, item in enumerate(entries):
+        if type(item) is not dict:
+            raise TypeError(f"{name}[{index}] must be an exact built-in dict")
+        _require_exact_str_keys(item, f"{name}[{index}]")
+
+
 def _reserved_device_stem(component: str) -> str:
     """Return a conservative Windows-device comparison skeleton."""
 
@@ -329,16 +358,11 @@ def validate_entries(entries: object, name: str, *, content: bool = True) -> tup
 
     # Exact built-ins are required before truth testing, iteration or copying;
     # list/dict subclasses may execute caller code from special methods.
-    if type(entries) is not list:
-        raise TypeError(f"{name} must be an exact built-in list")
-    if not entries:
-        raise ValueError(f"{name} must be a non-empty list")
+    _preflight_entry_key_boundaries(entries, name)
     normalized: list[dict[str, object]] = []
     paths: list[str] = []
     for index, item in enumerate(entries):
         expected = _PAYLOAD_KEYS if content else _CHANGED_KEYS
-        if type(item) is not dict:
-            raise TypeError(f"{name}[{index}] must be an exact built-in dict")
         if set(item) != expected:
             raise ValueError(f"{name}[{index}] has an invalid schema")
         path = _validate_path(item["path"], f"{name}[{index}].path")
@@ -384,13 +408,9 @@ def root_preimage(entries: list[dict[str, object]]) -> bytes:
 
     if type(entries) is not list:
         raise ValueError("entries must be an exact built-in list")
-    if not entries:
-        raise ValueError("entries must be a non-empty list")
-    # Check nested containers before dict(), set(), schema inspection, or any
-    # other operation that could dispatch caller-controlled methods.
-    for index, entry in enumerate(entries):
-        if type(entry) is not dict:
-            raise TypeError(f"entries[{index}] must be an exact built-in dict")
+    # Check every nested container and key before dict(), set(), equality,
+    # lookup, hashing, or serialization can dispatch caller-controlled code.
+    _preflight_entry_key_boundaries(entries, "entries")
     content = set(entries[0]) == _PAYLOAD_KEYS
     checked = validate_entries(entries, "entries", content=content)
     return b"".join(
@@ -450,8 +470,17 @@ def verify_manifest_contract(manifest: Mapping[str, object]) -> dict[str, object
 
     if type(manifest) is not dict:
         raise TypeError("manifest must be an exact built-in dict")
+    _require_exact_str_keys(manifest, "manifest")
     if set(manifest) != _MANIFEST_KEYS:
         raise ValueError("manifest has missing or extra fields")
+
+    # The top-level schema is now known complete, so nested containers can be
+    # preflighted without risking a missing-key lookup.  Do this before scalar
+    # equality checks or root computation so every schema key is fail-closed.
+    _preflight_entry_key_boundaries(
+        manifest["artifact_payloads"], "artifact_payloads"
+    )
+    _preflight_entry_key_boundaries(manifest["changed_paths"], "changed_paths")
 
     # Validate every scalar's exact built-in type before equality, hashing,
     # length or any other caller-dispatchable operation.
