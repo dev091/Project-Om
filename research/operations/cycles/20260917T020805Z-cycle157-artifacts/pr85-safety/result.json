@@ -1,0 +1,77 @@
+{
+  "completed_at_utc": "2026-09-17T02:46:53Z",
+  "exact_target": {
+    "base_head": "68072972ac31f04b8d729bd0414a377467df3a4f",
+    "base_tree": "a1b2c212fdbce122350bda51d00325efa02bd30e",
+    "head": "6ba684a2df59d1587f26b65d0cba9c9103e6d707",
+    "pull_request": 85,
+    "tree": "2237af31547127b531982388deb0857e13f99258"
+  },
+  "findings": {
+    "blocking_unicode_skeleton_gap": {
+      "description": "The ASCII-target-only profile destroys the complete UTS #39 equivalence classes for superscript reserved devices. Six direct COM/LPT aliases and all tested nested/case/extension variants are accepted.",
+      "direct_aliases": [
+        "COM\\u02E1", "COM\\u18F3", "COM\\u14BE",
+        "LPT\\u02E1", "LPT\\u18F3", "LPT\\u14BE"
+      ],
+      "fresh_variants_accepted_per_run": 18,
+      "systematic_unsafe_accepts_per_run": 6
+    },
+    "profile_not_idempotent": {
+      "description": "The complete pinned mapping is idempotent on all 6,712 source rows, but the filtered repository profile has 41 one-pass versus two-pass drifts; therefore the one-pass project transform does not inherit UTS #39's no-recursion property.",
+      "official_failures": 0,
+      "profile_failures": 41
+    },
+    "profile_order_not_enforced": {
+      "description": "With the mutated bytes and digest deliberately rebound, swapping two rows is accepted even though the documented generated profile requires source-scalar order.",
+      "scope": "semantic future-profile invariant; current exact profile bytes remain correctly sorted and hash-bound"
+    },
+    "path_resource_bound_missing": {
+      "description": "A 10,000-character single path component is accepted despite the portable-path contract and no explicit component/path/input-size limit is enforced.",
+      "scope": "inherited manifest/path boundary, not introduced by PR #85"
+    },
+    "unicode_runtime_not_version_bound": {
+      "description": "The v18.0.0 profile is interpreted with Python unicodedata 15.0.0; 60 profile source scalars are unknown to that runtime and there is no fail-closed version guard.",
+      "profile_version": "18.0.0",
+      "runtime_version": "15.0.0",
+      "unknown_profile_sources": 60
+    }
+  },
+  "fresh_matrix": {
+    "cases_per_run": 138,
+    "expected_accepts_per_run": 13,
+    "expected_rejects_per_run": 125,
+    "false_rejects_per_run": 0,
+    "premature_callback_cases_per_run": 0,
+    "callback_count_per_run": 0,
+    "unsafe_accepts_per_run": 20,
+    "untyped_errors_per_run": 0,
+    "runs": 2,
+    "output_bytes_per_run": 16949,
+    "output_sha256_per_run": "f15efab0dc281b9280fbae7636a8c93522e9d9ace1f275b45e082f9f459b06db",
+    "output_drift": 0,
+    "systematic_comparisons_per_run": 3988800,
+    "systematic_equivalent_candidates_per_run": 8994
+  },
+  "positive_evidence": {
+    "affected_tests": "22/22 PASS twice",
+    "compileall": "exit 0 twice",
+    "cycle155_aliases": "7/7 rejected",
+    "cycle156_aliases": "10/10 rejected after 10/10 pre-fix accepts",
+    "exact_type_and_callback_attacks": "zero callbacks; typed rejection",
+    "full_suite": "321/321 PASS twice",
+    "profile_current_bytes": "exact regeneration from authenticated source; 2269 rows; 30724 bytes",
+    "safe_water": "7424 bytes, SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6, two runs equal tracked golden"
+  },
+  "scope": "bounded independent software Safety review only; not Metrology, Vishnu, Mahesh, source-body, scientific, physical, Phase 1, authority, promotion, merge or deployment acceptance",
+  "unicode_source": {
+    "access_date_utc": "2026-09-17",
+    "bytes": 763128,
+    "date": "2026-08-06, 01:05:35 GMT",
+    "rows": 6712,
+    "sha256": "6ed3ee967c9dfdf6677d563c9985182fbc50a2efb7d6059cd57b2e2ce18f5b92",
+    "url": "https://www.unicode.org/Public/security/latest/confusables.txt",
+    "version": "18.0.0"
+  },
+  "verdict": "REJECT"
+}

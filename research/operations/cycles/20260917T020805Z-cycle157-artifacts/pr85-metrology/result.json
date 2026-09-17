@@ -1,0 +1,175 @@
+{
+  "schema": "project-om.cycle157.independent-metrology-review.v1",
+  "assignment": "P1-M01",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "verdict": "PASS_BOUNDED_SOFTWARE_REPRODUCIBILITY",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 85,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "6ba684a2df59d1587f26b65d0cba9c9103e6d707",
+    "tree": "2237af31547127b531982388deb0857e13f99258",
+    "base": "68072972ac31f04b8d729bd0414a377467df3a4f",
+    "exact_head_checkout": true,
+    "commit_rehash_match": true,
+    "tree_match": true,
+    "changed_files": 4,
+    "tracked_diff_exit_after_runs": 0,
+    "cached_diff_exit_after_runs": 0,
+    "final_porcelain_clean": true,
+    "commit_signature": "unsigned"
+  },
+  "changed_blobs": {
+    "docs/cycle157-unicode-device-profile.md": "6594e6362746f90509389e3c564b199072a002ec",
+    "src/council/artifact_manifest.py": "72250df2a53e4ad9665c286da74607099a56bb89",
+    "src/council/data/confusables-18.0.0-ascii.txt": "9b96acb6589e5ad2ed2271517826cd9f871e5694",
+    "tests/test_artifact_manifest_unicode_profile.py": "9228d377d30c369f42704a06283572d92a5f3bd4"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "implementation": "CPython",
+    "unicode_database": "15.0.0",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39"
+  },
+  "primary_source_profile": {
+    "official_url": "https://www.unicode.org/Public/security/latest/confusables.txt",
+    "official_uts39_url": "https://www.unicode.org/reports/tr39/",
+    "official_header_independently_observed": {
+      "date": "2026-08-06, 01:05:35 GMT",
+      "version": "18.0.0",
+      "description": "Unicode Security Mechanisms for UTS #39"
+    },
+    "retained_upstream_body": {
+      "bytes": 763128,
+      "sha256": "6ed3ee967c9dfdf6677d563c9985182fbc50a2efb7d6059cd57b2e2ce18f5b92",
+      "parsed_rows": 6712
+    },
+    "selection_rule": "single-code-point source rows with entirely ASCII target sequences",
+    "selected_entries": 2269,
+    "unique_sources": 2269,
+    "strict_source_order": true,
+    "row_grammar_valid": true,
+    "all_targets_ascii": true,
+    "generated_profile_bytes": 30724,
+    "generated_profile_sha256": "722d2d268509b77425a95da411696b0a276821a77810bcd8f7a34fc8ff7781ab",
+    "generated_exactly_matches_committed": true,
+    "profile_reconstruction_exit": 0
+  },
+  "loader_contract": {
+    "bound_fields": [
+      "path",
+      "byte_length",
+      "sha256",
+      "ascii_decode",
+      "terminal_lf",
+      "provenance_headers",
+      "entry_count",
+      "row_grammar",
+      "unique_source",
+      "unicode_scalar",
+      "ascii_target"
+    ],
+    "tamper_cases_per_run": 11,
+    "tamper_false_accepts_per_run": 0,
+    "runtime_network_used": false,
+    "caller_mapping_parameter_count": 0
+  },
+  "compileall": {
+    "exit": 0,
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "full_suite": [
+    {
+      "pythonhashseed": 271,
+      "tests": 321,
+      "exit": 0,
+      "elapsed_seconds": 28.184,
+      "log_bytes": 56937,
+      "log_sha256": "9d081e9f1f6016f507e13b3df48f2c173940e2dfb7afb52912df7967da14ce71"
+    },
+    {
+      "pythonhashseed": 991,
+      "tests": 321,
+      "exit": 0,
+      "elapsed_seconds": 28.451,
+      "log_bytes": 56937,
+      "log_sha256": "f374d880247d726e53711b8a109ea12dabdeef7ef6e56bcb287c26e9fa2130b6"
+    }
+  ],
+  "safe_water": {
+    "runs": 2,
+    "pythonhashseeds": [271, 991],
+    "exits": [0, 0],
+    "stderr_bytes_each": 0,
+    "bytes_each": 7424,
+    "sha256_each": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "both_byte_identical_to_tracked_golden": true
+  },
+  "fresh_perturbations_per_run": {
+    "pythonhashseeds": [271, 991],
+    "fixed_invalid_aliases": 12,
+    "generated_one_substitution_aliases": 6683,
+    "invalid_total": 6695,
+    "unsafe_accepts": 0,
+    "invalid_untyped_errors": 0,
+    "valid_controls": 11,
+    "false_rejects": 0,
+    "identity_drifts": 0,
+    "root_drifts": 0,
+    "hostile_callback_cases": 5,
+    "premature_callback_or_untyped_failures": 0,
+    "tamper_cases": 11,
+    "tamper_failures": 0,
+    "root_preimage_bytes": 380,
+    "root_sha256": "555918f6f1a538b4c8de713470b378b838b0e0dcc815adc384fe473cff2f152a",
+    "root_repeat_equal": true,
+    "root_direct_hash_matches": true,
+    "input_unchanged": true,
+    "deterministic_sections_identical_across_seeds": true,
+    "elapsed_seconds": [0.22472, 0.230504],
+    "max_rss_kib": [23148, 23148],
+    "probe_sha256": "0d36acd64953572efcd961d772132cb51843fe5e0948b7a0c2d5feeefbbc3e6c"
+  },
+  "retained_failures": {
+    "preliminary_same_tree_seed991_interrupted": true,
+    "preliminary_retry_count": 1,
+    "preliminary_retry_passed": true,
+    "raw_partial_log_retained": false,
+    "raw_partial_log_limitation_recorded": true,
+    "exact_head_runs_retried": false,
+    "optional_usr_bin_time_missing": true,
+    "candidate_code_changed": false
+  },
+  "artifact_hashes": {
+    "full-seed271.log": "9d081e9f1f6016f507e13b3df48f2c173940e2dfb7afb52912df7967da14ce71",
+    "full-seed991.log": "f374d880247d726e53711b8a109ea12dabdeef7ef6e56bcb287c26e9fa2130b6",
+    "fresh-seed271.json": "10ad123df6cd1cbcda8f7a71bdaf17ede1c3e27c266a2a0645b1820b3a4c2518",
+    "fresh-seed991.json": "d50355cfafddbaddbed72d221b47e613208c266f87850f2ad1e9f3ce2d5d5aad",
+    "profile-reconstruction.json": "62bb638e72811ed1f502bedf574218960ef6d0b8309de5b851a5311e07f57090",
+    "provenance.txt": "591ab304b52e3d31081330acb343606911bc86d9f2b29baeb87fb425c5c0aa0b",
+    "water-seed271.json": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "water-seed991.json": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "limitations": [
+    "The host Unicode database is 15.0.0 while the pinned profile is UTS #39 18.0.0; the committed explicit mappings were exercised, but this does not prove behavior under every Unicode runtime version.",
+    "The official Unicode endpoint independently corroborated the version/date header; the retained 763128-byte body was an existing cycle artifact rather than a second local-network download, so its byte hash is reproducible but acquisition independence is limited.",
+    "The generated alias matrix exhausts bounded one-profile-substitution constructions, not all multi-code-point combinations, operating systems, filesystems or Python implementations.",
+    "One preliminary interrupted run lost its raw partial bytes because of a reviewer path error; the interruption and limitation are retained explicitly. The two acceptance runs were later performed on the reconstructed exact commit without retry.",
+    "Safe-water is deterministic analytical model output, not an experimental or physical result."
+  ],
+  "safety_output_read": false,
+  "safety_acceptance": false,
+  "vishnu_acceptance": false,
+  "mahesh_acceptance": false,
+  "source_body_authority_issued": false,
+  "scientific_capability_certified": false,
+  "physical_validation": false,
+  "authority_issued": false,
+  "promotions": 0,
+  "merge_approval": false,
+  "deployment_approval": false,
+  "phase1_complete": false
+}
