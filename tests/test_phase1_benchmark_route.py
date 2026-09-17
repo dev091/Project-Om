@@ -15,10 +15,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from src.brahma import phase1_benchmark as benchmark_module
 from src.brahma.core import BrahmaEngine
 from src.brahma.schemas import BrahmaResearchRequest
 from src.brahma.phase1_benchmark import (
-    build, encode, parse_request, trusted_checkout_revision,
+    _execution_metadata, build, encode, parse_request, trusted_checkout_revision,
     validate_authoritative_launch_receipt, validate_candidate_run,
     REQUEST, REFERENCE,
 )
@@ -189,16 +190,70 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
                     ['git', '-C', str(root), 'worktree', 'remove', '--force',
                      str(checkout)], check=True, capture_output=True, timeout=60)
 
-    def test_direct_library_is_explicitly_non_authoritative(self):
+    def test_direct_library_metadata_cannot_authenticate_execution(self):
         run = build(self.raw, code_revision=REV)
-        receipt = run['launch_receipt']
-        self.assertEqual('NON_AUTHORITATIVE_DIRECT_LIBRARY', receipt['authority'])
-        self.assertEqual('DIRECT_LIBRARY_NON_AUTHORITATIVE', receipt['launch_mode'])
-        self.assertEqual('NOT_PROVEN', receipt['cache_policy'])
-        with self.assertRaisesRegex(ValueError, 'AUTHORITATIVE_LAUNCH_RECEIPT_REQUIRED'):
+        metadata = run['execution_metadata']
+        self.assertNotIn('launch_receipt', run)
+        self.assertNotIn('authority', metadata)
+        self.assertEqual('NONE_OUTPUT_CANNOT_AUTHENTICATE_PROCESS',
+                         metadata['authentication'])
+        self.assertEqual('DIRECT_LIBRARY_REPORTED', metadata['reported_mode'])
+        self.assertFalse(metadata['reported_mode_is_authoritative'])
+        self.assertTrue(metadata['external_acceptance_required'])
+        self.assertEqual('NOT_PROVEN', metadata['reported_cache_policy'])
+        with self.assertRaisesRegex(ValueError,
+                                    'OUTPUT_CONTAINED_PROVENANCE_NOT_AUTHORITY'):
             validate_authoritative_launch_receipt(run)
 
-    def test_launcher_receipt_handoff_and_path_substitution(self):
+    def test_cycle172_global_injection_and_reseal_cannot_mint_authority(self):
+        forged = build(self.raw, code_revision=REV)
+        forged.pop('run_sha256')
+        forged['execution_metadata'] = _execution_metadata(
+            REV, 'ISOLATED_LAUNCHER_REPORTED')
+        blueprint = forged.pop('blueprint')
+        blueprint.pop('provenance_fingerprint')
+        blueprint['provenance_fingerprint'] = sha256(encode({
+            'run': forged, 'blueprint': blueprint})).hexdigest()
+        forged['blueprint'] = blueprint
+        forged['run_sha256'] = sha256(encode(forged)).hexdigest()
+
+        # A resealed mode mutation is not the complete canonical run.
+        with self.assertRaisesRegex(ValueError, 'COMPLETE_CANONICAL_RUN_MISMATCH'):
+            validate_candidate_run(forged)
+
+        # Reproduce Cycle 172's exact mutable-global route.  The reported mode
+        # may change, but the output has no authority field and the legacy
+        # authoritative boundary still fails closed.
+        injected_metadata = _execution_metadata(
+            REV, 'ISOLATED_LAUNCHER_REPORTED')
+        with patch.dict(benchmark_module.__dict__, {
+                '_PROJECT_OM_EXECUTION_METADATA': injected_metadata}):
+            forged = build(self.raw, code_revision=REV)
+        metadata = forged['execution_metadata']
+        self.assertNotIn('authority', metadata)
+        self.assertFalse(metadata['reported_mode_is_authoritative'])
+        self.assertEqual('NONE_OUTPUT_CANNOT_AUTHENTICATE_PROCESS',
+                         metadata['authentication'])
+        with self.assertRaisesRegex(ValueError,
+                                    'OUTPUT_CONTAINED_PROVENANCE_NOT_AUTHORITY'):
+            validate_authoritative_launch_receipt(forged)
+
+        legacy = deepcopy(forged)
+        legacy['launch_receipt'] = {
+            'schema': 'om-phase1-launch-receipt/v1',
+            'authority': 'AUTHORITATIVE_LAUNCHER',
+        }
+        legacy.pop('run_sha256')
+        legacy_blueprint = legacy.pop('blueprint')
+        legacy_blueprint.pop('provenance_fingerprint')
+        legacy_blueprint['provenance_fingerprint'] = sha256(encode({
+            'run': legacy, 'blueprint': legacy_blueprint})).hexdigest()
+        legacy['blueprint'] = legacy_blueprint
+        legacy['run_sha256'] = sha256(encode(legacy)).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'LEGACY_OUTPUT_AUTHORITY_FORBIDDEN'):
+            validate_candidate_run(legacy)
+
+    def test_launcher_metadata_handoff_and_path_substitution(self):
         root = REQUEST.parents[1]
         launcher = Path('tools/run_phase1_benchmark.py')
         with tempfile.TemporaryDirectory() as parent:
@@ -227,15 +282,23 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
                 self.assertFalse(marker.exists())
                 self.assertEqual(first.stdout, second.stdout)
                 run = json.loads(first.stdout)
-                receipt = run['launch_receipt']
-                self.assertEqual('AUTHORITATIVE_LAUNCHER', receipt['authority'])
-                self.assertEqual('ISOLATED_ONE_SHOT_FD_FRESH_CACHE',
-                                 receipt['launch_mode'])
+                metadata = run['execution_metadata']
+                self.assertNotIn('launch_receipt', run)
+                self.assertNotIn('authority', metadata)
+                self.assertEqual('NONE_OUTPUT_CANNOT_AUTHENTICATE_PROCESS',
+                                 metadata['authentication'])
+                self.assertEqual('ISOLATED_LAUNCHER_REPORTED',
+                                 metadata['reported_mode'])
+                self.assertFalse(metadata['reported_mode_is_authoritative'])
+                self.assertTrue(metadata['external_acceptance_required'])
                 self.assertEqual(run['declared_code_revision'],
-                                 receipt['declared_code_revision'])
-                body = dict(receipt)
-                digest = body.pop('receipt_sha256')
+                                 metadata['declared_code_revision'])
+                body = dict(metadata)
+                digest = body.pop('metadata_sha256')
                 self.assertEqual(digest, sha256(encode(body)).hexdigest())
+                with self.assertRaisesRegex(
+                        ValueError, 'OUTPUT_CONTAINED_PROVENANCE_NOT_AUTHORITY'):
+                    validate_authoritative_launch_receipt(run)
 
                 # Cycle 171's public child selector no longer exists. A caller
                 # cannot point the launcher at a populated external cache.

@@ -1,14 +1,15 @@
-"""Authoritative cache-free launcher for the bounded Phase 1 benchmark.
+"""Cache-free launcher for the bounded Phase 1 benchmark.
 
 Invoke this tracked source as ``python -I tools/run_phase1_benchmark.py``.
 The parent verifies the checkout with an absolute trusted Git executable, creates
 a fresh external cache, and performs a one-shot challenge/response over a private
-inherited socket before the child imports repository code. The deterministic
-launch receipt is part of the hashed benchmark output; the random challenge is
-never written to argv, the environment, or output.
+inherited socket before the child imports repository code. Deterministic content
+metadata is part of the hashed benchmark output; the random challenge is never
+written to argv, the environment, or output.
 
-This is provenance and integrity coordination. It is not isolation from a
-malicious process running as the same operating-system user.
+This is a local integrity check, not provenance authentication or isolation from
+a malicious process running as the same operating-system user. Exact-head
+acceptance requires external repository/workflow evidence.
 """
 from __future__ import annotations
 
@@ -136,11 +137,14 @@ def _fresh_cache(path: Path, *, require_empty: bool = True) -> Path:
     return resolved
 
 
-def _receipt(checkout: dict[str, str]) -> dict[str, object]:
+def _metadata(checkout: dict[str, str]) -> dict[str, object]:
+    """Describe deterministic content; this object is not an attestation."""
     body: dict[str, object] = {
-        'schema': 'om-phase1-launch-receipt/v1',
-        'authority': 'AUTHORITATIVE_LAUNCHER',
-        'launch_mode': 'ISOLATED_ONE_SHOT_FD_FRESH_CACHE',
+        'schema': 'om-phase1-execution-metadata/v1',
+        'authentication': 'NONE_OUTPUT_CANNOT_AUTHENTICATE_PROCESS',
+        'reported_mode': 'ISOLATED_LAUNCHER_REPORTED',
+        'reported_mode_is_authoritative': False,
+        'external_acceptance_required': True,
         'declared_code_revision': checkout['revision'],
         'declared_tree': checkout['tree'],
         'repository_root_binding': 'GIT_TOPLEVEL_EQUALS_TRACKED_LAUNCHER_ROOT',
@@ -148,10 +152,10 @@ def _receipt(checkout: dict[str, str]) -> dict[str, object]:
         'launcher_sha256': hashlib.sha256(SELF.read_bytes()).hexdigest(),
         'benchmark_path': 'src/brahma/phase1_benchmark.py',
         'benchmark_sha256': hashlib.sha256(BENCHMARK.read_bytes()).hexdigest(),
-        'cache_policy': 'PARENT_CREATED_EMPTY_EXTERNAL_PREFIX',
+        'reported_cache_policy': 'PARENT_CREATED_EMPTY_EXTERNAL_PREFIX',
         'python_isolated': True,
     }
-    body['receipt_sha256'] = hashlib.sha256(_canonical(body)).hexdigest()
+    body['metadata_sha256'] = hashlib.sha256(_canonical(body)).hexdigest()
     return body
 
 
@@ -212,9 +216,9 @@ def _run_child(arguments: list[str], channel: socket.socket) -> int:
     checkout = _verify_checkout()
     if message['revision'] != checkout['revision'] or message['tree'] != checkout['tree']:
         raise LauncherError('PARENT_CHECKOUT_BINDING_MISMATCH')
-    receipt = _receipt(checkout)
-    proof = hashlib.sha256(challenge_bytes + _canonical(receipt)).hexdigest()
-    _send_frame(channel, {'proof': proof, 'receipt': receipt})
+    metadata = _metadata(checkout)
+    proof = hashlib.sha256(challenge_bytes + _canonical(metadata)).hexdigest()
+    _send_frame(channel, {'proof': proof, 'metadata': metadata})
     go = _recv_frame(channel)
     expected_go = hashlib.sha256(challenge_bytes + b':GO').hexdigest()
     if go != {'go': expected_go}:
@@ -225,7 +229,7 @@ def _run_child(arguments: list[str], channel: socket.socket) -> int:
     sys.argv = ['src.brahma.phase1_benchmark', *arguments]
     runpy.run_module(
         'src.brahma.phase1_benchmark', run_name='__main__', alter_sys=True,
-        init_globals={'_PROJECT_OM_LAUNCH_RECEIPT': receipt})
+        init_globals={'_PROJECT_OM_EXECUTION_METADATA': metadata})
     return 0
 
 
@@ -237,15 +241,15 @@ def _child_environment() -> dict[str, str]:
     return env
 
 
-def _verify_output(raw: bytes, receipt: dict[str, object]) -> None:
+def _verify_output(raw: bytes, metadata: dict[str, object]) -> None:
     try:
         result = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise LauncherError('CHILD_OUTPUT_NOT_CANONICAL_JSON') from exc
-    if not isinstance(result, dict) or result.get('launch_receipt') != receipt:
-        raise LauncherError('AUTHORITATIVE_LAUNCH_RECEIPT_MISSING')
-    if result.get('declared_code_revision') != receipt['declared_code_revision']:
-        raise LauncherError('OUTPUT_REVISION_RECEIPT_MISMATCH')
+    if not isinstance(result, dict) or result.get('execution_metadata') != metadata:
+        raise LauncherError('EXPECTED_EXECUTION_METADATA_MISSING')
+    if result.get('declared_code_revision') != metadata['declared_code_revision']:
+        raise LauncherError('OUTPUT_REVISION_METADATA_MISMATCH')
     digest = result.pop('run_sha256', None)
     if digest != hashlib.sha256(_canonical(result)).hexdigest():
         raise LauncherError('OUTPUT_RUN_DIGEST_MISMATCH')
@@ -284,9 +288,9 @@ def _run_parent(arguments: list[str]) -> int:
                                  'revision': checkout['revision'],
                                  'tree': checkout['tree']})
             response = _recv_frame(parent)
-            receipt = _receipt(checkout)
-            expected_proof = hashlib.sha256(challenge + _canonical(receipt)).hexdigest()
-            if response != {'proof': expected_proof, 'receipt': receipt}:
+            metadata = _metadata(checkout)
+            expected_proof = hashlib.sha256(challenge + _canonical(metadata)).hexdigest()
+            if response != {'proof': expected_proof, 'metadata': metadata}:
                 raise LauncherError('CHILD_HANDOFF_PROOF_MISMATCH')
             _send_frame(parent, {'go': hashlib.sha256(challenge + b':GO').hexdigest()})
             stdout, stderr = process.communicate(timeout=120)
@@ -302,7 +306,7 @@ def _run_parent(arguments: list[str]) -> int:
         if process.returncode != 0:
             sys.stderr.buffer.write(stderr)
             return process.returncode
-        _verify_output(stdout, receipt)
+        _verify_output(stdout, metadata)
         sys.stdout.buffer.write(stdout)
         if stderr:
             sys.stderr.buffer.write(stderr)
