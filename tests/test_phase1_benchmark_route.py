@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 import py_compile
 import shutil
+import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -17,7 +19,8 @@ from src.brahma.core import BrahmaEngine
 from src.brahma.schemas import BrahmaResearchRequest
 from src.brahma.phase1_benchmark import (
     build, encode, parse_request, trusted_checkout_revision,
-    validate_candidate_run, REQUEST, REFERENCE,
+    validate_authoritative_launch_receipt, validate_candidate_run,
+    REQUEST, REFERENCE,
 )
 from src.mahesh.core import GovernanceDecision, SafetyDecision
 from src.vishnu.core import VishnuEngine
@@ -181,6 +184,116 @@ class Phase1BenchmarkRouteTests(unittest.TestCase):
                 replay = subprocess.run(command, cwd=checkout, check=True,
                                         capture_output=True, text=True, timeout=60)
                 self.assertEqual(clean.stdout, replay.stdout)
+            finally:
+                subprocess.run(
+                    ['git', '-C', str(root), 'worktree', 'remove', '--force',
+                     str(checkout)], check=True, capture_output=True, timeout=60)
+
+    def test_direct_library_is_explicitly_non_authoritative(self):
+        run = build(self.raw, code_revision=REV)
+        receipt = run['launch_receipt']
+        self.assertEqual('NON_AUTHORITATIVE_DIRECT_LIBRARY', receipt['authority'])
+        self.assertEqual('DIRECT_LIBRARY_NON_AUTHORITATIVE', receipt['launch_mode'])
+        self.assertEqual('NOT_PROVEN', receipt['cache_policy'])
+        with self.assertRaisesRegex(ValueError, 'AUTHORITATIVE_LAUNCH_RECEIPT_REQUIRED'):
+            validate_authoritative_launch_receipt(run)
+
+    def test_launcher_receipt_handoff_and_path_substitution(self):
+        root = REQUEST.parents[1]
+        launcher = Path('tools/run_phase1_benchmark.py')
+        with tempfile.TemporaryDirectory() as parent:
+            checkout = Path(parent) / 'isolated-checkout'
+            subprocess.run(
+                ['git', '-C', str(root), 'worktree', 'add', '--detach',
+                 str(checkout), 'HEAD'], check=True, capture_output=True,
+                timeout=60)
+            try:
+                fake_bin = Path(parent) / 'fake-bin'
+                fake_bin.mkdir()
+                marker = Path(parent) / 'fake-git-used'
+                fake_git = fake_bin / 'git'
+                fake_git.write_text(
+                    '#!/bin/sh\necho used > "' + str(marker) + '"\n'
+                    'echo 0000000000000000000000000000000000000000\n',
+                    encoding='utf-8')
+                fake_git.chmod(0o755)
+                env = dict(os.environ)
+                env['PATH'] = str(fake_bin)
+                command = [sys.executable, '-I', str(checkout / launcher)]
+                first = subprocess.run(command, cwd=checkout, env=env, check=True,
+                                       capture_output=True, text=True, timeout=60)
+                second = subprocess.run(command, cwd=checkout, env=env, check=True,
+                                        capture_output=True, text=True, timeout=60)
+                self.assertFalse(marker.exists())
+                self.assertEqual(first.stdout, second.stdout)
+                run = json.loads(first.stdout)
+                receipt = run['launch_receipt']
+                self.assertEqual('AUTHORITATIVE_LAUNCHER', receipt['authority'])
+                self.assertEqual('ISOLATED_ONE_SHOT_FD_FRESH_CACHE',
+                                 receipt['launch_mode'])
+                self.assertEqual(run['declared_code_revision'],
+                                 receipt['declared_code_revision'])
+                body = dict(receipt)
+                digest = body.pop('receipt_sha256')
+                self.assertEqual(digest, sha256(encode(body)).hexdigest())
+
+                # Cycle 171's public child selector no longer exists. A caller
+                # cannot point the launcher at a populated external cache.
+                populated = Path(parent) / 'caller-cache'
+                populated.mkdir()
+                (populated / 'attacker.pyc').write_bytes(b'caller supplied')
+                direct = subprocess.run(
+                    command + ['--cache-isolated-child', str(populated)],
+                    cwd=checkout, env=env, check=False, capture_output=True,
+                    text=True, timeout=60)
+                self.assertNotEqual(0, direct.returncode)
+                self.assertNotIn('CACHE_MARKER', direct.stdout)
+
+                # Even a same-user emulation of the private descriptor protocol
+                # cannot supply a pre-populated repository cache namespace.
+                cache = Path(parent) / 'protocol-cache'
+                injected = cache.joinpath(*checkout.resolve().parts[1:]) / (
+                    'src/brahma/__pycache__/phase1_benchmark.pyc')
+                injected.parent.mkdir(parents=True)
+                injected.write_bytes(b'caller populated cache')
+                channel, inherited = socket.socketpair()
+                try:
+                    try:
+                        saved = os.dup(198)
+                    except OSError:
+                        saved = None
+                    os.dup2(inherited.fileno(), 198, inheritable=True)
+                    try:
+                        attacked = subprocess.Popen(
+                            [sys.executable, '-I', '-X',
+                             'pycache_prefix=' + str(cache), str(checkout / launcher)],
+                            cwd=checkout, env=env, stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            pass_fds=(198,))
+                    finally:
+                        if saved is None:
+                            os.close(198)
+                        else:
+                            os.dup2(saved, 198, inheritable=True)
+                            os.close(saved)
+                    trusted_git = shutil.which('git', path=os.defpath)
+                    self.assertIsNotNone(trusted_git)
+                    revision = subprocess.check_output(
+                        [trusted_git, '-C', str(checkout), 'rev-parse', 'HEAD'],
+                        text=True).strip()
+                    tree = subprocess.check_output(
+                        [trusted_git, '-C', str(checkout), 'rev-parse',
+                         'HEAD^{tree}'], text=True).strip()
+                    message = encode({'cache': str(cache), 'challenge': '11' * 32,
+                                      'revision': revision, 'tree': tree})
+                    channel.sendall(struct.pack('!I', len(message)) + message)
+                    _stdout, attack_error = attacked.communicate(timeout=60)
+                    self.assertEqual(2, attacked.returncode)
+                    self.assertIn('REPOSITORY_CACHE_NAMESPACE_NOT_FRESH',
+                                  attack_error.decode())
+                finally:
+                    channel.close()
+                    inherited.close()
             finally:
                 subprocess.run(
                     ['git', '-C', str(root), 'worktree', 'remove', '--force',
