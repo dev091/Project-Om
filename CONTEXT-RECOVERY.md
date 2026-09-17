@@ -3,22 +3,44 @@
 Repository: `dev091/Project-Om`.
 This root file is a navigation alias, not a live status record or a new research ledger.
 
-## Reconciled review candidate — September 16, 2026 ET
+## Latest bounded implementation — September 17, 2026 UTC
+
+Read [PR90 verified implementation and remaining gates](research/operations/checkpoints/pr90-analytical-closure-verified.json).
+The tested executable candidate is PR90 head
+`b423956b8237ca232d3bd3a59681ae397644edea`, tree
+`cc70b1d840ad1211f29aae0ad3c4258276cb9b08`. All 533 files of reviewed PR89
+are unchanged; ten new files provide an analytical request-to-report preview,
+a separate rational numerical check, the previously local complete-context
+publication guard, tests and exact-head CI. Full suite: 606/606 twice on Python
+3.12.14; preview and original water replays deterministic; full-context guard PASS.
+
+This is an ANALYTICAL PREVIEW, not an authority-backed SafeWaterBlueprint.
+`python -m src.brahma.phase1 --require-acceptance` deliberately returns exit 3.
+Source bodies remain unauthenticated 0/4; strict current blueprint authority,
+workbench institutional findings, fresh PR90 review and maintainer acceptance
+remain. No main merge, physical action or Phase1 completion is implied.
+
+The [Cycle158 PR89 recovery receipt](research/operations/cycles/20260917T033928Z-cycle158-pr89-source-mapping-authority-recovery.md)
+records scoped independent Safety and Metrology passes for PR89
+`b260c839bbe0c62ef8848c330a44b57a6d221557`. Do not repeat its repaired
+public-table issue or transfer those approvals to PR90. No independent reviewer
+runtime was invoked by the PR90 implementation pass. Refetch current refs and
+newer review evidence before using this checkpoint as current status.
+
+## Historical reconciled PR88 candidate — September 16, 2026 ET
 
 Read [the combined PR88 remaining-work handoff](research/operations/checkpoints/pr88-reconciled-remaining-work.json)
-and [the executed validation receipt](research/operations/validation/pr88-reconciled-closure.md).
-The proposed single next review target is PR88 head
-`46223a92b0984fdf8b2ba47d9d7454b3eb1fd76d`, tree
-`62d81bff59dcfbeebd06b9a3b03d69671183d378`. It preserves both PR87 and prior
+and [the executed validation receipt](research/operations/validation/pr88-reconciled-closure.md)
+for the earlier head `46223a92b0984fdf8b2ba47d9d7454b3eb1fd76d`, tree
+`62d81bff59dcfbeebd06b9a3b03d69671183d378`. It preserved both PR87 and prior
 PR88 histories, their 525 identical common files, and all eight audit/support
-files. Final exact-head CI passed 556/556 tests under each of two seeds; both
+files. Its exact-head CI passed 556/556 tests under each of two seeds; both
 layout auditors and the unchanged analytical-water output passed.
 
-The 108-file assembly is complete as a draft candidate; do not repeat it or count
-it twice. Four identity mappings are valid, while publisher-authenticated bodies
-remain 0/4. Fresh independent reviews of this final combined head and separate
-rights/source-evidence work remain. No main merge, scientific acceptance or live
-reviewer is implied. Re-fetch refs and later dispositions before current claims.
+The 108-file assembly is complete as a draft-candidate dependency; do not repeat
+it or count it twice. The subsequent two-file source-mapping authority repair and
+PR89 review evidence above supersede this as a current review assignment.
+Historical results apply to their own heads, not automatically to successors.
 
 ## Earlier parallel PR87 checkpoint — retained history
 
@@ -26,7 +48,7 @@ Read [PR87 integration checkpoint](research/operations/checkpoints/pr87-source-m
 and [its validation receipt](research/operations/validation/pr87-integration-verified.md)
 for the earlier parallel lead-assistant integration work. Its exact head
 `294235acce6b89907b4dbf605a4e5ea5b94d7a9f` and 532-test receipts remain
-historical; that head is now an ancestor of the proposed combined PR88 candidate.
+historical; that head is an ancestor of the combined PR88 candidate.
 Prior results are not relabelled as new-head execution or independent approval.
 The older PR82 handoff below is also history, not a current review assignment.
 No imaginary specialist lifecycle is completed by this navigation update.
@@ -97,6 +119,10 @@ physical fabrication or arbitrary matter creation.
 - Nonempty metadata plus blank content means a body-read failure, not empty data.
 - Use the documented complete-blob reader for large files. Do not certify a
   truncated body, or call a snapshot index live without verifying source hashes.
+- For new index publication, generate the entire index/summary/body set from one
+  pinned source commit and run the PR90 validate_context_publication.py guard.
+  Its bundle consistency result does not certify moving-branch freshness;
+  separately verify current source blob identities before publication/use.
 - Report the actual failed tool/path/ref and error. Do not repeat an unchanged
   failed read indefinitely or replace a successful repository read with a
   generic memory-lookup failure.
@@ -117,7 +143,7 @@ The earlier [PR82 review handoff](research/operations/checkpoints/pr82-review-ha
 and [tracking issue #83](https://github.com/dev091/Project-Om/issues/83) pinned
 head `68072972ac31f04b8d729bd0414a377467df3a4f`. At that earlier checkpoint
 its independent tasks were unassigned; later PR82 reviews, PR86 repair PASS,
-and PR87/PR88 integration evidence must be read separately. Do not reuse an old
+and PR87/PR88/PR89/PR90 evidence must be read separately. Do not reuse an old
 pending/rejected disposition as the status of a different corrected head.
 Preserve historical outcomes rather than editing them retroactively.
 
