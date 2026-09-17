@@ -64,7 +64,7 @@ def evaluate_candidate_process(*, root: str | Path, worker_path: str,
            "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1"}
     try:
         completed = subprocess.run(
-            [sys.executable, str(worker)], cwd=root, env=env, input=request_bytes,
+            [sys.executable, "-I", "-S", str(worker)], cwd=root, env=env, input=request_bytes,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=limits.timeout_seconds,
             check=False,
         )

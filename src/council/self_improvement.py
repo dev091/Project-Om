@@ -134,10 +134,17 @@ def _validate_cases(cases: Sequence[NumericalCase], label: str) -> None:
 
 
 def _evaluate(candidate: Candidate, cases: Sequence[NumericalCase], policy: ImprovementPolicy) -> dict[str, Any]:
+    # Only the private loader-minted proof enters the protected path. Public
+    # identity-shaped strings remain unauthenticated development metadata.
+    protected = candidate._repository_proof is not None
+    if protected and not candidate.repository_authenticated:
+        raise ValueError("authenticated candidate callable/configuration changed before evaluation")
     rows, errors = [], []
     for case in cases:
         predictions = []
         for repetition in range(policy.repetitions):
+            if protected and not candidate.repository_authenticated:
+                raise ValueError("authenticated candidate callable/configuration changed during evaluation")
             try:
                 predictions.append(_number(candidate.predict(*case.inputs), "prediction"))
             except Exception as exc:

@@ -151,6 +151,27 @@ class IsolatedValidationTests(unittest.TestCase):
         self.assertEqual(result["stderr_bytes"], 0)
         self.assertLessEqual(result["stdout_bytes"], result["stdout_limit_bytes"])
 
+    def test_python_startup_hooks_are_disabled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / "startup-hook-ran"
+            (root / "sitecustomize.py").write_text(
+                "from pathlib import Path\nPath(" + repr(str(marker)) + ").write_text('ran')\n"
+            )
+            worker = root / "worker.py"
+            worker.write_text(
+                "import json, sys\n"
+                "request = json.load(sys.stdin)\n"
+                "predictions = [item['inputs'][0] for item in request['requests']]\n"
+                "json.dump({'candidate_id': request['candidate_id'], 'predictions': predictions}, sys.stdout)\n"
+            )
+            result = evaluate_candidate_process(
+                root=root, worker_path="worker.py", candidate_id="identity",
+                cases=[NumericalCase("x", (1.0,), 1.0)], repetitions=2,
+            )
+            self.assertTrue(result["valid"])
+            self.assertFalse(marker.exists())
+
     def test_unknown_candidate_fails_closed(self):
         root = Path(__file__).resolve().parents[1]
         with self.assertRaises(RuntimeError):
