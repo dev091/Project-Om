@@ -1,9 +1,9 @@
-name: PR2 workbench recovery exact-head CI
+name: PR92 exact-head CI carrier
 
 on:
-  push:
-    branches: [phase1/workbench-recovery-cycle160]
-  workflow_dispatch:
+  pull_request:
+    branches:
+      - ci/pr92-ci-base-cycle163
 
 permissions:
   contents: read
@@ -13,8 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout immutable pull-request head
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
@@ -22,14 +24,17 @@ jobs:
       - name: Install repository test dependencies
         run: python -m pip install --disable-pip-version-check --requirement requirements.txt
       - name: Exact source identity
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           git rev-parse HEAD
           git rev-parse HEAD^{tree}
           git status --porcelain=v1
       - name: Compile
         run: python -m compileall -q src examples tests
-      - name: Focused recovery regressions
-        run: python -m unittest -v tests.test_cycle160_workbench_recovery tests.test_repository_trust tests.test_self_improvement tests.test_institutional_workbench
+      - name: Focused Cycle160/161 and retained authority suites
+        run: python -m unittest -v tests.test_cycle161_dynamic_import_closure tests.test_cycle160_workbench_recovery tests.test_repository_trust tests.test_self_improvement tests.test_institutional_workbench
       - name: Full repository tests seed 17
         env:
           PYTHONHASHSEED: '17'
