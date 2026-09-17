@@ -12,8 +12,12 @@ No caller-supplied authentication flag participates in these calculations.
 from __future__ import annotations
 
 from hashlib import sha1, sha256
+from functools import lru_cache
 import json
+from pathlib import Path
 import re
+import sys
+from types import MappingProxyType
 from typing import Mapping
 import unicodedata
 
@@ -150,22 +154,22 @@ _IDENTITY_STRING_FIELDS = frozenset({
     "task_id",
     "vishnu",
 })
-_DEVICE_CONFUSABLE_TRANSLATION = str.maketrans({
-    "\u039f": "O", "\u03bf": "o",  # Greek omicron
-    "\u041c": "M", "\u043c": "m",  # Cyrillic em
-    # Closed Cycle149 policy: these exact characters are device-name skeleton
-    # aliases.  This table is repository-owned and cannot be extended by a
-    # caller-supplied transform.
-    "\u041e": "O", "\u0421": "C",  # Cyrillic O / Es
-    "\u039c": "M", "\u03f9": "C", "\u03a3": "C",  # Greek Mu / lunate sigma (NFKC Sigma)
-    "\u0555": "O",                    # Armenian Oh
-    "\u0420": "P", "\u0422": "T",  # Cyrillic Er / Te
-    "\u03a1": "P",                    # Greek Rho
-    "\u13de": "C",                    # Existing Cherokee Tle policy
-    # Cycle155's seventh recorded fixture is small SE (U+AB9E), not small TLE.
-    # Its uppercase is U+13CE; include it explicitly in this closed project
-    # policy rather than claiming it was covered by the existing TLE entry.
-    "\u13ce": "C",                    # Cherokee Se (Cycle155 explicit alias)
+_CONFUSABLE_PROFILE_PATH = (
+    Path(__file__).with_name("data") / "confusables-18.0.0-ascii.txt"
+)
+_CONFUSABLE_PROFILE_SHA256 = (
+    "8f1c6b3c3ee5616cd0293fa067e851673ce1521e1e452a5d70a96cf7b058ac61"
+)
+_CONFUSABLE_PROFILE_ENTRIES = 2269
+_CONFUSABLE_PROFILE_VERSION = "18.0.0"
+_SUPPORTED_PYTHON = (3, 12)
+_SUPPORTED_UNIDATA_VERSION = "15.0.0"
+# Versioned compatibility deviation retained from the accepted Cycle155 input
+# domain.  UTS #39 v18 has no ASCII prototype for Cherokee small/capital SE;
+# Project OM previously treated them as C only in Windows device-name stems.
+_PROJECT_CONFUSABLE_DEVIATIONS_V1 = MappingProxyType({
+    0xAB9E: "C", 0x13CE: "C",  # Cherokee small/capital SE
+    0xABAE: "C", 0x13DE: "C",  # retained small/capital TLE policy
 })
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 _PORTABLE_FORBIDDEN = frozenset('<>:"|?*')
@@ -177,6 +181,108 @@ _DEFAULT_IGNORABLE_RANGES = (
     (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
     (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF),
 )
+
+
+class UnicodeProfileError(RuntimeError):
+    """The pinned repository-owned Unicode comparison profile is unusable."""
+
+
+def _parse_ascii_confusable_profile(raw: bytes) -> Mapping[int, str]:
+    """Parse the exact repository-owned UTS #39 ASCII-target subset.
+
+    The profile is generated from the pinned Unicode 18.0.0 confusables file
+    identified in its header.  Runtime network retrieval is deliberately absent:
+    both the repository blob and this independently pinned SHA-256 must match.
+    """
+
+    if type(raw) is not bytes:
+        raise TypeError("confusable profile must be exact built-in bytes")
+    if sha256(raw).hexdigest() != _CONFUSABLE_PROFILE_SHA256:
+        raise UnicodeProfileError("confusable profile SHA-256 mismatch")
+    try:
+        lines = raw.decode("ascii", errors="strict").splitlines()
+    except UnicodeDecodeError as exc:
+        raise UnicodeProfileError("confusable profile must be strict ASCII") from exc
+    required_header = {
+        "# project-om-unicode-confusable-profile/v1",
+        "# version=18.0.0",
+        "# upstream_bytes=763128",
+        "# upstream_sha256=6ed3ee967c9dfdf6677d563c9985182fbc50a2efb7d6059cd57b2e2ce18f5b92",
+        "# entries=2269",
+        "# runtime_network=forbidden",
+    }
+    if not required_header.issubset(lines):
+        raise UnicodeProfileError("confusable profile metadata is incomplete")
+    result: dict[int, str] = {}
+    row_re = re.compile(r"([0-9A-F]{6});([0-9A-F]{4}(?: [0-9A-F]{4})*)")
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        match = row_re.fullmatch(line)
+        if match is None:
+            raise UnicodeProfileError("confusable profile contains a malformed row")
+        source = int(match.group(1), 16)
+        target = "".join(chr(int(piece, 16)) for piece in match.group(2).split())
+        if source in result or not target or not target.isascii():
+            raise UnicodeProfileError("confusable profile contains an invalid mapping")
+        result[source] = target
+    if len(result) != _CONFUSABLE_PROFILE_ENTRIES:
+        raise UnicodeProfileError("confusable profile entry count mismatch")
+    return MappingProxyType(result)
+
+
+def _load_ascii_confusable_profile(path: Path) -> Mapping[int, str]:
+    """Fail explicitly on an unsupported runtime or unavailable profile."""
+
+    if sys.version_info[:2] != _SUPPORTED_PYTHON:
+        raise UnicodeProfileError(
+            f"unsupported Python runtime: expected 3.12.x, got {sys.version_info.major}."
+            f"{sys.version_info.minor}"
+        )
+    if unicodedata.unidata_version != _SUPPORTED_UNIDATA_VERSION:
+        raise UnicodeProfileError(
+            "unsupported Unicode database: expected "
+            f"{_SUPPORTED_UNIDATA_VERSION}, got {unicodedata.unidata_version}"
+        )
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise UnicodeProfileError("confusable profile is missing or unreadable") from exc
+    return _parse_ascii_confusable_profile(raw)
+
+
+_ASCII_CONFUSABLE_PROFILE = _load_ascii_confusable_profile(_CONFUSABLE_PROFILE_PATH)
+
+
+def _uts39_ascii_skeleton(text: str) -> str:
+    """Return the bounded UTS #39 internal skeleton plus project case closure.
+
+    Ordering follows UTS #39 v18 Section 4: NFD, removal of default-ignorable
+    code points, one prototype-mapping pass, then NFD.  Casefolding happens only
+    after that skeleton and is the documented Windows-name policy deviation.
+    """
+
+    decomposed = unicodedata.normalize("NFD", text)
+    mapped = "".join(
+        _PROJECT_CONFUSABLE_DEVIATIONS_V1.get(
+            ord(character),
+            _ASCII_CONFUSABLE_PROFILE.get(ord(character), character),
+        )
+        for character in decomposed
+        if not _is_default_ignorable(character)
+    )
+    return unicodedata.normalize("NFD", mapped).casefold()
+
+
+@lru_cache(maxsize=1)
+def _reserved_device_skeletons() -> frozenset[str]:
+    """Build the reference set with the same transform used for candidates."""
+
+    return frozenset(
+        skeleton
+        for name in (_WINDOWS_RESERVED | _WINDOWS_SUPERSCRIPT_RESERVED)
+        for skeleton in _reserved_device_confusable_skeleton(name)
+    )
 
 
 def git_blob_sha1(data: bytes) -> str:
@@ -294,19 +400,29 @@ def _preflight_entry_key_boundaries(entries: object, name: str) -> None:
         _require_exact_str_keys(item, f"{name}[{index}]")
 
 
-def _reserved_device_stem(component: str) -> str:
-    """Return the repository-owned, case-closed device comparison skeleton.
+def _reserved_device_stem(component: str) -> tuple[str, ...]:
+    """Return the identically transformed visual-policy comparison key."""
 
-    Apply case closure before the closed confusable table. Otherwise a lowercase
-    character can uppercase into a mapped code point only after translation and
-    escape the reserved-name check. This comparison never rewrites stored paths
-    and is a conservative project policy, not an OS filename equivalence claim.
+    return _reserved_device_confusable_skeleton(component)
+
+
+def _reserved_device_confusable_skeleton(component: str) -> tuple[str, ...]:
+    """Return the symmetric case-closed skeleton key for a path component.
+
+    UTS #39 mappings are case-sensitive.  Windows reserved device names are not.
+    Therefore both candidate and reference stems use the same closed set of
+    Unicode case variants before the pinned skeleton transform.  Original path
+    text is never replaced by any member of this comparison-only tuple.
     """
 
     stem = component.split(".", 1)[0]
-    return unicodedata.normalize("NFKC", stem).upper().translate(
-        _DEVICE_CONFUSABLE_TRANSLATION
-    ).upper()
+    variants = {stem, stem.upper(), stem.lower(), stem.casefold()}
+    comparison_inputs = variants | {
+        unicodedata.normalize("NFKC", variant) for variant in variants
+    }
+    return tuple(sorted({
+        _uts39_ascii_skeleton(variant) for variant in comparison_inputs
+    }))
 
 
 def _is_default_ignorable(character: str) -> bool:
@@ -351,8 +467,8 @@ def _validate_path(path: object, name: str) -> str:
         folded = component.casefold()
         if folded == ".git":
             raise ValueError(f"{name} contains repository metadata")
-        stem = _reserved_device_stem(component)
-        if stem in _WINDOWS_RESERVED or stem in _WINDOWS_SUPERSCRIPT_RESERVED:
+        confusable_stem = _reserved_device_confusable_skeleton(component)
+        if any(stem in _reserved_device_skeletons() for stem in confusable_stem):
             raise ValueError(f"{name} contains a portable reserved name")
     return path
 

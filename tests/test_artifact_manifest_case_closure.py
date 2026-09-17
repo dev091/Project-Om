@@ -67,15 +67,15 @@ class DeviceCaseClosureTests(unittest.TestCase):
                             function([raw_entry(alias, content)])
 
     def test_closed_mapping_case_consistency(self) -> None:
-        templates = {"C": "CON", "O": "CON", "M": "COM1", "P": "LPT1", "T": "LPT1"}
-        for codepoint, replacement in am._DEVICE_CONFUSABLE_TRANSLATION.items():
-            letter = replacement.upper()
-            stem = templates[letter].replace(letter, chr(codepoint))
-            for variant in sorted({stem, stem.upper(), stem.lower(), stem.title(), stem.casefold()}):
-                with self.subTest(stem=variant):
-                    self.assertEqual(am._reserved_device_stem(variant), templates[letter])
-                    with self.assertRaises(ValueError):
-                        am.identity_entry(variant + ".txt", b"a")
+        references = ("CON", "COM1", "LPT1", "LPT1", "COM1", "COM1", "COM1")
+        for stem, reference in zip(REJECTED_ALIASES, references, strict=True):
+            with self.subTest(stem=stem):
+                self.assertTrue(
+                    set(am._reserved_device_stem(stem))
+                    & set(am._reserved_device_stem(reference))
+                )
+                with self.assertRaises(ValueError):
+                    am.identity_entry(stem, b"a")
 
     def test_valid_unicode_identity_preserved(self) -> None:
         for path in VALID_PATHS:
