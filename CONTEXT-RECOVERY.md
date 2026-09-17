@@ -3,23 +3,32 @@
 Repository: `dev091/Project-Om`.
 This root file is a navigation alias, not a live status record or a new research ledger.
 
-## Latest bounded checkpoint — September 16, 2026, 23:07 ET
+## Reconciled review candidate — September 16, 2026 ET
+
+Read [the combined PR88 remaining-work handoff](research/operations/checkpoints/pr88-reconciled-remaining-work.json)
+and [the executed validation receipt](research/operations/validation/pr88-reconciled-closure.md).
+The proposed single next review target is PR88 head
+`46223a92b0984fdf8b2ba47d9d7454b3eb1fd76d`, tree
+`62d81bff59dcfbeebd06b9a3b03d69671183d378`. It preserves both PR87 and prior
+PR88 histories, their 525 identical common files, and all eight audit/support
+files. Final exact-head CI passed 556/556 tests under each of two seeds; both
+layout auditors and the unchanged analytical-water output passed.
+
+The 108-file assembly is complete as a draft candidate; do not repeat it or count
+it twice. Four identity mappings are valid, while publisher-authenticated bodies
+remain 0/4. Fresh independent reviews of this final combined head and separate
+rights/source-evidence work remain. No main merge, scientific acceptance or live
+reviewer is implied. Re-fetch refs and later dispositions before current claims.
+
+## Earlier parallel PR87 checkpoint — retained history
 
 Read [PR87 integration checkpoint](research/operations/checkpoints/pr87-source-mapping-integration.json)
 and [its validation receipt](research/operations/validation/pr87-integration-verified.md)
-first for the latest completed lead-assistant integration work. Re-fetch current
-refs and newer dispositions before treating any dated checkpoint as current.
-
-The PR86 Unicode repair has its own exact-head independent PASS receipts. The
-previously missing 108 selected source-mapping files are now added in PR87, exact
-head `294235acce6b89907b4dbf605a4e5ea5b94d7a9f`: all 417 PR86 files unchanged,
-532/532 combined tests twice, analytical water unchanged, and complete context
-bodies verified. This is a new draft/unmerged integration candidate; it does not
-inherit independent approval merely because PR86 passed.
-
-Next is fresh exact-head review and remaining source-authentication/acceptance
-work, not another duplicate 108-file assembly or review of unchanged rejected PR85.
-The older PR82 handoff below is history, not the current review assignment.
+for the earlier parallel lead-assistant integration work. Its exact head
+`294235acce6b89907b4dbf605a4e5ea5b94d7a9f` and 532-test receipts remain
+historical; that head is now an ancestor of the proposed combined PR88 candidate.
+Prior results are not relabelled as new-head execution or independent approval.
+The older PR82 handoff below is also history, not a current review assignment.
 No imaginary specialist lifecycle is completed by this navigation update.
 
 ## Capability check — BEFORE a context lookup
@@ -108,7 +117,7 @@ The earlier [PR82 review handoff](research/operations/checkpoints/pr82-review-ha
 and [tracking issue #83](https://github.com/dev091/Project-Om/issues/83) pinned
 head `68072972ac31f04b8d729bd0414a377467df3a4f`. At that earlier checkpoint
 its independent tasks were unassigned; later PR82 reviews, PR86 repair PASS,
-and PR87 integration evidence must be read separately. Do not reuse an old
+and PR87/PR88 integration evidence must be read separately. Do not reuse an old
 pending/rejected disposition as the status of a different corrected head.
 Preserve historical outcomes rather than editing them retroactively.
 
