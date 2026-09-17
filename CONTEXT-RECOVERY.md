@@ -3,6 +3,25 @@
 Repository: `dev091/Project-Om`.
 This root file is a navigation alias, not a live status record or a new research ledger.
 
+## Latest bounded checkpoint — September 16, 2026, 23:07 ET
+
+Read [PR87 integration checkpoint](research/operations/checkpoints/pr87-source-mapping-integration.json)
+and [its validation receipt](research/operations/validation/pr87-integration-verified.md)
+first for the latest completed lead-assistant integration work. Re-fetch current
+refs and newer dispositions before treating any dated checkpoint as current.
+
+The PR86 Unicode repair has its own exact-head independent PASS receipts. The
+previously missing 108 selected source-mapping files are now added in PR87, exact
+head `294235acce6b89907b4dbf605a4e5ea5b94d7a9f`: all 417 PR86 files unchanged,
+532/532 combined tests twice, analytical water unchanged, and complete context
+bodies verified. This is a new draft/unmerged integration candidate; it does not
+inherit independent approval merely because PR86 passed.
+
+Next is fresh exact-head review and remaining source-authentication/acceptance
+work, not another duplicate 108-file assembly or review of unchanged rejected PR85.
+The older PR82 handoff below is history, not the current review assignment.
+No imaginary specialist lifecycle is completed by this navigation update.
+
 ## Capability check — BEFORE a context lookup
 
 Documentation checked on 2026-09-16 (America/New_York): OpenAI's Apps help page
@@ -83,21 +102,15 @@ GitHub reviewer identities. Do not invent assignments or complete review tasks
 on behalf of nonexistent independent workers. Keep missing evidence explicit;
 link any real handoff to the exact tested commit and preserve prior rejections.
 
-### Current repair candidate — recorded September 16, 2026 ET
+### Historical PR82 repair handoff — superseded by newer dated evidence
 
-Read [the compact PR82 review handoff](research/operations/checkpoints/pr82-review-handoff.json)
-and [tracking issue #83](https://github.com/dev091/Project-Om/issues/83) before
-selecting the queued Cycle155 filename-repair task. PR81 already contains the
-repair; PR82 inherits it and adds repeat-run CI. Reconcile through the existing
-lifecycle before duplicating implementation; do not silently complete an
-unexecuted role task or change a historical rejection.
-
-The handoff pins head `68072972ac31f04b8d729bd0414a377467df3a4f` and records
-verified CI separately from independent review. Re-fetch the candidate head,
-base, tree, submitted reviews and current operations records before using it.
-At this checkpoint both independent review tasks are **not started/unassigned**.
-A newer disposition or changed head invalidates this snapshot. This navigation
-change does not update the scheduler or replace canonical ledgers.
+The earlier [PR82 review handoff](research/operations/checkpoints/pr82-review-handoff.json)
+and [tracking issue #83](https://github.com/dev091/Project-Om/issues/83) pinned
+head `68072972ac31f04b8d729bd0414a377467df3a4f`. At that earlier checkpoint
+its independent tasks were unassigned; later PR82 reviews, PR86 repair PASS,
+and PR87 integration evidence must be read separately. Do not reuse an old
+pending/rejected disposition as the status of a different corrected head.
+Preserve historical outcomes rather than editing them retroactively.
 
 This entry point does not change connector internals, agent schedules, canonical
 ledgers, scientific acceptance, authority, deployment, or main. Research roles,
