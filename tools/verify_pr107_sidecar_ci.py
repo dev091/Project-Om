@@ -1,0 +1,796 @@
+#!/usr/bin/env python3
+"""Fail-closed, non-authenticating additive CI audit for the PR107 sidecar.
+
+This tool only proves a narrow Git layout and replays the already bounded
+publisher-manifest contract in a fresh Python process.  It does not authenticate
+a publisher or source body, promote evidence, grant a scientific/safety gate,
+or authorize physical work.  Run it only from an inspected trusted checkout.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from hashlib import sha1, sha256
+import importlib.metadata
+import io
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import stat
+import subprocess
+import sys
+from typing import Mapping
+import zipfile
+
+try:
+    import yaml
+    from yaml.nodes import MappingNode, ScalarNode, SequenceNode
+except (ImportError, AttributeError):  # Fail closed when the declared dependency is absent.
+    yaml = None
+    MappingNode = None
+    ScalarNode = None
+    SequenceNode = None
+
+
+EXPECTED_PARENT = "9cb4dea3985ecfee3a735082e347bd5c6c170f06"
+EXPECTED_PARENT_TREE = "fc8877e4a2c44f2bfdb7601b8c89ae35eca928f9"
+VERIFIER_PATH = "tools/verify_pr107_sidecar_ci.py"
+TEST_PATH = "tests/test_pr107_sidecar_ci.py"
+WORKFLOW_PATH = ".github/workflows/pr107-sidecar-ci.yml"
+DECLARED_ADDITIONS = frozenset({VERIFIER_PATH, TEST_PATH, WORKFLOW_PATH})
+CONTRACT_PATH = "src/brahma/publisher_manifest_contract.py"
+CONTRACT_TEST_PATH = "tests/test_publisher_manifest_contract.py"
+ALLOWED_CONTRACT_CONSUMERS = frozenset({
+    CONTRACT_PATH, CONTRACT_TEST_PATH, VERIFIER_PATH, TEST_PATH,
+})
+MAX_BLOB_BYTES = 4 * 1024 * 1024
+MAX_WORKFLOW_BYTES = 128 * 1024
+MAX_YAML_UNIQUE_NODES = 4096
+MAX_YAML_GRAPH_EDGES = 8192
+MAX_YAML_EXPANDED_VISITS = 8192
+YAML_REQUIREMENT = "PyYAML>=6.0,<7.0"
+YAML_RUNTIME_VERSION = "6.0.3"
+YAML_REQUIREMENTS_PATH = "requirements.txt"
+YAML_REQUIREMENTS_BLOB = "7656d7b21d8eec8fe452fede6681ae02b668815a"
+YAML_REQUIREMENTS_BYTES = 102
+PYYAML_WHEEL_NAME = (
+    "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64."
+    "manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+)
+PYYAML_WHEEL_BYTES = 807870
+PYYAML_WHEEL_SHA256 = "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc"
+AUDIT_ROOT = Path("/tmp/project-om-pr107-sidecar")
+PYYAML_WHEEL_PATH = AUDIT_ROOT / "wheels" / PYYAML_WHEEL_NAME
+PYYAML_SITE_ROOT = AUDIT_ROOT / "pyyaml-site-packages"
+PYYAML_DIST_INFO = "pyyaml-6.0.3.dist-info"
+SELF_SHA256 = "387bbdd41872dd8d84423bb7c5c0faaf68e08a4b5e1e2bc6a8239592241dd5f0"
+DECLARED_CONTENT = {
+    TEST_PATH: {
+        "bytes": 21091,
+        "sha256": "4bb62d2167723c9be4b43b0b53cebe9e07c9aa0afda96e470d27cf396df591bf",
+    },
+    WORKFLOW_PATH: {
+        "bytes": 5517,
+        "sha256": "1c44c8c9ac7b4ebbb74b92c266d83b76519a042fdeaebd313490b243fe0d21c4",
+    },
+}
+_SELF_PATTERN = re.compile(
+    rb'^SELF_SHA256 = "[0-9a-f]{64}"$', re.MULTILINE
+)
+_HEX40 = re.compile(r"[0-9a-f]{40}")
+_EXPRESSION_OPEN = re.compile(r"\$\{\{")
+_RUNNER_TOKEN = re.compile(r"(?<![A-Za-z0-9_])runner(?![A-Za-z0-9_])", re.IGNORECASE)
+_YAML_VERSION = re.compile(r"([0-9]+)\.([0-9]+)(?:\.|$)")
+
+
+class SidecarAuditError(ValueError):
+    """A bounded audit failure; never an acceptance or authority result."""
+
+
+if yaml is not None:
+    class UniqueSemanticBaseLoader(yaml.BaseLoader):
+        """YAML scalar decoder with no object construction and unique mappings."""
+
+
+    def _construct_unique_mapping(loader, node, deep=False):
+        if MappingNode is None or not isinstance(node, MappingNode):
+            raise SidecarAuditError("YAML_MAPPING_REQUIRED")
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = loader.construct_object(key_node, deep=deep)
+            if type(key) is not str:
+                raise SidecarAuditError("YAML_SCALAR_MAPPING_KEYS_REQUIRED")
+            if key in mapping:
+                raise SidecarAuditError("DUPLICATE_YAML_KEY_REJECTED")
+            mapping[key] = loader.construct_object(value_node, deep=deep)
+        return mapping
+
+
+    UniqueSemanticBaseLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+        _construct_unique_mapping,
+    )
+else:
+    UniqueSemanticBaseLoader = None
+
+
+def require_sha(value: object) -> str:
+    if type(value) is not str or _HEX40.fullmatch(value) is None:
+        raise SidecarAuditError("IMMUTABLE_GIT_SHA_REQUIRED")
+    return value
+
+
+def require_path(value: object) -> str:
+    if (
+        type(value) is not str
+        or not value
+        or value.startswith("/")
+        or "\\" in value
+        or any(part in {"", ".", ".."} for part in value.split("/"))
+        or any(ord(character) < 32 or ord(character) == 127 for character in value)
+    ):
+        raise SidecarAuditError("INVALID_REPOSITORY_PATH")
+    return value
+
+
+def trusted_git() -> str:
+    """Resolve Git independently of caller PATH and reject mutable binaries."""
+    for candidate in (Path("/usr/bin/git"), Path("/bin/git")):
+        try:
+            resolved = candidate.resolve(strict=True)
+            metadata = resolved.stat()
+        except OSError:
+            continue
+        if (
+            resolved.is_file()
+            and os.access(resolved, os.X_OK)
+            and not metadata.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
+        ):
+            return str(resolved)
+    raise SidecarAuditError("TRUSTED_GIT_NOT_AVAILABLE")
+
+
+def git(repo: Path, *arguments: str) -> bytes:
+    command = [trusted_git(), "-C", str(repo.resolve()), *arguments]
+    environment = {
+        "HOME": "/nonexistent",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+    }
+    try:
+        return subprocess.run(
+            command,
+            check=True,
+            capture_output=True,
+            timeout=60,
+            env=environment,
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise SidecarAuditError("GIT_READ_FAILED") from exc
+
+
+def blob_sha1(raw: bytes) -> str:
+    return sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+
+
+def read_blob(repo: Path, oid: str) -> bytes:
+    require_sha(oid)
+    if git(repo, "cat-file", "-t", oid).strip() != b"blob":
+        raise SidecarAuditError("BLOB_REQUIRED")
+    size_raw = git(repo, "cat-file", "-s", oid).strip()
+    if not size_raw.isdigit():
+        raise SidecarAuditError("INVALID_BLOB_SIZE")
+    size = int(size_raw)
+    if not 0 <= size <= MAX_BLOB_BYTES:
+        raise SidecarAuditError("BLOB_SIZE_OUT_OF_POLICY")
+    raw = git(repo, "cat-file", "blob", oid)
+    if len(raw) != size or blob_sha1(raw) != oid:
+        raise SidecarAuditError("BLOB_IDENTITY_MISMATCH")
+    return raw
+
+
+def tree(repo: Path, commit: str) -> dict[str, tuple[str, str, int]]:
+    require_sha(commit)
+    if git(repo, "cat-file", "-t", commit).strip() != b"commit":
+        raise SidecarAuditError("COMMIT_REQUIRED")
+    entries: dict[str, tuple[str, str, int]] = {}
+    for row in git(repo, "ls-tree", "-rlz", "--full-tree", commit).split(b"\0"):
+        if not row:
+            continue
+        try:
+            metadata, encoded_path = row.split(b"\t", 1)
+            mode, kind, oid, encoded_size = metadata.decode("ascii").split()
+            path = require_path(encoded_path.decode("utf-8"))
+            size = int(encoded_size)
+        except (UnicodeError, ValueError) as exc:
+            if isinstance(exc, SidecarAuditError):
+                raise
+            raise SidecarAuditError("INVALID_TREE_ENTRY") from exc
+        require_sha(oid)
+        if (
+            path in entries
+            or kind != "blob"
+            or mode not in {"100644", "100755"}
+            or not 0 <= size <= MAX_BLOB_BYTES
+        ):
+            raise SidecarAuditError("REGULAR_UNIQUE_BLOBS_REQUIRED")
+        entries[path] = (mode, oid, size)
+    return entries
+
+
+def check_commit_shape(head: str, parents: list[str], expected_parent: str = EXPECTED_PARENT) -> None:
+    require_sha(head)
+    require_sha(expected_parent)
+    if len(parents) != 1 or require_sha(parents[0]) != expected_parent:
+        raise SidecarAuditError("EXACT_DIRECT_PARENT_REQUIRED")
+
+
+def check_checkout_head(requested_ref: object, actual_head: object) -> str:
+    requested = require_sha(requested_ref)
+    actual = require_sha(actual_head)
+    if requested != actual:
+        raise SidecarAuditError("CALLER_REF_OR_CHECKOUT_HEAD_MISMATCH")
+    return actual
+
+
+def check_clean_status(porcelain: bytes, ignored: bytes = b"") -> None:
+    if type(porcelain) is not bytes or type(ignored) is not bytes:
+        raise SidecarAuditError("INVALID_GIT_STATUS_BYTES")
+    if porcelain or ignored:
+        raise SidecarAuditError("DIRTY_CHECKOUT_REJECTED")
+
+
+def require_yaml_dependency() -> dict[str, str]:
+    """Bind the semantic decoder to the declared, bounded repository dependency."""
+    if yaml is None or UniqueSemanticBaseLoader is None:
+        raise SidecarAuditError("PYYAML_DEPENDENCY_UNAVAILABLE")
+    version = getattr(yaml, "__version__", None)
+    if type(version) is not str:
+        raise SidecarAuditError("PYYAML_VERSION_UNAVAILABLE")
+    match = _YAML_VERSION.match(version)
+    if match is None or int(match.group(1)) != 6 or version != YAML_RUNTIME_VERSION:
+        raise SidecarAuditError("PYYAML_VERSION_OUT_OF_RANGE")
+    return {
+        "implementation": "PyYAML.BaseLoader+unique-semantic-keys",
+        "requirement": YAML_REQUIREMENT,
+        "installed_requirement": "PyYAML==" + YAML_RUNTIME_VERSION,
+        "requirements_path": YAML_REQUIREMENTS_PATH,
+        "requirements_blob_sha1": YAML_REQUIREMENTS_BLOB,
+        "runtime_version": version,
+    }
+
+
+def _regular_file_identity(path: Path, root: Path) -> dict[str, object]:
+    try:
+        metadata = path.lstat()
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(root.resolve(strict=True))
+    except (OSError, ValueError) as exc:
+        raise SidecarAuditError("DEPENDENCY_PATH_ESCAPE_OR_MISSING") from exc
+    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
+        raise SidecarAuditError("DEPENDENCY_REGULAR_FILES_REQUIRED")
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+
+
+def inspect_yaml_distribution() -> dict[str, object]:
+    """Bind the installed parser bytes to one reviewed wheel and isolated root."""
+    root = PYYAML_SITE_ROOT
+    wheel = PYYAML_WHEEL_PATH
+    wheel_identity = _regular_file_identity(wheel, AUDIT_ROOT)
+    if (
+        wheel.name != PYYAML_WHEEL_NAME
+        or wheel_identity["bytes"] != PYYAML_WHEEL_BYTES
+        or wheel_identity["sha256"] != PYYAML_WHEEL_SHA256
+    ):
+        raise SidecarAuditError("PYYAML_WHEEL_IDENTITY_MISMATCH")
+    if not root.is_dir() or root.is_symlink():
+        raise SidecarAuditError("PYYAML_DISTRIBUTION_ROOT_INVALID")
+
+    try:
+        distribution = importlib.metadata.distribution("PyYAML")
+        distribution_root = Path(distribution.locate_file("")).resolve(strict=True)
+    except (importlib.metadata.PackageNotFoundError, OSError) as exc:
+        raise SidecarAuditError("PYYAML_DISTRIBUTION_UNAVAILABLE") from exc
+    if distribution_root != root.resolve(strict=True):
+        raise SidecarAuditError("PYYAML_DISTRIBUTION_ROOT_MISMATCH")
+
+    expected: set[str] = set()
+    wheel_bytes: dict[str, bytes] = {}
+    try:
+        with zipfile.ZipFile(wheel) as archive:
+            for info in archive.infolist():
+                if info.is_dir():
+                    continue
+                if stat.S_ISLNK(info.external_attr >> 16):
+                    raise SidecarAuditError("PYYAML_WHEEL_SYMLINK_REJECTED")
+                path = require_path(info.filename)
+                expected.add(path)
+                wheel_bytes[path] = archive.read(info)
+            record = wheel_bytes.get(PYYAML_DIST_INFO + "/RECORD")
+            if record is None:
+                raise SidecarAuditError("PYYAML_WHEEL_RECORD_MISSING")
+            record_paths = {
+                require_path(row[0])
+                for row in csv.reader(io.StringIO(record.decode("utf-8")))
+                if row
+            }
+            if record_paths != expected:
+                raise SidecarAuditError("PYYAML_WHEEL_RECORD_SET_MISMATCH")
+    except (OSError, UnicodeError, ValueError, zipfile.BadZipFile) as exc:
+        if isinstance(exc, SidecarAuditError):
+            raise
+        raise SidecarAuditError("PYYAML_WHEEL_READ_FAILED") from exc
+
+    expected |= {
+        PYYAML_DIST_INFO + "/INSTALLER",
+        PYYAML_DIST_INFO + "/REQUESTED",
+    }
+    actual: set[str] = set()
+    identities: dict[str, dict[str, object]] = {}
+    for candidate in root.rglob("*"):
+        relative = candidate.relative_to(root).as_posix()
+        if candidate.is_symlink():
+            raise SidecarAuditError("PYYAML_DISTRIBUTION_SYMLINK_REJECTED")
+        if candidate.is_dir():
+            continue
+        if "__pycache__" in candidate.parts or candidate.suffix == ".pyc":
+            raise SidecarAuditError("PYYAML_BYTECODE_FILE_REJECTED")
+        path = require_path(relative)
+        actual.add(path)
+        identities[path] = _regular_file_identity(candidate, root)
+    if actual != expected:
+        raise SidecarAuditError("PYYAML_DISTRIBUTION_FILE_SET_MISMATCH")
+    for path, raw in wheel_bytes.items():
+        if path.endswith("/RECORD"):
+            continue  # pip rewrites RECORD; its resulting bytes remain bound below.
+        if identities[path] != {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}:
+            raise SidecarAuditError("PYYAML_INSTALLED_FILE_WHEEL_MISMATCH")
+    if (root / PYYAML_DIST_INFO / "INSTALLER").read_bytes() != b"pip\n":
+        raise SidecarAuditError("PYYAML_INSTALLER_METADATA_MISMATCH")
+    if (root / PYYAML_DIST_INFO / "REQUESTED").read_bytes() != b"":
+        raise SidecarAuditError("PYYAML_REQUESTED_METADATA_MISMATCH")
+
+    aggregate_input = json.dumps(
+        identities, ensure_ascii=True, sort_keys=True, separators=(",", ":")
+    ).encode("ascii")
+    module = Path(yaml.__file__).resolve(strict=True)
+    if module != (root / "yaml" / "__init__.py").resolve(strict=True):
+        raise SidecarAuditError("PYYAML_MODULE_PATH_MISMATCH")
+    executable = Path(sys.executable).resolve(strict=True)
+    executable_raw = executable.read_bytes()
+    return {
+        "wheel_name": PYYAML_WHEEL_NAME,
+        "wheel_bytes": PYYAML_WHEEL_BYTES,
+        "wheel_sha256": PYYAML_WHEEL_SHA256,
+        "distribution_root": str(root),
+        "distribution_files": identities,
+        "distribution_file_count": len(identities),
+        "distribution_aggregate_sha256": sha256(aggregate_input).hexdigest(),
+        "yaml_module_path": str(module),
+        "yaml_module_bytes": module.stat().st_size,
+        "yaml_module_sha256": sha256(module.read_bytes()).hexdigest(),
+        "python_implementation": platform.python_implementation(),
+        "python_version": platform.python_version(),
+        "python_executable": str(executable),
+        "python_executable_bytes": len(executable_raw),
+        "python_executable_sha256": sha256(executable_raw).hexdigest(),
+        "python_isolated": True,
+        "python_no_bytecode": True,
+        "os_system": platform.system(),
+        "os_release": platform.release(),
+        "platform_machine": platform.machine(),
+    }
+
+
+def check_yaml_dependency_provenance(
+    target: Mapping[str, tuple[str, str, int]],
+) -> dict[str, str]:
+    expected = ("100644", YAML_REQUIREMENTS_BLOB, YAML_REQUIREMENTS_BYTES)
+    if target.get(YAML_REQUIREMENTS_PATH) != expected:
+        raise SidecarAuditError("PYYAML_REQUIREMENTS_PROVENANCE_MISMATCH")
+    if sys.flags.isolated != 1 or not sys.dont_write_bytecode:
+        raise SidecarAuditError("ISOLATED_NO_BYTECODE_PYTHON_REQUIRED")
+    return {**require_yaml_dependency(), **inspect_yaml_distribution()}
+
+
+class _VisitBudget:
+    def __init__(self, limit: int = MAX_YAML_EXPANDED_VISITS):
+        self.limit = limit
+        self.visits = 0
+
+    def tick(self) -> None:
+        self.visits += 1
+        if self.visits > self.limit:
+            raise SidecarAuditError("YAML_ALIAS_EXPANSION_BUDGET_EXCEEDED")
+
+
+def _iter_yaml_scalars(
+    value: object,
+    ancestors: set[int] | None = None,
+    budget: _VisitBudget | None = None,
+):
+    if ancestors is None:
+        ancestors = set()
+    if budget is None:
+        budget = _VisitBudget()
+    budget.tick()
+    if type(value) is str:
+        yield value
+        return
+    if isinstance(value, (dict, list)):
+        identity = id(value)
+        if identity in ancestors:
+            raise SidecarAuditError("CYCLIC_YAML_ALIAS_REJECTED")
+        ancestors.add(identity)
+        try:
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if type(key) is not str:
+                        raise SidecarAuditError("YAML_SCALAR_MAPPING_KEYS_REQUIRED")
+                    budget.tick()
+                    yield key
+                    yield from _iter_yaml_scalars(child, ancestors, budget)
+            else:
+                for child in value:
+                    yield from _iter_yaml_scalars(child, ancestors, budget)
+        finally:
+            ancestors.remove(identity)
+        return
+    if value is not None:
+        raise SidecarAuditError("UNEXPECTED_YAML_NODE_TYPE")
+
+
+def _check_expression_scalar(text: str) -> int:
+    """Count expressions with GitHub-compatible single-quoted string boundaries."""
+    count = 0
+    cursor = 0
+    while True:
+        opening = _EXPRESSION_OPEN.search(text, cursor)
+        if opening is None:
+            return count
+        index = opening.end()
+        in_single_quote = False
+        while index < len(text):
+            if in_single_quote:
+                if text[index] == "'":
+                    if index + 1 < len(text) and text[index + 1] == "'":
+                        index += 2
+                        continue
+                    in_single_quote = False
+                index += 1
+                continue
+            if text.startswith("${{", index):
+                raise SidecarAuditError("NESTED_WORKFLOW_EXPRESSION_REJECTED")
+            if text[index] == "'":
+                in_single_quote = True
+                index += 1
+                continue
+            if text.startswith("}}", index):
+                expression = text[opening.end():index]
+                if _RUNNER_TOKEN.search(expression) is not None:
+                    raise SidecarAuditError("RUNNER_CONTEXT_FORBIDDEN_IN_WORKFLOW")
+                count += 1
+                cursor = index + 2
+                break
+            index += 1
+        else:
+            if in_single_quote:
+                raise SidecarAuditError("UNTERMINATED_WORKFLOW_EXPRESSION_STRING")
+            raise SidecarAuditError("UNTERMINATED_WORKFLOW_EXPRESSION")
+
+
+def _yaml_graph_stats(root: object) -> dict[str, int]:
+    if root is None:
+        return {"unique_nodes": 0, "edges": 0, "alias_edges": 0}
+    seen: set[int] = set()
+    active: set[int] = set()
+    stack = [(root, False)]
+    edges = 0
+    alias_edges = 0
+    while stack:
+        node, leaving = stack.pop()
+        identity = id(node)
+        if leaving:
+            active.remove(identity)
+            continue
+        if identity in active:
+            raise SidecarAuditError("CYCLIC_YAML_ALIAS_REJECTED")
+        if identity in seen:
+            alias_edges += 1
+            continue
+        seen.add(identity)
+        active.add(identity)
+        if len(seen) > MAX_YAML_UNIQUE_NODES:
+            raise SidecarAuditError("YAML_UNIQUE_NODE_BUDGET_EXCEEDED")
+        if ScalarNode is not None and isinstance(node, ScalarNode):
+            children = []
+        elif SequenceNode is not None and isinstance(node, SequenceNode):
+            children = list(node.value)
+        elif MappingNode is not None and isinstance(node, MappingNode):
+            children = [child for pair in node.value for child in pair]
+        else:
+            raise SidecarAuditError("UNEXPECTED_YAML_NODE_TYPE")
+        edges += len(children)
+        if edges > MAX_YAML_GRAPH_EDGES:
+            raise SidecarAuditError("YAML_GRAPH_EDGE_BUDGET_EXCEEDED")
+        stack.append((node, True))
+        stack.extend((child, False) for child in reversed(children))
+    return {"unique_nodes": len(seen), "edges": edges, "alias_edges": alias_edges}
+
+
+def check_workflow_context_scope(raw: bytes) -> dict[str, object]:
+    """Decode YAML scalars, reject duplicate keys, then inspect GitHub expressions."""
+    if type(raw) is not bytes:
+        raise SidecarAuditError("INVALID_WORKFLOW_BYTES")
+    if len(raw) > MAX_WORKFLOW_BYTES:
+        raise SidecarAuditError("WORKFLOW_BYTE_BUDGET_EXCEEDED")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SidecarAuditError("INVALID_WORKFLOW_UTF8") from exc
+    if "\x00" in text:
+        raise SidecarAuditError("INVALID_WORKFLOW_NUL")
+    dependency = require_yaml_dependency()
+    loader = None
+    try:
+        loader = UniqueSemanticBaseLoader(text)
+        composed = loader.get_single_node()
+        graph = _yaml_graph_stats(composed)
+        decoded = loader.construct_document(composed) if composed is not None else None
+    except SidecarAuditError:
+        raise
+    except yaml.YAMLError as exc:
+        raise SidecarAuditError("INVALID_WORKFLOW_YAML") from exc
+    finally:
+        if loader is not None:
+            loader.dispose()
+    budget = _VisitBudget()
+    scalars = list(_iter_yaml_scalars(decoded, budget=budget))
+    expression_count = sum(_check_expression_scalar(value) for value in scalars)
+    return {
+        "forbidden_workflow_runner_contexts": 0,
+        "github_expressions_checked": expression_count,
+        "yaml_scalars_checked": len(scalars),
+        "yaml_expanded_visits": budget.visits,
+        "yaml_resource_limits": {
+            "max_workflow_bytes": MAX_WORKFLOW_BYTES,
+            "max_unique_nodes": MAX_YAML_UNIQUE_NODES,
+            "max_graph_edges": MAX_YAML_GRAPH_EDGES,
+            "max_expanded_visits": MAX_YAML_EXPANDED_VISITS,
+            **graph,
+        },
+        "yaml_dependency": dependency,
+    }
+
+
+def check_layout(
+    base: Mapping[str, tuple[str, str, int]],
+    target: Mapping[str, tuple[str, str, int]],
+    declared: frozenset[str] = DECLARED_ADDITIONS,
+) -> dict[str, object]:
+    changed = sorted(path for path, identity in base.items() if target.get(path) != identity)
+    if changed:
+        raise SidecarAuditError("PR107_BLOB_CHANGED_OR_REMOVED: " + changed[0])
+    additions = set(target) - set(base)
+    if additions != set(declared):
+        missing = sorted(set(declared) - additions)
+        extra = sorted(additions - set(declared))
+        raise SidecarAuditError(
+            "ADDITIVE_SCOPE_MISMATCH missing=" + repr(missing) + " extra=" + repr(extra)
+        )
+    if any(target[path][0] != "100644" for path in additions):
+        raise SidecarAuditError("ADDITION_MODE_MISMATCH")
+    return {
+        "pr107_blobs_preserved": len(base),
+        "declared_additions": sorted(additions),
+        "modified_or_deleted_pr107_blobs": 0,
+        "unexpected_additions": 0,
+    }
+
+
+def normalize_self(raw: bytes) -> bytes:
+    matches = list(_SELF_PATTERN.finditer(raw))
+    if len(matches) != 1:
+        raise SidecarAuditError("SELF_HASH_FIELD_MISSING_OR_AMBIGUOUS")
+    return _SELF_PATTERN.sub(b'SELF_SHA256 = "' + b"0" * 64 + b'"', raw)
+
+
+def check_declared_content(
+    raw_by_path: Mapping[str, bytes],
+    expected: Mapping[str, Mapping[str, object]] = DECLARED_CONTENT,
+    self_sha256: str = SELF_SHA256,
+) -> dict[str, dict[str, object]]:
+    if set(raw_by_path) != set(DECLARED_ADDITIONS):
+        raise SidecarAuditError("DECLARED_CONTENT_SET_MISMATCH")
+    if type(self_sha256) is not str or re.fullmatch(r"[0-9a-f]{64}", self_sha256) is None:
+        raise SidecarAuditError("INVALID_SELF_HASH_POLICY")
+    calculated_self = sha256(normalize_self(raw_by_path[VERIFIER_PATH])).hexdigest()
+    if calculated_self != self_sha256:
+        raise SidecarAuditError("POLICY_SELF_EDIT_MISMATCH")
+    result: dict[str, dict[str, object]] = {}
+    for path in sorted(DECLARED_ADDITIONS):
+        raw = raw_by_path[path]
+        digest = sha256(raw).hexdigest()
+        if path != VERIFIER_PATH:
+            metadata = expected.get(path)
+            if (
+                type(metadata) is not dict
+                or set(metadata) != {"bytes", "sha256"}
+                or type(metadata["bytes"]) is not int
+                or type(metadata["sha256"]) is not str
+                or len(raw) != metadata["bytes"]
+                or digest != metadata["sha256"]
+            ):
+                raise SidecarAuditError("DECLARED_FILE_CONTENT_MISMATCH: " + path)
+        result[path] = {"bytes": len(raw), "sha256": digest}
+    result[VERIFIER_PATH]["normalized_sha256"] = calculated_self
+    return result
+
+
+def check_contract_consumers(raw_python_by_path: Mapping[str, bytes]) -> list[str]:
+    token = b"publisher_manifest_contract"
+    consumers = sorted(path for path, raw in raw_python_by_path.items() if token in raw)
+    unexpected = sorted(set(consumers) - set(ALLOWED_CONTRACT_CONSUMERS))
+    missing = sorted({CONTRACT_PATH, CONTRACT_TEST_PATH, VERIFIER_PATH, TEST_PATH} - set(consumers))
+    if unexpected or missing:
+        raise SidecarAuditError(
+            "CONTRACT_CONSUMER_SCOPE_MISMATCH missing=" + repr(missing)
+            + " extra=" + repr(unexpected)
+        )
+    return consumers
+
+
+def fresh_contract_replay(repo: Path) -> dict[str, object]:
+    module = repo.resolve() / CONTRACT_PATH
+    script = r'''import importlib.util,json,sys
+p=sys.argv[1]
+s=importlib.util.spec_from_file_location("_om_publisher_contract",p)
+if s is None or s.loader is None: raise SystemExit(71)
+m=importlib.util.module_from_spec(s)
+sys.modules[s.name]=m
+s.loader.exec_module(m)
+v=object.__new__(m.PublisherManifestValidation)
+print(json.dumps({"authority":m.CONTRACT_AUTHORITY,"status":m.CONTRACT_STATUS,
+ "authenticated":v.authenticated,"accepted":v.accepted},sort_keys=True,separators=(",",":")))
+'''
+    environment = {
+        "HOME": "/nonexistent",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
+    try:
+        completed = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", script, str(module)],
+            check=True,
+            capture_output=True,
+            timeout=30,
+            env=environment,
+        )
+        value = json.loads(completed.stdout.decode("ascii"))
+    except (OSError, subprocess.SubprocessError, UnicodeError, ValueError) as exc:
+        raise SidecarAuditError("FRESH_CONTRACT_REPLAY_FAILED") from exc
+    expected = {
+        "accepted": False,
+        "authenticated": False,
+        "authority": "NON_AUTHENTICATING",
+        "status": "CONTRACT_VALID_ONLY",
+    }
+    if completed.stderr or value != expected:
+        raise SidecarAuditError("CONTRACT_BOUNDARY_CHANGED")
+    return value
+
+
+def require_clean_checkout(repo: Path) -> None:
+    check_clean_status(
+        git(repo, "status", "--porcelain=v1", "-z", "--untracked-files=all"),
+        git(repo, "ls-files", "--others", "--ignored", "--exclude-standard", "-z"),
+    )
+
+
+def verify(repo: Path, requested_ref: str) -> dict[str, object]:
+    requested_ref = require_sha(requested_ref)
+    resolved_head = git(repo, "rev-parse", "--verify", "HEAD").decode("ascii").strip()
+    head = check_checkout_head(requested_ref, resolved_head)
+    parent_line = git(repo, "rev-list", "--parents", "-n", "1", head).decode("ascii").strip().split()
+    if not parent_line or parent_line[0] != head:
+        raise SidecarAuditError("COMMIT_PARENT_READ_FAILED")
+    check_commit_shape(head, parent_line[1:])
+    parent_tree = git(repo, "rev-parse", EXPECTED_PARENT + "^{tree}").decode("ascii").strip()
+    if parent_tree != EXPECTED_PARENT_TREE:
+        raise SidecarAuditError("PR107_TREE_IDENTITY_MISMATCH")
+    require_clean_checkout(repo)
+
+    base = tree(repo, EXPECTED_PARENT)
+    target = tree(repo, head)
+    layout = check_layout(base, target)
+    yaml_dependency = check_yaml_dependency_provenance(target)
+    raw_additions = {path: read_blob(repo, target[path][1]) for path in DECLARED_ADDITIONS}
+    content = check_declared_content(raw_additions)
+    workflow_context = check_workflow_context_scope(raw_additions[WORKFLOW_PATH])
+
+    python_blobs = {
+        path: read_blob(repo, identity[1])
+        for path, identity in target.items()
+        if path.endswith(".py")
+    }
+    consumers = check_contract_consumers(python_blobs)
+    boundary = fresh_contract_replay(repo)
+    require_clean_checkout(repo)
+    if git(repo, "rev-parse", "HEAD").decode("ascii").strip() != head:
+        raise SidecarAuditError("HEAD_MOVED_DURING_AUDIT")
+
+    additions = {
+        path: {
+            "mode": target[path][0],
+            "git_blob_sha1": target[path][1],
+            "bytes": target[path][2],
+            **content[path],
+        }
+        for path in sorted(DECLARED_ADDITIONS)
+    }
+    target_tree = git(repo, "rev-parse", head + "^{tree}").decode("ascii").strip()
+    return {
+        "schema": "project-om-pr107-additive-sidecar-ci/v1",
+        "result": "PASS_BOUNDED_ADDITIVE_SIDECAR_ONLY",
+        "candidate_commit": head,
+        "candidate_tree": require_sha(target_tree),
+        "exact_parent_commit": EXPECTED_PARENT,
+        "exact_parent_tree": EXPECTED_PARENT_TREE,
+        **layout,
+        "addition_identities": additions,
+        "workflow_context_policy": workflow_context,
+        "yaml_dependency_provenance": yaml_dependency,
+        "contract_consumers": consumers,
+        "fresh_process_contract_boundary": boundary,
+        "tracked_and_untracked_checkout_clean": True,
+        "independent_review": False,
+        "authority": "NON_AUTHENTICATING",
+        "source_body_authenticated": False,
+        "evidence_promoted": False,
+        "vishnu_gate_granted": False,
+        "mahesh_physical_authorization": False,
+        "phase1_complete": False,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path("."))
+    parser.add_argument("--ref", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    arguments = parser.parse_args()
+    repository = arguments.repo.resolve()
+    output = arguments.output.resolve()
+    if output == repository or repository in output.parents:
+        parser.error("output must be outside the repository checkout")
+    try:
+        report = verify(repository, arguments.ref)
+    except (SidecarAuditError, OSError, ValueError, subprocess.SubprocessError) as exc:
+        report = {
+            "schema": "project-om-pr107-additive-sidecar-ci/v1",
+            "result": "REJECT",
+            "reason": str(exc),
+            "authority": "NON_AUTHENTICATING",
+            "source_body_authenticated": False,
+            "evidence_promoted": False,
+            "phase1_complete": False,
+        }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    encoded = json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n"
+    output.write_text(encoded, encoding="utf-8")
+    print(encoded, end="")
+    return 0 if report["result"].startswith("PASS_") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

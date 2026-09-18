@@ -1,0 +1,122 @@
+name: PR107 Non-Authenticating Sidecar CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - tools/verify_pr107_sidecar_ci.py
+      - tests/test_pr107_sidecar_ci.py
+      - .github/workflows/pr107-sidecar-ci.yml
+permissions:
+  contents: read
+jobs:
+  bounded-sidecar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact PR head with complete object history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Acquire and verify exact semantic YAML wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR=/tmp/project-om-pr107-sidecar
+          WHEEL_DIR="$AUDIT_DIR/wheels"
+          SITE_DIR="$AUDIT_DIR/pyyaml-site-packages"
+          rm -rf "$AUDIT_DIR"
+          mkdir -p "$WHEEL_DIR" "$SITE_DIR"
+          python -m pip download --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --dest "$WHEEL_DIR" 'PyYAML==6.0.3'
+          python -B - "$WHEEL_DIR" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          expected_name = ('pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.'
+                           'manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl')
+          expected_bytes = 807870
+          expected_sha256 = 'ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc'
+          found = [item for item in Path(sys.argv[1]).iterdir() if item.is_file()]
+          if len(found) != 1 or found[0].name != expected_name:
+              raise SystemExit('EXACT_SINGLE_PYYAML_WHEEL_REQUIRED')
+          raw = found[0].read_bytes()
+          if len(raw) != expected_bytes or sha256(raw).hexdigest() != expected_sha256:
+              raise SystemExit('PYYAML_WHEEL_IDENTITY_MISMATCH')
+          print(expected_name, expected_bytes, expected_sha256)
+          PY
+          printf '%s\n' \
+            'PyYAML==6.0.3 --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc' \
+            > "$AUDIT_DIR/pyyaml.lock"
+          python -m pip install --disable-pip-version-check --no-index --no-deps \
+            --no-compile --require-hashes --find-links "$WHEEL_DIR" \
+            --target "$SITE_DIR" -r "$AUDIT_DIR/pyyaml.lock"
+      - name: Run focused adversarial policy regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SITE_DIR=/tmp/project-om-pr107-sidecar/pyyaml-site-packages
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python -I -B -c \
+              'import runpy,sys;sys.path.insert(0,sys.argv.pop(1));sys.argv=["unittest","discover","-s","tests","-p","test_pr107_sidecar_ci.py","-v"];runpy.run_module("unittest",run_name="__main__")' \
+              "$SITE_DIR"
+          done
+      - name: Verify exact parent, unchanged PR107 blobs, additions, and boundary twice
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          AUDIT_DIR="/tmp/project-om-pr107-sidecar"
+          if [[ ! -d "$AUDIT_DIR/pyyaml-site-packages" ]]; then
+            echo 'audit directory unexpectedly absent after dependency setup' >&2
+            exit 1
+          fi
+          SITE_DIR="$AUDIT_DIR/pyyaml-site-packages"
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -I -B -c \
+              'import runpy,sys;site=sys.argv.pop(1);tool=sys.argv.pop(1);sys.path.insert(0,site);sys.argv=[tool]+sys.argv;runpy.run_path(tool,run_name="__main__")' \
+              "$SITE_DIR" tools/verify_pr107_sidecar_ci.py \
+              --repo . --ref "$EXPECTED_HEAD" \
+              --output "$AUDIT_DIR/receipt-$seed.json"
+          done
+          cmp "$AUDIT_DIR/receipt-17.json" \
+              "$AUDIT_DIR/receipt-8675309.json"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Preserve exact bounded sidecar inputs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR="/tmp/project-om-pr107-sidecar"
+          mkdir -p "$AUDIT_DIR"
+          git archive --format=tar --output="$AUDIT_DIR/exact-head.tar" HEAD \
+            tools/verify_pr107_sidecar_ci.py \
+            tests/test_pr107_sidecar_ci.py \
+            .github/workflows/pr107-sidecar-ci.yml
+      - name: Upload non-authoritative audit material
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pr107-nonauth-sidecar-${{ github.event.pull_request.head.sha }}
+          path: /tmp/project-om-pr107-sidecar/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove transient non-authoritative audit material
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/project-om-pr107-sidecar
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
