@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import json
 import unittest
 
-from brahma.publisher_manifest_contract import (
+from src.brahma.publisher_manifest_contract import (
     CONTRACT_AUTHORITY,
     CONTRACT_STATUS,
     DIGEST_TARGET,
