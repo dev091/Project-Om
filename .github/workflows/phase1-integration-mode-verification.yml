@@ -1,0 +1,73 @@
+name: Phase 1 Integration Mode Repository Verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/phase1-integration-mode-verification.yml
+      - tools/verify_phase1_integration_mode_contract.py
+      - tests/test_phase1_integration_repository_verifier.py
+      - validation/phase1-integration-mode-contract.json
+      - validation/phase1-integration-mode-contract.md
+      - validation/integration-manifests/**
+permissions:
+  contents: read
+jobs:
+  repository-backed-integration-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact pull-request head with complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - name: Run bounded adversarial regressions twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python -I -B \
+              tests/test_phase1_integration_repository_verifier.py -v
+          done
+      - name: Resolve repository objects and emit exact-head receipts
+        env:
+          AUDIT_DIR: ${{ runner.temp }}/phase1-integration-mode
+          CANDIDATE_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_HEAD"
+          mkdir -p "$AUDIT_DIR"
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -I -B \
+              tools/verify_phase1_integration_mode_contract.py \
+              --repo . \
+              --contract validation/phase1-integration-mode-contract.json \
+              --candidate-head "$CANDIDATE_HEAD" \
+              --receipt "$AUDIT_DIR/receipt-$seed.json"
+          done
+          cmp "$AUDIT_DIR/receipt-17.json" "$AUDIT_DIR/receipt-8675309.json"
+          sha256sum "$AUDIT_DIR/receipt-17.json" | tee "$AUDIT_DIR/receipt.sha256"
+          git archive --format=tar --output="$AUDIT_DIR/exact-inputs.tar" HEAD \
+            .github/workflows/phase1-integration-mode-verification.yml \
+            tools/verify_phase1_integration_mode_contract.py \
+            tests/test_phase1_integration_repository_verifier.py \
+            validation/phase1-integration-mode-contract.json \
+            validation/phase1-integration-mode-contract.md \
+            validation/integration-manifests
+          sha256sum "$AUDIT_DIR/exact-inputs.tar" | tee "$AUDIT_DIR/exact-inputs.sha256"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Upload non-authoritative verification receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase1-integration-mode-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/phase1-integration-mode/
+          if-no-files-found: error
+          retention-days: 7
