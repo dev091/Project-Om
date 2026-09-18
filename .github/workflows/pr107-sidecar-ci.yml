@@ -1,0 +1,264 @@
+name: PR107 Non-Authenticating Sidecar CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - tools/verify_pr107_sidecar_ci.py
+      - tests/test_pr107_sidecar_ci.py
+      - .github/workflows/pr107-sidecar-ci.yml
+permissions:
+  contents: read
+jobs:
+  bounded-sidecar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact PR head with complete object history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - name: Acquire and verify exact parser and CPython source evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR=/tmp/project-om-pr107-sidecar-cycle194
+          WHEEL_DIR="$AUDIT_DIR/wheels"
+          SITE_DIR="$AUDIT_DIR/pyyaml-site-packages"
+          RUNTIME_DIR="$AUDIT_DIR/runtime"
+          rm -rf "$AUDIT_DIR"
+          mkdir -p "$WHEEL_DIR" "$SITE_DIR" "$RUNTIME_DIR"
+          python -m pip download --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --dest "$WHEEL_DIR" 'PyYAML==6.0.3'
+          python -B - "$WHEEL_DIR" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          expected_name = ('pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.'
+                           'manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl')
+          expected_bytes = 807870
+          expected_sha256 = 'ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc'
+          found = [item for item in Path(sys.argv[1]).iterdir() if item.is_file()]
+          if len(found) != 1 or found[0].name != expected_name:
+              raise SystemExit('EXACT_SINGLE_PYYAML_WHEEL_REQUIRED')
+          raw = found[0].read_bytes()
+          if len(raw) != expected_bytes or sha256(raw).hexdigest() != expected_sha256:
+              raise SystemExit('PYYAML_WHEEL_IDENTITY_MISMATCH')
+          print(expected_name, expected_bytes, expected_sha256)
+          PY
+          printf '%s\n' \
+            'PyYAML==6.0.3 --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc' \
+            > "$AUDIT_DIR/pyyaml.lock"
+          python -m pip install --disable-pip-version-check --no-index --no-deps \
+            --no-compile --require-hashes --find-links "$WHEEL_DIR" \
+            --target "$SITE_DIR" -r "$AUDIT_DIR/pyyaml.lock"
+          python -I -S -B - "$RUNTIME_DIR/Python-3.12.14.tar.xz" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from urllib.request import urlopen
+          url = 'https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz'
+          expected_name = 'Python-3.12.14.tar.xz'
+          expected_bytes = 20820300
+          expected_sha256 = '5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a'
+          destination = Path(sys.argv[1])
+          if destination.name != expected_name:
+              raise SystemExit('EXACT_CPYTHON_SOURCE_FILENAME_REQUIRED')
+          raw = urlopen(url, timeout=60).read(expected_bytes + 1)
+          if len(raw) != expected_bytes or sha256(raw).hexdigest() != expected_sha256:
+              raise SystemExit('CPYTHON_SOURCE_ARCHIVE_IDENTITY_MISMATCH')
+          destination.write_bytes(raw)
+          print(expected_name, expected_bytes, expected_sha256)
+          PY
+          cat > "$AUDIT_DIR/trusted-bootstrap.py" <<'PY'
+          """Trusted workflow bootstrap for the bounded PR107 sidecar.
+          
+          The exact bytes of this launcher are embedded in and hash-checked by the
+          reviewed workflow and verifier.  It snapshots every repository Python input
+          before executing any of them, compiles those exact bytes, records compile
+          events, and leaves the immutable baseline available to the verifier.
+          """
+          import sys
+          
+          MAX_SOURCE_BYTES = 4 * 1024 * 1024
+          MAX_RECORDED_SOURCE_BYTES = 32 * 1024 * 1024
+          executed_raw: dict[str, list[bytes]] = {}
+          recorded_source_bytes = 0
+          
+          
+          def audit_hook(event: str, arguments: tuple[object, ...]) -> None:
+              global recorded_source_bytes
+              if event != "compile" or len(arguments) < 2:
+                  return
+              source, filename = arguments[:2]
+              if type(filename) is not str or not filename.endswith(".py"):
+                  return
+              if type(source) is str:
+                  raw = source.encode("utf-8")
+              elif type(source) is bytes:
+                  raw = source
+              else:
+                  return
+              if len(raw) > MAX_SOURCE_BYTES:
+                  raise RuntimeError("EXECUTED_SOURCE_BUDGET_EXCEEDED")
+              recorded_source_bytes += len(raw)
+              if recorded_source_bytes > MAX_RECORDED_SOURCE_BYTES:
+                  raise RuntimeError("EXECUTED_SOURCE_TOTAL_BUDGET_EXCEEDED")
+              values = executed_raw.setdefault(filename, [])
+              if raw not in values:
+                  values.append(raw)
+          
+          
+          sys.addaudithook(audit_hook)
+          prebootstrap_module_names = tuple(sys.modules)
+          
+          import hashlib
+          import importlib.machinery
+          import importlib.util
+          from pathlib import Path
+          
+          AUDIT_ROOT = Path("/tmp/project-om-pr107-sidecar-cycle194")
+          REPOSITORY = Path.cwd().resolve(strict=True)
+          sys.path.insert(0, str(AUDIT_ROOT / "pyyaml-site-packages"))
+          SOURCE_PATHS = (
+              ".github/workflows/pr107-sidecar-ci.yml",
+              "tests/test_pr107_sidecar_ci.py",
+              "tools/verify_pr107_sidecar_ci.py",
+          )
+          
+          
+          def identity(raw: bytes) -> dict[str, object]:
+              return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          
+          
+          baseline_raw: dict[str, bytes] = {}
+          baseline: dict[str, dict[str, object]] = {}
+          for relative in SOURCE_PATHS:
+              path = REPOSITORY / relative
+              raw = path.read_bytes()
+              if len(raw) > MAX_SOURCE_BYTES:
+                  raise SystemExit("BOOTSTRAP_SOURCE_BUDGET_EXCEEDED")
+              baseline_raw[relative] = raw
+              baseline[relative] = identity(raw)
+          
+          startup_sources: dict[str, dict[str, object]] = {}
+          for module_name in prebootstrap_module_names:
+              module = sys.modules.get(module_name)
+              file_value = getattr(module, "__file__", None)
+              if type(file_value) is str and file_value.endswith(".py"):
+                  path = Path(file_value).resolve(strict=True)
+                  startup_sources[str(path)] = identity(path.read_bytes())
+          
+          sys._project_om_source_baseline = baseline
+          sys._project_om_executed_source_records = executed_raw
+          sys._project_om_startup_source_baseline = startup_sources
+          sys._project_om_trusted_bootstrap = {
+              "path": str(Path(__file__).resolve(strict=True)),
+              **identity(Path(__file__).read_bytes()),
+          }
+          
+          
+          def load_exact(name: str, relative: str):
+              path = (REPOSITORY / relative).resolve(strict=True)
+              loader = importlib.machinery.SourceFileLoader(name, str(path))
+              spec = importlib.util.spec_from_file_location(name, path, loader=loader)
+              if spec is None:
+                  raise SystemExit("BOOTSTRAP_SPEC_CREATION_FAILED")
+              module = importlib.util.module_from_spec(spec)
+              sys.modules[name] = module
+              code = compile(baseline_raw[relative], str(path), "exec", dont_inherit=True)
+              exec(code, module.__dict__)
+              return module
+          
+          
+          if len(sys.argv) < 2 or sys.argv[1] not in {"test", "verify"}:
+              raise SystemExit("usage: trusted-bootstrap.py {test|verify} ...")
+          mode = sys.argv[1]
+          if mode == "test":
+              import unittest
+          
+              test_module = load_exact("_project_om_sidecar_tests", "tests/test_pr107_sidecar_ci.py")
+              suite = unittest.defaultTestLoader.loadTestsFromModule(test_module)
+              result = unittest.TextTestRunner(verbosity=2).run(suite)
+              raise SystemExit(0 if result.wasSuccessful() else 1)
+          
+          verifier = load_exact("_project_om_sidecar_verifier", "tools/verify_pr107_sidecar_ci.py")
+          sys.argv = ["tools/verify_pr107_sidecar_ci.py", *sys.argv[2:]]
+          raise SystemExit(verifier.main())
+          PY
+          printf '%s  %s\n' \
+            '3bbaaa9b460ea108856af4ac44f41540cb73452936bb1d5ad30e42c063939ddd' \
+            "$AUDIT_DIR/trusted-bootstrap.py" | sha256sum --check --strict
+      - name: Run focused adversarial policy regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SITE_DIR=/tmp/project-om-pr107-sidecar-cycle194/pyyaml-site-packages
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python -I -S -B \
+              -X pycache_prefix=/tmp/project-om-pr107-sidecar-cycle194/runtime-pycache \
+              "$AUDIT_DIR/trusted-bootstrap.py" test
+          done
+      - name: Verify exact parent, unchanged PR107 blobs, additions, and boundary twice
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          AUDIT_DIR="/tmp/project-om-pr107-sidecar-cycle194"
+          if [[ ! -d "$AUDIT_DIR/pyyaml-site-packages" ]]; then
+            echo 'audit directory unexpectedly absent after dependency setup' >&2
+            exit 1
+          fi
+          SITE_DIR="$AUDIT_DIR/pyyaml-site-packages"
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -I -S -B \
+              -X pycache_prefix=/tmp/project-om-pr107-sidecar-cycle194/runtime-pycache \
+              "$AUDIT_DIR/trusted-bootstrap.py" verify \
+              --repo . --ref "$EXPECTED_HEAD" \
+              --output "$AUDIT_DIR/receipt-$seed.json"
+          done
+          cmp "$AUDIT_DIR/receipt-17.json" \
+              "$AUDIT_DIR/receipt-8675309.json"
+          printf '%s  %s\n' \
+            '3bbaaa9b460ea108856af4ac44f41540cb73452936bb1d5ad30e42c063939ddd' \
+            "$AUDIT_DIR/trusted-bootstrap.py" | sha256sum --check --strict
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Preserve exact bounded sidecar inputs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR="/tmp/project-om-pr107-sidecar-cycle194"
+          mkdir -p "$AUDIT_DIR"
+          git archive --format=tar --output="$AUDIT_DIR/exact-head.tar" HEAD \
+            tools/verify_pr107_sidecar_ci.py \
+            tests/test_pr107_sidecar_ci.py \
+            .github/workflows/pr107-sidecar-ci.yml
+      - name: Upload non-authoritative audit material
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pr107-nonauth-sidecar-${{ github.event.pull_request.head.sha }}
+          path: /tmp/project-om-pr107-sidecar-cycle194/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove transient non-authoritative audit material
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/project-om-pr107-sidecar-cycle194
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+
