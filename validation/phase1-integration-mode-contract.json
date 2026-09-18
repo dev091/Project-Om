@@ -1,0 +1,244 @@
+{
+  "schema": "project-om-phase1-integration-mode-contract/v2",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "decision": "REJECT_PENDING_INDEPENDENT_REVIEW",
+  "authority": "NON_AUTHENTICATING",
+  "candidate_base": {
+    "commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+    "required_parents": [
+      "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+    ]
+  },
+  "scope": {
+    "purpose": "Repository-backed integration topology verification with a closed executed-runtime receipt; no integration carrier is created.",
+    "creates_integration_head": false,
+    "changes_frozen_source_heads": false,
+    "changes_existing_workflows": false,
+    "adds_dedicated_workflow": true,
+    "changes_product_runtime": false,
+    "permits_merge": false,
+    "declared_additions": [
+      ".github/workflows/phase1-integration-mode-verification.yml",
+      "tests/test_phase1_integration_repository_verifier.py",
+      "tools/verify_phase1_integration_mode_contract.py",
+      "validation/integration-manifests/main-9a6265a503dcaf2e56298927355859e9e8aa6b9c.json",
+      "validation/integration-manifests/pr105-80a97fc9df54c73e1ddf837803049f6d9bcaab04.json",
+      "validation/integration-manifests/pr106-3d75d48c28bdc7c41591ee0b993be0350b13d279.json",
+      "validation/integration-manifests/pr107-9cb4dea3985ecfee3a735082e347bd5c6c170f06.json",
+      "validation/integration-manifests/pr122-75d1caba89e907d8750914535a0ac458503d2269.json",
+      "validation/integration-manifests/pr3-d2800e79b6cea92058e587e860553d44f3442fcf.json",
+      "validation/phase1-integration-mode-contract.json",
+      "validation/phase1-integration-mode-contract.md"
+    ]
+  },
+  "frozen_revisions": {
+    "main": {
+      "commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+      "parents": [
+        "c7ab472dcac4a7c660a4ab54dda3d5307780933d"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/main-9a6265a503dcaf2e56298927355859e9e8aa6b9c.json",
+        "git_blob_sha1": "313c082e32e02303723a046d4b96dfaa5f59cc58",
+        "bytes": 7859,
+        "sha256": "c89f30cdde8734a9e6ba20a4023970a4e0d6a5eeb3858eb9f613ceef7963e9f2",
+        "blob_count": 67,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    },
+    "pr3": {
+      "commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+      "parents": [
+        "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+        "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/pr3-d2800e79b6cea92058e587e860553d44f3442fcf.json",
+        "git_blob_sha1": "fc16e9c1f2ef6f76a25165aede9e1ffa8dedecb5",
+        "bytes": 12016,
+        "sha256": "75a589a821a8013ac82e799a106a465ae649bc15805cfe69be506694c46e765e",
+        "blob_count": 101,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    },
+    "pr105": {
+      "commit": "80a97fc9df54c73e1ddf837803049f6d9bcaab04",
+      "tree": "e1a3a0a3a3548cc24d9edaab43eaf2203887e0e1",
+      "parents": [
+        "eb2bf7aeddc7abdf88dfce2ab74b07f833a099ee"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/pr105-80a97fc9df54c73e1ddf837803049f6d9bcaab04.json",
+        "git_blob_sha1": "be35deb8913a6d8000a7bb885f1ff5ffdd5c2d2f",
+        "bytes": 111304,
+        "sha256": "73b8938b9bc4280db6bf3a603e607cb3b359338616188ab82d8236f6a486c794",
+        "blob_count": 638,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    },
+    "pr106": {
+      "commit": "3d75d48c28bdc7c41591ee0b993be0350b13d279",
+      "tree": "56eed9549d0821d1f0cb0871e947d82a33b0b36b",
+      "parents": [
+        "80a97fc9df54c73e1ddf837803049f6d9bcaab04"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/pr106-3d75d48c28bdc7c41591ee0b993be0350b13d279.json",
+        "git_blob_sha1": "7a95accf0bd751aea45b949af051096cc5d50c8a",
+        "bytes": 111304,
+        "sha256": "7aa4768b926799836fef7fa48f09a3000bb004526744812b355f995abdbb4821",
+        "blob_count": 638,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    },
+    "pr107": {
+      "commit": "9cb4dea3985ecfee3a735082e347bd5c6c170f06",
+      "tree": "fc8877e4a2c44f2bfdb7601b8c89ae35eca928f9",
+      "parents": [
+        "6b017b9897f9356841154c70cc1ccb825f8308b1"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/pr107-9cb4dea3985ecfee3a735082e347bd5c6c170f06.json",
+        "git_blob_sha1": "f8ff9b97a792576e46ebde5a9bd1f3cefe0f459e",
+        "bytes": 111568,
+        "sha256": "eb11941c7e7f6099a8002ab0b4627665d5b1c169032f4fac30961db52977a914",
+        "blob_count": 640,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    },
+    "pr122": {
+      "commit": "75d1caba89e907d8750914535a0ac458503d2269",
+      "tree": "89919990b20d6e9b3e9bd0a9bc3e201b67541f52",
+      "parents": [
+        "9cb4dea3985ecfee3a735082e347bd5c6c170f06"
+      ],
+      "manifest": {
+        "path": "validation/integration-manifests/pr122-75d1caba89e907d8750914535a0ac458503d2269.json",
+        "git_blob_sha1": "bfc825d769ed58c6bf098e85d72d375ec04601b7",
+        "bytes": 111941,
+        "sha256": "fc8e67d856dbc4a25613d8deb3ccb70d4ebced2591e978996fce6325cd419582",
+        "blob_count": 643,
+        "canonicalization": "UTF-8 compact JSON array + LF; entries sorted by path; keys path/mode/blob/size"
+      }
+    }
+  },
+  "integration_verifier": {
+    "revision_binding": "RUNTIME_EXACT_CANDIDATE_HEAD",
+    "identity": {
+      "path": "tools/verify_phase1_integration_mode_contract.py",
+      "mode": "100644",
+      "blob": "80c3b125f4e68d56acc3b46eead0f7e71a20dd32",
+      "size": 39765
+    },
+    "execution": "MUST_EXIT_ZERO_AND_EMIT_RECEIPT",
+    "receipt_schema": "project-om-phase1-integration-verification-receipt/v2"
+  },
+  "workflow": {
+    "identity": {
+      "path": ".github/workflows/phase1-integration-mode-verification.yml",
+      "mode": "100644",
+      "blob": "ddf5906421bff94d74a8b315d17153511101136f",
+      "size": 9669
+    },
+    "event": "pull_request",
+    "exact_head_checkout": true
+  },
+  "topology_options": {
+    "direct_ref": {
+      "review_state": "ELIGIBLE_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED",
+      "new_commit": false,
+      "required_head_commit": "75d1caba89e907d8750914535a0ac458503d2269",
+      "required_head_tree": "89919990b20d6e9b3e9bd0a9bc3e201b67541f52",
+      "evidence_reuse": "ONLY_EVIDENCE_EXACTLY_BOUND_TO_PR122_COMMIT_AND_TREE",
+      "fresh_checks_required": true
+    },
+    "two_parent_merge": {
+      "review_state": "ELIGIBLE_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED",
+      "new_commit": true,
+      "required_ordered_parents": [
+        "d2800e79b6cea92058e587e860553d44f3442fcf",
+        "75d1caba89e907d8750914535a0ac458503d2269"
+      ],
+      "required_result_tree": "89919990b20d6e9b3e9bd0a9bc3e201b67541f52",
+      "evidence_reuse": "NONE_FOR_NEW_MERGE_COMMIT",
+      "fresh_checks_required": true
+    }
+  },
+  "negative_evidence": [
+    {
+      "pr": 120,
+      "head": "e3320b0983224d5fa7713de07114ed91ce35aebd",
+      "result": "FAILED",
+      "reason": "AUDIT_DIR_UNSET"
+    },
+    {
+      "pr": 121,
+      "head": "80eb0812865186f067d65b6737604e9329a01b9c",
+      "result": "FAILED",
+      "reason": "POLICY_SELF_EDIT_MISMATCH"
+    },
+    {
+      "pr": 123,
+      "head": "21a129f0f8cc5443dfa53ed5e7d716087df9d100",
+      "result": "FAILED",
+      "reason": "SHALLOW_CHECKOUT_PARENT_UNAVAILABLE"
+    },
+    {
+      "pr": 124,
+      "head": "e25e14ebb5a44a083216787601040a64889cdcf3",
+      "result": "REJECTED",
+      "reason": "SELF_CONSISTENT_FALSE_RECORD_AND_UNBOUND_VERIFIER"
+    },
+    {
+      "pr": 125,
+      "head": "f4c3aee71232236e2449f55fca71816f05e82ef1",
+      "result": "FAILED",
+      "reason": "REDUNDANT_PRIVATE_FETCH_WITHOUT_CREDENTIALS"
+    },
+    {
+      "pr": 126,
+      "head": "42ae406bb23c7656b8e840506802e67de128053a",
+      "result": "REJECTED",
+      "reason": "CALLER_CONTROLLED_GITHUB_ENVIRONMENT_AND_INCOMPLETE_RUNTIME_CLOSURE"
+    },
+    {
+      "pr": 127,
+      "head": "fb24039700c0622a538390c98951bf156c7c541c",
+      "result": "FAILED",
+      "reason": "CPYTHON_COMPATIBILITY_ALIAS_REQUIRED_EXACT_SOURCE_EQUIVALENCE"
+    },
+    {
+      "pr": 128,
+      "head": "dbfee8f04f26d95c11dbf25898f78f37ab85246e",
+      "result": "REJECTED",
+      "reason": "GENERIC_ALIAS_FALSE_POSITIVE_NO_ARCHIVE_BACKED_RENAMED_FROZEN_ENTRY"
+    }
+  ],
+  "unresolved_dissent": {
+    "synthesizer": "Direct exact PR122 ref can preserve the reviewed single-parent carrier.",
+    "metrology": "Only exact-ref or sequential fast-forward preserves exact-head evidence; a merge commit needs new evidence.",
+    "safety": "Merge readiness remains rejected until repository-backed verification and exact-head independent review pass."
+  },
+  "gates": {
+    "publisher_authenticated_source_bodies": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "scientific_or_physical_authorization": false
+  },
+  "falsification_conditions": [
+    "Any declared commit is absent or resolves to different ordered parents or root tree.",
+    "Any canonical manifest differs from a complete repository recursive blob tree.",
+    "Verifier, workflow, executable, loaded shared object, pure-Python module, loader, trusted CPython archive, subject or receipt provenance is unbound.",
+    "A linked all-zero object record or replaced always-pass verifier is accepted.",
+    "Caller-controlled GITHUB_* values affect an authoritative receipt field.",
+    "Pre-execution repository or startup source bytes differ after verification.",
+    "Any unknown/no-file code-bearing module is accepted.",
+    "The exact archive-backed _collections_abc renamed frozen tuple, distinct collections.abc owner, or recursive code graph equivalence is absent or mutated.",
+    "Any authority or scientific, Vishnu, Mahesh or Phase 1 gate is promoted."
+  ]
+}
