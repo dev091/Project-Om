@@ -1,0 +1,66 @@
+name: PR107 Non-Authenticating Sidecar CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - tools/verify_pr107_sidecar_ci.py
+      - tests/test_pr107_sidecar_ci.py
+      - .github/workflows/pr107-sidecar-ci.yml
+permissions:
+  contents: read
+jobs:
+  bounded-sidecar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/project-om-pr107-sidecar-pycache
+    steps:
+      - name: Checkout exact PR head with complete object history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run focused adversarial policy regressions
+        run: python -B -m unittest discover -s tests -p 'test_pr107_sidecar_ci.py' -v
+      - name: Verify exact parent, unchanged PR107 blobs, additions, and boundary twice
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          mkdir -p "$RUNNER_TEMP/pr107-sidecar"
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -B tools/verify_pr107_sidecar_ci.py \
+              --repo . \
+              --ref "$EXPECTED_HEAD" \
+              --output "$RUNNER_TEMP/pr107-sidecar/receipt-$seed.json"
+          done
+          cmp "$RUNNER_TEMP/pr107-sidecar/receipt-17.json" \
+              "$RUNNER_TEMP/pr107-sidecar/receipt-8675309.json"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Preserve exact bounded sidecar inputs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pr107-sidecar"
+          git archive --format=tar --output="$RUNNER_TEMP/pr107-sidecar/exact-head.tar" HEAD \
+            tools/verify_pr107_sidecar_ci.py \
+            tests/test_pr107_sidecar_ci.py \
+            .github/workflows/pr107-sidecar-ci.yml
+      - name: Upload non-authoritative audit material
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr107-nonauth-sidecar-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/pr107-sidecar/
+          if-no-files-found: error
+          retention-days: 7
