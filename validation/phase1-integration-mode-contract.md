@@ -1,0 +1,195 @@
+# Phase 1 repository-backed runtime-closed integration-mode contract (draft)
+
+This fresh main-based candidate repairs the Cycle 197 contract-verification gap. It
+does not create an integration head, modify PR #122, or accept either topology.
+The decision remains `REJECT_PENDING_INDEPENDENT_REVIEW` and the authority remains
+`NON_AUTHENTICATING`.
+
+## Repository-backed boundary
+
+The dedicated verifier treats contract fields as claims, not authority. It resolves
+each declared Git commit from the repository object database, checks its ordered
+parents and root tree, reconstructs the complete recursive blob manifest, and requires
+byte-for-byte equality with the pinned canonical manifest. It recomputes each manifest's
+Git blob identity, byte count and SHA-256 digest.
+
+The exact candidate commit is supplied by the pull-request event. The verifier requires
+that it directly parent exact main, contains only the eleven declared additive paths,
+and contains the byte-pinned verifier and workflow. Its deterministic receipt binds the candidate, all six subjects, verifier, workflow,
+executable, every loaded shared object, every loaded pure-Python source with canonical
+loader identity, the exact CPython 3.12.14 source archive, and trusted pre/post source
+comparisons. Caller-controlled `GITHUB_*` values are explicitly excluded from the
+authoritative receipt and classified as non-authoritative environment metadata. The workflow executes two hash seeds and uploads the receipt plus an exact
+input archive; these artifacts remain non-authoritative review evidence.
+
+## Closed-schema attacks retained as regressions
+
+- Nonexistent all-zero commit/tree records fail because every identifier must resolve
+  to a repository object and reproduce exact parents/tree/manifest.
+- A replaced or trivial always-pass verifier fails the candidate-tree and worktree blob
+  binding. Duplicate JSON keys, unknown top-level keys and unsafe paths also fail closed.
+- Repository manifests cannot be truncated: equality is against `git ls-tree -r -l` for
+  the exact commit, not against caller-supplied counts alone.
+
+## Assumptions and limits
+
+Git identities establish repository byte provenance, not publisher authentication or
+scientific correctness. GitHub-hosted execution, `/proc/self/maps`, filesystem bytes and the PSF source archive
+are bounded runtime evidence, not a hardware, kernel, runner-image or GitHub-service
+attestation. Native run identity must be validated externally from GitHub's run record. Independent
+Safety and Metrology must challenge the exact frozen head and artifact before any carrier
+decision. Green CI does not grant Vishnu, extend Mahesh beyond `DIGITAL_ONLY`, complete
+Phase 1, or authorize physical execution.
+
+PR #123's shallow-checkout failure, PR #124's self-consistent false-record/unbound-
+verifier rejection, and PR #125's redundant unauthenticated private fetch failure remain
+negative evidence; none is rewritten or relabelled.
+
+## Cycle 199 recovery boundary
+
+The rejected PR #126 remains immutable negative evidence. This successor adds forged
+repository/run/workflow/all-zero-SHA environment regressions and uses receipt schema v2.
+Changing those environment variables cannot change an authoritative receipt. Unknown or
+no-file code-bearing modules, non-canonical loaders, source drift, missing shared objects,
+and CPython archive mismatches fail closed. This is still `NON_AUTHENTICATING` and
+`REJECT_PENDING_INDEPENDENT_REVIEW`.
+
+The first Cycle 199 head in PR #127 is retained as failed execution evidence: its
+runtime closure rejected CPython's `_collections_abc` compatibility alias before
+emitting a receipt. This one diagnosed retry permits an alias only when it has a named
+canonical module owner and exact canonical source path, spec and `SourceFileLoader`
+identity; no generic alias exemption is allowed.
+
+
+## Cycle 200 archive-backed renamed-frozen recovery
+
+PR #128 remains rejected because its generic source-alias rule could not represent
+CPython 3.12.14's intentional renamed frozen registry entry. This candidate permits
+exactly one closed tuple: registry key `_collections_abc`, object name
+`collections.abc`, `FrozenImporter` spec/origin, and a distinct
+`collections.abc` owner with an exact `SourceFileLoader` path. Installed and PSF
+archive bytes for both `_collections_abc.py` and `collections/abc.py` are pinned,
+and the complete recursively normalized frozen code graph must equal compilation of
+the exact archive source. Any extra entry, field mutation, missing owner, custom or
+in-memory loader, or undeclared alias fails closed. Authority remains
+`NON_AUTHENTICATING`; decision remains `REJECT_PENDING_INDEPENDENT_REVIEW`.
+
+
+### Diagnosed fresh retry
+
+PR #129 is retained as a failed first execution: marshal output preserved internal
+object-reference sharing and was therefore stricter than recursive semantic code-graph
+equivalence. This fresh retry canonicalizes every code object field and typed constant
+recursively, excluding only `co_filename`, before exact byte comparison and SHA-256
+binding. The canonical graph is independent of marshal reference-table choices.
+
+## Cycle 201 closed four-entry inventory
+
+PR #130 is retained as rejected evidence: its singleton policy correctly represented
+`_collections_abc` but failed closed when the stable `_frozen_importlib` entry appeared.
+This fresh main-based candidate replaces that singleton with one sorted, typed, closed
+inventory of `_collections_abc -> collections.abc` (distinct owner),
+`_frozen_importlib -> importlib._bootstrap` (same object),
+`_frozen_importlib_external -> importlib._bootstrap_external` (same object), and
+`os.path -> posixpath` (same object). Missing, extra, reordered, duplicated, unknown,
+or field-mutated entries reject.
+
+Each entry binds registry key, object and owner relation, frozen spec/origin/loader,
+installed standard-library path, and exact archive/installed bytes and SHA-256. Exact
+CPython 3.12.14 `Python/frozen.c` and `Tools/build/deepfreeze.py` bytes are also bound.
+Recursive typed code graphs must match compilation of the exact archive source. The
+only normalization is the documented `_bootstrap_external.source_from_cache` constant
+conversion from `frozenset({2, 3})` to sorted tuple `(2, 3)`; its code location and
+values are exact, and no generic exception exists.
+
+The trusted bootstrap captures the four-entry object/spec/loader/code inventory before
+loading the verifier. The verifier compares that private in-process baseline after all
+runtime and source checks and emits only deterministic identities plus an explicit
+pre/post match. This evidence remains `NON_AUTHENTICATING` and the decision remains
+`REJECT_PENDING_INDEPENDENT_REVIEW`.
+
+## Cycle 203 semantic closure recovery
+
+Cycle 202 rejected the integration contract while preserving Cycle 201's runtime
+inventory result. This fresh main-based successor closes that exact semantic gap. The
+candidate-parent claim must equal the singleton list containing the declared base
+commit, and every listed parent must resolve to a real commit object. Both topology
+options now have exact inner key sets and exact non-promotional values: neither option
+is accepted, evidence transfer is bounded, and fresh checks remain mandatory.
+
+The retained negative-evidence ledger, three-way unresolved dissent, and complete
+falsification list each have a closed schema plus an immutable canonical SHA-256
+binding. Six regressions reproduce the Cycle 202 base-link, direct-ref promotion,
+two-parent promotion, negative-evidence relabel, dissent-erasure, and falsification-
+erasure attacks. All fail closed. This repair does not select a topology, create a
+carrier, clear historical red workflows, authenticate source bodies, or promote any
+scientific, Vishnu, Mahesh, merge-readiness, or Phase 1 gate.
+
+## Cycle 204 scoped evidence-ledger recovery
+
+Cycle 203 preserved the six Cycle 202 fixes but was rejected because four semantic
+values and the evidence ledger remained open. This fresh main-based successor binds
+the scope purpose to its exact non-promotional sentence, requires the workflow event
+to be exactly `pull_request`, requires exact-head checkout to remain true, and binds
+every manifest to the one implemented canonicalization literal.
+
+Negative-evidence records now use one closed typed schema containing scope, cycle,
+PR, exact head, result, reason, operations commit, checkpoint path, checkpoint blob,
+and checkpoint bytes. The verifier resolves the head and operations commit as Git
+commit objects, resolves the checkpoint from that operations commit, and compares
+its blob and byte count. Canonical ledger digests reject omission and truncation.
+
+Cycle 201's bounded exact-head runtime-inventory approval for PR #131 is retained in
+a separate closed `bounded_approvals` ledger, while Cycle 202's integration-contract
+rejection for the same PR/head is recorded independently with a distinct scope,
+cycle, checkpoint, and result. The runtime pass is therefore neither erased nor
+relabelled as integration acceptance. Four semantic-mutation regressions plus ledger
+omission, truncation, and forged-provenance regressions fail closed.
+
+This is still a draft, non-authenticating review candidate. It does not make PR #131
+or this candidate merge-ready, transfer evidence to another commit, authenticate the
+missing publisher source bodies, clear historical workflow failures, or promote any
+Vishnu, Mahesh, scientific, physical-execution, or Phase 1 gate.
+
+## Cycle 205 event-origin provenance recovery
+
+Cycle 204 rejected the prior ledger because later operations descendants could stand
+in for the commits that actually published each checkpoint, and because the Cycle 203
+PR #132 rejection was absent. This successor binds every scoped record to the exact
+commit that first introduced its checkpoint. The verifier resolves that commit, requires
+one first parent, requires the exact path/blob/byte count at the publishing commit, and
+requires the path to be absent from that parent. A later descendant retaining identical
+checkpoint bytes therefore cannot launder the event origin.
+
+The ledger now includes the exact Cycle 203 PR #132 rejection and retains Cycle 201's
+PR #131 runtime-inventory approval separately from Cycle 202's PR #131 integration
+rejection. Canonical ledger digests preserve order, uniqueness and completeness; focused
+regressions cover predecessor omission, publishing-commit substitution, root/missing
+parent, and forged checkpoint identity. This evidence remains repository provenance,
+not publisher authentication. The decision remains `REJECT_PENDING_INDEPENDENT_REVIEW`
+and the authority remains `NON_AUTHENTICATING`.
+
+## Cycle 206 canonical operations-history recovery
+
+Cycle 205 rejected the prior candidate because locally introducing the same checkpoint
+bytes on an unrelated sibling commit was enough to satisfy the event-origin test, and
+because the immediate Cycle 204 PR #133 rejection was absent. This successor pins the
+closed `operations_history_anchor` to canonical pre-candidate operations commit
+`174309c40ad7c7776728d825eb0540edc7958295`. Every authored evidence event must be
+reachable on that anchor's single-parent first-parent prefix. A sibling or otherwise
+unreachable introduction, an anchor substitution, or a merge/alternate-parent prefix
+therefore fails closed even when its checkpoint bytes are identical.
+
+The negative-evidence ledger now ends with the exact Cycle 204 PR #133 rejection at
+publishing commit `e31e8dd329e501361c63afae5d15dab5f2189c78`, whose sole parent is
+`5d7abfb106263319c225e979a6cc31404e4c2249`. Its checkpoint path, blob and 8,393-byte
+size are bound exactly. Canonical ledger digests reject predecessor omission,
+duplication and reordering. Cycle 201's PR #131 runtime approval and Cycle 202's PR
+#131 integration rejection remain distinct records, while the Cycle 205 operations
+checkpoint continues to preserve rejected PR #135 and failed PR #134.
+
+The anchor is repository continuity evidence only. It does not authenticate publisher
+source bodies, create an integration carrier, authorize merge, or promote Vishnu,
+Mahesh, scientific, physical-execution or Phase 1 gates. Authority remains `NONE /
+NON_AUTHENTICATING`, source bodies remain `0/4`, and the decision remains
+`REJECT_PENDING_INDEPENDENT_REVIEW` until exact-head independent review completes.
