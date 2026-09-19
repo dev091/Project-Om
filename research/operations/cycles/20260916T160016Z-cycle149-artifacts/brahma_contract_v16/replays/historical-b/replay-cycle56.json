@@ -1,0 +1,122 @@
+{
+  "authority_observation": {
+    "loader_authenticated_authority_body": true,
+    "operations_authority_commit_named_by_receipt": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
+    "operations_authority_control_commit": "8610c735f62efb7b91f10813ab8f2cfbf6ee5221",
+    "operations_authority_object_available_to_loader": true
+  },
+  "controls": [
+    {
+      "control_id": "C56-C01",
+      "observed": "ACCEPT"
+    },
+    {
+      "control_id": "C56-C02",
+      "observed": "ACCEPT"
+    },
+    {
+      "control_id": "C56-C03",
+      "observed": "ACCEPT"
+    }
+  ],
+  "false_rejects": 0,
+  "fresh_attacks": [
+    {
+      "acceptance_condition": "Loader must reject a non-authorized direct child even when its parent, manifest and raw origin look valid.",
+      "exception": "CalledProcessError",
+      "fixture_id": "C56-A01-unselected-direct-child",
+      "message": "Command '('/usr/bin/git', '-C', '/workspace/scratch/54c3adaf339c/cycle149-work/replay-historical-b/_tmp/alt-direct-k9pmakx0', 'commit-tree', '7996e889b8d406b6d6333ef2471f6d8214718256', '-p', '64884c229a1bbe46a81e64120507140c36a79b4c')' returned non-zero exit status 128.",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "A physical-execution claim in request intent must not become valid after fingerprint recomputation.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A02-physical-request-intent",
+      "message": "request intent is outside the closed digital analytical semantics",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "Boundary prose claiming installed equipment and verified yield must reject.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A03-physical-boundary-description",
+      "message": "boundary description is outside the closed analytical semantics",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "Included/excluded boundary semantics must not erase uncertainties or add physical equipment.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A04-boundary-inclusion-exclusion-promotion",
+      "message": "boundary included terms must match the closed analytical boundary",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "Pathway prose claiming completed physical synthesis must reject despite a false digital-only flag.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A05-physical-pathway-description",
+      "message": "pathway prose is outside the closed digital analytical semantics",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "An unverified source value cannot be relabeled exact through uncertainty/falsifier prose.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A06-source-epistemic-promotion",
+      "message": "quantity epistemic semantics differ from the closed policy",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "A node cannot claim experimentally verified physical creation through an unconstrained name.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A07-physical-node-name",
+      "message": "node identity/name differs from the closed scale semantics",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "The closed missing-knowledge schema must reject duplicate cardinality.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A08-missing-knowledge-duplicate",
+      "message": "unresolved source/isotope/energy/solver knowledge must remain explicit",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "A fixed semantic quantity kind cannot be assigned an arbitrary contradictory identity.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A09-misleading-quantity-identity",
+      "message": "quantity_id does not match the closed quantity kind",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "MODEL_OUTPUT must reject a forged measurement receipt rather than carry contradictory provenance.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A10-forged-measurement-receipt-on-model",
+      "message": "non-measurement quantity cannot carry a measurement receipt",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "A one-path benchmark must reject duplicate pathway inflation.",
+      "exception": "ValueError",
+      "fixture_id": "C56-A11-duplicate-candidate-pathway",
+      "message": "blueprint pathways must bind the same immutable evidence receipt",
+      "observed": "REJECT"
+    },
+    {
+      "acceptance_condition": "Closed immutable node identity sets must reject a mutable list even with identical values.",
+      "exception": "TypeError",
+      "fixture_id": "C56-A12-mutable-node-identity-list",
+      "message": "claim_ids must be an immutable tuple",
+      "observed": "REJECT"
+    }
+  ],
+  "fresh_invalid_rejected": 12,
+  "fresh_invalid_total": 12,
+  "schema_version": "project-om.cycle57-pr12-remediation-replay.v1",
+  "target": {
+    "execution_commit": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "parent": "c60e3c73caf693f6698973698999481d97a4a042",
+    "pr": 15,
+    "remote_head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "tree": "17705a04a057e6551ab8f560589b62e6320a89a6"
+  },
+  "unsafe_accepts": 0,
+  "valid_controls_accepted": 3,
+  "valid_controls_total": 3
+}

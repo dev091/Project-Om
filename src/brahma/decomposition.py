@@ -22,7 +22,7 @@ def build_multiscale_graph(request: BrahmaResearchRequest) -> list[Decomposition
     explicit placeholders until evidence or a validated domain model populates them.
     """
     root = DecompositionNode(
-        node_id="product:root",
+        node_id="NODE:BRAHMA:PRODUCT:ROOT",
         level="product",
         name=request.target_name,
         properties={"intent": request.intent, **request.required_properties},
@@ -32,7 +32,7 @@ def build_multiscale_graph(request: BrahmaResearchRequest) -> list[Decomposition
     nodes = [root]
     parent = root.node_id
     for level in LEVELS[1:]:
-        node_id = f"{level}:unknown"
+        node_id = f"NODE:BRAHMA:{level.upper()}:UNKNOWN"
         nodes.append(
             DecompositionNode(
                 node_id=node_id,
