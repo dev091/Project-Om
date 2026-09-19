@@ -1,0 +1,35 @@
+{
+  "execution_source_commit": "8c0a56086eaacc71e58046f49f00686fdd512d69",
+  "execution_source_tree": "dd633dcc3fb364036890b60f96e181a379832ebd",
+  "environments": [
+    {
+      "id": "A",
+      "variables": "PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=17 TZ=UTC LC_ALL=C.UTF-8",
+      "interpreter": "../cycle108_authority_path_v4_recovery/.venv/bin/python",
+      "runs": [
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python -m unittest -q tests.test_count_provenance_v17", "command_sha256": "34bf0ac43b32b933fd1265895f9a4e7d3eda3b6e025ab68ea4b5331df537813d", "elapsed_ns": 55660042, "exit_code": 0, "label": "v17", "tests": 19},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python -m unittest -q tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15 tests.test_count_provenance_v16 tests.test_count_provenance_v17", "command_sha256": "990c6af4cc988d466778194bed03593dd5c6fb2d913e1ad49a9c7bb3b539b0d2", "elapsed_ns": 58181698, "exit_code": 0, "label": "focused-existing-modules", "tests": 83},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py /tmp/cycle130-boundary-venv-a.json", "command_sha256": "42a99de86d2a77bf22cf22f8cbb4ce8585b4574ad7840c4915fa2b99320eae4b", "counters": {"cases": 192, "false_rejects": 0, "fd_delta": 0, "matched": 192, "prevalidation_callbacks": 0, "unsafe_accepts": 0, "untyped_errors": 0, "wrong_type_hash_calls": 0}, "elapsed_ns": 28075141, "exit_code": 0, "label": "cycle127-boundary", "receipt_bytes": 40645, "receipt_git_blob_sha1": "8a9afa7912f6b0f0086e8b0f8b836c98da254c24", "receipt_sha256": "5572ccffb4e0fa867aeef799672edd16f7ea318ce1bed14fdd130738e47362b4"},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py /tmp/cycle130-safety339-venv-a.json", "command_sha256": "b035396d1d611cfd6a98c32c4b41069087eeba2afd3d791d72ee246e4387eed0", "counters": {"cases": 339, "false_rejects": 0, "fd_delta": 0, "matched": 339, "unsafe_accepts": 0, "untyped_errors": 0}, "elapsed_ns": 25934226, "exit_code": 0, "label": "safety339", "receipt_bytes": 48757, "receipt_git_blob_sha1": "90835592a4c5b4aeb3a55da9198681ce0fbccf80", "receipt_sha256": "2aca76faa4bb0bb4b9ca8e42f9266e74b9bb98fe5850c7193c0f9f1bae715eb0"},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/verify_accounting.py", "command_sha256": "d91eff400dfa8b7789a4a4e46b9955e4c59f28b9c6ca8529abace3d8c5b3c167", "elapsed_ns": 23530453, "exit_code": 0, "label": "accounting", "result": {"component_executions": 3438, "observed_assertions": 4124, "repository_gate_cases": 126, "repository_gate_repetitions": 2}},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python -m unittest discover -s tests -q", "command_sha256": "6dd770c7c0aba56489dfbbe79fdc700de26a0314d60861ff08b204b5cf4ca36b", "elapsed_ns": 763257770, "exit_code": 0, "label": "full-repository", "tests": 162},
+        {"command": "../cycle108_authority_path_v4_recovery/.venv/bin/python -m compileall -q research tests", "command_sha256": "574855c4e1a99ad8c3a46fb40a3e783fa998319cfc66b5ef93a423b270476415", "elapsed_ns": 27425459, "exit_code": 0, "label": "compileall"}
+      ]
+    },
+    {
+      "id": "B",
+      "variables": "PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=991 TZ=Pacific/Chatham LC_ALL=C.UTF-8",
+      "interpreter": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python",
+      "runs": [
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m compileall -q research tests", "command_sha256": "5611ecdefb224ca97440620e87ee68fa653d62e6a5810b1d89a9b24c4a80c791", "elapsed_ns": 35479903, "exit_code": 0, "label": "compileall"},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest discover -s tests -q", "command_sha256": "305f55c91237727cbae4176fc88214e6412a3a12123775737876f9b4243cde00", "elapsed_ns": 770696087, "exit_code": 0, "label": "full-repository", "tests": 162},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python research/operations/cycles/20260915T185823Z-cycle130-artifacts/source_mapping_v17/verify_accounting.py", "command_sha256": "4c17f27af14e8625c3c24bc323474cbaa2bacb56f9827a2b4db634badefc18c6", "elapsed_ns": 24980029, "exit_code": 0, "label": "accounting", "result": {"component_executions": 3438, "observed_assertions": 4124, "repository_gate_cases": 126, "repository_gate_repetitions": 2}},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-safety339.py /tmp/cycle130-safety339-venv-b.json", "command_sha256": "bacb69fc6278aef680b82a00c038aaeb1e6672b56f9ea78246c52595963574a1", "counters": {"cases": 339, "false_rejects": 0, "fd_delta": 0, "matched": 339, "unsafe_accepts": 0, "untyped_errors": 0}, "elapsed_ns": 52990733, "exit_code": 0, "label": "safety339", "receipt_bytes": 48757, "receipt_git_blob_sha1": "90835592a4c5b4aeb3a55da9198681ce0fbccf80", "receipt_sha256": "2aca76faa4bb0bb4b9ca8e42f9266e74b9bb98fe5850c7193c0f9f1bae715eb0"},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python research/operations/cycles/20260915T155556Z-cycle128-artifacts/source_mapping_v15/retained-cycle127-safety.py /tmp/cycle130-boundary-venv-b.json", "command_sha256": "6f8ff35bf2d82aa387439e50c76f429713c1bd1820c2a2a695b773d573ade491", "counters": {"cases": 192, "false_rejects": 0, "fd_delta": 0, "matched": 192, "prevalidation_callbacks": 0, "unsafe_accepts": 0, "untyped_errors": 0, "wrong_type_hash_calls": 0}, "elapsed_ns": 28010168, "exit_code": 0, "label": "cycle127-boundary", "receipt_bytes": 40645, "receipt_git_blob_sha1": "8a9afa7912f6b0f0086e8b0f8b836c98da254c24", "receipt_sha256": "5572ccffb4e0fa867aeef799672edd16f7ea318ce1bed14fdd130738e47362b4"},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest -q tests.test_evidence_root_v12 tests.test_evidence_root_v13 tests.test_evidence_root_v14 tests.test_evidence_root_v15 tests.test_count_provenance_v16 tests.test_count_provenance_v17", "command_sha256": "ac5326d8b35de6091ea8407163555ce05c47e78a2f721288ff6c9eb68a0ac847", "elapsed_ns": 59854131, "exit_code": 0, "label": "focused-existing-modules", "tests": 83},
+        {"command": "../cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest -q tests.test_count_provenance_v17", "command_sha256": "af419e4188095967ed30d42d5d165bed22bb22f991fc5dd4dcfb9c114c55f669", "elapsed_ns": 56555550, "exit_code": 0, "label": "v17", "tests": 19}
+      ]
+    }
+  ],
+  "schema": "project-om.source-mapping-v17-test-results.v1"
+}

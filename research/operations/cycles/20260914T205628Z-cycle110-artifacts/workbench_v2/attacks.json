@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "candidate_commit": "236a7579f7bafbc3c0a4fa89313c1b289fda78f0",
+  "c109_rep_001": {
+    "method": "two concurrent clean clones push distinct claim commits from identical authority using the same expected absent ref",
+    "observed": {
+      "accepted": 1,
+      "rejected": 1
+    },
+    "expected": {
+      "accepted": 1,
+      "rejected": 1
+    },
+    "passed": true
+  },
+  "c109_rep_002_worker": {
+    "method": "prepend marker write to worker after exact authority load",
+    "observed": "ValueError before subprocess; marker absent",
+    "passed": true
+  },
+  "c109_rep_002_import": {
+    "method": "prepend marker write to imported solver module after exact authority load",
+    "observed": "ValueError before subprocess; marker absent",
+    "passed": true
+  },
+  "falsification_conditions": [
+    "both clean-checkout contenders append from one authority",
+    "any unbound evaluator/worker/imported byte executes",
+    "claim receipt does not match remote ref readback",
+    "rollback, split, validation reuse, timeout/output or per-case regression is accepted"
+  ]
+}
