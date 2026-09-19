@@ -434,8 +434,19 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                     or item.st_gid != os.getegid()):
                 raise PermissionError("private_root_metadata")
         walk(handle.cache_fd, 0)
-        # Container must contain exactly the one cache directory.
-        if container.st_nlink != 3:
+        # Bind the exact single child explicitly. Some supported filesystems report
+        # POSIX 3 links, while overlay-backed runners report a constant 2.
+        query()
+        with os.scandir(os.dup(handle.container_fd)) as iterator:
+            container_entries = list(iterator)
+        if len(container_entries) != 1:
+            raise RuntimeError("container_nlink_changed")
+        only = container_entries[0]
+        query()
+        only_info = only.stat(follow_symlinks=False)
+        if (only.name != handle.cache_name
+                or only_info.st_dev != cache.st_dev or only_info.st_ino != cache.st_ino
+                or container.st_nlink not in (2, 3)):
             raise RuntimeError("container_nlink_changed")
         observed["entries"] = max(observed["entries"], current_entries)
         observed["bytes"] = max(observed["bytes"], current_bytes)
@@ -591,8 +602,23 @@ def _verify_cache_receipt(cache: Any, task_status: str, task_id: str | None = No
             return False
         if final["cache"] is not None and not valid_identity(final["cache"]):
             return False
-        if initial["parent"] is not None and final["parent"] != initial["parent"]:
-            return False
+        if initial["parent"] is not None:
+            if final["parent"] is None:
+                return False
+            stable_parent_fields = ("dev", "ino", "uid", "gid", "mode")
+            if any(final["parent"][key] != initial["parent"][key]
+                   for key in stable_parent_fields):
+                return False
+            if cleanup["residual_state"] == "none":
+                if final["parent"]["nlink"] != initial["parent"]["nlink"]:
+                    return False
+            elif cleanup["residual_state"] == "present":
+                if (final["container"] is None
+                        or not _owned_child_nlink_transition(
+                            final["parent"]["nlink"], initial["parent"]["nlink"])):
+                    return False
+            else:
+                return False
         result = cleanup["result"]
         monitor_result = _cache_monitor_result(monitor["violation"])
         if monitor["violation"] is not None and monitor_result is None:

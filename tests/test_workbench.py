@@ -390,14 +390,19 @@ else: raise RuntimeError('unknown fixture action')
                 self.assertIsNotNone(row['python_cache']['monitor']['violation'])
                 self.assertGreater(row['python_cache']['monitor']['samples'],0)
 
-    def test_unsafe_residual_types_fail_closed_without_deletion(self):
+    def test_unsafe_residual_types_fail_closed_with_bounded_cleanup(self):
         for index,action in enumerate(('cache-symlink','cache-hardlink','cache-wide-dir')):
             with self.subTest(action=action):
                 self.out=self.base/f'unsafe-{index}'
                 row=self.run_tasks([self.task('unsafe',action)])['tasks'][0]
+                cache=row['python_cache']
                 self.assertEqual(row['status'],'cleanup_failed')
-                self.assertIsNotNone(row['python_cache']['monitor']['violation'])
-                self.assertEqual(row['python_cache']['cleanup']['residual_state'],'present')
+                self.assertIsNotNone(cache['monitor']['violation'])
+                self.assertEqual(cache['cleanup']['result'],'unsafe_entry')
+                self.assertTrue(cache['cleanup']['cleaned'])
+                self.assertEqual(cache['cleanup']['residual_state'],'none')
+                self.assertIsNone(cache['final']['container'])
+                self.assertIsNone(cache['final']['cache'])
 
     def test_semantic_receipt_rejects_cycle233_cross_field_tamper(self):
         from src.council.workbench import _verify_cache_receipt
