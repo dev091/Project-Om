@@ -1,0 +1,61 @@
+name: Phase 1 integration carrier verification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/phase1-integration-carrier-verification.yml'
+      - '.github/workflows/phase1-integration-mode-verification.yml'
+      - '.github/workflows/pr107-sidecar-ci.yml'
+      - 'tests/test_phase1_integration_carrier.py'
+      - 'tests/test_phase1_integration_repository_verifier.py'
+      - 'tests/test_pr107_sidecar_ci.py'
+      - 'tools/verify_phase1_integration_carrier.py'
+      - 'tools/verify_phase1_integration_mode_contract.py'
+      - 'tools/verify_pr107_sidecar_ci.py'
+      - 'validation/integration-carriers/**'
+      - 'validation/integration-manifests/**'
+      - 'validation/phase1-integration-mode-contract.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-carrier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -m py_compile tools/verify_phase1_integration_carrier.py tests/test_phase1_integration_carrier.py
+      - name: Focused regressions under two hash seeds
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=23 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+          PYTHONHASHSEED=424242 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+      - name: Reproducible exact-head receipts
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          PYTHONHASHSEED=23 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --output validation-results/carrier-a.json
+          PYTHONHASHSEED=424242 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --output validation-results/carrier-b.json
+          cmp validation-results/carrier-a.json validation-results/carrier-b.json
+      - name: Full repository core suite
+        run: |
+          set -euo pipefail
+          python -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-integration-carrier-${{ github.event.pull_request.head.sha || github.sha }}
+          path: validation-results/
+          if-no-files-found: warn
