@@ -19,9 +19,9 @@ jobs:
     env:
       EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
       EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
-      WORKBENCH_BLOB: bfc34c96ba340f114dcb7f082af22dcfa6ed4711
+      WORKBENCH_BLOB: adc49d0b528b997a12b9a321f868440339acc4e6
       TEST_BLOB: 6b2eee85a0f18467bf2ba5f952271d84341a1f43
-      MANIFEST_BLOB: aac144a919aa1bee16c6e6ac9922ef38db438a5d
+      MANIFEST_BLOB: 93f52f3ded657a3399a5dbf8497652c3509c53e3
       EVIDENCE: /tmp/cycle237-evidence
     steps:
       - name: Direct checkout and exact identity
@@ -97,6 +97,7 @@ jobs:
           row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
           out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
           PY
+          if test "$rc" -ne 0; then tail -n 240 "$log"; fi
           test "$rc" -eq 0
           test ! -s "$EVIDENCE/seed23-status-before.nul"
           test ! -s "$EVIDENCE/seed23-status-after.nul"
@@ -147,6 +148,7 @@ jobs:
           row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
           out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
           PY
+          if test "$rc" -ne 0; then tail -n 240 "$log"; fi
           test "$rc" -eq 0
           test ! -s "$EVIDENCE/seed424242-status-before.nul"
           test ! -s "$EVIDENCE/seed424242-status-after.nul"
@@ -195,6 +197,7 @@ jobs:
           row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
           out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
           PY
+          if test "$rc" -ne 0; then tail -n 240 "$log"; fi
           test "$rc" -eq 0
           test ! -s "$EVIDENCE/full-status-before.nul"
           test ! -s "$EVIDENCE/full-status-after.nul"

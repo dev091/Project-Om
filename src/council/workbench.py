@@ -948,21 +948,14 @@ def _close_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             "none" if not os.path.lexists(handle.path.parent) else "present"
         )
         cleanup["cleaned"] = cleanup["residual_state"] == "none"
-        if errors:
-            cleanup["result"] = (
-                "unsafe_entry" if "unsafe_entry" in errors else "identity_changed"
-            )
-        else:
-            cleanup["result"] = "clean"
     except OverflowError:
-        cleanup["result"] = "resource_limit"
-        cleanup["residual_state"] = "present"
+        causes.append("resource_limit")
     except TimeoutError:
-        cleanup["result"] = "deadline"
-        cleanup["residual_state"] = "present"
+        cleanup["deadline_exceeded"] = True
+        causes.append("deadline")
     except BaseException as exc:
-        cleanup["result"] = "interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit)) else "identity_changed"
-        cleanup["residual_state"] = "present"
+        causes.append("interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit))
+                      else "identity_changed")
     finally:
         for fd_name in ("cache_fd", "container_fd", "parent_fd"):
             fd = getattr(handle, fd_name)
