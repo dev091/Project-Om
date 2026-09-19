@@ -291,6 +291,28 @@ else: raise RuntimeError('unknown fixture action')
         self.assertTrue(r['tasks'][0]['python_cache']['cleaned'])
         self.assertFalse(r['all_succeeded'])
 
+
+    def test_cache_regressions_replay_under_distinct_hash_seeds(self):
+        cases = [
+            f'{__name__}.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean',
+            f'{__name__}.WorkbenchTests.test_caller_python_cache_prefix_aliases_are_ignored',
+            f'{__name__}.WorkbenchTests.test_task_cache_is_fresh_for_stale_and_concurrent_tasks',
+            f'{__name__}.WorkbenchTests.test_cache_cleanup_failure_fails_closed',
+            f'{__name__}.WorkbenchTests.test_cache_resource_limit_fails_closed_and_removes_cache',
+        ]
+        for seed in ('23', '424242'):
+            with self.subTest(seed=seed):
+                env = dict(os.environ)
+                env['PYTHONHASHSEED'] = seed
+                completed = subprocess.run(
+                    [sys.executable, '-m', 'unittest', *cases],
+                    cwd=Path(__file__).resolve().parents[1], env=env, text=True,
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30,
+                )
+                self.assertEqual(completed.returncode, 0, completed.stdout)
+                self.assertIn('Ran 5 tests', completed.stdout)
+                self.assertIn('OK', completed.stdout)
+
     def test_metadata_and_log_tampering_detected(self):
         r=self.run_tasks()
         altered=json.loads(json.dumps(r));altered['all_succeeded']=False
