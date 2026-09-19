@@ -1,0 +1,161 @@
+name: Phase 1 integration carrier verification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/phase1-integration-carrier-verification.yml'
+      - 'tests/test_phase1_integration_carrier.py'
+      - 'tools/verify_phase1_integration_carrier.py'
+      - 'validation/integration-carriers/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-carrier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONPYCACHEPREFIX: /tmp/project-om-python-cache-cycle231
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact checkout and control
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          CONTROL_COMMIT='7ed090e40f0c3afd0246f72adfc92556e2c6ba39'
+          if ! git cat-file -e "$CONTROL_COMMIT^{commit}"; then
+            git fetch --no-tags --depth=1 origin refs/pull/22/head
+            test "$(git rev-parse FETCH_HEAD)" = "$CONTROL_COMMIT"
+          fi
+          test "$(git rev-parse "$CONTROL_COMMIT")" = "$CONTROL_COMMIT"
+          test "$(git cat-file -t "$CONTROL_COMMIT")" = commit
+          python -m pip install -r requirements.txt
+          python -m py_compile tools/verify_phase1_integration_carrier.py tests/test_phase1_integration_carrier.py
+      - name: Focused regressions under distinct seeds
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=23 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+          PYTHONHASHSEED=424242 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+      - name: Exact-head preflight without receipt
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=23 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --validate-only
+          PYTHONHASHSEED=424242 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --validate-only
+      - name: Run and bind two exact full suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE_HEAD="$(git rev-parse HEAD)"
+          CANDIDATE_TREE="$(git rev-parse HEAD^{tree})"
+          ARTIFACT_DIR="$RUNNER_TEMP/project-om-cycle231-artifact"
+          rm -rf "$ARTIFACT_DIR"
+          mkdir -p "$ARTIFACT_DIR"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          for seed in 17 8675309; do
+            SUITE_ROOT="$RUNNER_TEMP/project-om-cycle231-suite-$seed"
+            LOG="$ARTIFACT_DIR/full-suite-$seed.log"
+            RECORD="$ARTIFACT_DIR/suite-run-$seed.json"
+            rm -rf "$SUITE_ROOT"
+            git worktree add --detach "$SUITE_ROOT" "$CANDIDATE_HEAD"
+            test "$(git -C "$SUITE_ROOT" rev-parse HEAD)" = "$CANDIDATE_HEAD"
+            test "$(git -C "$SUITE_ROOT" rev-parse HEAD^{tree})" = "$CANDIDATE_TREE"
+            test -z "$(git -C "$SUITE_ROOT" status --porcelain=v1 --untracked-files=all)"
+            WT_DEV="$(stat -c %d "$SUITE_ROOT")"
+            WT_INO="$(stat -c %i "$SUITE_ROOT")"
+            STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
+            set +e
+            (
+              cd "$SUITE_ROOT"
+              PYTHONHASHSEED="$seed" python -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -v
+            ) 2>&1 | tee "$LOG"
+            EXIT_CODE="${PIPESTATUS[0]}"
+            set -e
+            ENDED_AT="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
+            test "$EXIT_CODE" -eq 0
+            test "$(git -C "$SUITE_ROOT" rev-parse HEAD)" = "$CANDIDATE_HEAD"
+            STATUS_LOG="$ARTIFACT_DIR/worktree-status-$seed.nul"
+            STATUS_RECORD="$ARTIFACT_DIR/worktree-status-$seed.json"
+            git -C "$SUITE_ROOT" status --porcelain=v1 -z --untracked-files=all > "$STATUS_LOG"
+            STATUS_BYTES="$(stat -c %s "$STATUS_LOG")"
+            test "$STATUS_BYTES" -le 65536
+            STATUS_SHA256="$(sha256sum "$STATUS_LOG" | cut -d' ' -f1)"
+            export seed STATUS_LOG STATUS_RECORD STATUS_BYTES STATUS_SHA256 CANDIDATE_HEAD CANDIDATE_TREE
+            python - <<'PY'
+          import json,os
+          from pathlib import Path
+          raw=Path(os.environ['STATUS_LOG']).read_bytes()
+          if len(raw)!=int(os.environ['STATUS_BYTES']): raise SystemExit('STATUS_BYTE_COUNT_CHANGED')
+          entries=[] if not raw else raw.rstrip(b'\0').split(b'\0')
+          record={'schema':'project-om-worktree-status-diagnostic/v1','seed':int(os.environ['seed']),
+            'head':os.environ['CANDIDATE_HEAD'],'tree':os.environ['CANDIDATE_TREE'],
+            'argv':['git','status','--porcelain=v1','-z','--untracked-files=all'],
+            'bytes':len(raw),'sha256':os.environ['STATUS_SHA256'],'entry_count':len(entries),
+            'entries_hex':[entry.hex() for entry in entries]}
+          Path(os.environ['STATUS_RECORD']).write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+          print('WORKTREE_STATUS_DIAGNOSTIC '+json.dumps(record,sort_keys=True),flush=True)
+          PY
+            if [ "$STATUS_BYTES" -ne 0 ]; then
+              echo "::error::SUITE_WORKTREE_DIRTY seed=$seed bytes=$STATUS_BYTES sha256=$STATUS_SHA256"
+              exit 41
+            fi
+            CLEAN_AFTER=true
+            git -C "$SUITE_ROOT" status --porcelain=v1 -z --untracked-files=all > "$STATUS_LOG.before-removal"
+            BEFORE_REMOVAL_BYTES="$(stat -c %s "$STATUS_LOG.before-removal")"
+            test "$BEFORE_REMOVAL_BYTES" -eq 0
+            CLEAN_BEFORE_REMOVAL=true
+            export seed SUITE_ROOT LOG RECORD WT_DEV WT_INO STARTED_AT ENDED_AT EXIT_CODE CANDIDATE_HEAD CANDIDATE_TREE CLEAN_AFTER CLEAN_BEFORE_REMOVAL
+            python - <<'PY'
+          import hashlib,json,os,re
+          from pathlib import Path
+          log=Path(os.environ['LOG']); raw=log.read_bytes(); text=raw.decode('utf-8','strict')
+          matches=re.findall(r'(?m)^Ran ([0-9]+) tests? in [0-9.]+s$',text)
+          if len(matches)!=1 or not re.search(r'\nOK\n?\Z',text): raise SystemExit('RAW_SUITE_LOG_NOT_CLEAN_PASS')
+          info=log.stat()
+          record={'schema':'project-om-full-suite-run/v1',
+            'argv':['python','-W','error::ResourceWarning','-m','unittest','discover','-s','tests','-p','test_*.py','-v'],
+            'seed':int(os.environ['seed']),'expected_count_policy':'EQUAL_COUNTS_AT_LEAST_PINNED_MINIMUM',
+            'test_count':int(matches[0]),'head':os.environ['CANDIDATE_HEAD'],'tree':os.environ['CANDIDATE_TREE'],
+            'worktree':{'path':os.environ['SUITE_ROOT'],'device':int(os.environ['WT_DEV']),'inode':int(os.environ['WT_INO'])},
+            'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'job_id':os.environ['GITHUB_JOB'],
+            'started_at':os.environ['STARTED_AT'],'ended_at':os.environ['ENDED_AT'],'exit_code':int(os.environ['EXIT_CODE']),
+            'clean_before':True,'clean_after':os.environ['CLEAN_AFTER']=='true','clean_before_removal':os.environ['CLEAN_BEFORE_REMOVAL']=='true',
+            'log_path':str(log),'log_bytes':len(raw),'log_sha256':hashlib.sha256(raw).hexdigest(),
+            'log_device':info.st_dev,'log_inode':info.st_ino,'log_mode':info.st_mode & 0o777,'log_nlink':info.st_nlink}
+          Path(os.environ['RECORD']).write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+          PY
+            test -z "$(git -C "$SUITE_ROOT" status --porcelain=v1 --untracked-files=all)"
+            git worktree remove "$SUITE_ROOT"
+          done
+          git worktree prune
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+      - name: Generate post-suite authenticated receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARTIFACT_DIR="$RUNNER_TEMP/project-om-cycle231-artifact"
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python tools/verify_phase1_integration_carrier.py \
+              --candidate "$(git rev-parse HEAD)" \
+              --suite-record "$ARTIFACT_DIR/suite-run-17.json" \
+              --suite-record "$ARTIFACT_DIR/suite-run-8675309.json" \
+              --output "$ARTIFACT_DIR/carrier-$seed.json"
+          done
+          cmp "$ARTIFACT_DIR/carrier-23.json" "$ARTIFACT_DIR/carrier-424242.json"
+          sha256sum "$ARTIFACT_DIR"/carrier-*.json "$ARTIFACT_DIR"/suite-run-*.json "$ARTIFACT_DIR"/full-suite-*.log > "$ARTIFACT_DIR/artifacts.sha256"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-integration-carrier-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/project-om-cycle231-artifact/
+          if-no-files-found: error
+          retention-days: 7
