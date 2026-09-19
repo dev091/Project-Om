@@ -1,0 +1,109 @@
+{
+  "schema_version": "project-om-source-ledger-v1",
+  "cycle_id": "20260912T000035Z",
+  "run_id": "20260912T001321Z-safety-pna-review-recovery",
+  "accessed_date": "2026-09-12",
+  "retrieval_note": "Each locator was freshly opened through the research tool during this recovery. A locator and successful retrieval do not establish content truth, independence, or fitness for a specific claim. No response-body digest was exposed, so every content hash remains explicitly unavailable.",
+  "sources": [
+    {
+      "source_id": "SRC:C40:CIAAW:STANDARD-ATOMIC-WEIGHTS-2024",
+      "authority": "CIAAW (IUPAC Commission on Isotopic Abundances and Atomic Weights)",
+      "type": "primary_authoritative_reference",
+      "url": "https://www.ciaaw.org/atomic-weights.htm",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A",
+      "observations": [
+        "The 2024 table identifies hydrogen by atomic number Z=1 and gives its standard atomic-weight interval as [1.00784, 1.00811].",
+        "The 2024 table identifies oxygen by atomic number Z=8 and gives its standard atomic-weight interval as [15.99903, 15.99977].",
+        "CIAAW states that atomic weights may vary with isotope composition and that modified isotope compositions can fall outside standard terrestrial values."
+      ],
+      "quantities": [
+        {"name": "hydrogen_atomic_number", "value": 1, "unit": "dimensionless"},
+        {"name": "hydrogen_standard_atomic_weight", "lower": 1.00784, "upper": 1.00811, "unit": "relative_atomic_mass"},
+        {"name": "oxygen_atomic_number", "value": 8, "unit": "dimensionless"},
+        {"name": "oxygen_standard_atomic_weight", "lower": 15.99903, "upper": 15.99977, "unit": "relative_atomic_mass"}
+      ],
+      "boundary_assumptions": [
+        "The atomic-number identities apply to the named chemical elements.",
+        "Standard atomic-weight intervals are not resolved sample-specific isotope declarations."
+      ],
+      "unknowns": ["The repository request does not provide a measured sample-specific isotope composition."],
+      "dissent": "This source supports atomic identity and the need to preserve isotope uncertainty; it does not validate repository provenance, software behavior, or a physical process.",
+      "falsification_conditions": ["A newer official CIAAW release supersedes the cited 2024 values.", "The retrieved content is shown not to be the CIAAW publication represented by the locator."]
+    },
+    {
+      "source_id": "SRC:C40:NIST:ISOTOPES:H",
+      "authority": "US National Institute of Standards and Technology",
+      "type": "primary_authoritative_reference",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A",
+      "observations": ["NIST distinguishes H-1, H-2, and H-3 by mass number and reports isotope-specific relative atomic masses and representative compositions."],
+      "quantities": [
+        {"nuclide": "H-1", "relative_atomic_mass": "1.00782503223(9)", "isotopic_composition": "0.999885(70)", "units": "dimensionless"},
+        {"nuclide": "H-2", "relative_atomic_mass": "2.01410177812(12)", "isotopic_composition": "0.000115(70)", "units": "dimensionless"},
+        {"nuclide": "H-3", "relative_atomic_mass": "3.0160492779(24)", "isotopic_composition": null, "units": "dimensionless"}
+      ],
+      "boundary_assumptions": ["Parenthesized digits are NIST-reported standard uncertainties in the last quoted digits.", "Representative composition is not evidence for the specific repository sample."],
+      "unknowns": ["No sample provenance or measured H isotope ratios were supplied."],
+      "dissent": "Reference values justify keeping isotope status UNRESOLVED when sample evidence is absent; they do not make nuclide balance PASS.",
+      "falsification_conditions": ["NIST corrects or supersedes the listed isotope data.", "The repository supplies traceable sample-specific measurements that resolve the isotope state."]
+    },
+    {
+      "source_id": "SRC:C40:NIST:ISOTOPES:O",
+      "authority": "US National Institute of Standards and Technology",
+      "type": "primary_authoritative_reference",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A",
+      "observations": ["NIST distinguishes O-16, O-17, and O-18 by mass number and reports isotope-specific relative atomic masses and representative compositions."],
+      "quantities": [
+        {"nuclide": "O-16", "relative_atomic_mass": "15.99491461957(17)", "isotopic_composition": "0.99757(16)", "units": "dimensionless"},
+        {"nuclide": "O-17", "relative_atomic_mass": "16.99913175650(69)", "isotopic_composition": "0.00038(1)", "units": "dimensionless"},
+        {"nuclide": "O-18", "relative_atomic_mass": "17.99915961286(76)", "isotopic_composition": "0.00205(14)", "units": "dimensionless"}
+      ],
+      "boundary_assumptions": ["Parenthesized digits are NIST-reported standard uncertainties in the last quoted digits.", "Representative composition is not evidence for the specific repository sample."],
+      "unknowns": ["No sample provenance or measured O isotope ratios were supplied."],
+      "dissent": "Reference values support typed isotope distinctions, not a claim that a repository calculation measured those isotopes.",
+      "falsification_conditions": ["NIST corrects or supersedes the listed isotope data.", "The repository supplies traceable sample-specific measurements that resolve the isotope state."]
+    },
+    {
+      "source_id": "SRC:C40:W3C:PROV-DM",
+      "authority": "World Wide Web Consortium",
+      "type": "normative_recommendation",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A",
+      "observations": ["PROV-DM is a W3C Recommendation dated 2013-04-30 and models entities, activities, agents, derivations, responsibility, and bundles."],
+      "quantities": [{"name": "recommendation_date", "value": "2013-04-30", "unit": "calendar_date"}],
+      "boundary_assumptions": ["A provenance model describes asserted relationships; assertions still need validation and binding to actual artifacts and executions."],
+      "unknowns": ["The implementation does not expose an independently anchored run/artifact registry in the reviewed public constructor."],
+      "dissent": "PROV-DM can support trust assessment but does not make self-consistent caller assertions trustworthy by itself.",
+      "falsification_conditions": ["An independently authenticated registry proves the reviewed run, revision, and artifact bindings before validation."]
+    },
+    {
+      "source_id": "SRC:C40:IETF:RFC8785",
+      "authority": "Internet Engineering Task Force / RFC Editor",
+      "type": "normative_standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A",
+      "observations": ["RFC 8785 defines a JSON Canonicalization Scheme using invariant serialization, I-JSON constraints, deterministic property sorting, and UTF-8."],
+      "quantities": [],
+      "boundary_assumptions": ["RFC 8785 concerns canonical JSON serialization; it does not define URL-equivalence policy, repository-path policy, or source truth."],
+      "unknowns": ["The reviewed contract does not state that its receipts implement RFC 8785."],
+      "dissent": "Deterministic serialization can improve reproducibility but cannot authenticate caller-supplied semantics or provenance.",
+      "falsification_conditions": ["A different canonicalization specification is explicitly adopted and verified end to end."]
+    }
+  ]
+}

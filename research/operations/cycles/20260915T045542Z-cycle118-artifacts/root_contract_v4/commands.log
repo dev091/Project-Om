@@ -1,0 +1,20 @@
+2026-09-15T04:55:42Z START runtime=/root/cycle118_root_contract_v4 role=ai_for_science::computational_scientist task=phase1-workbench-evidence-root-contract-v4-1
+READ operations start commit/state 2c9a001fb20910fb991181fa47192867a9465243/eaef1aa50c79dfe7f3fd927242073266a66e7b9f revision=299
+AUTH target PR46 head/tree 27abfeff7af256c45e72dec8f6d1e432662186ff/e6d2693a429a4995cc00230a9371784e9c3f3000
+AUTH payload commit/tree 16dab3857f1f3a892928c057a05e456756c1d0dc/2c21ee9dfd2284bb3c4b005de6f283dad9a697dd
+AUTH manifest blob/package root 82f3435a19676e45783c7d28f26cdef7203457ec/498a74709db33d578a8b69867107d4d10974c18a818fd3e0221f554bd8eed90b
+READ independent Repro evidence head/manifest c078a0eed77e0e75bc337b07a2075289c0710f08/6426f06871145989f9d3228ac7e50b9103363ce3 findings=C117-REP-001,C117-REP-002
+IMPLEMENT exact-str embedded-NUL rejection before pathlib/lstat/subprocess
+IMPLEMENT Popen/selectors concurrent bounded stdout/stderr capture; 4096-byte chunks; remaining-budget-plus-one sentinel; process-group cleanup
+RUN v1 unittest 6/6 x2 PASS
+RUN v2 unittest 20/20 x2 PASS
+RUN v3 unittest 23/23 x2 PASS
+RUN v4 unittest 26/26 x2 PASS
+RUN retained Cycle115 matrices Safety 80/80 + Repro 24/24 x2 PASS receipts byte-identical sha256=a305ab648c54b39304a32c41ba9ae7ca5e81f2c2c30ae19a60dbc77b92f26958
+RUN Cycle117 exact finding regressions 6/6 x2 PASS receipts byte-identical sha256=38dba2ba84fce14e291d6a6c5374c065ac865b3c8e0a205ab5d268e5858bdecb; 2MiB producer retained=16384 max; fd_delta=0
+RUN repository gate first host missing pytest FAILED_PRESERVED
+RUN reconstructed gate attempt missing fastapi/examples/Git context FAILED_PRESERVED
+RUN supported dependency recovery exposed missing research files in incrementally reconstructed checkout FAILED_PRESERVED
+RUN exact source-semantic reconstructed repository gate under previously validated supported environment 147/147 PASS
+AGGREGATE 517/517 PASS unsafe_accepts=0 false_rejects=0 untyped_errors=0 oversize_materialization=0 fd_delta=0 semantic_drift=0
+RESULT PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW promotion=0
