@@ -1,0 +1,74 @@
+{
+  "schema": "project-om-phase1-integration-carrier/v1",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "decision": "REJECT_PENDING_EXACT_HEAD_REVIEW",
+  "authority": "NON_AUTHENTICATING",
+  "evidence_reuse": "NONE",
+  "ordered_parents": [
+    "75d1caba89e907d8750914535a0ac458503d2269",
+    "9144128b7b255c21d91baf1c181221ead9d04f9a"
+  ],
+  "source_heads": {
+    "pr122": {
+      "commit": "75d1caba89e907d8750914535a0ac458503d2269",
+      "tree": "89919990b20d6e9b3e9bd0a9bc3e201b67541f52",
+      "parents": ["9cb4dea3985ecfee3a735082e347bd5c6c170f06"],
+      "changed_paths": {
+        ".github/workflows/pr107-sidecar-ci.yml": "ceed965608b47a0b7b731bbb363d57a70ef12861",
+        "tests/test_pr107_sidecar_ci.py": "305f939724a32b9c2d96eec650e6c5faf33990ea",
+        "tools/verify_pr107_sidecar_ci.py": "4b618d211ffbd8f68754d3e5b740890725ba9837"
+      }
+    },
+    "pr170": {
+      "commit": "9144128b7b255c21d91baf1c181221ead9d04f9a",
+      "tree": "3400ae7036059c25cb4acac47bd807f6e82a7e5e",
+      "parents": ["9a6265a503dcaf2e56298927355859e9e8aa6b9c"],
+      "changed_paths": {
+        ".github/workflows/phase1-integration-mode-verification.yml": "166b3c870f5d0dc4a294a0f82804252c6a1ba770",
+        "tests/test_phase1_integration_repository_verifier.py": "0dfb2c28da4c8383de03f251f445d76e40ec6f55",
+        "tools/verify_phase1_integration_mode_contract.py": "b9b1ded3458b377633fd9a828ab636664cad8ff9",
+        "validation/integration-manifests/main-9a6265a503dcaf2e56298927355859e9e8aa6b9c.json": "313c082e32e02303723a046d4b96dfaa5f59cc58",
+        "validation/integration-manifests/pr105-80a97fc9df54c73e1ddf837803049f6d9bcaab04.json": "be35deb8913a6d8000a7bb885f1ff5ffdd5c2d2f",
+        "validation/integration-manifests/pr106-3d75d48c28bdc7c41591ee0b993be0350b13d279.json": "7a95accf0bd751aea45b949af051096cc5d50c8a",
+        "validation/integration-manifests/pr107-9cb4dea3985ecfee3a735082e347bd5c6c170f06.json": "f8ff9b97a792576e46ebde5a9bd1f3cefe0f459e",
+        "validation/integration-manifests/pr122-75d1caba89e907d8750914535a0ac458503d2269.json": "bfc825d769ed58c6bf098e85d72d375ec04601b7",
+        "validation/integration-manifests/pr3-d2800e79b6cea92058e587e860553d44f3442fcf.json": "fc16e9c1f2ef6f76a25165aede9e1ffa8dedecb5",
+        "validation/phase1-integration-mode-contract.json": "c5a222a4d6f4434a1d74ddde2d396b2cde253b33",
+        "validation/phase1-integration-mode-contract.md": "2d612354f27aa4048dd9dde083f0e655168d824e"
+      }
+    }
+  },
+  "overlap_resolution": {
+    "overlapping_source_paths": [],
+    "rule": "PR122_PAYLOAD_THEN_EXACT_PR170_OVERLAY_NO_SOURCE_PATH_OVERLAP",
+    "reviewed_pr170_identities_preserved": true
+  },
+  "combined_payload": {
+    "tree": "98f7844accf70122d79bd3a600bba4dc67074c40",
+    "construction": "PR122_TREE_PLUS_EXACT_PR170_CHANGED_PATH_BLOBS",
+    "source_path_count": 14,
+    "unexpected_source_path_policy": "REJECT"
+  },
+  "carrier_metadata_paths": [
+    ".github/workflows/phase1-integration-carrier-verification.yml",
+    "tests/test_phase1_integration_carrier.py",
+    "tools/verify_phase1_integration_carrier.py",
+    "validation/integration-carriers/cycle228-pr122-pr170.json"
+  ],
+  "carrier_tree_rule": "EXACT_COMBINED_PAYLOAD_TREE_PLUS_ONLY_DECLARED_CARRIER_METADATA_PATHS",
+  "source_head_movement": "REJECT",
+  "historical_workflow_failures_cleared": false,
+  "fresh_exact_head_ci_required": true,
+  "fresh_independent_safety_review_required": true,
+  "fresh_independent_metrology_review_required": true,
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "source_authority": "NONE",
+    "authenticated_source_bodies": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability_certified": false,
+    "physical_execution_authorized": false,
+    "merge_permitted": false
+  }
+}
