@@ -21,6 +21,7 @@ import re
 import selectors
 import signal
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -91,17 +92,33 @@ class WorkLimits:
     task_timeout_seconds: float = 30.0
     batch_timeout_seconds: float = 120.0
     output_limit_bytes: int = 262144
+    python_cache_max_entries: int = 4096
+    python_cache_max_bytes: int = 67108864
+    python_cache_max_queries: int = 16384
+    python_cache_max_depth: int = 64
+    python_cache_cleanup_timeout_seconds: float = 5.0
+    python_cache_monitor_interval_seconds: float = 0.01
+    python_cache_max_samples: int = 4096
 
     def __post_init__(self) -> None:
         for key, low, high in (("parallel_commands", 1, 4), ("maximum_tasks", 1, 128),
-                               ("output_limit_bytes", 128, 4194304)):
+                               ("output_limit_bytes", 128, 4194304),
+                               ("python_cache_max_entries", 1, 65536),
+                               ("python_cache_max_bytes", 1024, 1073741824),
+                               ("python_cache_max_queries", 8, 262144),
+                               ("python_cache_max_depth", 1, 256),
+                               ("python_cache_max_samples", 1, 65536)):
             value = getattr(self, key)
             if type(value) is not int or not low <= value <= high:
                 raise ValueError(f"{key} must be an integer within [{low}, {high}]")
-        for key in ("task_timeout_seconds", "batch_timeout_seconds"):
+        for key in ("task_timeout_seconds", "batch_timeout_seconds",
+                    "python_cache_cleanup_timeout_seconds"):
             value = getattr(self, key)
             if type(value) not in (int, float) or not math.isfinite(value) or not .05 <= value <= 600:
                 raise ValueError(f"{key} must be finite within [0.05, 600]")
+        value = self.python_cache_monitor_interval_seconds
+        if type(value) not in (int, float) or not math.isfinite(value) or not .001 <= value <= 1:
+            raise ValueError("python_cache_monitor_interval_seconds must be finite within [0.001, 1]")
 
 
 def snapshot(root: Path, paths: Sequence[str]) -> dict[str, str]:
@@ -180,27 +197,853 @@ def _terminate(process: subprocess.Popen) -> None:
     process.wait(timeout=5)
 
 
+
+def _identity(info: os.stat_result) -> dict[str, int]:
+    """Return the bounded POSIX identity fields used in cache receipts."""
+    return {
+        "dev": info.st_dev, "ino": info.st_ino, "uid": info.st_uid,
+        "gid": info.st_gid, "mode": stat.S_IMODE(info.st_mode), "nlink": info.st_nlink,
+    }
+
+
+def _same_object(actual: os.stat_result, expected: dict[str, int], *,
+                 exact_mode: bool = True) -> bool:
+    keys = ("dev", "ino", "uid", "gid", "nlink")
+    return (stat.S_ISDIR(actual.st_mode)
+            and all(getattr(actual, "st_" + key) == expected[key] for key in keys)
+            and (not exact_mode or stat.S_IMODE(actual.st_mode) == expected["mode"]))
+
+
+def _owned_child_nlink_transition(before: int, after: int) -> bool:
+    """Accept the exact owned-child removal transition for the backing filesystem.
+
+    POSIX filesystems normally decrement the parent directory link count by one
+    (for example 3 -> 2). Some Linux filesystems report a constant directory
+    nlink of 2; that platform behavior is accepted only at this descriptor-bound
+    removal point, never during general identity checks.
+    """
+    return ((before >= 3 and after == before - 1)
+            or (before == 2 and after == 2))
+
+
+def _empty_python_cache_receipt(limits: WorkLimits, task_id: str) -> dict[str, Any]:
+    instance_id = uuid.uuid4().hex
+    container = f".project-om-cachebox-{sha256(task_id.encode()).hexdigest()[:12]}-{instance_id}"
+    cache_nonce = uuid.uuid4().hex
+    cache_name = "cache-" + cache_nonce
+    path = str(Path("/tmp") / container / cache_name)
+    payload: dict[str, Any] = {
+        "schema_version": "1.2", "scope": "task", "root": "/tmp",
+        "external_to_checkout": True, "instance_id": instance_id,
+        "task_id_sha256": sha256(task_id.encode()).hexdigest(),
+        "cache_nonce": cache_nonce, "path_sha256": sha256(path.encode()).hexdigest(),
+        "limits": {
+            "maximum_entries": limits.python_cache_max_entries,
+            "maximum_bytes": limits.python_cache_max_bytes,
+            "maximum_queries": limits.python_cache_max_queries,
+            "maximum_depth": limits.python_cache_max_depth,
+            "cleanup_timeout_seconds": float(limits.python_cache_cleanup_timeout_seconds),
+            "monitor_interval_seconds": float(limits.python_cache_monitor_interval_seconds),
+            "maximum_samples": limits.python_cache_max_samples,
+        },
+        "observed": {"entries": 0, "bytes": 0, "queries": 0, "maximum_depth": 0},
+        "monitor": {
+            "method": "bounded_periodic_sampling", "samples": 0,
+            "requested_interval_seconds": float(limits.python_cache_monitor_interval_seconds),
+            "maximum_samples": limits.python_cache_max_samples,
+            "last_sample_offset_seconds": 0.0, "violation": None,
+            "detection_guarantee": "sampled_only_no_between_sample_guarantee",
+        },
+        "cleanup": {
+            "attempted": False, "cleaned": False, "result": "not_started",
+            "duration_seconds": 0.0, "deadline_exceeded": False,
+            "residual_state": "not_measured", "causes": [],
+        },
+        "initial": {"parent": None, "container": None, "cache": None},
+        "final": {"parent": None, "container": None, "cache": None},
+        "receipt_sha256": None,
+        "_container_name": container, "_cache_name": cache_name, "_path": path,
+    }
+    return payload
+
+
+@dataclass
+class _PythonCacheHandle:
+    path: Path
+    parent_fd: int
+    container_fd: int
+    cache_fd: int
+    container_name: str
+    cache_name: str
+    parent_identity: dict[str, int]
+    container_identity: dict[str, int]
+    cache_identity: dict[str, int]
+
+
+def _new_python_cache(root: Path, receipt: dict[str, Any]) -> _PythonCacheHandle:
+    """Create a descriptor-bound cache inside a unique private /tmp container."""
+    flags = os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_NOFOLLOW", 0)
+    parent_fd = os.open("/tmp", flags)
+    container_fd = cache_fd = -1
+    try:
+        parent_stat = os.fstat(parent_fd)
+        if not stat.S_ISDIR(parent_stat.st_mode):
+            raise RuntimeError("fixed Python cache parent is not a directory")
+        os.mkdir(receipt["_container_name"], 0o700, dir_fd=parent_fd)
+        container_fd = os.open(receipt["_container_name"], flags, dir_fd=parent_fd)
+        container_stat = os.fstat(container_fd)
+        if (not _same_object(container_stat, _identity(container_stat))
+                or stat.S_IMODE(container_stat.st_mode) != 0o700
+                or container_stat.st_uid != os.geteuid()):
+            raise RuntimeError("private Python cache container is unsafe")
+        os.mkdir(receipt["_cache_name"], 0o700, dir_fd=container_fd)
+        cache_fd = os.open(receipt["_cache_name"], flags, dir_fd=container_fd)
+        cache_stat = os.fstat(cache_fd)
+        if (stat.S_IMODE(cache_stat.st_mode) != 0o700
+                or cache_stat.st_uid != os.geteuid()):
+            raise RuntimeError("task Python cache is unsafe")
+        path = Path(receipt["_path"])
+        if path.is_relative_to(root):
+            raise RuntimeError("task Python cache is inside the trusted checkout")
+        receipt["initial"] = {
+            "parent": _identity(parent_stat), "container": _identity(container_stat),
+            "cache": _identity(cache_stat),
+        }
+        return _PythonCacheHandle(
+            path, parent_fd, container_fd, cache_fd,
+            receipt["_container_name"], receipt["_cache_name"],
+            _identity(parent_stat), _identity(container_stat), _identity(cache_stat),
+        )
+    except Exception:
+        # Every partial creation stage is rolled back through retained descriptors.
+        started = time.monotonic()
+        cleanup = receipt["cleanup"]
+        cleanup["attempted"] = True
+        cleanup["result"] = "creation_failed"
+        cleanup["causes"] = ["creation_failed"]
+        try:
+            if cache_fd >= 0:
+                os.close(cache_fd); cache_fd = -1
+            if container_fd >= 0:
+                try:
+                    os.rmdir(receipt["_cache_name"], dir_fd=container_fd)
+                except FileNotFoundError:
+                    pass
+                os.close(container_fd); container_fd = -1
+            if parent_fd >= 0:
+                try:
+                    os.rmdir(receipt["_container_name"], dir_fd=parent_fd)
+                except FileNotFoundError:
+                    pass
+                receipt["final"]["parent"] = _identity(os.fstat(parent_fd))
+        except OSError:
+            cleanup["result"] = "interrupted"
+        finally:
+            for fd in (cache_fd, container_fd, parent_fd):
+                if fd >= 0:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+            cleanup["duration_seconds"] = time.monotonic() - started
+            residual = os.path.lexists(Path("/tmp") / receipt["_container_name"])
+            cleanup["residual_state"] = "present" if residual else "none"
+            cleanup["cleaned"] = not residual
+        raise
+
+
+def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
+                         limits: WorkLimits, started: float) -> str | None:
+    """Sample runtime cache state. This is bounded periodic detection, not continuous enforcement."""
+    monitor = receipt["monitor"]
+    if monitor["samples"] >= limits.python_cache_max_samples:
+        return "sample_limit"
+    monitor["samples"] += 1
+    monitor["last_sample_offset_seconds"] = max(0.0, time.monotonic() - started)
+    observed = receipt["observed"]
+    current_entries = current_bytes = current_depth = 0
+
+    def query() -> None:
+        observed["queries"] += 1
+        if observed["queries"] > limits.python_cache_max_queries:
+            raise OverflowError("query_limit")
+
+    def exact_named(parent_fd: int, name: str, fd: int) -> os.stat_result:
+        query()
+        linked = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        opened = os.fstat(fd)
+        if not _same_object(opened, _identity(linked)):
+            raise RuntimeError("identity_changed")
+        return opened
+
+    def walk(fd: int, depth: int) -> tuple[int, int]:
+        nonlocal current_entries, current_bytes, current_depth
+        query()
+        if depth > limits.python_cache_max_depth:
+            raise OverflowError("depth_limit")
+        current_depth = max(current_depth, depth)
+        directories = 0
+        with os.scandir(os.dup(fd)) as iterator:
+            entries = list(iterator)
+        for entry in entries:
+            query()
+            info = entry.stat(follow_symlinks=False)
+            current_entries += 1
+            mode = stat.S_IMODE(info.st_mode)
+            if info.st_uid != os.geteuid() or info.st_gid != os.getegid() or mode & 0o022:
+                raise PermissionError("unsafe_mode_or_owner")
+            if stat.S_ISLNK(info.st_mode) or not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
+                raise PermissionError("unsafe_type")
+            if stat.S_ISREG(info.st_mode):
+                if info.st_nlink != 1:
+                    raise PermissionError("hard_link")
+                current_bytes += info.st_size
+            else:
+                directories += 1
+                child_fd = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY |
+                                   getattr(os, "O_NOFOLLOW", 0), dir_fd=fd)
+                try:
+                    child = os.fstat(child_fd)
+                    if not _same_object(child, _identity(info)):
+                        raise RuntimeError("identity_changed")
+                    walk(child_fd, depth + 1)
+                    again = os.stat(entry.name, dir_fd=fd, follow_symlinks=False)
+                    if not _same_object(again, _identity(child)):
+                        raise RuntimeError("identity_changed")
+                finally:
+                    os.close(child_fd)
+            if current_entries > limits.python_cache_max_entries:
+                raise OverflowError("entry_limit")
+            if current_bytes > limits.python_cache_max_bytes:
+                raise OverflowError("byte_limit")
+        query()
+        directory = os.fstat(fd)
+        # POSIX directory link count binds '.' plus each immediate subdirectory.
+        if directory.st_nlink != 2 + directories:
+            raise RuntimeError("nlink_changed")
+        return current_entries, current_bytes
+
+    try:
+        parent = os.fstat(handle.parent_fd)
+        linked_parent = os.lstat("/tmp")
+        if not _same_parent_object(parent, _identity(linked_parent)):
+            raise RuntimeError("parent_identity_changed")
+        container = exact_named(handle.parent_fd, handle.container_name, handle.container_fd)
+        cache = exact_named(handle.container_fd, handle.cache_name, handle.cache_fd)
+        for item in (container, cache):
+            if (stat.S_IMODE(item.st_mode) != 0o700 or item.st_uid != os.geteuid()
+                    or item.st_gid != os.getegid()):
+                raise PermissionError("private_root_metadata")
+        walk(handle.cache_fd, 0)
+        # Bind the exact single child explicitly. Some supported filesystems report
+        # POSIX 3 links, while overlay-backed runners report a constant 2.
+        query()
+        with os.scandir(os.dup(handle.container_fd)) as iterator:
+            container_entries = list(iterator)
+        if len(container_entries) != 1:
+            raise RuntimeError("container_nlink_changed")
+        only = container_entries[0]
+        query()
+        only_info = only.stat(follow_symlinks=False)
+        if (only.name != handle.cache_name
+                or only_info.st_dev != cache.st_dev or only_info.st_ino != cache.st_ino
+                or container.st_nlink not in (2, 3)):
+            raise RuntimeError("container_nlink_changed")
+        observed["entries"] = max(observed["entries"], current_entries)
+        observed["bytes"] = max(observed["bytes"], current_bytes)
+        observed["maximum_depth"] = max(observed["maximum_depth"], current_depth)
+        return None
+    except OverflowError as exc:
+        return str(exc)
+    except PermissionError as exc:
+        return str(exc)
+    except OSError:
+        return "identity_changed"
+    except RuntimeError as exc:
+        value = str(exc)
+        return value if value in {
+            "identity_changed", "parent_identity_changed", "nlink_changed",
+            "container_nlink_changed",
+        } else "identity_changed"
+
+
+_RESOURCE_MONITOR_VIOLATIONS = {
+    "sample_limit", "query_limit", "depth_limit", "entry_limit", "byte_limit",
+}
+_UNSAFE_MONITOR_VIOLATIONS = {
+    "unsafe_mode_or_owner", "unsafe_type", "hard_link",
+}
+_IDENTITY_MONITOR_VIOLATIONS = {
+    "identity_changed", "parent_identity_changed", "nlink_changed",
+    "container_nlink_changed", "private_root_metadata",
+}
+
+
+def _cache_monitor_result(violation: Any) -> str | None:
+    """Map one closed monitor claim to its persistent causal result."""
+    if violation is None:
+        return None
+    if violation in _RESOURCE_MONITOR_VIOLATIONS:
+        return "resource_limit"
+    if violation in _UNSAFE_MONITOR_VIOLATIONS:
+        return "unsafe_entry"
+    if violation in _IDENTITY_MONITOR_VIOLATIONS:
+        return "identity_changed"
+    return None
+
+
+_CLEANUP_CAUSES = {
+    "identity_changed", "unsafe_entry", "resource_limit", "deadline",
+    "interrupted", "creation_failed", "unexpected_child", "residual_present",
+}
+
+
+def _same_parent_object(actual: os.stat_result, expected: dict[str, int]) -> bool:
+    """Bind the shared parent without treating unrelated sibling nlinks as task state."""
+    return (
+        stat.S_ISDIR(actual.st_mode)
+        and all(getattr(actual, "st_" + key) == expected[key]
+                for key in ("dev", "ino", "uid", "gid"))
+        and stat.S_IMODE(actual.st_mode) == expected["mode"]
+    )
+
+
+def _derived_cache_result(violation: Any, causes: Sequence[str]) -> str | None:
+    """Derive the public result from sampled evidence plus descriptor cleanup causes."""
+    if (not isinstance(causes, (list, tuple)) or len(set(causes)) != len(causes)
+            or any(cause not in _CLEANUP_CAUSES for cause in causes)):
+        return None
+    monitor_result = _cache_monitor_result(violation)
+    if violation is not None and monitor_result is None:
+        return None
+    cause_set = set(causes)
+    # A sampled violation is evidence, not a substitute for the descriptor-owned
+    # cause ledger.  Keeping the mapped class in both places makes the public
+    # result mechanically derivable and rejects a caller that merely re-hashes a
+    # receipt after deleting (or substituting) its causal evidence.
+    if monitor_result is not None and monitor_result not in cause_set:
+        return None
+    candidates = set()
+    if monitor_result is not None:
+        candidates.add(monitor_result)
+    if "creation_failed" in cause_set:
+        candidates.add("creation_failed")
+    if "deadline" in cause_set:
+        candidates.add("deadline")
+    if "interrupted" in cause_set:
+        candidates.add("interrupted")
+    if "unsafe_entry" in cause_set:
+        candidates.add("unsafe_entry")
+    if "resource_limit" in cause_set:
+        candidates.add("resource_limit")
+    if "identity_changed" in cause_set:
+        candidates.add("identity_changed")
+    if not candidates:
+        return "clean"
+    for value in (
+        "creation_failed", "deadline", "interrupted", "unsafe_entry",
+        "resource_limit", "identity_changed",
+    ):
+        if value in candidates:
+            return value
+    return None
+
+
+def _verify_cache_receipt(cache: Any, task_status: str, task_id: str | None = None) -> bool:
+    """Reject malformed, contradictory or merely re-hashed cache claims."""
+    try:
+        if not isinstance(cache, dict):
+            return False
+        expected_keys = {
+            "schema_version", "scope", "root", "external_to_checkout", "instance_id",
+            "task_id_sha256", "cache_nonce", "path_sha256", "limits", "observed",
+            "monitor", "cleanup", "initial", "final", "receipt_sha256",
+        }
+        if set(cache) != expected_keys:
+            return False
+        unsigned = dict(cache)
+        receipt_hash = unsigned.pop("receipt_sha256")
+        if (not isinstance(receipt_hash, str) or receipt_hash != _hash(unsigned)
+                or cache["schema_version"] != "1.2" or cache["scope"] != "task"
+                or cache["root"] != "/tmp" or cache["external_to_checkout"] is not True
+                or not re.fullmatch(r"[0-9a-f]{32}", cache["instance_id"])
+                or not re.fullmatch(r"[0-9a-f]{32}", cache["cache_nonce"])
+                or not re.fullmatch(r"[0-9a-f]{64}", cache["task_id_sha256"])
+                or not re.fullmatch(r"[0-9a-f]{64}", cache["path_sha256"])):
+            return False
+        if task_id is not None and cache["task_id_sha256"] != sha256(task_id.encode()).hexdigest():
+            return False
+        reconstructed = str(Path("/tmp") / (
+            f".project-om-cachebox-{cache['task_id_sha256'][:12]}-{cache['instance_id']}"
+        ) / ("cache-" + cache["cache_nonce"]))
+        if cache["path_sha256"] != sha256(reconstructed.encode()).hexdigest():
+            return False
+
+        limits, observed = cache["limits"], cache["observed"]
+        monitor, cleanup = cache["monitor"], cache["cleanup"]
+        if set(limits) != {
+            "maximum_entries", "maximum_bytes", "maximum_queries", "maximum_depth",
+            "cleanup_timeout_seconds", "monitor_interval_seconds", "maximum_samples",
+        } or set(observed) != {"entries", "bytes", "queries", "maximum_depth"}:
+            return False
+        if set(monitor) != {
+            "method", "samples", "requested_interval_seconds", "maximum_samples",
+            "last_sample_offset_seconds", "violation", "detection_guarantee",
+        } or set(cleanup) != {
+            "attempted", "cleaned", "result", "duration_seconds",
+            "deadline_exceeded", "residual_state", "causes",
+        }:
+            return False
+        if (monitor["method"] != "bounded_periodic_sampling"
+                or monitor["detection_guarantee"] != "sampled_only_no_between_sample_guarantee"
+                or type(monitor["samples"]) is not int or monitor["samples"] < 0
+                or monitor["samples"] > monitor["maximum_samples"]
+                or monitor["maximum_samples"] != limits["maximum_samples"]
+                or monitor["requested_interval_seconds"] != limits["monitor_interval_seconds"]
+                or type(monitor["last_sample_offset_seconds"]) not in (int, float)
+                or not math.isfinite(monitor["last_sample_offset_seconds"])
+                or monitor["last_sample_offset_seconds"] < 0
+                or (monitor["violation"] is not None and not isinstance(monitor["violation"], str))):
+            return False
+        if any(type(observed[key]) is not int or observed[key] < 0 for key in observed):
+            return False
+        if any(type(limits[key]) is not int or limits[key] <= 0
+               for key in ("maximum_entries", "maximum_bytes", "maximum_queries",
+                           "maximum_depth", "maximum_samples")):
+            return False
+        if (type(limits["cleanup_timeout_seconds"]) not in (int, float)
+                or not math.isfinite(limits["cleanup_timeout_seconds"])
+                or limits["cleanup_timeout_seconds"] <= 0
+                or type(limits["monitor_interval_seconds"]) not in (int, float)
+                or not math.isfinite(limits["monitor_interval_seconds"])
+                or limits["monitor_interval_seconds"] <= 0):
+            return False
+        if (type(cleanup["attempted"]) is not bool or type(cleanup["cleaned"]) is not bool
+                or type(cleanup["deadline_exceeded"]) is not bool
+                or type(cleanup["duration_seconds"]) not in (int, float)
+                or not math.isfinite(cleanup["duration_seconds"])
+                or cleanup["duration_seconds"] < 0
+                or cleanup["residual_state"] not in {"none", "present", "not_measured"}
+                or not isinstance(cleanup["causes"], list)
+                or cleanup["causes"] != sorted(set(cleanup["causes"]))
+                or any(not isinstance(cause, str) or cause not in _CLEANUP_CAUSES
+                       for cause in cleanup["causes"])):
+            return False
+        if (cleanup["duration_seconds"] > limits["cleanup_timeout_seconds"]
+                and not cleanup["deadline_exceeded"]):
+            return False
+
+        def valid_identity(value: Any) -> bool:
+            return (isinstance(value, dict)
+                    and set(value) == {"dev", "ino", "uid", "gid", "mode", "nlink"}
+                    and all(type(value[key]) is int and value[key] >= 0 for key in value))
+        initial, final = cache["initial"], cache["final"]
+        if set(initial) != {"parent", "container", "cache"} or set(final) != {
+            "parent", "container", "cache"
+        }:
+            return False
+        creation_failed = "creation_failed" in cleanup["causes"]
+        if initial["parent"] is None:
+            if any(value is not None for value in initial.values()) or not creation_failed:
+                return False
+        else:
+            if creation_failed or not all(valid_identity(initial[key]) for key in initial):
+                return False
+            if initial["container"]["mode"] != 0o700 or initial["cache"]["mode"] != 0o700:
+                return False
+        for value in final.values():
+            if value is not None and not valid_identity(value):
+                return False
+        if initial["parent"] is not None:
+            if final["parent"] is None:
+                return False
+            if any(final["parent"][key] != initial["parent"][key]
+                   for key in ("dev", "ino", "uid", "gid", "mode")):
+                return False
+
+        result = _derived_cache_result(monitor["violation"], cleanup["causes"])
+        if result is None or cleanup["result"] != result:
+            return False
+        if result != "clean" and result not in cleanup["causes"]:
+            return False
+        allowed_causes = {
+            "clean": set(),
+            "identity_changed": {"identity_changed", "unexpected_child", "residual_present"},
+            "unsafe_entry": {"unsafe_entry", "unexpected_child", "residual_present"},
+            "resource_limit": {"resource_limit", "residual_present"},
+            "deadline": {"deadline", "residual_present"},
+            "interrupted": {"interrupted", "residual_present"},
+            "creation_failed": {"creation_failed"},
+        }
+        if set(cleanup["causes"]) - allowed_causes[result]:
+            return False
+        if cleanup["cleaned"]:
+            if (cleanup["residual_state"] != "none"
+                    or final["container"] is not None or final["cache"] is not None
+                    or "residual_present" in cleanup["causes"]
+                    or result in {"deadline", "interrupted"}):
+                return False
+        else:
+            if cleanup["residual_state"] != "present":
+                return False
+            if "residual_present" not in cleanup["causes"]:
+                return False
+            if final["container"] is None and final["cache"] is None:
+                return False
+
+        over_limit = (
+            observed["entries"] > limits["maximum_entries"]
+            or observed["bytes"] > limits["maximum_bytes"]
+            or observed["queries"] > limits["maximum_queries"]
+            or observed["maximum_depth"] > limits["maximum_depth"]
+        )
+        monitor_result = _cache_monitor_result(monitor["violation"])
+        if monitor_result is not None and monitor_result != result:
+            return False
+        if result == "clean":
+            if (cleanup["causes"] or monitor_result is not None
+                    or not cleanup["cleaned"] or cleanup["deadline_exceeded"]
+                    or cleanup["attempted"] is not True):
+                return False
+            if task_status == "succeeded":
+                if monitor["samples"] < 1 or over_limit:
+                    return False
+            elif task_status not in {
+                "failed", "timed_out", "batch_timeout", "output_limit", "artifact_missing",
+            }:
+                return False
+        elif result == "identity_changed":
+            if (task_status != "cleanup_failed" or cleanup["deadline_exceeded"]
+                    or "identity_changed" not in cleanup["causes"]
+                    or (monitor_result != "identity_changed"
+                        and "unexpected_child" not in cleanup["causes"])):
+                return False
+        elif result == "unsafe_entry":
+            if (task_status != "cleanup_failed" or cleanup["deadline_exceeded"]
+                    or "unsafe_entry" not in cleanup["causes"]
+                    or (monitor_result != "unsafe_entry"
+                        and "unexpected_child" not in cleanup["causes"])):
+                return False
+        elif result == "resource_limit":
+            if (task_status != "cache_limit" or cleanup["deadline_exceeded"]
+                    or "resource_limit" not in cleanup["causes"]
+                    or (not over_limit and monitor_result != "resource_limit")):
+                return False
+        elif result == "deadline":
+            if (task_status != "cleanup_failed" or not cleanup["deadline_exceeded"]
+                    or "deadline" not in cleanup["causes"]):
+                return False
+        elif result == "interrupted":
+            if (task_status != "cleanup_failed" or cleanup["deadline_exceeded"]
+                    or "interrupted" not in cleanup["causes"]):
+                return False
+        elif result == "creation_failed":
+            if (task_status != "failed" or cleanup["causes"] != ["creation_failed"]
+                    or monitor_result is not None or monitor["samples"] != 0
+                    or any(value is not None for value in initial.values())):
+                return False
+        else:
+            return False
+        return task_status != "succeeded" or (
+            result == "clean" and not cleanup["causes"] and monitor["violation"] is None
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def _close_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
+                        limits: WorkLimits) -> None:
+    """Descriptor-relative, independently bounded traversal and cleanup."""
+    started = time.monotonic()
+    deadline = started + limits.python_cache_cleanup_timeout_seconds
+    observed = receipt["observed"]
+    cleanup = receipt["cleanup"]
+    cleanup["attempted"] = True
+    causes: list[str] = []
+    seen: set[tuple[int, int]] = set()
+    # Runtime sampling already binds mutations. Refresh legitimate directory nlinks
+    # created by Python's nested cache layout before destructive cleanup.
+    for fd, expected in ((handle.container_fd, handle.container_identity),
+                         (handle.cache_fd, handle.cache_identity)):
+        expected["nlink"] = os.fstat(fd).st_nlink
+
+    def tick(depth: int = 0) -> None:
+        observed["queries"] += 1
+        observed["maximum_depth"] = max(observed["maximum_depth"], depth)
+        if observed["queries"] > limits.python_cache_max_queries:
+            raise OverflowError("cache query limit")
+        if depth > limits.python_cache_max_depth:
+            raise OverflowError("cache depth limit")
+        if time.monotonic() >= deadline:
+            cleanup["deadline_exceeded"] = True
+            raise TimeoutError("cache cleanup deadline")
+        for fd, expected in (
+            (handle.parent_fd, handle.parent_identity),
+            (handle.container_fd, handle.container_identity),
+            (handle.cache_fd, handle.cache_identity),
+        ):
+            if fd < 0:
+                continue
+            current = os.fstat(fd)
+            same = (_same_parent_object(current, expected)
+                    if fd == handle.parent_fd else _same_object(current, expected))
+            if not same:
+                causes.append("identity_changed")
+            if fd in (handle.container_fd, handle.cache_fd):
+                if (stat.S_IMODE(current.st_mode) != 0o700
+                        or current.st_uid != os.geteuid()):
+                    causes.append("identity_changed")
+
+    def observe(info: os.stat_result, depth: int) -> None:
+        identity = (info.st_dev, info.st_ino)
+        if identity not in seen:
+            seen.add(identity)
+            observed["entries"] += 1
+            if stat.S_ISREG(info.st_mode):
+                observed["bytes"] += info.st_size
+        observed["maximum_depth"] = max(observed["maximum_depth"], depth)
+        if (observed["entries"] > limits.python_cache_max_entries
+                or observed["bytes"] > limits.python_cache_max_bytes):
+            raise OverflowError("cache resource limit")
+
+    def locate(parent_fd: int, identity: dict[str, int], depth: int) -> str | None:
+        tick(depth)
+        with os.scandir(os.dup(parent_fd)) as iterator:
+            for entry in iterator:
+                tick(depth)
+                info = entry.stat(follow_symlinks=False)
+                observe(info, depth)
+                if info.st_dev == identity["dev"] and info.st_ino == identity["ino"]:
+                    return entry.name
+        return None
+
+    def purge(fd: int, expected: dict[str, int], depth: int) -> None:
+        tick(depth)
+        current = os.fstat(fd)
+        if not _same_object(current, expected):
+            causes.append("identity_changed")
+        children: list[tuple[str, os.stat_result]] = []
+        with os.scandir(os.dup(fd)) as iterator:
+            for entry in iterator:
+                tick(depth)
+                info = entry.stat(follow_symlinks=False)
+                observe(info, depth + 1)
+                children.append((entry.name, info))
+        for name, info in children:
+            tick(depth)
+            if stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode):
+                child_fd = os.open(
+                    name, os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_NOFOLLOW", 0),
+                    dir_fd=fd,
+                )
+                try:
+                    child = os.fstat(child_fd)
+                    if child.st_dev != info.st_dev or child.st_ino != info.st_ino:
+                        causes.append("identity_changed")
+                    if (child.st_uid != os.geteuid()
+                            or stat.S_IMODE(child.st_mode) & 0o022):
+                        causes.append("unsafe_entry")
+                    purge(child_fd, _identity(child), depth + 1)
+                    tick(depth)
+                    now = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    if now.st_dev != child.st_dev or now.st_ino != child.st_ino:
+                        causes.append("identity_changed")
+                        renamed = locate(fd, _identity(child), depth)
+                        if renamed is None:
+                            continue
+                        name = renamed
+                    os.rmdir(name, dir_fd=fd)
+                finally:
+                    os.close(child_fd)
+            else:
+                if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                        or info.st_uid != os.geteuid()
+                        or stat.S_IMODE(info.st_mode) & 0o022):
+                    causes.append("unsafe_entry")
+                tick(depth)
+                try:
+                    now = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    causes.append("identity_changed")
+                    continue
+                if now.st_dev != info.st_dev or now.st_ino != info.st_ino:
+                    causes.append("identity_changed")
+                    continue
+                os.unlink(name, dir_fd=fd)
+
+    try:
+        tick()
+        # Preserve the observed permission defect, then repair by descriptor solely
+        # to make bounded cleanup possible.
+        for fd in (handle.container_fd, handle.cache_fd):
+            current = os.fstat(fd)
+            if stat.S_IMODE(current.st_mode) != 0o700:
+                causes.append("identity_changed")
+                os.fchmod(fd, 0o700)
+        with os.scandir(os.dup(handle.container_fd)) as iterator:
+            owned_children = list(iterator)
+        if len(owned_children) != 1:
+            causes.append("unexpected_child")
+        else:
+            child = owned_children[0]
+            child_info = child.stat(follow_symlinks=False)
+            if (child.name != handle.cache_name or stat.S_ISLNK(child_info.st_mode)
+                    or child_info.st_dev != handle.cache_identity["dev"]
+                    or child_info.st_ino != handle.cache_identity["ino"]):
+                causes.append("identity_changed")
+        purge(handle.cache_fd, handle.cache_identity, 0)
+        os.close(handle.cache_fd)
+        handle.cache_fd = -1
+        cache_name = locate(handle.container_fd, handle.cache_identity, 0)
+        if cache_name is None:
+            causes.append("identity_changed")
+        else:
+            if cache_name != handle.cache_name:
+                causes.append("identity_changed")
+            # Removing the one descriptor-bound cache child is the only legitimate
+            # cleanup-phase container nlink transition (normally 3 -> 2). Bind
+            # every other identity field and advance the expected nlink only after
+            # the exact owned child was removed successfully.
+            before_removal = os.fstat(handle.container_fd)
+            os.rmdir(cache_name, dir_fd=handle.container_fd)
+            after_removal = os.fstat(handle.container_fd)
+            stable_fields = ("dev", "ino", "uid", "gid", "mode")
+            before_identity = _identity(before_removal)
+            after_identity = _identity(after_removal)
+            if (any(after_identity[key] != before_identity[key] for key in stable_fields)
+                    or before_identity["nlink"] != handle.container_identity["nlink"]
+                    or not _owned_child_nlink_transition(
+                        before_identity["nlink"], after_identity["nlink"])):
+                causes.append("identity_changed")
+            else:
+                handle.container_identity = after_identity
+        # A path replacement is contained inside the private container. Remove it
+        # with the same descriptor-relative budgets, but never follow aliases.
+        leftovers: list[tuple[str, os.stat_result]] = []
+        with os.scandir(os.dup(handle.container_fd)) as iterator:
+            for entry in iterator:
+                tick()
+                info = entry.stat(follow_symlinks=False)
+                observe(info, 1)
+                leftovers.append((entry.name, info))
+        for name, info in leftovers:
+            tick()
+            causes.append("unexpected_child")
+            # An undeclared child changes the descriptor-bound container state.
+            # Record the public causal class independently of the diagnostic
+            # subtype so the result/status mapping stays closed.
+            causes.append("identity_changed")
+            mode = stat.S_IMODE(info.st_mode)
+            if (stat.S_ISLNK(info.st_mode) or not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode))
+                    or info.st_uid != os.geteuid() or info.st_gid != os.getegid()
+                    or mode & 0o022 or (stat.S_ISREG(info.st_mode) and info.st_nlink != 1)):
+                causes.append("unsafe_entry")
+                continue
+            if stat.S_ISDIR(info.st_mode):
+                fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_NOFOLLOW", 0),
+                             dir_fd=handle.container_fd)
+                try:
+                    child = os.fstat(fd)
+                    if not _same_object(child, _identity(info)):
+                        causes.append("identity_changed")
+                        continue
+                    purge(fd, _identity(child), 1)
+                finally:
+                    os.close(fd)
+                now = os.stat(name, dir_fd=handle.container_fd, follow_symlinks=False)
+                if _same_object(now, _identity(info)):
+                    os.rmdir(name, dir_fd=handle.container_fd)
+                else:
+                    causes.append("identity_changed")
+            else:
+                now = os.stat(name, dir_fd=handle.container_fd, follow_symlinks=False)
+                if (_identity(now) != _identity(info)):
+                    causes.append("identity_changed")
+                    continue
+                os.unlink(name, dir_fd=handle.container_fd)
+        tick()
+        container_now = os.stat(handle.container_name, dir_fd=handle.parent_fd,
+                                follow_symlinks=False)
+        if (container_now.st_dev != handle.container_identity["dev"]
+                or container_now.st_ino != handle.container_identity["ino"]):
+            causes.append("identity_changed")
+        else:
+            os.close(handle.container_fd)
+            handle.container_fd = -1
+            os.rmdir(handle.container_name, dir_fd=handle.parent_fd)
+        cleanup["residual_state"] = (
+            "none" if not os.path.lexists(handle.path.parent) else "present"
+        )
+        cleanup["cleaned"] = cleanup["residual_state"] == "none"
+    except OverflowError:
+        causes.append("resource_limit")
+    except TimeoutError:
+        cleanup["deadline_exceeded"] = True
+        causes.append("deadline")
+    except BaseException as exc:
+        causes.append("interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit))
+                      else "identity_changed")
+    finally:
+        for fd_name in ("cache_fd", "container_fd", "parent_fd"):
+            fd = getattr(handle, fd_name)
+            if fd >= 0:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                setattr(handle, fd_name, -1)
+        cleanup["duration_seconds"] = time.monotonic() - started
+        try:
+            parent = os.lstat("/tmp")
+            receipt["final"]["parent"] = _identity(parent)
+        except OSError:
+            receipt["final"]["parent"] = None
+        try:
+            receipt["final"]["container"] = _identity(os.lstat(handle.path.parent))
+        except OSError:
+            receipt["final"]["container"] = None
+        try:
+            receipt["final"]["cache"] = _identity(os.lstat(handle.path))
+        except OSError:
+            receipt["final"]["cache"] = None
+        residual = receipt["final"]["container"] is not None or receipt["final"]["cache"] is not None
+        cleanup["residual_state"] = "present" if residual else "none"
+        cleanup["cleaned"] = not residual
+        if residual:
+            causes.append("residual_present")
+        monitor_result = _cache_monitor_result(receipt["monitor"]["violation"])
+        if monitor_result is not None:
+            causes.append(monitor_result)
+        cleanup["causes"] = sorted(set(causes))
+        cleanup["result"] = _derived_cache_result(
+            receipt["monitor"]["violation"], cleanup["causes"]
+        ) or "interrupted"
+
+
 def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
              batch_deadline: float) -> dict[str, Any]:
+    cache_receipt = _empty_python_cache_receipt(limits, task.task_id)
     record: dict[str, Any] = {
         **json.loads(_canonical(asdict(task))), "kind": "python_command_not_model_agent", "status": "failed",
         "started_at": _stamp(), "finished_at": None, "pid": None, "returncode": None,
         "error": None, "duration_seconds": None, "output_bytes": 0,
         "stdout_stderr_log": f"{task.task_id}.log", "output_sha256": None,
-        "artifacts": {},
+        "artifacts": {}, "python_cache": cache_receipt,
     }
     begin = time.monotonic()
     deadline = min(batch_deadline, begin + limits.task_timeout_seconds)
     buffer = bytearray()
     process = None
+    handle: _PythonCacheHandle | None = None
     selector = selectors.DefaultSelector()
     try:
         if begin >= batch_deadline:
             record["status"] = "batch_timeout"
             return record
-        # Explicit minimal environment, no inherited API keys or arbitrary PYTHONPATH.
+        handle = _new_python_cache(root, cache_receipt)
         env = {"PATH": os.defpath, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
-               "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+               "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1",
+               "PYTHONPYCACHEPREFIX": str(handle.path)}
         argv = tuple(value.replace("{workbench_output}", str(out)) for value in task.argv)
         process = subprocess.Popen(argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -210,7 +1053,16 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
         os.set_blocking(process.stdout.fileno(), False)
         selector.register(process.stdout, selectors.EVENT_READ)
         reason = None
+        next_cache_sample = time.monotonic()
         while selector.get_map() or process.poll() is None:
+            now = time.monotonic()
+            if now >= next_cache_sample:
+                violation = _sample_python_cache(handle, cache_receipt, limits, begin)
+                next_cache_sample = now + limits.python_cache_monitor_interval_seconds
+                if violation is not None:
+                    cache_receipt["monitor"]["violation"] = violation
+                    reason = "cache_monitor"
+                    break
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 reason = "batch_timeout" if batch_deadline <= deadline else "timed_out"
@@ -233,7 +1085,12 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
             record["status"] = "succeeded" if process.wait(timeout=5) == 0 else "failed"
     except Exception as exc:
         record["status"] = "failed"
-        record["error"] = type(exc).__name__  # avoid exception messages containing secret data
+        record["error"] = type(exc).__name__
+        if handle is None and cache_receipt["cleanup"]["result"] == "not_started":
+            cache_receipt["cleanup"].update(
+                attempted=False, cleaned=False, result="creation_failed",
+                residual_state="not_measured", causes=["creation_failed"],
+            )
     finally:
         if process is not None:
             try:
@@ -245,6 +1102,36 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
             if process.stdout is not None:
                 process.stdout.close()
         selector.close()
+        if handle is not None:
+            if cache_receipt["monitor"]["violation"] is None:
+                violation = _sample_python_cache(handle, cache_receipt, limits, begin)
+                if violation is not None:
+                    cache_receipt["monitor"]["violation"] = violation
+                    record["status"] = "cleanup_failed"
+                    record["error"] = "CacheMonitorViolation"
+            _close_python_cache(handle, cache_receipt, limits)
+            result = _derived_cache_result(
+                cache_receipt["monitor"]["violation"],
+                cache_receipt["cleanup"]["causes"],
+            )
+            cache_receipt["cleanup"]["result"] = result or "interrupted"
+            result = cache_receipt["cleanup"]["result"]
+            if result == "resource_limit":
+                record["status"] = "cache_limit"
+                record["error"] = "CacheResourceLimit"
+            elif result == "creation_failed":
+                record["status"] = "failed"
+            elif result != "clean":
+                record["status"] = "cleanup_failed"
+                record["error"] = "CacheLifecycleError"
+        for private in ("_container_name", "_cache_name", "_path"):
+            cache_receipt.pop(private, None)
+        unsigned_cache = dict(cache_receipt)
+        unsigned_cache.pop("receipt_sha256", None)
+        cache_receipt["receipt_sha256"] = _hash(unsigned_cache)
+        if not _verify_cache_receipt(cache_receipt, record["status"], task.task_id):
+            record["status"] = "cleanup_failed"
+            record["error"] = "InvalidCacheReceipt"
         data = bytes(buffer)
         (out / f"{task.task_id}.log").write_bytes(data)
         record.update(finished_at=_stamp(), duration_seconds=time.monotonic() - begin,
@@ -481,6 +1368,9 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path) -> boo
                     return False
             if task["kind"] == "not_executed":
                 continue
+            if not _verify_cache_receipt(task.get("python_cache"), task.get("status"),
+                                         task.get("task_id")):
+                return False
             receipt_name = f"{task['task_id']}.json"
             if json.loads((out / receipt_name).read_bytes()) != task:
                 return False
