@@ -1,0 +1,281 @@
+"""Repository-backed identities for trusted Project Om execution.
+
+The loader authenticates a manifest and every declared file against an exact local
+Git commit.  It is deliberately small: Git history is the immutable authority and
+the caller cannot turn a string flag into authenticated provenance.  This module
+does not make arbitrary code safe to execute.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import partial
+from hashlib import sha256
+from pathlib import Path
+from typing import Any, Callable, Mapping
+import inspect
+import json
+import re
+import subprocess
+
+
+_HEX40 = re.compile(r"[0-9a-f]{40}")
+_HEX64 = re.compile(r"[0-9a-f]{64}")
+_VERIFIED_AUTHORITY_TOKEN = object()
+
+
+def _canonical(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def _digest(value: Any) -> str:
+    return sha256(_canonical(value)).hexdigest()
+
+
+def _git(root: Path, *args: str, text: bool = False) -> bytes | str:
+    completed = subprocess.run(
+        ["git", "-C", str(root), *args], check=True, stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    return completed.stdout.decode("utf-8") if text else completed.stdout
+
+
+def _repo_path(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value or Path(value).is_absolute() or ".." in Path(value).parts:
+        raise ValueError(f"{field} must be a repository-relative path")
+    return value
+
+
+@dataclass(frozen=True)
+class AuthenticatedFile:
+    path: str
+    git_blob_sha: str
+    sha256: str
+    size_bytes: int
+
+
+@dataclass(frozen=True)
+class _CandidateProof:
+    """Opaque process-local proof bound to one complete candidate identity."""
+
+    identity: tuple[Any, ...]
+    callable_state_sha256: str
+    token: object
+    authority: Any
+
+
+def _callable_state(value: Callable[..., float]) -> str:
+    """Hash the execution-relevant state of a supported callable.
+
+    Repository authentication binds code bytes, but ``functools.partial`` keeps
+    mutable ``keywords``.  Recompute this digest immediately before evaluation so
+    a caller cannot change execution while retaining an old proof.
+    """
+    target = value.func if isinstance(value, partial) else inspect.unwrap(value)
+    state = {
+        "module": getattr(target, "__module__", None),
+        "qualname": getattr(target, "__qualname__", None),
+        "partial_args": list(value.args) if isinstance(value, partial) else [],
+        "partial_keywords": dict(value.keywords or {}) if isinstance(value, partial) else {},
+        "defaults": list(getattr(target, "__defaults__", None) or ()),
+        "kwdefaults": dict(getattr(target, "__kwdefaults__", None) or {}),
+        "closure": [cell.cell_contents for cell in (getattr(target, "__closure__", None) or ())],
+        "function_attributes": dict(getattr(target, "__dict__", {})),
+    }
+    try:
+        return _digest(state)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("candidate callable state is not canonically bindable") from exc
+
+
+@dataclass(frozen=True)
+class RepositoryAuthority:
+    """Identity minted only after an exact Git-object and worktree verification."""
+
+    root: Path
+    source_revision: str
+    manifest_path: str
+    manifest_git_blob_sha: str
+    manifest_sha256: str
+    authority_id: str
+    policy: Mapping[str, Any]
+    policy_sha256: str
+    files: Mapping[str, AuthenticatedFile]
+    candidate_specs: Mapping[str, Mapping[str, Any]]
+    required_artifacts: tuple[str, ...]
+    public_fixture_development_only: bool
+    _verification_token: object
+
+    def verify_candidate(self, candidate: Any) -> bool:
+        """Accept only an identity proof minted by this verified authority."""
+        proof = getattr(candidate, "_repository_proof", None)
+        if not self.verified or not isinstance(proof, _CandidateProof) or proof.token is not _VERIFIED_AUTHORITY_TOKEN:
+            return False
+        try:
+            callable_state_sha256 = _callable_state(candidate.predict)
+        except (TypeError, ValueError):
+            return False
+        expected = (
+            self.authority_id, self.source_revision, candidate.identity_sha256,
+            candidate.source_path, candidate.callable_qualname, candidate.config_sha256,
+            candidate.dependencies_sha256, candidate.source_sha256, candidate.version,
+            candidate.predict,
+        )
+        return (proof.identity == expected
+                and proof.callable_state_sha256 == callable_state_sha256)
+
+    @property
+    def verified(self) -> bool:
+        return self._verification_token is _VERIFIED_AUTHORITY_TOKEN
+
+    def bind_candidate(
+        self, candidate_id: str, predict: Callable[..., float], *,
+        config: Mapping[str, Any], dependencies: Mapping[str, str], candidate_type: type,
+    ) -> Any:
+        """Return a candidate whose callable/config/dependencies match the manifest."""
+        if not self.verified:
+            raise ValueError("repository authority was not minted by the verifier")
+        if candidate_id not in self.candidate_specs:
+            raise ValueError("candidate is not declared by repository authority")
+        spec = self.candidate_specs[candidate_id]
+        target = predict.func if isinstance(predict, partial) else inspect.unwrap(predict)
+        source_file = inspect.getsourcefile(target)
+        if source_file is None:
+            raise ValueError("candidate callable source is unavailable")
+        path = Path(source_file).resolve(strict=True)
+        try:
+            relative = str(path.relative_to(self.root))
+        except ValueError as exc:
+            raise ValueError("candidate callable is outside authenticated repository") from exc
+        if relative != spec.get("source_path") or relative not in self.files:
+            raise ValueError("candidate callable source path mismatch")
+        if getattr(target, "__qualname__", None) != spec.get("callable_qualname"):
+            raise ValueError("candidate callable identity mismatch")
+        config_sha = _digest(dict(config))
+        dependency_sha = _digest(dict(sorted(dependencies.items())))
+        if config_sha != spec.get("config_sha256") or dependency_sha != spec.get("dependencies_sha256"):
+            raise ValueError("candidate config/dependency identity mismatch")
+        identity = {
+            "authority_id": self.authority_id,
+            "repository_revision": self.source_revision,
+            "source_path": relative,
+            "source_git_blob_sha": self.files[relative].git_blob_sha,
+            "source_sha256": self.files[relative].sha256,
+            "callable_qualname": spec["callable_qualname"],
+            "config_sha256": config_sha,
+            "dependencies_sha256": dependency_sha,
+            "candidate_id": candidate_id,
+            "version": spec["version"],
+        }
+        identity_sha = _digest(identity)
+        callable_state_sha256 = _callable_state(predict)
+        proof = _CandidateProof((
+            self.authority_id, self.source_revision, identity_sha, relative,
+            spec["callable_qualname"], config_sha, dependency_sha,
+            self.files[relative].sha256, spec["version"],
+            predict,
+        ), callable_state_sha256, _VERIFIED_AUTHORITY_TOKEN, self)
+        return candidate_type(
+            spec["version"], self.files[relative].sha256, predict,
+            authority_id=self.authority_id,
+            repository_revision=self.source_revision,
+            identity_sha256=identity_sha,
+            source_path=relative,
+            callable_qualname=spec["callable_qualname"],
+            config_sha256=config_sha,
+            dependencies_sha256=dependency_sha,
+            _repository_proof=proof,
+        )
+
+
+def load_repository_authority(
+    root: str | Path, *, manifest_path: str = "research/operations/evaluation-authority.json",
+    revision: str = "HEAD",
+) -> RepositoryAuthority:
+    """Authenticate a committed manifest, its policy and current source bytes.
+
+    ``revision`` must resolve locally to a commit.  Shape-only or nonexistent SHA
+    strings fail.  Every declared blob is read from the commit and compared with
+    both its Git blob ID and the current checkout bytes.
+    """
+    root = Path(root).resolve(strict=True)
+    manifest_path = _repo_path(manifest_path, "manifest_path")
+    resolved = str(_git(root, "rev-parse", "--verify", f"{revision}^{{commit}}", text=True)).strip()
+    if not _HEX40.fullmatch(resolved):
+        raise ValueError("Git did not resolve an exact commit")
+    manifest_bytes = _git(root, "show", f"{resolved}:{manifest_path}")
+    assert isinstance(manifest_bytes, bytes)
+    work_manifest = (root / manifest_path).resolve(strict=True)
+    if not work_manifest.is_relative_to(root) or work_manifest.read_bytes() != manifest_bytes:
+        raise ValueError("worktree authority manifest differs from exact revision")
+    manifest_blob = str(_git(root, "rev-parse", f"{resolved}:{manifest_path}", text=True)).strip()
+    try:
+        value = json.loads(manifest_bytes)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid authority manifest") from exc
+    required = {
+        "schema_version", "authority_id", "files", "policy_path", "policy_sha256",
+        "candidate_specs", "required_artifacts", "public_fixture_development_only",
+    }
+    if set(value) != required or value["schema_version"] not in {"1.0", "2.0"}:
+        raise ValueError("unsupported or incomplete authority manifest")
+    if value["public_fixture_development_only"] is not True:
+        raise ValueError("public fixture must remain development-only")
+    policy_path = _repo_path(value["policy_path"], "policy_path")
+    policy_bytes = _git(root, "show", f"{resolved}:{policy_path}")
+    assert isinstance(policy_bytes, bytes)
+    if sha256(policy_bytes).hexdigest() != value["policy_sha256"]:
+        raise ValueError("trusted policy digest mismatch")
+    policy = json.loads(policy_bytes)
+    replay = policy.get("replay_tolerance")
+    if not isinstance(replay, (int, float)) or isinstance(replay, bool) or not 0 <= replay <= 1e-12:
+        raise ValueError("trusted replay tolerance exceeds hard safety bound")
+    files: dict[str, AuthenticatedFile] = {}
+    if not isinstance(value["files"], list) or not value["files"]:
+        raise ValueError("authority must declare source files")
+    for item in value["files"]:
+        if set(item) != {"path", "git_blob_sha", "sha256", "size_bytes"}:
+            raise ValueError("invalid authority file record")
+        path = _repo_path(item["path"], "file.path")
+        if path in files or not _HEX40.fullmatch(item["git_blob_sha"]) or not _HEX64.fullmatch(item["sha256"]):
+            raise ValueError("duplicate or malformed authority file record")
+        committed = _git(root, "show", f"{resolved}:{path}")
+        assert isinstance(committed, bytes)
+        blob = str(_git(root, "rev-parse", f"{resolved}:{path}", text=True)).strip()
+        current = (root / path).resolve(strict=True)
+        if not current.is_relative_to(root) or not current.is_file():
+            raise ValueError("authority file escapes repository")
+        if (blob != item["git_blob_sha"] or sha256(committed).hexdigest() != item["sha256"]
+                or len(committed) != item["size_bytes"] or current.read_bytes() != committed):
+            raise ValueError("repository authority file mismatch")
+        files[path] = AuthenticatedFile(path, blob, item["sha256"], item["size_bytes"])
+    if policy_path not in files:
+        raise ValueError("trusted policy must be included in authority files")
+    specs = value["candidate_specs"]
+    if not isinstance(specs, dict):
+        raise ValueError("candidate_specs must be an object")
+    for candidate_id, spec in specs.items():
+        if not isinstance(candidate_id, str) or set(spec) != {
+            "version", "source_path", "callable_qualname", "config_sha256", "dependencies_sha256"
+        }:
+            raise ValueError("invalid candidate specification")
+        if spec["source_path"] not in files or not _HEX64.fullmatch(spec["config_sha256"]) \
+                or not _HEX64.fullmatch(spec["dependencies_sha256"]):
+            raise ValueError("candidate specification is not bound to authority")
+    artifacts = value["required_artifacts"]
+    if not isinstance(artifacts, list) or not artifacts or any(not isinstance(x, str) or not x for x in artifacts):
+        raise ValueError("required_artifacts must be nonempty strings")
+    core_artifacts = {"report.json", "checkpoint.json", "receipts", "logs"}
+    evidence_artifacts = {
+        "evaluation.json", "learning-ledger.jsonl", "ledger-entry.json", "ledger-head.json",
+    }
+    expected_artifacts = core_artifacts | (evidence_artifacts if value["schema_version"] == "2.0" else set())
+    if set(artifacts) != expected_artifacts:
+        raise ValueError("authority artifact contract is incomplete")
+    return RepositoryAuthority(
+        root=root, source_revision=resolved, manifest_path=manifest_path,
+        manifest_git_blob_sha=manifest_blob, manifest_sha256=sha256(manifest_bytes).hexdigest(),
+        authority_id=value["authority_id"], policy=policy, policy_sha256=value["policy_sha256"],
+        files=files, candidate_specs=specs, required_artifacts=tuple(artifacts),
+        public_fixture_development_only=True,
+        _verification_token=_VERIFIED_AUTHORITY_TOKEN,
+    )

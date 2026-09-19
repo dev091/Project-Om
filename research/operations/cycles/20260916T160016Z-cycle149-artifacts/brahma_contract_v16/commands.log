@@ -1,0 +1,47 @@
+Cycle149 contract-v16 bounded execution command ledger
+runtime=/root/cycle149_brahma_contract_v16
+source_base=38e29a53fe24d8324b678c60b36a8fc6f5a75233
+source_candidate=5767e237c27b89cd61ff548fd4479c1c897b015c
+
+python fresh20_replay.py --target-cycle148
+python fresh20_replay.py --target-cycle148
+# expected twice: cases=20 unsafe_accepts=13 premature_callbacks=7 untyped_errors=0 false_rejects=0
+
+python fresh20_replay.py --target-cycle149
+python fresh20_replay.py --target-cycle149
+# observed twice: cases=20 unsafe_accepts=0 premature_callbacks=0 untyped_errors=0 false_rejects=0
+
+python fresh115_replay.py
+python fresh115_replay.py
+# observed twice: cases=115 unsafe_accepts=0 premature_callbacks=0 untyped_errors=0 false_rejects=0
+
+python replay_historical54.py
+python replay_historical54.py
+# observed twice: historical=54/54 rejected, controls=6/6 accepted, unsafe=0, false_rejects=0
+
+python replay_matrices.py implementation
+python replay_matrices.py implementation
+# observed twice: invalid=15/15 rejected, controls=6/6 accepted, exit=0
+
+python replay_matrices.py independent
+python replay_matrices.py independent
+# observed twice: invalid=52/52 rejected, controls=5/5 accepted, exit=0
+
+PYTHONPATH=src python -m unittest tests.test_artifact_manifest_contract_v16 tests.test_artifact_manifest_contract_v15 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v11 tests.test_council_startup
+# 43/43 PASS twice
+
+PYTHONPATH=src python -m unittest tests.test_artifact_manifest_contract_v16 tests.test_artifact_manifest_contract_v15 tests.test_artifact_manifest_contract_v14 tests.test_artifact_manifest_contract_v13 tests.test_artifact_manifest_contract_v12 tests.test_artifact_manifest_contract_v11 tests.test_brahma_contract_v10 tests.test_brahma_contract_v9 tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_council_startup
+# 100/100 PASS twice
+
+PYTHONPATH=src python -m unittest tests.test_council_startup
+# 3/3 PASS twice
+
+PYTHONPATH=src python -m unittest discover -s tests
+# 284/284 PASS twice
+
+python -m compileall -q src tests
+# exit=0 twice
+
+PYTHONPATH=src python examples/safe_water_benchmark.py
+PYTHONPATH=src python examples/safe_water_benchmark.py
+# 7424 bytes twice; sha256=9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6; byte-identical

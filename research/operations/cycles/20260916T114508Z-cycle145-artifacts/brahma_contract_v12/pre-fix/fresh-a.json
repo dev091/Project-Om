@@ -1,0 +1,215 @@
+{
+  "callbacks_after_invalid_accept": 19,
+  "candidate_head": "c3a2fe7577bd9b1f9c0b5cabfe5a58b4eb154ad3",
+  "cases": [
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "empty_component",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "dot_component",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "nul",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "line_feed",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "carriage_return",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "trailing_dot",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "trailing_space",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "windows_reserved_con",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "windows_reserved_aux_ext",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "windows_reserved_com1_ext",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "git_directory",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "git_directory_casefold",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "path",
+      "expected": "reject",
+      "name": "unicode_not_nfc",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "collision",
+      "expected": "reject",
+      "name": "casefold_collision",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "collision",
+      "expected": "reject",
+      "name": "unicode_normalization_collision",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "exact_duplicate",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "parent_component",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "backslash",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "absolute",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "accept",
+      "name": "ordinary_path",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "category": "manifest_type",
+      "expected": "reject",
+      "name": "boolean_payload_count",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "manifest_type",
+      "expected": "reject",
+      "name": "float_changed_count",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "manifest_type",
+      "expected": "reject",
+      "name": "float_payload_preimage",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "manifest_type",
+      "expected": "reject",
+      "name": "float_changed_preimage",
+      "observed": "accept",
+      "pass": false
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "payload_omitted_from_changed",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "duplicate_changed_path",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "changed_order",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "reject",
+      "name": "payload_blob_drift",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "category": "control",
+      "expected": "accept",
+      "name": "exact_manifest",
+      "observed": "accept",
+      "pass": true
+    }
+  ],
+  "false_rejects": 0,
+  "schema_version": "project-om.cycle144.pr73-safety-fresh.v1",
+  "total": 29,
+  "typed_failures": true,
+  "unexpected_accepts": 19,
+  "verdict": "REJECT"
+}
