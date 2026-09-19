@@ -20,3 +20,8 @@ class VishnuEngine:
             deviations=["Verification rules are not yet implemented."],
             recommendations=["Define measurable tolerances in the OCS."],
         )
+
+    def verify_water_accounting(self, manifest_raw: bytes, report_raw: bytes):
+        """Check bounded numerical consistency, not source or release acceptance."""
+        from .water_accounting import verify_reference_accounting
+        return verify_reference_accounting(manifest_raw, report_raw)
