@@ -1,0 +1,230 @@
+name: Cycle 233 Workbench Cache Hardening
+
+on:
+  pull_request:
+    branches: [feat/measured-self-improvement-20260911]
+    paths:
+      - 'src/council/workbench.py'
+      - 'tests/test_workbench.py'
+      - 'research/operations/evaluation-authority.json'
+      - '.github/workflows/cycle233-workbench-cache-hardening.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-head-cache-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
+      WORKBENCH_BLOB: 8e0b65a1d696e7153b5259b520553a934f8c40ad
+      TEST_BLOB: 8ad259f5106e7875b86a5daac31e7fa3a07ee4bc
+      MANIFEST_BLOB: f1a05a99602d060ba96e1eb0fca06ce2190b38a7
+    steps:
+      - name: Direct checkout of frozen PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify exact source identities and clean start
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cycle233-evidence
+          cache_root="$(mktemp -d "$RUNNER_TEMP/cycle233-python-cache-XXXXXX")"
+          chmod 700 "$cache_root"
+          printf 'PYTHONPYCACHEPREFIX=%s\n' "$cache_root" >> "$GITHUB_ENV"
+          python - "$cache_root" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          path=pathlib.Path(sys.argv[1]); info=path.stat()
+          row={"path_sha256":hashlib.sha256(str(path).encode()).hexdigest(),
+               "initial":{"dev":info.st_dev,"ino":info.st_ino,"uid":info.st_uid,
+                          "gid":info.st_gid,"mode":info.st_mode & 0o7777}}
+          pathlib.Path("/tmp/cycle233-evidence/harness-cache.json").write_text(
+              json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
+          git merge-base --is-ancestor "$EXACT_BASE" "$EXACT_HEAD"
+          test "$(git rev-parse HEAD:src/council/workbench.py)" = "$WORKBENCH_BLOB"
+          test "$(git rev-parse HEAD:tests/test_workbench.py)" = "$TEST_BLOB"
+          test "$(git rev-parse HEAD:research/operations/evaluation-authority.json)" = "$MANIFEST_BLOB"
+          git rev-parse HEAD > /tmp/cycle233-evidence/head.txt
+          git rev-parse 'HEAD^{tree}' > /tmp/cycle233-evidence/tree.txt
+          git status --porcelain=v1 -z --untracked-files=all > /tmp/cycle233-evidence/status-before.nul
+          test "$(wc -c < /tmp/cycle233-evidence/status-before.nul)" -eq 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Focused replay seed 23
+        id: seed23
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          export PYTHONHASHSEED=23
+          python -m unittest \
+            tests.test_workbench.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean \
+            tests.test_workbench.WorkbenchTests.test_task_cache_is_fresh_for_prepopulated_stale_and_concurrent_tasks \
+            tests.test_workbench.WorkbenchTests.test_permission_mutation_fails_closed_with_bounded_receipt \
+            tests.test_workbench.WorkbenchTests.test_inode_replacement_does_not_leak_original \
+            tests.test_workbench.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts \
+            tests.test_workbench.WorkbenchTests.test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims \
+            -v > /tmp/cycle233-evidence/focused-seed-23.log 2>&1
+          rc=$?
+          python - "$rc" 23 /tmp/cycle233-evidence/focused-seed-23.log /tmp/cycle233-evidence/focused-seed-23-receipt.json <<'PY'
+          import hashlib,json,pathlib,sys
+          rc=int(sys.argv[1]); seed=int(sys.argv[2]); log=pathlib.Path(sys.argv[3]); out=pathlib.Path(sys.argv[4])
+          data=log.read_bytes()
+          row={"schema_version":"1.0","kind":"exact_head_test_receipt","seed":seed,"returncode":rc,
+               "head":pathlib.Path("/tmp/cycle233-evidence/head.txt").read_text().strip(),
+               "tree":pathlib.Path("/tmp/cycle233-evidence/tree.txt").read_text().strip(),
+               "log":{"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          exit "$rc"
+
+      - name: Focused replay seed 424242
+        id: seed424242
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          export PYTHONHASHSEED=424242
+          python -m unittest \
+            tests.test_workbench.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean \
+            tests.test_workbench.WorkbenchTests.test_task_cache_is_fresh_for_prepopulated_stale_and_concurrent_tasks \
+            tests.test_workbench.WorkbenchTests.test_permission_mutation_fails_closed_with_bounded_receipt \
+            tests.test_workbench.WorkbenchTests.test_inode_replacement_does_not_leak_original \
+            tests.test_workbench.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts \
+            tests.test_workbench.WorkbenchTests.test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims \
+            -v > /tmp/cycle233-evidence/focused-seed-424242.log 2>&1
+          rc=$?
+          python - "$rc" 424242 /tmp/cycle233-evidence/focused-seed-424242.log /tmp/cycle233-evidence/focused-seed-424242-receipt.json <<'PY'
+          import hashlib,json,pathlib,sys
+          rc=int(sys.argv[1]); seed=int(sys.argv[2]); log=pathlib.Path(sys.argv[3]); out=pathlib.Path(sys.argv[4])
+          data=log.read_bytes()
+          row={"schema_version":"1.0","kind":"exact_head_test_receipt","seed":seed,"returncode":rc,
+               "head":pathlib.Path("/tmp/cycle233-evidence/head.txt").read_text().strip(),
+               "tree":pathlib.Path("/tmp/cycle233-evidence/tree.txt").read_text().strip(),
+               "log":{"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          exit "$rc"
+
+      - name: Complete repository gate
+        id: full
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          export PYTHONHASHSEED=17
+          python -m compileall -q src tests
+          compile_rc=$?
+          python -m unittest discover -s tests -p 'test_*.py' -v > /tmp/cycle233-evidence/full-suite-seed-17.log 2>&1
+          suite_rc=$?
+          python - "$compile_rc" "$suite_rc" /tmp/cycle233-evidence/full-suite-seed-17.log /tmp/cycle233-evidence/full-suite-receipt.json <<'PY'
+          import hashlib,json,pathlib,sys
+          compile_rc,suite_rc=map(int,sys.argv[1:3]); log=pathlib.Path(sys.argv[3]); out=pathlib.Path(sys.argv[4])
+          data=log.read_bytes()
+          row={"schema_version":"1.0","kind":"exact_head_full_gate_receipt","seed":17,
+               "compile_returncode":compile_rc,"suite_returncode":suite_rc,
+               "head":pathlib.Path("/tmp/cycle233-evidence/head.txt").read_text().strip(),
+               "tree":pathlib.Path("/tmp/cycle233-evidence/tree.txt").read_text().strip(),
+               "log":{"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          test "$compile_rc" -eq 0 -a "$suite_rc" -eq 0
+
+      - name: Verify receipts and clean final checkout
+        id: verify
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$PYTHONPYCACHEPREFIX" <<'PY'
+          import json,os,pathlib,shutil,stat,sys,time
+          path=pathlib.Path(sys.argv[1]); deadline=time.monotonic()+5
+          entries=total=0
+          for root,dirs,files in os.walk(path,topdown=True,followlinks=False):
+              if time.monotonic() >= deadline: raise SystemExit("harness cache cleanup deadline")
+              for name in dirs+files:
+                  entries += 1
+                  if entries > 20000: raise SystemExit("harness cache entry limit")
+                  item=pathlib.Path(root,name); info=item.lstat()
+                  if stat.S_ISLNK(info.st_mode): raise SystemExit("harness cache symlink")
+                  if stat.S_ISREG(info.st_mode):
+                      total += info.st_size
+                      if total > 134217728: raise SystemExit("harness cache byte limit")
+          shutil.rmtree(path)
+          evidence=pathlib.Path("/tmp/cycle233-evidence/harness-cache.json")
+          row=json.loads(evidence.read_text());row.update({
+              "entries":entries,"bytes":total,"cleaned":not path.exists()
+          })
+          evidence.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          assert row["cleaned"]
+          PY
+          git status --porcelain=v1 -z --untracked-files=all > /tmp/cycle233-evidence/status-after.nul
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path("/tmp/cycle233-evidence")
+          for name in ("focused-seed-23-receipt.json","focused-seed-424242-receipt.json","full-suite-receipt.json"):
+              row=json.loads((root/name).read_bytes())
+              supplied=row.pop("receipt_sha256")
+              raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+              assert supplied==hashlib.sha256(raw).hexdigest()
+              data=(root/("full-suite-seed-17.log" if name.startswith("full") else
+                          f"focused-seed-{row['seed']}.log")).read_bytes()
+              assert row["log"]=={"size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+              assert row["head"]==(root/"head.txt").read_text().strip()
+              assert row["tree"]==(root/"tree.txt").read_text().strip()
+              if "returncode" in row: assert row["returncode"]==0
+              else: assert row["compile_returncode"]==row["suite_returncode"]==0
+          for name in ("status-before.nul","status-after.nul"):
+              data=(root/name).read_bytes()
+              (root/(name+".identity.json")).write_text(json.dumps({
+                  "size_bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()
+              },sort_keys=True,separators=(",",":"))+"\n")
+              assert data==b""
+          PY
+          (
+            cd /tmp/cycle233-evidence
+            find . -maxdepth 1 -type f ! -name artifact-sha256.txt -print0 |
+              sort -z | xargs -0 sha256sum > artifact-sha256.txt
+          )
+
+      - name: Upload immutable raw evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle233-exact-head-cache-evidence
+          path: /tmp/cycle233-evidence
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Enforce all gates
+        if: always()
+        shell: bash
+        run: |
+          test "${{ steps.seed23.outcome }}" = "success"
+          test "${{ steps.seed424242.outcome }}" = "success"
+          test "${{ steps.full.outcome }}" = "success"
+          test "${{ steps.verify.outcome }}" = "success"
