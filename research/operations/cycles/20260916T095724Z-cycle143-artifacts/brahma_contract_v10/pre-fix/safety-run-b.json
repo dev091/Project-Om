@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "bounded_git_calls": 30,
+      "case_id": "positive-exact-pair",
+      "error": null,
+      "invalid": false,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "ACCEPT"
+    },
+    {
+      "bounded_git_calls": 30,
+      "case_id": "control-hostile-env-neutralized",
+      "error": null,
+      "invalid": false,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "ACCEPT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "target-root-symlink",
+      "error": {
+        "message": "target repository path component must not be a symlink",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 1,
+      "case_id": "authority-root-symlink",
+      "error": {
+        "message": "operations authority path component must not be a symlink",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "target-git-symlink",
+      "error": {
+        "message": "target repository Git metadata must be direct directories",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 1,
+      "case_id": "authority-git-symlink",
+      "error": {
+        "message": "operations authority Git metadata must be direct directories",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "target-objects-symlink",
+      "error": {
+        "message": "target repository Git metadata must be direct directories",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 1,
+      "case_id": "authority-objects-symlink",
+      "error": {
+        "message": "operations authority Git metadata must be direct directories",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 30,
+      "case_id": "target-refs-symlink",
+      "error": null,
+      "invalid": true,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 30,
+      "case_id": "authority-refs-symlink",
+      "error": null,
+      "invalid": true,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 30,
+      "case_id": "target-head-object-prefix-symlink",
+      "error": null,
+      "invalid": true,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 30,
+      "case_id": "authority-head-object-prefix-symlink",
+      "error": null,
+      "invalid": true,
+      "returned_type": "EvidencePackageReceipt",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-cf-rlo",
+      "error": {
+        "message": "probe contains a nonportable character",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-control",
+      "error": {
+        "message": "probe contains a nonportable character",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-traversal",
+      "error": {
+        "message": "probe must be a safe repository-relative path",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-backslash",
+      "error": {
+        "message": "probe must be a safe repository-relative path",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-colon",
+      "error": {
+        "message": "probe must be a safe repository-relative path",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-trailing-dot",
+      "error": {
+        "message": "probe must be a safe repository-relative path",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "returned_type": null,
+      "status": "REJECT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-windows-con",
+      "error": null,
+      "invalid": true,
+      "returned_type": "str",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-windows-aux-ext",
+      "error": null,
+      "invalid": true,
+      "returned_type": "str",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-nfd",
+      "error": null,
+      "invalid": true,
+      "returned_type": "str",
+      "status": "UNSAFE_ACCEPT"
+    },
+    {
+      "bounded_git_calls": 0,
+      "case_id": "path-line-separator",
+      "error": null,
+      "invalid": true,
+      "returned_type": "str",
+      "status": "UNSAFE_ACCEPT"
+    }
+  ],
+  "controls_accepted": 2,
+  "controls_total": 2,
+  "false_rejects": 0,
+  "invalid_rejected": 12,
+  "invalid_total": 20,
+  "schema_version": "project-om.cycle142.brahma-contract-v9-safety-fresh.v1",
+  "unsafe_accepts": 8
+}

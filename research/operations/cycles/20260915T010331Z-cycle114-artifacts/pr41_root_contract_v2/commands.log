@@ -1,0 +1,14 @@
+python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# 6/6 PASS
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest research/operations/cycles/20260914T230400Z-cycle112-artifacts/pr38_root_contract/test_payload_root.py -v
+# 6/6 PASS; drift 0
+python -m unittest research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/test_payload_root_v2.py -v
+# 20/20 PASS; includes all 14 published Cycle 113 ambiguity scenarios plus six binding/downgrade controls
+TZ=Pacific/Kiritimati PYTHONHASHSEED=29 LC_ALL=C.UTF-8 python -m unittest research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/test_payload_root_v2.py -v
+# 20/20 PASS; errors 0; drift 0
+python -m compileall -q research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2
+# PASS
+python research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/recompute_payload_root_v2.py research/operations/cycles/20260915T010331Z-cycle114-artifacts/pr41_root_contract_v2/cycle110-implementer-artifact-manifest.json
+# PASS: 5 payloads; 1,277-byte preimage; bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856
+../cycle109_authority_path_v4_metrology/.venv-exact/bin/python -m unittest discover -s tests
+# 147/147 PASS; retained benign StarletteDeprecationWarning

@@ -1,0 +1,100 @@
+name: Phase 1 integration carrier verification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/phase1-integration-carrier-verification.yml'
+      - '.github/workflows/phase1-integration-mode-verification.yml'
+      - '.github/workflows/pr107-sidecar-ci.yml'
+      - 'tests/test_phase1_integration_carrier.py'
+      - 'tests/test_phase1_integration_repository_verifier.py'
+      - 'tests/test_pr107_sidecar_ci.py'
+      - 'tools/verify_phase1_integration_carrier.py'
+      - 'tools/verify_phase1_integration_mode_contract.py'
+      - 'tools/verify_pr107_sidecar_ci.py'
+      - 'validation/integration-carriers/**'
+      - 'validation/integration-manifests/**'
+      - 'validation/phase1-integration-mode-contract.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-carrier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONPYCACHEPREFIX: /tmp/project-om-python-cache-cycle229
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          CONTROL_COMMIT='7ed090e40f0c3afd0246f72adfc92556e2c6ba39'
+          if ! git cat-file -e "$CONTROL_COMMIT^{commit}"; then
+            git fetch --no-tags --depth=1 origin refs/pull/22/head
+            test "$(git rev-parse FETCH_HEAD)" = "$CONTROL_COMMIT"
+          fi
+          test "$(git rev-parse "$CONTROL_COMMIT")" = "$CONTROL_COMMIT"
+          test "$(git cat-file -t "$CONTROL_COMMIT")" = "commit"
+          python -m pip install -r requirements.txt
+          python -m py_compile tools/verify_phase1_integration_carrier.py tests/test_phase1_integration_carrier.py
+      - name: Focused regressions under two hash seeds
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=23 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+          PYTHONHASHSEED=424242 python -W error::ResourceWarning -m unittest -v tests/test_phase1_integration_carrier.py
+      - name: Exact-head preflight without receipt publication
+        run: |
+          set -euo pipefail
+          PYTHONHASHSEED=23 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --validate-only
+          PYTHONHASHSEED=424242 python tools/verify_phase1_integration_carrier.py --candidate "$(git rev-parse HEAD)" --validate-only
+      - name: Full repository core suite
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "/tmp/full-suite-$seed.log"
+          done
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Generate reproducible receipts after suite and clean assertions
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+          ARTIFACT_DIR=/tmp/project-om-cycle229-artifact
+          rm -rf "$ARTIFACT_DIR"
+          mkdir -p "$ARTIFACT_DIR"
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python tools/verify_phase1_integration_carrier.py \
+              --candidate "$(git rev-parse HEAD)" \
+              --suite-log /tmp/full-suite-17.log \
+              --suite-log /tmp/full-suite-8675309.log \
+              --output "$ARTIFACT_DIR/carrier-$seed.json"
+          done
+          cmp "$ARTIFACT_DIR/carrier-23.json" "$ARTIFACT_DIR/carrier-424242.json"
+          sha256sum "$ARTIFACT_DIR/carrier-23.json" | tee "$ARTIFACT_DIR/carrier.sha256"
+          sha256sum /tmp/full-suite-17.log /tmp/full-suite-8675309.log > "$ARTIFACT_DIR/full-suite.sha256"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-integration-carrier-${{ github.event.pull_request.head.sha || github.sha }}
+          path: /tmp/project-om-cycle229-artifact/
+          if-no-files-found: warn
