@@ -20,8 +20,8 @@ jobs:
       EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
       EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
       WORKBENCH_BLOB: 8e0b65a1d696e7153b5259b520553a934f8c40ad
-      TEST_BLOB: 71b47b0493e1077fe3512c06901a01004740d932
-      MANIFEST_BLOB: 4c9b3de46882b31ab4129e66c1b4e58378bb8f35
+      TEST_BLOB: 8ad259f5106e7875b86a5daac31e7fa3a07ee4bc
+      MANIFEST_BLOB: f1a05a99602d060ba96e1eb0fca06ce2190b38a7
     steps:
       - name: Direct checkout of frozen PR head
         uses: actions/checkout@v4
@@ -35,6 +35,18 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/cycle233-evidence
+          cache_root="$(mktemp -d "$RUNNER_TEMP/cycle233-python-cache-XXXXXX")"
+          chmod 700 "$cache_root"
+          printf 'PYTHONPYCACHEPREFIX=%s\n' "$cache_root" >> "$GITHUB_ENV"
+          python - "$cache_root" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          path=pathlib.Path(sys.argv[1]); info=path.stat()
+          row={"path_sha256":hashlib.sha256(str(path).encode()).hexdigest(),
+               "initial":{"dev":info.st_dev,"ino":info.st_ino,"uid":info.st_uid,
+                          "gid":info.st_gid,"mode":info.st_mode & 0o7777}}
+          pathlib.Path("/tmp/cycle233-evidence/harness-cache.json").write_text(
+              json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
           test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
           git merge-base --is-ancestor "$EXACT_BASE" "$EXACT_HEAD"
           test "$(git rev-parse HEAD:src/council/workbench.py)" = "$WORKBENCH_BLOB"
@@ -148,6 +160,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python - "$PYTHONPYCACHEPREFIX" <<'PY'
+          import json,os,pathlib,shutil,stat,sys,time
+          path=pathlib.Path(sys.argv[1]); deadline=time.monotonic()+5
+          entries=total=0
+          for root,dirs,files in os.walk(path,topdown=True,followlinks=False):
+              if time.monotonic() >= deadline: raise SystemExit("harness cache cleanup deadline")
+              for name in dirs+files:
+                  entries += 1
+                  if entries > 20000: raise SystemExit("harness cache entry limit")
+                  item=pathlib.Path(root,name); info=item.lstat()
+                  if stat.S_ISLNK(info.st_mode): raise SystemExit("harness cache symlink")
+                  if stat.S_ISREG(info.st_mode):
+                      total += info.st_size
+                      if total > 134217728: raise SystemExit("harness cache byte limit")
+          shutil.rmtree(path)
+          evidence=pathlib.Path("/tmp/cycle233-evidence/harness-cache.json")
+          row=json.loads(evidence.read_text());row.update({
+              "entries":entries,"bytes":total,"cleaned":not path.exists()
+          })
+          evidence.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          assert row["cleaned"]
+          PY
           git status --porcelain=v1 -z --untracked-files=all > /tmp/cycle233-evidence/status-after.nul
           python - <<'PY'
           import hashlib,json,pathlib

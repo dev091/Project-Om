@@ -366,7 +366,7 @@ else: raise RuntimeError('unknown fixture action')
             with self.subTest(seed=seed):
                 env = dict(os.environ)
                 env['PYTHONHASHSEED'] = seed
-                env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
+                env['PYTHONPATH'] = str(Path(__file__).resolve().parent)
                 completed = subprocess.run(
                     [sys.executable, '-m', 'unittest', *cases],
                     cwd=Path(__file__).resolve().parents[1], env=env, text=True,
