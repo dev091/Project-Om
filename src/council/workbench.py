@@ -112,11 +112,13 @@ class WorkLimits:
             if type(value) is not int or not low <= value <= high:
                 raise ValueError(f"{key} must be an integer within [{low}, {high}]")
         for key in ("task_timeout_seconds", "batch_timeout_seconds",
-                    "python_cache_cleanup_timeout_seconds",
-                    "python_cache_monitor_interval_seconds"):
+                    "python_cache_cleanup_timeout_seconds"):
             value = getattr(self, key)
             if type(value) not in (int, float) or not math.isfinite(value) or not .05 <= value <= 600:
                 raise ValueError(f"{key} must be finite within [0.05, 600]")
+        value = self.python_cache_monitor_interval_seconds
+        if type(value) not in (int, float) or not math.isfinite(value) or not .001 <= value <= 1:
+            raise ValueError("python_cache_monitor_interval_seconds must be finite within [0.001, 1]")
 
 
 def snapshot(root: Path, paths: Sequence[str]) -> dict[str, str]:
