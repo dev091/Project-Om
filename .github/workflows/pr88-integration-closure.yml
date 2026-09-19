@@ -1,0 +1,60 @@
+name: Source Mapping Integration Closure
+on:
+  pull_request:
+    paths:
+      - tools/verify_pr88_integration.py
+      - tools/verify_source_mapping_integration.py
+      - tests/test_pr88_integration.py
+      - docs/pr88-completion-plan.md
+      - .github/workflows/pr88-integration-closure.yml
+permissions:
+  contents: read
+jobs:
+  integration-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact PR head and complete object history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate helper regressions
+        run: python -m unittest discover -s tests -p 'test_pr88_integration.py' -v
+      - name: Verify selected additions, unchanged base, mapping and water twice
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python tools/verify_pr88_integration.py --repo . --ref "$EXPECTED_HEAD" --operational-checks --output "$RUNNER_TEMP/pr88-audit-$seed.json"
+          done
+          cmp "$RUNNER_TEMP/pr88-audit-0.json" "$RUNNER_TEMP/pr88-audit-1.json"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Verify retained parallel auditor against combined tree
+        run: python tools/verify_source_mapping_integration.py --output "$RUNNER_TEMP/pr87-audit"
+      - name: Save minimal exact input replay material
+        if: always()
+        shell: bash
+        run: |
+          git cat-file blob 6ea2fa2a1c8563a19e5ba20d1b55cc6c02eb227f > "$RUNNER_TEMP/pr88-selection.json"
+          git archive --format=tar --output="$RUNNER_TEMP/pr88-checkout.tar" HEAD
+      - name: Upload deterministic audit and exact tracked files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-mapping-closure-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/pr88-audit-*.json
+            ${{ runner.temp }}/pr88-selection.json
+            ${{ runner.temp }}/pr88-checkout.tar
+            ${{ runner.temp }}/pr87-audit/assembly.json
+          if-no-files-found: error
+          retention-days: 7

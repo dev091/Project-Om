@@ -1,0 +1,134 @@
+name: Unicode Device Profile Validation
+
+# Cover stacked PRs and every changed path, not only the original repair files.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  exact-head-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPYCACHEPREFIX: /tmp/project-om-python-cache-device
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          # Existing Brahma tests check out pinned historical fixture commits.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify tested head and historical fixture
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse HEAD
+          git cat-file -e '7ed090e40f0c3afd0246f72adfc92556e2c6ba39^{commit}'
+      - name: Install existing runtime dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify pinned profile and compile council modules twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(sha256sum src/council/data/confusables-18.0.0-ascii.txt | cut -d' ' -f1)" = "8f1c6b3c3ee5616cd0293fa067e851673ce1521e1e452a5d70a96cf7b058ac61"
+          python -m compileall -q src tests
+          python -m compileall -q src tests
+      - name: Run affected contract tests twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m unittest -v \
+              tests.test_artifact_manifest_case_closure \
+              tests.test_artifact_manifest_contract_v20 \
+              2>&1 | tee "unicode-profile-tests-${seed}.log"
+          done
+      - name: Run complete repository tests twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 0 1; do
+            PYTHONHASHSEED="$seed" python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "case-closure-tests-${seed}.log"
+          done
+      - name: Verify unchanged checkout and write exact-head receipt
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          git diff --cached --exit-code
+          python - <<'PY'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import re
+          import subprocess
+          import unicodedata
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          head = git("rev-parse", "HEAD")
+          if head != os.environ["EXPECTED_HEAD"]:
+              raise SystemExit("Checkout moved away from the expected PR head")
+          runs = []
+          for seed in (0, 1):
+              path = Path(f"case-closure-tests-{seed}.log")
+              data = path.read_bytes()
+              text = data.decode("utf-8", errors="strict")
+              counts = re.findall(r"^Ran (\d+) tests? in .+$", text, re.MULTILINE)
+              if len(counts) != 1 or int(counts[0]) <= 0:
+                  raise SystemExit(f"Missing, empty or ambiguous test summary: {path}")
+              if not re.search(r"^OK$", text, re.MULTILINE):
+                  raise SystemExit(f"Not an unqualified passing suite: {path}")
+              runs.append({
+                  "pythonhashseed": seed, "tests": int(counts[0]),
+                  "result": "PASS", "log": str(path),
+                  "log_bytes": len(data), "log_sha256": sha256(data).hexdigest(),
+              })
+          if runs[0]["tests"] != runs[1]["tests"]:
+              raise SystemExit("Test discovery count changed between repeated runs")
+          receipt = {
+              "schema_version": "project-om.exact-head-ci.v1",
+              "head": head, "tree": git("rev-parse", "HEAD^{tree}"),
+              "python": platform.python_version(),
+              "unicode_database": unicodedata.unidata_version,
+              "runs": runs,
+              "tracked_checkout_unchanged": True,
+              "evidence_scope": "automated-software-tests-only",
+              "independent_safety_metrology_acceptance": False,
+              "authority_issued": False, "promotions": 0,
+              "unicode_profile": {
+                  "path": "src/council/data/confusables-18.0.0-ascii.txt",
+                  "sha256": sha256(Path("src/council/data/confusables-18.0.0-ascii.txt").read_bytes()).hexdigest(),
+                  "upstream_version": "18.0.0",
+              },
+          }
+          output = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          Path("case-closure-validation.json").write_text(output, encoding="utf-8")
+          print(output)
+          PY
+      - name: Save test logs and validation receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-case-closure-${{ github.event.pull_request.head.sha }}
+          path: |
+            case-closure-tests-*.log
+            unicode-profile-tests-*.log
+            case-closure-validation.json
+          if-no-files-found: error
+          retention-days: 7

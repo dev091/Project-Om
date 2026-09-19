@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from dataclasses import asdict
 from hashlib import sha256
 import json
 from typing import Any
@@ -15,7 +14,13 @@ def build_provenance_fingerprint(
     inputs: dict[str, Any] | None = None,
 ) -> str:
     payload = {
-        "request": asdict(request),
+        "request": {
+            "intent": request.intent,
+            "target_name": request.target_name,
+            "required_properties": dict(request.required_properties),
+            "constraints": dict(request.constraints),
+            "allowed_scope": request.allowed_scope.value,
+        },
         "code_revision": code_revision,
         "inputs": inputs or {},
     }

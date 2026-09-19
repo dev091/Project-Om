@@ -1,0 +1,84 @@
+{
+  "schema": "project-om-phase1-integration-carrier/v2",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "decision": "REJECT_PENDING_EXACT_HEAD_REVIEW",
+  "authority": "NON_AUTHENTICATING",
+  "evidence_reuse": "NONE",
+  "ordered_parents": [
+    "75d1caba89e907d8750914535a0ac458503d2269",
+    "9144128b7b255c21d91baf1c181221ead9d04f9a"
+  ],
+  "source_heads": {
+    "pr122": {
+      "commit": "75d1caba89e907d8750914535a0ac458503d2269",
+      "tree": "89919990b20d6e9b3e9bd0a9bc3e201b67541f52",
+      "parents": ["9cb4dea3985ecfee3a735082e347bd5c6c170f06"],
+      "parent_diff_count": 3,
+      "parent_diff": [
+        {"path": ".github/workflows/pr107-sidecar-ci.yml", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "ceed965608b47a0b7b731bbb363d57a70ef12861"},
+        {"path": "tests/test_pr107_sidecar_ci.py", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "305f939724a32b9c2d96eec650e6c5faf33990ea"},
+        {"path": "tools/verify_pr107_sidecar_ci.py", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "4b618d211ffbd8f68754d3e5b740890725ba9837"}
+      ]
+    },
+    "pr170": {
+      "commit": "9144128b7b255c21d91baf1c181221ead9d04f9a",
+      "tree": "3400ae7036059c25cb4acac47bd807f6e82a7e5e",
+      "parents": ["9a6265a503dcaf2e56298927355859e9e8aa6b9c"],
+      "parent_diff_count": 11,
+      "parent_diff": [
+        {"path": ".github/workflows/phase1-integration-mode-verification.yml", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "166b3c870f5d0dc4a294a0f82804252c6a1ba770"},
+        {"path": "tests/test_phase1_integration_repository_verifier.py", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "0dfb2c28da4c8383de03f251f445d76e40ec6f55"},
+        {"path": "tools/verify_phase1_integration_mode_contract.py", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "b9b1ded3458b377633fd9a828ab636664cad8ff9"},
+        {"path": "validation/integration-manifests/main-9a6265a503dcaf2e56298927355859e9e8aa6b9c.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "313c082e32e02303723a046d4b96dfaa5f59cc58"},
+        {"path": "validation/integration-manifests/pr105-80a97fc9df54c73e1ddf837803049f6d9bcaab04.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "be35deb8913a6d8000a7bb885f1ff5ffdd5c2d2f"},
+        {"path": "validation/integration-manifests/pr106-3d75d48c28bdc7c41591ee0b993be0350b13d279.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "7a95accf0bd751aea45b949af051096cc5d50c8a"},
+        {"path": "validation/integration-manifests/pr107-9cb4dea3985ecfee3a735082e347bd5c6c170f06.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "f8ff9b97a792576e46ebde5a9bd1f3cefe0f459e"},
+        {"path": "validation/integration-manifests/pr122-75d1caba89e907d8750914535a0ac458503d2269.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "bfc825d769ed58c6bf098e85d72d375ec04601b7"},
+        {"path": "validation/integration-manifests/pr3-d2800e79b6cea92058e587e860553d44f3442fcf.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "fc16e9c1f2ef6f76a25165aede9e1ffa8dedecb5"},
+        {"path": "validation/phase1-integration-mode-contract.json", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "c5a222a4d6f4434a1d74ddde2d396b2cde253b33"},
+        {"path": "validation/phase1-integration-mode-contract.md", "status": "add", "old_mode": null, "old_oid": null, "new_mode": "100644", "new_oid": "2d612354f27aa4048dd9dde083f0e655168d824e"}
+      ]
+    }
+  },
+  "overlap_resolution": {
+    "overlapping_source_paths": [],
+    "rule": "PR122_PAYLOAD_THEN_EXACT_PR170_OVERLAY_NO_SOURCE_PATH_OVERLAP",
+    "reviewed_pr170_identities_preserved": true
+  },
+  "combined_payload": {
+    "tree": "98f7844accf70122d79bd3a600bba4dc67074c40",
+    "construction": "PR122_TREE_PLUS_EXACT_PR170_PARENT_DIFF_NEW_BLOBS",
+    "source_path_count": 14,
+    "unexpected_source_path_policy": "REJECT"
+  },
+  "carrier_metadata_paths": [
+    ".github/workflows/phase1-integration-carrier-verification.yml",
+    "tests/test_phase1_integration_carrier.py",
+    "tools/verify_phase1_integration_carrier.py",
+    "validation/integration-carriers/cycle231-pr122-pr170-suite-diagnostic.json"
+  ],
+  "carrier_tree_rule": "EXACT_COMBINED_PAYLOAD_TREE_PLUS_ONLY_DECLARED_CARRIER_METADATA_PATHS",
+  "source_head_movement": "REJECT",
+  "historical_workflow_failures_cleared": false,
+  "fresh_exact_head_ci_required": true,
+  "fresh_independent_safety_review_required": true,
+  "fresh_independent_metrology_review_required": true,
+  "suite_policy": {
+    "argv": ["python", "-W", "error::ResourceWarning", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"],
+    "seeds": [17, 8675309],
+    "expected_count_policy": "EQUAL_COUNTS_AT_LEAST_PINNED_MINIMUM",
+    "minimum_test_count": 888,
+    "distinct_logs": true,
+    "raw_logs_required": true
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "source_authority": "NONE",
+    "authenticated_source_bodies": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability_certified": false,
+    "physical_execution_authorized": false,
+    "merge_permitted": false
+  }
+}
