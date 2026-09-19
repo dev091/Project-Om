@@ -21,7 +21,7 @@ class WorkbenchTests(unittest.TestCase):
         self.root = self.base / 'repo'; self.root.mkdir()
         (self.root / 'source.py').write_text('# test fixture\n')
         (self.root / 'fixture_task.py').write_text(
-            """import os, subprocess, sys, time
+            """import compileall, os, shutil, subprocess, sys, time
 from pathlib import Path
 action = sys.argv[1]
 if action == 'ok': print(sys.argv[2] if len(sys.argv) > 2 else 'ok')
@@ -32,6 +32,11 @@ elif action == 'mutate': Path('source.py').write_text('changed')
 elif action == 'delete': Path('source.py').unlink()
 elif action == 'artifact': Path(sys.argv[2]).write_text('artifact')
 elif action == 'env': print(os.getenv('OM_TEST_SECRET', 'ABSENT'))
+elif action == 'cache-prefix': print(os.environ['PYTHONPYCACHEPREFIX'])
+elif action == 'compile': raise SystemExit(0 if compileall.compile_file('source.py', quiet=1) else 1)
+elif action == 'cache-delete': shutil.rmtree(os.environ['PYTHONPYCACHEPREFIX'])
+elif action == 'cache-fill':
+    Path(os.environ['PYTHONPYCACHEPREFIX'], 'large').write_bytes(b'x' * int(sys.argv[2]))
 elif action == 'child':
     subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(10)'])
     print('parent exit')
@@ -229,6 +234,62 @@ else: raise RuntimeError('unknown fixture action')
         r=self.run_tasks([self.task(action='env')])
         self.assertEqual((self.out / 'task.log').read_text(),'ABSENT\n')
         self.assertTrue(r['all_succeeded'])
+
+
+    def test_compileall_cache_is_external_bounded_and_checkout_stays_clean(self):
+        r = self.run_tasks([self.task(action='compile')])
+        cache = r['tasks'][0]['python_cache']
+        self.assertTrue(r['all_succeeded'])
+        self.assertTrue(cache['external_to_checkout'])
+        self.assertTrue(cache['cleaned'])
+        self.assertGreater(cache['entries'], 0)
+        self.assertEqual(
+            subprocess.check_output(['git', 'status', '--porcelain=v1', '-z'], cwd=self.root), b''
+        )
+
+    def test_caller_python_cache_prefix_aliases_are_ignored(self):
+        alias_target = self.base / 'attacker-cache'; alias_target.mkdir()
+        alias = self.base / 'cache-alias'; alias.symlink_to(alias_target, target_is_directory=True)
+        for index, supplied in enumerate((str(alias), '../traversal', 'relative/cache')):
+            with self.subTest(supplied=supplied):
+                os.environ['PYTHONPYCACHEPREFIX'] = supplied
+                self.addCleanup(os.environ.pop, 'PYTHONPYCACHEPREFIX', None)
+                self.out = self.base / f'evidence-{index}'
+                r = self.run_tasks([self.task(action='cache-prefix')])
+                actual = Path((self.out / 'task.log').read_text().strip())
+                self.assertNotEqual(str(actual), supplied)
+                self.assertEqual(actual.parent, Path('/tmp'))
+                self.assertFalse(actual.exists())
+                self.assertTrue(r['tasks'][0]['python_cache']['cleaned'])
+
+    def test_task_cache_is_fresh_for_stale_and_concurrent_tasks(self):
+        r = self.run_tasks([
+            self.task('a', 'cache-prefix'), self.task('b', 'cache-prefix')
+        ])
+        prefixes = [
+            Path((self.out / f'{task}.log').read_text().strip()) for task in ('a', 'b')
+        ]
+        self.assertEqual(len(set(prefixes)), 2)
+        self.assertTrue(all(not path.exists() for path in prefixes))
+        self.assertTrue(all(row['python_cache']['cleaned'] for row in r['tasks']))
+
+    def test_cache_cleanup_failure_fails_closed(self):
+        r = self.run_tasks([self.task(action='cache-delete')])
+        self.assertEqual(r['tasks'][0]['status'], 'cleanup_failed')
+        self.assertFalse(r['tasks'][0]['python_cache']['cleaned'])
+        self.assertFalse(r['all_succeeded'])
+
+    def test_cache_resource_limit_fails_closed_and_removes_cache(self):
+        r = self.run_tasks(
+            [self.task('task', 'cache-fill', (), '2048')],
+            limits=WorkLimits(
+                task_timeout_seconds=2, batch_timeout_seconds=5,
+                python_cache_max_bytes=1024,
+            ),
+        )
+        self.assertEqual(r['tasks'][0]['status'], 'cache_limit')
+        self.assertTrue(r['tasks'][0]['python_cache']['cleaned'])
+        self.assertFalse(r['all_succeeded'])
 
     def test_metadata_and_log_tampering_detected(self):
         r=self.run_tasks()
