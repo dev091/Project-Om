@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260915T010331Z-cycle114",
+  "task_id": "phase1-workbench-evidence-root-contract-v2-1",
+  "role": "ai_for_science::computational_scientist",
+  "runtime_id": "/root/cycle114_pr41_root_v2",
+  "started_at": "2026-09-15T01:03:31Z",
+  "completed_at": "2026-09-15T01:12:39Z",
+  "repository": "dev091/Project-Om",
+  "source_pr": 41,
+  "source_pr_head": "fa03b4d4492d91a3536e1efdfe7813b15781a8fb",
+  "source_pr_tree": "1208987a435763fbaea11ee53e79d410a1872f8f",
+  "rejection_evidence_head": "a974d88e79d3aea2825d193cdf7e188939cb1747",
+  "rejection_verdict": "REJECT_EXACT_ROOT_REPRODUCED_BUT_PARSER_AND_SELECTION_CONTRACT_UNBOUND",
+  "algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v2",
+  "legacy_algorithm_id": "project-om.payload-root.compact-json-array-lf.sha256.v1",
+  "legacy_root_preserved": {
+    "payload_count": 5,
+    "canonical_preimage_bytes": 1277,
+    "payload_root_sha256": "bf474cfb53d686fdd635291c92b22747dbb61c330ae89533e1ea0ae24a75b856",
+    "manifest_git_blob_sha": "76c54a7b844e1e1d6fe3f8b7527cd5bf8621e988",
+    "manifest_sha256": "2b3102ea6ff0e02ab09f0ae9881278c37bb042a774b33d7452d1befb16b3053b",
+    "manifest_size_bytes": 2106
+  },
+  "remediations": {
+    "C113-REP-001": "duplicate-key-rejecting strict parser at every JSON object depth",
+    "C113-REP-002": "exact manifest body identity, fixed root metadata and exact five-entry eligible set; no caller root override",
+    "C113-REP-003": "strict UTF-8 path validation translated to PayloadRootError"
+  },
+  "supplied_v1_tests": {
+    "run_1": "6/6 PASS",
+    "run_2_environment_variant": "6/6 PASS",
+    "total_executions": 12,
+    "drift": 0
+  },
+  "v2_tests": {
+    "run_1": "20/20 PASS",
+    "run_2_environment_variant": "20/20 PASS",
+    "total_executions": 40,
+    "published_cycle113_scenarios_per_run": 14,
+    "new_binding_and_downgrade_controls_per_run": 6,
+    "contract_contradicting_accepts": 0,
+    "untyped_exceptions": 0,
+    "drift": 0
+  },
+  "compile": "PASS",
+  "exact_cli_replay": "PASS",
+  "full_repository_gate": "147/147 PASS",
+  "warning": "StarletteDeprecationWarning retained; no test failure",
+  "workbench_scientific_semantics_changed": false,
+  "production_authority_consumed": false,
+  "promotion_performed": false,
+  "independent_review_required": true,
+  "verdict": "PASS_BOUNDED_CANDIDATE_REQUIRES_INDEPENDENT_REVIEW"
+}

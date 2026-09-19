@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.1",
+  "contract_version": "1.1.0",
+  "benchmark_id": "water-reference-1mol-v1",
+  "model": {
+    "id": "standard-state-water-analytical-ledger",
+    "version": "1.1.0",
+    "kind": "analytical_reference_ledger",
+    "decimal_precision": 50
+  },
+  "reference_state": {
+    "temperature_K": "298.15",
+    "pressure_bar": "1"
+  },
+  "composition": {
+    "isotope_status": "UNRESOLVED",
+    "mass_basis": "conventional_formula_molar_masses",
+    "charge_state": "neutral_species"
+  },
+  "reaction": {
+    "equation": "H2(g) + 0.5 O2(g) -> H2O(l)",
+    "extent_mol": "1",
+    "species": [
+      {
+        "species_id": "hydrogen",
+        "role": "reactant",
+        "formula": "H2",
+        "phase": "gas",
+        "coefficient": {
+          "numerator": "-1",
+          "denominator": "1"
+        }
+      },
+      {
+        "species_id": "oxygen",
+        "role": "reactant",
+        "formula": "O2",
+        "phase": "gas",
+        "coefficient": {
+          "numerator": "-1",
+          "denominator": "2"
+        }
+      },
+      {
+        "species_id": "water",
+        "role": "product",
+        "formula": "H2O",
+        "phase": "liquid",
+        "coefficient": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      }
+    ]
+  },
+  "inputs": {
+    "hydrogen_mol": "1",
+    "oxygen_mol": "0.5",
+    "target_water_mol": "1"
+  },
+  "boundary": {
+    "physical_device_present": false,
+    "minimum_electricity_kJ": null,
+    "upstream_energy_kJ": null
+  },
+  "sources": [
+    {
+      "source_id": "SRC-WAT-001",
+      "source_type": "evaluated_reference_data",
+      "title": "Water condensed-phase thermochemistry",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "accessed_date": "2026-09-10",
+      "formula": "H2O",
+      "molar_mass_g_per_mol": "18.0153",
+      "formation_enthalpy_kJ_per_mol": "-285.830",
+      "uncertainty": {
+        "reported_plus_minus_kJ_per_mol": "0.040",
+        "coverage": "not_established_from_inspected_record",
+        "reference": "Cox, Wagman, et al., 1984; CODATA Review"
+      }
+    },
+    {
+      "source_id": "SRC-WAT-002",
+      "source_type": "evaluated_reference_data",
+      "title": "Hydrogen formula and molecular weight",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "accessed_date": "2026-09-10",
+      "formula": "H2",
+      "molar_mass_g_per_mol": "2.01588"
+    },
+    {
+      "source_id": "SRC-WAT-003",
+      "source_type": "evaluated_reference_data",
+      "title": "Oxygen formula and molecular weight",
+      "publisher": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+      "accessed_date": "2026-09-10",
+      "formula": "O2",
+      "molar_mass_g_per_mol": "31.9988"
+    },
+    {
+      "source_id": "SRC-WAT-007",
+      "source_type": "primary_experimental_report",
+      "title": "The Heat of Formation of Water",
+      "publisher": "National Bureau of Standards Journal of Research",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+      "accessed_date": "2026-09-10",
+      "reported_heat_liberated_kJ_per_mol": "285.890",
+      "reported_temperature_C": "25",
+      "reported_pressure_atm": "1",
+      "experiment_count": 18,
+      "relationship_to_evaluated_value": "supports_reaction_sign_phase_and_scale_not_exact_modern_value"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-WAT-001",
+      "statement": "The evaluated standard formation enthalpy of H2O(l) is -285.830 kJ mol-1 at 298.15 K and 1 bar.",
+      "claim_type": "evaluated_reference_value",
+      "source_ids": ["SRC-WAT-001"]
+    },
+    {
+      "claim_id": "CLM-WAT-002",
+      "statement": "Primary constant-pressure calorimetry independently supports the reaction sign, liquid-water phase, and approximately 285.9 kJ mol-1 heat-liberation scale.",
+      "claim_type": "primary_experimental_support",
+      "source_ids": ["SRC-WAT-007"]
+    },
+    {
+      "claim_id": "CLM-WAT-003",
+      "statement": "The conventional formula molar masses used by the arithmetic are H2 2.01588, O2 31.9988, and H2O 18.0153 g mol-1.",
+      "claim_type": "evaluated_reference_values",
+      "source_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003"]
+    }
+  ],
+  "assumptions": {
+    "feedstock": "existing_H2_and_O2",
+    "gas_reference": "ideal_gas_standard_state",
+    "elemental_formation_enthalpy": "zero_by_reference_state_convention",
+    "boundary_work": "constant_pressure_only_pressure_volume_work",
+    "endpoint_temperature": "both_endpoints_at_reference_temperature",
+    "macroscopic_kinetic_potential_changes": "neglected",
+    "conversion": "stipulated_endpoint_not_predicted_yield_or_rate",
+    "mass_model": "chemical_precision_with_rounded_conventional_molar_masses",
+    "heat_sign": "positive_into_reacting_system",
+    "upstream_energy_and_equipment": "not_estimated",
+    "physical_experiment": "none",
+    "quantum_or_dynamic_solver": "none"
+  },
+  "tolerances": {
+    "mass_rounding_g_per_mol_water": "0.0001",
+    "enthalpy_arithmetic_kJ_per_mol_water": "0.000001"
+  },
+  "unknowns": [
+    "isotopic_composition_and_sample_provenance",
+    "uncertainty_coverage_and_covariance",
+    "immutable_retrieved_source_bytes",
+    "kinetics_conversion_yield_and_purity",
+    "device_efficiency_and_heat_recovery",
+    "minimum_electricity_and_upstream_energy"
+  ]
+}
