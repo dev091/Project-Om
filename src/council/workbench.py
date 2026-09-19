@@ -21,6 +21,7 @@ import re
 import selectors
 import signal
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -91,10 +92,14 @@ class WorkLimits:
     task_timeout_seconds: float = 30.0
     batch_timeout_seconds: float = 120.0
     output_limit_bytes: int = 262144
+    python_cache_max_entries: int = 4096
+    python_cache_max_bytes: int = 67108864
 
     def __post_init__(self) -> None:
         for key, low, high in (("parallel_commands", 1, 4), ("maximum_tasks", 1, 128),
-                               ("output_limit_bytes", 128, 4194304)):
+                               ("output_limit_bytes", 128, 4194304),
+                               ("python_cache_max_entries", 1, 65536),
+                               ("python_cache_max_bytes", 1024, 1073741824)):
             value = getattr(self, key)
             if type(value) is not int or not low <= value <= high:
                 raise ValueError(f"{key} must be an integer within [{low}, {high}]")
@@ -180,6 +185,60 @@ def _terminate(process: subprocess.Popen) -> None:
     process.wait(timeout=5)
 
 
+
+def _new_python_cache(root: Path, task_id: str) -> tuple[Path, tuple[int, int], tuple[int, int]]:
+    """Create one non-caller-controlled bytecode cache outside the trusted checkout."""
+    parent = Path("/tmp")
+    resolved_parent = parent.resolve(strict=True)
+    parent_stat = os.lstat(parent)
+    if (resolved_parent != parent or not stat.S_ISDIR(parent_stat.st_mode)
+            or stat.S_ISLNK(parent_stat.st_mode)):
+        raise RuntimeError("fixed Python cache root is not an identity-stable directory")
+    cache = Path(tempfile.mkdtemp(prefix=f".project-om-{task_id}-pycache-", dir=parent))
+    cache_stat = os.lstat(cache)
+    if (not stat.S_ISDIR(cache_stat.st_mode) or stat.S_ISLNK(cache_stat.st_mode)
+            or stat.S_IMODE(cache_stat.st_mode) != 0o700 or cache.is_relative_to(root)):
+        shutil.rmtree(cache, ignore_errors=True)
+        raise RuntimeError("task Python cache is unsafe or inside the trusted checkout")
+    return cache, (cache_stat.st_dev, cache_stat.st_ino), (parent_stat.st_dev, parent_stat.st_ino)
+
+
+def _close_python_cache(cache: Path, cache_identity: tuple[int, int],
+                        parent_identity: tuple[int, int], limits: WorkLimits) -> tuple[int, int]:
+    """Bound, identity-check and remove a task cache without following aliases."""
+    parent_stat = os.lstat(cache.parent)
+    cache_stat = os.lstat(cache)
+    if ((parent_stat.st_dev, parent_stat.st_ino) != parent_identity
+            or (cache_stat.st_dev, cache_stat.st_ino) != cache_identity
+            or not stat.S_ISDIR(cache_stat.st_mode) or stat.S_ISLNK(cache_stat.st_mode)):
+        raise RuntimeError("task Python cache identity changed")
+    entries = 0
+    total_bytes = 0
+    stack = [cache]
+    while stack:
+        directory = stack.pop()
+        with os.scandir(directory) as children:
+            for entry in children:
+                entries += 1
+                if entries > limits.python_cache_max_entries:
+                    raise OverflowError("task Python cache entry limit exceeded")
+                info = entry.stat(follow_symlinks=False)
+                if stat.S_ISLNK(info.st_mode):
+                    raise RuntimeError("task Python cache contains a symlink")
+                if stat.S_ISDIR(info.st_mode):
+                    stack.append(Path(entry.path))
+                elif stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
+                    total_bytes += info.st_size
+                    if total_bytes > limits.python_cache_max_bytes:
+                        raise OverflowError("task Python cache byte limit exceeded")
+                else:
+                    raise RuntimeError("task Python cache contains an unsafe entry")
+    shutil.rmtree(cache)
+    if cache.exists() or cache.is_symlink():
+        raise RuntimeError("task Python cache cleanup did not complete")
+    return entries, total_bytes
+
+
 def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
              batch_deadline: float) -> dict[str, Any]:
     record: dict[str, Any] = {
@@ -188,19 +247,32 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
         "error": None, "duration_seconds": None, "output_bytes": 0,
         "stdout_stderr_log": f"{task.task_id}.log", "output_sha256": None,
         "artifacts": {},
+        "python_cache": {
+            "scope": "task", "root": "/tmp", "external_to_checkout": True,
+            "maximum_entries": limits.python_cache_max_entries,
+            "maximum_bytes": limits.python_cache_max_bytes,
+            "entries": None, "bytes": None, "cleaned": False,
+        },
     }
     begin = time.monotonic()
     deadline = min(batch_deadline, begin + limits.task_timeout_seconds)
     buffer = bytearray()
     process = None
+    cache: Path | None = None
+    cache_identity: tuple[int, int] | None = None
+    cache_parent_identity: tuple[int, int] | None = None
     selector = selectors.DefaultSelector()
     try:
         if begin >= batch_deadline:
             record["status"] = "batch_timeout"
             return record
-        # Explicit minimal environment, no inherited API keys or arbitrary PYTHONPATH.
+        # Explicit minimal environment, no inherited API keys, arbitrary PYTHONPATH,
+        # or caller-selected bytecode location. compileall ignores DONTWRITEBYTECODE,
+        # so every command receives a fresh external cache with bounded cleanup.
+        cache, cache_identity, cache_parent_identity = _new_python_cache(root, task.task_id)
         env = {"PATH": os.defpath, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
-               "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+               "PYTHONHASHSEED": "0", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1",
+               "PYTHONPYCACHEPREFIX": str(cache)}
         argv = tuple(value.replace("{workbench_output}", str(out)) for value in task.argv)
         process = subprocess.Popen(argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -245,6 +317,24 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
             if process.stdout is not None:
                 process.stdout.close()
         selector.close()
+        if cache is not None:
+            try:
+                assert cache_identity is not None and cache_parent_identity is not None
+                entries, cache_bytes = _close_python_cache(
+                    cache, cache_identity, cache_parent_identity, limits
+                )
+                record["python_cache"].update(
+                    entries=entries, bytes=cache_bytes, cleaned=True
+                )
+            except OverflowError as exc:
+                record["status"] = "cache_limit"
+                record["error"] = type(exc).__name__
+                if cache.exists() and not cache.is_symlink():
+                    shutil.rmtree(cache, ignore_errors=True)
+                record["python_cache"]["cleaned"] = not cache.exists()
+            except Exception as exc:
+                record["status"] = "cleanup_failed"
+                record["error"] = type(exc).__name__
         data = bytes(buffer)
         (out / f"{task.task_id}.log").write_bytes(data)
         record.update(finished_at=_stamp(), duration_seconds=time.monotonic() - begin,
