@@ -51,9 +51,11 @@ The rejecting difference is `repository_directory_binding.checkout_path`: produc
 
 No candidate/diagnostic checksum index or external immutable evidence anchor was published. Authenticated candidate receipts remain `0`; Safety and Metrology were correctly deferred.
 
+A second acceptance discrepancy is retained: the focused target agreement is 28 targets across six modules because the new Cycle 264 regression was added as a separate explicit target; the requested preserved baseline was 27 targets across six modules. This is not a scientific acceptance pass and must be restored without deleting the regression (for example, by placing the new assertions inside an already selected focused class or otherwise preserving the exact repository-owned target contract).
+
 ## Next remediation
 
-Create a fresh PR2-based successor with a canonical repository identity commitment over source revision, source tree, canonical path inventory and directory inventory that excludes the ephemeral absolute `checkout_path`. Preserve the locator separately as non-authoritative diagnostic evidence and require it to be an absolute resolved checkout location at capture time. Add cross-worktree equivalence plus foreign-tree, path substitution and locator-relabel regressions. The Cycle 264 retry budget is exhausted; PR #226 will not be rerun unchanged.
+Create a fresh PR2-based successor with a canonical repository identity commitment over source revision, source tree, canonical path inventory and directory inventory that excludes the ephemeral absolute `checkout_path`. Preserve the locator separately as non-authoritative diagnostic evidence and require it to be an absolute resolved checkout location at capture time. Add cross-worktree equivalence plus foreign-tree, path substitution and locator-relabel regressions, and restore the exact 27-target/six-module focused contract while retaining Cycle 264 attack coverage. The Cycle 264 retry budget is exhausted; PR #226 will not be rerun unchanged.
 
 Lifecycle records:
 
