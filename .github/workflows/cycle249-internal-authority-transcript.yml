@@ -19,9 +19,9 @@ jobs:
     env:
       EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
       EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
-      WORKBENCH_BLOB: 521166259f2ba10851251b55b0a70d57f1d3494a
-      TEST_BLOB: ca2c58e3a8479220c94098042a5451e6839c4ce0
-      MANIFEST_BLOB: 9f20c99e0a70ba6d8bd6fe2d6d508569559169af
+      WORKBENCH_BLOB: 785884e04d6ff6efefe95c2b00ccba67c188f7f5
+      TEST_BLOB: 9a78c2120a509c3a49865c9292d430b19b9a34be
+      MANIFEST_BLOB: aec425369f3485c3afe42340d687e1cf3d7f1acd
       EVIDENCE: /tmp/cycle249-evidence
       PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle249-evidence/raw-task-cache
     steps:
@@ -225,7 +225,8 @@ jobs:
               assert row["status_before"]["size_bytes"]==row["status_after"]["size_bytes"]==0
           receipts=sorted((root/"raw-task-cache").glob("*.receipt.json"))
           events=sorted((root/"raw-task-cache").glob("*.events.json"))
-          assert receipts and len(receipts)==len(events)
+          transcripts=sorted((root/"raw-task-cache").glob("*.transcript.json"))
+          assert receipts and len(receipts)==len(events)==len(transcripts)
           authentic_pairs=0
           for path in receipts:
               row=json.loads(path.read_text())

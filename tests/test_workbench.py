@@ -839,10 +839,11 @@ else: raise RuntimeError('unknown fixture action')
                 self.task('one', 'ok'), self.task('two', 'fail')
             ], limits=WorkLimits(parallel_commands=2))
         files = sorted(evidence.iterdir())
-        self.assertEqual(len(files), 4)
+        self.assertEqual(len(files), 6)
         receipts = [p for p in files if p.name.endswith('.receipt.json')]
         events = [p for p in files if p.name.endswith('.events.json')]
-        self.assertEqual((len(receipts), len(events)), (2, 2))
+        transcripts = [p for p in files if p.name.endswith('.transcript.json')]
+        self.assertEqual((len(receipts), len(events), len(transcripts)), (2, 2, 2))
         for path in receipts:
             raw = json.loads(path.read_text())
             cache = raw['python_cache']

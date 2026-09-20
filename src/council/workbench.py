@@ -357,8 +357,9 @@ def _record_monitor_event(receipt: dict[str, Any], handle: "_PythonCacheHandle",
 
 def _persist_raw_cache_evidence(task_id: str, task_status: str,
                                 process_status: str,
-                                receipt: dict[str, Any]) -> None:
-    """Persist opt-in raw task receipt and event ledger outside the checkout."""
+                                receipt: dict[str, Any],
+                                authority: RepositoryAuthority) -> None:
+    """Persist raw receipt, event ledger and independent transcript commitment."""
     configured = os.environ.get("PROJECT_OM_RAW_TASK_CACHE_EVIDENCE")
     if not configured:
         return
@@ -384,6 +385,9 @@ def _persist_raw_cache_evidence(task_id: str, task_status: str,
             "instance_id": receipt["instance_id"],
             "descriptor_events": receipt["descriptor_events"],
         }) + b"\n",
+        prefix + ".transcript.json": _canonical(
+            _topology_transcript_anchor(receipt, task_id, authority)
+        ) + b"\n",
     }
     try:
         flags = (os.O_WRONLY | os.O_CREAT | os.O_EXCL
@@ -2802,7 +2806,8 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
             record["status"] = "cleanup_failed"
             record["error"] = "InvalidCacheReceipt"
         _persist_raw_cache_evidence(
-            task.task_id, record["status"], record["process_status"], cache_receipt
+            task.task_id, record["status"], record["process_status"], cache_receipt,
+            authority,
         )
         transcript = _topology_transcript_anchor(cache_receipt, task.task_id, authority)
         transcript_dir = out / "topology-transcripts"
