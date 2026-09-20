@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "cycle262",
+  "task_id": "P1-T01",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime": {
+    "runtime_id": "/root/cycle262_standalone_cache_recovery",
+    "started_at": "2026-09-20T19:04:20Z",
+    "ended_at": "2026-09-20T19:30:27Z",
+    "status": "failed_closed"
+  },
+  "provenance": {
+    "repository": "dev091/Project-Om",
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "prior_operations_checkpoint": "d6c9fb8890997f35cda9adb06de76e09c75a86b1",
+    "prior_checkpoint_path": "research/operations/cycles/20260920T180416Z-cycle261-pr220-standalone-cache-path-failed.md",
+    "preflight": {
+      "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+      "pr3": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "latest_cycle_before_start": "cycle261",
+      "exclusive_ownership": "clear"
+    }
+  },
+  "implementation": {
+    "change": "Create mode-0700 isolated standalone raw-task-cache directory before the standalone subprocess.",
+    "local_prepublication": {
+      "modified_test_syntax": "pass",
+      "canonical_manifest_equality": "pass",
+      "strict_cache_directory_resolve_smoke": "pass"
+    },
+    "preserved": {
+      "canonical_publisher": "recursive sorted compact JSON plus exactly one newline",
+      "repository_blob_readback_equality": true,
+      "dependency_order": "authority_then_registry_then_readiness_then_dispatch",
+      "explicit_targets": 27,
+      "modules": 6,
+      "generic_discovery_used": false,
+      "prior_attack_regressions": true,
+      "candidate_only_non_authenticating": true
+    }
+  },
+  "initial_attempt": {
+    "pr_number": 221,
+    "branch": "feat/p1-t01-cycle262-standalone-cache-recovery",
+    "frozen_head": "28eb5919892e10789a2ed0f0f33de51604123a0a",
+    "tree": "701936b067d034b8c5afb447932eed6c6ecd35fc",
+    "run_id": 35531576536,
+    "job_id": 106133003070,
+    "artifact": {
+      "id": 10610759936,
+      "size_bytes": 2486,
+      "sha256": "179fc2a1209c9fbdf2df62b76d107c046d4efeeff86b3c5f98056c772f763533"
+    },
+    "gates": {
+      "checkout": "pass",
+      "dependencies": "pass",
+      "target_agreement": "pass",
+      "authority": "fail_closed",
+      "focused_seeds": "skipped",
+      "full_repository": "skipped",
+      "production": "skipped",
+      "anchor": "skipped"
+    },
+    "failure": "PR dispatch captured operations head d6c9fb8890997f35cda9adb06de76e09c75a86b1 before the Cycle262 authority/index/readiness chain existed."
+  },
+  "recovery_attempt": {
+    "pr_number": 222,
+    "branch": "feat/p1-t01-cycle262-standalone-cache-recovery-r1",
+    "frozen_head": "af8010587c9a8e20a7062a6d09561a4d5fff5271",
+    "tree": "1a8bbfaa26444ca19b628d5c523464a8caff4791",
+    "manifest": {
+      "blob": "32785dfe250b1d154dc43485313c121f65096e9c",
+      "sha256": "afb61d020767849aa8c5af7cc72e76d8d92ffb973d9f41507aa63c8d555a65a2",
+      "size_bytes": 5538
+    },
+    "workflow": {
+      "path": ".github/workflows/cycle262-standalone-cache-recovery-r1.yml",
+      "blob": "88ab301e405d8391f564bdbd1aef327a6e4f9d73",
+      "sha256": "30feebd6bafcae9a5bc95de1d0614f8780c02355dabbab7a0cdda1e47c48aa6f",
+      "size_bytes": 14371
+    },
+    "implementation_blob": {
+      "path": "tests/test_workbench.py",
+      "blob": "dd1e8a968f289cde4d1cf3246804babe2ee675f6",
+      "sha256": "a3aee994103c175bb4ccc5fe64f489e5a61f566e5abebb8e3373b83d261ee975"
+    },
+    "operations_chain": {
+      "authority": {
+        "commit": "85c765584628b103c44ea9d53ed9db90f7e390f9",
+        "path": "research/operations/authorities/20260920T192000Z-cycle262-recovery-standalone-cache-source-authority.json",
+        "blob": "06cddac86ad9a1be2d90907b28b85d4f9ae4dc09",
+        "sha256": "006b3b1ec18e273b9f9802d1f419b815857bd019d0c0c7981352dd32dcb6c911",
+        "size_bytes": 4857
+      },
+      "registry": {
+        "commit": "9cc41ec4d458a0883c81ead49ad72c2f80ee1799",
+        "path": "research/operations/authority-index/af8010587c9a8e20a7062a6d09561a4d5fff5271.json",
+        "blob": "5a45a717da41a4a6978834581f056ce240b0b301",
+        "sha256": "5dd0140e243569e9c9b2934a1fec00f86c03f4fc4c83317d89b7cf262f286a5f",
+        "size_bytes": 437
+      },
+      "readiness": {
+        "commit": "c407698db79f441b3cffe55bbd9f61cb40acdee9",
+        "path": "research/operations/readiness/by-revision/af8010587c9a8e20a7062a6d09561a4d5fff5271.json",
+        "blob": "7f377a8c735ea8adb8e4614874690619ae6e688d",
+        "size_bytes": 519
+      },
+      "all_repository_bytes_canonical": true
+    },
+    "run_id": 35531811910,
+    "job_id": 106133632606,
+    "artifact": {
+      "id": 10611910629,
+      "size_bytes": 610333,
+      "entries": 410,
+      "sha256": "873915e5faef1d5b842f669b8d21bd26b9da43c233ba75bef3bb700555e49e2f",
+      "independently_rehashed": true
+    },
+    "tests": {
+      "focused_seed_23": "45/45 pass in 9.467s",
+      "focused_seed_424242": "45/45 pass in 10.081s",
+      "full_repository": "206/207 pass in 42.191s"
+    },
+    "clean_status_captures": {
+      "seed23_before": 0,
+      "seed23_after": 0,
+      "seed424242_before": 0,
+      "seed424242_after": 0,
+      "full_before": 0,
+      "full_after": 0
+    },
+    "failure": {
+      "stage": "full_repository",
+      "test": "test_standalone_verifier_rejects_cross_artifact_contradictions",
+      "public_status": "compile cleanup_failed; both dependent tasks blocked",
+      "isolated_cause": "At a monitor-sample boundary, exact_named compares the cache-root nlink to the previous baseline before descriptor traversal. Legitimate compileall top-level growth changes nlink 2 to 3, so the pre-walk gate raises identity_changed before any topology pair can be recorded.",
+      "evidence": "Exact workbench blob reproduction with a synthetic six-module repository produced intermittent cleanup_failed/identity_changed with monitor child_before nlink 2, child_after nlink 3, topology pair_count 0, observation_count 0; successful repetitions reached the same final entries and bytes.",
+      "checkout_clean": true
+    },
+    "gates": {
+      "bounded_production": "skipped",
+      "checksum_index": "skipped",
+      "external_evidence_anchor": "skipped",
+      "public_verifier": "skipped",
+      "safety_review": "deferred",
+      "metrology_review": "deferred"
+    },
+    "authenticated_receipts": 0,
+    "outcome": "failed_closed"
+  },
+  "retry_policy": {
+    "recovery_attempts_used": 1,
+    "further_retry_this_cycle": false
+  },
+  "next_remediation": "Fresh PR2-based successor must separate immutable root object identity (dev/ino/uid/gid/mode) from evolving nlink at the pre-walk exact_named gate, then admit nlink growth only after descriptor-walked repository-bound topology closure; add a deterministic regression that forces top-level compile cache creation between monitor samples and retains rejection of external insertion/substitution/removal. Do not rerun PR222 unchanged.",
+  "acceptance": {
+    "status": "not_accepted",
+    "source_authority": "NONE/NON_AUTHENTICATING",
+    "source_bodies_verified": "0/4",
+    "safety_review": "deferred",
+    "metrology_review": "deferred",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  },
+  "evidence_sources": [
+    {
+      "url": "https://github.com/dev091/Project-Om/actions/runs/35531811910",
+      "accessed_at": "2026-09-20T19:30:27Z",
+      "grade": "primary_execution_log"
+    },
+    {
+      "url": "https://github.com/dev091/Project-Om/pull/222",
+      "accessed_at": "2026-09-20T19:30:27Z",
+      "grade": "primary_source_candidate"
+    },
+    {
+      "url": "https://github.com/dev091/Project-Om/actions/runs/35531576536",
+      "accessed_at": "2026-09-20T19:30:27Z",
+      "grade": "primary_failed_attempt"
+    }
+  ]
+}
