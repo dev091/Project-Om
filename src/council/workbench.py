@@ -384,7 +384,7 @@ def _stable_directory_nlink_retry(
     if any(value[key] != first_before[key]
            for value in identities[1:] for key in stable):
         return False
-    basic = (
+    legacy_basic = (
         first_after["nlink"] != 2 + first_directories
         and second_after["nlink"] == 2 + second_directories
         and second_directories >= first_directories
@@ -395,8 +395,14 @@ def _stable_directory_nlink_retry(
         second_children_before, second_children_after,
     )
     if all(value is None for value in child_sets):
-        return basic
-    if (not basic or any(not _valid_cache_child_tuples(value)
+        return legacy_basic
+    topology_changed = first_children_before != first_children_after
+    tuple_basic = (
+        topology_changed
+        and second_after["nlink"] == 2 + second_directories
+        and second_directories >= first_directories
+    )
+    if (not tuple_basic or any(not _valid_cache_child_tuples(value)
                          for value in child_sets)
             or first_children_after != second_children_before
             or second_children_before != second_children_after):
@@ -590,6 +596,7 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
     monitor["last_sample_offset_seconds"] = max(0.0, time.monotonic() - started)
     observed = receipt["observed"]
     current_entries = current_bytes = current_depth = 0
+    current_topology: dict[str, dict[str, Any]] = {}
     retry_deadline = min(started + limits.task_timeout_seconds, time.monotonic() + 0.05)
 
     def commit_observed() -> None:
@@ -840,6 +847,12 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         exact_children = children_before == children_after
         exact_nlink = directory_after.st_nlink == 2 + directories
         if stable_parent and exact_children and exact_nlink:
+            current_topology[relative] = {
+                "identity": first_after,
+                "depth": depth,
+                "directories": directories,
+                "children": children_after,
+            }
             return current_entries, current_bytes
         if not stable_parent:
             raise RuntimeError("identity_changed")
@@ -934,7 +947,84 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         current_entries = entry_base + retry_entries
         current_bytes = byte_base + retry_bytes
         current_depth = max(depth_base, retry_depth)
+        current_topology[relative] = {
+            "identity": second_after,
+            "depth": depth,
+            "directories": second_directories,
+            "children": second_children_after,
+        }
         return current_entries, current_bytes
+
+    def close_cross_sample_topology() -> None:
+        previous = receipt.get("_topology_snapshot")
+        if previous is None:
+            receipt["_topology_snapshot"] = current_topology
+            return
+        if not isinstance(previous, dict):
+            raise RuntimeError("identity_changed")
+        for relative in sorted(set(previous) & set(current_topology)):
+            old = previous[relative]
+            new = current_topology[relative]
+            old_children = old.get("children")
+            new_children = new.get("children")
+            if old_children == new_children:
+                continue
+            provenance = growth_provenance(old_children, new_children)
+            before_id = old.get("identity")
+            after_id = new.get("identity")
+            if (not _valid_cache_child_tuples(old_children)
+                    or not _valid_cache_child_tuples(new_children)
+                    or not isinstance(before_id, dict)
+                    or not isinstance(after_id, dict)):
+                raise RuntimeError("identity_changed")
+            q = observed["queries"]
+            first = event_row(
+                attempt=1, relative=relative, before=before_id, after=after_id,
+                depth=new["depth"], directories=new["directories"],
+                consistent=False, outcome="unstable",
+                queries_before=q, queries_after=q,
+                children_before=old_children, children_after=new_children,
+                provenance=provenance,
+            )
+            accepted = _stable_directory_nlink_retry(
+                before_id, after_id, old["directories"],
+                after_id, after_id, new["directories"],
+                first_children_before=old_children,
+                first_children_after=new_children,
+                second_children_before=new_children,
+                second_children_after=new_children,
+                growth_provenance=provenance,
+            )
+            second = event_row(
+                attempt=2, relative=relative, before=after_id, after=after_id,
+                depth=new["depth"], directories=new["directories"],
+                consistent=accepted,
+                outcome="stable" if accepted else "persistent",
+                queries_before=q, queries_after=q,
+                children_before=new_children, children_after=new_children,
+                provenance=provenance,
+            )
+            append_pair(first, second)
+            if not accepted:
+                raise RuntimeError("identity_changed")
+        # Removing an observed directory or adding a new descendant without a
+        # parent tuple transition is a closed-world discontinuity.
+        missing = set(previous) - set(current_topology)
+        new_paths = set(current_topology) - set(previous)
+        allowed_new_paths: set[str] = set()
+        for relative in new_paths:
+            parent = relative.rsplit("/", 1)[0]
+            parent_old = previous.get(parent)
+            parent_new = current_topology.get(parent)
+            leaf = relative.rsplit("/", 1)[-1]
+            if parent_old and parent_new:
+                old_map = {row[0]: row for row in parent_old["children"]}
+                new_map = {row[0]: row for row in parent_new["children"]}
+                if leaf in new_map and leaf not in old_map:
+                    allowed_new_paths.add(relative)
+        if missing or new_paths - allowed_new_paths:
+            raise RuntimeError("identity_changed")
+        receipt["_topology_snapshot"] = current_topology
 
     try:
         parent = os.fstat(handle.parent_fd)
@@ -948,6 +1038,7 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                     or item.st_gid != os.getegid()):
                 raise PermissionError("private_root_metadata")
         walk(handle.cache_fd, 0, handle.cache_name)
+        close_cross_sample_topology()
         # A final descriptor-relative pass closes late substitution/addition.
         final_children = scan_children(handle.cache_fd)
         for row in final_children:
@@ -2022,7 +2113,10 @@ def _execute(task: WorkTask, root: Path, out: Path, limits: WorkLimits,
             elif result != "clean":
                 record["status"] = "cleanup_failed"
                 record["error"] = "CacheLifecycleError"
-        for private in ("_container_name", "_cache_name", "_path", "_allowed_growth_names"):
+        for private in (
+            "_container_name", "_cache_name", "_path",
+            "_allowed_growth_names", "_topology_snapshot",
+        ):
             cache_receipt.pop(private, None)
         unsigned_cache = dict(cache_receipt)
         unsigned_cache.pop("receipt_sha256", None)
