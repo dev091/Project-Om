@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "cycle263",
+  "task_id": "P1-T01",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime": {
+    "runtime_id": "/root/cycle263_root_nlink_recovery",
+    "started_at": "2026-09-20T19:37:01Z",
+    "ended_at": "2026-09-20T20:02:51Z",
+    "status": "failed_closed"
+  },
+  "provenance": {
+    "repository": "dev091/Project-Om",
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "prior_operations_checkpoint": "dc84223619c598b15cbd85255931ea55356f3bc0",
+    "prior_checkpoint_path": "research/operations/cycles/20260920T190420Z-cycle262-pr222-root-nlink-prewalk-failed.md",
+    "preflight": {
+      "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+      "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+      "pr3": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "exclusive_ownership": "clear"
+    }
+  },
+  "implementation": {
+    "change": "Separate immutable descriptor identity (dev/ino/uid/gid/mode) from evolving directory nlink at pre-walk exact_named, while allowing baseline advancement only after repository-bound descriptor topology closure.",
+    "local_prepublication": {
+      "py_compile": "pass",
+      "targeted_regressions": "5/5 pass"
+    },
+    "regressions": [
+      "legitimate top-level repository directory growth between samples",
+      "external child link-count mutation rejects",
+      "canonical-name inode substitution rejects",
+      "persistent nlink mutation rejects",
+      "repository/path binding attacks retained"
+    ]
+  },
+  "initial_attempt": {
+    "pr_number": 223,
+    "branch": "feat/p1-t01-cycle263-root-nlink-recovery",
+    "frozen_head": "410f12d4a1307cd68dc4085878d46e4b45489e30",
+    "tree": "d58a59c03f1bc8180c10b0c46329288ece945fca",
+    "run_id": 35533795733,
+    "job_id": 106139078781,
+    "artifact": {
+      "id": 10611908378,
+      "size_bytes": 2474,
+      "sha256": "4a6177f5a8bffbe8227a07e16329d59f63ff9c2b225b51e93fd52218127d519f"
+    },
+    "failure": "Readiness bytes used insertion-order nested keys; canonical repository read-back correctly rejected before focused execution.",
+    "gates": {
+      "checkout": "pass",
+      "dependencies": "pass",
+      "target_agreement": "pass",
+      "authority": "fail_closed",
+      "focused": "skipped",
+      "full": "skipped",
+      "production": "skipped",
+      "index": "skipped"
+    }
+  },
+  "recovery_attempt": {
+    "pr_number": 224,
+    "branch": "feat/p1-t01-cycle263-root-nlink-recovery-r1",
+    "frozen_head": "f6709d0b8a0ca9e13b3dd946d5c1d33b75be4909",
+    "tree": "c03abceb331dcdb2a35528eb8c4f5a68d9f4a3cb",
+    "manifest": {
+      "blob": "9cd23f4ed0ea7d1bfcb8f57ee05421073c6b7e86",
+      "sha256": "bdec9c7230b0084b74f955a17bfaf02f9810feadb5d155102543de4c90207d1e",
+      "size_bytes": 5520
+    },
+    "workflow": {
+      "path": ".github/workflows/cycle263-root-nlink-recovery-r1.yml",
+      "blob": "e0490796a8fe0e33912ffa5afb76bd8c9e9dd6d0",
+      "sha256": "417fdfa74ff75daaa4cc7d39403045e3a6875ccee8baeb345adbf15719443552",
+      "size_bytes": 14355
+    },
+    "operations_chain": {
+      "authority": {
+        "commit": "754d0b2c41e6a02594e2578fb5a52cec67a8ef5c",
+        "path": "research/operations/authorities/20260920T195600Z-cycle263-root-nlink-recovery-r1-source-authority.json",
+        "blob": "d9b44924fa3e2808b7e2450a027d059aa7955b83",
+        "sha256": "ad74c07eb3835351e42734b610065238dd5a2067d7ad1f8697bb2e6d0c3aa7d2",
+        "size_bytes": 4845
+      },
+      "registry": {
+        "commit": "1acbdf65e93a7c2b6b0eafc26c554bedfbf81515",
+        "path": "research/operations/authority-index/f6709d0b8a0ca9e13b3dd946d5c1d33b75be4909.json",
+        "blob": "c8c1b8fe666b0d24a3e519b6830e97ef5672d2d6",
+        "sha256": "b5b37ad76cb743a646b223b27e213771260ee797a55eea55d992a71203cb36d1",
+        "size_bytes": 434
+      },
+      "readiness": {
+        "commit": "f5b18652202791ab636722c262752ba944cbcaa3",
+        "path": "research/operations/readiness/by-revision/f6709d0b8a0ca9e13b3dd946d5c1d33b75be4909.json",
+        "blob": "c765ed843d9219e6d9313ef687ef78081a72ea35",
+        "sha256": "843e2899cdab452fe19e118ec4cf2b05437adc152ee3ec0ce01b2927c36e43e2",
+        "size_bytes": 519
+      },
+      "all_repository_bytes_canonical": true
+    },
+    "run_id": 35533997415,
+    "job_id": 106139630032,
+    "artifact": {
+      "id": 10612472201,
+      "size_bytes": 669901,
+      "entries": 426,
+      "uncompressed_bytes": 2256495,
+      "sha256": "938e8302d4d36e237c7d3ea674a3e92465367fa51cbf51b1478ed5a1717814e5",
+      "independently_rehashed": true
+    },
+    "tests": {
+      "focused_seed_23": "45/45 pass in 10.017s",
+      "focused_seed_424242": "45/45 pass in 10.160s",
+      "full_repository": "208/208 pass in 51.050s",
+      "production": "3/3 tasks succeeded"
+    },
+    "raw_evidence": {
+      "receipts": 130,
+      "event_ledgers": 130,
+      "transcripts": 130,
+      "candidate_receipts": 3,
+      "candidate_pair_counts": {
+        "compile": 5,
+        "improvement_tests": 0,
+        "numerical_example": 0
+      },
+      "all_ten_status_captures_clean": true
+    },
+    "failure": {
+      "stage": "candidate_authentication_index",
+      "message": "candidate authentication evidence is foreign or empty",
+      "isolated_cause": "The production candidate directory contains three exact-head transcripts. Compile has five stable repository-bound topology pairs, but improvement-tests and numerical-example legitimately have zero topology pairs. The closed candidate index rejects the entire evidence class because exact_only currently requires a non-empty pair schedule for every transcript.",
+      "checkout_clean": true
+    },
+    "gates": {
+      "authority": "pass",
+      "focused_seeds": "pass",
+      "full_repository": "pass",
+      "bounded_production": "pass",
+      "candidate_index": "fail_closed",
+      "checksum_index": "not_completed",
+      "external_evidence_anchor": "not_published",
+      "safety_review": "deferred",
+      "metrology_review": "deferred"
+    },
+    "authenticated_receipts": 0,
+    "outcome": "failed_closed"
+  },
+  "retry_policy": {
+    "recovery_attempts_used": 1,
+    "further_retry_this_cycle": false
+  },
+  "next_remediation": "Fresh PR2-based successor must define an explicit repository-backed candidate authentication eligibility rule: preserve all production receipts/transcripts, but bind the candidate-authentication class to tasks with non-empty verified topology schedules and separately retain zero-pair exact-head task evidence as non-authenticating execution evidence. Add omission/relabel/rebinding attacks so callers cannot self-select eligibility; do not rerun PR #224 unchanged.",
+  "acceptance": {
+    "status": "not_accepted",
+    "source_authority": "NONE/NON_AUTHENTICATING",
+    "source_bodies_verified": "0/4",
+    "safety_review": "deferred",
+    "metrology_review": "deferred",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  },
+  "evidence_sources": [
+    {
+      "url": "https://github.com/dev091/Project-Om/actions/runs/35533795733",
+      "accessed_at": "2026-09-20T20:02:51Z",
+      "grade": "primary_failed_attempt"
+    },
+    {
+      "url": "https://github.com/dev091/Project-Om/actions/runs/35533997415",
+      "accessed_at": "2026-09-20T20:02:51Z",
+      "grade": "primary_execution_log"
+    },
+    {
+      "url": "https://github.com/dev091/Project-Om/pull/224",
+      "accessed_at": "2026-09-20T20:02:51Z",
+      "grade": "primary_source_candidate"
+    }
+  ]
+}
