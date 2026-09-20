@@ -1,0 +1,39 @@
+{
+  "artifact": {
+    "digest_sha256": "4ec2e9c73712a33183daf0fe47b4407f2dd848448f6e9cc6d518a6f6afbf6471",
+    "id": 10605907571,
+    "size_bytes": 3671
+  },
+  "authenticated_receipts": 0,
+  "candidate": {
+    "head": "7f7cbebfcfff62ee5a290b606f8688fb340bd757",
+    "tree": "4a384a434b5ac5de12d380384ce006f5d60f4c71"
+  },
+  "cycle_id": "20260920T131900Z-cycle254",
+  "diagnosis": {
+    "controller_cache_fixture": "tests/test_cycle254_controller_cache.py retained the obsolete cycle254-controller-cache-isolation.yml path instead of the authenticated recovery workflow path.",
+    "exact_result": "Focused seed 23 ran 23 tests: 7 passed and 16 errored; seed 424242, full gate, transcript index and external evidence anchor were skipped.",
+    "fixture_schema": "tests/test_workbench.py creates authority.json fixtures without the newly mandatory execution_workflow identity, so 15 retained workbench regressions fail during setUp with unsupported or incomplete authority manifest."
+  },
+  "evidence_anchor_published": false,
+  "github": {
+    "job_id": 106084268701,
+    "pr": 206,
+    "run_id": 35513062188
+  },
+  "kind": "cycle_failure",
+  "next_remediation": "Fresh later cycle must migrate every authority fixture through one exact execution_workflow helper and bind the controller-cache test to the manifest-declared workflow rather than another hardcoded filename.",
+  "recovery_used": true,
+  "reviews": {
+    "metrology": "DEFERRED",
+    "safety": "DEFERRED"
+  },
+  "schema_version": "1.0",
+  "specialist": {
+    "role": "computational_scientist",
+    "runtime_id": "/root/cycle254_workflow_identity",
+    "team": "scientific_computing"
+  },
+  "status": "FAILED_CLOSED",
+  "task_id": "phase1-workbench-execution-workflow-identity-recovery"
+}
