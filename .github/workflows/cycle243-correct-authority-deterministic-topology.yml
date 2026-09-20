@@ -1,0 +1,264 @@
+name: Cycle 243 Correct Authority Deterministic Topology
+
+on:
+  pull_request:
+    branches: [feat/measured-self-improvement-20260911]
+    paths:
+      - 'src/council/workbench.py'
+      - 'tests/test_workbench.py'
+      - 'research/operations/evaluation-authority.json'
+      - '.github/workflows/cycle243-correct-authority-deterministic-topology.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-head-runtime-cache-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
+      WORKBENCH_BLOB: ff21ae1b178d2314a0549d3092bf3f86a40d0a40
+      TEST_BLOB: 72d73c1ed09f540af770b73b170bd2ee9f0e9c0e
+      MANIFEST_BLOB: 720011ae357d120eb09af6f8ec4cad5c449e95c1
+      EVIDENCE: /tmp/cycle243-evidence
+      PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle243-evidence/raw-task-cache
+    steps:
+      - name: Direct checkout and exact identity
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify frozen source and clean controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE"
+          chmod 700 "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE"
+          test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
+          test "$(git rev-parse HEAD:src/council/workbench.py)" = "$WORKBENCH_BLOB"
+          test "$(git rev-parse HEAD:tests/test_workbench.py)" = "$TEST_BLOB"
+          test "$(git rev-parse HEAD:research/operations/evaluation-authority.json)" = "$MANIFEST_BLOB"
+          git merge-base --is-ancestor "$EXACT_BASE" "$EXACT_HEAD"
+          git rev-parse HEAD > "$EVIDENCE/head.txt"
+          git rev-parse 'HEAD^{tree}' > "$EVIDENCE/tree.txt"
+          git status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/controller-before.nul"
+          test ! -s "$EVIDENCE/controller-before.nul"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Focused isolated replay seed 23
+        id: seed23
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cycle243-seed23"
+          cache="$(mktemp -d "$RUNNER_TEMP/cycle243-cache-seed23-XXXXXX")"
+          git worktree add --detach "$work" "$EXACT_HEAD"
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/seed23-status-before.nul"
+          set +e
+          (cd "$work" && PYTHONHASHSEED=23 PYTHONPYCACHEPREFIX="$cache" python -m unittest             tests.test_workbench.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean             tests.test_workbench.WorkbenchTests.test_permission_mutation_fails_closed_with_bounded_receipt             tests.test_workbench.WorkbenchTests.test_inode_replacement_does_not_leak_original             tests.test_workbench.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts             tests.test_workbench.WorkbenchTests.test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims             tests.test_workbench.WorkbenchTests.test_runtime_monitor_detects_transient_mutate_restore_and_peaks             tests.test_workbench.WorkbenchTests.test_unsafe_residual_types_fail_closed_with_bounded_cleanup             tests.test_workbench.WorkbenchTests.test_semantic_receipt_rejects_cycle233_cross_field_tamper             tests.test_workbench.WorkbenchTests.test_partial_cache_creation_rolls_back_owned_container             tests.test_workbench.WorkbenchTests.test_legitimate_owned_cache_removal_advances_container_nlink_once             tests.test_workbench.WorkbenchTests.test_unexpected_container_nlink_change_fails_closed             tests.test_workbench.WorkbenchTests.test_failed_task_cache_receipt_truth_table_and_rehashed_attacks             tests.test_workbench.WorkbenchTests.test_descriptor_cleanup_causes_bind_result_status_and_rehashed_mutations             tests.test_workbench.WorkbenchTests.test_closed_cleanup_causality_rejects_rehashed_cross_field_attacks             tests.test_workbench.WorkbenchTests.test_three_task_cache_lifecycles_overlap_without_shared_parent_nlink_failure             tests.test_workbench.WorkbenchTests.test_cycle238_generated_receipt_false_accepts_are_closed             tests.test_workbench.WorkbenchTests.test_descriptor_event_chain_and_raw_task_evidence_are_bound             tests.test_workbench.WorkbenchTests.test_legitimate_concurrent_topology_growth_has_one_stable_retry             tests.test_workbench.WorkbenchTests.test_unstable_then_stable_retry_requires_all_descriptor_relations             tests.test_workbench.WorkbenchTests.test_persistent_nlink_mutation_fails_stable_retry             tests.test_workbench.WorkbenchTests.test_inode_substitution_between_topology_passes_fails             tests.test_workbench.WorkbenchTests.test_topology_retry_budget_exhaustion_fails_closed             tests.test_workbench.WorkbenchTests.test_cycle241_external_growth_and_child_substitution_reject             tests.test_workbench.WorkbenchTests.test_authentic_topology_pair_is_raw_and_semantically_bound             tests.test_workbench.WorkbenchTests.test_cycle241_rehashed_impossible_topology_ledgers_reject             tests.test_workbench.WorkbenchTests.test_topology_event_budget_reserves_even_semantic_cleanup_closure             -v) > "$EVIDENCE/focused-seed-23.log" 2>&1
+          rc=$?
+          set -e
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/seed23-status-after.nul"
+          python - "$cache" "$rc" 23 "$EVIDENCE/focused-seed-23.log" "$EVIDENCE/seed23-receipt.json" <<'PY'
+          import hashlib,json,os,pathlib,shutil,stat,sys,time
+          cache=pathlib.Path(sys.argv[1]); rc=int(sys.argv[2]); seed=int(sys.argv[3])
+          log=pathlib.Path(sys.argv[4]); out=pathlib.Path(sys.argv[5]); start=time.monotonic()
+          entries=total=0
+          for root,dirs,files in os.walk(cache,topdown=True,followlinks=False):
+              for name in dirs+files:
+                  entries+=1
+                  if entries>30000: raise SystemExit("harness entry limit")
+                  p=pathlib.Path(root,name); s=p.lstat()
+                  if stat.S_ISLNK(s.st_mode): raise SystemExit("harness symlink")
+                  if stat.S_ISREG(s.st_mode): total+=s.st_size
+                  if total>268435456: raise SystemExit("harness byte limit")
+          shutil.rmtree(cache)
+          data=log.read_bytes(); evidence=pathlib.Path("/tmp/cycle243-evidence")
+          def ident(name):
+              raw=(evidence/name).read_bytes()
+              return {"size_bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+          row={"schema_version":"1.0","kind":"isolated_exact_head_test","seed":seed,
+               "returncode":rc,"head":(evidence/"head.txt").read_text().strip(),
+               "tree":(evidence/"tree.txt").read_text().strip(),"log":ident(log.name),
+               "status_before":ident("seed23-status-before.nul"),
+               "status_after":ident("seed23-status-after.nul"),
+               "harness_cache":{"entries":entries,"bytes":total,"cleaned":not cache.exists(),
+                                "cleanup_seconds":time.monotonic()-start}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          if test "$rc" -ne 0; then tail -n 240 "$EVIDENCE/focused-seed-23.log"; fi
+          test "$rc" -eq 0
+          test ! -s "$EVIDENCE/seed23-status-before.nul"
+          test ! -s "$EVIDENCE/seed23-status-after.nul"
+          git worktree remove "$work"
+
+      - name: Focused isolated replay seed 424242
+        id: seed424242
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cycle243-seed424242"
+          cache="$(mktemp -d "$RUNNER_TEMP/cycle243-cache-seed424242-XXXXXX")"
+          git worktree add --detach "$work" "$EXACT_HEAD"
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/seed424242-status-before.nul"
+          set +e
+          (cd "$work" && PYTHONHASHSEED=424242 PYTHONPYCACHEPREFIX="$cache" python -m unittest             tests.test_workbench.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean             tests.test_workbench.WorkbenchTests.test_permission_mutation_fails_closed_with_bounded_receipt             tests.test_workbench.WorkbenchTests.test_inode_replacement_does_not_leak_original             tests.test_workbench.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts             tests.test_workbench.WorkbenchTests.test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims             tests.test_workbench.WorkbenchTests.test_runtime_monitor_detects_transient_mutate_restore_and_peaks             tests.test_workbench.WorkbenchTests.test_unsafe_residual_types_fail_closed_with_bounded_cleanup             tests.test_workbench.WorkbenchTests.test_semantic_receipt_rejects_cycle233_cross_field_tamper             tests.test_workbench.WorkbenchTests.test_partial_cache_creation_rolls_back_owned_container             tests.test_workbench.WorkbenchTests.test_legitimate_owned_cache_removal_advances_container_nlink_once             tests.test_workbench.WorkbenchTests.test_unexpected_container_nlink_change_fails_closed             tests.test_workbench.WorkbenchTests.test_failed_task_cache_receipt_truth_table_and_rehashed_attacks             tests.test_workbench.WorkbenchTests.test_descriptor_cleanup_causes_bind_result_status_and_rehashed_mutations             tests.test_workbench.WorkbenchTests.test_closed_cleanup_causality_rejects_rehashed_cross_field_attacks             tests.test_workbench.WorkbenchTests.test_three_task_cache_lifecycles_overlap_without_shared_parent_nlink_failure             tests.test_workbench.WorkbenchTests.test_cycle238_generated_receipt_false_accepts_are_closed             tests.test_workbench.WorkbenchTests.test_descriptor_event_chain_and_raw_task_evidence_are_bound             tests.test_workbench.WorkbenchTests.test_legitimate_concurrent_topology_growth_has_one_stable_retry             tests.test_workbench.WorkbenchTests.test_unstable_then_stable_retry_requires_all_descriptor_relations             tests.test_workbench.WorkbenchTests.test_persistent_nlink_mutation_fails_stable_retry             tests.test_workbench.WorkbenchTests.test_inode_substitution_between_topology_passes_fails             tests.test_workbench.WorkbenchTests.test_topology_retry_budget_exhaustion_fails_closed             tests.test_workbench.WorkbenchTests.test_cycle241_external_growth_and_child_substitution_reject             tests.test_workbench.WorkbenchTests.test_authentic_topology_pair_is_raw_and_semantically_bound             tests.test_workbench.WorkbenchTests.test_cycle241_rehashed_impossible_topology_ledgers_reject             tests.test_workbench.WorkbenchTests.test_topology_event_budget_reserves_even_semantic_cleanup_closure             -v) > "$EVIDENCE/focused-seed-424242.log" 2>&1
+          rc=$?
+          set -e
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/seed424242-status-after.nul"
+          python - "$cache" "$rc" 424242 "$EVIDENCE/focused-seed-424242.log" "$EVIDENCE/seed424242-receipt.json" <<'PY'
+          import hashlib,json,os,pathlib,shutil,stat,sys,time
+          cache=pathlib.Path(sys.argv[1]); rc=int(sys.argv[2]); seed=int(sys.argv[3])
+          log=pathlib.Path(sys.argv[4]); out=pathlib.Path(sys.argv[5]); start=time.monotonic()
+          entries=total=0
+          for root,dirs,files in os.walk(cache,topdown=True,followlinks=False):
+              for name in dirs+files:
+                  entries+=1
+                  if entries>30000: raise SystemExit("harness entry limit")
+                  p=pathlib.Path(root,name); s=p.lstat()
+                  if stat.S_ISLNK(s.st_mode): raise SystemExit("harness symlink")
+                  if stat.S_ISREG(s.st_mode): total+=s.st_size
+                  if total>268435456: raise SystemExit("harness byte limit")
+          shutil.rmtree(cache)
+          data=log.read_bytes(); evidence=pathlib.Path("/tmp/cycle243-evidence")
+          def ident(name):
+              raw=(evidence/name).read_bytes()
+              return {"size_bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+          row={"schema_version":"1.0","kind":"isolated_exact_head_test","seed":seed,
+               "returncode":rc,"head":(evidence/"head.txt").read_text().strip(),
+               "tree":(evidence/"tree.txt").read_text().strip(),"log":ident(log.name),
+               "status_before":ident("seed424242-status-before.nul"),
+               "status_after":ident("seed424242-status-after.nul"),
+               "harness_cache":{"entries":entries,"bytes":total,"cleaned":not cache.exists(),
+                                "cleanup_seconds":time.monotonic()-start}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          if test "$rc" -ne 0; then tail -n 240 "$EVIDENCE/focused-seed-424242.log"; fi
+          test "$rc" -eq 0
+          test ! -s "$EVIDENCE/seed424242-status-before.nul"
+          test ! -s "$EVIDENCE/seed424242-status-after.nul"
+          git worktree remove "$work"
+
+      - name: Complete isolated repository gate
+        id: full
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cycle243-full"
+          cache="$(mktemp -d "$RUNNER_TEMP/cycle243-cache-full-XXXXXX")"
+          git worktree add --detach "$work" "$EXACT_HEAD"
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/full-status-before.nul"
+          set +e
+          (cd "$work" && PYTHONHASHSEED=17 PYTHONPYCACHEPREFIX="$cache" python -m compileall -q src tests &&             PYTHONHASHSEED=17 PYTHONPYCACHEPREFIX="$cache" python -m unittest discover -s tests -p 'test_*.py' -v)             > "$EVIDENCE/full-suite-seed-17.log" 2>&1
+          rc=$?
+          set -e
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/full-status-after.nul"
+          python - "$cache" "$rc" "$EVIDENCE/full-suite-seed-17.log" "$EVIDENCE/full-receipt.json" <<'PY'
+          import hashlib,json,os,pathlib,shutil,stat,sys,time
+          cache=pathlib.Path(sys.argv[1]); rc=int(sys.argv[2]); log=pathlib.Path(sys.argv[3])
+          out=pathlib.Path(sys.argv[4]); start=time.monotonic(); entries=total=0
+          for root,dirs,files in os.walk(cache,topdown=True,followlinks=False):
+              for name in dirs+files:
+                  entries+=1
+                  if entries>30000: raise SystemExit("harness entry limit")
+                  p=pathlib.Path(root,name); s=p.lstat()
+                  if stat.S_ISLNK(s.st_mode): raise SystemExit("harness symlink")
+                  if stat.S_ISREG(s.st_mode): total+=s.st_size
+                  if total>268435456: raise SystemExit("harness byte limit")
+          shutil.rmtree(cache); evidence=pathlib.Path("/tmp/cycle243-evidence")
+          def ident(name):
+              raw=(evidence/name).read_bytes()
+              return {"size_bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+          row={"schema_version":"1.0","kind":"isolated_exact_head_full_gate","seed":17,
+               "returncode":rc,"head":(evidence/"head.txt").read_text().strip(),
+               "tree":(evidence/"tree.txt").read_text().strip(),"log":ident(log.name),
+               "status_before":ident("full-status-before.nul"),
+               "status_after":ident("full-status-after.nul"),
+               "harness_cache":{"entries":entries,"bytes":total,"cleaned":not cache.exists(),
+                                "cleanup_seconds":time.monotonic()-start}}
+          raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+          row["receipt_sha256"]=hashlib.sha256(raw).hexdigest()
+          out.write_text(json.dumps(row,sort_keys=True,separators=(",",":"))+"\n")
+          PY
+          if test "$rc" -ne 0; then tail -n 240 "$EVIDENCE/full-suite-seed-17.log"; fi
+          test "$rc" -eq 0
+          test ! -s "$EVIDENCE/full-status-before.nul"
+          test ! -s "$EVIDENCE/full-status-after.nul"
+          git worktree remove "$work"
+
+      - name: Verify evidence and clean final controller
+        id: verify
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/controller-after.nul"
+          test ! -s "$EVIDENCE/controller-after.nul"
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path("/tmp/cycle243-evidence")
+          for name in ("seed23-receipt.json","seed424242-receipt.json","full-receipt.json"):
+              row=json.loads((root/name).read_text()); supplied=row.pop("receipt_sha256")
+              raw=json.dumps(row,sort_keys=True,separators=(",",":")).encode()
+              assert supplied==hashlib.sha256(raw).hexdigest()
+              assert row["returncode"]==0 and row["harness_cache"]["cleaned"]
+              assert row["status_before"]["size_bytes"]==row["status_after"]["size_bytes"]==0
+          receipts=sorted((root/"raw-task-cache").glob("*.receipt.json"))
+          events=sorted((root/"raw-task-cache").glob("*.events.json"))
+          assert receipts and len(receipts)==len(events)
+          authentic_pairs=0
+          for path in receipts:
+              row=json.loads(path.read_text())
+              cache=row["python_cache"]
+              assert cache["schema_version"]=="1.3" and cache["descriptor_events"]
+              assert cache["cleanup"]["attempted"] is True
+              topology=[e for e in cache["descriptor_events"]
+                        if e["action"]=="topology_observation"]
+              assert len(topology)%2==0
+              for offset in range(0,len(topology),2):
+                  one,two=topology[offset:offset+2]
+                  if (one["detail"]["attempt"]==1 and two["detail"]["attempt"]==2
+                          and two["detail"]["outcome"]=="stable"):
+                      authentic_pairs+=1
+          assert authentic_pairs>=1
+          files=sorted(p for p in root.rglob("*") if p.is_file() and p.name!="artifact-sha256.txt")
+          (root/"artifact-sha256.txt").write_text("".join(
+              f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n" for p in files))
+          PY
+
+      - name: Upload immutable per-gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle243-exact-head-runtime-cache-evidence
+          path: /tmp/cycle243-evidence
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Enforce all gates
+        if: always()
+        run: |
+          test "${{ steps.seed23.outcome }}" = success
+          test "${{ steps.seed424242.outcome }}" = success
+          test "${{ steps.full.outcome }}" = success
+          test "${{ steps.verify.outcome }}" = success
