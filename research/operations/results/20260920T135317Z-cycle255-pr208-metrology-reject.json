@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "kind": "project_om_independent_metrology_review",
+  "cycle_id": "cycle255",
+  "task_id": "P1-M01",
+  "specialist": {
+    "team": "metrology_verification",
+    "role": "reproducibility_reviewer",
+    "runtime_id": "/root/cycle255_metrology_review",
+    "started_at": "2026-09-20T13:47:41Z",
+    "finished_at": "2026-09-20T13:54:59.884Z",
+    "independence": "reviewed exact frozen target; no conclusions shared with Safety"
+  },
+  "target": {
+    "pull_request": 208,
+    "candidate_revision": "fb97eacb81f479f31c448a318a3f423b5244d8b0",
+    "candidate_tree_sha": "0e34698d48dd6229cd277e4353287cfe42f9f289",
+    "workflow_run_id": 35514276396,
+    "workflow_job_id": 106087455038,
+    "artifact": {
+      "id": 10606670961,
+      "size_bytes": 666655,
+      "sha256": "227ba04490a51985c5ec1a0a22ebcddd09af06a0ee05dc9898bbe96c2ed266d0"
+    },
+    "external_anchor": {
+      "commit": "69a18723391a97a2a17b5edc9c66c47c673d1912",
+      "path": "research/operations/evidence-anchors/by-revision/fb97eacb81f479f31c448a318a3f423b5244d8b0.json",
+      "git_blob_sha": "53d76940788b1fb3f177ce11d0c83673ee3679f1",
+      "sha256": "15bead33e63b6eff9b8c776a67848e9c6ca56e43250b73dbafa6a263d41f36c0"
+    }
+  },
+  "authority_chain": {
+    "source_authority_commit": "692661763d8636e7a856f2fc3afbcf2478277829",
+    "source_authority_path": "research/operations/authorities/20260920T134200Z-cycle255-recovery-workbench-source-authority.json",
+    "source_authority_blob": "5a30a97afef46ed38b4b3645ab2e929f2c68a5ca",
+    "source_authority_sha256": "9c54fd2595f3dbf1a91aef81eec07610cabd6613bf629f1c5dd085871fd8b90f",
+    "registry_commit": "218eda0dd7f469909c46387563c6651111a27750",
+    "registry_blob": "07fc9ecd4f5bfadb206a9710a72b3fa660d494e6",
+    "readiness_commit": "b9dc3c957229bfa231ff8a8516764795ae2d5595",
+    "readiness_blob": "de7e9391b075dea4d80f3536e39d8d674d190061",
+    "execution_workflow": {
+      "path": ".github/workflows/cycle255-execution-workflow-fixture-migration-recovery.yml",
+      "git_blob_sha": "9fc7deabfcec8a42319c8b53371d0d31937c67af",
+      "sha256": "87aa64dbb828f33f54bb3b67ace864290d69c5ef0766185bcddd6fa624fdf397",
+      "size_bytes": 11404
+    }
+  },
+  "replay": {
+    "workflow_steps": "13/13 success",
+    "focused_seed_23": "30/30 PASS",
+    "focused_seed_424242": "30/30 PASS",
+    "full_gate": "192/192 PASS",
+    "clean_status_proofs": "8/8 empty",
+    "artifact_checksum_entries": "420/420 verified",
+    "raw_triplets": {
+      "receipts": 134,
+      "event_ledgers": 134,
+      "transcripts": 134,
+      "linkage_errors": 0,
+      "observations": 120,
+      "pairs": 60
+    },
+    "candidate_rebuild_exact": true,
+    "time_output_bounds": "covered by full-suite timeout/output-limit regressions",
+    "evaluator_integrity": "full suite passed actual-callback, fresh-validation, ID/input leakage, per-case regression, sign-test and no-forced-gain regressions",
+    "learning_ledger_integrity": "full suite passed concurrency, expected-head, duplicate, reuse, negative-result, tamper and truncation regressions"
+  },
+  "adversarial_replay": {
+    "total_variants": 36,
+    "false_accepts": 0,
+    "breakdown": {
+      "topology_relabel": 1,
+      "topology_pair_deletion_and_forged_binding": 3,
+      "repository_ancestor_relabels": 3,
+      "package_pair_deletion": 2,
+      "caller_minted_or_alternate_commit_authority": 2,
+      "workflow_absence_or_omission": 2,
+      "workflow_identity_substitution": 4,
+      "generic_noncanonical_or_control_paths": 8,
+      "required_file_identity_substitution": 3,
+      "mandatory_source_file_omissions": 8
+    }
+  },
+  "decisive_finding": {
+    "severity": "blocking",
+    "type": "anchored_artifact_not_reproducibly_authenticatable",
+    "description": "The externally anchored topology index mixes unit-test fixture repositories with the exact candidate. Rebuilding the candidate from the retained artifact is byte-exact, but the exact verifier's final closed-world provenance predicate fails.",
+    "measured": {
+      "records": 134,
+      "exact_candidate_records": 6,
+      "distinct_source_revisions": 49,
+      "distinct_source_trees": 2,
+      "distinct_manifest_identities": 2
+    },
+    "required_predicate": "source revisions must equal only fb97eacb81f479f31c448a318a3f423b5244d8b0; source trees only 0e34698d48dd6229cd277e4353287cfe42f9f289; manifest identity only fa83ce1f459ceddd3726cd335bd2b3d0eeb0df4f/5ad073a19e4a2ddad0c5bc7214614996125551d7cf77ce9592c98746a5dc1e39",
+    "observed_predicate_result": false,
+    "consequence": "verify_operations_anchored_artifact rejects the unmodified retained artifact; authenticated receipts remain 0. Green CI and an external digest anchor do not satisfy reproducibility."
+  },
+  "verdict": "REJECT",
+  "acceptance_gate": "NOT_CLEARED",
+  "remediation": [
+    "Separate fixture/negative-test raw cache evidence from candidate-authentication evidence.",
+    "Build the anchored production index only from transcripts whose revision, tree and manifest equal the repository-pinned candidate identity.",
+    "After publishing the anchor, run the exact public verifier against the downloaded ZIP and extracted tree and require TRUE before independent review."
+  ],
+  "operations_parent_observed": "0ce7e6264c4e05390868ab4383a4782f7965d34c",
+  "preservation": {
+    "main_untouched": true,
+    "source_branch_untouched": true,
+    "pr1_pr2_pr3_untouched": true,
+    "merge": false,
+    "force_push": false
+  }
+}
