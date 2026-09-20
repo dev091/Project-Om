@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import subprocess
 from hashlib import sha256
 
@@ -21,7 +22,7 @@ class WorkbenchTests(unittest.TestCase):
         self.root = self.base / 'repo'; self.root.mkdir()
         (self.root / 'source.py').write_text('# test fixture\n')
         (self.root / 'fixture_task.py').write_text(
-            """import os, subprocess, sys, time
+            """import compileall, os, shutil, subprocess, sys, time
 from pathlib import Path
 action = sys.argv[1]
 if action == 'ok': print(sys.argv[2] if len(sys.argv) > 2 else 'ok')
@@ -32,6 +33,49 @@ elif action == 'mutate': Path('source.py').write_text('changed')
 elif action == 'delete': Path('source.py').unlink()
 elif action == 'artifact': Path(sys.argv[2]).write_text('artifact')
 elif action == 'env': print(os.getenv('OM_TEST_SECRET', 'ABSENT'))
+elif action == 'cache-prefix': print(os.environ['PYTHONPYCACHEPREFIX'])
+elif action == 'compile': raise SystemExit(0 if compileall.compile_file('source.py', quiet=1) else 1)
+elif action == 'cache-delete': shutil.rmtree(os.environ['PYTHONPYCACHEPREFIX'])
+elif action == 'cache-container-sibling':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); (cache.parent/'unexpected-sibling').mkdir(); time.sleep(.08)
+elif action == 'cache-fill':
+    Path(os.environ['PYTHONPYCACHEPREFIX'], 'large').write_bytes(b'x' * int(sys.argv[2]))
+elif action == 'cache-entry-fill':
+    [Path(os.environ['PYTHONPYCACHEPREFIX'], f'entry-{i}').write_bytes(b'x') for i in range(int(sys.argv[2]))]
+elif action == 'cache-permission':
+    os.chmod(os.environ['PYTHONPYCACHEPREFIX'], 0o777)
+elif action == 'cache-permission-transient':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); os.chmod(cache,0o777); time.sleep(.08); os.chmod(cache,0o700)
+elif action == 'cache-replace-transient':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); moved=cache.with_name(cache.name+'.moved')
+    cache.rename(moved); cache.mkdir(); time.sleep(.08); cache.rmdir(); moved.rename(cache)
+elif action == 'cache-entry-transient':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); files=[cache/f'x-{i}' for i in range(int(sys.argv[2]))]
+    [p.write_bytes(b'x') for p in files]; time.sleep(.08); [p.unlink() for p in files if p.exists()]
+elif action == 'cache-byte-transient':
+    p=Path(os.environ['PYTHONPYCACHEPREFIX'],'burst'); p.write_bytes(b'x'*int(sys.argv[2])); time.sleep(.08); p.unlink(missing_ok=True)
+elif action == 'cache-symlink':
+    Path(os.environ['PYTHONPYCACHEPREFIX'],'alias').symlink_to('/tmp')
+elif action == 'cache-hardlink':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); a=cache/'a'; b=cache/'b'; a.write_bytes(b'x'); os.link(a,b)
+elif action == 'cache-wide-dir':
+    p=Path(os.environ['PYTHONPYCACHEPREFIX'],'wide'); p.mkdir(); os.chmod(p,0o777)
+elif action == 'cache-external-add':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); time.sleep(.03)
+    (cache/'external').mkdir(); time.sleep(.12)
+elif action == 'cache-auth-growth':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); time.sleep(.03)
+    (cache/'src').mkdir(); time.sleep(.12)
+elif action == 'cache-substitute':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); victim=cache/'victim'; victim.mkdir()
+    time.sleep(.03); victim.rmdir(); (cache/'attacker').mkdir(); time.sleep(.12)
+elif action == 'cache-replace':
+    cache = Path(os.environ['PYTHONPYCACHEPREFIX'])
+    moved = cache.with_name(cache.name + '.moved')
+    cache.rename(moved); cache.mkdir()
+elif action == 'cache-stale':
+    cache = Path(os.environ['PYTHONPYCACHEPREFIX'])
+    (cache / 'prepopulated-stale.pyc').write_bytes(b'stale')
 elif action == 'child':
     subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(10)'])
     print('parent exit')
@@ -134,6 +178,21 @@ else: raise RuntimeError('unknown fixture action')
         self.assertNotEqual(a['pid'], b['pid'])
         self.assertLess(max(a['started_at'],b['started_at']),min(a['finished_at'],b['finished_at']))
 
+    def test_three_task_cache_lifecycles_overlap_without_shared_parent_nlink_failure(self):
+        r = self.run_tasks([
+            self.task('a', 'sleep', (), '.2'),
+            self.task('b', 'sleep', (), '.2'),
+            self.task('c', 'sleep', (), '.2'),
+        ], limits=WorkLimits(parallel_commands=3, task_timeout_seconds=2,
+                             batch_timeout_seconds=5))
+        self.assertTrue(r['all_succeeded'])
+        self.assertTrue(all(row['status'] == 'succeeded' for row in r['tasks']))
+        self.assertLess(max(row['started_at'] for row in r['tasks']),
+                        min(row['finished_at'] for row in r['tasks']))
+        self.assertTrue(all(row['python_cache']['cleanup']['causes'] == []
+                            for row in r['tasks']))
+        self.assertTrue(verify_batch_report(r, self.out, self.authority))
+
     def test_concurrency_one_serializes(self):
         r = self.run_tasks([self.task('a'), self.task('b')], limits=WorkLimits(parallel_commands=1))
         self.assertGreaterEqual(r['tasks'][1]['started_at'],r['tasks'][0]['finished_at'])
@@ -229,6 +288,732 @@ else: raise RuntimeError('unknown fixture action')
         r=self.run_tasks([self.task(action='env')])
         self.assertEqual((self.out / 'task.log').read_text(),'ABSENT\n')
         self.assertTrue(r['all_succeeded'])
+
+
+    def test_compileall_cache_is_external_bounded_and_checkout_stays_clean(self):
+        r = self.run_tasks([self.task(action='compile')])
+        cache = r['tasks'][0]['python_cache']
+        self.assertTrue(r['all_succeeded'])
+        self.assertTrue(cache['external_to_checkout'])
+        self.assertTrue(cache['cleanup']['cleaned'])
+        self.assertGreater(cache['observed']['entries'], 0)
+        self.assertRegex(cache['instance_id'], r'^[0-9a-f]{32}$')
+        self.assertRegex(cache['path_sha256'], r'^[0-9a-f]{64}$')
+        self.assertEqual(cache['initial']['cache']['mode'], 0o700)
+        self.assertIsNone(cache['final']['cache'])
+        self.assertEqual(
+            subprocess.check_output(['git', 'status', '--porcelain=v1', '-z'], cwd=self.root), b''
+        )
+
+    def test_caller_python_cache_prefix_aliases_are_ignored(self):
+        alias_target = self.base / 'attacker-cache'; alias_target.mkdir()
+        alias = self.base / 'cache-alias'; alias.symlink_to(alias_target, target_is_directory=True)
+        for index, supplied in enumerate((str(alias), '../traversal', 'relative/cache')):
+            with self.subTest(supplied=supplied):
+                os.environ['PYTHONPYCACHEPREFIX'] = supplied
+                self.addCleanup(os.environ.pop, 'PYTHONPYCACHEPREFIX', None)
+                self.out = self.base / f'evidence-{index}'
+                r = self.run_tasks([self.task(action='cache-prefix')])
+                actual = Path((self.out / 'task.log').read_text().strip())
+                self.assertNotEqual(str(actual), supplied)
+                self.assertIn(Path('/tmp'), actual.parents)
+                self.assertFalse(actual.exists())
+                self.assertTrue(r['tasks'][0]['python_cache']['cleanup']['cleaned'])
+
+    def test_task_cache_is_fresh_for_prepopulated_stale_and_concurrent_tasks(self):
+        r = self.run_tasks([
+            self.task('a', 'cache-stale'), self.task('b', 'cache-prefix')
+        ])
+        rows = {row['task_id']: row for row in r['tasks']}
+        self.assertNotEqual(rows['a']['python_cache']['instance_id'],
+                            rows['b']['python_cache']['instance_id'])
+        self.assertNotEqual(rows['a']['python_cache']['path_sha256'],
+                            rows['b']['python_cache']['path_sha256'])
+        self.assertGreater(rows['a']['python_cache']['observed']['entries'], 0)
+        self.assertTrue(all(row['python_cache']['cleanup']['cleaned'] for row in r['tasks']))
+
+    def test_permission_mutation_fails_closed_with_bounded_receipt(self):
+        r = self.run_tasks([self.task(action='cache-permission')])
+        row = r['tasks'][0]
+        self.assertEqual(row['status'], 'cleanup_failed')
+        self.assertEqual(row['python_cache']['cleanup']['result'], 'identity_changed')
+        self.assertIsInstance(row['python_cache']['observed']['entries'], int)
+        self.assertFalse(r['all_succeeded'])
+
+    def test_inode_replacement_does_not_leak_original(self):
+        r = self.run_tasks([self.task(action='cache-replace')])
+        row = r['tasks'][0]
+        self.assertEqual(row['status'], 'cleanup_failed')
+        self.assertEqual(row['python_cache']['cleanup']['residual_state'], 'none')
+        self.assertIsNone(row['python_cache']['final']['container'])
+        removed = [
+            event for event in row['python_cache']['descriptor_events']
+            if event['action'] == 'child_removed'
+            and event['detail'].get('object') == 'cache'
+        ]
+        self.assertEqual(len(removed), 1)
+        cache_name = 'cache-' + row['python_cache']['cache_nonce']
+        self.assertEqual(removed[0]['child_name'], cache_name)
+        self.assertEqual(removed[0]['detail']['located_child_name'], cache_name + '.moved')
+        self.assertIn('identity_changed', row['python_cache']['cleanup']['causes'])
+        self.assertFalse(r['all_succeeded'])
+
+    def test_cache_byte_and_entry_limits_fail_closed_with_observed_counts(self):
+        cases = (
+            (self.task('bytes', 'cache-fill', (), '2048'),
+             WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                        python_cache_max_bytes=1024), 'bytes'),
+            (self.task('entries', 'cache-entry-fill', (), '4'),
+             WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                        python_cache_max_entries=2), 'entries'),
+        )
+        for index, (task, limits, field) in enumerate(cases):
+            with self.subTest(field=field):
+                self.out = self.base / f'overflow-{index}'
+                r = self.run_tasks([task], limits=limits)
+                row = r['tasks'][0]
+                self.assertEqual(row['status'], 'cache_limit')
+                self.assertGreater(row['python_cache']['observed'][field],
+                                   row['python_cache']['limits']['maximum_' + field])
+                self.assertFalse(r['all_succeeded'])
+
+    def test_cache_cleanup_interruption_is_bounded_by_independent_deadline(self):
+        r = self.run_tasks(
+            [self.task(action='cache-stale')],
+            limits=WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                              python_cache_cleanup_timeout_seconds=.05),
+        )
+        cache = r['tasks'][0]['python_cache']
+        self.assertLess(cache['cleanup']['duration_seconds'], 1)
+        self.assertGreater(cache['observed']['queries'], 0)
+
+    def test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims(self):
+        from src.council.workbench import _verify_cache_receipt
+        r = self.run_tasks()
+        original = r['tasks'][0]['python_cache']
+        for mutate in (
+            lambda row: row['observed'].__setitem__('entries', -1),
+            lambda row: row['cleanup'].__setitem__('cleaned', False),
+            lambda row: row['final'].__setitem__('cache', row['initial']['cache']),
+            lambda row: row['cleanup'].__setitem__('result', 'resource_limit'),
+        ):
+            forged = json.loads(json.dumps(original))
+            mutate(forged)
+            unsigned = dict(forged); unsigned.pop('receipt_sha256')
+            forged['receipt_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+            ).encode()).hexdigest()
+            self.assertFalse(_verify_cache_receipt(forged, 'succeeded', 'task'))
+
+    def test_runtime_monitor_detects_transient_mutate_restore_and_peaks(self):
+        cases = (
+            ('permission', self.task('permission','cache-permission-transient')),
+            ('inode', self.task('inode','cache-replace-transient')),
+            ('entries', self.task('entries','cache-entry-transient',(), '8')),
+            ('bytes', self.task('bytes','cache-byte-transient',(), '4096')),
+        )
+        for index,(name,task) in enumerate(cases):
+            with self.subTest(name=name):
+                self.out=self.base/f'transient-{index}'
+                limits=WorkLimits(task_timeout_seconds=2,batch_timeout_seconds=5,
+                    python_cache_max_entries=2 if name=='entries' else 4096,
+                    python_cache_max_bytes=1024 if name=='bytes' else 67108864,
+                    python_cache_monitor_interval_seconds=.005)
+                row=self.run_tasks([task],limits=limits)['tasks'][0]
+                self.assertNotEqual(row['status'],'succeeded')
+                self.assertIsNotNone(row['python_cache']['monitor']['violation'])
+                self.assertGreater(row['python_cache']['monitor']['samples'],0)
+
+    def test_unsafe_residual_types_fail_closed_with_bounded_cleanup(self):
+        for index,action in enumerate(('cache-symlink','cache-hardlink','cache-wide-dir')):
+            with self.subTest(action=action):
+                self.out=self.base/f'unsafe-{index}'
+                row=self.run_tasks([self.task('unsafe',action)])['tasks'][0]
+                cache=row['python_cache']
+                self.assertEqual(row['status'],'cleanup_failed')
+                self.assertIsNotNone(cache['monitor']['violation'])
+                self.assertEqual(cache['cleanup']['result'],'unsafe_entry')
+                self.assertTrue(cache['cleanup']['cleaned'])
+                self.assertEqual(cache['cleanup']['residual_state'],'none')
+                self.assertIsNone(cache['final']['container'])
+                self.assertIsNone(cache['final']['cache'])
+
+    def test_semantic_receipt_rejects_cycle233_cross_field_tamper(self):
+        from src.council.workbench import _verify_cache_receipt
+        original=self.run_tasks()['tasks'][0]['python_cache']
+        mutations=(
+            lambda row: row['cleanup'].__setitem__('attempted',False),
+            lambda row: row['cleanup'].__setitem__('duration_seconds',
+                row['limits']['cleanup_timeout_seconds']+1),
+            lambda row: row.__setitem__('path_sha256','f'*64),
+            lambda row: row['final'].__setitem__('parent',
+                {key:0 for key in ('dev','ino','uid','gid','mode','nlink')}),
+        )
+        for mutate in mutations:
+            forged=json.loads(json.dumps(original)); mutate(forged)
+            unsigned=dict(forged); unsigned.pop('receipt_sha256')
+            forged['receipt_sha256']=sha256(json.dumps(unsigned,sort_keys=True,
+                separators=(',',':'),allow_nan=False).encode()).hexdigest()
+            self.assertFalse(_verify_cache_receipt(forged,'succeeded','task'))
+
+    def test_legitimate_owned_cache_removal_advances_container_nlink_once(self):
+        from src.council.workbench import _owned_child_nlink_transition
+        self.assertTrue(_owned_child_nlink_transition(3,2))
+        self.assertTrue(_owned_child_nlink_transition(2,2))
+        for before,after in ((3,3),(3,1),(2,3),(1,1)):
+            with self.subTest(before=before,after=after):
+                self.assertFalse(_owned_child_nlink_transition(before,after))
+        row=self.run_tasks()['tasks'][0]
+        cache=row['python_cache']
+        self.assertEqual(row['status'],'succeeded')
+        self.assertIn(cache['initial']['container']['nlink'],(2,3))
+        self.assertIsNone(cache['final']['container'])
+        self.assertEqual(cache['cleanup']['result'],'clean')
+        self.assertTrue(cache['cleanup']['cleaned'])
+
+    def test_unexpected_container_nlink_change_fails_closed(self):
+        row=self.run_tasks([self.task(action='cache-container-sibling')],
+            limits=WorkLimits(task_timeout_seconds=2,batch_timeout_seconds=5,
+                python_cache_monitor_interval_seconds=.005))['tasks'][0]
+        self.assertEqual(row['status'],'cleanup_failed')
+        self.assertEqual(row['python_cache']['monitor']['violation'],
+                         'container_nlink_changed')
+        self.assertFalse(row.get('status') == 'succeeded')
+
+    def test_partial_cache_creation_rolls_back_owned_container(self):
+        import src.council.workbench as workbench
+        real_mkdir=workbench.os.mkdir
+        before=set(Path('/tmp').glob('.project-om-cachebox-*'))
+        cases=('container','cache')
+        for index,stage in enumerate(cases):
+            with self.subTest(stage=stage):
+                self.out=self.base/f'creation-{index}'
+                def fail_selected(path,*args,**kwargs):
+                    name=os.fspath(path)
+                    selected=(stage=='container' and name.startswith('.project-om-cachebox-')
+                              or stage=='cache' and name.startswith('cache-'))
+                    if selected and kwargs.get('dir_fd') is not None:
+                        raise OSError('injected cache creation failure')
+                    return real_mkdir(path,*args,**kwargs)
+                with mock.patch.object(workbench.os,'mkdir',side_effect=fail_selected):
+                    row=self.run_tasks()['tasks'][0]
+                after=set(Path('/tmp').glob('.project-om-cachebox-*'))
+                self.assertEqual(before,after)
+                self.assertEqual(row['python_cache']['cleanup']['result'],'creation_failed')
+                self.assertTrue(row['python_cache']['cleanup']['attempted'])
+                self.assertEqual(row['python_cache']['cleanup']['residual_state'],'none')
+
+    def test_failed_task_cache_receipt_truth_table_and_rehashed_attacks(self):
+        from src.council.workbench import _verify_cache_receipt
+
+        def run_one(label, task=None, limits=None):
+            self.out = self.base / f'truth-{label}'
+            kwargs = {} if limits is None else {'limits': limits}
+            return self.run_tasks([task or self.task()], **kwargs)['tasks'][0]
+
+        success = run_one('success')
+        command_failure = run_one('command-failure', self.task(action='fail'))
+        identity = run_one('identity', self.task(action='cache-permission'))
+        unsafe = run_one('unsafe', self.task(action='cache-wide-dir'))
+        resource = run_one(
+            'resource', self.task('resource', 'cache-fill', (), '2048'),
+            WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                       python_cache_max_bytes=1024),
+        )
+
+        import src.council.workbench as workbench
+        real_mkdir = workbench.os.mkdir
+        self.out = self.base / 'truth-creation'
+        def fail_cache_creation(path, *args, **kwargs):
+            if (os.fspath(path).startswith('cache-')
+                    and kwargs.get('dir_fd') is not None):
+                raise OSError('injected cache-only creation failure')
+            return real_mkdir(path, *args, **kwargs)
+        with mock.patch.object(workbench.os, 'mkdir', side_effect=fail_cache_creation):
+            creation = self.run_tasks()['tasks'][0]
+
+        allowed = (
+            success, command_failure, identity, unsafe, resource, creation,
+        )
+        for row in allowed:
+            with self.subTest(allowed=(row['status'],
+                                       row['python_cache']['cleanup']['result'])):
+                self.assertTrue(_verify_cache_receipt(
+                    row['python_cache'], row['status'], row['task_id']))
+        self.assertEqual((success['status'], success['python_cache']['cleanup']['result']),
+                         ('succeeded', 'clean'))
+        self.assertEqual((command_failure['status'],
+                          command_failure['python_cache']['cleanup']['result']),
+                         ('failed', 'clean'))
+        self.assertEqual((identity['status'], identity['python_cache']['cleanup']['result']),
+                         ('cleanup_failed', 'identity_changed'))
+        self.assertEqual((unsafe['status'], unsafe['python_cache']['cleanup']['result']),
+                         ('cleanup_failed', 'unsafe_entry'))
+        self.assertEqual((resource['status'], resource['python_cache']['cleanup']['result']),
+                         ('cache_limit', 'resource_limit'))
+        self.assertEqual((creation['status'], creation['python_cache']['cleanup']['result']),
+                         ('failed', 'creation_failed'))
+
+        def forged(row, mutate):
+            cache = json.loads(json.dumps(row['python_cache']))
+            mutate(cache)
+            unsigned = dict(cache); unsigned.pop('receipt_sha256', None)
+            cache['receipt_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+            ).encode()).hexdigest()
+            return cache
+
+        attacks = (
+            (identity, 'succeeded', lambda cache: None),
+            (unsafe, 'succeeded', lambda cache: None),
+            (resource, 'succeeded', lambda cache: None),
+            (success, 'cleanup_failed',
+             lambda cache: cache['cleanup'].__setitem__('result', 'identity_changed')),
+            (identity, 'cleanup_failed',
+             lambda cache: cache['cleanup'].__setitem__('result', 'clean')),
+            (identity, 'cleanup_failed',
+             lambda cache: cache['monitor'].__setitem__('violation', 'unsafe_type')),
+            (unsafe, 'cleanup_failed',
+             lambda cache: cache['cleanup'].__setitem__('residual_state', 'none')
+             if not cache['cleanup']['cleaned'] else
+             cache['cleanup'].__setitem__('cleaned', False)),
+            (resource, 'cache_limit',
+             lambda cache: (
+                 cache['monitor'].__setitem__('violation', None),
+                 cache['observed'].__setitem__('entries', 0),
+                 cache['observed'].__setitem__('bytes', 0),
+                 cache['observed'].__setitem__('queries', 0),
+                 cache['observed'].__setitem__('maximum_depth', 0),
+             )),
+            (creation, 'failed',
+             lambda cache: cache['monitor'].__setitem__('samples', 1)),
+            (command_failure, 'failed',
+             lambda cache: cache['cleanup'].__setitem__('cleaned', False)),
+        )
+        for row, status, mutate in attacks:
+            cache = forged(row, mutate)
+            with self.subTest(forbidden=(status, cache['cleanup']['result'],
+                                         cache['cleanup']['cleaned'],
+                                         cache['cleanup']['residual_state'],
+                                         cache['monitor']['violation'])):
+                self.assertFalse(_verify_cache_receipt(cache, status, row['task_id']))
+
+    def test_descriptor_cleanup_causes_bind_result_status_and_rehashed_mutations(self):
+        from src.council.workbench import _verify_cache_receipt
+
+        def run_one(label, task, limits=None):
+            self.out = self.base / ('cause-' + label)
+            kwargs = {} if limits is None else {'limits': limits}
+            return self.run_tasks([task], **kwargs)['tasks'][0]
+
+        clean = run_one('clean', self.task())
+        identity = run_one('identity', self.task(action='cache-permission'))
+        unsafe = run_one('unsafe', self.task(action='cache-wide-dir'))
+        sibling = run_one('sibling', self.task(action='cache-container-sibling'))
+        resource = run_one(
+            'resource', self.task('resource', 'cache-fill', (), '2048'),
+            WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                       python_cache_max_bytes=1024),
+        )
+        self.assertEqual(clean['python_cache']['cleanup']['causes'], [])
+        self.assertIn('identity_changed', identity['python_cache']['cleanup']['causes'])
+        self.assertIn('unsafe_entry', unsafe['python_cache']['cleanup']['causes'])
+        self.assertIn('unexpected_child', sibling['python_cache']['cleanup']['causes'])
+        self.assertIn('resource_limit', resource['python_cache']['cleanup']['causes'])
+
+        def rehash(cache):
+            unsigned = dict(cache); unsigned.pop('receipt_sha256', None)
+            cache['receipt_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+            ).encode()).hexdigest()
+
+        attacks = []
+        for row in (identity, unsafe, sibling, resource):
+            forged = json.loads(json.dumps(row['python_cache']))
+            forged['cleanup']['result'] = 'clean'
+            rehash(forged)
+            attacks.append((forged, row['status'], row['task_id']))
+            forged = json.loads(json.dumps(row['python_cache']))
+            forged['cleanup']['causes'] = []
+            rehash(forged)
+            attacks.append((forged, row['status'], row['task_id']))
+            attacks.append((row['python_cache'], 'succeeded', row['task_id']))
+        forged = json.loads(json.dumps(clean['python_cache']))
+        forged['cleanup']['causes'] = ['identity_changed']
+        rehash(forged)
+        attacks.append((forged, clean['status'], clean['task_id']))
+        for cache, status, task_id in attacks:
+            with self.subTest(status=status, result=cache['cleanup']['result'],
+                              causes=cache['cleanup']['causes']):
+                self.assertFalse(_verify_cache_receipt(cache, status, task_id))
+
+    def test_closed_cleanup_causality_rejects_rehashed_cross_field_attacks(self):
+        """Every public failure class must retain its independent causal evidence."""
+        from src.council.workbench import _verify_cache_receipt
+
+        def run_one(label, task, limits=None):
+            self.out = self.base / ('closed-' + label)
+            kwargs = {} if limits is None else {'limits': limits}
+            return self.run_tasks([task], **kwargs)['tasks'][0]
+
+        identity = run_one('identity', self.task(action='cache-permission'))
+        unsafe = run_one('unsafe', self.task(action='cache-wide-dir'))
+        resource = run_one(
+            'resource', self.task('resource', 'cache-fill', (), '2048'),
+            WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                       python_cache_max_bytes=1024),
+        )
+        clean = run_one('clean', self.task())
+
+        def forged(row, mutate):
+            cache = json.loads(json.dumps(row['python_cache']))
+            mutate(cache)
+            unsigned = dict(cache); unsigned.pop('receipt_sha256', None)
+            cache['receipt_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+            ).encode()).hexdigest()
+            return cache
+
+        attacks = (
+            # missing / extra / substituted cause claims
+            (identity, identity['status'],
+             lambda cache: cache['cleanup'].__setitem__('causes', [])),
+            (identity, identity['status'],
+             lambda cache: cache['cleanup'].__setitem__(
+                 'causes', sorted(cache['cleanup']['causes'] + ['unsafe_entry']))),
+            (unsafe, unsafe['status'],
+             lambda cache: cache['cleanup'].__setitem__('causes', ['identity_changed'])),
+            # status and result substitutions
+            (identity, 'succeeded', lambda cache: None),
+            (unsafe, unsafe['status'],
+             lambda cache: cache['cleanup'].__setitem__('result', 'identity_changed')),
+            # residual and cleanup contradictions
+            (identity, identity['status'], lambda cache: (
+                cache['cleanup'].__setitem__('cleaned', False),
+                cache['cleanup'].__setitem__('residual_state', 'present'),
+                cache['cleanup'].__setitem__(
+                    'causes', sorted(cache['cleanup']['causes'] + ['residual_present'])),
+            )),
+            (resource, resource['status'],
+             lambda cache: cache['cleanup'].__setitem__('residual_state', 'none')),
+            # monitor and measured-counter evidence cannot be erased or swapped.
+            (identity, identity['status'],
+             lambda cache: cache['monitor'].__setitem__('violation', None)),
+            (unsafe, unsafe['status'],
+             lambda cache: cache['monitor'].__setitem__('violation', 'byte_limit')),
+            (resource, resource['status'], lambda cache: (
+                cache['monitor'].__setitem__('violation', None),
+                cache['observed'].__setitem__('entries', 0),
+                cache['observed'].__setitem__('bytes', 0),
+                cache['observed'].__setitem__('queries', 0),
+                cache['observed'].__setitem__('maximum_depth', 0),
+            )),
+            # success cannot carry any failure evidence.
+            (clean, clean['status'], lambda cache: (
+                cache['cleanup'].__setitem__('causes', ['identity_changed']),
+                cache['cleanup'].__setitem__('result', 'identity_changed'),
+            )),
+        )
+        for row, status, mutate in attacks:
+            cache = forged(row, mutate)
+            with self.subTest(status=status, result=cache['cleanup']['result'],
+                              causes=cache['cleanup']['causes'],
+                              monitor=cache['monitor']['violation']):
+                self.assertFalse(_verify_cache_receipt(cache, status, row['task_id']))
+
+    def test_cycle238_generated_receipt_false_accepts_are_closed(self):
+        """Re-hashing cannot manufacture causes, counters, descriptors or cleanup state."""
+        from src.council.workbench import _verify_cache_receipt
+
+        def run_one(label, task, limits=None):
+            self.out = self.base / ('event-ledger-' + label)
+            kwargs = {} if limits is None else {'limits': limits}
+            return self.run_tasks([task], **kwargs)['tasks'][0]
+
+        clean = run_one('clean', self.task())
+        failed = run_one('failed', self.task(action='fail'))
+        identity = run_one('identity', self.task(action='cache-permission'))
+        unsafe = run_one('unsafe', self.task(action='cache-wide-dir'))
+        resource = run_one(
+            'resource', self.task('resource', 'cache-fill', (), '2048'),
+            WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                       python_cache_max_bytes=1024),
+        )
+
+        def forged(row, mutate):
+            cache = json.loads(json.dumps(row['python_cache']))
+            mutate(cache)
+            unsigned = dict(cache); unsigned.pop('receipt_sha256', None)
+            cache['receipt_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False
+            ).encode()).hexdigest()
+            return cache
+
+        attacks = (
+            # Seven Safety false accepts from Cycle 238.
+            (identity, identity['status'], lambda c: c['cleanup'].__setitem__(
+                'causes', sorted(set(c['cleanup']['causes'] + ['unexpected_child'])))),
+            (unsafe, unsafe['status'], lambda c: c['cleanup'].__setitem__(
+                'causes', sorted(set(c['cleanup']['causes'] + ['unexpected_child'])))),
+            (resource, resource['status'], lambda c: c['observed'].__setitem__(
+                'bytes', c['limits']['maximum_bytes'] + 999)),
+            (failed, failed['status'], lambda c: c['observed'].__setitem__(
+                'bytes', c['limits']['maximum_bytes'] + 1)),
+            (failed, failed['status'], lambda c: c['monitor'].__setitem__('samples', 0)),
+            (clean, 'failed', lambda c: (
+                c['creation'].update(stage='cache_mkdir', completed=False,
+                                     failure_stage='cache_mkdir'),
+                c['cleanup'].update(result='creation_failed',
+                                    causes=['creation_failed']),
+            )),
+            (identity, identity['status'], lambda c: c['initial'].__setitem__(
+                'cache', {key: 0 for key in ('dev','ino','uid','gid','mode','nlink')})),
+            # Three independent Metrology impossible attempted=false receipts.
+            (identity, identity['status'],
+             lambda c: c['cleanup'].__setitem__('attempted', False)),
+            (unsafe, unsafe['status'],
+             lambda c: c['cleanup'].__setitem__('attempted', False)),
+            (resource, resource['status'],
+             lambda c: c['cleanup'].__setitem__('attempted', False)),
+        )
+        for index, (row, status, mutate) in enumerate(attacks):
+            with self.subTest(attack=index):
+                self.assertFalse(_verify_cache_receipt(
+                    forged(row, mutate), status, row['task_id']))
+
+    def test_descriptor_event_chain_and_raw_task_evidence_are_bound(self):
+        from src.council.workbench import _verify_cache_receipt
+        evidence = self.base / 'raw-cache-evidence'
+        evidence.mkdir(mode=0o700)
+        self.out = self.base / 'raw-evidence-run'
+        with mock.patch.dict(os.environ, {
+            'PROJECT_OM_RAW_TASK_CACHE_EVIDENCE': str(evidence)
+        }):
+            report = self.run_tasks([
+                self.task('one', 'ok'), self.task('two', 'fail')
+            ], limits=WorkLimits(parallel_commands=2))
+        files = sorted(evidence.iterdir())
+        self.assertEqual(len(files), 4)
+        receipts = [p for p in files if p.name.endswith('.receipt.json')]
+        events = [p for p in files if p.name.endswith('.events.json')]
+        self.assertEqual((len(receipts), len(events)), (2, 2))
+        for path in receipts:
+            raw = json.loads(path.read_text())
+            cache = raw['python_cache']
+            self.assertTrue(_verify_cache_receipt(
+                cache, raw['task_status'], raw['task_id']))
+            previous = '0' * 64
+            for sequence, event in enumerate(cache['descriptor_events']):
+                self.assertEqual(event['sequence'], sequence)
+                self.assertEqual(event['previous_sha256'], previous)
+                unsigned = dict(event); supplied = unsigned.pop('event_sha256')
+                previous = sha256(json.dumps(
+                    unsigned, sort_keys=True, separators=(',', ':'),
+                    allow_nan=False
+                ).encode()).hexdigest()
+                self.assertEqual(supplied, previous)
+        self.assertEqual(
+            {task['status'] for task in report['tasks']}, {'succeeded', 'failed'})
+
+    def test_cache_regressions_replay_under_distinct_hash_seeds(self):
+        cases = [
+            f'{__name__}.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean',
+            f'{__name__}.WorkbenchTests.test_task_cache_is_fresh_for_prepopulated_stale_and_concurrent_tasks',
+            f'{__name__}.WorkbenchTests.test_permission_mutation_fails_closed_with_bounded_receipt',
+            f'{__name__}.WorkbenchTests.test_inode_replacement_does_not_leak_original',
+            f'{__name__}.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts',
+            f'{__name__}.WorkbenchTests.test_semantic_cache_receipt_rejects_negative_impossible_and_rehashed_claims',
+        ]
+        for seed in ('23', '424242'):
+            with self.subTest(seed=seed):
+                env = dict(os.environ)
+                env['PYTHONHASHSEED'] = seed
+                env['PYTHONPATH'] = str(Path(__file__).resolve().parent)
+                completed = subprocess.run(
+                    [sys.executable, '-m', 'unittest', *cases],
+                    cwd=Path(__file__).resolve().parents[1], env=env, text=True,
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30,
+                )
+                self.assertEqual(completed.returncode, 0, completed.stdout)
+                self.assertIn('Ran 6 tests', completed.stdout)
+                self.assertIn('OK', completed.stdout)
+
+    @staticmethod
+    def _topology_identity(ino=11, nlink=2):
+        return {"dev": 1, "ino": ino, "uid": os.geteuid(), "gid": os.getegid(),
+                "mode": 0o700, "nlink": nlink}
+
+    def test_legitimate_concurrent_topology_growth_has_one_stable_retry(self):
+        from src.council.workbench import _stable_directory_nlink_retry
+        self.assertTrue(_stable_directory_nlink_retry(
+            self._topology_identity(nlink=2), self._topology_identity(nlink=3), 0,
+            self._topology_identity(nlink=3), self._topology_identity(nlink=3), 1))
+
+    def test_unstable_then_stable_retry_requires_all_descriptor_relations(self):
+        from src.council.workbench import _stable_directory_nlink_retry
+        values=(self._topology_identity(nlink=2),self._topology_identity(nlink=3),
+                self._topology_identity(nlink=3),self._topology_identity(nlink=3))
+        self.assertTrue(_stable_directory_nlink_retry(values[0],values[1],0,values[2],values[3],1))
+        changed=dict(values[3]); changed["mode"]=0o755
+        self.assertFalse(_stable_directory_nlink_retry(values[0],values[1],0,values[2],changed,1))
+
+    def test_persistent_nlink_mutation_fails_stable_retry(self):
+        from src.council.workbench import _stable_directory_nlink_retry
+        self.assertFalse(_stable_directory_nlink_retry(
+            self._topology_identity(nlink=2),self._topology_identity(nlink=4),0,
+            self._topology_identity(nlink=4),self._topology_identity(nlink=4),1))
+
+    def test_inode_substitution_between_topology_passes_fails(self):
+        from src.council.workbench import _stable_directory_nlink_retry
+        self.assertFalse(_stable_directory_nlink_retry(
+            self._topology_identity(11,2),self._topology_identity(11,3),0,
+            self._topology_identity(12,3),self._topology_identity(12,3),1))
+
+    def test_topology_retry_budget_exhaustion_fails_closed(self):
+        from src.council.workbench import _stable_directory_nlink_retry
+        self.assertFalse(_stable_directory_nlink_retry(
+            self._topology_identity(nlink=2),self._topology_identity(nlink=3),0,
+            self._topology_identity(nlink=3),self._topology_identity(nlink=3),1,
+            budget_available=False))
+
+    def _run_real_topology_race(self, action):
+        """Delay one real fd-relative scan while the supervised child mutates its cache."""
+        import time
+        real_scandir = os.scandir
+        delayed = {"done": False}
+
+        class DelayedScan:
+            def __init__(self, target):
+                self.target = target
+                self.inner = real_scandir(target)
+                self.delay = False
+                if not delayed["done"] and isinstance(target, int):
+                    try:
+                        name = os.readlink(f"/proc/self/fd/{target}")
+                    except OSError:
+                        name = ""
+                    self.delay = (
+                        ".project-om-cachebox-" in name
+                        and "/cache-" in name
+                    )
+
+            def __enter__(self):
+                self.inner.__enter__()
+                return self
+
+            def __iter__(self):
+                return iter(self.inner)
+
+            def __exit__(self, *args):
+                result = self.inner.__exit__(*args)
+                if self.delay:
+                    delayed["done"] = True
+                    time.sleep(.07)
+                return result
+
+        self.out = self.base / ("race-" + action)
+        with mock.patch("src.council.workbench.os.scandir", DelayedScan):
+            return self.run_tasks([self.task(action=action)])["tasks"][0]
+
+    def test_cycle241_external_growth_and_child_substitution_reject(self):
+        external = self._run_real_topology_race("cache-external-add")
+        substitute = self._run_real_topology_race("cache-substitute")
+        self.assertEqual(external["status"], "cleanup_failed")
+        self.assertEqual(substitute["status"], "cleanup_failed")
+        for row in (external, substitute):
+            events = [
+                event for event in row["python_cache"]["descriptor_events"]
+                if event["action"] == "topology_observation"
+            ]
+            self.assertEqual(len(events) % 2, 0)
+        external_events = [
+            event for event in external["python_cache"]["descriptor_events"]
+            if event["action"] == "topology_observation"
+        ]
+        self.assertGreaterEqual(len(external_events), 2)
+        self.assertFalse(external_events[-1]["detail"]["consistent"])
+
+    def test_authentic_topology_pair_is_raw_and_semantically_bound(self):
+        from src.council.workbench import _verify_cache_receipt
+        row = self._run_real_topology_race("cache-auth-growth")
+        self.assertEqual(row["status"], "succeeded")
+        cache = row["python_cache"]
+        events = [
+            event for event in cache["descriptor_events"]
+            if event["action"] == "topology_observation"
+        ]
+        self.assertEqual(len(events), 2)
+        self.assertEqual([event["detail"]["attempt"] for event in events], [1, 2])
+        self.assertEqual(events[1]["detail"]["outcome"], "stable")
+        self.assertEqual(
+            events[0]["detail"]["children_after"],
+            events[1]["detail"]["children_before"],
+        )
+        self.assertTrue(_verify_cache_receipt(cache, row["status"], row["task_id"]))
+
+    def test_cycle241_rehashed_impossible_topology_ledgers_reject(self):
+        from src.council.workbench import _topology_sample_id, _verify_cache_receipt
+        row = self._run_real_topology_race("cache-auth-growth")
+
+        def forged(change):
+            cache = json.loads(json.dumps(row["python_cache"]))
+            topology = [
+                event for event in cache["descriptor_events"]
+                if event["action"] == "topology_observation"
+            ]
+            change(cache, topology)
+            for event in topology:
+                event["detail"]["sample_id"] = _topology_sample_id(
+                    cache["task_id_sha256"], event["detail"],
+                    event["child_before"], event["child_after"],
+                )
+            previous = "0" * 64
+            for sequence, event in enumerate(cache["descriptor_events"]):
+                event["sequence"] = sequence
+                event["previous_sha256"] = previous
+                unsigned = dict(event)
+                unsigned.pop("event_sha256", None)
+                event["event_sha256"] = sha256(json.dumps(
+                    unsigned, sort_keys=True, separators=(",", ":"),
+                    allow_nan=False,
+                ).encode()).hexdigest()
+                previous = event["event_sha256"]
+            unsigned = dict(cache)
+            unsigned.pop("receipt_sha256", None)
+            cache["receipt_sha256"] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(",", ":"),
+                allow_nan=False,
+            ).encode()).hexdigest()
+            return cache
+
+        attacks = (
+            lambda c, e: e[0]["detail"].__setitem__(
+                "queries_after", c["observed"]["queries"] + 1
+            ),
+            lambda c, e: e[0]["detail"].__setitem__(
+                "depth", c["limits"]["maximum_depth"] + 1
+            ),
+            lambda c, e: e[1]["child_before"].__setitem__(
+                "nlink", e[0]["child_after"]["nlink"] + 1
+            ),
+            lambda c, e: e[1]["detail"]["children_before"][0].__setitem__(
+                3, e[1]["detail"]["children_before"][0][3] + 1
+            ),
+        )
+        for index, change in enumerate(attacks):
+            with self.subTest(attack=index):
+                self.assertFalse(_verify_cache_receipt(
+                    forged(change), row["status"], row["task_id"]
+                ))
+
+    def test_topology_event_budget_reserves_even_semantic_cleanup_closure(self):
+        row = self._run_real_topology_race("cache-auth-growth")
+        events = row["python_cache"]["descriptor_events"]
+        topology = [event for event in events if event["action"] == "topology_observation"]
+        self.assertLessEqual(len(events), 256)
+        self.assertEqual(len(topology) % 2, 0)
+        self.assertEqual(events[-1]["action"], "cleanup_completed")
+        self.assertTrue(row["python_cache"]["cleanup"]["attempted"])
 
     def test_metadata_and_log_tampering_detected(self):
         r=self.run_tasks()
