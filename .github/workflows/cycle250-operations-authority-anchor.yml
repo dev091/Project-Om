@@ -35,8 +35,6 @@ jobs:
           set -euo pipefail
           mkdir -p "$EVIDENCE" "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE"
           chmod 700 "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE"
-          git fetch --no-tags origin \
-            refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
           test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
           git merge-base --is-ancestor "$EXACT_BASE" "$EXACT_HEAD"
           git rev-parse HEAD > "$EVIDENCE/head.txt"

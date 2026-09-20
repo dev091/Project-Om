@@ -36,7 +36,7 @@ _PRODUCTION_MANIFEST_PATH = "research/operations/evaluation-authority.json"
 _OPERATIONS_AUTHORITY_REF = "refs/remotes/origin/om-research-operations"
 _OPERATIONS_SOURCE_RECORD_PATH = (
     "research/operations/authorities/"
-    "20260920T093749Z-cycle250-workbench-source-authority.json"
+    "20260920T095037Z-cycle250-workbench-source-authority-r1.json"
 )
 _OPERATIONS_EVIDENCE_RECORD_PATH = (
     "research/operations/evidence-anchors/"
