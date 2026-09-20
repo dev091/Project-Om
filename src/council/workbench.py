@@ -1562,8 +1562,7 @@ def _verify_cache_event_ledger(cache: dict[str, Any], valid_identity: Any) -> li
                         or parent_child[2:7] != [
                             identity["dev"], identity["ino"], identity["uid"],
                             identity["gid"], identity["mode"],
-                        ]
-                        or parent_child[7] > identity["nlink"]):
+                        ]):
                     return False
             identity_key = (row["identity"]["dev"], row["identity"]["ino"])
             if identity_key in identities:
