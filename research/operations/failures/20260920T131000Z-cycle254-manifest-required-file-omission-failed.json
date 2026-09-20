@@ -1,0 +1,37 @@
+{
+  "artifact": {
+    "digest_sha256": "c04bf972502db1303feb206b3962ed189ad28d24c00bcdd9b165caf2ef33d9ad",
+    "id": 10606147496,
+    "size_bytes": 628
+  },
+  "authenticated_receipts": 0,
+  "candidate": {
+    "head": "bd8def62c83e56a8ca1a30ae919ce388b870d42f",
+    "tree": "34b03c1ff894b574d455a57dc9ec8cfa951fddd0"
+  },
+  "cycle_id": "20260920T131000Z-cycle254",
+  "diagnosis": {
+    "exact_error": "ValueError: operations source authority omits a mandatory file",
+    "root_cause": "The immutable operations authority required_files copied the source manifest files but omitted the source manifest identity itself, while the loader correctly requires that identity."
+  },
+  "evidence_anchor_published": false,
+  "github": {
+    "job_id": 106083103875,
+    "pr": 205,
+    "run_id": 35512631727
+  },
+  "kind": "cycle_failure",
+  "recovery_action": "Publish a fresh source revision with an explicit manifest-identity omission regression, then publish authority required_files containing both all manifest files and the exact manifest identity before registry, readiness, and PR dispatch.",
+  "reviews": {
+    "metrology": "DEFERRED",
+    "safety": "DEFERRED"
+  },
+  "schema_version": "1.0",
+  "specialist": {
+    "role": "computational_scientist",
+    "runtime_id": "/root/cycle254_workflow_identity",
+    "team": "scientific_computing"
+  },
+  "status": "FAILED_CLOSED",
+  "task_id": "phase1-workbench-execution-workflow-identity-recovery"
+}
