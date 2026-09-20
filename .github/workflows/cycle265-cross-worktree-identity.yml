@@ -1,4 +1,4 @@
-name: Cycle 264 Zero Pair Eligibility
+name: Cycle 265 Cross Worktree Identity
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ on:
       - 'tests/test_repository_trust.py'
       - 'tests/repository_authority_fixture.py'
       - 'research/operations/evaluation-authority.json'
-      - '.github/workflows/cycle264-zero-pair-eligibility.yml'
+      - '.github/workflows/cycle265-cross-worktree-identity.yml'
       - 'tests/test_cycle255_controller_cache.py'
       - 'tests/test_cycle255_workflow_identity.py'
       - 'tests/test_cycle256_candidate_only_evidence.py'
@@ -27,8 +27,8 @@ jobs:
     env:
       EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
       EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
-      EVIDENCE: /tmp/cycle264-zero-pair-eligibility-evidence
-      PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle264-zero-pair-eligibility-evidence/diagnostic-task-cache
+      EVIDENCE: /tmp/cycle265-cross-worktree-identity-evidence
+      PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle265-cross-worktree-identity-evidence/diagnostic-task-cache
       PYTHONPYCACHEPREFIX: /tmp/project-om-controller-pycache-${{ github.event.pull_request.head.sha }}
     steps:
       - name: Direct exact checkout and clean proof
@@ -62,6 +62,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m src.council.focused_targets > "$EVIDENCE/focused-target-agreement.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          value=json.loads(Path('/tmp/cycle265-cross-worktree-identity-evidence/focused-target-agreement.json').read_text())
+          assert len(value['targets']) == 27
+          assert len({row['path'] for row in value['targets']}) == 6
+          PY
       - name: Load repository-owned readiness and pinned authority
         id: authority
         if: steps.target_agreement.outcome == 'success'
@@ -88,7 +95,7 @@ jobs:
               'sha256': authority.execution_workflow.sha256,
               'size_bytes': authority.execution_workflow.size_bytes,
           }
-          Path('/tmp/cycle264-zero-pair-eligibility-evidence/verified-authority.json').write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
+          Path('/tmp/cycle265-cross-worktree-identity-evidence/verified-authority.json').write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
           PY
       - name: Focused fixed-seed replays
         id: focused
@@ -126,11 +133,10 @@ jobs:
             tests.test_workbench.WorkbenchTests.test_cycle252_caller_selected_readiness_fields_reject
             tests.test_workbench.WorkbenchTests.test_cycle252_readiness_head_path_blob_mismatches_reject
             tests.test_workbench.WorkbenchTests.test_cycle263_prewalk_nlink_growth_requires_repository_topology_closure
-            tests.test_workbench.WorkbenchTests.test_cycle264_repository_task_eligibility_separates_zero_pair_execution
           )
           # FOCUSED_TARGETS_END
           for seed in 23 424242; do
-            work="$RUNNER_TEMP/cycle264-eligibility-seed-$seed"; cache="$(mktemp -d "$RUNNER_TEMP/cycle264-eligibility-cache-$seed-XXXXXX")"
+            work="$RUNNER_TEMP/cycle265-identity-seed-$seed"; cache="$(mktemp -d "$RUNNER_TEMP/cycle265-identity-cache-$seed-XXXXXX")"
             git worktree add --detach "$work" "$EXACT_HEAD"
             before="$EVIDENCE/seed${seed}-status-before.nul"; after="$EVIDENCE/seed${seed}-status-after.nul"; log="$EVIDENCE/focused-seed-${seed}.log"
             git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$before"
@@ -157,7 +163,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          work="$RUNNER_TEMP/cycle264-eligibility-full"; cache="$(mktemp -d "$RUNNER_TEMP/cycle264-eligibility-cache-full-XXXXXX")"
+          work="$RUNNER_TEMP/cycle265-identity-full"; cache="$(mktemp -d "$RUNNER_TEMP/cycle265-identity-cache-full-XXXXXX")"
           git worktree add --detach "$work" "$EXACT_HEAD"
           git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/full-status-before.nul"
           set +e
@@ -175,7 +181,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          work="$RUNNER_TEMP/cycle264-eligibility-production"; cache="$(mktemp -d "$RUNNER_TEMP/cycle264-eligibility-cache-production-XXXXXX")"
+          work="$RUNNER_TEMP/cycle265-identity-production"; cache="$(mktemp -d "$RUNNER_TEMP/cycle265-identity-cache-production-XXXXXX")"
           git worktree add --detach "$work" "$EXACT_HEAD"
           git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/production-status-before.nul"
           set +e
@@ -200,7 +206,7 @@ jobs:
           python - <<'PY'
           import hashlib,json,pathlib
           from src.council.workbench import build_operations_diagnostic_index,build_operations_evidence_candidate
-          root=pathlib.Path('/tmp/cycle264-zero-pair-eligibility-evidence'); candidate=build_operations_evidence_candidate(root)
+          root=pathlib.Path('/tmp/cycle265-cross-worktree-identity-evidence'); candidate=build_operations_evidence_candidate(root)
           diagnostic=build_operations_diagnostic_index(root)
           assert candidate['authentication_status']=='VERIFIED'
           assert candidate['record_count']==1 and candidate['non_authenticating_record_count']==2
@@ -218,8 +224,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cycle264-zero-pair-eligibility-evidence
-          path: /tmp/cycle264-zero-pair-eligibility-evidence
+          name: cycle265-cross-worktree-identity-evidence
+          path: /tmp/cycle265-cross-worktree-identity-evidence
           if-no-files-found: error
           retention-days: 90
       - name: Enforce ordered gates

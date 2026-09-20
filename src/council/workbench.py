@@ -2398,12 +2398,11 @@ def _verify_cache_receipt(cache: Any, task_status: str, task_id: str | None,
             "binding_sha256",
         }:
             return False
-        unsigned_binding = dict(binding)
-        binding_hash = unsigned_binding.pop("binding_sha256")
+        binding_hash = binding["binding_sha256"]
         paths = binding["paths"]
         directories = binding["directories"]
         checkout_path = binding["checkout_path"]
-        if (binding["schema_version"] != "1.1"
+        if (binding["schema_version"] != "1.2"
                 or not re.fullmatch(r"[0-9a-f]{40}", binding["source_revision"])
                 or not re.fullmatch(r"[0-9a-f]{40}", binding["source_tree_sha"])
                 or not isinstance(checkout_path, str)
@@ -2421,8 +2420,9 @@ def _verify_cache_receipt(cache: Any, task_status: str, task_id: str | None,
                 or any(not any(path.startswith(name + "/") for path in paths)
                        for name in directories)
                 or not isinstance(binding_hash, str)
-                or binding_hash != _hash(unsigned_binding)
-                or binding != expected_repository_directory_binding):
+                or not _repository_directory_binding_matches(
+                    binding, expected_repository_directory_binding
+                )):
             return False
         reconstructed = str(Path("/tmp") / (
             f".project-om-cachebox-{cache['task_id_sha256'][:12]}-{cache['instance_id']}"
@@ -2970,7 +2970,7 @@ def _repository_directory_binding(authority: RepositoryAuthority) -> dict[str, A
     if len(ordered) > 4096:
         raise ValueError("repository directory allow-set exceeds bound")
     binding: dict[str, Any] = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "source_revision": revision,
         "source_tree_sha": tree,
         "checkout_path": str(authority.root.resolve(strict=True)),
@@ -2978,8 +2978,54 @@ def _repository_directory_binding(authority: RepositoryAuthority) -> dict[str, A
         "directories": ordered,
         "path_count": len(paths),
     }
-    binding["binding_sha256"] = _hash(binding)
+    binding["binding_sha256"] = _repository_directory_identity_sha256(binding)
     return binding
+
+
+def _repository_directory_identity_payload(binding: Mapping[str, Any]) -> dict[str, Any]:
+    """Return only immutable repository identity, excluding the local checkout locator.
+
+    ``checkout_path`` remains in receipts so descriptor-relative cache paths can be
+    interpreted and audited, but it is an ephemeral diagnostic locator.  It is not
+    repository authority and therefore cannot alter the canonical identity hash.
+    """
+    return {
+        "schema_version": binding.get("schema_version"),
+        "source_revision": binding.get("source_revision"),
+        "source_tree_sha": binding.get("source_tree_sha"),
+        "paths": binding.get("paths"),
+        "directories": binding.get("directories"),
+        "path_count": binding.get("path_count"),
+    }
+
+
+def _repository_directory_identity_sha256(binding: Mapping[str, Any]) -> str:
+    return _hash(_repository_directory_identity_payload(binding))
+
+
+def _repository_directory_binding_matches(
+    presented: Any, expected: Mapping[str, Any],
+) -> bool:
+    """Compare repository identity across worktrees without trusting local locators."""
+    if not isinstance(presented, dict) or set(presented) != {
+        "schema_version", "source_revision", "source_tree_sha", "checkout_path",
+        "paths", "directories", "path_count", "binding_sha256",
+    }:
+        return False
+    checkout_path = presented.get("checkout_path")
+    if (not isinstance(checkout_path, str)
+            or not Path(checkout_path).is_absolute()
+            or _has_forbidden_path_codepoint(checkout_path)
+            or str(Path(checkout_path)) != checkout_path):
+        return False
+    identity = _repository_directory_identity_payload(presented)
+    return (
+        presented.get("schema_version") == "1.2"
+        and identity == _repository_directory_identity_payload(expected)
+        and presented.get("binding_sha256")
+        == _repository_directory_identity_sha256(presented)
+        == expected.get("binding_sha256")
+    )
 
 
 def _topology_transcript_anchor(
@@ -3754,8 +3800,10 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path,
                 or report.get("schema_version") != "1.2"
                 or report.get("package_state") != "complete"
                 or not isinstance(report.get("run_id"), str)
-                or report.get("repository_directory_binding")
-                != _repository_directory_binding(authority)):
+                or not _repository_directory_binding_matches(
+                    report.get("repository_directory_binding"),
+                    _repository_directory_binding(authority),
+                )):
             return False
         payload = dict(report)
         expected = payload.pop("report_sha256", None)
@@ -3991,7 +4039,9 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
                 or identity["policy_sha256"] != authority.policy_sha256):
             return False
         expected_directory_binding = _repository_directory_binding(authority)
-        if report.get("repository_directory_binding") != expected_directory_binding:
+        if not _repository_directory_binding_matches(
+            report.get("repository_directory_binding"), expected_directory_binding
+        ):
             return False
         raw_plan = report["task_plan"]
         if not isinstance(raw_plan, list) or not raw_plan:

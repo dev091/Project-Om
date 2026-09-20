@@ -876,7 +876,8 @@ else: raise RuntimeError('unknown fixture action')
 
     def test_repository_directory_binding_is_tree_backed_and_rehash_resistant(self):
         from src.council.workbench import (
-            _repository_directory_binding, _verify_cache_receipt,
+            _repository_directory_binding, _repository_directory_binding_matches,
+            _repository_directory_identity_sha256, _verify_cache_receipt,
         )
         expected = _repository_directory_binding(self.authority)
         self.assertIn('src/vishnu', expected['directories'])
@@ -905,13 +906,39 @@ else: raise RuntimeError('unknown fixture action')
             row['process_status'], self.authority,
         ))
 
+        # The same immutable revision/tree/inventory must verify from another
+        # checkout even though the absolute diagnostic locator is necessarily
+        # different.  This is the Cycle 265 positive control for the Cycle 264
+        # cross-worktree rejection.
+        alternate_root = self.base / 'equivalent-worktree'
+        subprocess.run([
+            'git', '-C', str(self.root), 'worktree', 'add', '--detach',
+            str(alternate_root), self.authority.source_revision,
+        ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.addCleanup(lambda: subprocess.run([
+            'git', '-C', str(self.root), 'worktree', 'remove', '--force',
+            str(alternate_root),
+        ], stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+        alternate_authority = replace(self.authority, root=alternate_root)
+        alternate = _repository_directory_binding(alternate_authority)
+        self.assertNotEqual(expected['checkout_path'], alternate['checkout_path'])
+        self.assertEqual(expected['binding_sha256'], alternate['binding_sha256'])
+        self.assertEqual(
+            expected['binding_sha256'],
+            _repository_directory_identity_sha256(expected),
+        )
+        self.assertTrue(_repository_directory_binding_matches(expected, alternate))
+        self.assertTrue(_verify_cache_receipt(
+            row['python_cache'], row['status'], row['task_id'],
+            row['process_status'], alternate_authority,
+        ))
+
         def rehash(cache):
-            unsigned = dict(cache['repository_directory_binding'])
-            unsigned.pop('binding_sha256', None)
-            cache['repository_directory_binding']['binding_sha256'] = sha256(
-                json.dumps(unsigned, sort_keys=True, separators=(',', ':'),
-                           allow_nan=False).encode()
-            ).hexdigest()
+            cache['repository_directory_binding']['binding_sha256'] = (
+                _repository_directory_identity_sha256(
+                    cache['repository_directory_binding']
+                )
+            )
             unsigned_cache = dict(cache)
             unsigned_cache.pop('receipt_sha256', None)
             cache['receipt_sha256'] = sha256(json.dumps(
@@ -927,7 +954,8 @@ else: raise RuntimeError('unknown fixture action')
             lambda b: b['paths'].reverse(),
             lambda b: b.__setitem__('source_revision', 'f' * 40),
             lambda b: b.__setitem__('source_tree_sha', 'e' * 40),
-            lambda b: b.__setitem__('checkout_path', '/tmp/substituted-checkout'),
+            lambda b: b.__setitem__('checkout_path', 'relative/substituted-checkout'),
+            lambda b: b.__setitem__('checkout_path', '/tmp/substituted\u202epath'),
         )
         for index, attack in enumerate(attacks):
             cache = json.loads(json.dumps(row['python_cache']))
@@ -939,9 +967,15 @@ else: raise RuntimeError('unknown fixture action')
                     row['process_status'], self.authority,
                 ))
 
+        # Keep the Cycle 264 task-eligibility attack matrix inside this existing
+        # focused target so the repository contract remains exactly 27 targets.
+        self.out = self.base / 'cycle264-folded-evidence'
+        self._assert_cycle264_repository_task_eligibility_separates_zero_pair_execution()
+
     def test_cycle246_generic_and_control_character_growth_fail_closed(self):
         from src.council.workbench import (
-            _canonical_relative_path, _verify_cache_receipt,
+            _canonical_relative_path, _repository_directory_identity_sha256,
+            _verify_cache_receipt,
         )
         row = self._run_real_topology_race('cache-generic-growth')
         self.assertEqual(row['status'], 'cleanup_failed')
@@ -951,12 +985,11 @@ else: raise RuntimeError('unknown fixture action')
                 self.assertFalse(_canonical_relative_path(forged_path))
                 cache = json.loads(json.dumps(row['python_cache']))
                 cache['repository_directory_binding']['directories'].append(forged_path)
-                unsigned_binding = dict(cache['repository_directory_binding'])
-                unsigned_binding.pop('binding_sha256', None)
-                cache['repository_directory_binding']['binding_sha256'] = sha256(
-                    json.dumps(unsigned_binding, sort_keys=True, separators=(',', ':'),
-                               allow_nan=False).encode()
-                ).hexdigest()
+                cache['repository_directory_binding']['binding_sha256'] = (
+                    _repository_directory_identity_sha256(
+                        cache['repository_directory_binding']
+                    )
+                )
                 unsigned_cache = dict(cache); unsigned_cache.pop('receipt_sha256', None)
                 cache['receipt_sha256'] = sha256(json.dumps(
                     unsigned_cache, sort_keys=True, separators=(',', ':'),
@@ -1352,7 +1385,7 @@ else: raise RuntimeError('unknown fixture action')
                 self.assertNotEqual(rebound, approved)
                 self.assertEqual(still_unverified['authentication_status'], 'UNVERIFIED')
 
-    def test_cycle264_repository_task_eligibility_separates_zero_pair_execution(self):
+    def _assert_cycle264_repository_task_eligibility_separates_zero_pair_execution(self):
         from src.council.workbench import _hash, _topology_transcript_anchor
 
         tasks = (
