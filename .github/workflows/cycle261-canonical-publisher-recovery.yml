@@ -1,0 +1,230 @@
+name: Cycle 261 Canonical Operations Records
+
+on:
+  pull_request:
+    branches: [feat/measured-self-improvement-20260911]
+    paths:
+      - 'src/council/workbench.py'
+      - 'src/council/focused_targets.py'
+      - 'src/council/repository_trust.py'
+      - 'tests/test_workbench.py'
+      - 'tests/test_repository_trust.py'
+      - 'tests/repository_authority_fixture.py'
+      - 'research/operations/evaluation-authority.json'
+      - '.github/workflows/cycle261-canonical-operations-records.yml'
+      - 'tests/test_cycle255_controller_cache.py'
+      - 'tests/test_cycle255_workflow_identity.py'
+      - 'tests/test_cycle256_candidate_only_evidence.py'
+      - 'tests/test_cycle258_focused_targets.py'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-head-authority-registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
+      EVIDENCE: /tmp/cycle261-canonical-records-evidence
+      PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle261-canonical-records-evidence/diagnostic-task-cache
+      PYTHONPYCACHEPREFIX: /tmp/project-om-controller-pycache-${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Direct exact checkout and clean proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prove frozen checkout
+        id: checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE" "$EVIDENCE/candidate-task-cache" "$PYTHONPYCACHEPREFIX"
+          chmod 700 "$PROJECT_OM_RAW_TASK_CACHE_EVIDENCE" "$EVIDENCE/candidate-task-cache" "$PYTHONPYCACHEPREFIX"
+          test "$(git rev-parse HEAD)" = "$EXACT_HEAD"
+          git merge-base --is-ancestor "$EXACT_BASE" "$EXACT_HEAD"
+          git rev-parse HEAD > "$EVIDENCE/head.txt"
+          git rev-parse 'HEAD^{tree}' > "$EVIDENCE/tree.txt"
+          git status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/controller-before.nul"
+          test ! -s "$EVIDENCE/controller-before.nul"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing runtime requirements
+        id: dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify exact focused test-module agreement
+        id: target_agreement
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m src.council.focused_targets > "$EVIDENCE/focused-target-agreement.json"
+      - name: Load repository-owned readiness and pinned authority
+        id: authority
+        if: steps.target_agreement.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse refs/remotes/origin/om-research-operations > "$EVIDENCE/operations-head.txt"
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from src.council.workbench import _load_operations_source_authority
+          authority, record, identity = _load_operations_source_authority(Path.cwd())
+          assert authority.source_revision == record['candidate_revision']
+          assert identity['readiness']['path'] == 'research/operations/readiness/by-revision/' + authority.source_revision + '.json'
+          assert identity['registry']['path'] == 'research/operations/authority-index/' + authority.source_revision + '.json'
+          result={'candidate_revision':authority.source_revision,'candidate_tree_sha':record['candidate_tree_sha'],
+                  'source_authority_record':{k:identity[k] for k in ('path','git_blob_sha','sha256','size_bytes')},
+                  'readiness':identity['readiness'],'registry':identity['registry'],
+                  'execution_workflow':identity['execution_workflow']}
+          assert identity['execution_workflow'] == {
+              'path': authority.execution_workflow.path,
+              'git_blob_sha': authority.execution_workflow.git_blob_sha,
+              'sha256': authority.execution_workflow.sha256,
+              'size_bytes': authority.execution_workflow.size_bytes,
+          }
+          Path('/tmp/cycle261-canonical-records-evidence/verified-authority.json').write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
+          PY
+      - name: Focused fixed-seed replays
+        id: focused
+        if: steps.authority.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          # FOCUSED_TARGETS_BEGIN
+          cases=(
+            tests.test_cycle255_controller_cache.ControllerCacheIsolationTests.test_controller_python_imports_use_external_cache_and_keep_checkout_clean
+            tests.test_cycle256_candidate_only_evidence.CandidateOnlyEvidenceTests
+            tests.test_cycle258_focused_targets.FocusedTargetAgreementTests
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_fixture_helper_binds_complete_exact_workflow
+            tests.test_repository_trust.RepositoryAuthorityTests
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_exact_manifest_operations_required_file_agreement_passes
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_operations_record_must_include_manifest_identity
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_absent_or_omitted_execution_workflow_rejects
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_substitution_and_manifest_operations_disagreement_reject
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_generic_latest_noncanonical_and_control_paths_reject
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_required_file_identity_substitution_rejects
+            tests.test_cycle255_workflow_identity.ExecutionWorkflowIdentityTests.test_repository_manifest_binds_exact_current_workflow_bytes
+            tests.test_workbench.WorkbenchTests.test_descriptor_event_chain_and_raw_task_evidence_are_bound
+            tests.test_workbench.WorkbenchTests.test_repository_directory_binding_is_tree_backed_and_rehash_resistant
+            tests.test_workbench.WorkbenchTests.test_cycle246_generic_and_control_character_growth_fail_closed
+            tests.test_workbench.WorkbenchTests.test_cycle246_rehashed_topology_relabel_to_non_repository_path_rejects
+            tests.test_workbench.WorkbenchTests.test_cycle247_deleted_topology_pairs_and_forged_authority_reject
+            tests.test_workbench.WorkbenchTests.test_cycle247_repository_valid_ancestor_relabels_reject
+            tests.test_workbench.WorkbenchTests.test_cycle248_pair_deletion_cannot_rebind_package_transcript_anchor
+            tests.test_workbench.WorkbenchTests.test_cycle248_caller_minted_and_alternate_commit_authorities_reject
+            tests.test_workbench.WorkbenchTests.test_cycle250_diagnostic_transcript_index_changes_after_full_rebinding_deletion
+            tests.test_workbench.WorkbenchTests.test_cycle251_revision_keyed_operations_paths_reject_non_exact_revisions
+            tests.test_workbench.WorkbenchTests.test_cycle252_readiness_binds_exact_head_tree_and_registry
+            tests.test_workbench.WorkbenchTests.test_cycle252_missing_or_raced_readiness_fails_closed
+            tests.test_workbench.WorkbenchTests.test_cycle252_caller_selected_readiness_fields_reject
+            tests.test_workbench.WorkbenchTests.test_cycle252_readiness_head_path_blob_mismatches_reject
+            tests.test_workbench.WorkbenchTests.test_process_terminal_status_is_separate_from_cleanup_outcome
+          )
+          # FOCUSED_TARGETS_END
+          for seed in 23 424242; do
+            work="$RUNNER_TEMP/cycle261-seed-$seed"; cache="$(mktemp -d "$RUNNER_TEMP/cycle261-cache-$seed-XXXXXX")"
+            git worktree add --detach "$work" "$EXACT_HEAD"
+            before="$EVIDENCE/seed${seed}-status-before.nul"; after="$EVIDENCE/seed${seed}-status-after.nul"; log="$EVIDENCE/focused-seed-${seed}.log"
+            git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$before"
+            set +e
+            (cd "$work" && PYTHONHASHSEED="$seed" PYTHONPYCACHEPREFIX="$cache" python -m unittest "${cases[@]}" -v) > "$log" 2>&1
+            rc=$?
+            set -e
+            git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$after"
+            python - "$seed" "$rc" "$before" "$after" "$log" <<'PY'
+          import hashlib,json,pathlib,sys
+          seed,rc=int(sys.argv[1]),int(sys.argv[2]); before,after,log=map(pathlib.Path,sys.argv[3:])
+          def ident(path):
+              raw=path.read_bytes(); return {'sha256':hashlib.sha256(raw).hexdigest(),'size_bytes':len(raw)}
+          row={'schema_version':'1.0','seed':seed,'returncode':rc,'status_before':ident(before),'status_after':ident(after),'log':ident(log)}
+          row['receipt_sha256']=hashlib.sha256(json.dumps(row,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+          (before.parent/f'seed{seed}-receipt.json').write_text(json.dumps(row,sort_keys=True,separators=(',',':'))+'\n')
+          PY
+            rm -rf "$cache"; test "$rc" -eq 0; test ! -s "$before" && test ! -s "$after"; git worktree remove "$work"
+          done
+      - name: Complete isolated repository gate
+        id: full
+        if: steps.authority.outcome == 'success' && steps.focused.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cycle261-full"; cache="$(mktemp -d "$RUNNER_TEMP/cycle261-cache-full-XXXXXX")"
+          git worktree add --detach "$work" "$EXACT_HEAD"
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/full-status-before.nul"
+          set +e
+          (cd "$work" && PYTHONHASHSEED=17 PYTHONPYCACHEPREFIX="$cache" python -m compileall -q src tests && PYTHONHASHSEED=17 PYTHONPYCACHEPREFIX="$cache" python -m unittest discover -s tests -p 'test_*.py' -v) > "$EVIDENCE/full-suite-seed-17.log" 2>&1
+          rc=$?
+          set -e
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/full-status-after.nul"
+          rm -rf "$cache"
+          if test "$rc" -ne 0; then tail -n 240 "$EVIDENCE/full-suite-seed-17.log"; fi
+          test "$rc" -eq 0; test ! -s "$EVIDENCE/full-status-before.nul"; test ! -s "$EVIDENCE/full-status-after.nul"; git worktree remove "$work"
+      - name: Execute genuine candidate production batch
+        id: production
+        if: steps.full.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cycle261-production"; cache="$(mktemp -d "$RUNNER_TEMP/cycle261-cache-production-XXXXXX")"
+          git worktree add --detach "$work" "$EXACT_HEAD"
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/production-status-before.nul"
+          set +e
+          (cd "$work" && PROJECT_OM_RAW_TASK_CACHE_EVIDENCE="$EVIDENCE/candidate-task-cache" PYTHONHASHSEED=31 PYTHONPYCACHEPREFIX="$cache" python -m examples.run_workbench --output "$EVIDENCE/production-batch" --source-revision "$EXACT_HEAD") > "$EVIDENCE/production-batch.log" 2>&1
+          rc=$?
+          set -e
+          git -C "$work" status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/production-status-after.nul"
+          rm -rf "$cache"
+          test "$rc" -eq 0
+          test ! -s "$EVIDENCE/production-status-before.nul"
+          test ! -s "$EVIDENCE/production-status-after.nul"
+          test "$(find "$EVIDENCE/candidate-task-cache" -name '*.transcript.json' | wc -l)" -gt 0
+          git worktree remove "$work"
+      - name: Build externally anchorable transcript index
+        id: evidence
+        if: steps.production.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git status --porcelain=v1 -z --untracked-files=all > "$EVIDENCE/controller-after.nul"; test ! -s "$EVIDENCE/controller-after.nul"
+          python - <<'PY'
+          import hashlib,json,pathlib
+          from src.council.workbench import build_operations_diagnostic_index,build_operations_evidence_candidate
+          root=pathlib.Path('/tmp/cycle261-canonical-records-evidence'); candidate=build_operations_evidence_candidate(root)
+          diagnostic=build_operations_diagnostic_index(root)
+          assert candidate['authentication_status']=='VERIFIED' and candidate['record_count']>0 and candidate['total_pair_count']>0
+          assert diagnostic['authentication_status']=='NON_AUTHENTICATING'
+          (root/'operations-evidence-candidate.json').write_text(json.dumps(candidate,sort_keys=True,separators=(',',':'))+'\n')
+          (root/'diagnostic-evidence-index.json').write_text(json.dumps(diagnostic,sort_keys=True,separators=(',',':'))+'\n')
+          files=sorted(p for p in root.rglob('*') if p.is_file() and p.name!='artifact-sha256.txt')
+          (root/'artifact-sha256.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}\n' for p in files))
+          PY
+      - name: Upload exact-head evidence
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle261-canonical-records-evidence
+          path: /tmp/cycle261-canonical-records-evidence
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce ordered gates
+        if: always()
+        run: |
+          test "${{ steps.checkout.outcome }}" = success
+          test "${{ steps.dependencies.outcome }}" = success
+          test "${{ steps.target_agreement.outcome }}" = success
+          test "${{ steps.authority.outcome }}" = success
+          test "${{ steps.focused.outcome }}" = success
+          test "${{ steps.full.outcome }}" = success
+          test "${{ steps.production.outcome }}" = success
+          test "${{ steps.evidence.outcome }}" = success
