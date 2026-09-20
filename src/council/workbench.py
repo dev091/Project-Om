@@ -716,12 +716,20 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                for name, row in left.items()):
             return "unattributed_or_substituted"
         added = sorted(set(right) - set(left))
-        if (not added or any(
+        if any(
             not (right[name][1] == "file" and name.endswith(".pyc")
                  and right[name][7] == 1)
             and not (right[name][1] == "directory" and name in allowed)
             for name in added
-        )):
+        ):
+            return "unattributed_or_substituted"
+        # An ancestor can change only through the nlink/size fields of an
+        # already-bound child while the direct additions occur farther down the
+        # same descriptor-walked subtree.  Accept that monotonic continuation
+        # here; close_cross_sample_topology still evaluates the descendant's
+        # exact direct transition, so an external name, removal, substitution,
+        # shrink, or persistent mutation cannot hide behind the ancestor.
+        if not added and before == after:
             return "unattributed_or_substituted"
         return "supervised_task_cache_growth"
 
@@ -1019,6 +1027,16 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             if old_children == new_children:
                 continue
             provenance = growth_provenance(old_children, new_children)
+            if provenance != "supervised_task_cache_growth":
+                # A supervised writer may create an empty file and fill it
+                # between adjacent 10-ms monitor samples.  Before classifying
+                # that otherwise-unattributed name as an identity attack, make
+                # one descriptor-relative bounded traversal.  If the write has
+                # crossed a resource ceiling, stable_snapshot raises the exact
+                # resource violation; otherwise the unattributed addition is
+                # still rejected below.  This does not authenticate the name or
+                # widen the explicit between-sample blind window.
+                stable_snapshot(handle.cache_fd, 0, handle.cache_name)
             before_id = old.get("identity")
             after_id = new.get("identity")
             if (not _valid_cache_child_tuples(old_children)
