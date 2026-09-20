@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "record_type": "specialist_review_result",
+  "cycle_id": 265,
+  "task_id": "P1-M01",
+  "team": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle265_metrology_review",
+  "started_at": "2026-09-20T22:20:00Z",
+  "completed_at": "2026-09-20T22:27:00Z",
+  "status": "COMPLETED",
+  "verdict": "ACCEPT",
+  "verdict_scope": "Exact PR #229 head source/run trust and cross-worktree evidence binding only; not Phase 1 completion, scientific-source authentication, physical execution, Vishnu grant, Mahesh grant or general capability certification.",
+  "target": {
+    "pull_request": 229,
+    "candidate_revision": "bb177013ba9488a53ceeb086f535fc6b1593618c",
+    "candidate_tree_sha": "6255cc66fe7160d5a69b214d61607c42528759b1",
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr_state_at_review": "open_draft_unmerged"
+  },
+  "immutable_provenance": {
+    "workflow_run_id": 35540577992,
+    "workflow_job_id": 106157350910,
+    "artifact_id": 10614149090,
+    "artifact_name": "cycle265-cross-worktree-identity-recovery-evidence",
+    "artifact_size_bytes": 818331,
+    "artifact_sha256": "cd6753cd1b80d24d0eb1fd8968f9b0fe7360cc435a7c77d0dd2bf347df5b8ae4",
+    "artifact_file_count": 456,
+    "checksum_manifest": {
+      "path": "artifact-sha256.txt",
+      "entry_count": 455,
+      "verified_entries": 455,
+      "sha256": "7590fea6ac1e1f3774480178498fe5d7fb2ffbd893c7da910290c0190bea8288",
+      "size_bytes": 86936
+    },
+    "external_anchor": {
+      "commit": "67369343cfdb96321975027526bc1069d5b96795",
+      "path": "research/operations/evidence-anchors/by-revision/bb177013ba9488a53ceeb086f535fc6b1593618c.json",
+      "blob_sha": "a4dd47ae5eb39a6fb0b123a1282b6d0d26f4ae4e"
+    },
+    "source_authority": {
+      "path": "research/operations/authorities/20260920T220220Z-cycle265-cross-worktree-identity-recovery-source-authority.json",
+      "blob_sha": "0d57a756bd66bd33fd08dd49a1d8d1ed9a754b5c",
+      "sha256": "91073da14d5ffc88459b98445a6b8d52860efe46462673ebb7271ec6bb85dcb1",
+      "size_bytes": 4866
+    },
+    "execution_workflow": {
+      "path": ".github/workflows/cycle265-cross-worktree-identity-recovery.yml",
+      "blob_sha": "792eed31296b4731662616ba5908c3f98f9c3e3a",
+      "sha256": "d931dd1a789a7113fb7b8b4ae2424cdc90ca8f0b25834f52ccfe20d40327be80",
+      "size_bytes": 15102
+    }
+  },
+  "independent_recomputation": {
+    "artifact_zip_rehash": "PASS",
+    "checksum_manifest_455_of_455": "PASS",
+    "retained_evidence_counts": {
+      "receipts": 139,
+      "event_ledgers": 139,
+      "transcripts": 139
+    },
+    "repository_verifier": {
+      "command": "verify_operations_anchored_artifact(repository_root='.', artifact_zip='../artifact.zip', extracted_root='../evidence')",
+      "outcome": true
+    },
+    "candidate_index_rebuild": {
+      "authentication_status": "VERIFIED",
+      "record_count": 1,
+      "non_authenticating_record_count": 2,
+      "total_pair_count": 5,
+      "total_observation_count": 10,
+      "index_sha256": "42ab4709d76677122665ee76e0fb13d4e43343d3558003eb0a3877d7920e1fc1"
+    },
+    "ci_replay": {
+      "focused_seed_23": "45/45 PASS in 11.329 s",
+      "focused_seed_424242": "45/45 PASS in 11.140 s",
+      "full_seed_17": "208/208 PASS in 53.434 s",
+      "production": "3/3 PASS",
+      "focused_contract": "27 targets across 6 modules",
+      "clean_status_captures": true
+    },
+    "local_replay": {
+      "dependency_setup": "python -m pip install -r requirements.txt",
+      "full_seed_271828": "208/208 PASS in 51.725 s",
+      "attack_seed_8675309": "12/12 PASS in 4.245 s",
+      "exact_cli_target": "1/1 PASS in 1.582 s",
+      "clean_status_captures": true,
+      "full_log_sha256": "67d70ed477fdaaa335fb528ca165735460ec6774dd227c2611cf84a4d13ecf16",
+      "attack_log_sha256": "f26cac164975dd61d512ef3b9ffdd36866c9b05bb90d84f79388f35ff2219110"
+    }
+  },
+  "challenge_results": {
+    "cross_worktree_positive_equivalence": "PASS: distinct absolute checkout locators produced one identical repository identity commitment and exact receipt revalidation.",
+    "topology_retry_semantics": "PASS: unstable-then-stable accepted only with complete descriptor relations; persistent mutation and exhausted retry budget rejected.",
+    "zero_pair_classification": "PASS: one pair-bearing compile transcript remained CANDIDATE_AUTHENTICATING; two legitimate zero-pair tasks remained EXECUTION_NON_AUTHENTICATING.",
+    "exact_artifact_mutations": {
+      "sibling_omission": "REJECTED FileNotFoundError",
+      "transcript_relabel": "REJECTED ValueError",
+      "foreign_tree": "REJECTED ValueError",
+      "path_inventory_omission": "REJECTED ValueError",
+      "absolute_locator_spoof": "REJECTED ValueError",
+      "zero_pair_promotion": "REJECTED ValueError",
+      "manifest_rebinding": "REJECTED ValueError",
+      "presented_candidate_index_tamper": "raw siblings independently recomputed to 5 pairs, but external anchored artifact verification returned false"
+    },
+    "caller_supplied_authentication": "No caller-supplied authenticated flag or local positive-control bytes established external authentication; authority and evidence anchor were loaded from revision-keyed repository operations records."
+  },
+  "limits_and_boundaries": {
+    "batch_timeout_seconds": 120,
+    "task_timeout_seconds": 30,
+    "output_limit_bytes": 262144,
+    "parallel_commands": 2,
+    "maximum_tasks": 32,
+    "source_snapshot_unchanged": true,
+    "independent_model_agents_started_by_workbench": 0,
+    "research_quality_certified": false,
+    "missing_source_bodies": "0/4 remain authenticated; missing bodies remain explicitly unverified."
+  },
+  "retained_negative_results": [
+    {
+      "attempt": "Local full replay before installing repository requirements",
+      "outcome": "FAILED",
+      "evidence": "206 tests ran; one FastAPI import error plus one cleanup_failed CLI test",
+      "log_sha256": "bbe4a9e0ad88e9428b6a431a9ba2783be0bb4985bcc7ce7e3712be3b3b63d52b",
+      "diagnosis": "Host did not yet match declared requirements (fastapi absent). The cleanup_failed observation lacked a retained receipt, so its causal link is unresolved. After installing requirements, the exact CLI target passed and the single full retry passed 208/208 with a clean checkout."
+    },
+    {
+      "attempt": "First custom index-tamper harness assertion",
+      "outcome": "HARNESS_ASSERTION_FAILED",
+      "diagnosis": "Raw-sibling recomputation correctly ignored the tampered presented index and returned VERIFIED/5 pairs; the external anchor correctly rejected the altered presented bytes. Follow-up assertion encoded this two-layer behavior and passed."
+    }
+  ],
+  "uncertainty": {
+    "confidence": "HIGH for this exact revision's repository/run binding; not transferable to changed heads",
+    "residual": "One pre-dependency local cleanup_failed event could not be causally isolated because its temporary receipt was not retained. CI plus exact targeted replay and one dependency-correct full replay passed.",
+    "falsification_conditions": [
+      "Any change to candidate revision, tree, authority/readiness/registry/workflow identity, artifact ZIP, checksum manifest or external anchor invalidates this verdict.",
+      "A valid rehashed omission, relabel, rebinding, foreign-tree or zero-pair-promotion variant accepted by the repository verifier would falsify this verdict.",
+      "Failure to reproduce the exact 27-target/six-module or 208-test gate on a supported dependency-complete host would reopen review."
+    ]
+  },
+  "independence": {
+    "safety_conclusions_consulted": false,
+    "shared_conclusions_before_review": false,
+    "source_pr_modified": false
+  }
+}
