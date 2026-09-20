@@ -1,0 +1,169 @@
+{
+  "acceptance": {
+    "mahesh": "DIGITAL_ONLY",
+    "metrology_review": "deferred",
+    "phase1": "IN_PROGRESS",
+    "safety_review": "deferred",
+    "source_authority": "NONE/NON_AUTHENTICATING",
+    "source_bodies_verified": "0/4",
+    "status": "not_accepted",
+    "vishnu": "NOT_GRANTED"
+  },
+  "cycle_id": "cycle260",
+  "implementation": {
+    "candidate_only_transcript_fixtures": "updated to closed transcript schema without authentication promotion",
+    "canonical_record_regressions": [
+      "missing_newline",
+      "extra_newline",
+      "trailing_whitespace",
+      "noncanonical_key_order",
+      "bom",
+      "utf16",
+      "substituted_bytes",
+      "non_object_or_non_text"
+    ],
+    "focused_target_agreement": {
+      "explicit_target_count": 27,
+      "generic_discovery_used": false,
+      "module_count": 6,
+      "test_method_count": 8
+    },
+    "local_verification": {
+      "commands": [
+        "python -m py_compile tests/test_cycle256_candidate_only_evidence.py tests/test_cycle255_workflow_identity.py tests/test_cycle259_focused_target_agreement.py",
+        "python -m unittest tests.test_cycle259_focused_target_agreement.FocusedTargetAgreementTests"
+      ],
+      "elapsed_seconds": 0.214,
+      "outcome": "pass",
+      "tests_passed": 8,
+      "tests_run": 8
+    },
+    "workflow_identity": "derived from exact manifest/repository authority"
+  },
+  "initial_attempt": {
+    "artifact": {
+      "id": 10609635212,
+      "sha256": "1003c2f1051283baf43a5d2cd2497da64c8242e57e2cfeef1a67138274725d78",
+      "size_bytes": 608
+    },
+    "branch": "feat/p1-t01-cycle260-focused-fixture-recovery",
+    "failure": "candidate manifest workflow size/SHA were computed from a non-repository local copy containing one extra newline",
+    "gates": {
+      "authority": "skipped",
+      "checkout": "pass",
+      "dependencies": "pass",
+      "evidence_anchor": "skipped",
+      "exact_target_agreement": "fail",
+      "focused_seeds": "skipped",
+      "full_repository": "skipped",
+      "production": "skipped"
+    },
+    "head": "ddf5bb4c68b7359ef5197e1dcfba9343c1bed5f4",
+    "job_id": 106114270430,
+    "manifest_blob": "ead5096fcb14ccfa63a7f6b0b7fbf8e9caaf29df",
+    "outcome": "failed",
+    "pr_number": 217,
+    "run_id": 35524527349,
+    "tree": "1c4a7ce8095db14cb16aa676c265391075425618"
+  },
+  "next_remediation": "Create a fresh PR2-based successor whose operations publisher uses the same recursively sorted canonical_operations_record_bytes semantics for authority, registry, and readiness, writes exactly one trailing newline, fetches each committed Git blob and requires raw bytes == canonical_operations_record_bytes(JSON.parse(raw)) before dispatch, and adds an explicit nested-key-order regression. Do not rerun PR218 unchanged.",
+  "provenance": {
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "prior_checkpoint_path": "research/operations/cycles/20260920T160014Z-cycle259-pr216-focused-regressions-failed.md",
+    "prior_operations_checkpoint": "9f8bec46aad8bdecc306c6919d3e50606e56e04b",
+    "repository": "dev091/Project-Om"
+  },
+  "recovery_attempt": {
+    "artifact": {
+      "archive_entries": [
+        "controller-before.nul",
+        "focused-target-agreement.json",
+        "head.txt",
+        "operations-head.txt",
+        "tree.txt"
+      ],
+      "id": 10609580540,
+      "sha256": "5a0cb4e5ab676b9a57e76c8415f8c77365a2e6183ea2cacd7b53ea97db238344",
+      "size_bytes": 2481,
+      "uncompressed_bytes": 10051
+    },
+    "authenticated_receipts": 0,
+    "branch": "feat/p1-t01-cycle260-focused-fixture-recovery-r1",
+    "checkout_state": {
+      "controller_before": "clean_nul_capture",
+      "later_states": "not_reached"
+    },
+    "exact_repository_workflow": {
+      "blob": "aedf998d024b11dc5acfed0aaebd9995c9993d1e",
+      "path": ".github/workflows/cycle258-focused-target-agreement.yml",
+      "sha256": "318f376b90d036c7c759a996305a342f3c1262b4ce12b4bb5395f6e037491205",
+      "size_bytes": 14272
+    },
+    "failure": {
+      "diagnosis": "published operations JSON preserved non-sorted nested key insertion order, while the closed loader recomputed recursively sorted canonical_operations_record_bytes plus one newline",
+      "error": "ValueError: operations record repository read-back differs from publication",
+      "stage": "authority"
+    },
+    "frozen_head": "9ebf106e0f1c99f0cc33845f7d66e814213e9c91",
+    "gates": {
+      "authority": "fail_closed",
+      "bounded_production": "skipped",
+      "checkout": "pass",
+      "checksum_index": "skipped",
+      "dependencies": "pass",
+      "exact_target_agreement": "pass",
+      "external_evidence_anchor": "skipped",
+      "focused_seed_23": "skipped",
+      "focused_seed_424242": "skipped",
+      "full_repository": "skipped",
+      "public_verifier": "skipped"
+    },
+    "job_id": 106114897253,
+    "manifest": {
+      "blob": "a580778716dbee1bccc0f793aafba4cc17a32f91",
+      "sha256": "bfc2f1400fd2f77d500a9282f68c4b01d1d3f85789764d645337564176bc1905",
+      "size_bytes": 5528
+    },
+    "operations_chain": {
+      "authority": {
+        "blob": "6e3abc183a6a6ea57e0bfc034e977bb181bde7ba",
+        "commit": "f555047f84bda4edb5203334f2211e60b9b1dcdc",
+        "path": "research/operations/authorities/20260920T170500Z-cycle260-recovery-focused-fixture-source-authority.json",
+        "sha256": "ec68a6832e1a0084ff02a6980fcdcf44d5f5a715b44d6ea3b9d5db90045e8696",
+        "size_bytes": 4849
+      },
+      "canonical_bytes_equal": false,
+      "connector_readback_equal_to_published_bytes": true,
+      "dependency_order": "authority_then_registry_then_readiness_then_dispatch",
+      "readiness": {
+        "blob": "b434b29819463979e32252d37470813f1ea0f1f7",
+        "commit": "ba7104b7db397095a45c11a453a3328efaf310e7",
+        "path": "research/operations/readiness/by-revision/9ebf106e0f1c99f0cc33845f7d66e814213e9c91.json",
+        "size_bytes": 519
+      },
+      "registry": {
+        "blob": "4f877c04796ed19fb1c03bf3013edc4fe7edbfc8",
+        "commit": "b9956fae01272ad89a41eeb1daeaf3c810997d7e",
+        "path": "research/operations/authority-index/9ebf106e0f1c99f0cc33845f7d66e814213e9c91.json",
+        "sha256": "ccae16a58e348a06089e6b84891e67f03d6f1504fc0a9a0eb4610ce4434f9473",
+        "size_bytes": 436
+      }
+    },
+    "outcome": "failed_closed",
+    "pr_number": 218,
+    "run_id": 35524767607,
+    "tree": "dc8d1deca5ab3ca97448a9bd220094ad22e68471"
+  },
+  "retry_policy": {
+    "further_retry_this_cycle": false,
+    "recovery_attempts_used": 1
+  },
+  "runtime": {
+    "ended_at": "2026-09-20T17:09:09Z",
+    "runtime_id": "/root/cycle260_focused_fixture_recovery",
+    "started_at": "2026-09-20T16:55:07Z",
+    "status": "failed_closed"
+  },
+  "task_id": "P1-T01",
+  "team_role": "scientific_computing::computational_scientist"
+}
