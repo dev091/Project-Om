@@ -900,7 +900,7 @@ def _verify_cache_receipt(cache: Any, task_status: str, task_id: str | None = No
             return False
 
         limits, observed = cache["limits"], cache["observed"]
-        monitor, cleanup = cache["monitor"], cache["cleanup"]
+        monitor, cleanup, creation = cache["monitor"], cache["cleanup"], cache["creation"]
         if set(limits) != {
             "maximum_entries", "maximum_bytes", "maximum_queries", "maximum_depth",
             "cleanup_timeout_seconds", "monitor_interval_seconds", "maximum_samples",
