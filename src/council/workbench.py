@@ -2438,7 +2438,7 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path) -> boo
             if task["kind"] == "not_executed":
                 continue
             if not _verify_cache_receipt(task.get("python_cache"), task.get("status"),
-                                         task.get("task_id")):
+                                         task.get("task_id"), task.get("process_status")):
                 return False
             receipt_name = f"{task['task_id']}.json"
             if json.loads((out / receipt_name).read_bytes()) != task:
