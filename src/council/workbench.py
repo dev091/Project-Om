@@ -1123,6 +1123,58 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         finally:
             os.close(child_fd)
 
+    def exact_walked_directory_child(
+        parent_fd: int, name: str, initial: list[Any],
+        walked_identity: dict[str, int], walked_directories: int,
+    ) -> list[Any]:
+        """Close a directory tuple after its recursive descriptor walk.
+
+        The supervised writer may add a child directory while that descriptor
+        is being walked, so the tuple captured in its parent can legitimately
+        advance in nlink/size.  Accept only the exact immutable inode plus the
+        nlink derived by the completed child snapshot.  Any later mutation,
+        substitution, shrink, or unobserved descendant is rejected.
+        """
+        retry_query()
+        child_fd = os.open(
+            name,
+            os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_NOFOLLOW", 0),
+            dir_fd=parent_fd,
+        )
+        try:
+            actual = _cache_child_tuple(name, os.fstat(child_fd))
+        finally:
+            os.close(child_fd)
+        stable = [
+            walked_identity[key]
+            for key in ("dev", "ino", "uid", "gid", "mode")
+        ]
+        if (actual[:7] != initial[:7]
+                or actual[2:7] != stable
+                or actual[7] != walked_identity["nlink"]
+                or actual[7] != 2 + walked_directories
+                or actual[7] < initial[7]
+                or actual[8] < initial[8]):
+            raise RuntimeError("identity_changed")
+        return actual
+
+    def exact_growing_file_child(
+        parent_fd: int, name: str, initial: list[Any],
+    ) -> list[Any]:
+        """Bind one opened pyc inode while allowing only monotonic byte growth."""
+        retry_query()
+        child_fd = os.open(
+            name, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0), dir_fd=parent_fd
+        )
+        try:
+            actual = _cache_child_tuple(name, os.fstat(child_fd))
+        finally:
+            os.close(child_fd)
+        if (actual[:8] != initial[:8] or actual[8] < initial[8]
+                or actual[1] != "file" or actual[7] != 1):
+            raise RuntimeError("identity_changed")
+        return actual
+
     def scan_children(fd: int) -> list[list[Any]]:
         retry_query()
         with os.scandir(os.dup(fd)) as iterator:
@@ -1356,7 +1408,8 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                 if info.st_nlink != 1:
                     raise PermissionError("hard_link")
                 total += info.st_size
-                exact_child(fd, entry.name, row)
+                row = exact_growing_file_child(fd, entry.name, row)
+                children_before[-1] = row
             else:
                 directories += 1
                 child_fd = os.open(
@@ -1366,8 +1419,13 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                 )
                 try:
                     child = os.fstat(child_fd)
-                    if _cache_child_tuple(entry.name, child) != row:
+                    opened_row = _cache_child_tuple(entry.name, child)
+                    if (opened_row[:7] != row[:7]
+                            or opened_row[7] < row[7]
+                            or opened_row[8] < row[8]):
                         raise RuntimeError("identity_changed")
+                    row = opened_row
+                    children_before[-1] = row
                     child_result = stable_snapshot(
                         child_fd, depth + 1, relative + "/" + entry.name
                     )
@@ -1375,7 +1433,9 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                     count += child_count
                     total += child_bytes
                     maximum_depth = max(maximum_depth, child_depth)
-                    exact_child(fd, entry.name, row)
+                    exact_walked_directory_child(
+                        fd, entry.name, row, child_result[4], child_result[5]
+                    )
                 finally:
                     os.close(child_fd)
             if count > limits.python_cache_max_entries:
@@ -1434,7 +1494,8 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                 if info.st_nlink != 1:
                     raise PermissionError("hard_link")
                 current_bytes += info.st_size
-                exact_child(fd, entry.name, row)
+                row = exact_growing_file_child(fd, entry.name, row)
+                children_before[-1] = row
             else:
                 directories += 1
                 child_fd = os.open(
@@ -1444,13 +1505,25 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                 )
                 try:
                     child = os.fstat(child_fd)
-                    if _cache_child_tuple(entry.name, child) != row:
+                    opened_row = _cache_child_tuple(entry.name, child)
+                    if (opened_row[:7] != row[:7]
+                            or opened_row[7] < row[7]
+                            or opened_row[8] < row[8]):
                         raise RuntimeError("identity_changed")
+                    row = opened_row
+                    children_before[-1] = row
+                    child_relative = relative + "/" + entry.name
                     walk(
-                        child_fd, depth + 1, relative + "/" + entry.name,
+                        child_fd, depth + 1, child_relative,
                         tuple(current_ancestry), row,
                     )
-                    exact_child(fd, entry.name, row)
+                    walked = current_topology.get(child_relative)
+                    if walked is None:
+                        raise RuntimeError("identity_changed")
+                    exact_walked_directory_child(
+                        fd, entry.name, row,
+                        walked["identity"], walked["directories"],
+                    )
                 finally:
                     os.close(child_fd)
             if current_entries > limits.python_cache_max_entries:
@@ -1578,11 +1651,21 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         }
         return current_entries, current_bytes
 
-    def close_cross_sample_topology() -> None:
+    def close_cross_sample_topology() -> bool:
+        """Close one full descriptor snapshot against its predecessor.
+
+        A live supervised writer can add a repository-backed descendant after
+        its parent was visited but before the full depth-first walk finishes.
+        That yields a transient missing/new-path discontinuity even though a
+        second complete walk is stable.  Return ``False`` only for that whole-
+        snapshot discontinuity so the caller can perform exactly one bounded
+        full retry.  Identity, child-tuple and provenance failures still raise
+        immediately and therefore cannot be retried into acceptance.
+        """
         previous = receipt.get("_topology_snapshot")
         if previous is None:
             receipt["_topology_snapshot"] = current_topology
-            return
+            return True
         if not isinstance(previous, dict):
             raise RuntimeError("identity_changed")
         for relative in sorted(set(previous) & set(current_topology)):
@@ -1681,8 +1764,9 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             if not progressed:
                 break
         if missing or new_paths - allowed_new_paths:
-            raise RuntimeError("identity_changed")
+            return False
         receipt["_topology_snapshot"] = current_topology
+        return True
 
     try:
         parent = os.fstat(handle.parent_fd)
@@ -1702,7 +1786,15 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                     or item.st_gid != os.getegid()):
                 raise PermissionError("private_root_metadata")
         walk(handle.cache_fd, 0, handle.cache_name)
-        close_cross_sample_topology()
+        if not close_cross_sample_topology():
+            # One complete retry closes a traversal-order race.  It does not
+            # widen the trust boundary: every descriptor/path/tuple is sampled
+            # again and the same immutable prior snapshot remains authoritative.
+            current_entries = current_bytes = current_depth = 0
+            current_topology = {}
+            walk(handle.cache_fd, 0, handle.cache_name)
+            if not close_cross_sample_topology():
+                raise RuntimeError("identity_changed")
         root_snapshot = current_topology.get(handle.cache_name)
         if root_snapshot is None:
             raise RuntimeError("identity_changed")
@@ -1732,7 +1824,8 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             current_entries = current_bytes = current_depth = 0
             current_topology = {}
             walk(handle.cache_fd, 0, handle.cache_name)
-            close_cross_sample_topology()
+            if not close_cross_sample_topology():
+                raise RuntimeError("identity_changed")
             final_children = scan_children(handle.cache_fd)
             root_snapshot = current_topology.get(handle.cache_name)
             if (root_snapshot is None
