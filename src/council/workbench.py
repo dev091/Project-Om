@@ -2915,7 +2915,11 @@ def verify_operations_anchored_artifact(*, repository_root: str | Path,
     try:
         root = Path(repository_root).resolve(strict=True)
         authority, source_record, source_identity = _load_operations_source_authority(root)
-        evidence, _ = _load_operations_json(\n            root, _revision_record_path(\n                _OPERATIONS_EVIDENCE_RECORD_DIR, authority.source_revision\n            )\n        )
+        evidence, _ = _load_operations_json(
+            root, _revision_record_path(
+                _OPERATIONS_EVIDENCE_RECORD_DIR, authority.source_revision
+            )
+        )
         required = {
             "schema_version", "kind", "source_authority_record",
             "candidate_revision", "candidate_tree_sha", "workflow_run",
