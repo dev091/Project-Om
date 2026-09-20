@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "cycle261",
+  "task_id": "P1-T01",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime": {
+    "runtime_id": "/root/cycle261_canonical_publisher_recovery",
+    "started_at": "2026-09-20T18:04:16Z",
+    "ended_at": "2026-09-20T18:18:46Z",
+    "status": "failed_closed"
+  },
+  "provenance": {
+    "repository": "dev091/Project-Om",
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "prior_operations_checkpoint": "ae9ce6498203ab3ccca2a6f58200eb2c4c6e6e06",
+    "prior_checkpoint_path": "research/operations/cycles/20260920T165507Z-cycle260-pr218-key-order-noncanonical-failed.md"
+  },
+  "implementation": {
+    "nested_key_order_regression": true,
+    "local_prepublication": {
+      "syntax": "pass",
+      "focused_tests": "9/9",
+      "elapsed_seconds": 0.231
+    },
+    "canonical_publisher": {
+      "serializer": "recursive sorted compact JSON plus exactly one newline",
+      "repository_blob_readback_equality": true,
+      "dependency_order": "authority_then_registry_then_readiness_then_dispatch"
+    },
+    "preserved": {
+      "explicit_targets": 27,
+      "modules": 6,
+      "generic_discovery_used": false,
+      "candidate_only_non_authenticating": true
+    }
+  },
+  "initial_attempt": {
+    "pr_number": 219,
+    "branch": "feat/p1-t01-cycle261-canonical-publisher-recovery",
+    "head": "6420bdac08dfae26d8af8245b4df7dadb6ffc858",
+    "tree": "8ae65aac7a7e8ecfb4ff38470f4e01d13fd1e85a",
+    "run_id": 35528247873,
+    "job_id": 106124106684,
+    "artifact": {
+      "id": 10610247878,
+      "size_bytes": 618165,
+      "sha256": "a0e83e6c5b65ce01e301886e7bb256a11f4e0c205f80de4d5bd133bc303a43d2"
+    },
+    "gates": {
+      "checkout": "pass",
+      "dependencies": "pass",
+      "target_agreement": "pass",
+      "authority": "pass",
+      "focused_seeds": "pass",
+      "full_repository": "fail_206_of_207",
+      "production": "skipped",
+      "anchor": "skipped"
+    },
+    "failure": "standalone workbench verifier inherited the workflow-global diagnostic cache and failed internal package verification"
+  },
+  "recovery_attempt": {
+    "pr_number": 220,
+    "branch": "feat/p1-t01-cycle261-canonical-publisher-recovery-r1",
+    "frozen_head": "dbc5193d2e451a23c61fbad33c19549e5cd1cb80",
+    "tree": "908a43aaf9f8e98fb7ad6e92e3e5072997af4f5b",
+    "manifest": {
+      "blob": "679dde15d7f92d02cfd7d7b4670a41310510be5c",
+      "sha256": "f1839400c9dcb7957abbc6af2de1bc2dc454f3e5a376f83be51b4d62d9e7216f",
+      "size_bytes": 5547
+    },
+    "operations_chain": {
+      "authority": {
+        "commit": "edbe65644b6ff036d870e8eb33a7e5cae9f8ec45",
+        "path": "research/operations/authorities/20260920T181400Z-cycle261-recovery-canonical-publisher-source-authority.json",
+        "blob": "18487919b1b70f7a5b8475e779e53087a33d0204",
+        "sha256": "87b8a5663bf82aca4270ad8a0d21cc92da72f5c9ad4147fde6e1d7298a8927db",
+        "size_bytes": 4863
+      },
+      "registry": {
+        "commit": "295fa218bc60038664b25b3f27e29879271ae4c2",
+        "path": "research/operations/authority-index/dbc5193d2e451a23c61fbad33c19549e5cd1cb80.json",
+        "blob": "eb7f5775a1ce2ecdd907a68ae5d57c4256ef86fd",
+        "sha256": "b72aaed5c5fdea3e63ae641eb97f8fba56c00acfb2b156fa84760cad528e11f2",
+        "size_bytes": 440
+      },
+      "readiness": {
+        "commit": "296e187d2054fdaa62255e70dff1e69848a0f999",
+        "path": "research/operations/readiness/by-revision/dbc5193d2e451a23c61fbad33c19549e5cd1cb80.json",
+        "blob": "e2a2416463f42e67fbe0351f986ac432e79bb7b1",
+        "sha256": "9092b0946d2fc53a0be33068864cb47c0480c33070c22c4821836d68ea85ec10",
+        "size_bytes": 519
+      },
+      "all_repository_bytes_canonical": true
+    },
+    "run_id": 35528488948,
+    "job_id": 106124745642,
+    "artifact": {
+      "id": 10610581699,
+      "size_bytes": 610366,
+      "sha256": "710955a53dbf260c9c75d503b54388f771d1e08960af6b7d9bb1971f0938b5a2",
+      "entries": 410,
+      "independently_rehashed": true
+    },
+    "tests": {
+      "focused_seed_23": "45/45 pass in 10.507s",
+      "focused_seed_424242": "45/45 pass in 10.498s",
+      "full_repository": "206/207 pass in 47.769s"
+    },
+    "clean_status_captures": {
+      "controller_before": 0,
+      "seed23_before": 0,
+      "seed23_after": 0,
+      "seed424242_before": 0,
+      "seed424242_after": 0,
+      "full_before": 0,
+      "full_after": 0
+    },
+    "failure": {
+      "stage": "full_repository",
+      "error": "FileNotFoundError: standalone-task-cache path did not exist before strict resolve",
+      "test": "test_standalone_verifier_rejects_cross_artifact_contradictions"
+    },
+    "gates": {
+      "bounded_production": "skipped",
+      "checksum_index": "skipped",
+      "external_evidence_anchor": "skipped",
+      "public_verifier": "skipped"
+    },
+    "authenticated_receipts": 0,
+    "outcome": "failed_closed"
+  },
+  "retry_policy": {
+    "recovery_attempts_used": 1,
+    "further_retry_this_cycle": false
+  },
+  "next_remediation": "Fresh PR2-based successor must create the isolated standalone raw-task-cache directory before subprocess execution, retain canonical record publication and repository read-back proofs, and rerun the same gates; do not rerun PR220 unchanged.",
+  "acceptance": {
+    "status": "not_accepted",
+    "source_authority": "NONE/NON_AUTHENTICATING",
+    "source_bodies_verified": "0/4",
+    "safety_review": "deferred",
+    "metrology_review": "deferred",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  }
+}
