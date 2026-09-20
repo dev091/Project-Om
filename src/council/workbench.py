@@ -420,8 +420,12 @@ def _stable_directory_nlink_retry(
            for name, row in before.items()):
         return False
     added = sorted(set(final) - set(before))
+    evolved = any(
+        name in final and final[name] != row
+        for name, row in before.items()
+    )
     return (
-        bool(added)
+        (bool(added) or evolved)
         and growth_provenance == "supervised_task_cache_growth"
         and all(final[name][1] in {"directory", "file"} for name in added)
     )
@@ -1413,11 +1417,15 @@ def _verify_cache_event_ledger(cache: dict[str, Any], valid_identity: Any) -> li
             for name, row in before_rows.items()
         )
         added = sorted(set(final_rows) - set(before_rows))
+        evolved = any(
+            name in final_rows and final_rows[name] != row
+            for name, row in before_rows.items()
+        )
         if two["outcome"] == "stable":
             if (two["consistent"] is not True
                     or two["nlink"] != 2 + two["directories"]
                     or two["children_before"] != two["children_after"]
-                    or not preserved or not added
+                    or not preserved or not (added or evolved)
                     or one["growth_provenance"] != "supervised_task_cache_growth"
                     or two["growth_provenance"] != "supervised_task_cache_growth"):
                 return None
