@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "cycle": 266,
+  "task_id": "P1-W01",
+  "team": "ai_for_science",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle266_p1w01_workbench_audit",
+  "status": "completed",
+  "verdict": "REJECT",
+  "completed_at": "2026-09-20T23:13:25Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 2,
+    "head": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+    "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "state": "OPEN_DRAFT_UNMERGED"
+  },
+  "initial_invocation": {
+    "status": "failed_before_execution",
+    "error_class": "platform_policy_filter",
+    "tests_run": 0,
+    "verdict_produced": false
+  },
+  "exact_tree_replay": {
+    "method": "Reconstructed from repository-read exact PR #2 blobs and compare result; git write-tree matched the remote target tree. A local synthetic commit over that exact tree was used only because the remote commit object was not available to the local git store. The synthetic commit is not asserted to be the PR head.",
+    "local_synthetic_commit": "1dcb69752af718eaec70f3106f2af662c7548064",
+    "write_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+    "relevant_suite": {
+      "command": "python -m unittest tests.test_self_improvement tests.test_improvement_integration tests.test_repository_trust tests.test_workbench -q",
+      "counts": {
+        "self_improvement": 47,
+        "improvement_integration": 5,
+        "repository_trust": 6,
+        "workbench": 40,
+        "total": 98,
+        "passed": 98,
+        "failed": 0,
+        "errors": 0
+      },
+      "elapsed_seconds": 3.85
+    }
+  },
+  "current_ci": {
+    "run_id": 34685642419,
+    "job_id": 103532045140,
+    "conclusion": "success",
+    "checkout_object": "e6205901e21d819b1b92e25ecbc2e4ddfdfe7634",
+    "checkout_description": "GitHub-generated merge commit combining PR head 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d with base 9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "python": "CPython 3.12.14",
+    "tests": {
+      "run": 139,
+      "passed": 139,
+      "failed": 0,
+      "elapsed_seconds": 5.222
+    },
+    "uploaded_artifacts": 0,
+    "pull_request_reviews": 0
+  },
+  "positive_controls": [
+    "Duplicate case IDs and duplicate inputs are rejected.",
+    "Exact validation-set reuse, including reorder-only reuse, is rejected when a durable prior digest is supplied.",
+    "NaN, infinity, strings, booleans and invalid predictions are rejected.",
+    "Per-case regression blocks a mean-score improvement; aggregate score cannot mask it.",
+    "The one-percent target is measured relative error reduction on the stated finite workload and is never guaranteed.",
+    "Timeout, inherited-pipe, batch, task and output-byte bounds have passing repository tests.",
+    "Failed and timed-out subprocess evidence, receipts and checkpoints are retained by tested paths.",
+    "Ledger tampering, truncation against a supplied head, duplicate reports and concurrent writers have passing tests.",
+    "The evaluator never performs production promotion and preserves the baseline on regression or insufficient evidence."
+  ],
+  "benign_reproductions": [
+    {
+      "id": "R1-overlapping-validation-reuse",
+      "result": "FALSE ACCEPT",
+      "description": "After consuming the 30-case validation inputs 20..49, a second repository-authenticated run with inputs 21..50 (29/30 reused) was accepted because only the whole-set digest is checked.",
+      "first_validation_digest": "5a59b3e8311912f46983aca5e8a0247ca1f658c587e17b5bc6769ed13b8529d2",
+      "second_validation_digest": "8b621b52c296730c2d0a6044521a374f42f3a722d18c1b99b019d4b8e5ae99b5",
+      "overlapping_inputs": 29,
+      "second_validation_consumed": true,
+      "second_decision": "development_candidate_only",
+      "source_revision_authenticated": true,
+      "evidence_identity_authenticated": true
+    },
+    {
+      "id": "R2-fresh-output-ledger-fork",
+      "result": "FALSE ACCEPT",
+      "description": "Three canonical workbench runs with fresh output directories consumed the same validation digest and each emitted a new sequence-1 ledger row rooted at the all-zero head. The wrapper owns a fresh ledger path and supplies an empty expected head, so cross-run append-only history is not enforced.",
+      "runs": 3,
+      "validation_digest": "5a59b3e8311912f46983aca5e8a0247ca1f658c587e17b5bc6769ed13b8529d2",
+      "sequences": [1, 1, 1],
+      "previous_heads": [
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "decisions": [
+        "development_candidate_only",
+        "development_candidate_only",
+        "development_candidate_only"
+      ],
+      "measured_relative_error_reduction": 0.9844323662347033
+    },
+    {
+      "id": "R3-mutable-bound-callable-configuration",
+      "result": "IDENTITY GAP",
+      "description": "A repository-bound functools.partial remained repository_authenticated after its live steps keyword was changed from 8 to 800. The declared config digest remained unchanged while the same input prediction changed.",
+      "authenticated_before": true,
+      "authenticated_after": true,
+      "declared_config_sha256": "c069d397c661047c536c138aaf7a811cf933c7ad8f1aeff52904308d1ab768f4",
+      "prediction_before": 0.5359618307374574,
+      "prediction_after": 0.5486881056045003
+    },
+    {
+      "id": "R4-same-process-reference-visibility",
+      "result": "MEASUREMENT BOUNDARY FAILURE",
+      "description": "A local synthetic callable that read the evaluator frame's NumericalCase.expected obtained zero validation loss and a reported 100% relative reduction. The report correctly remained unauthenticated and development-only, but the evaluator provides no process-level reference isolation.",
+      "decision": "development_candidate_only",
+      "recommended_version": "same-process-reader",
+      "relative_error_reduction": 1.0,
+      "candidate_validation_loss": 0.0,
+      "source_revision_authenticated": false,
+      "evidence_identity_authenticated": false,
+      "production_promotion_performed": false
+    },
+    {
+      "id": "R5-clean-checkout-postcondition",
+      "result": "FALSE SUCCESS POSTCONDITION",
+      "description": "The canonical workbench reported all_succeeded=true and logs_verified=true, but its compile task left five untracked source-tree __pycache__ directories. The index tree stayed exact; no clean-status postcondition is recorded.",
+      "untracked_directories": [
+        "src/brahma/__pycache__/",
+        "src/council/__pycache__/",
+        "src/mahesh/__pycache__/",
+        "src/simulation/__pycache__/",
+        "src/vishnu/__pycache__/"
+      ],
+      "index_tree_after": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "Case-level validation reuse is accepted",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Persist immutable case-level identities/content digests and reject any prohibited overlap according to a repository-owned train/development/validation/holdout allocation policy; test reordered, subset, superset and one-case-shift reuse."
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "title": "Canonical wrapper forks learning history on every fresh output",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Require an externally owned durable ledger path and authenticated expected head, preserve one append-only chain across runs, and reject reset/fork/replay at the top-level workbench entry point."
+    },
+    {
+      "id": "F3",
+      "severity": "HIGH",
+      "title": "Authenticated declared configuration can diverge from live callable state",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Freeze or reconstruct callable configuration from immutable authenticated bytes at evaluation time and re-verify the exact live callable/config/dependency closure immediately before every execution."
+    },
+    {
+      "id": "F4",
+      "severity": "HIGH",
+      "title": "Reference answers are visible in the same Python process",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Move candidate execution behind a bounded process interface that never exposes case objects or reference answers; score only after candidate output is closed and retained."
+    },
+    {
+      "id": "F5",
+      "severity": "MEDIUM",
+      "title": "Dependency identity is declarative rather than observed",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Bind the observed interpreter binary/version and resolved dependency artifact names, versions and hashes to the run receipt and evaluation record."
+    },
+    {
+      "id": "F6",
+      "severity": "MEDIUM",
+      "title": "Successful canonical execution can dirty the source checkout",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Direct bytecode/cache output outside the checkout and require retained pre/post clean-status evidence before a run can be labeled verified."
+    },
+    {
+      "id": "F7",
+      "severity": "MEDIUM",
+      "title": "Current CI retains no immutable workbench package",
+      "acceptance_gate": "FAILED",
+      "required_remediation": "Run the canonical exact-head workbench in CI and retain a closed checksum-indexed package containing command/source/config/dependency identities, logs, failed/timeout records, evaluation, ledger row/head and clean-status proof."
+    }
+  ],
+  "scope_truth": {
+    "one_percent_gain_certified": false,
+    "scientific_capability_certified": false,
+    "institutional_capability_certified": false,
+    "production_promotion_performed": false,
+    "independent_model_agents_started_by_workbench": 0
+  },
+  "refs_observed_unchanged_before_operations_writes": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr3": "d2800e79b6cea92058e587e860553d44f3442fcf"
+  }
+}
