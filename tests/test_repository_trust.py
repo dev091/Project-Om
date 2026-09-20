@@ -9,6 +9,9 @@ import unittest
 
 from src.council.repository_trust import load_repository_authority
 from src.council.self_improvement import Candidate, digest
+from tests.repository_authority_fixture import (
+    complete_authority_manifest, write_exact_execution_workflow,
+)
 
 
 class RepositoryAuthorityTests(unittest.TestCase):
@@ -18,13 +21,14 @@ class RepositoryAuthorityTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "candidate_mod.py").write_text("def predict(x):\n    return x\n")
         (self.root / "policy.json").write_text(json.dumps({"replay_tolerance": 1e-12}))
+        workflow_path = write_exact_execution_workflow(self.root)
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=self.root, check=True)
         subprocess.run(["git", "config", "user.name", "Test"], cwd=self.root, check=True)
         subprocess.run(["git", "add", "."], cwd=self.root, check=True)
         subprocess.run(["git", "commit", "-qm", "sources"], cwd=self.root, check=True)
         files = []
-        for name in ("candidate_mod.py", "policy.json"):
+        for name in ("candidate_mod.py", "policy.json", workflow_path):
             data = (self.root / name).read_bytes()
             blob = subprocess.check_output(
                 ["git", "rev-parse", f"HEAD:{name}"], cwd=self.root, text=True
@@ -33,18 +37,17 @@ class RepositoryAuthorityTests(unittest.TestCase):
                           "sha256": sha256(data).hexdigest(), "size_bytes": len(data)})
         config = {"mode": "identity"}
         dependencies = {"python": ">=3.12"}
-        manifest = {
-            "schema_version": "1.0", "authority_id": "fixture-authority",
-            "files": files, "policy_path": "policy.json",
-            "policy_sha256": sha256((self.root / "policy.json").read_bytes()).hexdigest(),
-            "candidate_specs": {"identity": {
+        manifest = complete_authority_manifest(
+            self.root, authority_id="fixture-authority", files=files,
+            policy_path="policy.json",
+            policy_sha256=sha256((self.root / "policy.json").read_bytes()).hexdigest(),
+            candidate_specs={"identity": {
                 "version": "identity-v1", "source_path": "candidate_mod.py",
                 "callable_qualname": "predict", "config_sha256": digest(config),
                 "dependencies_sha256": digest(dependencies),
             }},
-            "required_artifacts": ["report.json", "checkpoint.json", "receipts", "logs"],
-            "public_fixture_development_only": True,
-        }
+            required_artifacts=["report.json", "checkpoint.json", "receipts", "logs"],
+        )
         (self.root / "authority.json").write_text(json.dumps(manifest, sort_keys=True))
         subprocess.run(["git", "add", "authority.json"], cwd=self.root, check=True)
         subprocess.run(["git", "commit", "-qm", "authority"], cwd=self.root, check=True)
