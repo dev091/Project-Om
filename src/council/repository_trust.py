@@ -16,6 +16,7 @@ import inspect
 import json
 import re
 import subprocess
+import unicodedata
 
 
 _HEX40 = re.compile(r"[0-9a-f]{40}")
@@ -40,9 +41,28 @@ def _git(root: Path, *args: str, text: bool = False) -> bytes | str:
 
 
 def _repo_path(value: Any, field: str) -> str:
-    if not isinstance(value, str) or not value or Path(value).is_absolute() or ".." in Path(value).parts:
-        raise ValueError(f"{field} must be a repository-relative path")
+    if not isinstance(value, str) or not value or len(value.encode("utf-8")) > 4096:
+        raise ValueError(f"{field} must be a canonical repository-relative path")
+    if "\\" in value or any(
+        character == "\x00" or unicodedata.category(character) in {"Cc", "Cf", "Cs"}
+        for character in value
+    ):
+        raise ValueError(f"{field} must be a canonical repository-relative path")
+    path = Path(value)
+    if (path.is_absolute() or ".." in path.parts or "." in path.parts
+            or str(path) != value):
+        raise ValueError(f"{field} must be a canonical repository-relative path")
     return value
+
+
+def _workflow_path(value: Any) -> str:
+    path = _repo_path(value, "execution_workflow.path")
+    parsed = Path(path)
+    if (parsed.parent != Path(".github/workflows")
+            or parsed.suffix not in {".yml", ".yaml"}
+            or parsed.stem.casefold() in {"latest", "generic", "workflow", "dispatch"}):
+        raise ValueError("execution workflow path must identify one exact workflow")
+    return path
 
 
 @dataclass(frozen=True)
@@ -77,6 +97,7 @@ class RepositoryAuthority:
     files: Mapping[str, AuthenticatedFile]
     candidate_specs: Mapping[str, Mapping[str, Any]]
     required_artifacts: tuple[str, ...]
+    execution_workflow: AuthenticatedFile
     public_fixture_development_only: bool
     _verification_token: object
 
@@ -183,7 +204,8 @@ def load_repository_authority(
         raise ValueError("invalid authority manifest") from exc
     required = {
         "schema_version", "authority_id", "files", "policy_path", "policy_sha256",
-        "candidate_specs", "required_artifacts", "public_fixture_development_only",
+        "candidate_specs", "required_artifacts", "execution_workflow",
+        "public_fixture_development_only",
     }
     if set(value) != required or value["schema_version"] not in {"1.0", "2.0"}:
         raise ValueError("unsupported or incomplete authority manifest")
@@ -219,6 +241,23 @@ def load_repository_authority(
         files[path] = AuthenticatedFile(path, blob, item["sha256"], item["size_bytes"])
     if policy_path not in files:
         raise ValueError("trusted policy must be included in authority files")
+    workflow_record = value["execution_workflow"]
+    if (not isinstance(workflow_record, dict)
+            or set(workflow_record) != {"path", "git_blob_sha", "sha256", "size_bytes"}):
+        raise ValueError("execution workflow identity is incomplete")
+    workflow_path = _workflow_path(workflow_record.get("path"))
+    if (not _HEX40.fullmatch(workflow_record.get("git_blob_sha", ""))
+            or not _HEX64.fullmatch(workflow_record.get("sha256", ""))
+            or not isinstance(workflow_record.get("size_bytes"), int)
+            or isinstance(workflow_record.get("size_bytes"), bool)
+            or workflow_record["size_bytes"] < 0):
+        raise ValueError("execution workflow identity is malformed")
+    execution_workflow = AuthenticatedFile(
+        workflow_path, workflow_record["git_blob_sha"],
+        workflow_record["sha256"], workflow_record["size_bytes"],
+    )
+    if files.get(workflow_path) != execution_workflow:
+        raise ValueError("execution workflow is not exactly bound in authority files")
     specs = value["candidate_specs"]
     if not isinstance(specs, dict):
         raise ValueError("candidate_specs must be an object")
@@ -245,6 +284,6 @@ def load_repository_authority(
         manifest_git_blob_sha=manifest_blob, manifest_sha256=sha256(manifest_bytes).hexdigest(),
         authority_id=value["authority_id"], policy=policy, policy_sha256=value["policy_sha256"],
         files=files, candidate_specs=specs, required_artifacts=tuple(artifacts),
-        public_fixture_development_only=True,
+        execution_workflow=execution_workflow, public_fixture_development_only=True,
         _verification_token=_VERIFIED_AUTHORITY_TOKEN,
     )
