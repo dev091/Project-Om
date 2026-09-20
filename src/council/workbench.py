@@ -930,7 +930,7 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         if not stable_parent:
             raise RuntimeError("identity_changed")
 
-        provenance = growth_provenance(children_before, children_after)
+        provenance = growth_provenance(relative, children_before, children_after)
         first = event_row(
             attempt=1, relative=relative, before=first_before, after=first_after,
             depth=depth, directories=directories, consistent=False,

@@ -19,9 +19,9 @@ jobs:
     env:
       EXACT_HEAD: ${{ github.event.pull_request.head.sha }}
       EXACT_BASE: 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
-      WORKBENCH_BLOB: 1b253c7dfff2282689493714b6df75cfadd77904
+      WORKBENCH_BLOB: cf688b40a02b236bebb5d63635db9fe562ce0a85
       TEST_BLOB: 2cef1475026fd5f4605c5ccb97527a97655e12a7
-      MANIFEST_BLOB: 9d2b0c96de2a3ad338a4186f56e80ea46953ae5b
+      MANIFEST_BLOB: bc27280fcbb5e1d1908e0f925c68f547e1e2e59a
       EVIDENCE: /tmp/cycle246-evidence
       PROJECT_OM_RAW_TASK_CACHE_EVIDENCE: /tmp/cycle246-evidence/raw-task-cache
     steps:
@@ -230,7 +230,7 @@ jobs:
           for path in receipts:
               row=json.loads(path.read_text())
               cache=row["python_cache"]
-              assert cache["schema_version"]=="1.3" and cache["descriptor_events"]
+              assert cache["schema_version"]=="1.4" and cache["descriptor_events"]
               assert cache["cleanup"]["attempted"] is True
               topology=[e for e in cache["descriptor_events"]
                         if e["action"]=="topology_observation"]
