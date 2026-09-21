@@ -136,6 +136,18 @@ class ExactRevisionDispatcherTests(unittest.TestCase):
         self.assertIn("final-verdict.txt", self.text)
         self.assertIn("if: ${{ always() }}\n        uses: actions/upload-artifact@v4", self.text)
 
+    def test_repository_backed_dispatcher_identity_precedes_candidate_work(self):
+        authority = self.text.index("dispatcher-authority/by-revision")
+        candidate_validation = self.text.index(
+            '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]'
+        )
+        candidate_fetch = self.text.index(
+            'git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"'
+        )
+        self.assertLess(authority, candidate_validation)
+        self.assertLess(candidate_validation, candidate_fetch)
+        self.assertIn("project_om_reviewed_dispatcher_authority", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()
