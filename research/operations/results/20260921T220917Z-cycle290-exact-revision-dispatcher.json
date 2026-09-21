@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T220917Z-cycle290-exact-revision-dispatcher",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle290_exact_revision_dispatcher_impl",
+  "team": "software_engineering",
+  "role": "integration_engineer",
+  "started_at": "2026-09-21T22:09:17Z",
+  "completed_at": "2026-09-21T22:20:31Z",
+  "status": "completed",
+  "verdict": "IMPLEMENTATION_GREEN_REVIEW_PENDING_NOT_ACCEPTED",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "operations_revision_at_selection": "30f8b96dff5c70e2293b6360d042009a5a0cf2df",
+    "cycle290_start_revision": "127bbbdefe5a956fabeade4e7e3506c7300ca6a7",
+    "pr237_revision": "0b6d6c1eca25073128591fd9ca232a2a4e5d0373",
+    "pr237_tree": "a0dd48329f98904bfa978f089cfb277ef8ac8305"
+  },
+  "candidate": {
+    "pull_request": 238,
+    "url": "https://github.com/dev091/Project-Om/pull/238",
+    "draft": true,
+    "base": "main",
+    "branch": "feat/cycle290-exact-revision-dispatcher",
+    "revision": "f55d9710421b75e470f407005c1fc76c79470984",
+    "tree": "8fe4756fbba59eb8e9c89a5e3eb24c6bae4ac2cb",
+    "changed_files": 3,
+    "additions": 416,
+    "deletions": 0,
+    "ahead_by": 5,
+    "behind_by": 0
+  },
+  "artifacts": {
+    "workflow": {
+      "path": ".github/workflows/cycle290-exact-revision-dispatch.yml",
+      "git_blob_sha": "2caba84bf7a02dbaf886b48ea1402a3fcead3574",
+      "sha256": "2384944b49e00c759b139b78f9b5414d78806125f2de8903161545ef186b85f3",
+      "size_bytes": 13134
+    },
+    "validator": {
+      "path": "scripts/validate_cycle290_dispatcher.py",
+      "git_blob_sha": "1ebfb6060f30bb482f64a997619b8d9ac425b060",
+      "sha256": "d1dc1b028354f64baeec1e2fa577d2280069f76dac36647c1da50c88943d73e3",
+      "size_bytes": 3736
+    },
+    "tests": {
+      "path": "tests/test_cycle290_exact_revision_dispatcher.py",
+      "git_blob_sha": "a9f3b4ec0520e09bd7cdcc1981b215495d525133",
+      "sha256": "ea2da6ee0318976f2354fa23e49746a2a9379432b4da3d9856be47ae5dcbf1ac",
+      "size_bytes": 2049
+    }
+  },
+  "tests": {
+    "validator": {
+      "passed": 1,
+      "failed": 0
+    },
+    "unit": {
+      "passed": 2,
+      "failed": 0
+    },
+    "static_attacks": {
+      "passed": 12,
+      "failed": 0,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "yaml_parse": {
+      "passed": 1,
+      "failed": 0
+    },
+    "compile": {
+      "passed": 1,
+      "failed": 0
+    },
+    "repository_ci": {
+      "run_id": 35662054801,
+      "job_id": 106539323441,
+      "conclusion": "success",
+      "passed": 43,
+      "failed": 0
+    }
+  },
+  "boundaries": {
+    "feature_workflow_currently_dispatchable": false,
+    "requires_reviewed_default_branch_merge": true,
+    "dispatch_started": false,
+    "workflow_runs_started": 0,
+    "authority_published": false,
+    "merge_performed": false,
+    "review_pending": true,
+    "accepted": false
+  },
+  "retained_failures": [
+    "Cycle 289 NO RUN remains authoritative: the feature workflow was not default-branch callable.",
+    "Cycle 282 intermittent package mismatch remains retained and is not relabeled accepted.",
+    "Cycle 283-287 reconstruction/readiness failures remain retained."
+  ],
+  "next_task": {
+    "task_id": "P1-I01-trigger-review",
+    "team": "safety_ethics_governance",
+    "role": "skeptic_red_team",
+    "question": "Independently review exact PR238 head for trigger availability, least privilege, safe input handling, exact-revision equality, repository-backed operations authority/readiness closure, workflow identity, attack resistance, artifact retention, and the default-branch activation boundary.",
+    "exact_revision": "f55d9710421b75e470f407005c1fc76c79470984",
+    "must_not_merge_or_dispatch": true
+  },
+  "phase1": {
+    "status": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  }
+}
