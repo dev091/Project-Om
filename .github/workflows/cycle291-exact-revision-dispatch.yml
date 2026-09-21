@@ -1,5 +1,6 @@
 # Operational dispatch contract: this workflow is callable only after reviewed merge
-# to the default branch, and every API/CLI dispatch MUST supply ref=main.
+# to a protected default branch, every API/CLI dispatch MUST supply ref=main, and an
+# immutable operations record MUST bind the reviewed default-branch workflow bytes.
 name: Cycle 291 authorized exact-revision evidence
 
 on:
@@ -49,10 +50,79 @@ jobs:
           git ls-remote --exit-code --heads origin refs/heads/main
           remote_main="$(git ls-remote --exit-code --heads origin refs/heads/main | awk 'NR == 1 { print $1 }')"
           test "$remote_main" = "$default_head"
+          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
+          operations_head="$(git rev-parse refs/remotes/origin/om-research-operations)"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+
+          repository = os.environ["DISPATCH_REPOSITORY"]
+          dispatcher = os.environ["DISPATCH_WORKFLOW_SHA"]
+          evidence = os.environ["EVIDENCE"]
+          operations_head = subprocess.check_output(
+              ["git", "rev-parse", "refs/remotes/origin/om-research-operations"], text=True
+          ).strip()
+          hex40 = re.compile(r"[0-9a-f]{40}\Z")
+          path = f"research/operations/dispatcher-authority/by-revision/{dispatcher}.json"
+          record = json.loads(subprocess.check_output(["git", "show", f"{operations_head}:{path}"]))
+          if type(record) is not dict or set(record) != {
+              "kind", "repository", "ref", "dispatcher_revision",
+              "dispatcher_tree_sha", "workflow"
+          }:
+              raise SystemExit("invalid dispatcher authority schema")
+          if record["kind"] != "project_om_reviewed_dispatcher_authority":
+              raise SystemExit("wrong dispatcher authority kind")
+          if record["repository"] != repository or record["ref"] != "refs/heads/main":
+              raise SystemExit("dispatcher repository/ref mismatch")
+          if record["dispatcher_revision"] != dispatcher:
+              raise SystemExit("dispatcher revision mismatch")
+          tree = subprocess.check_output(
+              ["git", "rev-parse", f"{dispatcher}^{{tree}}"], text=True
+          ).strip()
+          if record["dispatcher_tree_sha"] != tree:
+              raise SystemExit("dispatcher tree mismatch")
+          workflow = record["workflow"]
+          expected_path = ".github/workflows/cycle291-exact-revision-dispatch.yml"
+          if type(workflow) is not dict or set(workflow) != {
+              "path", "git_blob_sha", "sha256", "size_bytes"
+          } or workflow["path"] != expected_path:
+              raise SystemExit("invalid dispatcher workflow identity")
+          if type(workflow["size_bytes"]) is not int or type(workflow["size_bytes"]) is bool:
+              raise SystemExit("invalid dispatcher workflow size")
+          data = subprocess.check_output(["git", "show", f"{dispatcher}:{expected_path}"])
+          blob = subprocess.check_output(
+              ["git", "rev-parse", f"{dispatcher}:{expected_path}"], text=True
+          ).strip()
+          if not hex40.fullmatch(blob) or blob != workflow["git_blob_sha"]:
+              raise SystemExit("dispatcher workflow blob mismatch")
+          if len(data) != workflow["size_bytes"]:
+              raise SystemExit("dispatcher workflow size mismatch")
+          if hashlib.sha256(data).hexdigest() != workflow["sha256"]:
+              raise SystemExit("dispatcher workflow sha256 mismatch")
+          proof = {
+              "operations_head": operations_head,
+              "authority_path": path,
+              "dispatcher_revision": dispatcher,
+              "dispatcher_tree_sha": tree,
+              "workflow": workflow,
+          }
+          with open(
+              os.path.join(evidence, "dispatcher-authority-proof.json"),
+              "w",
+              encoding="utf-8",
+          ) as handle:
+              json.dump(proof, handle, indent=2, sort_keys=True)
+              handle.write("\n")
+          print("repository-backed dispatcher authority PASS")
+          PY
           printf '%s\n' "$DISPATCH_REPOSITORY" > "$EVIDENCE/dispatcher-repository.txt"
           printf '%s\n' "$DISPATCH_REF" > "$EVIDENCE/dispatcher-ref.txt"
           printf '%s\n' "$DISPATCH_WORKFLOW_SHA" > "$EVIDENCE/dispatcher-workflow-sha.txt"
           printf '%s\n' "$remote_main" > "$EVIDENCE/default-branch-head.txt"
+          printf '%s\n' "$operations_head" > "$EVIDENCE/operations-head.txt"
           git rev-parse HEAD^{tree} > "$EVIDENCE/dispatcher-tree.txt"
 
       - name: Initialize evidence and validate dispatcher contract
@@ -70,12 +140,10 @@ jobs:
           exec > >(tee -a "$EVIDENCE/dispatcher.log") 2>&1
           git ls-remote --exit-code --heads origin | awk -v sha="$CANDIDATE_REVISION" '$1 == sha { found=1 } END { exit !found }'
           git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"
-          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
           git cat-file -e "$CANDIDATE_REVISION^{commit}"
           resolved_head="$(git rev-parse "$CANDIDATE_REVISION^{commit}")"
           test "$resolved_head" = "$CANDIDATE_REVISION"
           printf '%s\n' "$resolved_head" > "$EVIDENCE/resolved-revision.txt"
-          git rev-parse refs/remotes/origin/om-research-operations > "$EVIDENCE/operations-head.txt"
 
       - name: Authenticate readiness index authority source bytes and reviewed workflow
         run: |
