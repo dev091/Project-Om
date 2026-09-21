@@ -27,16 +27,17 @@ jobs:
       - name: Checkout reviewed dispatcher from the default branch
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
           fetch-depth: 1
 
       - name: Initialize evidence and validate dispatcher contract
         run: |
           set -euo pipefail
-          mkdir -p "$EVIDENCE" "$PYTHONPYCACHEPREFIX"
+          mkdir -p "$EVIDENCE"
           : > "$EVIDENCE/dispatcher.log"
           exec > >(tee -a "$EVIDENCE/dispatcher.log") 2>&1
           [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          mkdir -p "$PYTHONPYCACHEPREFIX"
           python scripts/validate_cycle290_dispatcher.py .github/workflows/cycle290-exact-revision-dispatch.yml
           printf '%s\n' "$CANDIDATE_REVISION" > "$EVIDENCE/requested-revision.txt"
           git rev-parse HEAD > "$EVIDENCE/dispatcher-revision.txt"
@@ -194,6 +195,7 @@ jobs:
           test "$resolved_head" = "$CANDIDATE_REVISION"
           git rev-parse HEAD | tee "$EVIDENCE/source-head.txt"
           git rev-parse HEAD^{tree} | tee "$EVIDENCE/source-tree.txt"
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/pre-status.txt"
           test ! -s "$EVIDENCE/pre-status.txt"
 
