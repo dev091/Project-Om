@@ -494,9 +494,21 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path) -> boo
 
 _IMPROVEMENT_EVIDENCE_PATHS = {
     "numerical/evaluation.json",
-    "development-learning-ledger.jsonl",
+    "numerical/learning-ledger.jsonl",
     "numerical/ledger-entry.json",
     "numerical/ledger-head.json",
+    "numerical/checksum-index.json",
+    "numerical/verification.json",
+    "numerical/runtime-identity.json",
+    "numerical/case-allocation.json",
+    "numerical/operations-authority.json",
+    "numerical/commands.json",
+    "numerical/clean-status.json",
+    "numerical/frozen-candidates.json",
+    "numerical/candidate-inputs.json",
+    "numerical/euler-8-execution.json",
+    "numerical/euler-16-execution.json",
+    "numerical/heun-8-execution.json",
 }
 
 
@@ -548,10 +560,12 @@ def _verify_improvement_evidence(report: dict[str, Any], out: Path,
         return not (_IMPROVEMENT_EVIDENCE_PATHS <= set(task.get("artifacts", ())))
 
     evaluation_bytes = (out / "numerical/evaluation.json").read_bytes()
-    ledger_bytes = (out / "development-learning-ledger.jsonl").read_bytes()
+    ledger_bytes = (out / "numerical/learning-ledger.jsonl").read_bytes()
     entry_bytes = (out / "numerical/ledger-entry.json").read_bytes()
     head_bytes = (out / "numerical/ledger-head.json").read_bytes()
-    if ledger_bytes != entry_bytes:
+    ledger_lines = ledger_bytes.splitlines()
+    if (not ledger_lines or any(not line.strip() for line in ledger_lines)
+            or json.loads(ledger_lines[-1]) != json.loads(entry_bytes)):
         return False
     evaluation = json.loads(evaluation_bytes)
     row = json.loads(entry_bytes)
@@ -569,10 +583,12 @@ def _verify_improvement_evidence(report: dict[str, Any], out: Path,
     plan = next(item for item in report["task_plan"] if item["task_id"] == task["task_id"])
     expected_run = _argument(plan["argv"], "--run-id")
     expected_revision = _argument(plan["argv"], "--source-revision")
-    expected_previous_head = _argument(plan["argv"], "--expected-ledger-head")
+    operations_argument = Path(_argument(plan["argv"], "--operations-root"))
+    operations_identity = json.loads((out / "numerical/operations-authority.json").read_bytes())
+    expected_previous_head = operations_identity.get("previous_ledger_head")
     if (_argument(plan["argv"], "--output") != "{workbench_output}/numerical"
-            or _argument(plan["argv"], "--ledger")
-            != "{workbench_output}/development-learning-ledger.jsonl"):
+            or not operations_argument.is_absolute()
+            or str(operations_argument).startswith(str(out))):
         return False
 
     authority_identity = {
@@ -594,25 +610,21 @@ def _verify_improvement_evidence(report: dict[str, Any], out: Path,
             }):
         return False
 
-    baseline_id = _candidate_identity(authority, evaluation["baseline_version"])
-    recommended_id = _candidate_identity(authority, evaluation["recommended_version"])
-    candidates = {
-        candidate["version"]: candidate for candidate in evaluation["candidate_development"]
-    }
-    if (evaluation["baseline_development"]["identity_sha256"] != baseline_id
-            or evaluation["baseline_validation"]["identity_sha256"] != baseline_id
-            or evaluation["candidate_validation"]["identity_sha256"] != recommended_id
-            or candidates[evaluation["recommended_version"]]["identity_sha256"] != recommended_id):
+    frozen = json.loads((out / "numerical/frozen-candidates.json").read_bytes())
+    runtime = json.loads((out / "numerical/runtime-identity.json").read_bytes())
+    clean = json.loads((out / "numerical/clean-status.json").read_bytes())
+    candidate_inputs = json.loads((out / "numerical/candidate-inputs.json").read_bytes())
+    if (set(evaluation.get("candidate_identities", {})) != set(frozen)
+            or any(evaluation["candidate_identities"].get(name) != item.get("identity_sha256")
+                   for name, item in frozen.items())
+            or evaluation.get("runtime_identity_sha256") != runtime.get("identity_sha256")
+            or any(set(item) != {"case_id", "inputs"} for item in candidate_inputs)
+            or clean != {"clean": True, "post": "", "pre": ""}):
         return False
 
     return (
-        head.get("schema_version") == "1.0"
+        head.get("schema_version") == "2.0"
         and head.get("authority_id") == authority.authority_id
-        and head.get("manifest_git_blob_sha") == authority.manifest_git_blob_sha
-        and head.get("development_digest") == evaluation.get("development_digest")
-        and head.get("validation_digest") == evaluation.get("validation_digest")
-        and head.get("baseline_identity_sha256") == baseline_id
-        and head.get("recommended_identity_sha256") == recommended_id
         and head.get("evaluation_report_sha256") == evaluation_hash
         and head.get("ledger_sequence") == row.get("sequence")
         and head.get("previous_ledger_head") == expected_previous_head
@@ -625,6 +637,14 @@ def _verify_improvement_evidence(report: dict[str, Any], out: Path,
         and evaluation.get("production_promotion_performed") is False
         and evaluation.get("scientific_capability_certified") is False
         and evaluation.get("policy") == dict(authority.policy)
+        and evaluation.get("allocation_sha256") == authority.files[authority.case_allocation_path].sha256
+        and evaluation.get("operations_ledger_authority") == {
+            key: operations_identity[key] for key in (
+                "operations_revision", "readiness_path", "pointer_path", "ledger_path",
+                "reservation_id", "identity_sha256",
+            )
+        }
+        and bool(evaluation.get("validation_case_identities"))
     )
 
 

@@ -76,6 +76,7 @@ class RepositoryAuthority:
     policy_sha256: str
     files: Mapping[str, AuthenticatedFile]
     candidate_specs: Mapping[str, Mapping[str, Any]]
+    case_allocation_path: str | None
     required_artifacts: tuple[str, ...]
     public_fixture_development_only: bool
     _verification_token: object
@@ -185,6 +186,8 @@ def load_repository_authority(
         "schema_version", "authority_id", "files", "policy_path", "policy_sha256",
         "candidate_specs", "required_artifacts", "public_fixture_development_only",
     }
+    if value.get("schema_version") == "2.0":
+        required.add("case_allocation_path")
     if set(value) != required or value["schema_version"] not in {"1.0", "2.0"}:
         raise ValueError("unsupported or incomplete authority manifest")
     if value["public_fixture_development_only"] is not True:
@@ -223,13 +226,26 @@ def load_repository_authority(
     if not isinstance(specs, dict):
         raise ValueError("candidate_specs must be an object")
     for candidate_id, spec in specs.items():
-        if not isinstance(candidate_id, str) or set(spec) != {
+        expected_spec = {
             "version", "source_path", "callable_qualname", "config_sha256", "dependencies_sha256"
-        }:
+        }
+        if value["schema_version"] == "2.0":
+            expected_spec.add("dependency_modules")
+        if not isinstance(candidate_id, str) or set(spec) != expected_spec:
             raise ValueError("invalid candidate specification")
         if spec["source_path"] not in files or not _HEX64.fullmatch(spec["config_sha256"]) \
                 or not _HEX64.fullmatch(spec["dependencies_sha256"]):
             raise ValueError("candidate specification is not bound to authority")
+        if value["schema_version"] == "2.0" and (
+                not isinstance(spec["dependency_modules"], list) or not spec["dependency_modules"]
+                or len(spec["dependency_modules"]) != len(set(spec["dependency_modules"]))
+                or any(not isinstance(name, str) or not name for name in spec["dependency_modules"])):
+            raise ValueError("candidate dependency closure must be nonempty unique module names")
+    allocation_path = value.get("case_allocation_path")
+    if value["schema_version"] == "2.0":
+        allocation_path = _repo_path(allocation_path, "case_allocation_path")
+        if allocation_path not in files:
+            raise ValueError("case allocation must be bound to repository authority")
     artifacts = value["required_artifacts"]
     if not isinstance(artifacts, list) or not artifacts or any(not isinstance(x, str) or not x for x in artifacts):
         raise ValueError("required_artifacts must be nonempty strings")
@@ -244,7 +260,8 @@ def load_repository_authority(
         root=root, source_revision=resolved, manifest_path=manifest_path,
         manifest_git_blob_sha=manifest_blob, manifest_sha256=sha256(manifest_bytes).hexdigest(),
         authority_id=value["authority_id"], policy=policy, policy_sha256=value["policy_sha256"],
-        files=files, candidate_specs=specs, required_artifacts=tuple(artifacts),
+        files=files, candidate_specs=specs, case_allocation_path=allocation_path,
+        required_artifacts=tuple(artifacts),
         public_fixture_development_only=True,
         _verification_token=_VERIFIED_AUTHORITY_TOKEN,
     )
