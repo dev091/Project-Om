@@ -120,7 +120,9 @@ def main() -> int:
     _write(output / "runtime-identity.json", runtime)
     _write(output / "case-allocation.json", allocation)
     _write(output / "operations-authority.json", {
-        "operations_revision": lease.operations_revision,
+        "operations_revision": lease.operations_revision, "origin_url": lease.origin_url,
+        "remote_branch": lease.remote_branch, "execution_nonce": lease.execution_nonce,
+        "run_id": lease.run_id,
         "readiness_path": lease.readiness_path, "pointer_path": lease.pointer_path,
         "ledger_path": lease.ledger_path, "reservation_id": lease.reservation_id,
         "previous_ledger_head": lease.expected_head,
