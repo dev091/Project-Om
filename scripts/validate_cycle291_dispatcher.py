@@ -167,8 +167,23 @@ def validate_text(text: str) -> list[str]:
         ('test "$DISPATCH_WORKFLOW_SHA" = "$default_head"', "workflow-sha-head-equality-missing"),
         ('test "$remote_main" = "$default_head"', "remote-main-head-equality-missing"),
         ('git ls-remote --exit-code --heads origin refs/heads/main', "remote-main-proof-missing"),
+        ('git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations', "dispatcher-operations-fetch-missing"),
     ):
         _require_active(identity, exact, code, errors)
+    if "python - <<'PY'" not in _active_shell_lines(identity):
+        errors.append("dispatcher-authority-python-not-active")
+    for token in (
+        "dispatcher-authority/by-revision",
+        "project_om_reviewed_dispatcher_authority",
+        "dispatcher_revision",
+        "dispatcher_tree_sha",
+        ".github/workflows/cycle291-exact-revision-dispatch.yml",
+        "git_blob_sha",
+        "sha256",
+        "size_bytes",
+    ):
+        if token not in identity:
+            errors.append(f"dispatcher-authority-missing:{token}")
 
     initialize = _run_step(steps, EXPECTED_STEPS[2], errors)
     _require_active(
@@ -191,9 +206,6 @@ def validate_text(text: str) -> list[str]:
         ('test "$resolved_head" = "$CANDIDATE_REVISION"', "candidate-fetch-head-equality-missing"),
     ):
         _require_active(fetch, exact, code, errors)
-    if "refs/heads/om-research-operations:refs/remotes/origin/om-research-operations" not in fetch:
-        errors.append("operations-fetch-missing")
-
     authority = _run_step(steps, EXPECTED_STEPS[4], errors)
     active_authority = _active_shell_lines(authority)
     if "python - <<'PY'" not in active_authority:
