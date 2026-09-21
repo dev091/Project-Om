@@ -1,0 +1,20 @@
+{"attempt": "exact-prefix-seed-23", "order": "exact-prefix", "pythonhashseed": "23", "test_ids": ["unittest.loader._FailedTest.test_protected_evaluation", "unittest.loader._FailedTest.test_operations_receipt", "tests.test_workbench.WorkbenchCliPackageTests.test_one_reserved_parent_cannot_produce_sibling_runs", "tests.test_workbench.WorkbenchCliPackageTests.test_standalone_verifier_rejects_cross_artifact_contradictions", "tests.test_workbench.WorkbenchCliPackageTests.test_success_package_contains_full_evaluation_and_exact_ledger_row", "tests.test_workbench.WorkbenchTests.test_authentic_topology_pair_is_raw_and_semantically_bound", "tests.test_workbench.WorkbenchTests.test_bad_limits_rejected", "tests.test_workbench.WorkbenchTests.test_batch_budget_leaves_other_jobs_unexecuted", "tests.test_workbench.WorkbenchTests.test_cache_byte_and_entry_limits_fail_closed_with_observed_counts", "tests.test_workbench.WorkbenchTests.test_cache_cleanup_interruption_is_bounded_by_independent_deadline", "tests.test_workbench.WorkbenchTests.test_cache_regressions_replay_under_distinct_hash_seeds", "tests.test_workbench.WorkbenchTests.test_caller_python_cache_prefix_aliases_are_ignored", "tests.test_workbench.WorkbenchTests.test_checkpoint_and_receipts_persisted", "tests.test_workbench.WorkbenchTests.test_checkpoint_must_remain_in_hashed_artifact_manifest", "tests.test_workbench.WorkbenchTests.test_child_inherited_pipe_cannot_hang_forever", "tests.test_workbench.WorkbenchTests.test_closed_cleanup_causality_rejects_rehashed_cross_field_attacks", "tests.test_workbench.WorkbenchTests.test_command_source_receipt_tampering_detected", "tests.test_workbench.WorkbenchTests.test_compileall_cache_is_external_bounded_and_checkout_stays_clean"]}
+test_protected_evaluation (unittest.loader._FailedTest.test_protected_evaluation) ... ERROR
+
+======================================================================
+ERROR: test_protected_evaluation (unittest.loader._FailedTest.test_protected_evaluation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_protected_evaluation
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/617a0719676d/cycle281-work/exact-prefix-seed-23/tests/test_protected_evaluation.py", line 11, in <module>
+    from src.council.protected_evaluation import (
+ModuleNotFoundError: No module named 'src.council.protected_evaluation'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
