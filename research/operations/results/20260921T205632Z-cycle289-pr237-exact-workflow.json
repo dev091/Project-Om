@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T205632Z-cycle289-pr237-exact-workflow",
+  "task_id": "P1-I01",
+  "team": "software_engineering",
+  "role": "integration_engineer",
+  "runtime_id": "/root/cycle289_pr237_exact_workflow",
+  "started_at_utc": "2026-09-21T20:56:32Z",
+  "completed_at_utc": "2026-09-21T21:08:00Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pr": 237,
+    "revision": "0b6d6c1eca25073128591fd9ca232a2a4e5d0373",
+    "tree": "a0dd48329f98904bfa978f089cfb277ef8ac8305",
+    "branch": "feat/cycle288-diagnostic-authentication-split"
+  },
+  "source_heads": {
+    "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr3": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "pr229": "bb177013ba9488a53ceeb086f535fc6b1593618c",
+    "pr235": "a760e8bcfea06c56db2925655dfc29d2bffa04f1",
+    "pr236": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "pr237": "0b6d6c1eca25073128591fd9ca232a2a4e5d0373"
+  },
+  "workflow": {
+    "path": ".github/workflows/cycle279-reviewed-integration-evidence.yml",
+    "git_blob_sha": "c17c6f39f3dbbbb70b16e52ce55da2d5af0af329",
+    "sha256": "50df3e409a8ac6e6f61888687208c66a0c779839e31324d151c98d1c0ea7aebe",
+    "size_bytes": 5391,
+    "triggers": {
+      "push_branches": [
+        "integration/phase1-pr1-pr2-20260911"
+      ],
+      "pull_request_branches": [
+        "main"
+      ],
+      "workflow_dispatch": false,
+      "repository_dispatch": false
+    },
+    "checkout_ref": "${{ github.event.pull_request.head.sha || github.sha }}"
+  },
+  "authority": {
+    "authority_commit": "f36165d002704a841a266edf407a903cc3bf8278",
+    "authority_blob": "3da6a7899bbfeddc2dcbb8d7226c15f9285c5609",
+    "index_commit": "ad49fe315689f10aadfe295332948e5efa405684",
+    "index_blob": "524422af299c8ed7ed216f22aad996a241e26a67",
+    "readiness_commit": "c32f44bf15c5e05d1b74880e0b13792cd154d53d",
+    "readiness_blob": "24d7508c539cb6bf907c8d683a8b1ff2faa0b4a9",
+    "candidate_binding_verified": true
+  },
+  "dispatch": {
+    "attempts": 0,
+    "retries": 0,
+    "run_id": null,
+    "run_url": null,
+    "blocker_code": "NO_AUTHORIZED_EXACT_HEAD_TRIGGER",
+    "explanation": "The authority-bound committed workflow has no workflow_dispatch or repository_dispatch trigger, and its existing triggers do not match PR237. Starting it would require out-of-scope PR/base/branch/workflow mutation and could trigger multiple workflows."
+  },
+  "execution": {
+    "runs_seen_for_exact_head": 0,
+    "jobs": 0,
+    "steps": 0,
+    "artifacts": 0,
+    "logs_inspected": false,
+    "artifact_inspected": false
+  },
+  "evidence": {
+    "start_commit": "4a448b63f1a0d845b8aee67850a83e4234e83923",
+    "log_commit": "75d4ed861f3a40e885cc5e457a6491f582c3ded9",
+    "log_path": "research/operations/logs/20260921T205632Z-cycle289-pr237-exact-workflow.log",
+    "log_blob_sha": "b7023a603026dc049e9bb1e417d45657c97af86c",
+    "log_sha256": "4d7b2f0a838217fa22794e183f41d5787cee8988f149e99875c6caf9022f078f",
+    "log_size_bytes": 3497
+  },
+  "verdict": "FAILED_CLOSED / NO_RUN / NOT_REVIEW_READY / NOT_ACCEPTED",
+  "review_eligible": false,
+  "accepted": false,
+  "independent_review_started": false,
+  "phase1": "IN_PROGRESS",
+  "source_bodies_verified": "0/4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY",
+  "next_task": "Create a fresh versioned successor workflow with a repository-authorized manual trigger that validates an immutable exact revision input, then independently review trigger semantics before dispatch. Preserve this no-run failure."
+}
