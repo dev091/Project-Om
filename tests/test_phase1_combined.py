@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from src.council.orchestrator import CouncilOrchestrator
 from src.council.protected_evaluation import freeze_candidate, observed_runtime_identity
@@ -91,14 +92,26 @@ class Phase1CombinedTests(unittest.TestCase):
                 ),
             ]
             out = Path(directory) / "batch"
-            report = run_batch(
-                tasks, root=ROOT, output_dir=out, authority=authority,
-                limits=WorkLimits(), run_id="integration-failure-fixture",
-            )
-            self.assertFalse(report["all_succeeded"])
-            self.assertEqual(report["tasks"][1]["status"], "blocked_dependency")
-            self.assertIsNone(report["tasks"][1]["pid"])
-            self.assertTrue(verify_batch_report(report, out, authority))
+            source_record = {
+                "candidate_tree_sha": subprocess.check_output(
+                    ["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True,
+                ).strip(),
+            }
+            # This unit test injects a failed task; it does not publish or mint
+            # production authority.  The runtime path still requires the
+            # operations loader, whose validated return is isolated here.
+            with mock.patch(
+                "src.council.workbench._load_operations_source_authority",
+                return_value=(authority, source_record, {}),
+            ):
+                report = run_batch(
+                    tasks, root=ROOT, output_dir=out, authority=authority,
+                    limits=WorkLimits(), run_id="integration-failure-fixture",
+                )
+                self.assertFalse(report["all_succeeded"])
+                self.assertEqual(report["tasks"][1]["status"], "blocked_dependency")
+                self.assertIsNone(report["tasks"][1]["pid"])
+                self.assertTrue(verify_batch_report(report, out, authority))
 
 
 if __name__ == "__main__":
