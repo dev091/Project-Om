@@ -26,7 +26,7 @@ from .improvement_ledger import EMPTY_LEDGER_HEAD, read_ledger, record_cycle
 from .repository_trust import RepositoryAuthority
 
 
-ALLOCATION_PATH = "research/operations/evaluation-case-allocation-v3.json"
+ALLOCATION_PATH = "research/operations/evaluation-case-allocation-v4.json"
 WORKFLOW_PATH = ".github/workflows/cycle271-workbench-evidence.yml"
 OPERATIONS_READINESS_PATH = "research/operations/workbench/readiness/cycle271.json"
 OPERATIONS_AUTHORITY_PATH = "research/operations/workbench/authorities/cycle271.json"
