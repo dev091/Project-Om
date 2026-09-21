@@ -5,9 +5,11 @@ import json
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
+from src.council.repository_trust import load_repository_authority
 from src.council.workbench import (
-    _hash, _load_operations_source_authority,
+    _hash,
     build_operations_diagnostic_index, build_operations_evidence_candidate,
 )
 
@@ -15,7 +17,23 @@ from src.council.workbench import (
 class CandidateOnlyEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[1]
-        self.authority, self.source, _ = _load_operations_source_authority(self.root)
+        # Unit-test construction is repository-derived but never an external
+        # authentication claim.  Production candidate indexing still invokes
+        # the operations readiness loader; each call below patches only its
+        # already-validated return so unpublished candidates can test attacks.
+        self.authority = load_repository_authority(self.root, revision="HEAD")
+        self.source = {
+            "candidate_tree_sha": subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{tree}"], cwd=self.root, text=True,
+            ).strip(),
+        }
+
+    def candidate_index(self, root):
+        with mock.patch(
+            "src.council.workbench._load_operations_source_authority",
+            return_value=(self.authority, self.source, {}),
+        ):
+            return build_operations_evidence_candidate(root)
 
     def transcript(self, *, foreign=False, empty=False):
         revision = ("f" * 40) if foreign else self.authority.source_revision
@@ -53,7 +71,7 @@ class CandidateOnlyEvidenceTests(unittest.TestCase):
             self.write(root / "candidate-task-cache/prod.transcript.json", self.transcript())
             self.write(root / "diagnostic-task-cache/fixture.transcript.json", self.transcript(foreign=True))
             with self.assertRaises(ValueError):
-                build_operations_evidence_candidate(root)
+                self.candidate_index(root)
             diagnostic = build_operations_diagnostic_index(root)
             self.assertEqual(diagnostic["authentication_status"], "NON_AUTHENTICATING")
             self.assertEqual(diagnostic["record_count"], 1)
@@ -77,7 +95,7 @@ class CandidateOnlyEvidenceTests(unittest.TestCase):
                 path = root / f"candidate-task-cache/{index}.transcript.json"
                 self.write(path, row)
                 with self.subTest(key=index), self.assertRaises(ValueError):
-                    build_operations_evidence_candidate(root)
+                    self.candidate_index(root)
                 path.unlink()
 
     def test_zero_candidate_transcripts_is_explicitly_unverified(self):
@@ -85,7 +103,7 @@ class CandidateOnlyEvidenceTests(unittest.TestCase):
             root = Path(tmp)
             (root / "candidate-task-cache").mkdir()
             (root / "diagnostic-task-cache").mkdir()
-            candidate = build_operations_evidence_candidate(root)
+            candidate = self.candidate_index(root)
             self.assertEqual(candidate["authentication_status"], "UNVERIFIED")
             self.assertEqual(candidate["record_count"], 0)
 
@@ -95,7 +113,7 @@ class CandidateOnlyEvidenceTests(unittest.TestCase):
             (root / "diagnostic-task-cache").mkdir()
             self.write(root / "candidate-task-cache/empty.transcript.json", self.transcript(empty=True))
             with self.assertRaises(ValueError):
-                build_operations_evidence_candidate(root)
+                self.candidate_index(root)
 
     def test_mixed_corpus_and_caller_flags_never_authenticate(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -104,21 +122,21 @@ class CandidateOnlyEvidenceTests(unittest.TestCase):
             self.write(root / "candidate-task-cache/exact.transcript.json", exact)
             self.write(root / "candidate-task-cache/foreign.transcript.json", foreign)
             with self.assertRaises(ValueError):
-                build_operations_evidence_candidate(root)
+                self.candidate_index(root)
             (root / "candidate-task-cache/foreign.transcript.json").unlink()
             for key, value in (("authenticated", True), ("caller_selected_authority", "trusted"), ("local_positive_control", True)):
                 trial = dict(exact); trial[key] = value
                 trial["transcript_sha256"] = _hash({k: v for k, v in trial.items() if k != "transcript_sha256"})
                 self.write(root / "candidate-task-cache/exact.transcript.json", trial)
                 with self.subTest(key=key), self.assertRaises(ValueError):
-                    build_operations_evidence_candidate(root)
+                    self.candidate_index(root)
 
     def test_diagnostic_exact_identity_remains_non_authenticating(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); (root / "candidate-task-cache").mkdir()
             self.write(root / "diagnostic-task-cache/exact.transcript.json", self.transcript())
             diagnostic = build_operations_diagnostic_index(root)
-            candidate = build_operations_evidence_candidate(root)
+            candidate = self.candidate_index(root)
             self.assertEqual(diagnostic["authentication_status"], "NON_AUTHENTICATING")
             self.assertEqual(candidate["authentication_status"], "UNVERIFIED")
             self.assertEqual(candidate["record_count"], 0)
