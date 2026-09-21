@@ -930,10 +930,11 @@ def _cpython_atomic_cache_rename(
         temporary,
     )
     old, new = before[temporary], after[final]
+    shared = set(before) & set(after)
     if (match is None or final != match.group(1)
+            or any(before[name] != after[name] for name in shared)
             or old[1] != new[1] or old[1] != "file"
-            or old[2:8] != new[2:8] or new[7] != 1
-            or new[8] < old[8]):
+            or old[2:9] != new[2:9] or new[7] != 1):
         return None
     return temporary, final
 
@@ -2193,6 +2194,16 @@ def _verify_cache_event_ledger(cache: dict[str, Any], valid_identity: Any) -> li
         }
         if not changed:
             return False
+        atomic_publication = _cpython_atomic_cache_rename(
+            before_rows, final_rows
+        )
+        if atomic_publication is not None:
+            # Cycle 281 captured CPython replacing exactly one numeric-suffixed
+            # temporary bytecode file with its canonical name.  The helper binds
+            # the same inode and all retained metadata/size, and rejects any
+            # additional or mixed change.  Source binding still comes only from
+            # the repository-derived canonical .pyc name.
+            return allowed_pyc(atomic_publication[1])
         for name in changed:
             row = final_rows.get(name)
             if row is None:
