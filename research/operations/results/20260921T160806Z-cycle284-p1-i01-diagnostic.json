@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "kind": "project_om_operation_result",
+  "cycle_id": "20260921T160806Z-cycle284",
+  "task_id": "P1-I01-DIAGNOSTIC",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_identity": "/root/cycle284_pr236_antecedent_order",
+  "started_at": "2026-09-21T16:08:06Z",
+  "ended_at": "2026-09-21T16:16:37Z",
+  "state": "completed",
+  "accepted": false,
+  "review_ready": false,
+  "verdict": "DIAGNOSTIC_ONLY",
+  "candidate": {
+    "pull_request": 236,
+    "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d",
+    "base_pull_request": 3,
+    "base_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "clean_pre": true,
+    "clean_post": true
+  },
+  "matrix": {
+    "natural_cells": 5,
+    "antecedent_tests": 10,
+    "antecedent_failures": 0,
+    "antecedent_errors": 0,
+    "diagnostic_packages_ok": 5,
+    "diagnostic_package_failures": 0,
+    "cycle282_internal_failure_reproduced": false,
+    "source_or_antecedent_order_defect_demonstrated": false
+  },
+  "residue": {
+    "cycle283_signature": {
+      "same_run_id_and_started_at_between_primary_and_orphan": true,
+      "lock_size_bytes": 0,
+      "checkpoint_size_bytes": 2614,
+      "package_state": "building",
+      "tasks": 0
+    },
+    "natural_cycle284_duplicate_signature": {
+      "primary_result_initially_reported_no_residue": true,
+      "late_orphan_same_run_id_and_started_at": true,
+      "package_state": "building",
+      "tasks": 0
+    },
+    "intentional_interruption_control": {
+      "exit_code": -9,
+      "lock_size_bytes": 0,
+      "checkpoint_size_bytes": 2614,
+      "package_state": "building",
+      "tasks": 0
+    },
+    "interpretation": "The residue signature is reproducible by interruption of a duplicate execution image and was observed after the primary Cycle 284 result snapshot. The exact historical host duplication mechanism is not recorded and is not claimed as proven."
+  },
+  "evidence": {
+    "log_path": "research/operations/logs/20260921T160806Z-cycle284/antecedent-order-diagnostic.json",
+    "log_blob_sha": "1cc70695937d82bdfdb9c5caf9e0cfe6e5f53794",
+    "log_sha256": "10a747d0a17f2545f6b4b5be9af57255327328669816c267d08490702a9af405",
+    "log_size_bytes": 8231,
+    "start_commit": "62b68b965eca54f70e068e194d8abb94ef05b1dc",
+    "log_final_commit": "56a1d5c3a285de5ef6ecac411b91e8b616835f3a"
+  },
+  "publication": {
+    "source_modified": false,
+    "workflow_attempted": false,
+    "authority_published": false,
+    "index_published": false,
+    "readiness_published": false,
+    "independent_review_started": false,
+    "merged": false
+  },
+  "blocker": "Cycle 282's generic repository-package mismatch was not reproduced and its clause remains unavailable; historical acceptance remains blocked despite the residue signature diagnosis.",
+  "next_task": "Run one fresh exact-head package diagnostic under a single-invocation guard that records invocation identity before lock creation and aborts on duplication; if all bounded local gates then pass, publish fresh authority/readiness before independent review.",
+  "phase1": {
+    "status": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  }
+}
