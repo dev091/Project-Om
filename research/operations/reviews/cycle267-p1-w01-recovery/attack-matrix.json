@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "cycle": 267,
+  "task_id": "P1-W01-recovery-review-1",
+  "runtime_id": "/root/cycle267_p1w01_recovery_review",
+  "source": {
+    "pull_request": 230,
+    "head": "dec80b32a355307c1e35fa56ce68d261e603076a",
+    "tree": "45d4024d9fe658314275d906967c9de16f41a596"
+  },
+  "summary": {
+    "checks": 19,
+    "passed": 15,
+    "false_accepts": 4,
+    "verdict": "REJECT"
+  },
+  "passed_checks": [
+    "exact repository authority accepted",
+    "allocation reorder retained identity",
+    "allocation subset changed identity",
+    "allocation superset changed identity",
+    "allocation input shift changed identity",
+    "prior case-level overlap rejected when supplied in ledger history",
+    "exact repository ledger seed accepted",
+    "zero/empty ledger head rejected",
+    "changed ledger seed bytes rejected",
+    "live config mutation rejected",
+    "candidate payload contained only case_id and inputs",
+    "zero-second prediction deadline timed out",
+    "intact checksum index accepted",
+    "checksum omission rejected",
+    "checksum relabel rejected"
+  ],
+  "false_accepts": [
+    {
+      "id": "FA-267-01",
+      "gate": "F1 repository-bound case allocation",
+      "reproduction": "Pass an external allocation path and its caller-computed SHA-256 to run_protected_evaluation.",
+      "observed": "The full CLI accepted it and emitted a checksum-verified 14-entry package.",
+      "external_allocation_sha256": "6ad1e7a59a95d75fba5f3a186eee3f24712e5678f142b7526d266aa24f0d16ab",
+      "reason": "The allocation path/digest are not matched to authority.files."
+    },
+    {
+      "id": "FA-267-02",
+      "gate": "F3 dependency closure",
+      "reproduction": "Call observed_runtime_identity([]), then freeze_candidate with the real exact-head RepositoryAuthority.",
+      "observed": "Accepted with zero observed modules and minted frozen identity 22f5a7b470ca198a6249be40f0441347e5b414a1763c7d3924c2dcea01c2dce2.",
+      "reason": "freeze_candidate never binds runtime modules to candidate_specs.dependencies_sha256."
+    },
+    {
+      "id": "FA-267-03",
+      "gate": "F3 repository authority type",
+      "reproduction": "Pass a SimpleNamespace carrying verified=True, candidate_specs and files to freeze_candidate.",
+      "observed": "A frozen identity was minted for a nonexistent callable.",
+      "reason": "freeze_candidate trusts a caller-supplied verified attribute instead of a RepositoryAuthority proof/token."
+    },
+    {
+      "id": "FA-267-04",
+      "gate": "F1/F2 durable validation history and single-writer ledger",
+      "reproduction": "Run the exact evaluator twice from two fresh copies of the same repository genesis ledger.",
+      "observed": "Both packages verified, consumed the same 30/30 validation identities, shared parent 3f519c337801911e063c2169f1de661cf77cb2495ab0fde9e7ce8c3bd9a192b5, and produced different sequence-2 heads.",
+      "head_a": "5f4c91baa241eb200bf8d6edcdc6f3dc6aad229e42ffe6fa37818beecd455714",
+      "head_b": "0c7179ea24cff32b1d380eb713437edcfaef30e59410546f9abe7d37ff371a89",
+      "reason": "The CI workflow copies the immutable genesis seed into a new temporary ledger and does not authenticate the latest external anchored head before consuming validation."
+    }
+  ]
+}
