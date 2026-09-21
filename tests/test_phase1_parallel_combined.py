@@ -25,7 +25,7 @@ SOURCE_BLOBS = {
     "examples/verified_task.py": "8a96f4a59ff05e06bb9c3d05d6b67c31b5b56a2f",
     "research/cycles/2026-09-10-water-reference-output.json": "0beabb26ad63fc435d2d1ef1edea1a30e2ea2f6b",
     "research/operations/WORKBENCH.md": "805d89eaadeab7d6ee92cd5c5e93e2353214ab40",
-    "research/operations/evaluation-authority.json": "b8eaaacf8ac584f7f1e0d40b3d9defc6630b2c2e",
+    "research/operations/evaluation-authority.json": "1a50822ed8f80569dee18d323436105e0c29f7b3",
     "research/operations/self-improvement-policy.json": "9b30b6e644c7dcfd5c9557c8f320dbf8feeafc77",
     "skills/self-improvement/SKILL.md": "de8b6b9541d75047c2306c916448cb833b3ed7ec",
     "skills/workbench/SKILL.md": "793dd280bcb8c3d34155fb0c36629f004a9d9e0a",

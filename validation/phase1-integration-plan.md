@@ -48,7 +48,9 @@ explicit combined integration path. Its YAML-aware contract requires every
 Python-bearing step to use a unique external absolute cache bound to the exact
 PR/push head, and rejects omission, repository-local/relative paths, incorrect
 or unexpanded SHA substitutions, and unsafe cache reuse. The exact committed
-workflow bytes and clean-checkout proof remain mandatory. The repository CI workflow also
+workflow bytes and clean-checkout proof remain mandatory. The single bounded
+recovery also repins the retained parallel integration assertion to the newly
+generated Cycle 275 authority blob; the prior expected blob remains in history. The repository CI workflow also
 checks out the exact PR head, fetches the authenticated operations branch and
 isolates compile/test bytecode caches; a synthetic merge revision cannot mint
 authority for an unregistered source head.
