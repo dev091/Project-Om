@@ -21,6 +21,24 @@
       "tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe"
     }
   },
+  "integration_changes": [
+    {
+      "path": ".github/workflows/research99-ci.yml",
+      "reason": "checkout the exact PR head, fetch operations authority, and isolate bytecode caches"
+    },
+    {
+      "path": ".github/workflows/cycle274-reviewed-integration-evidence.yml",
+      "reason": "publish exact-head focused/full/golden/clean evidence"
+    },
+    {
+      "path": "tests/test_phase1_combined.py",
+      "reason": "adapt retained assertions to protected evaluator and operations-root contracts"
+    },
+    {
+      "path": "tests/test_phase1_parallel_combined.py",
+      "reason": "repin retained assertions to the reviewed source map"
+    }
+  ],
   "entries": [
     {
       "path": ".github/workflows/cycle265-cross-worktree-identity-recovery.yml",
@@ -582,7 +600,7 @@
     },
     {
       "path": "tests/test_phase1_combined.py",
-      "mode": "exact",
+      "mode": "integration_modified",
       "origins": [
         {
           "source": "pr3_retained",
@@ -594,7 +612,7 @@
     },
     {
       "path": "tests/test_phase1_parallel_combined.py",
-      "mode": "exact",
+      "mode": "integration_modified",
       "origins": [
         {
           "source": "pr3_retained",
@@ -672,4 +690,3 @@
     }
   ]
 }
-

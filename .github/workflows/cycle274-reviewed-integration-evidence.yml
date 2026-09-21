@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - name: Fetch authenticated operations authority
         run: |
@@ -39,7 +40,7 @@ jobs:
           test ! -s "$RUNNER_TEMP/cycle274-evidence/pre-status.txt"
       - name: Compile and startup
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-compile-pycache
         run: |
           set -euo pipefail
           python -m compileall -q src examples 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/compile.log"
@@ -50,21 +51,21 @@ jobs:
           PY
       - name: Focused trust and workbench gates
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-trust-pycache
         run: |
           set -euo pipefail
           python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/trust-focused.log"
           python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/workbench-focused.log"
       - name: Focused PNA evidence water and parallel gates
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pna-pycache
         run: |
           set -euo pipefail
           python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/pna-evidence-water.log"
           python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/parallel-integration.log"
       - name: Golden water byte comparison
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-golden-pycache
         run: |
           set -euo pipefail
           tmp="$RUNNER_TEMP/cycle274-water.json"
@@ -73,7 +74,7 @@ jobs:
           sha256sum "$tmp" research/cycles/2026-09-10-water-reference-output.json | tee "$RUNNER_TEMP/cycle274-evidence/water-golden.sha256"
       - name: Full combined repository gate
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle274-full-pycache
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle274-evidence/full-suite.log"

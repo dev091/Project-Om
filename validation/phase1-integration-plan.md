@@ -39,6 +39,13 @@ against original PR #2, not a wholesale choice of one recovery. Superseded
 Cycle 265 and Cycle 273 workflows remain historical reviewed inputs; the exact
 integration workflow is separately bound for this candidate.
 
+The retained PR #3 integration tests are modified only where accepted PR #235
+changed protected-candidate and operations-root contracts. Their pinned blob
+inventory names the mapped reviewed bytes. The repository CI workflow also
+checks out the exact PR head, fetches the authenticated operations branch and
+isolates compile/test bytecode caches; a synthetic merge revision cannot mint
+authority for an unregistered source head.
+
 ## Required validation
 
 1. Verify every reviewed changed path is present in the source map with no
@@ -63,4 +70,3 @@ services, certify scientific or institutional capability, prove arbitrary
 matter creation or authorize physical work. Phase 1 remains `IN_PROGRESS`;
 source bodies remain `0/4` verified, Vishnu is `NOT_GRANTED`, and Mahesh is
 `DIGITAL_ONLY`.
-

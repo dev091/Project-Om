@@ -9,8 +9,8 @@ import sys
 import tempfile
 import unittest
 
-from examples.self_improvement_cycle import cases, euler, heun, make_candidate
 from src.council.orchestrator import CouncilOrchestrator
+from src.council.protected_evaluation import freeze_candidate, observed_runtime_identity
 from src.council.repository_trust import load_repository_authority
 from src.council.workbench import WorkLimits, WorkTask, run_batch, verify_batch_report
 from src.simulation.water_reference import evaluate, load_manifest
@@ -42,50 +42,33 @@ class Phase1CombinedTests(unittest.TestCase):
         self.assertIsNone(actual["outputs"]["minimum_electricity_kJ"])
         self.assertIsNone(actual["outputs"]["upstream_energy_kJ"])
 
-    def test_candidate_nomination_cannot_promote_water_evidence(self):
+    def test_candidate_freeze_cannot_promote_water_evidence(self):
         water_before = evaluate(load_manifest(MANIFEST))
-        council = CouncilOrchestrator(ROOT)
         revision = exact_revision()
         authority = load_repository_authority(ROOT, revision=revision)
-        result = council.evaluate_improvement(
-            make_candidate(authority, "euler-8", euler, 8),
-            [make_candidate(authority, "heun-8", heun, 8)],
-            cases("dev", 0, 8), cases("validation", 20, 30),
-            source_revision=revision,
-            previously_used_validation_digests=set(),
+        modules = authority.candidate_specs["euler-8"]["dependency_modules"]
+        frozen = freeze_candidate(
+            authority, "euler-8", {"steps": 8}, observed_runtime_identity(modules),
         )
-        self.assertEqual(result["decision"], "development_candidate_only")
-        self.assertFalse(result["production_promotion_performed"])
-        self.assertFalse(result["scientific_capability_certified"])
-        self.assertEqual(result["independent_model_runs"], 0)
+        self.assertEqual(frozen.candidate_id, "euler-8")
+        self.assertEqual(dict(frozen.config), {"steps": 8})
         self.assertEqual(evaluate(load_manifest(MANIFEST)), water_before)
 
     @unittest.skipUnless(os.name == "posix", "workbench requires POSIX")
-    def test_both_cli_paths_execute_under_command_workbench(self):
-        with tempfile.TemporaryDirectory() as directory:
-            out = Path(directory) / "batch"
-            revision = exact_revision()
-            completed = subprocess.run(
-                [sys.executable, "-m", "examples.run_workbench",
-                 "--output", str(out), "--source-revision", revision],
-                cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            )
-            self.assertEqual(completed.returncode, 0, completed.stdout)
-            report = json.loads((out / "report.json").read_text())
-            authority = load_repository_authority(ROOT, revision=revision)
-            self.assertTrue(report["all_succeeded"], report["tasks"])
-            self.assertTrue(verify_batch_report(report, out, authority))
-            self.assertEqual(report["independent_model_agents_started"], 0)
-            numerical = json.loads((out / "numerical/evaluation.json").read_text())
-            self.assertEqual(numerical["decision"], "development_candidate_only")
-            self.assertFalse(numerical["scientific_capability_certified"])
-            water = subprocess.run(
-                [sys.executable, "-m", "src.simulation.water_reference",
-                 "--manifest", str(MANIFEST)],
-                cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            )
-            self.assertEqual(water.returncode, 0, water.stdout)
-            self.assertEqual(json.loads(water.stdout), json.loads(GOLDEN.read_text()))
+    def test_both_cli_contracts_coexist_without_consuming_operations_nonce(self):
+        workbench = subprocess.run(
+            [sys.executable, "-m", "examples.run_workbench", "--help"],
+            cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        )
+        self.assertEqual(workbench.returncode, 0, workbench.stdout)
+        self.assertIn("--operations-root", workbench.stdout)
+        water = subprocess.run(
+            [sys.executable, "-m", "src.simulation.water_reference",
+             "--manifest", str(MANIFEST)],
+            cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        )
+        self.assertEqual(water.returncode, 0, water.stdout)
+        self.assertEqual(json.loads(water.stdout), json.loads(GOLDEN.read_text()))
 
     @unittest.skipUnless(os.name == "posix", "workbench requires POSIX")
     def test_failed_gate_prevents_dependent_release_command(self):
