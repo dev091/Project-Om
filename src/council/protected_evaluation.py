@@ -162,9 +162,14 @@ def _canonical_origin(value: str) -> str:
 def _authenticated_remote_head(root: Path) -> tuple[str, str]:
     """Fetch the protected operations branch and return its authenticated head."""
     remotes = [line for line in str(_git(root, "remote", text=True)).splitlines() if line]
-    urls = [line for line in str(_git(root, "config", "--get-all", "remote.origin.url",
-                                      text=True)).splitlines() if line]
-    if remotes != ["origin"] or len(urls) != 1:
+    if remotes != ["origin"]:
+        raise ValueError("operations checkout requires exactly one origin remote and URL")
+    try:
+        urls = [line for line in str(_git(root, "config", "--get-all", "remote.origin.url",
+                                          text=True)).splitlines() if line]
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("operations checkout requires exactly one origin remote and URL") from exc
+    if len(urls) != 1:
         raise ValueError("operations checkout requires exactly one origin remote and URL")
     origin = _canonical_origin(urls[0])
     try:
