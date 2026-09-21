@@ -1656,23 +1656,85 @@ else: raise RuntimeError('unknown fixture action')
             self._topology_identity(nlink=3),self._topology_identity(nlink=3),1,
             budget_available=False))
 
-    def test_cpython_atomic_pyc_rename_is_exactly_bounded(self):
+    def test_cycle282_cpython_atomic_pyc_publication_matches_captured_shape(self):
         from src.council.workbench import _cpython_atomic_cache_rename
-        temporary = ['source.cpython-312.pyc.12345', 'file', 1, 2, 3, 4, 0o600, 1, 100]
-        final = ['source.cpython-312.pyc', 'file', 1, 2, 3, 4, 0o600, 1, 100]
+
+        temporary = [
+            "source.cpython-312.pyc.140610978292544",
+            "file", 9, 1587306, 1000, 1000, 0o600, 1, 8192,
+        ]
+        final = [
+            "source.cpython-312.pyc",
+            "file", 9, 1587306, 1000, 1000, 0o600, 1, 8192,
+        ]
         self.assertEqual(
-            _cpython_atomic_cache_rename({temporary[0]: temporary}, {final[0]: final}),
+            _cpython_atomic_cache_rename(
+                {temporary[0]: temporary}, {final[0]: final}
+            ),
             (temporary[0], final[0]),
         )
-        for mutate in (
-            lambda row: row.__setitem__(2, 99),
-            lambda row: row.__setitem__(7, 2),
-            lambda row: row.__setitem__(8, 99),
-        ):
-            forged = list(final); mutate(forged)
-            self.assertIsNone(_cpython_atomic_cache_rename(
-                {temporary[0]: temporary}, {forged[0]: forged}
-            ))
+
+    def test_cycle282_cpython_atomic_pyc_publication_attacks_fail_closed(self):
+        from src.council.workbench import _cpython_atomic_cache_rename
+
+        temporary = [
+            "source.cpython-312.pyc.140610978292544",
+            "file", 9, 1587306, 1000, 1000, 0o600, 1, 8192,
+        ]
+        final = [
+            "source.cpython-312.pyc",
+            "file", 9, 1587306, 1000, 1000, 0o600, 1, 8192,
+        ]
+
+        def row(name, *, inode=1587306, kind="file", size=8192):
+            return [name, kind, 9, inode, 1000, 1000, 0o600, 1, size]
+
+        unrelated = row("unrelated.cpython-312.pyc.7", inode=77)
+        stable = row("stable.cpython-312.pyc", inode=88)
+        mutated_stable = row("stable.cpython-312.pyc", inode=89)
+        attacks = (
+            ("different-inode-substitution",
+             {temporary[0]: temporary},
+             {final[0]: row(final[0], inode=1587307)}),
+            ("unrelated-deletion",
+             {temporary[0]: temporary, unrelated[0]: unrelated},
+             {final[0]: final}),
+            ("omission", {temporary[0]: temporary}, {}),
+            ("arbitrary-relabel",
+             {temporary[0]: temporary},
+             {"other.cpython-312.pyc": row("other.cpython-312.pyc")}),
+            ("wrong-basename-cache-tag",
+             {"source.cpython-311.pyc.140610978292544":
+                  row("source.cpython-311.pyc.140610978292544")},
+             {final[0]: final}),
+            ("nonnumeric-suffix",
+             {"source.cpython-312.pyc.tmp":
+                  row("source.cpython-312.pyc.tmp")},
+             {final[0]: final}),
+            ("multiple-mixed-changes",
+             {temporary[0]: temporary},
+             {final[0]: final,
+              "extra.cpython-312.pyc": row("extra.cpython-312.pyc", inode=91)}),
+            ("temp-to-temp",
+             {temporary[0]: temporary},
+             {"source.cpython-312.pyc.7":
+                  row("source.cpython-312.pyc.7")}),
+            ("canonical-to-other",
+             {final[0]: final},
+             {"other.cpython-312.pyc": row("other.cpython-312.pyc")}),
+            ("common-row-mutation",
+             {temporary[0]: temporary, stable[0]: stable},
+             {final[0]: final, mutated_stable[0]: mutated_stable}),
+            ("content-size-substitution",
+             {temporary[0]: temporary},
+             {final[0]: row(final[0], size=8193)}),
+            ("wrong-kind",
+             {temporary[0]: temporary},
+             {final[0]: row(final[0], kind="directory")}),
+        )
+        for name, before, after in attacks:
+            with self.subTest(name=name):
+                self.assertIsNone(_cpython_atomic_cache_rename(before, after))
 
     def _run_real_topology_race(self, action):
         """Use a deterministic barrier while the supervised child performs a real mutation.
