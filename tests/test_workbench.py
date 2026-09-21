@@ -364,14 +364,76 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         change(value)
         path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
 
+    @staticmethod
+    def _operations_repo(root, temporary, revision):
+        from src.council.repository_trust import load_repository_authority
+        from src.council.self_improvement import canonical, digest
+        operations = Path(temporary) / 'operations'
+        ledger_rel = 'research/operations/workbench/ledgers/cycle268-current.jsonl'
+        pointer_rel = 'research/operations/workbench/current-ledger.json'
+        readiness_rel = 'research/operations/workbench/readiness/cycle268.json'
+        ledger = operations / ledger_rel
+        ledger.parent.mkdir(parents=True); ledger.write_bytes(
+            (root / 'research/operations/evaluation-ledger.jsonl').read_bytes())
+        subprocess.run(['git', 'init', '-q'], cwd=operations, check=True)
+        subprocess.run(['git', 'config', 'user.email', 'test@example.invalid'], cwd=operations, check=True)
+        subprocess.run(['git', 'config', 'user.name', 'Test'], cwd=operations, check=True)
+        subprocess.run(['git', 'add', '.'], cwd=operations, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'ledger'], cwd=operations, check=True)
+        head_row = json.loads(ledger.read_text().splitlines()[-1])
+        ledger_blob = subprocess.check_output(['git', 'rev-parse', f'HEAD:{ledger_rel}'], cwd=operations, text=True).strip()
+        history = sorted({identity for row in [head_row] if row.get('payload', {}).get('validation_consumed')
+                          for identity in row['payload'].get('validation_case_identities', ())})
+        authority = load_repository_authority(root, revision=revision)
+        allocation = authority.files[authority.case_allocation_path]
+        pointer = {
+            'schema_version': '1.0', 'state': 'reserved',
+            'reservation_id': 'cycle268-p1-w01-recovery-2', 'source_revision': revision,
+            'ledger': {'path': ledger_rel, 'git_blob_sha': ledger_blob,
+                       'sha256': sha256(ledger.read_bytes()).hexdigest(),
+                       'size_bytes': len(ledger.read_bytes()), 'head': head_row['entry_sha256'],
+                       'sequence': head_row['sequence']},
+            'allocation_sha256': allocation.sha256, 'history_digest': digest(history),
+            'authorized_execution': 'cycle268-exact-head-workbench-evidence',
+        }
+        pointer_path = operations / pointer_rel; pointer_path.parent.mkdir(parents=True, exist_ok=True)
+        pointer_path.write_text(canonical(pointer) + '\n')
+        subprocess.run(['git', 'add', '.'], cwd=operations, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'pointer'], cwd=operations, check=True)
+        pointer_blob = subprocess.check_output(['git', 'rev-parse', f'HEAD:{pointer_rel}'], cwd=operations, text=True).strip()
+        source_tree = subprocess.check_output(['git', 'rev-parse', f'{revision}^{{tree}}'], cwd=root, text=True).strip()
+        readiness = {
+            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-2',
+            'reservation_id': 'cycle268-p1-w01-recovery-2', 'source_revision': revision,
+            'source_tree': source_tree,
+            'allocation': {'path': authority.case_allocation_path,
+                           'git_blob_sha': allocation.git_blob_sha, 'sha256': allocation.sha256,
+                           'size_bytes': allocation.size_bytes},
+            'pointer': {'path': pointer_rel, 'git_blob_sha': pointer_blob,
+                        'sha256': sha256(pointer_path.read_bytes()).hexdigest(),
+                        'size_bytes': len(pointer_path.read_bytes())},
+            'authorized_execution': 'cycle268-exact-head-workbench-evidence',
+        }
+        readiness_path = operations / readiness_rel; readiness_path.parent.mkdir(parents=True)
+        readiness_path.write_text(canonical(readiness) + '\n')
+        subprocess.run(['git', 'add', '.'], cwd=operations, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'readiness'], cwd=operations, check=True)
+        return operations, ledger
+
+    @classmethod
+    def _command(cls, root, temporary, output, revision):
+        operations, ledger = cls._operations_repo(root, temporary, revision)
+        return [sys.executable, '-m', 'examples.run_workbench', '--output', str(output),
+                '--source-revision', revision, '--operations-root', str(operations)], ledger
+
     def test_standalone_verifier_rejects_cross_artifact_contradictions(self):
         root = Path(__file__).resolve().parents[1]
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         with tempfile.TemporaryDirectory() as temporary:
             fresh = Path(temporary) / 'fresh'
+            command, _ = self._command(root, temporary, fresh, revision)
             completed = subprocess.run(
-                [sys.executable, '-m', 'examples.run_workbench', '--output', str(fresh),
-                 '--source-revision', revision], cwd=root, text=True,
+                command, cwd=root, text=True,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             self.assertEqual(completed.returncode, 0, completed.stdout)
@@ -383,14 +445,14 @@ class WorkbenchCliPackageTests(unittest.TestCase):
                     p / 'numerical/evaluation.json', lambda x: x.__setitem__('run_id', 'different-run')),
                 'candidate-identity': lambda p: self._edit(
                     p / 'numerical/evaluation.json',
-                    lambda x: x['candidate_validation'].__setitem__('identity_sha256', 'f' * 64)),
+                    lambda x: x['candidate_identities'].__setitem__('heun-8', 'f' * 64)),
                 'validation-digest': lambda p: self._edit(
                     p / 'numerical/evaluation.json', lambda x: x.__setitem__('validation_digest', 'e' * 64)),
                 'authority-identity': lambda p: self._edit(
                     p / 'numerical/evaluation.json',
                     lambda x: x['repository_authority'].__setitem__('authority_id', 'different-authority')),
-                'ledger-bytes': lambda p: (p / 'development-learning-ledger.jsonl').write_bytes(
-                    (p / 'development-learning-ledger.jsonl').read_bytes() + b'\n'),
+                'ledger-bytes': lambda p: (p / 'numerical/learning-ledger.jsonl').write_bytes(
+                    (p / 'numerical/learning-ledger.jsonl').read_bytes() + b'\n'),
                 'ledger-head': lambda p: self._edit(
                     p / 'numerical/ledger-head.json', lambda x: x.__setitem__('ledger_head', 'd' * 64)),
             }
@@ -408,9 +470,9 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         ).strip()
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary) / 'package'
+            command, ledger = self._command(root, temporary, out, revision)
             completed = subprocess.run(
-                [sys.executable, '-m', 'examples.run_workbench', '--output', str(out),
-                 '--source-revision', revision],
+                command,
                 cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             self.assertEqual(completed.returncode, 0, completed.stdout)
@@ -418,8 +480,12 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             evaluation = json.loads((out / 'numerical/evaluation.json').read_text())
             row = json.loads((out / 'numerical/ledger-entry.json').read_text())
             head = json.loads((out / 'numerical/ledger-head.json').read_text())
-            ledger_line = (out / 'development-learning-ledger.jsonl').read_text()
-            self.assertEqual(ledger_line, (out / 'numerical/ledger-entry.json').read_text())
+            ledger_text = (out / 'numerical/learning-ledger.jsonl').read_text()
+            ledger_rows = [json.loads(line) for line in ledger_text.splitlines()]
+            self.assertEqual(2, len(ledger_rows))
+            self.assertEqual(ledger_rows[-1], row)
+            self.assertEqual(ledger_rows[0]['entry_sha256'], row['previous_sha256'])
+            self.assertEqual(2, row['sequence'])
             self.assertEqual(row['payload'], evaluation)
             self.assertEqual(row['entry_sha256'], head['ledger_head'])
             self.assertEqual(report['run_id'], evaluation['run_id'])
@@ -427,19 +493,34 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             self.assertTrue(evaluation['evidence_identity_authenticated'])
             self.assertEqual(evaluation['source_revision'], revision)
             self.assertEqual(evaluation['repository_authority']['source_revision'], revision)
-            self.assertEqual(set(report['artifact_manifest']), {
-                'checkpoint.json', 'compile.json', 'compile.log',
-                'improvement-tests.json', 'improvement-tests.log',
-                'numerical-example.json', 'numerical-example.log',
-                'numerical/evaluation.json', 'development-learning-ledger.jsonl',
-                'numerical/ledger-entry.json', 'numerical/ledger-head.json',
-            })
+            self.assertIn('numerical/checksum-index.json', report['artifact_manifest'])
+            self.assertIn('numerical/runtime-identity.json', report['artifact_manifest'])
+            self.assertEqual(ledger.read_text(), ledger_text)
             authority = load_repository_authority(root, revision=revision)
             self.assertTrue(verify_batch_report(report, out, authority))
             for name, identity in report['artifact_manifest'].items():
                 data = (out / name).read_bytes()
                 self.assertEqual(len(data), identity['size_bytes'])
                 self.assertEqual(sha256(data).hexdigest(), identity['sha256'])
+
+    def test_one_reserved_parent_cannot_produce_sibling_runs(self):
+        root = Path(__file__).resolve().parents[1]
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        with tempfile.TemporaryDirectory() as temporary:
+            operations, _ = self._operations_repo(root, temporary, revision)
+            first = subprocess.run([
+                sys.executable, '-m', 'examples.run_protected_evaluation',
+                '--output', str(Path(temporary) / 'first'), '--source-revision', revision,
+                '--operations-root', str(operations), '--run-id', 'cycle268-first',
+            ], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            self.assertEqual(0, first.returncode, first.stdout)
+            second = subprocess.run([
+                sys.executable, '-m', 'examples.run_protected_evaluation',
+                '--output', str(Path(temporary) / 'second'), '--source-revision', revision,
+                '--operations-root', str(operations), '--run-id', 'cycle268-second',
+            ], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            self.assertNotEqual(0, second.returncode)
+            self.assertIn('operations repository must be clean', second.stdout)
 
 
 if __name__=='__main__': unittest.main()

@@ -1,0 +1,75 @@
+name: Cycle 268 exact-head workbench evidence
+
+on:
+  pull_request:
+    branches: [feat/measured-self-improvement-20260911]
+    types: [ready_for_review]
+
+concurrency:
+  group: cycle268-workbench-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  exact-head-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Checkout current reserved operations chain
+        uses: actions/checkout@v4
+        with:
+          ref: om-research-operations
+          path: ${{ runner.temp }}/cycle268-operations
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Record exact heads and clean preconditions
+        run: |
+          mkdir -p "$RUNNER_TEMP/cycle268-evidence"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/cycle268-evidence/source-head.txt"
+          git rev-parse HEAD^{tree} | tee "$RUNNER_TEMP/cycle268-evidence/source-tree.txt"
+          git -C "$RUNNER_TEMP/cycle268-operations" rev-parse HEAD | tee "$RUNNER_TEMP/cycle268-evidence/operations-head.txt"
+          git status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/pre-status.txt"
+          git -C "$RUNNER_TEMP/cycle268-operations" status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/operations-pre-status.txt"
+          test ! -s "$RUNNER_TEMP/cycle268-evidence/pre-status.txt"
+          test ! -s "$RUNNER_TEMP/cycle268-evidence/operations-pre-status.txt"
+      - name: Run focused regressions twice
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle268-pycache
+        run: |
+          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle268-evidence/focused-seed-1.log"
+          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle268-evidence/focused-seed-2.log"
+      - name: Run full repository gate
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle268-pycache
+        run: python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle268-evidence/full-suite.log"
+      - name: Build protected evaluation package from reserved ledger
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle268-pycache
+        run: |
+          python -m examples.run_protected_evaluation \
+            --output "$RUNNER_TEMP/cycle268-evidence/protected" \
+            --source-revision "$(git rev-parse HEAD)" \
+            --operations-root "$RUNNER_TEMP/cycle268-operations" \
+            --run-id "cycle268-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Prove clean source and close outer checksums
+        run: |
+          git status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/post-status.txt"
+          git -C "$RUNNER_TEMP/cycle268-operations" diff --stat | tee "$RUNNER_TEMP/cycle268-evidence/operations-ledger-diff.txt"
+          test ! -s "$RUNNER_TEMP/cycle268-evidence/post-status.txt"
+          (cd "$RUNNER_TEMP/cycle268-evidence" && find . -type f ! -name outer-checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > outer-checksums.sha256)
+          (cd "$RUNNER_TEMP/cycle268-evidence" && sha256sum -c outer-checksums.sha256)
+      - name: Upload closed exact-head evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle268-exact-head-workbench-evidence
+          path: ${{ runner.temp }}/cycle268-evidence
+          if-no-files-found: error
+          retention-days: 90
