@@ -1,4 +1,4 @@
-# Phase 1 reviewed-head integration packet — Cycle 275
+# Phase 1 reviewed-head integration packet — Cycle 276
 
 ## Frozen inputs
 
@@ -79,3 +79,10 @@ services, certify scientific or institutional capability, prove arbitrary
 matter creation or authorize physical work. Phase 1 remains `IN_PROGRESS`;
 source bodies remain `0/4` verified, Vishnu is `NOT_GRANTED`, and Mahesh is
 `DIGITAL_ONLY`.
+
+## Cycle 276 deterministic cache-snapshot recovery
+
+- Starting PR #3 head: `7edaa9530dc9f51f332d4898d3c486789cb2c228`; accepted PR #229 and PR #235 inputs remain frozen.
+- Cycle 275's seed-23 contradiction was reproduced as a monitor observation race: a retry could discover the resource ceiling without committing its measured counters, while slow CPython atomic pyc publication could be classified as an unrelated identity change.
+- The recovery commits retry-observed counters before raising, re-samples a final unexplained child change for a resource breach, and permits only the same-inode, non-shrinking CPython temporary-pyc to final-pyc rename.
+- New regressions retain entry/byte ceilings and reject device, link-count, and size-regression substitutions. Integration remains review-pending until exact-head gates pass.

@@ -32,7 +32,7 @@ class WorkbenchTests(unittest.TestCase):
         (self.root / 'src' / 'vishnu').mkdir(parents=True)
         (self.root / 'src' / 'vishnu' / 'package.py').write_text('VALUE = 1\n')
         (self.root / 'fixture_task.py').write_text(
-            """import compileall, os, shutil, subprocess, sys, time
+            """import compileall, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 action = sys.argv[1]
 if action == 'ok': print(sys.argv[2] if len(sys.argv) > 2 else 'ok')
@@ -53,7 +53,20 @@ elif action == 'cache-container-sibling':
 elif action == 'cache-fill':
     Path(os.environ['PYTHONPYCACHEPREFIX'], 'large').write_bytes(b'x' * int(sys.argv[2]))
 elif action == 'cache-entry-fill':
-    [Path(os.environ['PYTHONPYCACHEPREFIX'], f'entry-{i}').write_bytes(b'x') for i in range(int(sys.argv[2]))]
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX'])
+    staging=Path(tempfile.mkdtemp(prefix='project-om-entry-fill-'))
+    try:
+        [Path(staging, f'entry-{i}').write_bytes(b'x') for i in range(int(sys.argv[2]))]
+        os.rename(staging, cache/'entries'); staging=None
+    finally:
+        if staging is not None: shutil.rmtree(staging, ignore_errors=True)
+elif action == 'cache-limit-growth':
+    cache=Path(os.environ['PYTHONPYCACHEPREFIX']); target=cache/'large'
+    ready,go,done=map(Path,sys.argv[2:5]); target.write_bytes(b''); ready.write_text('ready')
+    deadline=time.monotonic()+1.5
+    while not go.exists() and time.monotonic()<deadline: time.sleep(.001)
+    if not go.exists(): raise RuntimeError('cache limit barrier was not released')
+    target.write_bytes(b'x'*2048); done.write_text('done'); time.sleep(.03)
 elif action == 'cache-permission':
     os.chmod(os.environ['PYTHONPYCACHEPREFIX'], 0o777)
 elif action == 'cache-permission-transient':
@@ -420,6 +433,63 @@ else: raise RuntimeError('unknown fixture action')
                 self.assertGreater(row['python_cache']['observed'][field],
                                    row['python_cache']['limits']['maximum_' + field])
                 self.assertFalse(r['all_succeeded'])
+
+    def test_retry_discovered_cache_limit_commits_observed_counts_before_receipt(self):
+        """A resource breach found only by the stable retry remains evidenced."""
+        import time
+        real_scandir = os.scandir
+        control = self.base / 'retry-limit-barrier'; control.mkdir()
+        ready, go, done = (control / name for name in ('ready', 'go', 'done'))
+        root_scans = {'count': 0}
+
+        class BarrierScan:
+            def __init__(self, target):
+                self.target = target
+                self.inner = real_scandir(target)
+                self.release = False
+                if isinstance(target, int) and ready.exists():
+                    try:
+                        name = os.readlink(f'/proc/self/fd/{target}')
+                    except OSError:
+                        name = ''
+                    if '.project-om-cachebox-' in name and '/cache-' in name:
+                        root_scans['count'] += 1
+                        self.release = root_scans['count'] == 2
+
+            def __enter__(self):
+                self.inner.__enter__()
+                if self.release:
+                    go.write_text('go')
+                    deadline = time.monotonic() + 1.0
+                    while not done.exists() and time.monotonic() < deadline:
+                        time.sleep(.001)
+                    if not done.exists():
+                        raise RuntimeError('deterministic cache limit barrier timed out')
+                return self
+
+            def __iter__(self):
+                return iter(self.inner)
+
+            def __exit__(self, *args):
+                return self.inner.__exit__(*args)
+
+        self.out = self.base / 'retry-limit-evidence'
+        limits = WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5,
+                            python_cache_max_bytes=1024)
+        with mock.patch('src.council.workbench.os.scandir', BarrierScan):
+            report = self.run_tasks([
+                self.task('retry-limit', 'cache-limit-growth', (),
+                          str(ready), str(go), str(done))
+            ], limits=limits)
+        row = report['tasks'][0]
+        self.assertTrue(done.exists())
+        self.assertEqual(row['status'], 'cache_limit')
+        self.assertEqual(row['python_cache']['monitor']['violation'], 'byte_limit')
+        self.assertGreater(row['python_cache']['observed']['bytes'], 1024)
+        event = next(item for item in row['python_cache']['descriptor_events']
+                     if item['action'] == 'monitor_violation')
+        self.assertGreater(event['detail']['observed']['bytes'], 1024)
+        self.assertTrue(verify_batch_report(report, self.out, self.authority))
 
     def test_cache_cleanup_interruption_is_bounded_by_independent_deadline(self):
         r = self.run_tasks(
@@ -1585,6 +1655,24 @@ else: raise RuntimeError('unknown fixture action')
             self._topology_identity(nlink=2),self._topology_identity(nlink=3),0,
             self._topology_identity(nlink=3),self._topology_identity(nlink=3),1,
             budget_available=False))
+
+    def test_cpython_atomic_pyc_rename_is_exactly_bounded(self):
+        from src.council.workbench import _cpython_atomic_cache_rename
+        temporary = ['source.cpython-312.pyc.12345', 'file', 1, 2, 3, 4, 0o600, 1, 100]
+        final = ['source.cpython-312.pyc', 'file', 1, 2, 3, 4, 0o600, 1, 100]
+        self.assertEqual(
+            _cpython_atomic_cache_rename({temporary[0]: temporary}, {final[0]: final}),
+            (temporary[0], final[0]),
+        )
+        for mutate in (
+            lambda row: row.__setitem__(2, 99),
+            lambda row: row.__setitem__(7, 2),
+            lambda row: row.__setitem__(8, 99),
+        ):
+            forged = list(final); mutate(forged)
+            self.assertIsNone(_cpython_atomic_cache_rename(
+                {temporary[0]: temporary}, {forged[0]: forged}
+            ))
 
     def _run_real_topology_race(self, action):
         """Use a deterministic barrier while the supervised child performs a real mutation.

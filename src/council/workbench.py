@@ -800,6 +800,28 @@ def _owned_child_nlink_transition(before: int, after: int) -> bool:
             or (before == 2 and after == 2))
 
 
+def _cpython_atomic_cache_rename(
+    before: Mapping[str, list[Any]], after: Mapping[str, list[Any]],
+) -> tuple[str, str] | None:
+    """Recognize CPython's one-inode temporary-pyc to final-pyc rename."""
+    removed = sorted(set(before) - set(after))
+    added = sorted(set(after) - set(before))
+    if len(removed) != 1 or len(added) != 1:
+        return None
+    temporary, final = removed[0], added[0]
+    match = re.fullmatch(
+        r"(.+\.cpython-[0-9]+(?:\.opt-[0-9]+)?\.pyc)\.[0-9]+",
+        temporary,
+    )
+    old, new = before[temporary], after[final]
+    if (match is None or final != match.group(1)
+            or old[1] != new[1] or old[1] != "file"
+            or old[2:8] != new[2:8] or new[7] != 1
+            or new[8] < old[8]):
+        return None
+    return temporary, final
+
+
 def _stable_directory_nlink_retry(
     first_before: dict[str, int], first_after: dict[str, int],
     first_directories: int, second_before: dict[str, int],
@@ -857,16 +879,22 @@ def _stable_directory_nlink_retry(
             return old[7] == new[7] == 1 and new[8] >= old[8]
         return new[7] >= old[7] and new[8] >= old[8]
 
-    if any(name not in final or not monotonic_same_child(row, final[name])
+    renamed = _cpython_atomic_cache_rename(before, final)
+    renamed_from = renamed[0] if renamed else None
+    if any(name != renamed_from
+           and (name not in final or not monotonic_same_child(row, final[name]))
            for name, row in before.items()):
         return False
-    added = sorted(set(final) - set(before))
+    added = sorted(
+        name for name in set(final) - set(before)
+        if renamed is None or name != renamed[1]
+    )
     evolved = any(
         name in final and final[name] != row
         for name, row in before.items()
     )
     return (
-        (bool(added) or evolved)
+        (bool(added) or evolved or renamed is not None)
         and growth_provenance == "supervised_task_cache_growth"
         and all(final[name][1] in {"directory", "file"} for name in added)
     )
@@ -1263,10 +1291,18 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             return (allowed_directory(name) and new[7] >= old[7]
                     and new[8] >= old[8])
 
-        if any(name not in right or not continued(name, row, right[name])
+        renamed = _cpython_atomic_cache_rename(left, right)
+        if renamed is not None and not allowed_pyc(renamed[1]):
+            return "unattributed_or_substituted"
+        renamed_from = renamed[0] if renamed else None
+        if any(name != renamed_from
+               and (name not in right or not continued(name, row, right[name]))
                for name, row in left.items()):
             return "unattributed_or_substituted"
-        added = sorted(set(right) - set(left))
+        added = sorted(
+            name for name in set(right) - set(left)
+            if renamed is None or name != renamed[1]
+        )
         if any(
             not (right[name][1] == "file" and allowed_pyc(name)
                  and right[name][7] == 1)
@@ -1384,7 +1420,9 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
         fd: int, depth: int, relative: str
     ) -> tuple[int, int, int, dict[str, int], dict[str, int], int,
                list[list[Any]], list[list[Any]]]:
+        nonlocal current_entries, current_bytes, current_depth
         retry_query()
+        current_depth = max(current_depth, depth)
         if depth > limits.python_cache_max_depth:
             raise OverflowError("depth_limit")
         before = os.fstat(fd)
@@ -1439,8 +1477,12 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
                 finally:
                     os.close(child_fd)
             if count > limits.python_cache_max_entries:
+                current_entries = max(current_entries, count)
+                current_bytes = max(current_bytes, total)
                 raise OverflowError("entry_limit")
             if total > limits.python_cache_max_bytes:
+                current_entries = max(current_entries, count)
+                current_bytes = max(current_bytes, total)
                 raise OverflowError("byte_limit")
         children_after = scan_children(fd)
         retry_query()
@@ -1820,6 +1862,12 @@ def _sample_python_cache(handle: _PythonCacheHandle, receipt: dict[str, Any],
             if growth_provenance(
                 handle.cache_name, root_snapshot["children"], final_children
             ) != "supervised_task_cache_growth":
+                # Close the same race as cross-sample comparison: a writer can
+                # cross a byte/entry ceiling between the root walk and this
+                # final child scan.  Re-sample before classifying the otherwise
+                # unattributed name so a real resource breach retains its exact
+                # measured counters in the public receipt.
+                stable_snapshot(handle.cache_fd, 0, handle.cache_name)
                 raise RuntimeError("identity_changed")
             current_entries = current_bytes = current_depth = 0
             current_topology = {}
