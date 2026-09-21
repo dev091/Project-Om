@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "execution_id": "cycle269-p1-w01-recovery-review-2",
+  "task_id": "P1-W01-recovery-review-2",
+  "team": "ai_for_science",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle269_p1w01_recovery_review",
+  "state": "completed",
+  "verdict": "REJECT",
+  "started_at": "2026-09-21T02:10:30Z",
+  "completed_at": "2026-09-21T02:11:04Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pr": 232,
+    "revision": "9aa41177129234716d0b46de34db45c3501ced7d",
+    "tree": "aa3c69a66e1de4d0dc86fcf2bc6bfdb3a3ec80a2",
+    "base_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr_state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "evidence": {
+    "run_id": 35552590699,
+    "job_id": 106189973981,
+    "artifact_id": 10618414658,
+    "artifact_size_bytes": 31201,
+    "artifact_file_count": 31,
+    "artifact_zip_sha256": "5d987869ac7822be35cd867f09d41fef66383c96b076803b757accad2138acb0",
+    "outer_checksums": {
+      "passed": 30,
+      "total": 30
+    },
+    "protected_checksums": {
+      "passed": 15,
+      "total": 15
+    },
+    "anchor_commit": "01e74d1bfed5ae8634178b90019f80d745b3dda2",
+    "anchor_blob": "140ab5ebd227ca94b80a57b5d3ed95e3431563dc",
+    "ledger_blob": "f48e066cea72ebfc7ce2885ffd3f8b77c902b749",
+    "reserved_operations_head": "45a578eacb120d560ffe7ff2b83a5319d0071b4c",
+    "claimed_operations_head": "6e2ecb7765faf05c0ced806f53e9d161ef89eea4"
+  },
+  "tests": {
+    "focused": {
+      "passed": 19,
+      "total": 19,
+      "log_sha256": "d6a0bba809b6e15098385bb0e49e2a7bfc7f003a044fe26da39701b9809ba29e"
+    },
+    "full": {
+      "passed": 153,
+      "total": 153,
+      "log_sha256": "013ad0f13ae47ebf91a0e542ec7b9c904676ee0e2b4bf7eabbb83087ba529139"
+    },
+    "clean_checkout": true
+  },
+  "challenges": {
+    "custom_variants": {
+      "rejected": 0,
+      "total": 2,
+      "false_accepts": 2
+    },
+    "script_sha256": "5757d19e0628cb3deeb96d5ed297e2ff844e487201ee6accf3a3f2bcbbe3cb77",
+    "log_sha256": "f83b0b61db06f489d336ccd65056175728a71d4b40ab26c3f978541e8a139ce4",
+    "false_accepts": [
+      "synthetic clean sibling operations repository with no remote minted accepted authority",
+      "second independent synthetic root accepted same caller-chosen run ID and same parent as a competing sequence-2 claim"
+    ]
+  },
+  "blocker": "operations verifier does not bind repository origin/external commit authority or repository-issued run identity; canonical records can be caller-minted",
+  "next_task": "fresh PR2-based successor with externally pinned operations origin/commit ancestry, repository-issued one-time run identity, atomic update receipt binding, and no-remote/replay/competing-claim regressions",
+  "limitations": [
+    "synthetic fixture only; no production or scientific certification",
+    "competing-claim variants used isolated repositories and did not mutate the live operations chain"
+  ]
+}
