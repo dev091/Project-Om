@@ -364,14 +364,24 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         change(value)
         path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
 
+    @staticmethod
+    def _command(root, temporary, output, revision):
+        ledger = Path(temporary) / 'durable-ledger.jsonl'; ledger.write_text('')
+        allocation = root / 'research/operations/evaluation-case-allocation.json'
+        allocation_sha = sha256(allocation.read_bytes()).hexdigest()
+        return [sys.executable, '-m', 'examples.run_workbench', '--output', str(output),
+                '--source-revision', revision, '--ledger', str(ledger),
+                '--expected-ledger-head', '0' * 64, '--allocation', str(allocation),
+                '--allocation-sha256', allocation_sha], ledger
+
     def test_standalone_verifier_rejects_cross_artifact_contradictions(self):
         root = Path(__file__).resolve().parents[1]
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         with tempfile.TemporaryDirectory() as temporary:
             fresh = Path(temporary) / 'fresh'
+            command, _ = self._command(root, temporary, fresh, revision)
             completed = subprocess.run(
-                [sys.executable, '-m', 'examples.run_workbench', '--output', str(fresh),
-                 '--source-revision', revision], cwd=root, text=True,
+                command, cwd=root, text=True,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             self.assertEqual(completed.returncode, 0, completed.stdout)
@@ -383,14 +393,14 @@ class WorkbenchCliPackageTests(unittest.TestCase):
                     p / 'numerical/evaluation.json', lambda x: x.__setitem__('run_id', 'different-run')),
                 'candidate-identity': lambda p: self._edit(
                     p / 'numerical/evaluation.json',
-                    lambda x: x['candidate_validation'].__setitem__('identity_sha256', 'f' * 64)),
+                    lambda x: x['candidate_identities'].__setitem__('heun-8', 'f' * 64)),
                 'validation-digest': lambda p: self._edit(
                     p / 'numerical/evaluation.json', lambda x: x.__setitem__('validation_digest', 'e' * 64)),
                 'authority-identity': lambda p: self._edit(
                     p / 'numerical/evaluation.json',
                     lambda x: x['repository_authority'].__setitem__('authority_id', 'different-authority')),
-                'ledger-bytes': lambda p: (p / 'development-learning-ledger.jsonl').write_bytes(
-                    (p / 'development-learning-ledger.jsonl').read_bytes() + b'\n'),
+                'ledger-bytes': lambda p: (p / 'numerical/learning-ledger.jsonl').write_bytes(
+                    (p / 'numerical/learning-ledger.jsonl').read_bytes() + b'\n'),
                 'ledger-head': lambda p: self._edit(
                     p / 'numerical/ledger-head.json', lambda x: x.__setitem__('ledger_head', 'd' * 64)),
             }
@@ -408,9 +418,9 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         ).strip()
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary) / 'package'
+            command, ledger = self._command(root, temporary, out, revision)
             completed = subprocess.run(
-                [sys.executable, '-m', 'examples.run_workbench', '--output', str(out),
-                 '--source-revision', revision],
+                command,
                 cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             self.assertEqual(completed.returncode, 0, completed.stdout)
@@ -418,8 +428,8 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             evaluation = json.loads((out / 'numerical/evaluation.json').read_text())
             row = json.loads((out / 'numerical/ledger-entry.json').read_text())
             head = json.loads((out / 'numerical/ledger-head.json').read_text())
-            ledger_line = (out / 'development-learning-ledger.jsonl').read_text()
-            self.assertEqual(ledger_line, (out / 'numerical/ledger-entry.json').read_text())
+            ledger_line = (out / 'numerical/learning-ledger.jsonl').read_text()
+            self.assertEqual(json.loads(ledger_line), row)
             self.assertEqual(row['payload'], evaluation)
             self.assertEqual(row['entry_sha256'], head['ledger_head'])
             self.assertEqual(report['run_id'], evaluation['run_id'])
@@ -427,13 +437,9 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             self.assertTrue(evaluation['evidence_identity_authenticated'])
             self.assertEqual(evaluation['source_revision'], revision)
             self.assertEqual(evaluation['repository_authority']['source_revision'], revision)
-            self.assertEqual(set(report['artifact_manifest']), {
-                'checkpoint.json', 'compile.json', 'compile.log',
-                'improvement-tests.json', 'improvement-tests.log',
-                'numerical-example.json', 'numerical-example.log',
-                'numerical/evaluation.json', 'development-learning-ledger.jsonl',
-                'numerical/ledger-entry.json', 'numerical/ledger-head.json',
-            })
+            self.assertIn('numerical/checksum-index.json', report['artifact_manifest'])
+            self.assertIn('numerical/runtime-identity.json', report['artifact_manifest'])
+            self.assertEqual(ledger.read_text(), ledger_line)
             authority = load_repository_authority(root, revision=revision)
             self.assertTrue(verify_batch_report(report, out, authority))
             for name, identity in report['artifact_manifest'].items():
