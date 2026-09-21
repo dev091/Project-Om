@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T170722Z-cycle285-pr236-single-invocation-guard",
+  "task_id": "P1-I01-DIAGNOSTIC",
+  "actual_specialist": {
+    "team": "scientific_computing",
+    "role": "computational_scientist",
+    "runtime_id": "/root/cycle285_single_invocation_guard"
+  },
+  "source": {
+    "pull_request": 236,
+    "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d",
+    "base_pull_request": 3,
+    "base_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e"
+  },
+  "limits": {
+    "parallel_commands": 1,
+    "task_timeout_seconds": 10,
+    "batch_timeout_seconds": 30,
+    "output_limit_bytes": 65536,
+    "external_pycache": true
+  },
+  "attempts": {
+    "initial": {
+      "disposition": "failed_acceptance_due_late_workspace_lock_residue",
+      "primary": {
+        "diagnostic": {
+          "error": null,
+          "failed_staging_retained": false,
+          "late_residue_after_2_seconds": [
+            {
+              "path": ".primary-package.package.lock",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size_bytes": 0
+            }
+          ],
+          "mismatch_code": "ok",
+          "package_state": "complete",
+          "process_status": "succeeded",
+          "published": true,
+          "returncode": 0,
+          "source_snapshot_unchanged": true,
+          "state": "completed",
+          "task_count": 1,
+          "task_status": "succeeded"
+        },
+        "external_pycache_prefix": "/workspace/scratch/617a0719676d/cycle285-pycache",
+        "guard_created_before_package_call": true,
+        "guard_fsync_completed_before_package_call": true,
+        "guard_identity": {
+          "path": "/workspace/scratch/617a0719676d/cycle285-single-invocation/invocation-guard.json",
+          "sha256": "b98948e30634b90b1f66dab3cbbdb318033234e9a45f744edb541c5a73fd253b",
+          "size_bytes": 687
+        },
+        "guard_record": {
+          "created_at_utc": "2026-09-21T17:10:57Z",
+          "invocation_id": "cycle285-pr236-single-invocation-guard-v1",
+          "output_path": "/workspace/scratch/617a0719676d/cycle285-single-invocation/primary-package",
+          "process_start_identity": {
+            "boot_id": "28bb1cbd-c8ec-465e-be42-c5f817088ec6",
+            "linux_start_time_ticks": 5559806,
+            "pid": 6
+          },
+          "run_id": "cycle285-pr236-guarded-repository-package",
+          "schema_version": "1.0",
+          "script": {
+            "path": "/workspace/scratch/617a0719676d/cycle285_single_invocation_guard.py",
+            "sha256": "3a4122081227368038ae2bb58ffcc299535baf0a7a67091d05e7fb6802e19d8c",
+            "size_bytes": 10345
+          },
+          "source_revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+          "source_tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+        },
+        "guard_record_readback_matches": true,
+        "invocation_id": "cycle285-pr236-single-invocation-guard-v1",
+        "mode": "primary",
+        "output_identity": {
+          "file_count": 5,
+          "files": [
+            {
+              "path": "checkpoint.json",
+              "sha256": "2d24e43d65e4f0d8b76585387f1c650601ccb8a2a83dbe559af75e4869a66c80",
+              "size_bytes": 12885
+            },
+            {
+              "path": "compile.json",
+              "sha256": "b0394bd5d4bc6d18bfb302c33557cbf4ad32825ec4da6e16cb2777853377d952",
+              "size_bytes": 9834
+            },
+            {
+              "path": "compile.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size_bytes": 0
+            },
+            {
+              "path": "report.json",
+              "sha256": "b13052465ad0a8f5c95744007f41ded25f782e963279a98855dd57f9797b80e4",
+              "size_bytes": 13430
+            },
+            {
+              "path": "topology-transcripts/compile.json",
+              "sha256": "8f9a057395790288caca7f449d10e985a9216e0a8ad3c4715f8a1d74ef183bd7",
+              "size_bytes": 1171
+            }
+          ],
+          "manifest_sha256": "d308aeac50e66526f5672ab8ab88499469d799cc9e79d1fe1516164625a6743b",
+          "path": "/workspace/scratch/617a0719676d/cycle285-single-invocation/primary-package",
+          "total_bytes": 37320
+        },
+        "run_id": "cycle285-pr236-guarded-repository-package",
+        "schema_version": "1.0",
+        "source": {
+          "post": {
+            "clean": true,
+            "expected_revision_match": true,
+            "expected_tree_match": true,
+            "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+            "status": "",
+            "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+          },
+          "pre": {
+            "clean": true,
+            "expected_revision_match": true,
+            "expected_tree_match": true,
+            "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+            "status": "",
+            "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+          }
+        }
+      },
+      "duplicate_control": {
+        "after": {
+          "guard": true,
+          "output": false,
+          "residue": []
+        },
+        "before": {
+          "guard": true,
+          "output": false,
+          "residue": []
+        },
+        "error": "FileExistsError: [Errno 17] File exists: '/workspace/scratch/617a0719676d/cycle285-single-invocation/invocation-guard.json'",
+        "guard_identity": {
+          "path": "/workspace/scratch/617a0719676d/cycle285-single-invocation/invocation-guard.json",
+          "sha256": "b98948e30634b90b1f66dab3cbbdb318033234e9a45f744edb541c5a73fd253b",
+          "size_bytes": 687
+        },
+        "invocation_id": "cycle285-pr236-single-invocation-guard-v1",
+        "mode": "duplicate-control",
+        "rejected_before_workbench_import_and_task_construction": true,
+        "schema_version": "1.0",
+        "source": {
+          "clean": true,
+          "expected_revision_match": true,
+          "expected_tree_match": true,
+          "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+          "status": "",
+          "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+        },
+        "task_count": 0
+      },
+      "retained_result_identities": {
+        "primary": {
+          "sha256": "c06aeaae0a3915c3ab48ba6be983a90563da1983d93b91cc8ada786a5d607629",
+          "size_bytes": 2938
+        },
+        "duplicate": {
+          "sha256": "a3e75a2b2d77ec697a975867086882899c5af156b4b7c0dfc5a7b21da89df731",
+          "size_bytes": 826
+        }
+      },
+      "lock_resurrection": {
+        "path": ".primary-package.package.lock",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "birth_time": "2026-09-21 20:11:01.221917923 +0300",
+        "mtime": "2026-09-21 20:10:58.841894222 +0300",
+        "ctime": "2026-09-21 20:11:01.225917960 +0300",
+        "interpretation": "The lock appeared after package publication with preserved earlier mtime. This is consistent with workspace synchronization resurrecting a transient file; the host mechanism is inferred, not proven."
+      }
+    },
+    "single_permitted_retry": {
+      "reason": "Differentiate workspace overlay resurrection from workbench package behavior.",
+      "storage_boundary": "non-overlay /dev/shm scratch",
+      "disposition": "all_bounded_diagnostic_acceptance_tests_passed",
+      "primary": {
+        "diagnostic": {
+          "error": null,
+          "failed_staging_retained": false,
+          "late_residue_after_2_seconds": [],
+          "mismatch_code": "ok",
+          "package_state": "complete",
+          "process_status": "succeeded",
+          "published": true,
+          "returncode": 0,
+          "source_snapshot_unchanged": true,
+          "state": "completed",
+          "task_count": 1,
+          "task_status": "succeeded"
+        },
+        "external_pycache_prefix": "/workspace/scratch/617a0719676d/cycle285-pycache-retry1",
+        "guard_created_before_package_call": true,
+        "guard_fsync_completed_before_package_call": true,
+        "guard_identity": {
+          "path": "/workspace/scratch/617a0719676d/cycle285-single-invocation-retry1/invocation-guard.json",
+          "sha256": "f54da09abf6f511978ec0f2c4df4bd1d92d5952d126a1803f57d1570921401f7",
+          "size_bytes": 676
+        },
+        "guard_record": {
+          "created_at_utc": "2026-09-21T17:13:24Z",
+          "invocation_id": "cycle285-pr236-single-invocation-guard-retry1",
+          "output_path": "/dev/shm/cycle285-pr236-guard-retry1/primary-package",
+          "process_start_identity": {
+            "boot_id": "28bb1cbd-c8ec-465e-be42-c5f817088ec6",
+            "linux_start_time_ticks": 5574514,
+            "pid": 6
+          },
+          "run_id": "cycle285-pr236-guarded-repository-package-retry1",
+          "schema_version": "1.0",
+          "script": {
+            "path": "/workspace/scratch/617a0719676d/cycle285_single_invocation_guard.py",
+            "sha256": "194dacd8a57e1926b60086b8b8c04724da2df795a3bc3f0edd199fb9a8a5b6a8",
+            "size_bytes": 10589
+          },
+          "source_revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+          "source_tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+        },
+        "guard_record_readback_matches": true,
+        "invocation_id": "cycle285-pr236-single-invocation-guard-retry1",
+        "mode": "primary",
+        "output_identity": {
+          "file_count": 5,
+          "files": [
+            {
+              "path": "checkpoint.json",
+              "sha256": "eaac7d8d734dbd1816f534ad5a49488f9b28bf86bac370c1aec3c4e56ac34e14",
+              "size_bytes": 12890
+            },
+            {
+              "path": "compile.json",
+              "sha256": "737e2532c60d3456fbc0ad77284b4ec8d76dc73dbf1f2d717209db16cfe730dc",
+              "size_bytes": 9831
+            },
+            {
+              "path": "compile.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size_bytes": 0
+            },
+            {
+              "path": "report.json",
+              "sha256": "532cafe2503ffe83ef544851e4c5fd8675e3a8252235c4abebf57123da713d2b",
+              "size_bytes": 13435
+            },
+            {
+              "path": "topology-transcripts/compile.json",
+              "sha256": "a94e597b784c1a6b4a4c98835497550465436ca0972212a90fe64f1e7995cfa4",
+              "size_bytes": 1171
+            }
+          ],
+          "manifest_sha256": "8da85e38d212fbf4d5c7cc2a0e4fb36d6af118687a57fff4d43e630e187d1d11",
+          "path": "/dev/shm/cycle285-pr236-guard-retry1/primary-package",
+          "total_bytes": 37327
+        },
+        "run_id": "cycle285-pr236-guarded-repository-package-retry1",
+        "schema_version": "1.0",
+        "source": {
+          "post": {
+            "clean": true,
+            "expected_revision_match": true,
+            "expected_tree_match": true,
+            "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+            "status": "",
+            "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+          },
+          "pre": {
+            "clean": true,
+            "expected_revision_match": true,
+            "expected_tree_match": true,
+            "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+            "status": "",
+            "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+          }
+        }
+      },
+      "duplicate_control": {
+        "after": {
+          "guard": true,
+          "output": false,
+          "residue": []
+        },
+        "before": {
+          "guard": true,
+          "output": false,
+          "residue": []
+        },
+        "error": "FileExistsError: [Errno 17] File exists: '/workspace/scratch/617a0719676d/cycle285-single-invocation-retry1/invocation-guard.json'",
+        "guard_identity": {
+          "path": "/workspace/scratch/617a0719676d/cycle285-single-invocation-retry1/invocation-guard.json",
+          "sha256": "f54da09abf6f511978ec0f2c4df4bd1d92d5952d126a1803f57d1570921401f7",
+          "size_bytes": 676
+        },
+        "invocation_id": "cycle285-pr236-single-invocation-guard-retry1",
+        "mode": "duplicate-control",
+        "rejected_before_workbench_import_and_task_construction": true,
+        "schema_version": "1.0",
+        "source": {
+          "clean": true,
+          "expected_revision_match": true,
+          "expected_tree_match": true,
+          "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+          "status": "",
+          "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d"
+        },
+        "task_count": 0
+      },
+      "retained_result_identities": {
+        "guard": {
+          "sha256": "f54da09abf6f511978ec0f2c4df4bd1d92d5952d126a1803f57d1570921401f7",
+          "size_bytes": 676
+        },
+        "primary": {
+          "sha256": "c0a25ef179691cd495bc71313a79855f20318abd6286dfb24a16cb1313325f83",
+          "size_bytes": 2799
+        },
+        "duplicate": {
+          "sha256": "45453641245ec70f9f64d425fd73a9d0fc226730f01a0b2769d9c18d5adb504c",
+          "size_bytes": 844
+        },
+        "script": {
+          "sha256": "194dacd8a57e1926b60086b8b8c04724da2df795a3bc3f0edd199fb9a8a5b6a8",
+          "size_bytes": 10589
+        }
+      },
+      "post_process_delay_seconds": 2,
+      "late_lock_or_staging_residue": false
+    }
+  },
+  "forbidden_actions": {
+    "cycle282_94_test_rerun": false,
+    "full_gate": false,
+    "acceptance_workflow": false,
+    "source_edit": false,
+    "test_edit": false,
+    "workflow_edit": false,
+    "authority_edit": false,
+    "index_edit": false,
+    "readiness_edit": false,
+    "independent_review": false,
+    "merge": false
+  },
+  "verdict": "DIAGNOSTIC_ONLY",
+  "accepted": false,
+  "review_ready": false
+}
