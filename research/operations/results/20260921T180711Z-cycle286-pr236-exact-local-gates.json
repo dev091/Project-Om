@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T180711Z-cycle286-pr236-exact-local-gates",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle286_pr236_exact_local_gates",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-21T18:07:11Z",
+  "ended_at": "2026-09-21T18:18:21Z",
+  "status": "failed",
+  "verdict": "FAILED_CLOSED_NOT_REVIEW_READY",
+  "accepted": false,
+  "review_ready": false,
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 236,
+    "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d",
+    "base_pr3_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "clean_pre_status": true,
+    "clean_post_status": true,
+    "files": [
+      {
+        "path": "src/council/workbench.py",
+        "blob": "9b03be9b6105bd61991d508d83d45aa73a1067f1",
+        "bytes": 218928,
+        "sha256": "fc8d3a768877b874a3485b7d064b51c6085ef98b6f95994e9ad9eb385eddb435"
+      },
+      {
+        "path": "tests/test_workbench.py",
+        "blob": "9627ca07908b3f62bb0214292c7b4420d891b134",
+        "bytes": 131395,
+        "sha256": "0112966d704381c7155d3a01152047d82c2badd483f267a17c07a779d245cd24"
+      },
+      {
+        "path": "research/operations/evaluation-authority.json",
+        "blob": "f777b7d60086661cbe9e9d32f6686ff1951e6711",
+        "bytes": 12840,
+        "sha256": "fb1cbffa8351fe19916652e4051fc6c26c5a1f8cf6d5a75ef3766e3bbbe276b8"
+      }
+    ]
+  },
+  "execution_environment": {
+    "python": "3.12.14",
+    "package_root": "/dev/shm/cycle286-pr236-exact-local-gates",
+    "pycache_prefix": "/dev/shm/cycle286-pr236-exact-local-gates/pycache",
+    "tmpdir": "/dev/shm/cycle286-pr236-exact-local-gates/tmp",
+    "durable_guard": {
+      "path": "/workspace/scratch/617a0719676d/cycle286-pr236-exact-local-gates.guard",
+      "inode": 1311164,
+      "mode": "0755"
+    },
+    "duplicate_invocations_rejected": 0
+  },
+  "gates": [
+    {
+      "name": "cycle282_focused_regressions_and_attacks",
+      "status": "passed",
+      "tests": 2,
+      "passed": 2,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "attacks_rejected": 12,
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "duration_seconds": 0.84,
+      "log_bytes": 454,
+      "log_sha256": "7e03b203713205a9cb211a7ca6e15ea5e47d2c0c6f04f2ad88f7a886bd101a99"
+    },
+    {
+      "name": "affected_workbench_and_controller_cache",
+      "status": "failed",
+      "tests": 94,
+      "passed": 90,
+      "skipped": 3,
+      "errors": 1,
+      "failures": 0,
+      "duration_seconds": 271.378,
+      "controller_cache_passed": 3,
+      "package_internal_verification_error_recurred": false,
+      "log_bytes": 17962,
+      "log_sha256": "0d2229e6eec85d959628d2074e4af36c5b615bc6b9bed30a8691682a34a6c6e1"
+    }
+  ],
+  "blocker": {
+    "kind": "authenticated_operations_object_graph_incomplete",
+    "failing_test": "tests.test_workbench.WorkbenchTests.test_cycle250_diagnostic_transcript_index_changes_after_full_rebinding_deletion",
+    "operations_revision": "73cfd53b95f830f21ccfde23da201aaf5746f63e",
+    "required_path": "research/operations/readiness/by-revision/346f8bd2fb695fadb92238e35886552c52e5f22e.json",
+    "git_exit_status": 128,
+    "diagnosis": "Local authenticated operations ref is an ancestor but its required tree objects/path are unavailable in this reconstructed detached checkout."
+  },
+  "downstream": {
+    "integration_plan_gates_started": false,
+    "authority_published": false,
+    "index_published": false,
+    "readiness_published": false,
+    "workflow_started": false,
+    "independent_review_started": false
+  },
+  "operations": {
+    "prior_checkpoint": "f418d6f5f1c8430060ae46cff65dd43e919ef1c5",
+    "start_commit": "a64794ffa77d45307dac0cfb4250e6fd646829a8"
+  },
+  "phase1": {
+    "status": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "next_action": "Provision a true exact-commit checkout with the connector-authenticated operations ref and complete reachable objects, then run a fresh separately identified bounded gate attempt; do not rerun the unchanged failed gate in this cycle."
+}

@@ -1,0 +1,73 @@
+Cycle 286 PR236 exact local gates
+runtime_id: /root/cycle286_pr236_exact_local_gates
+role: scientific_computing::computational_scientist
+started_at: 2026-09-21T18:07:11Z
+ended_at: 2026-09-21T18:18:21Z
+source_head: 346f8bd2fb695fadb92238e35886552c52e5f22e
+source_tree: ef37e0d8a352268a8b6552d2bee0d245c522ed9d
+base_pr3: 27249bfe69c0f2e876c04b75625c238ac8ae678e
+operations_start_commit: a64794ffa77d45307dac0cfb4250e6fd646829a8
+python: 3.12.14
+guard: /workspace/scratch/617a0719676d/cycle286-pr236-exact-local-gates.guard
+guard_inode: 1311164
+guard_mode: 0755
+package_root: /dev/shm/cycle286-pr236-exact-local-gates
+pycache_prefix: /dev/shm/cycle286-pr236-exact-local-gates/pycache
+tmpdir: /dev/shm/cycle286-pr236-exact-local-gates/tmp
+clean_pre_status: true
+clean_post_status: true
+
+Candidate byte identities:
+- src/council/workbench.py blob 9b03be9b6105bd61991d508d83d45aa73a1067f1 bytes 218928 sha256 fc8d3a768877b874a3485b7d064b51c6085ef98b6f95994e9ad9eb385eddb435
+- tests/test_workbench.py blob 9627ca07908b3f62bb0214292c7b4420d891b134 bytes 131395 sha256 0112966d704381c7155d3a01152047d82c2badd483f267a17c07a779d245cd24
+- research/operations/evaluation-authority.json blob f777b7d60086661cbe9e9d32f6686ff1951e6711 bytes 12840 sha256 fb1cbffa8351fe19916652e4051fc6c26c5a1f8cf6d5a75ef3766e3bbbe276b8
+
+Gate 1 command:
+timeout 90s python -m unittest -v tests.test_workbench.WorkbenchTests.test_cycle282_cpython_atomic_pyc_publication_matches_captured_shape tests.test_workbench.WorkbenchTests.test_cycle282_cpython_atomic_pyc_publication_attacks_fail_closed
+Environment: PYTHONPYCACHEPREFIX and TMPDIR/TEMP/TMP set to the non-overlay paths above.
+Result: PASS; 2/2 tests, 12/12 attacks rejected, false_accepts=0, false_rejects=0, 0.840s.
+Raw local log: cycle286-focused.log, bytes 454, sha256 7e03b203713205a9cb211a7ca6e15ea5e47d2c0c6f04f2ad88f7a886bd101a99
+Raw output:
+test_cycle282_cpython_atomic_pyc_publication_matches_captured_shape ... ok
+test_cycle282_cpython_atomic_pyc_publication_attacks_fail_closed ... ok
+Ran 2 tests in 0.840s
+OK
+
+Gate 2 command:
+timeout 420s python -m unittest -v tests.test_workbench tests.test_cycle255_controller_cache
+Environment: same non-overlay package/tmp and external pycache paths.
+Result: FAIL CLOSED; ran 94 tests in 271.378s: passed=90, skipped=3 (remote-only), errors=1, failures=0.
+Controller-cache contract tests: 3/3 PASS.
+Cycle282 focused tests within affected set: 2/2 PASS.
+The Cycle282 package-internal-verification error did not recur under the corrected non-overlay environment.
+Raw local log: cycle286-affected.log, bytes 17962, sha256 0d2229e6eec85d959628d2074e4af36c5b615bc6b9bed30a8691682a34a6c6e1
+
+Exact remaining error:
+tests.test_workbench.WorkbenchTests.test_cycle250_diagnostic_transcript_index_changes_after_full_rebinding_deletion
+Trace chain:
+build_operations_diagnostic_index
+ -> _read_transcript_index
+ -> _load_operations_source_authority
+ -> _load_operations_json
+ -> _load_operations_json_at_revision
+ -> _git_bytes
+Command:
+git -C /workspace/scratch/617a0719676d/repo282 show 73cfd53b95f830f21ccfde23da201aaf5746f63e:research/operations/readiness/by-revision/346f8bd2fb695fadb92238e35886552c52e5f22e.json
+Outcome: subprocess.CalledProcessError, exit status 128.
+
+Diagnosis:
+- refs/remotes/origin/om-research-operations locally names 73cfd53b95f830f21ccfde23da201aaf5746f63e.
+- GitHub connector ancestry comparison verified 73cfd53b95f830f21ccfde23da201aaf5746f63e is an ancestor of Cycle285 operations head f418d6f5f1c8430060ae46cff65dd43e919ef1c5 (12 commits behind at preflight).
+- The detached checkout object database contains commit 73cfd53b95f830f21ccfde23da201aaf5746f63e but lacks required parent/tree objects, so git-show cannot authenticate/read the required repository-backed readiness path.
+- This is an execution-checkout provenance/object-availability blocker. It does not justify treating the candidate as green.
+
+Fail-closed actions:
+- No unchanged gate rerun.
+- No focused trust/workbench/PNA/evidence/operations/water/parallel/integration gates after this failure.
+- No compile, app import, water golden, or full discovery after this failure.
+- No operations authority/index/readiness publication.
+- No workflow dispatch.
+- No independent review.
+- No source/test/workflow/PR/main mutation.
+- accepted=false; review_ready=false.
+- Phase 1 remains IN_PROGRESS; source bodies 0/4 unverified; Vishnu NOT_GRANTED; Mahesh DIGITAL_ONLY.
