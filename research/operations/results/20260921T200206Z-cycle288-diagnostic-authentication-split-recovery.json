@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T200206Z-cycle288-diagnostic-authentication-split-recovery",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle288_diag_auth_split_recovery",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-21T20:02:06Z",
+  "ended_at": "2026-09-21T20:42:07Z",
+  "status": "completed",
+  "verdict": "LOCAL_GATES_GREEN_AUTHORITY_READINESS_PUBLISHED_EXACT_HEAD_WORKFLOW_PENDING",
+  "accepted": false,
+  "review_ready": false,
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 237,
+    "branch": "feat/cycle288-diagnostic-authentication-split",
+    "base_pull_request": 236,
+    "base_revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "revision": "0b6d6c1eca25073128591fd9ca232a2a4e5d0373",
+    "tree": "a0dd48329f98904bfa978f089cfb277ef8ac8305",
+    "base_pr3_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "changed_files": 6,
+    "clean_pre_status": true,
+    "clean_post_status": true,
+    "non_forced_write": true
+  },
+  "implementation": {
+    "diagnostic_status": "DIAGNOSTIC_NON_AUTHENTICATING",
+    "diagnostic_loads_production_authority": false,
+    "candidate_authenticating_requires_repository_authority": true,
+    "missing_readiness_fails_closed": true,
+    "caller_supplied_authentication_rejected": true,
+    "missing_source_bodies": "UNVERIFIED",
+    "retained_contracts": [
+      "Cycle250 transcript-index integrity",
+      "Cycle264 omission/substitution/relabel attacks",
+      "Cycle281-282 CPython atomic-pyc attack matrix"
+    ]
+  },
+  "tests": {
+    "environment": {
+      "non_overlay_output": "/dev/shm",
+      "external_pycache": true,
+      "durable_single_invocation_guard": true,
+      "exact_tree": true
+    },
+    "focused_runs": [
+      {
+        "passed": 4,
+        "total": 4
+      },
+      {
+        "passed": 4,
+        "total": 4
+      },
+      {
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "atomic_pyc_attacks": {
+      "rejected": 12,
+      "total": 12,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "affected_suite": {
+      "passed": 94,
+      "total": 94,
+      "remote_only_skips": 3
+    },
+    "trust_workflow_candidate_only_focused_targets": {
+      "passed": 34,
+      "total": 34
+    },
+    "pna_evidence_operations_water": {
+      "passed": 78,
+      "total": 78
+    },
+    "parallel_integration": {
+      "passed": 23,
+      "total": 23
+    },
+    "compile_src_examples": "passed",
+    "app_import": "passed",
+    "water_golden": {
+      "status": "passed",
+      "expected_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "actual_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    "full_discovery": {
+      "passed": 322,
+      "total": 322,
+      "remote_only_skips": 3,
+      "failures": 0,
+      "errors": 0,
+      "duration_seconds": 297.391
+    }
+  },
+  "retained_failures": [
+    {
+      "stage": "affected_initial",
+      "cause": "dirty uncommitted test tree triggered controller clean-status assertion",
+      "resolution": "exact clean-tree run passed 94/94"
+    },
+    {
+      "stage": "trust_initial",
+      "cause": "six Cycle256 unit setup errors attempted unpublished readiness load",
+      "resolution": "repository-derived fixture plus isolated validated-loader return; corrected 34/34"
+    },
+    {
+      "stage": "parallel_initial",
+      "cause": "one readiness error and three stale source-pin failures",
+      "resolution": "unit failure injection isolated and explicit pins rebound; corrected 23/23"
+    },
+    {
+      "stage": "compile_correction",
+      "cause": "one later compile omitted external pycache and created untracked bytecode",
+      "resolution": "bytecode moved to /dev/shm; required compile rerun with external cache; final clean"
+    }
+  ],
+  "operations": {
+    "initial_parent": "f5fd024767ca867fcf3f703c091f0073c51f08c7",
+    "start_commit": "f8f1f91062fd6ac031fd5c5720bec93b3ce0f7b3",
+    "authority_commit": "f36165d002704a841a266edf407a903cc3bf8278",
+    "authority": {
+      "path": "research/operations/authorities/20260921T200206Z-cycle288-pr237-0b6d6c1eca25.json",
+      "git_blob_sha": "3da6a7899bbfeddc2dcbb8d7226c15f9285c5609",
+      "sha256": "a35f083ba18d21977a5ddd4a25316020d58de6a3a1d69366af4cda71c1f3eb85",
+      "size_bytes": 10094
+    },
+    "index_commit": "ad49fe315689f10aadfe295332948e5efa405684",
+    "index": {
+      "path": "research/operations/authority-index/0b6d6c1eca25073128591fd9ca232a2a4e5d0373.json",
+      "git_blob_sha": "524422af299c8ed7ed216f22aad996a241e26a67",
+      "sha256": "043efdbef33aabacaf05775f0b2c63efa559eba8bde6e98c6e7a936a4b341a45",
+      "size_bytes": 458
+    },
+    "readiness_commit": "c32f44bf15c5e05d1b74880e0b13792cd154d53d",
+    "readiness": {
+      "path": "research/operations/readiness/by-revision/0b6d6c1eca25073128591fd9ca232a2a4e5d0373.json",
+      "git_blob_sha": "24d7508c539cb6bf907c8d683a8b1ff2faa0b4a9"
+    },
+    "readback_verified": true
+  },
+  "evidence": {
+    "log_path": "research/operations/logs/20260921T200206Z-cycle288-diagnostic-authentication-split-recovery.log",
+    "log_git_blob_sha": "6c8cb2c18e9e6d57463910143443c679dbd45060",
+    "log_sha256": "c42ae28d288335bc8a7e231471cb81ed4d5e3a21e0babad480e8623af9af9b69",
+    "log_bytes": 5896
+  },
+  "downstream": {
+    "authority_published": true,
+    "index_published": true,
+    "readiness_published": true,
+    "exact_head_workflow_runs": 0,
+    "workflow_started": false,
+    "independent_review_started": false,
+    "merge": false
+  },
+  "phase1": {
+    "status": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "next_action": "Run one exact-head repository workflow against frozen PR237 head, inspect logs and artifact, then start independent review only if it passes."
+}
