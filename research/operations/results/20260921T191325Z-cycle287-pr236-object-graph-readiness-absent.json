@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T191325Z-cycle287-pr236-object-graph-readiness-absent",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle287_pr236_object_graph_gates",
+  "team": "software_engineering",
+  "role": "reliability_engineer",
+  "started_at": "2026-09-21T19:13:25Z",
+  "ended_at": "2026-09-21T19:14:10Z",
+  "status": "failed",
+  "verdict": "FAILED_CLOSED_AUTHORITY_READINESS_ABSENT",
+  "accepted": false,
+  "review_ready": false,
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 236,
+    "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d",
+    "base_pr3_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "clean_pre_status": true,
+    "clean_post_status": true
+  },
+  "operations": {
+    "preflight_head": "759a2c72ac3b734d7d69d940344c63598c89c54e",
+    "start_commit": "b7de86e6fe968b9f9efb6b0385608cc598bded8c",
+    "target_revision": "73cfd53b95f830f21ccfde23da201aaf5746f63e",
+    "local_ref_after_recovery": "759a2c72ac3b734d7d69d940344c63598c89c54e"
+  },
+  "object_graph": {
+    "exact_lineage_commits": 15,
+    "descendant_commits": 14,
+    "connector_unique_blobs": 3424,
+    "connector_unique_trees": 546,
+    "exact_path_tree_objects_reconstructed": 8,
+    "exact_missing_commits_reconstructed": 14,
+    "merge_base_ancestor_check": "passed",
+    "cat_file_target_commit": "passed",
+    "cat_file_target_tree": "passed",
+    "cat_file_current_commit": "passed",
+    "cat_file_current_tree": "passed",
+    "cat_file_readiness_directory_tree": "passed",
+    "readiness_directory_entries": 37,
+    "fsck_exit_status": 2,
+    "fsck_missing_or_broken_lines": 172,
+    "complete_graph_proven": false
+  },
+  "blocker": {
+    "kind": "repository_backed_authority_readiness_absent",
+    "required_path": "research/operations/readiness/by-revision/346f8bd2fb695fadb92238e35886552c52e5f22e.json",
+    "git_show_current_ref_exit_status": 128,
+    "connector_target_revision_status": 404,
+    "connector_current_preflight_head_status": 404,
+    "connector_post_start_head_status": 404,
+    "diagnosis": "The exact PR236 readiness record is absent from the authenticated operations lineage; Cycle286 was not merely missing a local blob.",
+    "bootstrap_contradiction": "Diagnostic-only indexing loads production source authority before local gates, while lifecycle publication of new authority/readiness is forbidden until those gates pass."
+  },
+  "execution": {
+    "test_commands_started": 0,
+    "unchanged_failed_gate_rerun": false,
+    "reason": "Mandatory authenticated readiness prerequisite failed before execution."
+  },
+  "evidence": {
+    "log_path": "research/operations/logs/20260921T191325Z-cycle287-pr236-object-graph-readiness-absent.log",
+    "log_git_blob_sha": "d0344af6cc4fcc250753b963dd17dbaa5a483727",
+    "log_bytes": 4888,
+    "log_sha256": "2b0c307ffdc9a0902bf56edde51c3fa204b364119f8bc7e4df1c9f4ed162c64b"
+  },
+  "downstream": {
+    "integration_plan_gates_started": false,
+    "authority_published": false,
+    "index_published": false,
+    "readiness_published": false,
+    "workflow_started": false,
+    "independent_review_started": false
+  },
+  "phase1": {
+    "status": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "next_action": "Create a separate versioned successor that keeps diagnostic-only transcript indexing NON_AUTHENTICATING without requiring unpublished production authority, while preserving repository-backed authority for candidate-authenticating evidence; add bootstrap-order regressions, then run fresh gates."
+}
