@@ -1,0 +1,101 @@
+Cycle 288 execution log
+cycle_id=20260921T200206Z-cycle288-diagnostic-authentication-split-recovery
+runtime_id=/root/cycle288_diag_auth_split_recovery
+team=scientific_computing
+role=computational_scientist
+task=P1-I01
+started_at_utc=2026-09-21T20:02:06Z
+ended_at_utc=2026-09-21T20:42:07Z
+
+PREFLIGHT
+main/plan/status/council/research-council-skill=read
+operations_readme_and_cycle287=read
+pr_heads=PR1:934fc0194b014b65588191f61ec698ffe1d864d0 PR2:5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d PR3:27249bfe69c0f2e876c04b75625c238ac8ae678e PR229:bb177013ba9488a53ceeb086f535fc6b1593618c PR235:a760e8bcfea06c56db2925655dfc29d2bffa04f1 PR236:346f8bd2fb695fadb92238e35886552c52e5f22e
+operations_parent=f5fd024767ca867fcf3f703c091f0073c51f08c7
+ownership_recheck=unchanged
+source_base=PR236:346f8bd2fb695fadb92238e35886552c52e5f22e
+source_base_tree=ef37e0d8a352268a8b6552d2bee0d245c522ed9d
+
+SOURCE CANDIDATE
+branch=feat/cycle288-diagnostic-authentication-split
+draft_pr=https://github.com/dev091/Project-Om/pull/237
+head=0b6d6c1eca25073128591fd9ca232a2a4e5d0373
+tree=a0dd48329f98904bfa978f089cfb277ef8ac8305
+base_pr3=27249bfe69c0f2e876c04b75625c238ac8ae678e
+changed_files=6
+source_write=non_forced
+merge=false
+review_started=false
+
+IMPLEMENTATION
+diagnostic transcript indexing no longer loads production authority/readiness.
+diagnostic schema-1.1 records require DIAGNOSTIC_NON_AUTHENTICATING.
+candidate-authenticating indexing continues to load repository-backed authority/readiness and fails closed if absent.
+integer count fields require exact int type; bool is rejected.
+unit attack construction uses repository-derived authority and patches only the validated loader return; no production authority is minted by tests.
+Cycle250 transcript-index integrity, Cycle264 omission/substitution/relabel attacks, and Cycle281/282 CPython atomic-pyc matrix retained.
+
+TEST ENVIRONMENT
+exact_tree=a0dd48329f98904bfa978f089cfb277ef8ac8305
+local_test_commit=25670ee63dc4931fc463142b3ba01f47f0fbec25
+tree_equals_published=true
+output_root=/dev/shm
+pycache=external
+single_invocation_guard=O_EXCL durable
+clean_pre=true
+clean_post=true
+bounded_output=true
+
+TEST RESULTS
+focused_bootstrap_cycle264_cycle282_run1=4/4 PASS
+focused_bootstrap_cycle264_cycle282_run2=4/4 PASS
+focused_after_manifest_rebinding=4/4 PASS
+cpython_atomic_pyc_attack_matrix=12/12 rejected false_accepts=0 false_rejects=0
+affected_workbench_controller_cache=94/94 PASS remote_only_skips=3
+trust_workflow_candidate_only_focused_targets=34/34 PASS
+pna_evidence_operations_water=78/78 PASS
+parallel_integration=23/23 PASS
+compile_src_examples=PASS
+app_import=PASS
+water_golden=PASS expected_sha256=9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6 actual_sha256=9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+full_unittest_discovery=322/322 PASS remote_only_skips=3 failures=0 errors=0 duration_seconds=297.391
+
+RETAINED FAILED ATTEMPTS
+1 affected-suite first attempt executed on a dirty uncommitted test tree; controller clean-status assertion failed. Source defect not claimed. After exact clean-tree reconstruction the corrected run passed 94/94.
+2 trust group first attempt produced six Cycle256 setup errors because unit attack setup tried to load unpublished readiness. Unit fixtures were separated from production authentication using a repository-derived authority and isolated validated-loader return; corrected group passed 34/34.
+3 parallel/integration first attempt had one readiness error and three stale source-pin failures. The unit failure injection was isolated without changing runtime authority requirements and explicit pins were rebound to final blobs; corrected group passed 23/23.
+4 one later compile invocation omitted the external pycache setting and created untracked bytecode. The bytecode was moved to /dev/shm, the required compile gate was rerun with external cache, and final status was clean.
+No unchanged failed acceptance command was looped.
+
+PUBLISHED IDENTITIES
+workbench_blob=b0a84d7bb12b21cb2538b21564715fcdfc2d7af6 sha256=9074e3d368e3facc2cf27aa1071c5c8ceb67c84f85313a16a270715e924661b3 bytes=220161
+test_workbench_blob=8f8949983799fab4aea656d43b7ee84ca955a797 sha256=cd501e5baaaf2b0daf43d3589a63a566178744e2ae0a5591491226ef7609b100 bytes=133977
+cycle256_test_blob=00baae82f688f827a4a67120bceeb8cc33f463e7 sha256=3a4874b51b32a63bb182ad599e4f4df6f228270f6bb347a9743736d1f9a7913a bytes=6992
+manifest_blob=ae02278d3b5c8ccaa9dd6d52584aee4ff1cb8840 sha256=632e933d39d4f2d448283567103b9f569a9d983a808481174ca94e70c20ed565 bytes=12841
+phase1_combined_blob=91410c70f6af4b8e9ab11583f41dfc7f64dbb792 sha256=b5055e70a6f69093c3babae9ad93505a4624402426821ed8e6ad6ac7fe84d4bd bytes=5670
+phase1_parallel_blob=9121292481893779bdae6e5db0f09ae89c24306e sha256=6d7750fcf96d5f80ade45636396acb86d6abd6903a9abdecc4bde39be8105d34 bytes=6990
+
+OPERATIONS AUTHORITY
+authority_commit=f36165d002704a841a266edf407a903cc3bf8278
+authority_blob=3da6a7899bbfeddc2dcbb8d7226c15f9285c5609
+authority_sha256=a35f083ba18d21977a5ddd4a25316020d58de6a3a1d69366af4cda71c1f3eb85
+authority_bytes=10094
+index_commit_records_revision=ad49fe315689f10aadfe295332948e5efa405684
+index_blob=524422af299c8ed7ed216f22aad996a241e26a67
+index_sha256=043efdbef33aabacaf05775f0b2c63efa559eba8bde6e98c6e7a936a4b341a45
+index_bytes=458
+readiness_commit=c32f44bf15c5e05d1b74880e0b13792cd154d53d
+readiness_blob=24d7508c539cb6bf907c8d683a8b1ff2faa0b4a9
+authority_index_readback=PASS
+readiness_readback=PASS
+workflow_started=false
+workflow_runs_at_exact_head=0
+independent_review_started=false
+
+VERDICT
+LOCAL_GATES_GREEN / AUTHORITY_READINESS_PUBLISHED / EXACT_HEAD_WORKFLOW_PENDING / NOT_ACCEPTED / NOT_REVIEW_READY
+phase1=IN_PROGRESS
+source_bodies_verified=0/4
+vishnu=NOT_GRANTED
+mahesh=DIGITAL_ONLY
+next=dispatch one exact-head repository workflow against frozen PR237 head, inspect logs/artifact, then independent review only if it passes.
