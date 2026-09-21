@@ -1,0 +1,122 @@
+{
+  "schema_version": "project-om-cycle281-result-v1",
+  "cycle_id": "20260921T131029Z-cycle281-pr3-seed-order-diagnostic",
+  "state": "FAILED_CLOSED_ORIGINAL_MISMATCH_CAPTURED",
+  "accepted": false,
+  "review_ready": false,
+  "task_id": "P1-I01",
+  "actual_specialist": {
+    "team": "scientific_computing",
+    "role": "computational_scientist",
+    "runtime_id": "/root/cycle281_seed_order_diagnostic_matrix",
+    "started_at_utc": "2026-09-21T13:10:29.468Z",
+    "closed_at_utc": "2026-09-21T13:22:10.821Z"
+  },
+  "source": {
+    "pull_request": 3,
+    "revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "tree": "5bd54d40c3b75a301d113c11375b3a063d04cf23",
+    "repository_backed_local_copy_commit": "a38078699d87192b6d80ecf093fd2f2007af9b41",
+    "local_tree": "5bd54d40c3b75a301d113c11375b3a063d04cf23",
+    "status_before": "clean",
+    "status_after": "clean"
+  },
+  "operations": {
+    "starting_revision": "968d8aaa3a894f4828ea7680c08986fc8786cae8",
+    "start_record_revision": "1490f5d67eb47277d2a65fa1d9fc3d4fab4965cf"
+  },
+  "matrix": {
+    "predeclared_attempts": 6,
+    "scientifically_executed_attempts": 1,
+    "failed_before_scientific_execution": 3,
+    "not_started_after_stop_condition": 3,
+    "failed_before_execution_detail": [
+      {
+        "attempt": "exact-prefix-seed-23",
+        "state": "failed_before_execution",
+        "reason": "shared-workspace src namespace resolved before isolated checkout",
+        "tests_run": 1,
+        "scientific_tests_run": 0,
+        "log_sha256": "6c7a0af3d56df70fc27d9ab64d5bca2850cc657861e8223c8ebbc08b88fb4cd0"
+      },
+      {
+        "attempt": "exact-prefix-seed-23-retry1",
+        "state": "failed_before_execution",
+        "reason": "same import isolation defect; single transient retry exhausted",
+        "tests_run": 1,
+        "scientific_tests_run": 0,
+        "log_sha256": "f788b2e3a13f90733b943ba87d0c1c6e432e47da2fa24d9b1e6b11a139114e24"
+      },
+      {
+        "attempt": "exact-prefix-seed-424242",
+        "state": "failed_before_execution",
+        "reason": "same import isolation defect before runner creation",
+        "tests_run": 0,
+        "scientific_tests_run": 0
+      }
+    ],
+    "capturing_attempt": {
+      "attempt": "exact-prefix-seed-17",
+      "order": "Cycle278 exact module and alphabetical test prefix through compileall cache target",
+      "pythonhashseed": "17",
+      "tests_run": 39,
+      "passed": 35,
+      "skipped_remote_only": 3,
+      "errors": 1,
+      "elapsed_seconds": 72.171993,
+      "mismatch_code": "cache_receipt",
+      "run_id": "workbench-49d60815542a447d903706dfe11163ef",
+      "test_log_sha256": "522c0e2232880225eff3c627141047f2cd5a2d35b70271f85fc49d84fe5002ed",
+      "result_sha256": "d6b7e311904d8cb944cf07631b8b47f2fdaf69072887be6858628eaf2ba1b30c"
+    }
+  },
+  "captured_failure": {
+    "package_clause": "cache_receipt",
+    "receipt_subclause": "_verify_cache_event_ledger.repository_backed_transition",
+    "task_status": "cleanup_failed",
+    "process_status": "succeeded",
+    "task_error": "InvalidCacheReceipt",
+    "natural_occurrence": true,
+    "controlled_injection": false,
+    "first_pair": {
+      "path_relation": "repository_root",
+      "outcome": "stable",
+      "inode": 1587306,
+      "children_before": ["source.cpython-312.pyc.140610978292544"],
+      "children_after": ["source.cpython-312.pyc"],
+      "removed": ["source.cpython-312.pyc.140610978292544"],
+      "added": ["source.cpython-312.pyc"]
+    },
+    "deterministic_predicate": "repository_backed_transition rejects every changed name absent from final_rows; a legitimate CPython atomic temporary-to-canonical pyc rename therefore returns false and _verify_cache_event_ledger returns None",
+    "trigger_confidence_limit": "The captured bytes deterministically fail the predicate, but monitor sampling of the atomic rename remains timing-dependent; one natural capture does not establish occurrence frequency.",
+    "staging_files": [
+      {"path": "checkpoint.json", "size_bytes": 50753, "sha256": "f7ec9a443b0db6ac3e080bc27fba40f5ffe52a917fa80f66f0f85ea30ff95588"},
+      {"path": "report.json", "size_bytes": 51290, "sha256": "30abda582a8a470d0da5e3810d7e4ad9ec0ffa27b19681cbde0e52d661b712d4"},
+      {"path": "task.json", "size_bytes": 47655, "sha256": "6355d45e4e44a2d6b8249e012b751fa7c390488e342687b8df95e650056841c6"},
+      {"path": "task.log", "size_bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+      {"path": "topology-transcripts/task.json", "size_bytes": 3361, "sha256": "3f96d7e38c99e9dc91b7c5ace84f805f19cbf86d56055bdc2fa10206b6fb9db1"},
+      {"path": "package-mismatch-code.txt", "size_bytes": 14, "sha256": "97e3b181c640fea1e36defa7d1f43d92b6fa52a4ad7f4d1671049219f784fdc1"}
+    ]
+  },
+  "controls": {
+    "compileall": "PASS",
+    "diagnostic_tests": "2/2 PASS",
+    "controlled_fault_expected_code": "cache_receipt",
+    "control_log_size_bytes": 871,
+    "control_log_sha256": "c8e1eb24b5d0ea00bffd179f75b062ec0bd03a11b16100521f3609cb67cb7f9c"
+  },
+  "publication": {
+    "source_changed": false,
+    "workflow_rerun": false,
+    "authority_or_readiness_changed": false,
+    "independent_review_started": false,
+    "merge_performed": false
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "next_task": "Implement a separately versioned narrow regression and fix that permits only same-inode CPython atomic temporary-to-canonical pyc publication while preserving omission, substitution, unrelated deletion and relabel attacks; then publish fresh authority/readiness and rerun one exact-head gate."
+}
