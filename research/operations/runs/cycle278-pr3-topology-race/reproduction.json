@@ -1,0 +1,100 @@
+{
+  "schema_version": "project-om-cycle278-integration-race-diagnostic-v1",
+  "cycle_id": "cycle278",
+  "lifecycle": "FAILED_CLOSED",
+  "task_id": "P1-I01/P1-I02",
+  "actual_specialist": {
+    "team": "software_engineering",
+    "role": "reliability_engineer",
+    "runtime_id": "/root/cycle278_topology_race_recovery",
+    "started_at_utc": "2026-09-21T11:04:12Z",
+    "closed_at_utc": "2026-09-21T11:31:53.277Z"
+  },
+  "frozen_source": {
+    "pr": 3,
+    "branch": "integration/phase1-pr1-pr2-20260911",
+    "commit": "d2e27964626d1a961501f20867be555566c3f688",
+    "tree": "c5d5de302b32a947c4993a4e7b1ad29fd420a434",
+    "accepted_trust_head": "bb177013ba9488a53ceeb086f535fc6b1593618c",
+    "accepted_workbench_head": "a760e8bcfea06c56db2925655dfc29d2bffa04f1",
+    "operations_input_head": "84b9f8abe23273af8a6b0d7930602ed20895541d"
+  },
+  "prior_ci_evidence": {
+    "cycle277": {
+      "run_id": 35589162242,
+      "job_id": 106299695782,
+      "artifact_id": 10633777791,
+      "artifact_sha256": "0126441ca3359cea4eaf7d49d9b05625b1584a3f2a582bb0579e90937e5c1160",
+      "outcome": "PASS"
+    },
+    "cycle276_retained": {
+      "run_id": 35589162230,
+      "job_id": 106300019023,
+      "artifact_id": 10633533530,
+      "artifact_sha256": "fab39ba4a73499a14ce83a62a8f2ef0f3520fa40b3e02e84dbcf9af958c25676",
+      "outcome": "FAIL: RuntimeError workbench package failed internal verification"
+    }
+  },
+  "controlled_results": {
+    "reconstruction": {
+      "tree_expected": "c5d5de302b32a947c4993a4e7b1ad29fd420a434",
+      "tree_observed": "c5d5de302b32a947c4993a4e7b1ad29fd420a434",
+      "post_revert_status": "clean"
+    },
+    "targeted_topology_matrix": {
+      "case": "_run_real_topology_race('cache-auth-growth')",
+      "iterations": 100,
+      "passed": 100,
+      "failed": 0,
+      "cache_prefixes": "distinct Cycle276-style external prefixes"
+    },
+    "ordered_run_1": {
+      "started_at_utc": "2026-09-21T11:16:22Z",
+      "ended_at_utc": "2026-09-21T11:20:35.837585Z",
+      "tests": 111,
+      "errors": 2,
+      "skipped": 3,
+      "package_error": true,
+      "package_error_test": "test_compileall_cache_is_external_bounded_and_checkout_stays_clean",
+      "secondary_error": "local reconstruction lacks later operations objects required by Cycle250 diagnostic",
+      "log_path": "research/operations/runs/cycle278-pr3-topology-race/ordered-run-1.log",
+      "bytes": 22280,
+      "sha256": "a83038666190773de6bc49d341f43a78667d8ec69bda09765a08742fd410dda8"
+    },
+    "ordered_run_2": {
+      "started_at_utc": "2026-09-21T11:23:09Z",
+      "ended_at_utc": "2026-09-21T11:27:19.961353Z",
+      "tests": 111,
+      "errors": 1,
+      "skipped": 3,
+      "package_error": false,
+      "diagnostic_context": "temporary local test-only failed-staging capture instrumentation; reverted and never published",
+      "secondary_error": "local reconstruction lacks later operations objects required by Cycle250 diagnostic",
+      "log_path": "research/operations/runs/cycle278-pr3-topology-race/ordered-run-2.log",
+      "bytes": 21155,
+      "sha256": "96ecd33819a43200a2c868c48b3e38b1fd59f8f10bab67761f241a35b734db52"
+    }
+  },
+  "diagnosis": {
+    "established": [
+      "exact 111-test ordering can reproduce the package failure on exact source tree",
+      "cache-prefix variation alone did not reproduce it in 100 controlled targeted iterations",
+      "a second identical ordered execution did not reproduce the package failure",
+      "current verifier collapses internal clauses to one boolean and removes staging, so the failing clause/package bytes are unavailable"
+    ],
+    "not_established": [
+      "exact internal verifier mismatch clause",
+      "deterministic triggering state",
+      "safe source correction"
+    ],
+    "disposition": "Do not call transient; no patch is justified from current evidence."
+  },
+  "publication": {
+    "source_changed": false,
+    "authority_published": false,
+    "integration_gate_run": false,
+    "normal_ci_run": false,
+    "independent_review_started": false
+  },
+  "next_remediation": "Create a separately versioned clause-labelled verifier diagnostic that preserves failed staging only under explicit test mode; add deterministic regression without weakening any acceptance clause."
+}
