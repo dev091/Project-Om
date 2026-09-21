@@ -31,6 +31,8 @@ WORKFLOW_PATH = ".github/workflows/cycle270-workbench-evidence.yml"
 OPERATIONS_READINESS_PATH = "research/operations/workbench/readiness/cycle270.json"
 OPERATIONS_AUTHORITY_PATH = "research/operations/workbench/authorities/cycle270.json"
 OPERATIONS_RESERVATION_ID = "cycle270-p1-w01-recovery-4"
+OPERATIONS_BRANCH = "om-research-operations"
+EXPECTED_ORIGIN = "https://github.com/dev091/Project-Om.git"
 _OPERATIONS_LEASE_TOKEN = object()
 
 
@@ -143,6 +145,39 @@ def _ops_path(root: Path, value: object, label: str) -> tuple[str, Path]:
     return value, path
 
 
+def _canonical_origin(value: str) -> str:
+    """Normalize exactly the authorized GitHub repository, rejecting lookalikes."""
+    candidate = value.strip()
+    match = re.fullmatch(
+        r"(?:https://github\.com/|git@github\.com:)([^/\s:]+)/([^/\s]+?)(?:\.git)?", candidate)
+    if not match:
+        raise ValueError("operations origin is malformed or unsupported")
+    owner, repository = match.groups()
+    normalized = f"https://github.com/{owner}/{repository}.git"
+    if normalized != EXPECTED_ORIGIN:
+        raise ValueError("operations origin is not dev091/Project-Om")
+    return normalized
+
+
+def _authenticated_remote_head(root: Path) -> tuple[str, str]:
+    """Fetch the protected operations branch and return its authenticated head."""
+    remotes = [line for line in str(_git(root, "remote", text=True)).splitlines() if line]
+    urls = [line for line in str(_git(root, "config", "--get-all", "remote.origin.url",
+                                      text=True)).splitlines() if line]
+    if remotes != ["origin"] or len(urls) != 1:
+        raise ValueError("operations checkout requires exactly one origin remote and URL")
+    origin = _canonical_origin(urls[0])
+    try:
+        _git(root, "fetch", "--no-tags", "--quiet", "origin",
+             f"refs/heads/{OPERATIONS_BRANCH}")
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("operations origin could not authenticate the protected branch") from exc
+    fetched = str(_git(root, "rev-parse", "--verify", "FETCH_HEAD^{commit}", text=True)).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", fetched):
+        raise ValueError("authenticated operations branch did not resolve an exact commit")
+    return origin, fetched
+
+
 @dataclass
 class OperationsLedgerLease:
     operations_root: Path
@@ -156,6 +191,10 @@ class OperationsLedgerLease:
     expected_sequence: int
     rows: list[dict[str, Any]]
     identity_sha256: str
+    origin_url: str
+    remote_branch: str
+    execution_nonce: str
+    run_id: str
     _token: object
     _claimed: bool = False
 
@@ -177,9 +216,12 @@ def load_operations_ledger(operations_root: str | Path,
         workspace = Path(workspace_value).resolve(strict=True)
         if authority.root.parent != workspace or root.parent != workspace:
             raise ValueError("source and operations repositories must be siblings under GITHUB_WORKSPACE")
+    origin_url, remote_head = _authenticated_remote_head(root)
     revision = str(_git(root, "rev-parse", "--verify", "HEAD^{commit}", text=True)).strip()
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("operations repository did not resolve an exact commit")
+    if revision != remote_head:
+        raise ValueError("operations checkout is not the authenticated current remote head")
     status = str(_git(root, "status", "--porcelain=v1", "--untracked-files=all", text=True))
     if status:
         raise ValueError("operations repository must be clean before reservation use")
@@ -190,15 +232,27 @@ def load_operations_ledger(operations_root: str | Path,
     readiness = _canonical_record(readiness_raw, "operations readiness")
     required_readiness = {
         "schema_version", "state", "task_id", "reservation_id", "source_revision",
-        "source_tree", "authority", "allocation", "workflow", "pointer", "authorized_execution",
+        "source_tree", "operations_parent", "authority", "allocation", "workflow", "pointer",
+        "execution_nonce", "run_id", "origin_url", "remote_branch", "authorized_execution",
     }
     if (set(readiness) != required_readiness or readiness["schema_version"] != "1.0"
             or readiness["state"] != "reserved"
             or readiness["task_id"] != "P1-W01-recovery-4"
             or readiness["reservation_id"] != OPERATIONS_RESERVATION_ID
             or readiness["source_revision"] != authority.source_revision
+            or _hex64(readiness["execution_nonce"], "execution nonce") != readiness["execution_nonce"]
+            or readiness["run_id"] != f"cycle270-{readiness['execution_nonce'][:24]}"
+            or readiness["origin_url"] != origin_url
+            or readiness["remote_branch"] != OPERATIONS_BRANCH
             or readiness["authorized_execution"] != "cycle270-exact-head-workbench-evidence"):
         raise ValueError("operations readiness does not authorize this exact source run")
+    operations_parent = str(_git(root, "rev-parse", f"{revision}^", text=True)).strip()
+    if readiness["operations_parent"] != operations_parent:
+        raise ValueError("operations readiness parent/ancestry mismatch")
+    try:
+        _git(root, "merge-base", "--is-ancestor", operations_parent, revision)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("operations readiness ancestry is not linear") from exc
     source_tree = str(_git(authority.root, "rev-parse", f"{authority.source_revision}^{{tree}}", text=True)).strip()
     if readiness["source_tree"] != source_tree:
         raise ValueError("operations readiness source tree mismatch")
@@ -222,6 +276,8 @@ def load_operations_ledger(operations_root: str | Path,
         "schema_version": "1.0", "state": "reserved", "task_id": "P1-W01-recovery-4",
         "reservation_id": OPERATIONS_RESERVATION_ID,
         "source_revision": authority.source_revision, "source_tree": source_tree,
+        "execution_nonce": readiness["execution_nonce"], "run_id": readiness["run_id"],
+        "origin_url": origin_url, "remote_branch": OPERATIONS_BRANCH,
         "repository_authority": {
             "path": authority.manifest_path, "git_blob_sha": authority.manifest_git_blob_sha,
             "sha256": authority.manifest_sha256,
@@ -260,7 +316,7 @@ def load_operations_ledger(operations_root: str | Path,
     required_pointer = {
         "schema_version", "state", "reservation_id", "source_revision", "ledger",
         "authority_sha256", "allocation_sha256", "workflow_sha256", "history_digest",
-        "authorized_execution",
+        "execution_nonce", "run_id", "origin_url", "remote_branch", "authorized_execution",
     }
     if (set(pointer) != required_pointer or pointer["schema_version"] != "1.0"
             or pointer["state"] != "reserved"
@@ -269,6 +325,10 @@ def load_operations_ledger(operations_root: str | Path,
             or pointer["authority_sha256"] != authority_record["sha256"]
             or pointer["allocation_sha256"] != allocation_identity.sha256
             or pointer["workflow_sha256"] != workflow_identity.sha256
+            or pointer["execution_nonce"] != readiness["execution_nonce"]
+            or pointer["run_id"] != readiness["run_id"]
+            or pointer["origin_url"] != origin_url
+            or pointer["remote_branch"] != OPERATIONS_BRANCH
             or pointer["authorized_execution"] != readiness["authorized_execution"]):
         raise ValueError("operations pointer is not the authorized current reservation")
     ledger_record = pointer["ledger"]
@@ -296,10 +356,13 @@ def load_operations_ledger(operations_root: str | Path,
     if digest(history) != pointer["history_digest"]:
         raise ValueError("operations pointer does not bind complete case history")
     identity = digest({"operations_revision": revision, "authority": operations_authority,
+                       "origin_url": origin_url, "remote_branch": OPERATIONS_BRANCH,
+                       "execution_nonce": readiness["execution_nonce"], "run_id": readiness["run_id"],
                        "readiness": readiness, "pointer": pointer, "ledger_head": head})
     return OperationsLedgerLease(
         root, revision, readiness_rel, pointer_rel, ledger_rel, OPERATIONS_RESERVATION_ID,
         authority.source_revision, head, ledger_record["sequence"], rows, identity,
+        origin_url, OPERATIONS_BRANCH, readiness["execution_nonce"], readiness["run_id"],
         _OPERATIONS_LEASE_TOKEN,
     )
 
@@ -314,6 +377,8 @@ def append_reserved_ledger(lease: OperationsLedgerLease, authority: RepositoryAu
     current = load_operations_ledger(lease.operations_root, authority)
     if current.identity_sha256 != lease.identity_sha256:
         raise ValueError("operations reservation changed before append")
+    if report.get("run_id") != lease.run_id or report.get("execution_nonce") != lease.execution_nonce:
+        raise ValueError("evaluation identity is not repository-issued by the active reservation")
     lease._claimed = True
     ledger_path = lease.operations_root / lease.ledger_path
     head = record_cycle(ledger_path, report, lessons, expected_head=lease.expected_head)
