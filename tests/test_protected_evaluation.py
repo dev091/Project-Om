@@ -58,7 +58,7 @@ class ProtectedEvaluationTests(unittest.TestCase):
             load_case_allocation(external, expected_sha256=sha256(external.read_bytes()).hexdigest())
         loaded = load_case_allocation(self.authority)
         self.assertEqual(self.authority.case_allocation_path,
-                         "research/operations/evaluation-case-allocation-v3.json")
+                         "research/operations/evaluation-case-allocation-v4.json")
         self.assertNotEqual("caller", loaded["allocation_id"])
 
     def test_final_workflow_is_repository_authenticated_and_pipefail_closed(self):
