@@ -86,3 +86,11 @@ source bodies remain `0/4` verified, Vishnu is `NOT_GRANTED`, and Mahesh is
 - Cycle 275's seed-23 contradiction was reproduced as a monitor observation race: a retry could discover the resource ceiling without committing its measured counters, while slow CPython atomic pyc publication could be classified as an unrelated identity change.
 - The recovery commits retry-observed counters before raising, re-samples a final unexplained child change for a resource breach, and permits only the same-inode, non-shrinking CPython temporary-pyc to final-pyc rename.
 - New regressions retain entry/byte ceilings and reject device, link-count, and size-regression substitutions. Integration remains review-pending until exact-head gates pass.
+
+## Cycle 277 authority-publication closure recovery
+
+- Starting PR #3 head: `83472ddf4f817f927dac3c0e109b377a371ec7d6`; accepted PR #229 and PR #235 inputs remain frozen.
+- The repository-derived publisher now builds the source-authority record directly from a verifier-minted `RepositoryAuthority`, includes the manifest pointer path, and includes the manifest's exact path/blob/SHA-256/byte identity alongside every manifest-listed file.
+- Deterministic regressions reject a missing manifest pointer path and a missing manifest-self required-file entry before publication.
+- The retained parallel integration pins are derived from the current committed manifest, workbench and workbench-test blobs. Cycle 276 cache-snapshot behavior and its attack regressions are preserved.
+- This remains a review candidate. Exact-head CI, immutable evidence inspection and independent review are still required before integration acceptance.

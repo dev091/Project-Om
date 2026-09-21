@@ -17,6 +17,8 @@ from src.council.workbench import (
     _MANDATORY_OPERATIONS_SOURCE_FILES,
     _validate_execution_workflow_identity,
     _validate_operations_required_files,
+    build_operations_source_authority_record,
+    validate_operations_source_authority_publication,
 )
 
 
@@ -147,6 +149,47 @@ class ExecutionWorkflowIdentityTests(unittest.TestCase):
             trial = complete - {omitted}
             with self.subTest(omitted=omitted), self.assertRaises(ValueError):
                 _validate_operations_required_files(trial)
+
+    def test_publisher_binds_manifest_pointer_self_and_all_manifest_files(self):
+        authority = load_repository_authority(
+            self.repository_root,
+            revision=subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                cwd=self.repository_root, text=True,
+            ).strip(),
+        )
+        record = build_operations_source_authority_record(authority)
+        self.assertEqual(
+            "research/operations/evaluation-authority.json",
+            record["manifest"]["path"],
+        )
+        required = {item["path"]: item for item in record["required_files"]}
+        self.assertEqual(record["manifest"], required[record["manifest"]["path"]])
+        self.assertEqual(
+            set(authority.files) | {authority.manifest_path},
+            set(required),
+        )
+
+    def test_publisher_rejects_missing_manifest_path_and_manifest_self_entry(self):
+        authority = load_repository_authority(
+            self.repository_root,
+            revision=subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                cwd=self.repository_root, text=True,
+            ).strip(),
+        )
+        record = build_operations_source_authority_record(authority)
+        missing_path = json.loads(json.dumps(record))
+        missing_path["manifest"].pop("path")
+        with self.assertRaisesRegex(ValueError, "manifest pointer"):
+            validate_operations_source_authority_publication(missing_path, authority)
+        missing_self = json.loads(json.dumps(record))
+        missing_self["required_files"] = [
+            item for item in missing_self["required_files"]
+            if item["path"] != authority.manifest_path
+        ]
+        with self.assertRaisesRegex(ValueError, "manifest self identity"):
+            validate_operations_source_authority_publication(missing_self, authority)
 
     def test_repository_manifest_binds_exact_current_workflow_bytes(self):
         root = Path(__file__).resolve().parents[1]

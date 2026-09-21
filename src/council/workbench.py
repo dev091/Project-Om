@@ -229,6 +229,122 @@ def _validate_operations_required_files(paths: set[str]) -> None:
         raise ValueError("operations source authority omits a mandatory file")
 
 
+def _authenticated_file_identity(value: Any) -> dict[str, Any]:
+    """Return one canonical identity from a verifier-minted file record."""
+    keys = ("path", "git_blob_sha", "sha256", "size_bytes")
+    identity = {key: getattr(value, key, None) for key in keys}
+    if (not _canonical_relative_path(identity["path"])
+            or not _HEX40.fullmatch(identity["git_blob_sha"] or "")
+            or not _HEX64.fullmatch(identity["sha256"] or "")
+            or not isinstance(identity["size_bytes"], int)
+            or isinstance(identity["size_bytes"], bool)
+            or identity["size_bytes"] < 0):
+        raise ValueError("authenticated file identity is malformed")
+    return identity
+
+
+def validate_operations_source_authority_publication(
+        record: Any, authority: RepositoryAuthority) -> dict[str, Any]:
+    """Reject a publisher record unless it exactly closes over repository authority.
+
+    This is the publication-side counterpart of the independent loader.  It
+    prevents a publisher from omitting the manifest pointer path, omitting the
+    manifest's own immutable identity, or publishing only a subset of the
+    manifest-listed files.
+    """
+    required = {
+        "schema_version", "kind", "candidate_revision", "candidate_tree_sha",
+        "manifest", "required_files", "execution_workflow",
+    }
+    if (type(authority) is not RepositoryAuthority or not authority.verified
+            or not isinstance(record, dict) or set(record) != required
+            or record.get("schema_version") != "1.0"
+            or record.get("kind") != "project_om_approved_workbench_source"
+            or record.get("candidate_revision") != authority.source_revision
+            or not _HEX40.fullmatch(record.get("candidate_tree_sha", ""))):
+        raise ValueError("operations source authority publication is invalid")
+    manifest_bytes = _git_bytes(
+        authority.root, "show",
+        f"{authority.source_revision}:{authority.manifest_path}",
+    )
+    manifest = {
+        "path": authority.manifest_path,
+        "git_blob_sha": authority.manifest_git_blob_sha,
+        "sha256": authority.manifest_sha256,
+        "size_bytes": len(manifest_bytes),
+    }
+    if record.get("manifest") != manifest:
+        raise ValueError("operations source authority manifest pointer is incomplete")
+    files = record.get("required_files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("operations source authority publication has no required files")
+    actual: dict[str, dict[str, Any]] = {}
+    for item in files:
+        if not isinstance(item, dict) or set(item) != {
+            "path", "git_blob_sha", "sha256", "size_bytes",
+        }:
+            raise ValueError("operations source authority required file is malformed")
+        path = item.get("path")
+        if path in actual:
+            raise ValueError("operations source authority required file is duplicated")
+        actual[path] = dict(item)
+    expected = {
+        path: _authenticated_file_identity(value)
+        for path, value in authority.files.items()
+    }
+    expected[authority.manifest_path] = manifest
+    if actual.get(authority.manifest_path) != manifest:
+        raise ValueError("operations source authority omits manifest self identity")
+    if actual != expected:
+        raise ValueError("operations source authority does not bind every manifest file")
+    _validate_operations_required_files(set(actual))
+    workflow = _validate_execution_workflow_identity(
+        authority, record.get("execution_workflow"), actual
+    )
+    tree = _git_text(
+        authority.root, "rev-parse", f"{authority.source_revision}^{{tree}}"
+    )
+    if record["candidate_tree_sha"] != tree:
+        raise ValueError("operations source authority tree identity differs")
+    return {**record, "execution_workflow": workflow}
+
+
+def build_operations_source_authority_record(
+        authority: RepositoryAuthority) -> dict[str, Any]:
+    """Build the only source-authority record shape eligible for publication."""
+    if type(authority) is not RepositoryAuthority or not authority.verified:
+        raise ValueError("verified repository authority is required for publication")
+    manifest_bytes = _git_bytes(
+        authority.root, "show",
+        f"{authority.source_revision}:{authority.manifest_path}",
+    )
+    manifest = {
+        "path": authority.manifest_path,
+        "git_blob_sha": authority.manifest_git_blob_sha,
+        "sha256": authority.manifest_sha256,
+        "size_bytes": len(manifest_bytes),
+    }
+    files = [
+        _authenticated_file_identity(authority.files[path])
+        for path in sorted(authority.files)
+    ]
+    files.append(manifest)
+    files.sort(key=lambda item: item["path"])
+    workflow = _authenticated_file_identity(authority.execution_workflow)
+    record = {
+        "schema_version": "1.0",
+        "kind": "project_om_approved_workbench_source",
+        "candidate_revision": authority.source_revision,
+        "candidate_tree_sha": _git_text(
+            authority.root, "rev-parse", f"{authority.source_revision}^{{tree}}"
+        ),
+        "manifest": manifest,
+        "required_files": files,
+        "execution_workflow": workflow,
+    }
+    return validate_operations_source_authority_publication(record, authority)
+
+
 def _load_operations_source_authority(root: str | Path) -> tuple[RepositoryAuthority, dict[str, Any], dict[str, Any]]:
     """Resolve HEAD only after its repository-owned readiness barrier is visible."""
     checkout = Path(root).resolve(strict=True)
@@ -4283,4 +4399,3 @@ def verify_batch_report(report: dict[str, Any], output_dir: str | Path,
         return _verify_improvement_evidence(report, out, authority)
     except (ValueError, TypeError, OSError, KeyError):
         return False
-
