@@ -29,6 +29,7 @@ from .repository_trust import RepositoryAuthority
 ALLOCATION_PATH = "research/operations/evaluation-case-allocation-v2.json"
 WORKFLOW_PATH = ".github/workflows/cycle269-workbench-evidence.yml"
 OPERATIONS_READINESS_PATH = "research/operations/workbench/readiness/cycle269.json"
+OPERATIONS_AUTHORITY_PATH = "research/operations/workbench/authorities/cycle269.json"
 OPERATIONS_RESERVATION_ID = "cycle269-p1-w01-recovery-3"
 _OPERATIONS_LEASE_TOKEN = object()
 
@@ -189,7 +190,7 @@ def load_operations_ledger(operations_root: str | Path,
     readiness = _canonical_record(readiness_raw, "operations readiness")
     required_readiness = {
         "schema_version", "state", "task_id", "reservation_id", "source_revision",
-        "source_tree", "allocation", "workflow", "pointer", "authorized_execution",
+        "source_tree", "authority", "allocation", "workflow", "pointer", "authorized_execution",
     }
     if (set(readiness) != required_readiness or readiness["schema_version"] != "1.0"
             or readiness["state"] != "reserved"
@@ -201,6 +202,35 @@ def load_operations_ledger(operations_root: str | Path,
     source_tree = str(_git(authority.root, "rev-parse", f"{authority.source_revision}^{{tree}}", text=True)).strip()
     if readiness["source_tree"] != source_tree:
         raise ValueError("operations readiness source tree mismatch")
+    authority_record = readiness["authority"]
+    if not isinstance(authority_record, dict) or set(authority_record) != {
+        "path", "git_blob_sha", "sha256", "size_bytes"
+    } or authority_record["path"] != OPERATIONS_AUTHORITY_PATH:
+        raise ValueError("operations authority identity is incomplete")
+    operations_authority_rel, operations_authority_file = _ops_path(
+        root, authority_record["path"], "operations authority path")
+    operations_authority_raw = bytes(_git(root, "show", f"{revision}:{operations_authority_rel}"))
+    operations_authority_blob = str(_git(
+        root, "rev-parse", f"{revision}:{operations_authority_rel}", text=True)).strip()
+    if (operations_authority_file.read_bytes() != operations_authority_raw
+            or operations_authority_blob != authority_record["git_blob_sha"]
+            or sha256(operations_authority_raw).hexdigest() != authority_record["sha256"]
+            or len(operations_authority_raw) != authority_record["size_bytes"]):
+        raise ValueError("operations authority bytes do not match readiness identity")
+    operations_authority = _canonical_record(operations_authority_raw, "operations authority")
+    expected_operations_authority = {
+        "schema_version": "1.0", "state": "reserved", "task_id": "P1-W01-recovery-3",
+        "reservation_id": OPERATIONS_RESERVATION_ID,
+        "source_revision": authority.source_revision, "source_tree": source_tree,
+        "repository_authority": {
+            "path": authority.manifest_path, "git_blob_sha": authority.manifest_git_blob_sha,
+            "sha256": authority.manifest_sha256,
+            "size_bytes": len((authority.root / authority.manifest_path).read_bytes()),
+        },
+        "authorized_execution": "cycle269-exact-head-workbench-evidence",
+    }
+    if operations_authority != expected_operations_authority:
+        raise ValueError("operations authority does not bind the exact repository authority")
     allocation = readiness["allocation"]
     allocation_identity = authority.files[ALLOCATION_PATH]
     if allocation != {
@@ -229,12 +259,14 @@ def load_operations_ledger(operations_root: str | Path,
     pointer = _canonical_record(pointer_raw, "operations pointer")
     required_pointer = {
         "schema_version", "state", "reservation_id", "source_revision", "ledger",
-        "allocation_sha256", "workflow_sha256", "history_digest", "authorized_execution",
+        "authority_sha256", "allocation_sha256", "workflow_sha256", "history_digest",
+        "authorized_execution",
     }
     if (set(pointer) != required_pointer or pointer["schema_version"] != "1.0"
             or pointer["state"] != "reserved"
             or pointer["reservation_id"] != OPERATIONS_RESERVATION_ID
             or pointer["source_revision"] != authority.source_revision
+            or pointer["authority_sha256"] != authority_record["sha256"]
             or pointer["allocation_sha256"] != allocation_identity.sha256
             or pointer["workflow_sha256"] != workflow_identity.sha256
             or pointer["authorized_execution"] != readiness["authorized_execution"]):
@@ -263,8 +295,8 @@ def load_operations_ledger(operations_root: str | Path,
                       for identity in row["payload"].get("validation_case_identities", ())})
     if digest(history) != pointer["history_digest"]:
         raise ValueError("operations pointer does not bind complete case history")
-    identity = digest({"operations_revision": revision, "readiness": readiness,
-                       "pointer": pointer, "ledger_head": head})
+    identity = digest({"operations_revision": revision, "authority": operations_authority,
+                       "readiness": readiness, "pointer": pointer, "ledger_head": head})
     return OperationsLedgerLease(
         root, revision, readiness_rel, pointer_rel, ledger_rel, OPERATIONS_RESERVATION_ID,
         authority.source_revision, head, ledger_record["sequence"], rows, identity,

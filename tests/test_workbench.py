@@ -386,6 +386,35 @@ class WorkbenchCliPackageTests(unittest.TestCase):
                           for identity in row['payload'].get('validation_case_identities', ())})
         authority = load_repository_authority(root, revision=revision)
         allocation = authority.files[authority.case_allocation_path]
+        source_tree = subprocess.check_output(
+            ['git', 'rev-parse', f'{revision}^{{tree}}'], cwd=root, text=True).strip()
+        operations_authority_rel = 'research/operations/workbench/authorities/cycle269.json'
+        operations_authority = {
+            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-3',
+            'reservation_id': 'cycle269-p1-w01-recovery-3', 'source_revision': revision,
+            'source_tree': source_tree,
+            'repository_authority': {
+                'path': authority.manifest_path,
+                'git_blob_sha': authority.manifest_git_blob_sha,
+                'sha256': authority.manifest_sha256,
+                'size_bytes': len((root / authority.manifest_path).read_bytes()),
+            },
+            'authorized_execution': 'cycle269-exact-head-workbench-evidence',
+        }
+        operations_authority_path = operations / operations_authority_rel
+        operations_authority_path.parent.mkdir(parents=True, exist_ok=True)
+        operations_authority_path.write_text(canonical(operations_authority) + '\n')
+        subprocess.run(['git', 'add', '.'], cwd=operations, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'authority'], cwd=operations, check=True)
+        operations_authority_blob = subprocess.check_output(
+            ['git', 'rev-parse', f'HEAD:{operations_authority_rel}'],
+            cwd=operations, text=True).strip()
+        operations_authority_identity = {
+            'path': operations_authority_rel,
+            'git_blob_sha': operations_authority_blob,
+            'sha256': sha256(operations_authority_path.read_bytes()).hexdigest(),
+            'size_bytes': len(operations_authority_path.read_bytes()),
+        }
         pointer = {
             'schema_version': '1.0', 'state': 'reserved',
             'reservation_id': 'cycle269-p1-w01-recovery-3', 'source_revision': revision,
@@ -393,6 +422,7 @@ class WorkbenchCliPackageTests(unittest.TestCase):
                        'sha256': sha256(ledger.read_bytes()).hexdigest(),
                        'size_bytes': len(ledger.read_bytes()), 'head': head_row['entry_sha256'],
                        'sequence': head_row['sequence']},
+            'authority_sha256': operations_authority_identity['sha256'],
             'allocation_sha256': allocation.sha256,
             'workflow_sha256': authority.files['.github/workflows/cycle269-workbench-evidence.yml'].sha256,
             'history_digest': digest(history),
@@ -403,11 +433,11 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         subprocess.run(['git', 'add', '.'], cwd=operations, check=True)
         subprocess.run(['git', 'commit', '-qm', 'pointer'], cwd=operations, check=True)
         pointer_blob = subprocess.check_output(['git', 'rev-parse', f'HEAD:{pointer_rel}'], cwd=operations, text=True).strip()
-        source_tree = subprocess.check_output(['git', 'rev-parse', f'{revision}^{{tree}}'], cwd=root, text=True).strip()
         readiness = {
             'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-3',
             'reservation_id': 'cycle269-p1-w01-recovery-3', 'source_revision': revision,
             'source_tree': source_tree,
+            'authority': operations_authority_identity,
             'allocation': {'path': authority.case_allocation_path,
                            'git_blob_sha': allocation.git_blob_sha, 'sha256': allocation.sha256,
                            'size_bytes': allocation.size_bytes},
