@@ -55,6 +55,18 @@ checks out the exact PR head, fetches the authenticated operations branch and
 isolates compile/test bytecode caches; a synthetic merge revision cannot mint
 authority for an unregistered source head.
 
+Cycle 279 adds a separately versioned, private package-verifier diagnostic.
+The production `run_batch` boundary still calls the boolean verifier and emits
+the unchanged generic fail-closed error.  A private test helper alone can retain
+failed staging bytes and one finite clause code; the public function has no
+parameter or environment escape hatch for that behavior.  Table-driven
+regressions cover report/checkpoint, artifact closure/path/hash, transcript,
+cache-receipt, task-receipt and output boundaries.  A controlled second-call
+cache-receipt fault proves the otherwise-deleted staging package is retained in
+test mode with `cache_receipt`, without accepting any caller-supplied evidence.
+This diagnostic does not identify or repair the unresolved Cycle 277/278
+nondeterministic mismatch, and therefore does not make integration review-ready.
+
 ## Required validation
 
 1. Verify every reviewed changed path is present in the source map with no

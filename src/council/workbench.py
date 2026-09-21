@@ -4006,6 +4006,18 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
     internal packaging error leaves no partial final directory and never replaces
     an earlier package.
     """
+    return _run_batch_package(
+        tasks, root=root, output_dir=output_dir, authority=authority,
+        limits=limits, run_id=run_id, _test_failure_capture=None,
+    )
+
+
+def _run_batch_package(
+    tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | Path,
+    authority: RepositoryAuthority, limits: WorkLimits | None,
+    run_id: str | None, _test_failure_capture: Path | None,
+) -> dict[str, Any]:
+    """Internal package builder; production always disables failure capture."""
     authority = _load_boundary_authority(root, authority)
     limits = limits or WorkLimits()
     run_id = run_id or f"workbench-{uuid.uuid4().hex}"
@@ -4025,8 +4037,22 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
             tasks, root=root, output_dir=staging, authority=authority,
             limits=limits, run_id=run_id,
         )
-        if not _verify_package_bytes(report, staging, authority):
-            raise RuntimeError("workbench package failed internal verification")
+        if _test_failure_capture is None:
+            if not _verify_package_bytes(report, staging, authority):
+                raise RuntimeError("workbench package failed internal verification")
+        else:
+            mismatch = _package_mismatch_code(report, staging, authority)
+            if mismatch != "ok":
+                requested = Path(_test_failure_capture).absolute()
+                capture = requested.parent.resolve(strict=True) / requested.name
+                if capture.exists() or capture.is_symlink():
+                    raise FileExistsError(str(capture))
+                os.rename(staging, capture)
+                staging = None
+                (capture / "package-mismatch-code.txt").write_text(mismatch + "\n")
+                raise RuntimeError(
+                    f"workbench package failed internal verification [{mismatch}]"
+                )
         if out.exists():
             raise FileExistsError(str(out))
         os.rename(staging, out)
@@ -4049,9 +4075,49 @@ def run_batch(tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | 
             pass
 
 
+def _run_batch_for_test_diagnostic(
+    tasks: Sequence[WorkTask], *, root: str | Path, output_dir: str | Path,
+    failed_staging_dir: str | Path, authority: RepositoryAuthority,
+    limits: WorkLimits | None = None, run_id: str | None = None,
+) -> dict[str, Any]:
+    """Private test helper that retains one failed staging package and its code.
+
+    Normal ``run_batch`` has no switch, environment variable, or runtime path to
+    this behavior.  Tests must deliberately import this private helper and supply
+    a distinct capture directory.
+    """
+    return _run_batch_package(
+        tasks, root=root, output_dir=output_dir, authority=authority,
+        limits=limits, run_id=run_id,
+        _test_failure_capture=Path(failed_staging_dir),
+    )
+
+
 def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path,
                           authority: RepositoryAuthority) -> bool:
     """Verify package completeness without reclassifying a source-mutation failure."""
+    return _package_mismatch_code(report, output_dir, authority) == "ok"
+
+
+_PACKAGE_MISMATCH_CODES = frozenset({
+    "ok", "header", "report_hash", "report_path", "report_bytes",
+    "checkpoint_tasks", "artifact_manifest", "transcript_record",
+    "task_artifacts", "successful_artifact_closure", "undeclared_artifact",
+    "artifact_closure", "artifact_identity", "artifact_path", "artifact_hash",
+    "task_artifact_binding", "transcript_path", "transcript_hash",
+    "transcript_artifact_binding", "transcript_semantics", "cache_receipt",
+    "task_receipt", "task_output", "malformed",
+})
+
+
+def _package_mismatch_code(report: dict[str, Any], output_dir: str | Path,
+                           authority: RepositoryAuthority) -> str:
+    """Return one stable private code for the first failed package clause.
+
+    The production boundary exposes only ``_verify_package_bytes``' boolean.  The
+    finite codes exist so tests can preserve and classify failed staging bytes
+    without turning caller-supplied diagnostics into authentication authority.
+    """
     try:
         if (not isinstance(authority, RepositoryAuthority) or not authority.verified
                 or report.get("schema_version") != "1.2"
@@ -4061,20 +4127,23 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path,
                     report.get("repository_directory_binding"),
                     _repository_directory_binding(authority),
                 )):
-            return False
+            return "header"
         payload = dict(report)
         expected = payload.pop("report_sha256", None)
         if not isinstance(expected, str) or expected != _hash(payload):
-            return False
+            return "report_hash"
         out = Path(output_dir).resolve(strict=True)
-        if json.loads((out / "report.json").read_bytes()) != report:
-            return False
+        report_path = (out / "report.json").resolve(strict=True)
+        if not report_path.is_relative_to(out):
+            return "report_path"
+        if json.loads(report_path.read_bytes()) != report:
+            return "report_bytes"
         checkpoint = json.loads((out / "checkpoint.json").read_bytes())
         if checkpoint.get("tasks") != report["tasks"]:
-            return False
+            return "checkpoint_tasks"
         artifacts = report["artifact_manifest"]
         if not isinstance(artifacts, dict) or not artifacts:
-            return False
+            return "artifact_manifest"
         required_artifacts = {"checkpoint.json"}
         plans = {item["task_id"]: item for item in report["task_plan"]}
         for task in report["tasks"]:
@@ -4084,64 +4153,69 @@ def _verify_package_bytes(report: dict[str, Any], output_dir: str | Path,
                 if not isinstance(anchor_record, dict) or set(anchor_record) != {
                     "path", "sha256", "size_bytes",
                 }:
-                    return False
+                    return "transcript_record"
                 required_artifacts.add(anchor_record["path"])
             declared = task.get("artifacts")
             if not isinstance(declared, dict):
-                return False
+                return "task_artifacts"
             planned = set(plans[task["task_id"]]["artifact_paths"])
             if task["status"] == "succeeded" and set(declared) != planned:
-                return False
+                return "successful_artifact_closure"
             if not set(declared) <= planned:
-                return False
+                return "undeclared_artifact"
             required_artifacts.update(declared)
         if set(artifacts) != required_artifacts:
-            return False
+            return "artifact_closure"
         for name, identity_record in artifacts.items():
+            if (not isinstance(name, str) or not isinstance(identity_record, dict)
+                    or set(identity_record) != {"sha256", "size_bytes"}):
+                return "artifact_identity"
             path = (out / name).resolve(strict=True)
             if not path.is_relative_to(out):
-                return False
+                return "artifact_path"
             data = path.read_bytes()
             if (len(data) != identity_record["size_bytes"]
                     or sha256(data).hexdigest() != identity_record["sha256"]):
-                return False
+                return "artifact_hash"
         for task in report["tasks"]:
             for name, identity_record in task["artifacts"].items():
                 if artifacts.get(name) != identity_record:
-                    return False
+                    return "task_artifact_binding"
             if task["kind"] == "not_executed":
                 continue
             anchor_record = task["topology_transcript_anchor"]
             anchor_path = (out / anchor_record["path"]).resolve(strict=True)
             if not anchor_path.is_relative_to(out):
-                return False
+                return "transcript_path"
             anchor_bytes = anchor_path.read_bytes()
             if (len(anchor_bytes) != anchor_record["size_bytes"]
-                    or sha256(anchor_bytes).hexdigest() != anchor_record["sha256"]
-                    or artifacts.get(anchor_record["path"]) != {
+                    or sha256(anchor_bytes).hexdigest() != anchor_record["sha256"]):
+                return "transcript_hash"
+            if artifacts.get(anchor_record["path"]) != {
                         "sha256": anchor_record["sha256"],
                         "size_bytes": anchor_record["size_bytes"],
-                    }
-                    or not _verify_topology_transcript_anchor(
+                    }:
+                return "transcript_artifact_binding"
+            if not _verify_topology_transcript_anchor(
                         task.get("python_cache"), task.get("task_id"), authority,
                         json.loads(anchor_bytes), task,
-                    )):
-                return False
+                    ):
+                return "transcript_semantics"
             if not _verify_cache_receipt(
                 task.get("python_cache"), task.get("status"),
                 task.get("task_id"), task.get("process_status"),
                 authority,
             ):
-                return False
+                return "cache_receipt"
             receipt_name = f"{task['task_id']}.json"
             if json.loads((out / receipt_name).read_bytes()) != task:
-                return False
+                return "task_receipt"
             data = (out / task["stdout_stderr_log"]).read_bytes()
             if len(data) != task["output_bytes"] or sha256(data).hexdigest() != task["output_sha256"]:
-                return False
-        return True
+                return "task_output"
+        return "ok"
     except (ValueError, TypeError, OSError, KeyError):
-        return False
+        return "malformed"
 
 
 _IMPROVEMENT_EVIDENCE_PATHS = {

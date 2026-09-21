@@ -1898,6 +1898,191 @@ else: raise RuntimeError('unknown fixture action')
         self.assertEqual(events[-1]["action"], "cleanup_completed")
         self.assertTrue(row["python_cache"]["cleanup"]["attempted"])
 
+    def test_cycle279_package_diagnostic_codes_cover_integrity_boundaries(self):
+        from src.council.workbench import (
+            _PACKAGE_MISMATCH_CODES, _package_mismatch_code,
+        )
+
+        original = self.run_tasks()
+
+        def canonical(value):
+            return json.dumps(
+                value, sort_keys=True, separators=(",", ":"), allow_nan=False
+            ).encode()
+
+        def trial(name, mutate_report=None, mutate_files=None, *, sync=True):
+            directory = self.base / f"diagnostic-{name}"
+            shutil.copytree(self.out, directory)
+            report = json.loads(json.dumps(original))
+            if mutate_files is not None:
+                mutate_files(directory, report)
+            if mutate_report is not None:
+                mutate_report(report)
+            if sync:
+                unsigned = dict(report)
+                unsigned.pop("report_sha256", None)
+                report["report_sha256"] = sha256(canonical(unsigned)).hexdigest()
+                (directory / "report.json").write_bytes(canonical(report))
+            return _package_mismatch_code(report, directory, self.authority)
+
+        cases = {
+            "header": trial(
+                "header", lambda report: report.__setitem__("schema_version", "forged")
+            ),
+            "report_hash": trial(
+                "report-hash", lambda report: report.__setitem__("all_succeeded", False),
+                sync=False,
+            ),
+            "checkpoint_tasks": trial(
+                "checkpoint",
+                mutate_files=lambda directory, report: self._edit_json(
+                    directory / "checkpoint.json",
+                    lambda checkpoint: checkpoint.__setitem__("tasks", []),
+                ),
+            ),
+            "artifact_manifest": trial(
+                "manifest", lambda report: report.__setitem__("artifact_manifest", None)
+            ),
+            "artifact_closure": trial(
+                "closure",
+                lambda report: report["artifact_manifest"].pop("checkpoint.json"),
+            ),
+            "artifact_identity": trial(
+                "identity",
+                lambda report: report["artifact_manifest"].__setitem__(
+                    "checkpoint.json", {"sha256": "0" * 64}
+                ),
+            ),
+            "artifact_hash": trial(
+                "hash",
+                lambda report: report["artifact_manifest"]["checkpoint.json"].__setitem__(
+                    "sha256", "0" * 64
+                ),
+            ),
+            "malformed": trial(
+                "malformed", lambda report: report.__setitem__("task_plan", None)
+            ),
+        }
+        self.assertEqual(cases, {name: name for name in cases})
+        self.assertTrue(set(cases) <= _PACKAGE_MISMATCH_CODES)
+
+        report_bytes_dir = self.base / "diagnostic-report-bytes"
+        shutil.copytree(self.out, report_bytes_dir)
+        report = json.loads(json.dumps(original))
+        report["all_succeeded"] = False
+        unsigned = dict(report); unsigned.pop("report_sha256", None)
+        report["report_sha256"] = sha256(canonical(unsigned)).hexdigest()
+        self.assertEqual(
+            _package_mismatch_code(report, report_bytes_dir, self.authority),
+            "report_bytes",
+        )
+
+        with mock.patch(
+            "src.council.workbench._verify_topology_transcript_anchor",
+            return_value=False,
+        ):
+            self.assertEqual(
+                _package_mismatch_code(original, self.out, self.authority),
+                "transcript_semantics",
+            )
+        with mock.patch("src.council.workbench._verify_cache_receipt", return_value=False):
+            self.assertEqual(
+                _package_mismatch_code(original, self.out, self.authority),
+                "cache_receipt",
+            )
+
+        receipt_dir = self.base / "diagnostic-receipt"
+        shutil.copytree(self.out, receipt_dir)
+        receipt = receipt_dir / "task.json"
+        receipt.write_text("{}\n")
+        report = json.loads(json.dumps(original))
+        report["artifact_manifest"]["task.json"] = {
+            "sha256": sha256(receipt.read_bytes()).hexdigest(),
+            "size_bytes": len(receipt.read_bytes()),
+        }
+        unsigned = dict(report); unsigned.pop("report_sha256", None)
+        report["report_sha256"] = sha256(canonical(unsigned)).hexdigest()
+        (receipt_dir / "report.json").write_bytes(canonical(report))
+        self.assertEqual(
+            _package_mismatch_code(report, receipt_dir, self.authority),
+            "task_receipt",
+        )
+
+        output_dir = self.base / "diagnostic-output"
+        shutil.copytree(self.out, output_dir)
+        log_path = output_dir / "task.log"
+        log_path.write_bytes(b"changed\n")
+        report = json.loads(json.dumps(original))
+        report["artifact_manifest"]["task.log"] = {
+            "sha256": sha256(log_path.read_bytes()).hexdigest(),
+            "size_bytes": len(log_path.read_bytes()),
+        }
+        unsigned = dict(report); unsigned.pop("report_sha256", None)
+        report["report_sha256"] = sha256(canonical(unsigned)).hexdigest()
+        (output_dir / "report.json").write_bytes(canonical(report))
+        self.assertEqual(
+            _package_mismatch_code(report, output_dir, self.authority),
+            "task_output",
+        )
+
+        path_dir = self.base / "diagnostic-path"
+        shutil.copytree(self.out, path_dir)
+        external_log = self.base / "external-task.log"
+        shutil.copy2(path_dir / "task.log", external_log)
+        (path_dir / "task.log").unlink()
+        (path_dir / "task.log").symlink_to(external_log)
+        self.assertEqual(
+            _package_mismatch_code(original, path_dir, self.authority),
+            "artifact_path",
+        )
+
+    @staticmethod
+    def _edit_json(path, change):
+        value = json.loads(path.read_text())
+        change(value)
+        path.write_text(json.dumps(value, sort_keys=True, separators=(",", ":")))
+
+    def test_cycle279_test_only_capture_retains_failed_staging_and_clause(self):
+        import inspect
+        from src.council.workbench import (
+            _run_batch_for_test_diagnostic, run_batch as public_run_batch,
+        )
+
+        self.assertNotIn("failed_staging", inspect.signature(public_run_batch).parameters)
+        capture = self.base / "failed-staging"
+        with mock.patch(
+            "src.council.workbench._verify_cache_receipt",
+            side_effect=[True, False],
+        ):
+            with self.assertRaisesRegex(RuntimeError, r"\[cache_receipt\]"):
+                _run_batch_for_test_diagnostic(
+                    [self.task()], root=self.root,
+                    output_dir=self.base / "never-published",
+                    failed_staging_dir=capture, authority=self.authority,
+                    limits=WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5),
+                    run_id="cycle279-controlled-fault",
+                )
+        self.assertFalse((self.base / "never-published").exists())
+        self.assertEqual(
+            (capture / "package-mismatch-code.txt").read_text(),
+            "cache_receipt\n",
+        )
+        self.assertTrue((capture / "report.json").is_file())
+        self.assertTrue((capture / "checkpoint.json").is_file())
+
+        public_output = self.base / "public-failure"
+        with mock.patch("src.council.workbench._verify_package_bytes", return_value=False):
+            with self.assertRaisesRegex(
+                RuntimeError, r"^workbench package failed internal verification$"
+            ):
+                run_batch(
+                    [self.task()], root=self.root, output_dir=public_output,
+                    authority=self.authority,
+                    limits=WorkLimits(task_timeout_seconds=2, batch_timeout_seconds=5),
+                    run_id="cycle279-production-generic-failure",
+                )
+        self.assertFalse(public_output.exists())
+
     def test_metadata_and_log_tampering_detected(self):
         r=self.run_tasks()
         altered=json.loads(json.dumps(r));altered['all_succeeded']=False
