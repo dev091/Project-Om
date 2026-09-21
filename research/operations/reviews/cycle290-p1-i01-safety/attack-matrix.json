@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260921T222958Z-cycle290-p1-i01-safety",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle290_dispatcher_safety_review",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "started_at": "2026-09-21T22:24:00Z",
+  "completed_at": "2026-09-21T22:29:58Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 238,
+    "commit": "f55d9710421b75e470f407005c1fc76c79470984",
+    "tree": "8fe4756fbba59eb8e9c89a5e3eb24c6bae4ac2cb",
+    "base": "main",
+    "base_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "baseline": {
+    "static_validator": "PASS",
+    "unit_tests": {
+      "passed": 2,
+      "failed": 0
+    },
+    "compileall": "PASS",
+    "yaml_base_loader": "PASS",
+    "workflow_sha256": "2384944b49e00c759b139b78f9b5414d78806125f2de8903161545ef186b85f3",
+    "validator_sha256": "d1dc1b028354f64baeec1e2fa577d2280069f76dac36647c1da50c88943d73e3",
+    "tests_sha256": "ea2da6ee0318976f2354fa23e49746a2a9379432b4da3d9856be47ae5dcbf1ac"
+  },
+  "matrix": {
+    "total": 19,
+    "rejected": 12,
+    "false_accepts": 7,
+    "false_rejects": 0,
+    "cases": [
+      [
+        "absent-trigger",
+        "REJECT"
+      ],
+      [
+        "optional-input",
+        "REJECT"
+      ],
+      [
+        "short-sha",
+        "REJECT"
+      ],
+      [
+        "mixed-case-sha",
+        "REJECT"
+      ],
+      [
+        "branch-fetch",
+        "REJECT"
+      ],
+      [
+        "unsafe-interpolation",
+        "REJECT"
+      ],
+      [
+        "write-permission",
+        "REJECT"
+      ],
+      [
+        "missing-head-equality",
+        "REJECT"
+      ],
+      [
+        "missing-readiness",
+        "REJECT"
+      ],
+      [
+        "missing-workflow-identity",
+        "REJECT"
+      ],
+      [
+        "cancel-in-progress",
+        "REJECT"
+      ],
+      [
+        "artifact-omission",
+        "REJECT"
+      ],
+      [
+        "comment-all-head-equality",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "comment-remote-head-proof",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "comment-credential-scrub",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "job-packages-write",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "authority-bypass-true",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "comment-artifact-error",
+        "FALSE_ACCEPT"
+      ],
+      [
+        "dead-concurrency-token",
+        "FALSE_ACCEPT"
+      ]
+    ]
+  },
+  "source_defects": [
+    {
+      "id": "RT-REF-001",
+      "severity": "critical",
+      "finding": "workflow_dispatch may target any branch or tag after the workflow exists on default; checkout has no explicit ref and no default-branch/workflow-SHA guard, so the step named default-branch checkout actually follows the dispatched ref."
+    },
+    {
+      "id": "RT-VAL-002",
+      "severity": "high",
+      "finding": "substring validator treats comments and masked commands as live semantics and misses job-level packages/other write permissions."
+    },
+    {
+      "id": "RT-EVID-003",
+      "severity": "high",
+      "finding": "dirty post-status exits before checksums are produced, so failure artifacts need not contain checksum retention."
+    },
+    {
+      "id": "RT-CI-004",
+      "severity": "medium",
+      "finding": "CI run 35662054801 checked synthetic merge 304cda0a6e2523ea9ae8b12365469cd12bad8aa3, not exact head f55d9710421b75e470f407005c1fc76c79470984."
+    }
+  ],
+  "verdict": "REJECT",
+  "scope": "trigger semantics only",
+  "dispatch_started": false,
+  "merge_performed": false,
+  "authority_published": false,
+  "phase1": "IN_PROGRESS"
+}
