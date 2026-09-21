@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "case": "exact canonical origin",
+      "detail": "'https://github.com/dev091/Project-Om.git'",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "case": "incorrect normalized origin",
+      "detail": "ValueError: operations origin is not dev091/Project-Om",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "no-remote synthetic repository",
+      "detail": "ValueError: operations checkout requires exactly one origin remote and URL",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "exact full receipt old-to-claim-to-receipt lineage",
+      "detail": "{'schema_version': '1.0', 'verified': True, 'atomic_update_receipt_authenticated': True, 'origin_url': 'https://github.com/dev091/Project-Om.git', 'remote_branch': 'om-research-operations', 'receipt_commit': 'd65a6fc2732c5d7f09e6a91a6abcfbfa97fe5637', 'receipt_blob': '750a8a9953c1bf5240d49ba57beeae01301bc5e2', 'receipt_sha256': 'dbc1608750245bb71639bedc79753aa018bb5abb835736e69fce9ed829156d8e', 'receipt_size_bytes': 1167, 'claim_commit': '1b4f1e1fcee7c375f5e9fa950f07df4749568f29', 'old_operations_revision': '77c79370d203fd26b781ff8c9cfa2944b3e76de9', 'execution_nonce': 'a870d546ac3b6f7429e0ecdbb21f38496e96aae67641006d8ed7285619610fde', 'run_id': 'cycle271-a870d546ac3b6f7429e0ecdb', 'identity_sha256': '30c898eb40414b2669722ec30c0f87aee3514f0407244df0cd3d89081e08fcac'}",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "case": "absent receipt origin field",
+      "detail": "ValueError: receipt does not bind the authorized repository update",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "incorrect receipt origin field",
+      "detail": "ValueError: receipt does not bind the authorized repository update",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "missing receipt",
+      "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmppe9x_y5l/ops/research/operations/workbench/receipts/cycle271.json'",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "replaced receipt working bytes",
+      "detail": "ValueError: receipt/evidence/ledger cross-binding mismatch",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "duplicate JSON key",
+      "detail": "ValueError: duplicate JSON key: a",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "unexpected semantic evidence field",
+      "detail": "ValueError: semantic evidence field set mismatch: value.json",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "missing semantic evidence field",
+      "detail": "ValueError: semantic evidence field set mismatch: value.json",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "non-finite semantic evidence number",
+      "detail": "ValueError: non-finite JSON number: NaN",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "changed protected evidence checksum",
+      "detail": "ValueError: semantic evidence checksum binding mismatch: operations-authority.json",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "wrong ledger parent",
+      "detail": "ValueError: ledger integrity failure",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "wrong retained ledger head",
+      "detail": "ValueError: ledger head mismatch/truncation",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "repeated repository-issued run identity",
+      "detail": "ValueError: operations reservation already claimed; sibling fork rejected",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "two sibling claims from same parent",
+      "detail": "ValueError: operations reservation already claimed; sibling fork rejected",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "valid pretty semantic evidence",
+      "detail": "{'authority_id': 'project-om-pr2-evaluation-v6', 'evaluation_report_sha256': '6ba723a1689eaf5c501add5cde4f0f01223f8c18f88cd190cdc474da5c54ac48', 'execution_nonce': 'a870d546ac3b6f7429e0ecdbb21f38496e96aae67641006d8ed7285619610fde', 'ledger_entry_sha256': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_head': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_sequence': 4, 'previous_ledger_head': '517da5970999d4cd4d3b720512b24d8317e6d7f03ec78d1c4353b1fddd386601', 'run_id': 'cycle271-a870d546ac3b6f7429e0ecdb', 'schema_version': '2.0', 'source_revision': 'e319d4dec2c4b44d90aadf06c0b8f1b165055f4c'}",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "case": "Cycle270 valid pretty-evidence condition",
+      "detail": "{'authority_id': 'project-om-pr2-evaluation-v6', 'evaluation_report_sha256': '6ba723a1689eaf5c501add5cde4f0f01223f8c18f88cd190cdc474da5c54ac48', 'execution_nonce': 'a870d546ac3b6f7429e0ecdbb21f38496e96aae67641006d8ed7285619610fde', 'ledger_entry_sha256': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_head': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_sequence': 4, 'previous_ledger_head': '517da5970999d4cd4d3b720512b24d8317e6d7f03ec78d1c4353b1fddd386601', 'run_id': 'cycle271-a870d546ac3b6f7429e0ecdb', 'schema_version': '2.0', 'source_revision': 'e319d4dec2c4b44d90aadf06c0b8f1b165055f4c'}",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "case": "noncanonical repository control record",
+      "detail": "ValueError: repository control record is not canonical JSON",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "exact immutable anchor binding",
+      "detail": "True",
+      "expected": "accept",
+      "observed": "accept",
+      "pass": true
+    },
+    {
+      "case": "changed anchor binding",
+      "detail": "ValueError: anchor primary identity binding mismatch",
+      "expected": "reject",
+      "observed": "reject",
+      "pass": true
+    },
+    {
+      "case": "boolean supplied for integer semantic field",
+      "detail": "{'authority_id': 'project-om-pr2-evaluation-v6', 'evaluation_report_sha256': '6ba723a1689eaf5c501add5cde4f0f01223f8c18f88cd190cdc474da5c54ac48', 'execution_nonce': 'a870d546ac3b6f7429e0ecdbb21f38496e96aae67641006d8ed7285619610fde', 'ledger_entry_sha256': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_head': '3183ad3f8b993b6329b9c818221d02fb0945e147f131c3ea3a2d536cd5c2288d', 'ledger_sequence': True, 'previous_ledger_head': '517da5970999d4cd4d3b720512b24d8317e6d7f03ec78d1c4353b1fddd386601', 'run_id': 'cycle271-a870d546ac3b6f7429e0ecdb', 'schema_version': '2.0', 'source_revision': 'e319d4dec2c4b44d90aadf06c0b8f1b165055f4c'}",
+      "expected": "reject",
+      "observed": "accept",
+      "pass": false
+    }
+  ],
+  "false_accepts": 1,
+  "false_rejects": 0,
+  "passed": 22,
+  "schema_version": "1.0",
+  "source_revision": "e319d4dec2c4b44d90aadf06c0b8f1b165055f4c",
+  "total": 23,
+  "verdict": "REJECT"
+}

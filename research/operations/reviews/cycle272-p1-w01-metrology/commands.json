@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "source_revision": "e319d4dec2c4b44d90aadf06c0b8f1b165055f4c",
+  "commands": [
+    {
+      "purpose": "focused independent test suite",
+      "command": "PYTHONPYCACHEPREFIX=<external> python -m unittest -v tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust",
+      "exit_code": 0,
+      "tests": 27,
+      "skips": 0,
+      "reported_duration_seconds": 13.689,
+      "measured_duration_nanoseconds": 14507624145,
+      "log_sha256": "560cd794306523dd7df785fdb42eae0ae77d67226caf8c2d7033070f0f8a768c"
+    },
+    {
+      "purpose": "full required repository suite",
+      "command": "PYTHONPYCACHEPREFIX=<external> python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests": 161,
+      "skips": 3,
+      "reported_duration_seconds": 28.959,
+      "measured_duration_nanoseconds": 31037180791,
+      "log_sha256": "79b029ec500c37b030e520cb567f00cd0b3612fa7e13bb81f284fff39d27c786"
+    },
+    {
+      "purpose": "confirmation full required repository suite",
+      "command": "PYTHONPYCACHEPREFIX=<external> python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "tests": 161,
+      "skips": 3,
+      "reported_duration_seconds": 29.300,
+      "measured_duration_nanoseconds": 30381482499,
+      "log_sha256": "b184d0ff3f33ece1c4f8ed9bbaccfd74bc69cbb691360735df1f6481d92b4b05"
+    },
+    {
+      "purpose": "artifact ZIP, outer and protected inner checksum verification",
+      "command": "unzip -t; sha256sum -c outer-checksums.sha256; independently recompute protected checksum index",
+      "exit_code": 0,
+      "log_sha256": "316c15493ca02300742db60ab046453ca65f32e2892b680be40ab453bbb1bcbb"
+    },
+    {
+      "purpose": "ordinary local data-integrity boundary matrix",
+      "command": "PYTHONPYCACHEPREFIX=<external> python cycle272_review_matrix.py",
+      "exit_code": 0,
+      "cases": 23,
+      "expected_dispositions_met": 22,
+      "false_accepts": 1,
+      "false_rejects": 0,
+      "log_sha256": "cfb98785b0b4469d6b620256326828d4557cb689bf544209a1ba7d8fb7f8d4c9"
+    }
+  ],
+  "environment_log_sha256": "a9218c1b8ef69ad3c2cb981f26acbff5fe45eebdd895b3ca1b8dcb7fa746111a",
+  "exact_checkout_log_sha256": "a0195860537faea7c2165f3707c46bf1ff267eccdfdf905b96ea4f1acf5cded6"
+}
