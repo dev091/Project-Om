@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: om-research-operations
-          path: ${{ runner.temp }}/cycle268-operations
+          path: cycle268-operations
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -35,9 +35,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cycle268-evidence"
           git rev-parse HEAD | tee "$RUNNER_TEMP/cycle268-evidence/source-head.txt"
           git rev-parse HEAD^{tree} | tee "$RUNNER_TEMP/cycle268-evidence/source-tree.txt"
-          git -C "$RUNNER_TEMP/cycle268-operations" rev-parse HEAD | tee "$RUNNER_TEMP/cycle268-evidence/operations-head.txt"
-          git status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/pre-status.txt"
-          git -C "$RUNNER_TEMP/cycle268-operations" status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/operations-pre-status.txt"
+          git -C "$GITHUB_WORKSPACE/cycle268-operations" rev-parse HEAD | tee "$RUNNER_TEMP/cycle268-evidence/operations-head.txt"
+          git status --porcelain=v1 --untracked-files=all -- . ':(exclude)cycle268-operations/**' | tee "$RUNNER_TEMP/cycle268-evidence/pre-status.txt"
+          git -C "$GITHUB_WORKSPACE/cycle268-operations" status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/operations-pre-status.txt"
           test ! -s "$RUNNER_TEMP/cycle268-evidence/pre-status.txt"
           test ! -s "$RUNNER_TEMP/cycle268-evidence/operations-pre-status.txt"
       - name: Run focused regressions twice
@@ -57,12 +57,12 @@ jobs:
           python -m examples.run_protected_evaluation \
             --output "$RUNNER_TEMP/cycle268-evidence/protected" \
             --source-revision "$(git rev-parse HEAD)" \
-            --operations-root "$RUNNER_TEMP/cycle268-operations" \
+            --operations-root "$GITHUB_WORKSPACE/cycle268-operations" \
             --run-id "cycle268-${{ github.run_id }}-${{ github.run_attempt }}"
       - name: Prove clean source and close outer checksums
         run: |
-          git status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle268-evidence/post-status.txt"
-          git -C "$RUNNER_TEMP/cycle268-operations" diff --stat | tee "$RUNNER_TEMP/cycle268-evidence/operations-ledger-diff.txt"
+          git status --porcelain=v1 --untracked-files=all -- . ':(exclude)cycle268-operations/**' | tee "$RUNNER_TEMP/cycle268-evidence/post-status.txt"
+          git -C "$GITHUB_WORKSPACE/cycle268-operations" diff --stat | tee "$RUNNER_TEMP/cycle268-evidence/operations-ledger-diff.txt"
           test ! -s "$RUNNER_TEMP/cycle268-evidence/post-status.txt"
           (cd "$RUNNER_TEMP/cycle268-evidence" && find . -type f ! -name outer-checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > outer-checksums.sha256)
           (cd "$RUNNER_TEMP/cycle268-evidence" && sha256sum -c outer-checksums.sha256)
