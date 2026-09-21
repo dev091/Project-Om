@@ -1,4 +1,4 @@
-name: Cycle 270 exact-head workbench evidence
+name: Cycle 270 exact-head authenticated workbench evidence
 
 on:
   pull_request:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   exact-head-evidence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Checkout exact source head as sibling
         uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: cycle270-source
           fetch-depth: 0
-      - name: Checkout current reserved operations chain as sibling
+      - name: Checkout authenticated operations branch as sibling
         uses: actions/checkout@v4
         with:
           ref: om-research-operations
@@ -32,11 +32,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Initialize retained evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cycle270-evidence"
       - name: Install dependencies
         working-directory: cycle270-source
         run: |
           set -euo pipefail
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.txt 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/install.log"
       - name: Record exact heads and clean preconditions
         working-directory: cycle270-source
         run: |
@@ -44,13 +48,14 @@ jobs:
           EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
           SOURCE_ROOT="$GITHUB_WORKSPACE/cycle270-source"
           OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
-          mkdir -p "$EVIDENCE"
           test "$(dirname "$(realpath "$SOURCE_ROOT")")" = "$GITHUB_WORKSPACE"
           test "$(dirname "$(realpath "$OPS_ROOT")")" = "$GITHUB_WORKSPACE"
           test "$(realpath "$SOURCE_ROOT")" != "$(realpath "$OPS_ROOT")"
           git rev-parse HEAD | tee "$EVIDENCE/source-head.txt"
           git rev-parse HEAD^{tree} | tee "$EVIDENCE/source-tree.txt"
-          git -C "$OPS_ROOT" rev-parse HEAD | tee "$EVIDENCE/operations-head.txt"
+          git -C "$OPS_ROOT" rev-parse HEAD | tee "$EVIDENCE/operations-reserved-head.txt"
+          git remote -v | tee "$EVIDENCE/source-remotes.txt"
+          git -C "$OPS_ROOT" remote -v | tee "$EVIDENCE/operations-remotes.txt"
           git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/pre-status.txt"
           git -C "$OPS_ROOT" status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/operations-pre-status.txt"
           test ! -s "$EVIDENCE/pre-status.txt"
@@ -71,8 +76,8 @@ jobs:
           PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
         run: |
           set -euo pipefail
-          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-1.log"
-          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-2.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-1.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-2.log"
       - name: Run full repository gate
         working-directory: cycle270-source
         env:
@@ -80,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/full-suite.log"
-      - name: Build protected evaluation package from reserved ledger
+      - name: Build protected evaluation from repository-issued identity
         working-directory: cycle270-source
         env:
           PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
@@ -90,36 +95,70 @@ jobs:
             --output "$RUNNER_TEMP/cycle270-evidence/protected" \
             --source-revision "$(git rev-parse HEAD)" \
             --operations-root "$GITHUB_WORKSPACE/cycle270-operations" \
-            --run-id "cycle270-${{ github.run_id }}-${{ github.run_attempt }}" \
             2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/production.log"
-      - name: Atomically claim single-writer ledger
+      - name: Atomically claim the issued nonce and ledger parent
         working-directory: cycle270-source
         run: |
           set -euo pipefail
           EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
           OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          old_revision="$(cat "$EVIDENCE/operations-reserved-head.txt")"
           ledger_path="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["ledger_path"])' "$EVIDENCE/protected/operations-authority.json")"
-          test -n "$ledger_path"
           git -C "$OPS_ROOT" add -- "$ledger_path"
-          test -n "$(git -C "$OPS_ROOT" diff --cached --name-only -- "$ledger_path")"
-          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 claim workbench ledger"
-          git -C "$OPS_ROOT" push origin HEAD:om-research-operations
-          git -C "$OPS_ROOT" rev-parse HEAD | tee "$EVIDENCE/operations-claimed-head.txt"
-          git -C "$OPS_ROOT" status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/operations-post-status.txt"
-          test ! -s "$EVIDENCE/operations-post-status.txt"
-      - name: Prove clean source and close outer checksums
+          test "$(git -C "$OPS_ROOT" diff --cached --name-only)" = "$ledger_path"
+          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 claim issued workbench nonce"
+          claim_commit="$(git -C "$OPS_ROOT" rev-parse HEAD)"
+          test "$(git -C "$OPS_ROOT" rev-parse HEAD^)" = "$old_revision"
+          git -C "$OPS_ROOT" push origin HEAD:om-research-operations 2>&1 | tee "$EVIDENCE/ledger-claim-push.log"
+          git -C "$OPS_ROOT" fetch --no-tags origin refs/heads/om-research-operations
+          test "$(git -C "$OPS_ROOT" rev-parse FETCH_HEAD)" = "$claim_commit"
+          printf '%s\n' "$claim_commit" > "$EVIDENCE/operations-claim-head.txt"
+      - name: Publish canonical atomic-update receipt
         working-directory: cycle270-source
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
         run: |
           set -euo pipefail
           EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          python -m examples.create_operations_receipt \
+            --operations-root "$OPS_ROOT" --evidence-root "$EVIDENCE/protected" \
+            --source-revision "$(git rev-parse HEAD)" \
+            --old-revision "$(cat "$EVIDENCE/operations-reserved-head.txt")" \
+            --claim-commit "$(cat "$EVIDENCE/operations-claim-head.txt")" \
+            2>&1 | tee "$EVIDENCE/receipt-create.log"
+          receipt_path="research/operations/workbench/receipts/cycle270.json"
+          git -C "$OPS_ROOT" add -- "$receipt_path"
+          test "$(git -C "$OPS_ROOT" diff --cached --name-only)" = "$receipt_path"
+          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 publish authenticated ledger receipt"
+          receipt_commit="$(git -C "$OPS_ROOT" rev-parse HEAD)"
+          git -C "$OPS_ROOT" push origin HEAD:om-research-operations 2>&1 | tee "$EVIDENCE/receipt-push.log"
+          git -C "$OPS_ROOT" fetch --no-tags origin refs/heads/om-research-operations
+          test "$(git -C "$OPS_ROOT" rev-parse FETCH_HEAD)" = "$receipt_commit"
+          printf '%s\n' "$receipt_commit" > "$EVIDENCE/operations-receipt-head.txt"
+      - name: Verify remote receipt and close evidence
+        working-directory: cycle270-source
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          python -m examples.verify_operations_receipt \
+            --operations-root "$OPS_ROOT" --evidence-root "$EVIDENCE/protected" \
+            --source-revision "$(git rev-parse HEAD)" \
+            2>&1 | tee "$EVIDENCE/receipt-verify.log"
           git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/post-status.txt"
+          git -C "$OPS_ROOT" status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/operations-post-status.txt"
           test ! -s "$EVIDENCE/post-status.txt"
+          test ! -s "$EVIDENCE/operations-post-status.txt"
           (cd "$EVIDENCE" && find . -type f ! -name outer-checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > outer-checksums.sha256)
           (cd "$EVIDENCE" && sha256sum -c outer-checksums.sha256)
-      - name: Upload closed exact-head evidence
+      - name: Upload retained exact-head evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cycle270-exact-head-workbench-evidence
+          name: cycle270-exact-head-authenticated-workbench-evidence
           path: ${{ runner.temp }}/cycle270-evidence
           if-no-files-found: error
           retention-days: 90
