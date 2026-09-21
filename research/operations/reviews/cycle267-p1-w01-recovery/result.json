@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "cycle": 267,
+  "task_id": "P1-W01-recovery-review-1",
+  "team": "ai_for_science",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle267_p1w01_recovery_review",
+  "state": "completed",
+  "started_at": "2026-09-21T00:29:04Z",
+  "completed_at": "2026-09-21T00:35:54Z",
+  "verdict": "REJECT",
+  "source": {
+    "pull_request": 230,
+    "head": "dec80b32a355307c1e35fa56ce68d261e603076a",
+    "tree": "45d4024d9fe658314275d906967c9de16f41a596",
+    "unchanged_at_completion": true
+  },
+  "tests": {
+    "focused_passed": 10,
+    "focused_failed": 0,
+    "full_passed": 149,
+    "full_failed": 0,
+    "challenge_checks": 19,
+    "challenge_passed": 15,
+    "false_accepts": 4
+  },
+  "artifact": {
+    "id": 10617430142,
+    "bytes": 27617,
+    "files": 22,
+    "sha256": "7af97624a67f3f20b48eca0b13611c8f7a1fd2b3197b1d0ee85afa0616a06f95",
+    "outer_checksums": "21/21",
+    "inner_checksums": "14/14"
+  },
+  "blockers": [
+    "caller-selected allocation path and digest can self-authenticate",
+    "empty observed dependency closure is accepted",
+    "caller-supplied verified=True can mint a frozen candidate identity",
+    "two fresh-ledger runs can replay all 30 validation cases and fork from one parent"
+  ],
+  "artifacts": {
+    "review": "research/operations/reviews/cycle267-p1-w01-recovery/review.md",
+    "attack_matrix": "research/operations/reviews/cycle267-p1-w01-recovery/attack-matrix.json",
+    "command_evidence": "research/operations/reviews/cycle267-p1-w01-recovery/command-evidence.json"
+  },
+  "next_task": "Fresh PR2-based successor with repository-derived allocation identity, verifier-minted freeze authority, bound observed dependency closure, and operations-backed single-writer ledger head/history; then repeat exact-head independent review."
+}
