@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "integration_cycle": 274,
+  "integration_cycle": 275,
   "base_pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
-  "prior_pr3_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "prior_pr3_head": "4570401836b43e0dffd812e547bb08123721bb83",
   "sources": {
     "pr1": {
       "head": "934fc0194b014b65588191f61ec698ffe1d864d0",
@@ -24,19 +24,23 @@
   "integration_changes": [
     {
       "path": ".github/workflows/research99-ci.yml",
-      "reason": "checkout the exact PR head, fetch operations authority, and isolate bytecode caches"
+      "reason": "bind every Python-bearing step to a disjoint external exact-head cache"
     },
     {
-      "path": ".github/workflows/cycle274-reviewed-integration-evidence.yml",
-      "reason": "publish exact-head focused/full/golden/clean evidence"
+      "path": ".github/workflows/cycle275-reviewed-integration-evidence.yml",
+      "reason": "publish exact-head focused/full/golden/clean evidence with disjoint external caches"
+    },
+    {
+      "path": "tests/test_cycle255_controller_cache.py",
+      "reason": "fifth explicit combined path: schema-aware multi-cache contract with omission, local-path, substitution, SHA-binding and reuse regressions"
     },
     {
       "path": "tests/test_phase1_combined.py",
-      "reason": "adapt retained assertions to protected evaluator and operations-root contracts"
+      "reason": "retain Cycle 274 adaptation to protected evaluator and operations-root contracts"
     },
     {
       "path": "tests/test_phase1_parallel_combined.py",
-      "reason": "repin retained assertions to the reviewed source map"
+      "reason": "retain Cycle 274 reviewed source-map pinning"
     }
   ],
   "entries": [
@@ -492,7 +496,7 @@
     },
     {
       "path": "tests/test_cycle255_controller_cache.py",
-      "mode": "exact",
+      "mode": "integration_modified",
       "origins": [
         {
           "source": "pr229",
@@ -500,7 +504,9 @@
           "tree": "6255cc66fe7160d5a69b214d61607c42528759b1",
           "blob_sha": "18d7229b7db04ab98831a1bcf198968398beb0c6"
         }
-      ]
+      ],
+      "integration_blob_sha": "c0ad9fc5081ffbb4939612cac3d2ec770421bef9",
+      "integration_reason": "Schema-aware external, exact-head, disjoint cache contract for combined workflows; reviewed PR #229 origin retained."
     },
     {
       "path": "tests/test_cycle255_workflow_identity.py",

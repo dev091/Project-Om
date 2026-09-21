@@ -1,8 +1,8 @@
-# Phase 1 reviewed-head integration packet — Cycle 274
+# Phase 1 reviewed-head integration packet — Cycle 275
 
 ## Frozen inputs
 
-- Prior PR #3 head (first parent): `d2800e79b6cea92058e587e860553d44f3442fcf`.
+- Prior PR #3 head (first parent): `4570401836b43e0dffd812e547bb08123721bb83`.
 - Independently reviewed PR #1 contract head: `934fc0194b014b65588191f61ec698ffe1d864d0`.
 - Independently accepted source/run trust recovery PR #229:
   `bb177013ba9488a53ceeb086f535fc6b1593618c`.
@@ -41,7 +41,14 @@ integration workflow is separately bound for this candidate.
 
 The retained PR #3 integration tests are modified only where accepted PR #235
 changed protected-candidate and operations-root contracts. Their pinned blob
-inventory names the mapped reviewed bytes. The repository CI workflow also
+inventory names the mapped reviewed bytes.
+
+Cycle 275 treats `tests/test_cycle255_controller_cache.py` as the fifth
+explicit combined integration path. Its YAML-aware contract requires every
+Python-bearing step to use a unique external absolute cache bound to the exact
+PR/push head, and rejects omission, repository-local/relative paths, incorrect
+or unexpanded SHA substitutions, and unsafe cache reuse. The exact committed
+workflow bytes and clean-checkout proof remain mandatory. The repository CI workflow also
 checks out the exact PR head, fetches the authenticated operations branch and
 isolates compile/test bytecode caches; a synthetic merge revision cannot mint
 authority for an unregistered source head.
