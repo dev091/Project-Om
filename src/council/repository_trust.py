@@ -16,6 +16,7 @@ import inspect
 import json
 import re
 import subprocess
+import unicodedata
 
 
 _HEX40 = re.compile(r"[0-9a-f]{40}")
@@ -40,9 +41,28 @@ def _git(root: Path, *args: str, text: bool = False) -> bytes | str:
 
 
 def _repo_path(value: Any, field: str) -> str:
-    if not isinstance(value, str) or not value or Path(value).is_absolute() or ".." in Path(value).parts:
-        raise ValueError(f"{field} must be a repository-relative path")
+    if not isinstance(value, str) or not value or len(value.encode("utf-8")) > 4096:
+        raise ValueError(f"{field} must be a canonical repository-relative path")
+    if "\\" in value or any(
+        character == "\x00" or unicodedata.category(character) in {"Cc", "Cf", "Cs"}
+        for character in value
+    ):
+        raise ValueError(f"{field} must be a canonical repository-relative path")
+    path = Path(value)
+    if (path.is_absolute() or ".." in path.parts or "." in path.parts
+            or str(path) != value):
+        raise ValueError(f"{field} must be a canonical repository-relative path")
     return value
+
+
+def _workflow_path(value: Any) -> str:
+    path = _repo_path(value, "execution_workflow.path")
+    parsed = Path(path)
+    if (parsed.parent != Path(".github/workflows")
+            or parsed.suffix not in {".yml", ".yaml"}
+            or parsed.stem.casefold() in {"latest", "generic", "workflow", "dispatch"}):
+        raise ValueError("execution workflow path must identify one exact workflow")
+    return path
 
 
 @dataclass(frozen=True)
@@ -76,7 +96,10 @@ class RepositoryAuthority:
     policy_sha256: str
     files: Mapping[str, AuthenticatedFile]
     candidate_specs: Mapping[str, Mapping[str, Any]]
+    case_allocation_path: str | None
+    execution_task_contracts: Mapping[str, Mapping[str, Any]]
     required_artifacts: tuple[str, ...]
+    execution_workflow: AuthenticatedFile | None
     public_fixture_development_only: bool
     _verification_token: object
 
@@ -185,7 +208,13 @@ def load_repository_authority(
         "schema_version", "authority_id", "files", "policy_path", "policy_sha256",
         "candidate_specs", "required_artifacts", "public_fixture_development_only",
     }
-    if set(value) != required or value["schema_version"] not in {"1.0", "2.0"}:
+    if value.get("schema_version") in {"2.0", "2.2"}:
+        required.add("case_allocation_path")
+    if value.get("schema_version") == "1.0":
+        required.add("execution_workflow")
+    if value.get("schema_version") in {"2.1", "2.2"}:
+        required.update({"execution_task_contracts", "execution_workflow"})
+    if set(value) != required or value.get("schema_version") not in {"1.0", "2.0", "2.1", "2.2"}:
         raise ValueError("unsupported or incomplete authority manifest")
     if value["public_fixture_development_only"] is not True:
         raise ValueError("public fixture must remain development-only")
@@ -219,17 +248,88 @@ def load_repository_authority(
         files[path] = AuthenticatedFile(path, blob, item["sha256"], item["size_bytes"])
     if policy_path not in files:
         raise ValueError("trusted policy must be included in authority files")
+    execution_workflow = None
+    if value["schema_version"] in {"1.0", "2.1", "2.2"}:
+        workflow_record = value["execution_workflow"]
+        if (not isinstance(workflow_record, dict)
+                or set(workflow_record) != {"path", "git_blob_sha", "sha256", "size_bytes"}):
+            raise ValueError("execution workflow identity is incomplete")
+        workflow_path = _workflow_path(workflow_record.get("path"))
+        if (not _HEX40.fullmatch(workflow_record.get("git_blob_sha", ""))
+                or not _HEX64.fullmatch(workflow_record.get("sha256", ""))
+                or not isinstance(workflow_record.get("size_bytes"), int)
+                or isinstance(workflow_record.get("size_bytes"), bool)
+                or workflow_record["size_bytes"] < 0):
+            raise ValueError("execution workflow identity is malformed")
+        execution_workflow = AuthenticatedFile(
+            workflow_path, workflow_record["git_blob_sha"],
+            workflow_record["sha256"], workflow_record["size_bytes"],
+        )
+        if files.get(workflow_path) != execution_workflow:
+            raise ValueError("execution workflow is not exactly bound in authority files")
     specs = value["candidate_specs"]
     if not isinstance(specs, dict):
         raise ValueError("candidate_specs must be an object")
     for candidate_id, spec in specs.items():
-        if not isinstance(candidate_id, str) or set(spec) != {
+        expected_spec = {
             "version", "source_path", "callable_qualname", "config_sha256", "dependencies_sha256"
-        }:
+        }
+        if value["schema_version"] in {"2.0", "2.2"}:
+            expected_spec.add("dependency_modules")
+        if not isinstance(candidate_id, str) or set(spec) != expected_spec:
             raise ValueError("invalid candidate specification")
         if spec["source_path"] not in files or not _HEX64.fullmatch(spec["config_sha256"]) \
                 or not _HEX64.fullmatch(spec["dependencies_sha256"]):
             raise ValueError("candidate specification is not bound to authority")
+        if value["schema_version"] in {"2.0", "2.2"} and (
+                not isinstance(spec["dependency_modules"], list) or not spec["dependency_modules"]
+                or len(spec["dependency_modules"]) != len(set(spec["dependency_modules"]))
+                or any(not isinstance(name, str) or not name for name in spec["dependency_modules"])):
+            raise ValueError("candidate dependency closure must be nonempty unique module names")
+    allocation_path = value.get("case_allocation_path")
+    if value["schema_version"] in {"2.0", "2.2"}:
+        allocation_path = _repo_path(allocation_path, "case_allocation_path")
+        if allocation_path not in files:
+            raise ValueError("case allocation must be bound to repository authority")
+    task_records = value.get("execution_task_contracts", [])
+    if value["schema_version"] in {"2.1", "2.2"} and (
+        not isinstance(task_records, list) or not task_records
+    ):
+        raise ValueError("execution_task_contracts must be a nonempty list")
+    task_contracts: dict[str, Mapping[str, Any]] = {}
+    task_keys = {
+        "task_id", "task_id_sha256", "source_path", "owner_role",
+        "argv_tail", "dependencies", "authentication_eligible",
+    }
+    for spec in task_records:
+        if not isinstance(spec, dict) or set(spec) != task_keys:
+            raise ValueError("invalid authentication-eligible task contract")
+        task_id = spec.get("task_id")
+        if (not isinstance(task_id, str)
+                or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", task_id)
+                or task_id in task_contracts
+                or spec.get("task_id_sha256") != sha256(task_id.encode()).hexdigest()
+                or spec.get("source_path") not in files
+                or not isinstance(spec.get("owner_role"), str)
+                or not re.fullmatch(
+                    r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", spec["owner_role"]
+                )
+                or not isinstance(spec.get("argv_tail"), list)
+                or not spec["argv_tail"]
+                or any(not isinstance(item, str) or not item or "\x00" in item
+                       for item in spec["argv_tail"])
+                or not isinstance(spec.get("dependencies"), list)
+                or len(spec["dependencies"]) != len(set(spec["dependencies"]))
+                or any(not isinstance(item, str) for item in spec["dependencies"])
+                or not isinstance(spec.get("authentication_eligible"), bool)):
+            raise ValueError("execution task contract is malformed")
+        task_contracts[task_id] = dict(spec)
+    if list(task_contracts) != sorted(task_contracts):
+        raise ValueError("execution task contracts must be sorted")
+    if value["schema_version"] in {"2.1", "2.2"} and not any(
+        spec["authentication_eligible"] for spec in task_contracts.values()
+    ):
+        raise ValueError("at least one execution task must be authentication eligible")
     artifacts = value["required_artifacts"]
     if not isinstance(artifacts, list) or not artifacts or any(not isinstance(x, str) or not x for x in artifacts):
         raise ValueError("required_artifacts must be nonempty strings")
@@ -237,14 +337,18 @@ def load_repository_authority(
     evidence_artifacts = {
         "evaluation.json", "learning-ledger.jsonl", "ledger-entry.json", "ledger-head.json",
     }
-    expected_artifacts = core_artifacts | (evidence_artifacts if value["schema_version"] == "2.0" else set())
+    expected_artifacts = core_artifacts | (
+        evidence_artifacts if value["schema_version"] in {"2.0", "2.1", "2.2"} else set()
+    )
     if set(artifacts) != expected_artifacts:
         raise ValueError("authority artifact contract is incomplete")
     return RepositoryAuthority(
         root=root, source_revision=resolved, manifest_path=manifest_path,
         manifest_git_blob_sha=manifest_blob, manifest_sha256=sha256(manifest_bytes).hexdigest(),
         authority_id=value["authority_id"], policy=policy, policy_sha256=value["policy_sha256"],
-        files=files, candidate_specs=specs, required_artifacts=tuple(artifacts),
-        public_fixture_development_only=True,
+        files=files, candidate_specs=specs, case_allocation_path=allocation_path,
+        execution_task_contracts=task_contracts,
+        required_artifacts=tuple(artifacts),
+        execution_workflow=execution_workflow, public_fixture_development_only=True,
         _verification_token=_VERIFIED_AUTHORITY_TOKEN,
     )

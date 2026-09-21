@@ -1,66 +1,66 @@
-# Phase 1 integration and critical-path work packet
+# Phase 1 reviewed-head integration packet — Cycle 274
 
-## Pinned reviewed inputs
+## Frozen inputs
 
-- Unchanged main: `9a6265a503dcaf2e56298927355859e9e8aa6b9c`.
-- Existing integration branch: `integration/phase1-pr1-pr2-20260911`.
-- Previous integration head: `4331fba306b141de4b4ab7ae052e821e52a3dff8`.
-- Reviewed PR #1 head: `934fc0194b014b65588191f61ec698ffe1d864d0`.
-- Reviewed PR #2 head: `5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d`.
-- PR #1 independent review evidence remains on the operations branch at Cycle 46
-  commit `db730a26755199f101a7cbab1a0254cf516d37d3`.
-- PR #2 independent Metrology evidence is pinned on the operations branch at
-  commit `f5f6dcab65370aa655fc77a453642d540d52eb37`.
+- Prior PR #3 head (first parent): `d2800e79b6cea92058e587e860553d44f3442fcf`.
+- Independently reviewed PR #1 contract head: `934fc0194b014b65588191f61ec698ffe1d864d0`.
+- Independently accepted source/run trust recovery PR #229:
+  `bb177013ba9488a53ceeb086f535fc6b1593618c`.
+- Independently accepted evaluator/workbench recovery PR #235:
+  `a760e8bcfea06c56db2925655dfc29d2bffa04f1`.
+- PR #235 immutable evidence anchor:
+  `df77f7ba8a7ffd67b9da518dc51eeee578878822`.
+- Operations acceptance checkpoints: Cycle 265
+  `3c4100394333a093ea7c1b7db9190a8c8a968665` and Cycle 273
+  `d5c81de68ede1f5b11c39ff3a1e5c9b7c999dbe3`.
 
-The integration commit containing this packet must retain the previous PR #3
-head as first parent and the exact PR #1 and PR #2 heads as additional parents.
-The current PR #1 and PR #2 deltas from main have no overlapping paths. Existing
-PR #3-only parallel-executor documentation and tests are retained. The obsolete
-PR #1 v1 trust manifest is not retained; the exact reviewed v2 manifest and
-loader from PR #1 are used.
+The integration commit retains PR #3 as first parent and the exact PR #1,
+PR #229 and PR #235 heads as additional parents. Source branches and main are
+not rewritten or merged. All integration publication must be a non-forced
+fast-forward of the existing PR #3 branch.
 
-## Combined software scope
+## Mapping and supersession rule
 
-The candidate includes the complete current PR #1 PNA, source/run trust,
-evidence, operations and water-reference changes, plus the complete current PR
-#2 repository authority, self-improvement, workbench, evaluation-evidence and
-learning-ledger changes. No caller-supplied authentication flag or unverified
-source body can establish provenance. Missing source-body evidence stays
-explicitly unavailable. Workbench evidence publication remains atomic and
-requires the declared evaluation and exact ledger row/head.
+`validation/phase1-integration-source-map.json` is the machine-readable
+path/blob inventory. Disjoint reviewed paths reuse their exact source blobs.
+Four paths changed in both accepted recovery heads and therefore require an
+explicit combined blob:
 
-The retained PR #3-only parallel executor is a bounded software component. Its
-threads, adapters, command processes and CI runners are not independent research
-agents and do not establish model execution, scientific correctness, production
-readiness or institutional capability.
+- `research/operations/evaluation-authority.json`
+- `src/council/repository_trust.py`
+- `src/council/workbench.py`
+- `tests/test_workbench.py`
 
-## Required acceptance evidence
+The combined authority schema is `2.2`: it retains PR #229's
+repository-owned workflow/task contracts and PR #235's fixed case allocation,
+complete dependency closure, protected evaluation, ledger/receipt identity and
+exact primitive-type checks. The integrated workbench is a three-way merge
+against original PR #2, not a wholesale choice of one recovery. Superseded
+Cycle 265 and Cycle 273 workflows remain historical reviewed inputs; the exact
+integration workflow is separately bound for this candidate.
 
-1. Authenticate the exact main, PR #1, PR #2 and prior PR #3 heads, trees, open
-   draft PR states, review records and operations evidence revisions.
-2. Verify every PR #1 and PR #2 changed-path blob against its reviewed source
-   head, with no conflicting changed paths and no omitted source or test.
-3. Run focused PNA/source-trust/evidence/operations/water tests and reproduce the
-   checked water golden byte-for-byte.
-4. Run focused repository-authority/self-improvement/workbench/ledger tests,
-   including evidence-package semantic contradictions and failure preservation.
-5. Run retained PR #3 integration and parallel-executor tests, startup checks,
-   source compilation and the full combined test suite.
-6. Inspect the exact published PR #3 head's CI run, job, checkout revision and
-   logs. A queued workflow or local-only pass is insufficient.
+## Required validation
 
-Any conflict, missing artifact, false acceptance, false rejection, failed test
-or non-reproducible output rejects this candidate and must remain recorded.
-Historical failed runs and missing bytes are not reconstructed or relabelled.
+1. Verify every reviewed changed path is present in the source map with no
+   omission; exact blobs must match their frozen heads unless marked combined.
+2. Authenticate the committed authority, source bytes, fixed allocation,
+   task/workflow contracts and protected evaluation boundaries.
+3. Run focused trust, workbench, PNA, evidence, operations, water and parallel
+   integration suites.
+4. Compile source/examples, import the application, reproduce the checked water
+   output byte-for-byte, run the full suite and prove the checkout remains clean.
+5. Inspect the completed exact-head CI logs and retained checksum artifact.
+6. Obtain an independent exact-head integration review before acceptance.
 
-## Closed gates and boundaries
+Any missing path, stale blob, conflict marker, false acceptance, failed test,
+dirty checkout or non-reproducible golden rejects this candidate. Historical
+failures remain failures.
 
-This deliverable is bounded software integration only. Phase 1 remains
-`IN_PROGRESS`; Vishnu/contract freeze remains `REJECTED`; Mahesh remains
-`DIGITAL_ONLY`. Green tests cannot certify scientific, institutional,
-production or physical capability, cannot demonstrate arbitrary matter
-creation, and cannot resolve isotope, energy, solver or source-body unknowns.
+## Boundaries
 
-No merge to main, source-branch rewrite, forced ref update, deployment, paid
-model/API call, credential or permission change, external message or physical
-action is authorized by this packet.
+This is bounded software integration only. It does not merge main, deploy
+services, certify scientific or institutional capability, prove arbitrary
+matter creation or authorize physical work. Phase 1 remains `IN_PROGRESS`;
+source bodies remain `0/4` verified, Vishnu is `NOT_GRANTED`, and Mahesh is
+`DIGITAL_ONLY`.
+
