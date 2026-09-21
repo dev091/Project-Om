@@ -1423,8 +1423,16 @@ else: raise RuntimeError('unknown fixture action')
         (artifact / 'candidate-task-cache').mkdir()
         transcript_path = self.out / row['topology_transcript_anchor']['path']
         shutil.copy2(transcript_path, raw / 'task.transcript.json')
-        approved = build_operations_diagnostic_index(artifact)
-        candidate = build_operations_evidence_candidate(artifact)
+        with mock.patch(
+            'src.council.workbench._load_operations_source_authority',
+            side_effect=AssertionError('diagnostic path loaded production authority'),
+        ):
+            approved = build_operations_diagnostic_index(artifact)
+        with mock.patch(
+            'src.council.workbench._load_operations_source_authority',
+            return_value=(self.authority, {'candidate_tree_sha': '0' * 40}, {}),
+        ):
+            candidate = build_operations_evidence_candidate(artifact)
         self.assertEqual(approved['authentication_status'], 'NON_AUTHENTICATING')
         self.assertGreater(approved['total_pair_count'], 0)
         self.assertEqual(candidate['authentication_status'], 'UNVERIFIED')
@@ -1447,13 +1455,55 @@ else: raise RuntimeError('unknown fixture action')
                 unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False,
             ).encode()).hexdigest()
             path.write_text(json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n')
-            rebound = build_operations_diagnostic_index(trial)
-            still_unverified = build_operations_evidence_candidate(trial)
+            with mock.patch(
+                'src.council.workbench._load_operations_source_authority',
+                side_effect=AssertionError('diagnostic path loaded production authority'),
+            ):
+                rebound = build_operations_diagnostic_index(trial)
+            with mock.patch(
+                'src.council.workbench._load_operations_source_authority',
+                return_value=(self.authority, {'candidate_tree_sha': '0' * 40}, {}),
+            ):
+                still_unverified = build_operations_evidence_candidate(trial)
             with self.subTest(remove_all=remove_all):
                 self.assertEqual(rebound['authentication_status'], 'NON_AUTHENTICATING')
                 self.assertNotEqual(rebound['index_sha256'], approved['index_sha256'])
                 self.assertNotEqual(rebound, approved)
                 self.assertEqual(still_unverified['authentication_status'], 'UNVERIFIED')
+
+        with mock.patch(
+            'src.council.workbench._load_operations_source_authority',
+            side_effect=ValueError('operations readiness record is missing'),
+        ), self.assertRaisesRegex(ValueError, 'readiness record is missing'):
+            build_operations_evidence_candidate(artifact)
+
+        def rejected_diagnostic(name, mutate):
+            trial = self.base / ('cycle288-' + name)
+            shutil.copytree(artifact, trial)
+            path = trial / 'diagnostic-task-cache/task.transcript.json'
+            value = json.loads(path.read_text())
+            mutate(value)
+            unsigned = dict(value); unsigned.pop('transcript_sha256', None)
+            value['transcript_sha256'] = sha256(json.dumps(
+                unsigned, sort_keys=True, separators=(',', ':'), allow_nan=False,
+            ).encode()).hexdigest()
+            path.write_text(json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n')
+            with mock.patch(
+                'src.council.workbench._load_operations_source_authority',
+                side_effect=AssertionError('diagnostic path loaded production authority'),
+            ), self.assertRaises(ValueError):
+                build_operations_diagnostic_index(trial)
+
+        rejected_diagnostic('authentication-relabel', lambda value: value.__setitem__(
+            'authentication_class', 'CANDIDATE_AUTHENTICATING'
+        ))
+        rejected_diagnostic('caller-authenticated-flag', lambda value: value.__setitem__(
+            'authenticated', True
+        ))
+        rejected_diagnostic('identity-omission', lambda value: value.pop('task_id_sha256'))
+        rejected_diagnostic('boolean-count', lambda value: value.__setitem__(
+            'descriptor_event_count', True
+        ))
 
     def _assert_cycle264_repository_task_eligibility_separates_zero_pair_execution(self):
         from src.council.workbench import _hash, _topology_transcript_anchor

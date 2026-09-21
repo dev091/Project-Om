@@ -3376,14 +3376,23 @@ def _read_transcript_index(root: Path, directory: str, *, exact_only: bool) -> d
     paths = sorted(raw_root.glob("*.transcript.json"))
     if len(paths) > 4096:
         raise ValueError("raw transcript evidence count is invalid")
-    repository_root = Path(__file__).resolve().parents[2]
-    authority, source_record, _ = _load_operations_source_authority(repository_root)
-    exact_identity = (
-        authority.source_revision,
-        source_record["candidate_tree_sha"],
-        authority.manifest_git_blob_sha,
-        authority.manifest_sha256,
-    )
+    # Diagnostic evidence is deliberately incapable of authenticating a
+    # candidate.  Loading production authority here created a bootstrap cycle:
+    # a diagnostic needed to run before readiness publication, while the loader
+    # correctly rejects candidates without that publication.  Keep the two
+    # evidence classes structurally separate.  Only the authenticating path may
+    # consult repository-backed authority/readiness.
+    authority: RepositoryAuthority | None = None
+    exact_identity: tuple[str, str, str, str] | None = None
+    if exact_only:
+        repository_root = Path(__file__).resolve().parents[2]
+        authority, source_record, _ = _load_operations_source_authority(repository_root)
+        exact_identity = (
+            authority.source_revision,
+            source_record["candidate_tree_sha"],
+            authority.manifest_git_blob_sha,
+            authority.manifest_sha256,
+        )
     records: list[dict[str, Any]] = []
     for path in paths:
         raw = path.read_bytes()
@@ -3417,8 +3426,12 @@ def _read_transcript_index(root: Path, directory: str, *, exact_only: bool) -> d
                     {"1.0", "1.1"} if legacy_diagnostic else {"1.1"}
                 )
                 or not isinstance(schedule, list)
+                or type(transcript.get("observation_count")) is not int
                 or transcript.get("observation_count") != len(schedule) * 2
+                or type(transcript.get("pair_count")) is not int
                 or transcript.get("pair_count") != len(schedule)
+                or type(transcript.get("descriptor_event_count")) is not int
+                or transcript.get("descriptor_event_count") < 0
                 or not _HEX40.fullmatch(transcript.get("source_revision", ""))
                 or not _HEX40.fullmatch(transcript.get("source_tree_sha", ""))
                 or not _HEX40.fullmatch(transcript.get("manifest_git_blob_sha", ""))
@@ -3431,10 +3444,15 @@ def _read_transcript_index(root: Path, directory: str, *, exact_only: bool) -> d
                 != _hash({key: value for key, value in transcript.items()
                           if key != "transcript_sha256"})):
             raise ValueError("raw transcript semantics are invalid")
+        if (not exact_only and not legacy_diagnostic
+                and transcript.get("authentication_class")
+                != "DIAGNOSTIC_NON_AUTHENTICATING"):
+            raise ValueError("diagnostic transcript cannot claim authentication")
         terminal = transcript.get("descriptor_event_terminal_sha256")
         if terminal is not None and not _HEX64.fullmatch(terminal):
             raise ValueError("raw transcript terminal identity is invalid")
         if exact_only:
+            assert authority is not None and exact_identity is not None
             if identity != exact_identity:
                 raise ValueError("candidate authentication evidence is foreign")
             contract_by_hash = {
@@ -3521,6 +3539,7 @@ def _read_transcript_index(root: Path, directory: str, *, exact_only: bool) -> d
         if record.get("authentication_class") != "CANDIDATE_AUTHENTICATING"
     ]
     if exact_only and records:
+        assert authority is not None
         expected_eligible = sum(
             bool(spec["authentication_eligible"])
             for spec in authority.execution_task_contracts.values()
