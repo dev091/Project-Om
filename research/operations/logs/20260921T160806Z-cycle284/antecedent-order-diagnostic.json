@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "kind": "project_om_diagnostic_log",
+  "cycle_id": "20260921T160806Z-cycle284",
+  "task_id": "P1-I01-DIAGNOSTIC",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_identity": "/root/cycle284_pr236_antecedent_order",
+  "window": {
+    "started_at_utc": "2026-09-21T16:08:06Z",
+    "ended_at_utc": "2026-09-21T16:15:36Z"
+  },
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 236,
+    "revision": "346f8bd2fb695fadb92238e35886552c52e5f22e",
+    "tree": "ef37e0d8a352268a8b6552d2bee0d245c522ed9d",
+    "base_pull_request": 3,
+    "base_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+    "pre_status_clean": true,
+    "post_status_clean": true,
+    "exact_detached_head": true,
+    "connector_verified_pr_head": true,
+    "changed_identities": [
+      {
+        "path": "src/council/workbench.py",
+        "git_blob_sha": "9b03be9b6105bd61991d508d83d45aa73a1067f1",
+        "sha256": "fc8d3a768877b874a3485b7d064b51c6085ef98b6f95994e9ad9eb385eddb435",
+        "size_bytes": 218928
+      },
+      {
+        "path": "tests/test_workbench.py",
+        "git_blob_sha": "9627ca07908b3f62bb0214292c7b4420d891b134",
+        "sha256": "0112966d704381c7155d3a01152047d82c2badd483f267a17c07a779d245cd24",
+        "size_bytes": 131395
+      },
+      {
+        "path": "research/operations/evaluation-authority.json",
+        "git_blob_sha": "f777b7d60086661cbe9e9d32f6686ff1951e6711",
+        "sha256": "fb1cbffa8351fe19916652e4051fc6c26c5a1f8cf6d5a75ef3766e3bbbe276b8",
+        "size_bytes": 12840
+      }
+    ]
+  },
+  "operations_provenance": {
+    "authenticated_via": "authorized_github_connector",
+    "parent_revision": "9a95c5373619f39cba0d9e139138f42f7ec56ab2",
+    "start_commit": "62b68b965eca54f70e068e194d8abb94ef05b1dc",
+    "exclusive_source_owner_found": false
+  },
+  "bounds": {
+    "unchanged_cycle282_94_test_command_rerun": false,
+    "full_gate_or_acceptance_workflow_run": false,
+    "source_or_test_edit": false,
+    "authority_index_or_readiness_edit": false,
+    "parallel_commands": 1,
+    "task_timeout_seconds": 10,
+    "batch_timeout_seconds": 30,
+    "output_limit_bytes": 65536,
+    "host_timeout_seconds_per_cell": 90,
+    "host_pycache_external": true,
+    "transient_retries": 0
+  },
+  "matrix": {
+    "natural_cells": 5,
+    "antecedent_tests_run": 10,
+    "antecedent_failures": 0,
+    "antecedent_errors": 0,
+    "diagnostic_packages_completed": 5,
+    "mismatch_codes": {
+      "ok": 5
+    },
+    "task_process_results": {
+      "succeeded_succeeded_rc0": 5
+    },
+    "source_snapshot_unchanged": 5,
+    "failed_staging_captures": 0,
+    "cells": [
+      {
+        "id": "direct",
+        "antecedents": [],
+        "result": "ok",
+        "cell_result_sha256": "7dfed849cf41cce414da81ded28a200ae0b29a8c9a4089f45691636cb2908238",
+        "cell_result_size_bytes": 437
+      },
+      {
+        "id": "after_cycle279_capture",
+        "antecedents": [
+          "test_cycle279_test_only_capture_retains_failed_staging_and_clause"
+        ],
+        "result": "ok",
+        "cell_result_sha256": "c3e43723d334d8a6ca54cfa213750f915dc6b353d94759a79003b04d1066ab65",
+        "cell_result_size_bytes": 521
+      },
+      {
+        "id": "after_cycle282_shape",
+        "antecedents": [
+          "test_cycle282_cpython_atomic_pyc_publication_attacks_fail_closed",
+          "test_cycle282_cpython_atomic_pyc_publication_matches_captured_shape"
+        ],
+        "result": "ok",
+        "cell_result_sha256": "829aca6a9bdbc50edc093ecad299a07ae0cc6a7a1e768254c5a35ee369a6b981",
+        "cell_result_size_bytes": 589
+      },
+      {
+        "id": "after_immediate_cache_tail",
+        "antecedents": [
+          "test_output_limit_retains_bounded_bytes",
+          "test_partial_cache_creation_rolls_back_owned_container",
+          "test_permission_mutation_fails_closed_with_bounded_receipt",
+          "test_persistent_nlink_mutation_fails_stable_retry",
+          "test_private_env_var_not_inherited",
+          "test_process_terminal_status_is_separate_from_cleanup_outcome"
+        ],
+        "result": "ok",
+        "cell_result_sha256": "650f8b1dd34029113904bfbfe255646e1969c13496066d80617c84f191ffe9d3",
+        "cell_result_size_bytes": 771
+      },
+      {
+        "id": "after_target",
+        "antecedents": [
+          "test_repository_directory_binding_is_tree_backed_and_rehash_resistant"
+        ],
+        "antecedent_note": "The full target method contains its one-task repository compile and later three-task folded-evidence package before a final separate one-task private diagnostic.",
+        "result": "ok",
+        "cell_result_sha256": "b540af2ca425f324e67015c84db307a3922f6d5ed5c88849f40eabc78beb9542",
+        "cell_result_size_bytes": 516
+      }
+    ]
+  },
+  "delayed_duplicate_signature": {
+    "observation": "The direct cell recorded an empty parent_residue list when its primary process completed, but a later filesystem scan found a lock and building-state staging checkpoint for the same run.",
+    "primary": {
+      "run_id": "cycle284-direct-repository-package",
+      "started_at": "2026-09-21T16:12:18.720535+00:00",
+      "tasks": 1,
+      "package_result": "complete/ok"
+    },
+    "late_orphan": {
+      "run_id": "cycle284-direct-repository-package",
+      "started_at": "2026-09-21T16:12:18.720535+00:00",
+      "package_state": "building",
+      "tasks": 0,
+      "lock_size_bytes": 0,
+      "lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checkpoint_size_bytes": 2610,
+      "checkpoint_sha256": "659ea73473dafc1f3634eb803060847e8225bc7f0d5e462e6408e7f2611cb9f3"
+    },
+    "same_run_id": true,
+    "same_started_at": true,
+    "interpretation": "This cannot be an antecedent-test mutation within the completed primary package. It is evidence of a duplicated execution image interrupted after the initial building checkpoint. The exact host-level duplication mechanism is not recorded and remains an inference."
+  },
+  "cycle283_comparison": {
+    "primary_and_orphan_same_run_id": true,
+    "primary_and_orphan_same_started_at": true,
+    "run_id": "cycle283-repository-package-diagnostic",
+    "started_at": "2026-09-21T15:10:55.522997+00:00",
+    "orphan_package_state": "building",
+    "orphan_tasks": 0,
+    "lock_size_bytes": 0,
+    "orphan_checkpoint_size_bytes": 2614,
+    "orphan_checkpoint_sha256": "bf6c22aa18cc7388250b9e536b814f3b54ac91042eb0e37a8cf43feffb3ffd81"
+  },
+  "intentional_interruption_control": {
+    "method": "A separate private diagnostic child was delayed after the initial checkpoint and intentionally terminated with SIGKILL; no repository path was involved.",
+    "exit_code": -9,
+    "checkpoint_observed": true,
+    "package_state": "building",
+    "tasks": 0,
+    "lock_size_bytes": 0,
+    "lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cycle283_run_id_control_checkpoint_size_bytes": 2614,
+    "cycle283_run_id_control_checkpoint_sha256": "14740a63000dfd5f9a34302a3243fa734366bcfa57980a5276b03a43a4b306ab",
+    "control_result_sha256": "da9ddb129a2df078f69eccef9668c490b6ab09b57e56b2674a79ba1354d63501",
+    "control_result_size_bytes": 657
+  },
+  "conclusions": {
+    "cycle283_residue": "DETERMINISTICALLY_EXPLAINED_BY_INTERRUPTED_DUPLICATE_EXECUTION_SIGNATURE",
+    "cycle282_repository_package_failure_reproduced": false,
+    "source_defect_demonstrated": false,
+    "antecedent_order_defect_demonstrated": false,
+    "historical_cycle282_failure_status": "RETAINED_FAILED_UNRESOLVED",
+    "acceptance_implication": "NONE"
+  },
+  "falsification_conditions": [
+    "A clean single-owner execution that produces the same late orphan without any duplicated or interrupted host image would falsify the current residue explanation.",
+    "A preserved failed staging package with a non-ok mismatch code under one of the bounded natural cells would establish a source/order defect absent here."
+  ],
+  "forbidden_actions_confirmed": {
+    "source_modified": false,
+    "tests_modified": false,
+    "workflow_run_or_rerun": false,
+    "authority_or_readiness_published": false,
+    "independent_acceptance_review": false,
+    "merge": false
+  }
+}
