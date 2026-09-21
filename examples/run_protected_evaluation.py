@@ -38,7 +38,6 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--operations-root", type=Path, required=True)
-    parser.add_argument("--run-id", required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve(); output.mkdir(parents=True, exist_ok=False)
@@ -72,7 +71,7 @@ def main() -> int:
                                     key=lambda item: item[1]["candidate_mean"])
     report = {
         "schema_version": "2.0", "scope": "bounded_public_development_evaluation",
-        "run_id": args.run_id, "source_revision": authority.source_revision,
+        "run_id": lease.run_id, "execution_nonce": lease.execution_nonce,\n        "source_revision": authority.source_revision,
         "source_revision_authenticated": True, "evidence_identity_authenticated": True,
         "authority_id": authority.authority_id,
         "repository_authority": {"authority_id": authority.authority_id,
@@ -83,7 +82,7 @@ def main() -> int:
         "allocation_digest": allocation["allocation_digest"],
         "allocation_sha256": authority.files[authority.case_allocation_path].sha256,
         "operations_ledger_authority": {
-            "operations_revision": lease.operations_revision,
+            "operations_revision": lease.operations_revision, "origin_url": lease.origin_url,\n        "remote_branch": lease.remote_branch, "execution_nonce": lease.execution_nonce,\n        "run_id": lease.run_id,
             "readiness_path": lease.readiness_path, "pointer_path": lease.pointer_path,
             "ledger_path": lease.ledger_path, "reservation_id": lease.reservation_id,
             "identity_sha256": lease.identity_sha256,
@@ -107,7 +106,7 @@ def main() -> int:
     ])
     row = ledger_rows[-1]
     _write(output / "ledger-entry.json", row)
-    _write(output / "ledger-head.json", {"schema_version": "2.0", "run_id": args.run_id,
+    _write(output / "ledger-head.json", {"schema_version": "2.0", "run_id": lease.run_id, "execution_nonce": lease.execution_nonce,
         "source_revision": authority.source_revision, "authority_id": authority.authority_id,
         "evaluation_report_sha256": report["report_sha256"],
         "previous_ledger_head": lease.expected_head,
@@ -142,7 +141,7 @@ def main() -> int:
     index = build_checksum_index(output); _write(output / "checksum-index.json", index)
     if not verify_checksum_index(output, index):
         raise RuntimeError("evidence package checksum verification failed")
-    print(json.dumps({"run_id": args.run_id, "ledger_head": head, "selected": selected_name,
+    print(json.dumps({"run_id": lease.run_id, "execution_nonce": lease.execution_nonce, "ledger_head": head, "selected": selected_name,
                       "files": len(index["entries"]), "package_verified": True}, sort_keys=True))
     return 0
 
