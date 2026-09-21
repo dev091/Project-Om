@@ -1,0 +1,125 @@
+name: Cycle 270 exact-head workbench evidence
+
+on:
+  pull_request:
+    branches: [feat/measured-self-improvement-20260911]
+    types: [ready_for_review]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cycle270-workbench-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  exact-head-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source head as sibling
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: cycle270-source
+          fetch-depth: 0
+      - name: Checkout current reserved operations chain as sibling
+        uses: actions/checkout@v4
+        with:
+          ref: om-research-operations
+          path: cycle270-operations
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        working-directory: cycle270-source
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt
+      - name: Record exact heads and clean preconditions
+        working-directory: cycle270-source
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
+          SOURCE_ROOT="$GITHUB_WORKSPACE/cycle270-source"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          mkdir -p "$EVIDENCE"
+          test "$(dirname "$(realpath "$SOURCE_ROOT")")" = "$GITHUB_WORKSPACE"
+          test "$(dirname "$(realpath "$OPS_ROOT")")" = "$GITHUB_WORKSPACE"
+          test "$(realpath "$SOURCE_ROOT")" != "$(realpath "$OPS_ROOT")"
+          git rev-parse HEAD | tee "$EVIDENCE/source-head.txt"
+          git rev-parse HEAD^{tree} | tee "$EVIDENCE/source-tree.txt"
+          git -C "$OPS_ROOT" rev-parse HEAD | tee "$EVIDENCE/operations-head.txt"
+          git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/pre-status.txt"
+          git -C "$OPS_ROOT" status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/operations-pre-status.txt"
+          test ! -s "$EVIDENCE/pre-status.txt"
+          test ! -s "$EVIDENCE/operations-pre-status.txt"
+      - name: Prove pipefail survives tee
+        working-directory: cycle270-source
+        run: |
+          set -euo pipefail
+          set +e
+          bash -o pipefail -c 'python -m unittest tests.__cycle270_intentional_missing__ -v 2>&1 | tee "$1"' _ "$RUNNER_TEMP/cycle270-evidence/pipefail-regression.log"
+          status=$?
+          set -e
+          test "$status" -ne 0
+          printf '%s\n' "$status" > "$RUNNER_TEMP/cycle270-evidence/pipefail-status.txt"
+      - name: Run focused regressions twice
+        working-directory: cycle270-source
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-1.log"
+          python -m unittest tests.test_protected_evaluation tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-2.log"
+      - name: Run full repository gate
+        working-directory: cycle270-source
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/full-suite.log"
+      - name: Build protected evaluation package from reserved ledger
+        working-directory: cycle270-source
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+        run: |
+          set -euo pipefail
+          python -m examples.run_protected_evaluation \
+            --output "$RUNNER_TEMP/cycle270-evidence/protected" \
+            --source-revision "$(git rev-parse HEAD)" \
+            --operations-root "$GITHUB_WORKSPACE/cycle270-operations" \
+            --run-id "cycle270-${{ github.run_id }}-${{ github.run_attempt }}" \
+            2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/production.log"
+      - name: Atomically claim single-writer ledger
+        working-directory: cycle270-source
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          ledger_path="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["ledger_path"])' "$EVIDENCE/protected/operations-authority.json")"
+          test -n "$ledger_path"
+          git -C "$OPS_ROOT" add -- "$ledger_path"
+          test -n "$(git -C "$OPS_ROOT" diff --cached --name-only -- "$ledger_path")"
+          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 claim workbench ledger"
+          git -C "$OPS_ROOT" push origin HEAD:om-research-operations
+          git -C "$OPS_ROOT" rev-parse HEAD | tee "$EVIDENCE/operations-claimed-head.txt"
+          git -C "$OPS_ROOT" status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/operations-post-status.txt"
+          test ! -s "$EVIDENCE/operations-post-status.txt"
+      - name: Prove clean source and close outer checksums
+        working-directory: cycle270-source
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
+          git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/post-status.txt"
+          test ! -s "$EVIDENCE/post-status.txt"
+          (cd "$EVIDENCE" && find . -type f ! -name outer-checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > outer-checksums.sha256)
+          (cd "$EVIDENCE" && sha256sum -c outer-checksums.sha256)
+      - name: Upload closed exact-head evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle270-exact-head-workbench-evidence
+          path: ${{ runner.temp }}/cycle270-evidence
+          if-no-files-found: error
+          retention-days: 90
