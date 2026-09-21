@@ -29,8 +29,18 @@ class ExactRevisionDispatcherTests(unittest.TestCase):
         attacks = {
             "absent-trigger": mutate(self.text, "workflow_dispatch:", "schedule:", 1),
             "optional-input": mutate(self.text, "required: true", "required: false", 1),
-            "short-sha": mutate(self.text, "{40}", "{7}", 1),
-            "mixed-case-sha": mutate(self.text, "[0-9a-f]", "[0-9A-Fa-f]", 1),
+            "short-sha": mutate(
+                self.text,
+                '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]',
+                '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{7}$ ]]',
+                1,
+            ),
+            "mixed-case-sha": mutate(
+                self.text,
+                '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]',
+                '[[ "$CANDIDATE_REVISION" =~ ^[0-9A-Fa-f]{40}$ ]]',
+                1,
+            ),
             "branch-fetch": mutate(
                 self.text,
                 'git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"',
