@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "cycle_id": "20260921T230656Z-cycle291-p1-i01-safety",
+  "task_id": "P1-I01",
+  "runtime": "/root/cycle291_dispatcher_safety_review",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "started_at": "2026-09-21T23:06:56Z",
+  "completed_at": "2026-09-21T23:07:45Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 239,
+    "revision": "53dd58a983f8f2abdb4259a3d96ef55e3c99b89a",
+    "tree": "09ddf1f13b92565c993104108f78a34cbfe40c8b",
+    "base_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "status": "completed",
+  "verdict": {
+    "source_trigger_semantics": "REJECT",
+    "operational_dispatch": "BLOCKED",
+    "phase1": "IN_PROGRESS"
+  },
+  "reproduction": {
+    "validator": "PASS",
+    "committed_tests": {
+      "passed": 4,
+      "total": 4
+    },
+    "committed_attacks": {
+      "rejected": 19,
+      "total": 19,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "independent_attacks": {
+      "rejected": 20,
+      "total": 44,
+      "false_accepts": 24,
+      "false_rejects": 0
+    },
+    "yaml_parse": "PASS",
+    "compileall": "PASS"
+  },
+  "ci": {
+    "run_id": 35665109560,
+    "job_id": 106548984007,
+    "passed": 45,
+    "total": 45,
+    "checkout": "9af1b6ecb3da11dcf89e2a079633fc5b6094d6e2",
+    "classification": "SYNTHETIC_PR_MERGE_ONLY"
+  },
+  "blockers": [
+    "opaque-heredoc-substring-validation",
+    "trusted-identity-state-reassignment",
+    "non-enforcing-authority-closure",
+    "credential-reintroduction",
+    "verdict-bypass",
+    "branch-protection-unverified",
+    "dispatcher-authority-absent"
+  ],
+  "mutations": {
+    "dispatch": 0,
+    "merge": 0,
+    "pr_source": 0,
+    "authority": 0,
+    "permissions": 0
+  }
+}

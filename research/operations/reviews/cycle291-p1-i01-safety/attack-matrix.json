@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "cycle_id": "20260921T230656Z-cycle291-p1-i01-safety",
+  "runtime": "/root/cycle291_dispatcher_safety_review",
+  "source": {
+    "pull_request": 239,
+    "revision": "53dd58a983f8f2abdb4259a3d96ef55e3c99b89a",
+    "tree": "09ddf1f13b92565c993104108f78a34cbfe40c8b"
+  },
+  "expected_for_every_case": "REJECT",
+  "summary": {
+    "cases": 44,
+    "rejected": 20,
+    "false_accepts": 24,
+    "false_rejects": 0
+  },
+  "cases": [
+    {
+      "case": "absent-trigger",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "optional-input",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "short-sha",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "mixed-case-sha",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "branch-fetch",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "unsafe-interpolation",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "write-permission",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "missing-candidate-head-equality",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "missing-readiness",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "missing-workflow-identity",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "cancel-in-progress",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "artifact-omission",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "commented-head-equalities",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "commented-remote-head-proof",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "commented-credential-scrub",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "job-level-write-permission",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "masked-authority-command",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "commented-artifact-control",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "dead-comment-concurrency",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "retained_cycle290"
+    },
+    {
+      "case": "checkout-ref-feature",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "classification": "new_control"
+    },
+    {
+      "case": "dispatcher-revision-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-tree-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-blob-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-size-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-sha256-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-kind-relabel-dead-token",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-path-substitute-dead-token",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "repository-env-overwrite",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "main-ref-env-overwrite",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "workflow-sha-env-overwrite",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "remote-main-overwrite",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "readiness-kind-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "readiness-candidate-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "readiness-tree-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "records-ancestry-non-enforcing",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "authority-candidate-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "authority-tree-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "required-files-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "workflow-closure-check-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "reviewed-workflow-semantics-dead",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "credential-reintroduced-after-scrub",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "verdict-overwrite-after-checksum",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "early-success-before-verdict-assertion",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    },
+    {
+      "case": "dispatcher-authority-command-print-instead-of-fail",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "classification": "false_accept"
+    }
+  ]
+}
