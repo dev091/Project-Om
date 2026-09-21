@@ -1,0 +1,73 @@
+Cycle 289 PR237 exact-head workflow inspection
+cycle_id=20260921T205632Z-cycle289-pr237-exact-workflow
+runtime=/root/cycle289_pr237_exact_workflow
+team=software_engineering
+role=integration_engineer
+task=P1-I01
+started_at_utc=2026-09-21T20:56:32Z
+
+PRECONDITIONS
+main_plan_sha=7e167ace4db01204fe509c30a4baa36e38fe3f67
+phase1_status_sha=fbfc86a584516c73e4651127fc6fae650c4a107e status=IN_PROGRESS
+council_sha=d3876af122f5aebcc57fa1b7bf1500c58f3a27a8
+research_council_skill_sha=a21d362b720a01311fe179d68e4fab57f81f2873
+operations_readme_sha=b0c6cc2a48f2817248d53f85b9c053960ca00978
+cycle288_checkpoint_sha=360d7b6415fbfba34a5920f3046d3ef5dced6fc5
+candidate_revision=0b6d6c1eca25073128591fd9ca232a2a4e5d0373
+candidate_tree=a0dd48329f98904bfa978f089cfb277ef8ac8305
+pr237_state=open draft=true base=integration/phase1-pr1-pr2-20260911
+pr237_head=0b6d6c1eca25073128591fd9ca232a2a4e5d0373
+ops_parent=6ea698b2a425a37279dda74d4df6f36edb23a91f
+exclusive_ownership=no newer cycle or moved head observed
+
+AUTHORITY
+authority_commit=f36165d002704a841a266edf407a903cc3bf8278
+authority_blob=3da6a7899bbfeddc2dcbb8d7226c15f9285c5609
+authority_sha256=a35f083ba18d21977a5ddd4a25316020d58de6a3a1d69366af4cda71c1f3eb85
+index_commit=ad49fe315689f10aadfe295332948e5efa405684
+index_blob=524422af299c8ed7ed216f22aad996a241e26a67
+readiness_commit=c32f44bf15c5e05d1b74880e0b13792cd154d53d
+readiness_blob=24d7508c539cb6bf907c8d683a8b1ff2faa0b4a9
+authority_candidate_match=PASS
+readiness_candidate_match=PASS
+records_ancestry_order=PASS
+
+WORKFLOW
+path=.github/workflows/cycle279-reviewed-integration-evidence.yml
+blob=c17c6f39f3dbbbb70b16e52ce55da2d5af0af329
+sha256=50df3e409a8ac6e6f61888687208c66a0c779839e31324d151c98d1c0ea7aebe
+size_bytes=5391
+checkout_ref=${{ github.event.pull_request.head.sha || github.sha }}
+triggers.push.branches=integration/phase1-pr1-pr2-20260911
+triggers.pull_request.branches=main
+trigger.workflow_dispatch=ABSENT
+trigger.repository_dispatch=ABSENT
+permissions.contents=read
+workflow_concurrency.cancel_in_progress=false
+
+DISPATCH DECISION
+available_authorized GitHub connector actions include workflow run/job/artifact reads and reruns of existing run/job failures, but no new workflow-dispatch action.
+current_exact_head_action_runs=0
+current_exact_head_pull_request_runs=0
+dispatch_attempt_count=0
+retry_count=0
+reason=No authorized trigger can dispatch this exact workflow at the frozen PR237 head without mutating PR237 base/state, opening another PR, moving PR3/integration branch, or editing workflow/source bytes. Those mutations are outside this cycle's allowed "workflow dispatch plus operations evidence only" scope and could trigger multiple workflows, violating exactly-one execution.
+unsafe_or_out_of_scope_paths_not_attempted=retarget/reopen PR237; temporary PR to main; update integration branch; workflow edit; synthetic merge; rerun unrelated historical run.
+
+OUTCOME
+status=FAILED_CLOSED
+workflow_run_id=NONE
+jobs=0
+steps=0
+artifacts=0
+artifact_inspection=NOT_APPLICABLE
+review_ready=false
+accepted=false
+independent_review_started=false
+source_or_pr_mutation=false
+main_or_accepted_pr_mutation=false
+next_task=Create a fresh versioned successor workflow that preserves the authority-bound gate but adds a repository-authorized exact-revision manual trigger with immutable SHA input validation; independently review its trigger semantics before any run. Do not relabel Cycle 289 as executed.
+phase1=IN_PROGRESS
+source_bodies_verified=0/4
+vishnu=NOT_GRANTED
+mahesh=DIGITAL_ONLY
