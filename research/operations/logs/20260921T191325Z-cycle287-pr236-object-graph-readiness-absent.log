@@ -1,0 +1,78 @@
+Cycle 287 PR236 operations object-graph validation
+runtime_id: /root/cycle287_pr236_object_graph_gates
+role: software_engineering::reliability_engineer
+started_at: 2026-09-21T19:13:25Z
+ended_at: 2026-09-21T19:14:10Z
+source_head: 346f8bd2fb695fadb92238e35886552c52e5f22e
+source_tree: ef37e0d8a352268a8b6552d2bee0d245c522ed9d
+base_pr3: 27249bfe69c0f2e876c04b75625c238ac8ae678e
+operations_preflight_head: 759a2c72ac3b734d7d69d940344c63598c89c54e
+operations_start_commit: b7de86e6fe968b9f9efb6b0385608cc598bded8c
+candidate_clean_pre: true
+candidate_clean_post: true
+
+Mandatory source reads:
+- main research/SIX-MONTH-EXECUTION-PLAN.md blob 7e167ace4db01204fe509c30a4baa36e38fe3f67
+- main validation/phase1-status.md blob fbfc86a584516c73e4651127fc6fae650c4a107e
+- main agents/council.yaml blob d3876af122f5aebcc57fa1b7bf1500c58f3a27a8
+- main skills/research-council/SKILL.md blob a21d362b720a01311fe179d68e4fab57f81f2873
+- operations research/operations/README.md blob b0c6cc46423052f2190421618356bfa1a37cc6dc
+- Cycle286 checkpoint blob 6e4729f3eb32921ce5a3bde81efac3a298acc9d7
+- PR236 AGENTS.md blob e58f6677f778f58f0df16ad537729c3da39879e1
+- PR236 skills/workbench/SKILL.md blob 793dd280bcb8c3d34155fb0c36629f004a9d9e0a
+- PR236 validation/phase1-integration-plan.md blob e4685c09b32cee1d9deec9ac59b9990b2ea0d154
+
+Frozen heads rechecked before write:
+PR1 934fc0194b014b65588191f61ec698ffe1d864d0
+PR2 5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d
+PR3 27249bfe69c0f2e876c04b75625c238ac8ae678e
+PR229 bb177013ba9488a53ceeb086f535fc6b1593618c
+PR235 a760e8bcfea06c56db2925655dfc29d2bffa04f1
+PR236 346f8bd2fb695fadb92238e35886552c52e5f22e
+
+Connector-authenticated lineage:
+- 73cfd53b95f830f21ccfde23da201aaf5746f63e through 759a2c72ac3b734d7d69d940344c63598c89c54e
+- 15 exact commits, 14 descendants
+- 15 recursive tree responses: 3424 unique blobs and 546 unique trees
+- eight unique root/path tree objects reconstructed and hash-verified for the exact target/current readiness traversal
+- 14 missing lineage commits reconstructed from connector metadata; every resulting SHA equaled the connector SHA
+- local authority ref advanced non-forced from 73cfd53b95f830f21ccfde23da201aaf5746f63e to 759a2c72ac3b734d7d69d940344c63598c89c54e
+- git merge-base --is-ancestor target current: PASS after an explicit shallow boundary at target
+
+Object/path proof:
+- cat-file exact target commit: PASS
+- cat-file target tree 72a60991037e9bd52e14acce9e2b1c1f90ee4186: PASS
+- cat-file exact current commit: PASS
+- cat-file current tree d4df3a7cb08b2e5c4b94103eadbd1de0e1cadf73: PASS
+- cat-file readiness directory tree ffa46362817020ce6e28e90bb71a71d294f10443: PASS
+- ls-tree exact current readiness directory: 37 records
+- required path: research/operations/readiness/by-revision/346f8bd2fb695fadb92238e35886552c52e5f22e.json
+- git show exact current operations ref required path: ABSENT, exit 128
+- connector fetch_file at target 73cfd53... required path: HTTP 404
+- connector fetch_file at current preflight head 759a2c72... required path: HTTP 404
+- connector fetch_file after start commit b7de86e6... required path: HTTP 404
+- git fsck --connectivity-only: exit 2 with 172 missing/broken-link lines; full object closure was not claimed
+
+Verdict:
+FAILED_CLOSED / AUTHORITY_READINESS_ABSENT / NOT_ACCEPTED / NOT_REVIEW_READY.
+
+The Cycle286 object-availability ambiguity is resolved: the exact PR236 readiness record was never published on the authenticated operations lineage. This is not a transient missing local blob. The affected gate requires that record through _read_transcript_index -> _load_operations_source_authority even for diagnostic-only evidence, while the lifecycle forbids publishing new readiness until the local gates pass. This is a bootstrap-order contradiction.
+
+No test command was started in Cycle287 because the mandatory repository-authentication prerequisite failed before execution. The unchanged Cycle286 failed gate was not rerun. No authority/index/readiness, workflow, independent review, source/test/workflow/PR/main change, merge, force push, deployment, paid API, or physical work occurred.
+
+Downstream:
+integration_plan_gates_started=false
+authority_published=false
+index_published=false
+readiness_published=false
+workflow_started=false
+independent_review_started=false
+accepted=false
+review_ready=false
+
+Phase1 remains IN_PROGRESS.
+source_bodies_verified=0/4
+Vishnu=NOT_GRANTED
+Mahesh=DIGITAL_ONLY
+
+Next remediation: a fresh separately versioned PR236 successor must remove the bootstrap cycle without weakening authentication. Diagnostic-only transcript indexing must remain explicitly NON_AUTHENTICATING and must not require unpublished production source authority; candidate-authenticating evidence must continue to require repository-backed authority/readiness. Add a regression proving the split, then run fresh gates and only afterward publish authority/index/readiness.
