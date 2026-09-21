@@ -4,7 +4,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import json
 
+from src.council.self_improvement import canonical
 from src.council.operations_receipt import RECEIPT_PATH
 from src.council.protected_evaluation import (
     EXPECTED_ORIGIN, OPERATIONS_BRANCH, _authenticated_remote_head, _canonical_origin,
