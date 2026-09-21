@@ -67,7 +67,7 @@ class OperationsReceiptBoundaryTests(unittest.TestCase):
 
     def test_workflow_derives_identity_and_requires_two_remote_updates(self):
         root = Path(__file__).resolve().parents[1]
-        workflow = (root / ".github/workflows/cycle270-workbench-evidence.yml").read_text()
+        workflow = (root / ".github/workflows/cycle271-workbench-evidence.yml").read_text()
         protected = workflow.split("Build protected evaluation from repository-issued identity", 1)[1]
         protected = protected.split("Atomically claim", 1)[0]
         self.assertNotIn("--run-id", protected)
@@ -87,6 +87,41 @@ class OperationsReceiptBoundaryTests(unittest.TestCase):
         self.assertNotIn("--run-id", verifier)
         self.assertIn("create_atomic_update_receipt", creator)
         self.assertIn("verify_atomic_update_receipt", verifier)
+
+    def test_pretty_semantic_evidence_is_distinct_from_control_canonicality(self):
+        from src.council.operations_receipt import (
+            _semantic_record, _control_record, _LEDGER_HEAD_SCHEMA,
+        )
+        _, root = self._repo()
+        value = {
+            "schema_version": "2.0", "run_id": "run", "execution_nonce": "n" * 64,
+            "source_revision": "a" * 40, "authority_id": "authority",
+            "evaluation_report_sha256": "b" * 64, "previous_ledger_head": "c" * 64,
+            "ledger_head": "d" * 64, "ledger_entry_sha256": "d" * 64,
+            "ledger_sequence": 2,
+        }
+        pretty = root / "pretty.json"
+        pretty.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+        self.assertEqual(value, _semantic_record(pretty, _LEDGER_HEAD_SCHEMA))
+        with self.assertRaisesRegex(ValueError, "control record"):
+            _control_record(pretty)
+        compact = root / "compact.json"
+        compact.write_text(canonical(value) + "\n")
+        self.assertEqual(value, _control_record(compact))
+
+    def test_semantic_evidence_rejects_duplicate_unknown_nonfinite_and_wrong_type(self):
+        from src.council.operations_receipt import _semantic_record, _LEDGER_HEAD_SCHEMA
+        _, root = self._repo()
+        invalid = [
+            '{"schema_version":"2.0","schema_version":"2.0"}\n',
+            '{"schema_version":NaN}\n',
+            '{"schema_version":"2.0","unknown":1}\n',
+        ]
+        for index, raw in enumerate(invalid):
+            path = root / f"invalid-{index}.json"
+            path.write_text(raw)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                _semantic_record(path, _LEDGER_HEAD_SCHEMA)
 
 
 if __name__ == "__main__":

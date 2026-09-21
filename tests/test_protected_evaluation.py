@@ -64,9 +64,9 @@ class ProtectedEvaluationTests(unittest.TestCase):
     def test_final_workflow_is_repository_authenticated_and_pipefail_closed(self):
         self.assertIn(WORKFLOW_PATH, self.authority.files)
         workflow = (self.repo / WORKFLOW_PATH).read_text(encoding="utf-8")
-        self.assertIn("path: cycle270-source", workflow)
-        self.assertIn("path: cycle270-operations", workflow)
-        self.assertNotIn("path: cycle270-source/cycle270-operations", workflow)
+        self.assertIn("path: cycle271-source", workflow)
+        self.assertIn("path: cycle271-operations", workflow)
+        self.assertNotIn("path: cycle271-source/cycle271-operations", workflow)
         lines = workflow.splitlines()
         run_blocks = [index for index, line in enumerate(lines) if line.strip() == "run: |"]
         self.assertTrue(run_blocks)

@@ -1,4 +1,4 @@
-"""Create the canonical Cycle 270 receipt after a remotely observed ledger claim."""
+"""Create the canonical Cycle 271 receipt after a remotely observed ledger claim."""
 from __future__ import annotations
 from pathlib import Path
 import argparse

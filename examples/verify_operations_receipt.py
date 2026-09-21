@@ -1,4 +1,4 @@
-"""Verify the Cycle 270 remote claim receipt and copy closed evidence."""
+"""Verify the Cycle 271 remote claim receipt and copy closed evidence."""
 from __future__ import annotations
 from pathlib import Path
 import argparse

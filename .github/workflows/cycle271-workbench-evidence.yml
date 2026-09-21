@@ -1,4 +1,4 @@
-name: Cycle 270 exact-head authenticated workbench evidence
+name: Cycle 271 exact-head authenticated workbench evidence
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cycle270-workbench-${{ github.event.pull_request.number }}
+  group: cycle271-workbench-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
@@ -21,13 +21,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          path: cycle270-source
+          path: cycle271-source
           fetch-depth: 0
       - name: Checkout authenticated operations branch as sibling
         uses: actions/checkout@v4
         with:
           ref: om-research-operations
-          path: cycle270-operations
+          path: cycle271-operations
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -35,19 +35,19 @@ jobs:
       - name: Initialize retained evidence
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/cycle270-evidence"
+          mkdir -p "$RUNNER_TEMP/cycle271-evidence"
       - name: Install dependencies
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         run: |
           set -euo pipefail
-          python -m pip install -r requirements.txt 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/install.log"
+          python -m pip install -r requirements.txt 2>&1 | tee "$RUNNER_TEMP/cycle271-evidence/install.log"
       - name: Record exact heads and clean preconditions
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         run: |
           set -euo pipefail
-          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
-          SOURCE_ROOT="$GITHUB_WORKSPACE/cycle270-source"
-          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          EVIDENCE="$RUNNER_TEMP/cycle271-evidence"
+          SOURCE_ROOT="$GITHUB_WORKSPACE/cycle271-source"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle271-operations"
           test "$(dirname "$(realpath "$SOURCE_ROOT")")" = "$GITHUB_WORKSPACE"
           test "$(dirname "$(realpath "$OPS_ROOT")")" = "$GITHUB_WORKSPACE"
           test "$(realpath "$SOURCE_ROOT")" != "$(realpath "$OPS_ROOT")"
@@ -61,52 +61,52 @@ jobs:
           test ! -s "$EVIDENCE/pre-status.txt"
           test ! -s "$EVIDENCE/operations-pre-status.txt"
       - name: Prove pipefail survives tee
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         run: |
           set -euo pipefail
           set +e
-          bash -o pipefail -c 'python -m unittest tests.__cycle270_intentional_missing__ -v 2>&1 | tee "$1"' _ "$RUNNER_TEMP/cycle270-evidence/pipefail-regression.log"
+          bash -o pipefail -c 'python -m unittest tests.__cycle271_intentional_missing__ -v 2>&1 | tee "$1"' _ "$RUNNER_TEMP/cycle271-evidence/pipefail-regression.log"
           status=$?
           set -e
           test "$status" -ne 0
-          printf '%s\n' "$status" > "$RUNNER_TEMP/cycle270-evidence/pipefail-status.txt"
+          printf '%s\n' "$status" > "$RUNNER_TEMP/cycle271-evidence/pipefail-status.txt"
       - name: Run focused regressions twice
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle271-pycache
         run: |
           set -euo pipefail
-          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-1.log"
-          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/focused-seed-2.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle271-evidence/focused-seed-1.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_repository_trust -v 2>&1 | tee "$RUNNER_TEMP/cycle271-evidence/focused-seed-2.log"
       - name: Run full repository gate
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle271-pycache
         run: |
           set -euo pipefail
-          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/full-suite.log"
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle271-evidence/full-suite.log"
       - name: Build protected evaluation from repository-issued identity
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle271-pycache
         run: |
           set -euo pipefail
           python -m examples.run_protected_evaluation \
-            --output "$RUNNER_TEMP/cycle270-evidence/protected" \
+            --output "$RUNNER_TEMP/cycle271-evidence/protected" \
             --source-revision "$(git rev-parse HEAD)" \
-            --operations-root "$GITHUB_WORKSPACE/cycle270-operations" \
-            2>&1 | tee "$RUNNER_TEMP/cycle270-evidence/production.log"
+            --operations-root "$GITHUB_WORKSPACE/cycle271-operations" \
+            2>&1 | tee "$RUNNER_TEMP/cycle271-evidence/production.log"
       - name: Atomically claim the issued nonce and ledger parent
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         run: |
           set -euo pipefail
-          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
-          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          EVIDENCE="$RUNNER_TEMP/cycle271-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle271-operations"
           old_revision="$(cat "$EVIDENCE/operations-reserved-head.txt")"
           ledger_path="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["ledger_path"])' "$EVIDENCE/protected/operations-authority.json")"
           git -C "$OPS_ROOT" add -- "$ledger_path"
           test "$(git -C "$OPS_ROOT" diff --cached --name-only)" = "$ledger_path"
-          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 claim issued workbench nonce"
+          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 271 claim issued workbench nonce"
           claim_commit="$(git -C "$OPS_ROOT" rev-parse HEAD)"
           test "$(git -C "$OPS_ROOT" rev-parse HEAD^)" = "$old_revision"
           git -C "$OPS_ROOT" push origin HEAD:om-research-operations 2>&1 | tee "$EVIDENCE/ledger-claim-push.log"
@@ -114,36 +114,36 @@ jobs:
           test "$(git -C "$OPS_ROOT" rev-parse FETCH_HEAD)" = "$claim_commit"
           printf '%s\n' "$claim_commit" > "$EVIDENCE/operations-claim-head.txt"
       - name: Publish canonical atomic-update receipt
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle271-pycache
         run: |
           set -euo pipefail
-          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
-          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          EVIDENCE="$RUNNER_TEMP/cycle271-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle271-operations"
           python -m examples.create_operations_receipt \
             --operations-root "$OPS_ROOT" --evidence-root "$EVIDENCE/protected" \
             --source-revision "$(git rev-parse HEAD)" \
             --old-revision "$(cat "$EVIDENCE/operations-reserved-head.txt")" \
             --claim-commit "$(cat "$EVIDENCE/operations-claim-head.txt")" \
             2>&1 | tee "$EVIDENCE/receipt-create.log"
-          receipt_path="research/operations/workbench/receipts/cycle270.json"
+          receipt_path="research/operations/workbench/receipts/cycle271.json"
           git -C "$OPS_ROOT" add -- "$receipt_path"
           test "$(git -C "$OPS_ROOT" diff --cached --name-only)" = "$receipt_path"
-          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 270 publish authenticated ledger receipt"
+          git -C "$OPS_ROOT" -c user.name=project-om-bot -c user.email=project-om-bot@users.noreply.github.com commit -m "Cycle 271 publish authenticated ledger receipt"
           receipt_commit="$(git -C "$OPS_ROOT" rev-parse HEAD)"
           git -C "$OPS_ROOT" push origin HEAD:om-research-operations 2>&1 | tee "$EVIDENCE/receipt-push.log"
           git -C "$OPS_ROOT" fetch --no-tags origin refs/heads/om-research-operations
           test "$(git -C "$OPS_ROOT" rev-parse FETCH_HEAD)" = "$receipt_commit"
           printf '%s\n' "$receipt_commit" > "$EVIDENCE/operations-receipt-head.txt"
       - name: Verify remote receipt and close evidence
-        working-directory: cycle270-source
+        working-directory: cycle271-source
         env:
-          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle270-pycache
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle271-pycache
         run: |
           set -euo pipefail
-          EVIDENCE="$RUNNER_TEMP/cycle270-evidence"
-          OPS_ROOT="$GITHUB_WORKSPACE/cycle270-operations"
+          EVIDENCE="$RUNNER_TEMP/cycle271-evidence"
+          OPS_ROOT="$GITHUB_WORKSPACE/cycle271-operations"
           python -m examples.verify_operations_receipt \
             --operations-root "$OPS_ROOT" --evidence-root "$EVIDENCE/protected" \
             --source-revision "$(git rev-parse HEAD)" \
@@ -158,7 +158,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cycle270-exact-head-authenticated-workbench-evidence
-          path: ${{ runner.temp }}/cycle270-evidence
+          name: cycle271-exact-head-authenticated-workbench-evidence
+          path: ${{ runner.temp }}/cycle271-evidence
           if-no-files-found: error
           retention-days: 90

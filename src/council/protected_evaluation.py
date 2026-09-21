@@ -27,10 +27,10 @@ from .repository_trust import RepositoryAuthority
 
 
 ALLOCATION_PATH = "research/operations/evaluation-case-allocation-v3.json"
-WORKFLOW_PATH = ".github/workflows/cycle270-workbench-evidence.yml"
-OPERATIONS_READINESS_PATH = "research/operations/workbench/readiness/cycle270.json"
-OPERATIONS_AUTHORITY_PATH = "research/operations/workbench/authorities/cycle270.json"
-OPERATIONS_RESERVATION_ID = "cycle270-p1-w01-recovery-4"
+WORKFLOW_PATH = ".github/workflows/cycle271-workbench-evidence.yml"
+OPERATIONS_READINESS_PATH = "research/operations/workbench/readiness/cycle271.json"
+OPERATIONS_AUTHORITY_PATH = "research/operations/workbench/authorities/cycle271.json"
+OPERATIONS_RESERVATION_ID = "cycle271-p1-w01-recovery-5"
 OPERATIONS_BRANCH = "om-research-operations"
 EXPECTED_ORIGIN = "https://github.com/dev091/Project-Om.git"
 _OPERATIONS_LEASE_TOKEN = object()
@@ -74,7 +74,7 @@ def _require_repository_authority(authority: object) -> RepositoryAuthority:
     if not isinstance(authority, RepositoryAuthority) or not authority.verified:
         raise ValueError("concrete verifier-minted RepositoryAuthority is required")
     if WORKFLOW_PATH not in authority.files:
-        raise ValueError("repository authority lacks the immutable Cycle 270 workflow")
+        raise ValueError("repository authority lacks the immutable Cycle 271 workflow")
     return authority
 
 
@@ -242,14 +242,14 @@ def load_operations_ledger(operations_root: str | Path,
     }
     if (set(readiness) != required_readiness or readiness["schema_version"] != "1.0"
             or readiness["state"] != "reserved"
-            or readiness["task_id"] != "P1-W01-recovery-4"
+            or readiness["task_id"] != "P1-W01-recovery-5"
             or readiness["reservation_id"] != OPERATIONS_RESERVATION_ID
             or readiness["source_revision"] != authority.source_revision
             or _hex64(readiness["execution_nonce"], "execution nonce") != readiness["execution_nonce"]
-            or readiness["run_id"] != f"cycle270-{readiness['execution_nonce'][:24]}"
+            or readiness["run_id"] != f"cycle271-{readiness['execution_nonce'][:24]}"
             or readiness["origin_url"] != origin_url
             or readiness["remote_branch"] != OPERATIONS_BRANCH
-            or readiness["authorized_execution"] != "cycle270-exact-head-workbench-evidence"):
+            or readiness["authorized_execution"] != "cycle271-exact-head-workbench-evidence"):
         raise ValueError("operations readiness does not authorize this exact source run")
     operations_parent = str(_git(root, "rev-parse", f"{revision}^", text=True)).strip()
     if readiness["operations_parent"] != operations_parent:
@@ -278,7 +278,7 @@ def load_operations_ledger(operations_root: str | Path,
         raise ValueError("operations authority bytes do not match readiness identity")
     operations_authority = _canonical_record(operations_authority_raw, "operations authority")
     expected_operations_authority = {
-        "schema_version": "1.0", "state": "reserved", "task_id": "P1-W01-recovery-4",
+        "schema_version": "1.0", "state": "reserved", "task_id": "P1-W01-recovery-5",
         "reservation_id": OPERATIONS_RESERVATION_ID,
         "source_revision": authority.source_revision, "source_tree": source_tree,
         "execution_nonce": readiness["execution_nonce"], "run_id": readiness["run_id"],
@@ -288,7 +288,7 @@ def load_operations_ledger(operations_root: str | Path,
             "sha256": authority.manifest_sha256,
             "size_bytes": len((authority.root / authority.manifest_path).read_bytes()),
         },
-        "authorized_execution": "cycle270-exact-head-workbench-evidence",
+        "authorized_execution": "cycle271-exact-head-workbench-evidence",
     }
     if operations_authority != expected_operations_authority:
         raise ValueError("operations authority does not bind the exact repository authority")

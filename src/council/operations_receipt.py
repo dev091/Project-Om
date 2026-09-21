@@ -1,4 +1,4 @@
-"""Repository-authenticated single-use ledger claim receipts for Cycle 270."""
+"""Repository-authenticated single-use ledger claim receipts for Cycle 271."""
 from __future__ import annotations
 
 from hashlib import sha256
@@ -15,15 +15,97 @@ from .protected_evaluation import (
 )
 from .self_improvement import canonical, digest
 
-RECEIPT_PATH = "research/operations/workbench/receipts/cycle270.json"
+RECEIPT_PATH = "research/operations/workbench/receipts/cycle271.json"
 
 
-def _record(path: Path) -> dict[str, Any]:
-    raw = path.read_bytes()
-    value = json.loads(raw)
-    if raw != (canonical(value) + "\n").encode():
-        raise ValueError("receipt/evidence record is not canonical JSON")
+def _reject_constant(value: str) -> None:
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
+def _no_duplicate_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError(f"duplicate JSON key: {key}")
+        value[key] = item
     return value
+
+
+def _parse_json(raw: bytes) -> dict[str, Any]:
+    value = json.loads(raw, object_pairs_hook=_no_duplicate_object,
+                       parse_constant=_reject_constant)
+    if not isinstance(value, dict):
+        raise ValueError("JSON record must be an object")
+    return value
+
+
+def _control_record(path: Path) -> dict[str, Any]:
+    """Load repository authority bytes: compact, sorted, newline-terminated."""
+    raw = path.read_bytes()
+    value = _parse_json(raw)
+    if raw != (canonical(value) + "\n").encode():
+        raise ValueError("repository control record is not canonical JSON")
+    return value
+
+
+def _semantic_record(path: Path, required: dict[str, type]) -> dict[str, Any]:
+    """Load generated evidence semantically; pretty JSON is intentionally valid."""
+    raw = path.read_bytes()
+    if not raw.endswith(b"\n") or raw.endswith(b"\n\n"):
+        raise ValueError("semantic evidence must have exactly one trailing newline")
+    value = _parse_json(raw)
+    if set(value) != set(required):
+        raise ValueError(f"semantic evidence field set mismatch: {path.name}")
+    for key, kind in required.items():
+        if not isinstance(value[key], kind) or (kind is bool and type(value[key]) is not bool):
+            raise ValueError(f"semantic evidence field type mismatch: {key}")
+    return value
+
+
+_AUTHORITY_SCHEMA = {
+    "operations_revision": str, "origin_url": str, "remote_branch": str,
+    "execution_nonce": str, "run_id": str, "readiness_path": str,
+    "pointer_path": str, "ledger_path": str, "reservation_id": str,
+    "previous_ledger_head": str, "previous_ledger_sequence": int,
+    "identity_sha256": str,
+}
+_LEDGER_HEAD_SCHEMA = {
+    "schema_version": str, "run_id": str, "execution_nonce": str,
+    "source_revision": str, "authority_id": str,
+    "evaluation_report_sha256": str, "previous_ledger_head": str,
+    "ledger_head": str, "ledger_entry_sha256": str, "ledger_sequence": int,
+}
+_EVALUATION_SCHEMA = {
+    "schema_version": str, "scope": str, "run_id": str, "execution_nonce": str,
+    "source_revision": str, "source_revision_authenticated": bool,
+    "evidence_identity_authenticated": bool, "authority_id": str,
+    "repository_authority": dict, "policy": dict, "allocation_id": str,
+    "allocation_digest": str, "allocation_sha256": str,
+    "operations_ledger_authority": dict, "runtime_identity_sha256": str,
+    "candidate_identities": dict, "validation_digest": str,
+    "validation_content_digest": str, "validation_case_identities": list,
+    "validation_consumed": bool, "baseline_version": str,
+    "recommended_version": str, "decision": str, "evaluation": dict,
+    "public_fixture_development_only": bool,
+    "production_promotion_performed": bool, "scientific_capability_certified": bool,
+    "report_sha256": str,
+}
+
+
+def _evidence_records(evidence: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    authority = _semantic_record(evidence / "operations-authority.json", _AUTHORITY_SCHEMA)
+    evaluation = _semantic_record(evidence / "evaluation.json", _EVALUATION_SCHEMA)
+    ledger_head = _semantic_record(evidence / "ledger-head.json", _LEDGER_HEAD_SCHEMA)
+    index = _semantic_record(evidence / "checksum-index.json",
+                             {"schema_version": str, "entries": list, "index_sha256": str})
+    indexed = {row.get("path"): row for row in index["entries"] if isinstance(row, dict)}
+    for name in ("operations-authority.json", "evaluation.json", "ledger-head.json"):
+        raw = (evidence / name).read_bytes()
+        row = indexed.get(name)
+        if (set(row or {}) != {"path", "bytes", "sha256"}
+                or row["bytes"] != len(raw) or row["sha256"] != sha256(raw).hexdigest()):
+            raise ValueError(f"semantic evidence checksum binding mismatch: {name}")
+    return authority, evaluation, ledger_head
 
 
 def _commit(root: Path, revision: str) -> str:
@@ -71,9 +153,7 @@ def create_atomic_update_receipt(operations_root: str | Path, evidence_root: str
         raise ValueError("ledger claim is not the authenticated remote branch head")
     if _commit(root, f"{claim}^") != old:
         raise ValueError("ledger claim is not a direct fast-forward from reserved head")
-    authority = _record(evidence / "operations-authority.json")
-    evaluation = _record(evidence / "evaluation.json")
-    ledger_head = _record(evidence / "ledger-head.json")
+    authority, evaluation, ledger_head = _evidence_records(evidence)
     ledger_path = authority["ledger_path"]
     if _changed(root, old, claim) != [ledger_path]:
         raise ValueError("ledger claim commit changed paths beyond the reserved ledger")
@@ -122,7 +202,7 @@ def verify_atomic_update_receipt(operations_root: str | Path, evidence_root: str
     receipt_commit = _commit(root, "HEAD")
     if receipt_commit != remote_head:
         raise ValueError("receipt is not at authenticated remote branch head")
-    receipt = _record(root / RECEIPT_PATH)
+    receipt = _control_record(root / RECEIPT_PATH)
     required = {
         "schema_version", "state", "reservation_id", "origin_url", "remote_branch",
         "execution_nonce", "run_id", "source_revision", "old_operations_revision",
@@ -158,8 +238,7 @@ def verify_atomic_update_receipt(operations_root: str | Path, evidence_root: str
             or before[-1]["sequence"] != receipt["old_ledger_sequence"]
             or after[-1]["sequence"] != receipt["new_ledger_sequence"]):
         raise ValueError("receipt ledger transition mismatch")
-    evaluation = _record(evidence / "evaluation.json")
-    authority = _record(evidence / "operations-authority.json")
+    authority, evaluation, ledger_head = _evidence_records(evidence)
     if (evaluation["report_sha256"] != receipt["evaluation_report_sha256"]
             or evaluation["execution_nonce"] != receipt["execution_nonce"]
             or evaluation["run_id"] != receipt["run_id"]

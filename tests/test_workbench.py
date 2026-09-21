@@ -369,9 +369,9 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         from src.council.repository_trust import load_repository_authority
         from src.council.self_improvement import canonical, digest
         operations = Path(temporary) / 'operations'
-        ledger_rel = 'research/operations/workbench/ledgers/cycle270-current.jsonl'
+        ledger_rel = 'research/operations/workbench/ledgers/cycle271-current.jsonl'
         pointer_rel = 'research/operations/workbench/current-ledger.json'
-        readiness_rel = 'research/operations/workbench/readiness/cycle270.json'
+        readiness_rel = 'research/operations/workbench/readiness/cycle271.json'
         ledger = operations / ledger_rel
         ledger.parent.mkdir(parents=True); ledger.write_bytes(
             (root / 'research/operations/evaluation-ledger.jsonl').read_bytes())
@@ -388,10 +388,10 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         allocation = authority.files[authority.case_allocation_path]
         source_tree = subprocess.check_output(
             ['git', 'rev-parse', f'{revision}^{{tree}}'], cwd=root, text=True).strip()
-        operations_authority_rel = 'research/operations/workbench/authorities/cycle270.json'
+        operations_authority_rel = 'research/operations/workbench/authorities/cycle271.json'
         operations_authority = {
-            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-4',
-            'reservation_id': 'cycle270-p1-w01-recovery-4', 'source_revision': revision,
+            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-5',
+            'reservation_id': 'cycle271-p1-w01-recovery-5', 'source_revision': revision,
             'source_tree': source_tree,
             'repository_authority': {
                 'path': authority.manifest_path,
@@ -399,7 +399,7 @@ class WorkbenchCliPackageTests(unittest.TestCase):
                 'sha256': authority.manifest_sha256,
                 'size_bytes': len((root / authority.manifest_path).read_bytes()),
             },
-            'authorized_execution': 'cycle270-exact-head-workbench-evidence',
+            'authorized_execution': 'cycle271-exact-head-workbench-evidence',
         }
         operations_authority_path = operations / operations_authority_rel
         operations_authority_path.parent.mkdir(parents=True, exist_ok=True)
@@ -417,16 +417,16 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         }
         pointer = {
             'schema_version': '1.0', 'state': 'reserved',
-            'reservation_id': 'cycle270-p1-w01-recovery-4', 'source_revision': revision,
+            'reservation_id': 'cycle271-p1-w01-recovery-5', 'source_revision': revision,
             'ledger': {'path': ledger_rel, 'git_blob_sha': ledger_blob,
                        'sha256': sha256(ledger.read_bytes()).hexdigest(),
                        'size_bytes': len(ledger.read_bytes()), 'head': head_row['entry_sha256'],
                        'sequence': head_row['sequence']},
             'authority_sha256': operations_authority_identity['sha256'],
             'allocation_sha256': allocation.sha256,
-            'workflow_sha256': authority.files['.github/workflows/cycle270-workbench-evidence.yml'].sha256,
+            'workflow_sha256': authority.files['.github/workflows/cycle271-workbench-evidence.yml'].sha256,
             'history_digest': digest(history),
-            'authorized_execution': 'cycle270-exact-head-workbench-evidence',
+            'authorized_execution': 'cycle271-exact-head-workbench-evidence',
         }
         pointer_path = operations / pointer_rel; pointer_path.parent.mkdir(parents=True, exist_ok=True)
         pointer_path.write_text(canonical(pointer) + '\n')
@@ -434,21 +434,21 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         subprocess.run(['git', 'commit', '-qm', 'pointer'], cwd=operations, check=True)
         pointer_blob = subprocess.check_output(['git', 'rev-parse', f'HEAD:{pointer_rel}'], cwd=operations, text=True).strip()
         readiness = {
-            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-4',
-            'reservation_id': 'cycle270-p1-w01-recovery-4', 'source_revision': revision,
+            'schema_version': '1.0', 'state': 'reserved', 'task_id': 'P1-W01-recovery-5',
+            'reservation_id': 'cycle271-p1-w01-recovery-5', 'source_revision': revision,
             'source_tree': source_tree,
             'authority': operations_authority_identity,
             'allocation': {'path': authority.case_allocation_path,
                            'git_blob_sha': allocation.git_blob_sha, 'sha256': allocation.sha256,
                            'size_bytes': allocation.size_bytes},
-            'workflow': {'path': '.github/workflows/cycle270-workbench-evidence.yml',
-                         'git_blob_sha': authority.files['.github/workflows/cycle270-workbench-evidence.yml'].git_blob_sha,
-                         'sha256': authority.files['.github/workflows/cycle270-workbench-evidence.yml'].sha256,
-                         'size_bytes': authority.files['.github/workflows/cycle270-workbench-evidence.yml'].size_bytes},
+            'workflow': {'path': '.github/workflows/cycle271-workbench-evidence.yml',
+                         'git_blob_sha': authority.files['.github/workflows/cycle271-workbench-evidence.yml'].git_blob_sha,
+                         'sha256': authority.files['.github/workflows/cycle271-workbench-evidence.yml'].sha256,
+                         'size_bytes': authority.files['.github/workflows/cycle271-workbench-evidence.yml'].size_bytes},
             'pointer': {'path': pointer_rel, 'git_blob_sha': pointer_blob,
                         'sha256': sha256(pointer_path.read_bytes()).hexdigest(),
                         'size_bytes': len(pointer_path.read_bytes())},
-            'authorized_execution': 'cycle270-exact-head-workbench-evidence',
+            'authorized_execution': 'cycle271-exact-head-workbench-evidence',
         }
         readiness_path = operations / readiness_rel; readiness_path.parent.mkdir(parents=True)
         readiness_path.write_text(canonical(readiness) + '\n')
@@ -556,14 +556,14 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             first = subprocess.run([
                 sys.executable, '-m', 'examples.run_protected_evaluation',
                 '--output', str(Path(temporary) / 'first'), '--source-revision', revision,
-                '--operations-root', str(operations), '--run-id', 'cycle270-first',
+                '--operations-root', str(operations), '--run-id', 'cycle271-first',
             ], cwd=root, env=fixture_env, text=True,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             self.assertEqual(0, first.returncode, first.stdout)
             second = subprocess.run([
                 sys.executable, '-m', 'examples.run_protected_evaluation',
                 '--output', str(Path(temporary) / 'second'), '--source-revision', revision,
-                '--operations-root', str(operations), '--run-id', 'cycle270-second',
+                '--operations-root', str(operations), '--run-id', 'cycle271-second',
             ], cwd=root, env=fixture_env, text=True,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             self.assertNotEqual(0, second.returncode)
