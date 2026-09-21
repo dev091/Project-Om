@@ -5,13 +5,12 @@ python -m examples.run_workbench --output /tmp/om-work --source-revision <commit
 from __future__ import annotations
 from pathlib import Path
 import argparse
-from datetime import datetime, timezone
 import json
 import sys
-import uuid
 
 from src.council.workbench import WorkLimits, WorkTask, run_batch, verify_batch_report
 from src.council.repository_trust import load_repository_authority
+from src.council.protected_evaluation import load_operations_ledger
 
 
 def main() -> None:
@@ -24,7 +23,8 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     out = args.output.absolute()
     authority = load_repository_authority(root, revision=args.source_revision)
-    run_id = f"workbench-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}-{uuid.uuid4().hex}"
+    lease = load_operations_ledger(args.operations_root, authority)
+    run_id = lease.run_id
     tasks = [
         WorkTask('compile', (sys.executable, 'examples/verified_task.py', 'compile'),
                  owner_role='build-verification', source_path='examples/verified_task.py'),
@@ -33,8 +33,7 @@ def main() -> None:
         WorkTask('numerical-example', (sys.executable, 'examples/run_protected_evaluation.py',
                                       '--output', '{workbench_output}/numerical',
                                       '--source-revision', args.source_revision,
-                                      '--operations-root', str(args.operations_root.resolve()),
-                                      '--run-id', run_id),
+                                      '--operations-root', str(args.operations_root.resolve())),
                  ('compile',), 'numerical-verification', 'examples/run_protected_evaluation.py',
                  ('numerical/evaluation.json', 'numerical/learning-ledger.jsonl',
                   'numerical/ledger-entry.json', 'numerical/ledger-head.json',
