@@ -544,17 +544,25 @@ class WorkbenchCliPackageTests(unittest.TestCase):
         revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         with tempfile.TemporaryDirectory() as temporary:
             operations, _ = self._operations_repo(root, temporary, revision)
+            # This is a local fixture checkout, not the Actions production layout.
+            # Do not let a runner-level GITHUB_WORKSPACE make the fixture claim it
+            # is an Actions checkout.  Production still exercises the mandatory
+            # sibling proof in the exact-head workflow.
+            fixture_env = os.environ.copy()
+            fixture_env.pop('GITHUB_WORKSPACE', None)
             first = subprocess.run([
                 sys.executable, '-m', 'examples.run_protected_evaluation',
                 '--output', str(Path(temporary) / 'first'), '--source-revision', revision,
                 '--operations-root', str(operations), '--run-id', 'cycle269-first',
-            ], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            ], cwd=root, env=fixture_env, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             self.assertEqual(0, first.returncode, first.stdout)
             second = subprocess.run([
                 sys.executable, '-m', 'examples.run_protected_evaluation',
                 '--output', str(Path(temporary) / 'second'), '--source-revision', revision,
                 '--operations-root', str(operations), '--run-id', 'cycle269-second',
-            ], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            ], cwd=root, env=fixture_env, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             self.assertNotEqual(0, second.returncode)
             self.assertIn('operations repository must be clean', second.stdout)
 
