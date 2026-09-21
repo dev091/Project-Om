@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 from src.council.improvement_ledger import read_ledger, record_cycle
 from src.council.protected_evaluation import (
-    build_checksum_index, candidate_payload, case_identity, freeze_candidate,
+    authenticate_external_ledger, build_checksum_index, candidate_payload, case_identity, freeze_candidate,
     load_case_allocation, observed_runtime_identity, run_prediction_subprocess,
     score_predictions, verify_checksum_index,
 )
@@ -46,14 +46,24 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve(); output.mkdir(parents=True, exist_ok=False)
+    ledger_path = args.ledger.resolve(strict=True)
+    if ledger_path.is_relative_to(output):
+        raise ValueError("durable ledger must be externally owned, outside output")
     pre = subprocess.run(["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"],
                          check=True, capture_output=True, text=True).stdout
     if pre:
         raise RuntimeError("pre-run checkout is not clean")
-    ledger_rows = read_ledger(args.ledger, args.expected_ledger_head)
+    authority = load_repository_authority(root, revision=args.source_revision)
+    ledger_seed_path = "research/operations/evaluation-ledger.jsonl"
+    if ledger_seed_path not in authority.files:
+        raise ValueError("repository authority does not bind the durable ledger seed")
+    ledger_rows = authenticate_external_ledger(
+        ledger_path, seed_path=root / ledger_seed_path,
+        seed_identity=authority.files[ledger_seed_path],
+        expected_head=args.expected_ledger_head,
+    )
     allocation = load_case_allocation(args.allocation, expected_sha256=args.allocation_sha256,
                                       ledger_rows=ledger_rows)
-    authority = load_repository_authority(root, revision=args.source_revision)
     runtime = observed_runtime_identity(["decimal", "functools", "hashlib", "json", "math"])
     configs = {"euler-8": {"steps": 8}, "euler-16": {"steps": 16}, "heun-8": {"steps": 8}}
     frozen = {name: freeze_candidate(authority, name, config, runtime)
@@ -98,12 +108,12 @@ def main() -> int:
     }
     report["report_sha256"] = digest(report)
     _write(output / "evaluation.json", report)
-    head = record_cycle(args.ledger, report, [
+    head = record_cycle(ledger_path, report, [
         "Case-level allocation and durable ledger continuity were enforced.",
         "Candidate subprocesses received inputs only; references were scored separately.",
         "Public synthetic fixtures do not certify scientific or institutional capability.",
     ], expected_head=args.expected_ledger_head)
-    row = read_ledger(args.ledger, head)[-1]
+    row = read_ledger(ledger_path, head)[-1]
     _write(output / "ledger-entry.json", row)
     _write(output / "ledger-head.json", {"schema_version": "2.0", "run_id": args.run_id,
         "source_revision": authority.source_revision, "authority_id": authority.authority_id,
@@ -111,7 +121,7 @@ def main() -> int:
         "previous_ledger_head": args.expected_ledger_head,
         "ledger_head": head, "ledger_entry_sha256": row["entry_sha256"],
         "ledger_sequence": row["sequence"]})
-    (output / "learning-ledger.jsonl").write_bytes(args.ledger.read_bytes())
+    (output / "learning-ledger.jsonl").write_bytes(ledger_path.read_bytes())
     _write(output / "runtime-identity.json", runtime)
     _write(output / "case-allocation.json", allocation)
     _write(output / "commands.json", {"source_revision": authority.source_revision,
@@ -126,7 +136,7 @@ def main() -> int:
         raise RuntimeError("post-run checkout is not clean")
     index = build_checksum_index(output); _write(output / "checksum-index.json", index)
     _write(output / "verification.json", {"checksum_index_verified": verify_checksum_index(output, index),
-                                            "ledger_head_verified": read_ledger(args.ledger, head)[-1]["entry_sha256"] == head})
+                                            "ledger_head_verified": read_ledger(ledger_path, head)[-1]["entry_sha256"] == head})
     # Rebuild once verification.json exists so every retained file is indexed.
     index = build_checksum_index(output); _write(output / "checksum-index.json", index)
     if not verify_checksum_index(output, index):

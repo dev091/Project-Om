@@ -8,11 +8,12 @@ import tempfile
 import unittest
 
 from src.council.protected_evaluation import (
-    allocation_digest, build_checksum_index, candidate_payload, case_identity,
+    allocation_digest, authenticate_external_ledger, build_checksum_index, candidate_payload, case_identity,
     freeze_candidate, load_case_allocation, observed_runtime_identity,
     run_prediction_subprocess, score_predictions, verify_checksum_index,
 )
 from src.council.self_improvement import ImprovementPolicy, digest
+from src.council.improvement_ledger import read_ledger
 
 
 class ProtectedEvaluationTests(unittest.TestCase):
@@ -49,6 +50,30 @@ class ProtectedEvaluationTests(unittest.TestCase):
                                "validation_case_identities": [consumed]}}]
         with self.assertRaisesRegex(ValueError, "overlap/replay"):
             load_case_allocation(path, expected_sha256=expected, ledger_rows=ledger)
+
+    def test_external_ledger_rejects_empty_reset_fork_and_accepts_exact_seed(self):
+        genesis = {"sequence": 1, "previous_sha256": "0" * 64,
+                   "recorded_at": "2026-09-21T00:00:00+00:00", "kind": "authority_genesis",
+                   "payload": {"validation_consumed": False}, "lessons": ["seed"]}
+        genesis["entry_sha256"] = digest(genesis)
+        raw = (json.dumps(genesis, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        seed = self.root / "seed.jsonl"; seed.write_bytes(raw)
+        external = self.root / "external.jsonl"; external.write_bytes(raw)
+        identity = SimpleNamespace(sha256=sha256(raw).hexdigest(), size_bytes=len(raw))
+        head = genesis["entry_sha256"]
+        self.assertEqual(1, len(authenticate_external_ledger(
+            external, seed_path=seed, seed_identity=identity, expected_head=head)))
+        with self.assertRaisesRegex(ValueError, "empty ledger head"):
+            authenticate_external_ledger(external, seed_path=seed, seed_identity=identity,
+                                         expected_head="0" * 64)
+        external.write_text("")
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            authenticate_external_ledger(external, seed_path=seed, seed_identity=identity,
+                                         expected_head=head)
+        external.write_bytes(raw.replace(b"seed", b"fork"))
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            authenticate_external_ledger(external, seed_path=seed, seed_identity=identity,
+                                         expected_head=head)
 
     def test_renamed_case_cannot_reuse_same_inputs(self):
         records = deepcopy(self.records); records[2]["inputs"] = records[1]["inputs"]

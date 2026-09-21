@@ -39,13 +39,13 @@ jobs:
         env:
           PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle267-pycache
         run: |
-          : > "$RUNNER_TEMP/cycle267-ledger.jsonl"
+          cp research/operations/evaluation-ledger.jsonl "$RUNNER_TEMP/cycle267-ledger.jsonl"
           ALLOCATION_SHA=$(sha256sum research/operations/evaluation-case-allocation.json | cut -d' ' -f1)
           python -m examples.run_protected_evaluation \
             --output "$RUNNER_TEMP/cycle267-evidence/protected" \
             --source-revision "$(git rev-parse HEAD)" \
             --ledger "$RUNNER_TEMP/cycle267-ledger.jsonl" \
-            --expected-ledger-head "$(printf '0%.0s' {1..64})" \
+            --expected-ledger-head "3f519c337801911e063c2169f1de661cf77cb2495ab0fde9e7ce8c3bd9a192b5" \
             --allocation research/operations/evaluation-case-allocation.json \
             --allocation-sha256 "$ALLOCATION_SHA" --run-id "cycle267-${{ github.run_id }}-${{ github.run_attempt }}"
       - name: Prove clean checkout and close outer checksums

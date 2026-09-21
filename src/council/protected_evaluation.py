@@ -20,6 +20,7 @@ import subprocess
 import sys
 
 from .self_improvement import ImprovementPolicy, canonical, digest
+from .improvement_ledger import EMPTY_LEDGER_HEAD, read_ledger
 
 
 def _hex64(value: object, field: str) -> str:
@@ -83,6 +84,34 @@ def load_case_allocation(path: str | Path, *, expected_sha256: str,
     if consumed & current:
         raise ValueError("validation case identity already consumed; overlap/replay rejected")
     return value
+
+
+def authenticate_external_ledger(
+    path: str | Path, *, seed_path: str | Path, seed_identity: Any,
+    expected_head: str,
+) -> list[dict[str, Any]]:
+    """Require an external ledger to start from exact authenticated seed bytes.
+
+    The caller cannot bootstrap a fresh sequence-one chain: the seed is an exact
+    repository-authority file and its separately supplied head must match the
+    final record in that seed.  The returned rows are safe to pass to allocation
+    history checks before the external single-writer ledger is appended.
+    """
+    if expected_head == EMPTY_LEDGER_HEAD:
+        raise ValueError("empty ledger head cannot authenticate a durable ledger")
+    _hex64(expected_head, "expected_head")
+    seed = Path(seed_path).resolve(strict=True)
+    ledger = Path(path).resolve(strict=True)
+    seed_bytes = seed.read_bytes()
+    if (sha256(seed_bytes).hexdigest() != seed_identity.sha256
+            or len(seed_bytes) != seed_identity.size_bytes):
+        raise ValueError("repository ledger seed differs from authenticated identity")
+    if ledger.read_bytes() != seed_bytes:
+        raise ValueError("external ledger does not match authenticated durable seed")
+    rows = read_ledger(ledger, expected_head)
+    if not rows or rows[-1]["entry_sha256"] != expected_head:
+        raise ValueError("authenticated durable ledger head is absent")
+    return rows
 
 
 def candidate_payload(records: Sequence[Mapping[str, Any]]) -> bytes:

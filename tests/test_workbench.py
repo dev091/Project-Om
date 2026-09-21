@@ -366,12 +366,14 @@ class WorkbenchCliPackageTests(unittest.TestCase):
 
     @staticmethod
     def _command(root, temporary, output, revision):
-        ledger = Path(temporary) / 'durable-ledger.jsonl'; ledger.write_text('')
+        seed = root / 'research/operations/evaluation-ledger.jsonl'
+        ledger = Path(temporary) / 'durable-ledger.jsonl'; ledger.write_bytes(seed.read_bytes())
+        expected_head = json.loads(seed.read_text().splitlines()[-1])['entry_sha256']
         allocation = root / 'research/operations/evaluation-case-allocation.json'
         allocation_sha = sha256(allocation.read_bytes()).hexdigest()
         return [sys.executable, '-m', 'examples.run_workbench', '--output', str(output),
                 '--source-revision', revision, '--ledger', str(ledger),
-                '--expected-ledger-head', '0' * 64, '--allocation', str(allocation),
+                '--expected-ledger-head', expected_head, '--allocation', str(allocation),
                 '--allocation-sha256', allocation_sha], ledger
 
     def test_standalone_verifier_rejects_cross_artifact_contradictions(self):
@@ -428,8 +430,12 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             evaluation = json.loads((out / 'numerical/evaluation.json').read_text())
             row = json.loads((out / 'numerical/ledger-entry.json').read_text())
             head = json.loads((out / 'numerical/ledger-head.json').read_text())
-            ledger_line = (out / 'numerical/learning-ledger.jsonl').read_text()
-            self.assertEqual(json.loads(ledger_line), row)
+            ledger_text = (out / 'numerical/learning-ledger.jsonl').read_text()
+            ledger_rows = [json.loads(line) for line in ledger_text.splitlines()]
+            self.assertEqual(2, len(ledger_rows))
+            self.assertEqual(ledger_rows[-1], row)
+            self.assertEqual(ledger_rows[0]['entry_sha256'], row['previous_sha256'])
+            self.assertEqual(2, row['sequence'])
             self.assertEqual(row['payload'], evaluation)
             self.assertEqual(row['entry_sha256'], head['ledger_head'])
             self.assertEqual(report['run_id'], evaluation['run_id'])
@@ -439,7 +445,7 @@ class WorkbenchCliPackageTests(unittest.TestCase):
             self.assertEqual(evaluation['repository_authority']['source_revision'], revision)
             self.assertIn('numerical/checksum-index.json', report['artifact_manifest'])
             self.assertIn('numerical/runtime-identity.json', report['artifact_manifest'])
-            self.assertEqual(ledger.read_text(), ledger_line)
+            self.assertEqual(ledger.read_text(), ledger_text)
             authority = load_repository_authority(root, revision=revision)
             self.assertTrue(verify_batch_report(report, out, authority))
             for name, identity in report['artifact_manifest'].items():
