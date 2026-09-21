@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import compileall
 from pathlib import Path
 import sys
 import unittest
@@ -16,7 +15,10 @@ def main() -> int:
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     if args.operation == "compile":
-        return 0 if compileall.compile_dir(root / "src", quiet=1) else 1
+        # Read-only syntax compilation: do not create source-tree bytecode.
+        for path in sorted((root / "src").rglob("*.py")):
+            compile(path.read_bytes(), str(path.relative_to(root)), "exec")
+        return 0
     suite = unittest.defaultTestLoader.discover(
         str(root / "tests"), pattern="test_self_improvement.py"
     )
