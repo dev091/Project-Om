@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260920T235608Z-cycle267-pr230-workbench-recovery",
+  "cycle": 267,
+  "task_id": "P1-W01-recovery-1",
+  "runtime_id": "/root/cycle267_pr2_workbench_recovery",
+  "actual_specialist": "ai_for_science::computational_scientist",
+  "status": "COMPLETED_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+  "draft_pull_request": 230,
+  "base_head": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+  "base_tree": "86fb08597d4aa22a8e6852ae58d944cfcb9dc46a",
+  "frozen_head": "dec80b32a355307c1e35fa56ce68d261e603076a",
+  "frozen_tree": "45d4024d9fe658314275d906967c9de16f41a596",
+  "changed_files": 12,
+  "local_verification": {
+    "focused_command": "PYTHONPYCACHEPREFIX=/tmp/cycle267-recovery-pycache python -m unittest tests.test_protected_evaluation -q",
+    "focused_first": "10/10 PASS",
+    "focused_second": "10/10 PASS",
+    "full_command": "PYTHONPYCACHEPREFIX=/tmp/cycle267-recovery-pycache python -m unittest discover -s tests -p 'test_*.py' -q",
+    "full": "149/149 PASS",
+    "post_status": "clean"
+  },
+  "ci": {
+    "run_id": 35547276535,
+    "job_id": 106175329873,
+    "result": "success",
+    "focused": "10/10 PASS x2",
+    "full": "149/149 PASS",
+    "artifact_id": 10617430142,
+    "artifact_bytes": 27617,
+    "artifact_zip_sha256": "7af97624a67f3f20b48eca0b13611c8f7a1fd2b3197b1d0ee85afa0616a06f95",
+    "artifact_files": 22,
+    "outer_checksums": "21/21 PASS"
+  },
+  "ledger": {
+    "sequence": 2,
+    "previous_head": "3f519c337801911e063c2169f1de661cf77cb2495ab0fde9e7ce8c3bd9a192b5",
+    "new_head": "e0a4d207ade172ed88b2bba3ffee964386abdb7a64bcdc16e628c298d1a19336",
+    "verified": true
+  },
+  "anchor": {
+    "commit": "506deb0aca4c4837125fc37a4223d164e7ae7f48",
+    "path": "research/operations/evidence-anchors/by-revision/dec80b32a355307c1e35fa56ce68d261e603076a-workbench.json",
+    "blob": "8834b346655c70e63a37a889d03ab9cc0a89f51e",
+    "repository_readback_equal": true
+  },
+  "retained_initial_failure": {
+    "head": "f4adb843790dd6f8c54541e518e45dfb53cc7213",
+    "run_id": 35546889482,
+    "artifact_id": 10616833662,
+    "reason": "sequence-1/all-zero-parent ledger reset remained possible"
+  },
+  "gate_truth": {
+    "P1_W01": "IMPLEMENTATION_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW",
+    "scientific_capability": "NOT_CERTIFIED",
+    "production_promotion": "NOT_PERFORMED",
+    "phase1": "IN_PROGRESS"
+  },
+  "completed_at": "2026-09-21T00:22:30Z"
+}
