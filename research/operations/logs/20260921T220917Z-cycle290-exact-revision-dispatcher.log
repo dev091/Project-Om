@@ -1,0 +1,78 @@
+Cycle 290 P1-I01 exact-revision dispatcher implementation log
+runtime=/root/cycle290_exact_revision_dispatcher_impl
+role=software_engineering::integration_engineer
+started_at=2026-09-21T22:09:17Z
+completed_at=2026-09-21T22:20:31Z
+source_main=9a6265a503dcaf2e56298927355859e9e8aa6b9c
+source_main_tree=not_reused_as_candidate_identity
+cycle289_operations_source=30f8b96dff5c70e2293b6360d042009a5a0cf2df
+cycle290_start_commit=127bbbdefe5a956fabeade4e7e3506c7300ca6a7
+pr237_frozen_head=0b6d6c1eca25073128591fd9ca232a2a4e5d0373
+pr237_frozen_tree=a0dd48329f98904bfa978f089cfb277ef8ac8305
+branch=feat/cycle290-exact-revision-dispatcher
+draft_pr=https://github.com/dev091/Project-Om/pull/238
+pr238_head=f55d9710421b75e470f407005c1fc76c79470984
+pr238_tree=8fe4756fbba59eb8e9c89a5e3eb24c6bae4ac2cb
+workflow_path=.github/workflows/cycle290-exact-revision-dispatch.yml
+workflow_blob=2caba84bf7a02dbaf886b48ea1402a3fcead3574
+workflow_sha256=2384944b49e00c759b139b78f9b5414d78806125f2de8903161545ef186b85f3
+workflow_bytes=13134
+validator_path=scripts/validate_cycle290_dispatcher.py
+validator_blob=1ebfb6060f30bb482f64a997619b8d9ac425b060
+validator_sha256=d1dc1b028354f64baeec1e2fa577d2280069f76dac36647c1da50c88943d73e3
+validator_bytes=3736
+tests_path=tests/test_cycle290_exact_revision_dispatcher.py
+tests_blob=a9f3b4ec0520e09bd7cdcc1981b215495d525133
+tests_sha256=ea2da6ee0318976f2354fa23e49746a2a9379432b4da3d9856be47ae5dcbf1ac
+tests_bytes=2049
+
+PREFLIGHT PASS:
+- current main plan/status/council/research-council skill and operations README read
+- Cycle 288 authority/index/readiness and Cycle 289 failed-closed checkpoint read
+- PR #1/#2/#3/#229/#235/#236/#237 heads rechecked
+- PR237 AGENTS/workbench/integration plan and authority-bound reviewed workflow read
+- ownership rechecked before writes; main and PR237 unchanged; no existing Cycle290 PR
+
+IMPLEMENTATION:
+- default-branch workflow_dispatch with required exact lowercase 40-hex revision
+- contents:read only; no secrets/write scopes
+- syntax validation before candidate-derived path/fetch use
+- exact SHA must be an advertised remote branch head; exact fetch, detached checkout, HEAD equality
+- authenticated operations readiness -> index -> authority -> manifest/file-closure verification
+- Git blob, SHA-256, byte-size, path, candidate tree, ancestry and reviewed workflow identity binding
+- token retained only for authenticated private fetches, then local extraheader scrubbed
+- retained reviewed focused gates, full suite, water golden comparison, clean proof/checksums, always artifact
+- exact-revision concurrency with cancel-in-progress=false and bounded timeout
+- original Cycle279 reviewed workflow unchanged
+- feature-only workflow is explicitly documented as not callable until reviewed merge to the default branch
+- no dispatch, merge, authority minting, permissions change, deployment or external message
+
+LOCAL TESTS:
+- python scripts/validate_cycle290_dispatcher.py ...: PASS
+- python -m unittest tests.test_cycle290_exact_revision_dispatcher -v: 2/2 PASS
+- deterministic static attack matrix: 12/12 rejected; false accepts=0; false rejects=0
+- YAML BaseLoader parse and exact permissions assertion: PASS
+- python -m compileall -q scripts tests/test_cycle290_exact_revision_dispatcher.py: PASS
+- published-byte readback: PASS
+
+REPOSITORY CI:
+- run=35662054801 job=106539323441 conclusion=success
+- compile PASS
+- full default-branch repository suite on exact PR238 head: 43/43 PASS
+- one non-fatal upstream Starlette/httpx deprecation warning retained
+- no Cycle290 workflow dispatch run; dispatch_started=false
+
+FAILURE HISTORY RETAINED:
+- Cycle 289 NO RUN remains correct: the reviewed feature workflow was not default-branch callable.
+- Cycle 282 intermittent package mismatch and Cycle 283-287 reconstruction/readiness failures are not relabeled accepted.
+- Cycle 288 PR237 local evidence remains separate and unaccepted pending infrastructure/review path.
+
+VERDICT=IMPLEMENTATION_GREEN_REVIEW_PENDING_NOT_ACCEPTED
+review_pending=true
+dispatch_started=false
+accepted=false
+next=safety_ethics_governance::skeptic_red_team independently review exact PR238 head trigger availability, least privilege, input/data handling, authenticated operations closure, workflow identity, omission/substitution/relabel attacks, and default-branch activation boundary before merge or dispatch
+phase1=IN_PROGRESS
+source_bodies=0/4
+vishnu=NOT_GRANTED
+mahesh=DIGITAL_ONLY
