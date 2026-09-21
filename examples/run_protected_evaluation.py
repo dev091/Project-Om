@@ -71,7 +71,8 @@ def main() -> int:
                                     key=lambda item: item[1]["candidate_mean"])
     report = {
         "schema_version": "2.0", "scope": "bounded_public_development_evaluation",
-        "run_id": lease.run_id, "execution_nonce": lease.execution_nonce,\n        "source_revision": authority.source_revision,
+        "run_id": lease.run_id, "execution_nonce": lease.execution_nonce,
+        "source_revision": authority.source_revision,
         "source_revision_authenticated": True, "evidence_identity_authenticated": True,
         "authority_id": authority.authority_id,
         "repository_authority": {"authority_id": authority.authority_id,
@@ -82,7 +83,9 @@ def main() -> int:
         "allocation_digest": allocation["allocation_digest"],
         "allocation_sha256": authority.files[authority.case_allocation_path].sha256,
         "operations_ledger_authority": {
-            "operations_revision": lease.operations_revision, "origin_url": lease.origin_url,\n        "remote_branch": lease.remote_branch, "execution_nonce": lease.execution_nonce,\n        "run_id": lease.run_id,
+            "operations_revision": lease.operations_revision, "origin_url": lease.origin_url,
+            "remote_branch": lease.remote_branch, "execution_nonce": lease.execution_nonce,
+            "run_id": lease.run_id,
             "readiness_path": lease.readiness_path, "pointer_path": lease.pointer_path,
             "ledger_path": lease.ledger_path, "reservation_id": lease.reservation_id,
             "identity_sha256": lease.identity_sha256,
