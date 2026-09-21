@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "cycle": 267,
+  "task_id": "P1-W01-recovery-review-1",
+  "runtime_id": "/root/cycle267_p1w01_recovery_review",
+  "source_checkout": {
+    "head": "dec80b32a355307c1e35fa56ce68d261e603076a",
+    "tree": "45d4024d9fe658314275d906967c9de16f41a596",
+    "head_capture_sha256": "ca5d20000357a95447b2904f3093ebc2490305c9185a260f5ae700e8494099ac",
+    "tree_capture_sha256": "61e51b0578724b1079cbf0b8ceba929367bb7e2a716da3d54c5c68d5932af13f",
+    "pre_status_bytes": 0,
+    "post_status_bytes": 0,
+    "empty_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "independent_tests": {
+    "focused": {
+      "command": "PYTHONHASHSEED=37 python -m unittest tests.test_protected_evaluation -v",
+      "passed": 10,
+      "failed": 0,
+      "log_sha256": "b3187eefc8e2ca730bdd07529c456c4bfb0a66cc6e21343a9219d94dff0fcae2"
+    },
+    "full": {
+      "command": "PYTHONHASHSEED=41 python -m unittest discover -s tests -p 'test_*.py' -v",
+      "passed": 149,
+      "failed": 0,
+      "log_sha256": "f48f64fe291085f1b8bf51fd68755ec0aa6c61d7c27a314f5cbd838b130f0613"
+    },
+    "challenge_matrix_sha256": "a749aae9e1f50f055ddaf7ea2b575232bd3abd411d38b19e4ad3c000a4ec9e6e"
+  },
+  "exact_ci_evidence": {
+    "run_id": 35547276535,
+    "job_id": 106175329873,
+    "artifact_id": 10617430142,
+    "artifact_size_bytes": 27617,
+    "artifact_zip_sha256": "7af97624a67f3f20b48eca0b13611c8f7a1fd2b3197b1d0ee85afa0616a06f95",
+    "zip_integrity": "PASS",
+    "file_count": 22,
+    "outer_checksums": "21/21 PASS",
+    "inner_checksums": "14/14 PASS",
+    "source_head_capture": "dec80b32a355307c1e35fa56ce68d261e603076a",
+    "candidate_payload_cases": 30,
+    "candidate_payload_keys": ["case_id", "inputs"],
+    "candidate_payload_reference_key_present": false,
+    "ledger_sequence": 2,
+    "ledger_previous_head": "3f519c337801911e063c2169f1de661cf77cb2495ab0fde9e7ce8c3bd9a192b5",
+    "ledger_head": "e0a4d207ade172ed88b2bba3ffee964386abdb7a64bcdc16e628c298d1a19336"
+  },
+  "anchor": {
+    "commit": "506deb0aca4c4837125fc37a4223d164e7ae7f48",
+    "path": "research/operations/evidence-anchors/by-revision/dec80b32a355307c1e35fa56ce68d261e603076a-workbench.json",
+    "blob": "8834b346655c70e63a37a889d03ab9cc0a89f51e",
+    "source_artifact_ledger_agreement": "PASS"
+  },
+  "retained_negative": {
+    "head": "f4adb843790dd6f8c54541e518e45dfb53cc7213",
+    "run_id": 35546889482,
+    "artifact_id": 10616833662,
+    "artifact_size_bytes": 27269,
+    "artifact_zip_sha256": "c279fa76d3e88d1363927a55149e533b811526ee609488e6906484093942ac22",
+    "verdict": "REJECT retained; sequence-1 zero-parent restart"
+  }
+}
