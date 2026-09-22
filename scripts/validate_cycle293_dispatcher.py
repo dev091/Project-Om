@@ -17,13 +17,14 @@ FINALIZER = "scripts/cycle293_finalize.py"
 VALIDATOR = "scripts/validate_cycle293_dispatcher.py"
 ENVIRONMENT_LOCK = "validation/cycle296-environment-lock.json"
 REQUIREMENTS_LOCK = "requirements-cycle296.lock"
-AUTHORITY_SHA256 = "7566651204daed67a3959af7a6dccd6500b49ab6fcc6c2c1912a2a6d48ea4ce6"
-FINALIZER_SHA256 = "6908a4e5c2f9416c09e8b5d81418e29345d94f479fa35362ffb8eea8fea91b43"
-AUTHORITY_BYTES = 21657
-FINALIZER_BYTES = 36513
+AUTHORITY_SHA256 = "748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb"
+FINALIZER_SHA256 = "02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277"
+AUTHORITY_BYTES = 24739
+FINALIZER_BYTES = 40635
 CHECKOUT_ACTION = "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
 SETUP_PYTHON_ACTION = "actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38"
 UPLOAD_ACTION = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+TRUSTED_PYTHON = "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python"
 TRUSTED_FIELDS = {
     "DISPATCH_REPOSITORY", "DISPATCH_REF", "DISPATCH_WORKFLOW_SHA", "CHECKOUT_HEAD",
     "CHECKOUT_TREE", "REMOTE_MAIN", "AUTHORITY_SHA256", "FINALIZER_SHA256",
@@ -168,7 +169,7 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     if len(setup) != 1 or setup[0].get("uses") != SETUP_PYTHON_ACTION or setup[0].get("with") != {"python-version": "3.12.14"}:
         errors.append("python-action-lock")
     scripts = "\n".join(step.get("run", "") for step in steps if type(step.get("run")) is str)
-    active = "\n".join(active_lines(scripts))
+    active = "\n".join(active_lines(scripts)).replace(TRUSTED_PYTHON + " ", "python ")
     if "python - <<" in scripts or "python3 - <<" in scripts:
         errors.append("inline-python-forbidden")
     for field in TRUSTED_FIELDS:
@@ -178,7 +179,8 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
         errors.append("credential-reintroduction")
     required = (
         '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]',
-        'git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"',
+        'git fetch --no-tags --depth=1 origin "$branch"',
+        'remote-receipt --candidate "$CANDIDATE_REVISION"',
         'test "$resolved_head" = "$CANDIDATE_REVISION"',
         'git checkout --detach "$CANDIDATE_REVISION"',
         "git config --local --unset-all http.https://github.com/.extraheader",
@@ -245,13 +247,18 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
         if "|| true" in run or "check=False" in run:
             errors.append("masked-command")
         if step.get("name") in candidate_steps:
+            if any(line.startswith('python "$TRUSTED_ROOT/') for line in lines):
+                errors.append(f"unqualified-trusted-launcher:{step.get('name')}")
+            if any('"$TRUSTED_ROOT/' in line and 'python ' in line and not line.startswith(TRUSTED_PYTHON + ' ') for line in lines):
+                errors.append(f"trusted-launcher-path:{step.get('name')}")
+            normalized = [line.replace(TRUSTED_PYTHON + " ", "python ") for line in lines]
             if (
-                not any(line.startswith(guard) for line in lines)
-                or credential not in lines
+                not any(line.startswith(guard) for line in normalized)
+                or credential not in normalized
                 or "unset GITHUB_TOKEN GH_TOKEN" not in lines
             ):
                 errors.append(f"candidate-guard:{step.get('name')}")
-    bounded_lines = [line for line in active_lines(scripts) if 'python "$TRUSTED_ROOT/finalize.py" run ' in line]
+    bounded_lines = [line for line in active_lines(active) if 'python "$TRUSTED_ROOT/finalize.py" run ' in line]
     if not bounded_lines or any(
         '--max-output-bytes "$COMMAND_OUTPUT_BYTES"' not in line
         or '--aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES"' not in line
@@ -263,13 +270,15 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     if len(install_steps) != 1 or (
         'python "$TRUSTED_ROOT/finalize.py" environment --lock validation/cycle296-environment-lock.json '
         '--output "$EVIDENCE/environment.json"'
-    ) not in install_steps[0].get("run", ""):
+    ) not in install_steps[0].get("run", "").replace(TRUSTED_PYTHON + " ", "python "):
         errors.append("environment-verification")
     finalize = [step for step in steps if step.get("name") == "Atomically finalize evidence"]
     if len(finalize) != 1 or finalize[0].get("if") != "${{ always() }}":
         errors.append("finalizer-step")
     elif finalize[0].get("env") != {"PRIOR_JOB_STATUS": "${{ job.status }}"}:
         errors.append("prior-status")
+    if finalize and any(line.startswith('python "$TRUSTED_ROOT/') for line in active_lines(finalize[0].get("run", ""))):
+        errors.append("unqualified-finalizer-launcher")
     upload = [step for step in steps if step.get("name") == "Upload immutable exact-revision evidence"]
     if (
         len(upload) != 1 or upload[0].get("if") != "${{ always() }}"
@@ -279,7 +288,7 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     ):
         errors.append("artifact-contract")
     required_artifacts = (
-        "environment.json", "install.log", "install.json", "compile.log", "compile.json",
+        "remote-ref-receipt.json", "environment.json", "install.log", "install.json", "compile.log", "compile.json",
         "startup.log", "startup.json", "trust-focused.log", "trust-focused.json",
         "workbench-focused.log", "workbench-focused.json", "pna-evidence-water.log",
         "pna-evidence-water.json", "parallel-integration.log", "parallel-integration.json",

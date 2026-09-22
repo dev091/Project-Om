@@ -157,7 +157,8 @@ class Repository(Protocol):
 class GitRepository:
     def _run(self, *args: str, text: bool = False) -> bytes | str:
         return subprocess.run(
-            ["git", *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=text
+            ["/usr/bin/git", *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=text, env={"PATH": "/usr/bin:/bin", "LANG": "C", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"},
         ).stdout
 
     def bytes_at(self, revision: str, path: str) -> bytes:
@@ -174,8 +175,9 @@ class GitRepository:
 
     def is_ancestor(self, ancestor: str, descendant: str) -> bool:
         completed = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+            ["/usr/bin/git", "merge-base", "--is-ancestor", ancestor, descendant],
             check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            env={"PATH": "/usr/bin:/bin", "LANG": "C", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"},
         )
         if completed.returncode == 0:
             return True
@@ -472,6 +474,46 @@ def assert_credentials_scrubbed() -> None:
         fail("CREDENTIAL_CHECK_FAILED")
 
 
+def acquire_remote_refs(candidate_revision: str, evidence: Path, trusted_root: Path,
+                        expected_main: str, expected_operations: str) -> None:
+    """Capture branch heads in one remote query before untrusted candidate execution.
+
+    The receipt defines run-start snapshot semantics: later branch moves do not
+    retroactively invalidate the acquired revision, but no local-only ref counts.
+    """
+    exact_str(candidate_revision, "CANDIDATE_REVISION_INVALID", HEX40)
+    remote = subprocess.run(["/usr/bin/git", "remote", "get-url", "origin"],
+                            check=True, capture_output=True, text=True).stdout.strip()
+    if remote not in ("https://github.com/dev091/Project-Om.git", "https://github.com/dev091/Project-Om"):
+        fail("REMOTE_IDENTITY_INVALID")
+    result = subprocess.run(["/usr/bin/git", "ls-remote", "--exit-code", "--heads", "origin"],
+                            check=True, capture_output=True, text=True)
+    heads: dict[str, str] = {}
+    for line in result.stdout.splitlines():
+        match = re.fullmatch(r"([0-9a-f]{40})\t(refs/heads/[A-Za-z0-9._/-]+)", line)
+        if match is None or match[2] in heads:
+            fail("REMOTE_REF_RESPONSE_INVALID")
+        heads[match[2]] = match[1]
+    required = ("refs/heads/main", "refs/heads/om-research-operations")
+    if not all(name in heads for name in required):
+        fail("REMOTE_REQUIRED_REF_MISSING")
+    if heads[required[0]] != expected_main or heads[required[1]] != expected_operations:
+        fail("REMOTE_REF_MOVED_BEFORE_CANDIDATE_ACQUISITION")
+    candidate_branches = sorted(name for name, sha in heads.items() if sha == candidate_revision)
+    if not candidate_branches:
+        fail("CANDIDATE_NOT_REMOTE_BRANCH_HEAD")
+    receipt = {
+        "schema_version": 1, "repository": REPOSITORY, "remote": remote,
+        "main": heads[required[0]], "operations": heads[required[1]],
+        "candidate_revision": candidate_revision,
+        "candidate_branch": candidate_branches[0],
+        "candidate_branch_head": heads[candidate_branches[0]],
+        "semantics": "run-start-snapshot; later branch moves permitted",
+    }
+    atomic_json(evidence / "remote-ref-receipt.json", receipt)
+    atomic_json(trusted_root.parent / "cycle293-run-start-receipt.json", receipt)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -491,6 +533,12 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("operations-head", "revision", "resolved-head", "tree", "proof", "output"):
         candidate.add_argument("--" + name, required=True)
     sub.add_parser("credentials")
+    receipt = sub.add_parser("remote-receipt")
+    receipt.add_argument("--candidate", required=True)
+    receipt.add_argument("--evidence", required=True)
+    receipt.add_argument("--trusted-root", required=True)
+    receipt.add_argument("--main", required=True)
+    receipt.add_argument("--operations", required=True)
     args = parser.parse_args(argv)
     try:
         repo = GitRepository()
@@ -511,6 +559,9 @@ def main(argv: list[str] | None = None) -> int:
                 CandidateContext(args.revision, args.resolved_head, args.tree), proof,
             )
             atomic_json(Path(args.output), result)
+        elif args.command == "remote-receipt":
+            acquire_remote_refs(args.candidate, Path(args.evidence), Path(args.trusted_root),
+                                args.main, args.operations)
         else:
             assert_credentials_scrubbed()
     except (AuthorityError, KeyError, OSError, subprocess.CalledProcessError) as exc:

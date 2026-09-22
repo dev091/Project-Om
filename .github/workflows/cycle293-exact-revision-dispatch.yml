@@ -24,10 +24,10 @@ jobs:
       TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
       EVIDENCE: ${{ runner.temp }}/cycle293-evidence
       PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
-      AUTHORITY_SHA256: 7566651204daed67a3959af7a6dccd6500b49ab6fcc6c2c1912a2a6d48ea4ce6
-      FINALIZER_SHA256: 6908a4e5c2f9416c09e8b5d81418e29345d94f479fa35362ffb8eea8fea91b43
-      AUTHORITY_BYTES: '21657'
-      FINALIZER_BYTES: '36513'
+      AUTHORITY_SHA256: 748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb
+      FINALIZER_SHA256: 02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277
+      AUTHORITY_BYTES: '24739'
+      FINALIZER_BYTES: '40635'
       COMMAND_OUTPUT_BYTES: '262144'
       AGGREGATE_OUTPUT_BYTES: '2097152'
     steps:
@@ -70,8 +70,10 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          git ls-remote --exit-code --heads origin | awk -v sha="$CANDIDATE_REVISION" '$1 == sha { found=1 } END { exit !found }'
-          git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"
+          python "$TRUSTED_ROOT/authority.py" remote-receipt --candidate "$CANDIDATE_REVISION" --evidence "$EVIDENCE" --trusted-root "$TRUSTED_ROOT" --main "$(git rev-parse HEAD)" --operations "$(tr -d '\n' < "$EVIDENCE/operations-head.txt")"
+          branch="$(python -c 'import json,os; print(json.load(open(os.environ["EVIDENCE"]+"/remote-ref-receipt.json"))["candidate_branch"])')"
+          git fetch --no-tags --depth=1 origin "$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE_REVISION"
           resolved_head="$(git rev-parse "$CANDIDATE_REVISION^{commit}")"
           test "$resolved_head" = "$CANDIDATE_REVISION"
           resolved_tree="$(git rev-parse "$CANDIDATE_REVISION^{tree}")"
@@ -105,10 +107,10 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label install --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m pip install --require-hashes --only-binary=:all: -r requirements-cycle296.lock
-          python "$TRUSTED_ROOT/finalize.py" environment --lock validation/cycle296-environment-lock.json --output "$EVIDENCE/environment.json"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label install --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m pip install --require-hashes --only-binary=:all: -r requirements-cycle296.lock
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" environment --lock validation/cycle296-environment-lock.json --output "$EVIDENCE/environment.json"
 
       - name: Compile and startup
         shell: bash
@@ -116,11 +118,11 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/validate.py" .github/workflows/cycle293-exact-revision-dispatch.yml
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label compile --timeout-seconds 60 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m compileall -q src examples
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label startup --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_council_startup -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/validate.py" .github/workflows/cycle293-exact-revision-dispatch.yml
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label compile --timeout-seconds 60 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m compileall -q src examples
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label startup --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_council_startup -v
 
       - name: Focused trust and workbench gates
         shell: bash
@@ -128,10 +130,10 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label trust-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label workbench-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label trust-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label workbench-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v
 
       - name: Focused PNA evidence water and parallel gates
         shell: bash
@@ -139,10 +141,10 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label pna-evidence-water --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label parallel-integration --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label pna-evidence-water --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label parallel-integration --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v
 
       - name: Golden water byte comparison
         shell: bash
@@ -150,11 +152,11 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-output --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m src.simulation.water_reference
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-output --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m src.simulation.water_reference
           cmp --silent "$EVIDENCE/water-output.log" research/cycles/2026-09-10-water-reference-output.json
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-golden --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- sha256sum "$EVIDENCE/water-output.log" research/cycles/2026-09-10-water-reference-output.json
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-golden --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- sha256sum "$EVIDENCE/water-output.log" research/cycles/2026-09-10-water-reference-output.json
 
       - name: Full combined repository gate
         shell: bash
@@ -162,9 +164,9 @@ jobs:
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
           unset GITHUB_TOKEN GH_TOKEN
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/authority.py" credentials
-          python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label full-suite --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest discover -s tests -p 'test_*.py' -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label full-suite --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Capture clean state
         if: ${{ always() }}
@@ -182,8 +184,8 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
-          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
-          python "$TRUSTED_ROOT/finalize.py" finalize --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --prior-status "$PRIOR_JOB_STATUS" --dirty-file "$EVIDENCE/dirty-input.txt" --contract cycle296-exact-operational --required dispatcher-authority-proof.json --required candidate-authority-proof.json --required requested-revision.txt --required authenticated-tree.txt --required operations-head.txt --required environment.json --required pre-status.txt --required dirty-input.txt --required install.log --required install.json --required compile.log --required compile.json --required startup.log --required startup.json --required trust-focused.log --required trust-focused.json --required workbench-focused.log --required workbench-focused.json --required pna-evidence-water.log --required pna-evidence-water.json --required parallel-integration.log --required parallel-integration.json --required water-output.log --required water-output.json --required water-golden.log --required water-golden.json --required full-suite.log --required full-suite.json
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" finalize --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --prior-status "$PRIOR_JOB_STATUS" --dirty-file "$EVIDENCE/dirty-input.txt" --contract cycle296-exact-operational --required dispatcher-authority-proof.json --required candidate-authority-proof.json --required requested-revision.txt --required authenticated-tree.txt --required operations-head.txt --required remote-ref-receipt.json --required environment.json --required pre-status.txt --required dirty-input.txt --required install.log --required install.json --required compile.log --required compile.json --required startup.log --required startup.json --required trust-focused.log --required trust-focused.json --required workbench-focused.log --required workbench-focused.json --required pna-evidence-water.log --required pna-evidence-water.json --required parallel-integration.log --required parallel-integration.json --required water-output.log --required water-output.json --required water-golden.log --required water-golden.json --required full-suite.log --required full-suite.json
 
       - name: Upload immutable exact-revision evidence
         if: ${{ always() }}

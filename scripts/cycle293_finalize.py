@@ -9,6 +9,7 @@ import platform
 import re
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -28,6 +29,7 @@ OPERATIONAL_REQUIRED = (
     "requested-revision.txt",
     "authenticated-tree.txt",
     "operations-head.txt",
+    "remote-ref-receipt.json",
     "environment.json",
     "pre-status.txt",
     "dirty-input.txt",
@@ -91,6 +93,43 @@ COMMAND_ENVIRONMENT = {
 }
 
 
+def _executable_identity(path: Path) -> dict:
+    resolved = path.resolve(strict=True)
+    if not resolved.is_file() or not os.access(resolved, os.X_OK):
+        raise ValueError("EXECUTABLE_INVALID")
+    data = resolved.read_bytes()
+    return {"path": str(resolved), "sha256": hashlib.sha256(data).hexdigest(),
+            "size_bytes": len(data)}
+
+
+def _execution_contract(label: str, root: Path, runner_temp: Path) -> tuple[tuple[str, ...], dict, dict]:
+    canonical = expected_command(label, root)
+    executable = Path(sys.executable if canonical[0] == "python" else "/usr/bin/sha256sum")
+    identity = _executable_identity(executable)
+    if canonical[0] == "python":
+        if platform.python_implementation() != "CPython" or platform.python_version() != "3.12.14":
+            raise ValueError("PYTHON_EXECUTABLE_VERSION_INVALID")
+    environment = {
+        **COMMAND_ENVIRONMENT,
+        "PATH": str(Path(identity["path"]).parent) + ":/usr/bin:/bin",
+        "HOME": str(runner_temp.resolve(strict=True)),
+        "PYTHONPYCACHEPREFIX": str((runner_temp / "cycle293-pycache").resolve(strict=False)),
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INPUT": "1",
+    }
+    return (identity["path"], *canonical[1:]), identity, environment
+
+
+def _actual_candidate_cwd() -> str:
+    cwd = Path.cwd().resolve(strict=True)
+    git = subprocess.run(["/usr/bin/git", "rev-parse", "--show-toplevel"],
+                         cwd=cwd, env={"PATH": "/usr/bin:/bin", "LANG": "C"},
+                         check=True, capture_output=True, text=True).stdout.strip()
+    if cwd != Path(git).resolve(strict=True) or cwd != Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True):
+        raise ValueError("CANDIDATE_CWD_INVALID")
+    return str(cwd)
+
+
 def _repository_context():
     # When staged, Python imports from the immutable trusted directory first.
     if Path(__file__).name == "finalize.py":
@@ -100,8 +139,9 @@ def _repository_context():
 
     def revision(ref: str) -> str:
         result = subprocess.run(
-            ["git", "rev-parse", "--verify", ref], check=True,
+            ["/usr/bin/git", "rev-parse", "--verify", ref], check=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            env={"PATH": "/usr/bin:/bin", "LANG": "C", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null"},
         ).stdout.strip()
         if HEX40.fullmatch(result) is None:
             raise ValueError("REPOSITORY_REF_INVALID")
@@ -125,11 +165,30 @@ def _authenticate_repository(root: Path) -> tuple[dict, dict]:
     else:
         from scripts.cycle293_authority import CandidateContext, DispatchContext, verify_candidate, verify_dispatcher
     repo, refs = _repository_context()
+    receipt_bytes = (root.parent / "cycle293-run-start-receipt.json").read_bytes()
+    if (root / "remote-ref-receipt.json").read_bytes() != receipt_bytes:
+        raise ValueError("REMOTE_REF_RECEIPT_MISMATCH")
+    receipt = json.loads(receipt_bytes)
+    if type(receipt) is not dict or set(receipt) != {
+        "schema_version", "repository", "remote", "main", "operations",
+        "candidate_revision", "candidate_branch", "candidate_branch_head", "semantics",
+    } or receipt["schema_version"] != 1 or receipt["repository"] != refs["expected_repository"] or (
+        receipt["remote"] not in ("https://github.com/dev091/Project-Om", "https://github.com/dev091/Project-Om.git")
+    ) or receipt["semantics"] != "run-start-snapshot; later branch moves permitted" or (
+        type(receipt["candidate_branch"]) is not str or
+        re.fullmatch(r"refs/heads/[A-Za-z0-9._/-]+", receipt["candidate_branch"]) is None
+    ) or any(HEX40.fullmatch(str(receipt[key])) is None for key in (
+        "main", "operations", "candidate_revision", "candidate_branch_head"
+    )) or receipt["candidate_branch_head"] != receipt["candidate_revision"]:
+        raise ValueError("REMOTE_REF_RECEIPT_INVALID")
     requested = _single_hex(root / "requested-revision.txt")
     operations = _single_hex(root / "operations-head.txt")
     tree = _single_hex(root / "authenticated-tree.txt")
     if (
         requested != refs["candidate"] or operations != refs["operations"]
+        or receipt["candidate_revision"] != requested
+        or receipt["operations"] != operations
+        or receipt["main"] != refs["dispatcher"]
         or refs["dispatcher"] != refs["workflow_sha"]
         or refs["repository"] != refs["expected_repository"]
         or refs["ref"] != refs["expected_ref"]
@@ -232,10 +291,19 @@ def bounded_run(
     if observed_before >= aggregate_max_bytes:
         raise ValueError("AGGREGATE_OUTPUT_LIMIT_EXHAUSTED")
 
+    if label in COMMAND_LABELS:
+        actual_cwd = _actual_candidate_cwd()
+        executed_command, executable_identity, child_environment = _execution_contract(label, root, runner_temp)
+    else:
+        actual_cwd = str(Path.cwd().resolve(strict=True))
+        executed_command = command
+        executable_identity = _executable_identity(Path(command[0]))
+        child_environment = {**COMMAND_ENVIRONMENT, "PATH": "/usr/bin:/bin",
+                             "HOME": str(runner_temp.resolve(strict=True))}
+
     process = subprocess.Popen(
-        list(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        start_new_session=True, cwd=Path.cwd().resolve(),
-        env={**os.environ, **COMMAND_ENVIRONMENT} if label in COMMAND_LABELS else os.environ.copy(),
+        list(executed_command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        start_new_session=True, cwd=actual_cwd, env=child_environment,
     )
     assert process.stdout is not None
     os.set_blocking(process.stdout.fileno(), False)
@@ -300,14 +368,16 @@ def bounded_run(
         "label": label,
         "ordinal": COMMAND_LABELS.index(label) if label in COMMAND_LABELS else None,
         "command": list(command),
-        "cwd": str(Path.cwd().resolve()),
+        "cwd": actual_cwd,
+        "executed_command": list(executed_command),
+        "executable_identity": executable_identity,
         "execution_environment": {
             key: os.environ.get(key, "") for key in (
                 "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_WORKFLOW_SHA",
                 "GITHUB_WORKSPACE", "RUNNER_TEMP", "PYTHONPYCACHEPREFIX",
             )
         },
-        "command_environment": COMMAND_ENVIRONMENT if label in COMMAND_LABELS else {},
+        "command_environment": child_environment,
         "timeout_seconds": timeout_seconds,
         "max_output_bytes": max_output_bytes,
         "aggregate_max_bytes": aggregate_max_bytes,
@@ -591,6 +661,7 @@ def _semantic_evidence(root: Path) -> dict:
     for label in COMMAND_LABELS:
         metadata = _json_object(root / f"{label}.json", {
             "schema_version", "label", "ordinal", "command", "cwd", "execution_environment",
+            "executed_command", "executable_identity",
             "command_environment",
             "timeout_seconds", "max_output_bytes",
             "aggregate_max_bytes", "observed_bytes", "observed_sha256", "retained_bytes",
@@ -600,6 +671,7 @@ def _semantic_evidence(root: Path) -> dict:
             log = (root / f"{label}.log").read_bytes()
         except OSError as exc:
             raise ValueError("COMMAND_LOG_MISSING") from exc
+        executed, executable_identity, child_environment = _execution_contract(label, root, root.parent)
         if (
             metadata["schema_version"] != 1
             or metadata["label"] != label
@@ -608,9 +680,11 @@ def _semantic_evidence(root: Path) -> dict:
             or not metadata["command"]
             or any(type(item) is not str or not item for item in metadata["command"])
             or metadata["command"] != list(expected_command(label, root))
+            or metadata["executed_command"] != list(executed)
+            or metadata["executable_identity"] != executable_identity
             or metadata["timeout_seconds"] != COMMAND_TIMEOUTS[label]
             or metadata["max_output_bytes"] != HARD_COMMAND_OUTPUT_BYTES
-            or metadata["cwd"] != str(Path.cwd().resolve())
+            or metadata["cwd"] != _actual_candidate_cwd()
             or metadata["execution_environment"] != {
                 key: os.environ.get(key, "") for key in (
                     "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_WORKFLOW_SHA",
@@ -620,7 +694,7 @@ def _semantic_evidence(root: Path) -> dict:
             or not all(metadata["execution_environment"].values())
             or metadata["execution_environment"]["GITHUB_WORKSPACE"] != metadata["cwd"]
             or metadata["execution_environment"]["RUNNER_TEMP"] != str(root.parent)
-            or metadata["command_environment"] != COMMAND_ENVIRONMENT
+            or metadata["command_environment"] != child_environment
             or type(metadata["timeout_seconds"]) is not int
             or not 1 <= metadata["timeout_seconds"] <= HARD_TIMEOUT_SECONDS
             or type(metadata["max_output_bytes"]) is not int
@@ -687,7 +761,7 @@ def verify(evidence: Path) -> bool:
     if final["verdict"] == "PASS":
         try:
             semantic_digest = _semantic_digest(evidence)
-        except (OSError, ValueError, json.JSONDecodeError):
+        except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError):
             return False
         if final["evidence_graph_sha256"] != semantic_digest:
             return False
@@ -736,7 +810,7 @@ def finalize(
     if strict_operational_contract and not missing:
         try:
             evidence_graph_sha256 = _semantic_digest(root)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, json.JSONDecodeError, subprocess.CalledProcessError) as exc:
             semantic_error = str(exc)
     if contract_invalid:
         verdict = "FAIL_EVIDENCE_CONTRACT"

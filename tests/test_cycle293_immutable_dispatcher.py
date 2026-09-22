@@ -34,6 +34,7 @@ from scripts.cycle293_finalize import (
     HARD_AGGREGATE_OUTPUT_BYTES,
     OPERATIONAL_REQUIRED,
     bounded_run,
+    _execution_contract,
     expected_command,
     finalize,
     verify,
@@ -405,6 +406,16 @@ class FinalizerBehaviorTests(unittest.TestCase):
             (root / name).write_text(value + "\n", encoding="utf-8")
         (root / "pre-status.txt").write_bytes(b"")
         (root / "dirty-input.txt").write_bytes(b"")
+        receipt = {
+            "schema_version": 1, "repository": "dev091/Project-Om",
+            "remote": "https://github.com/dev091/Project-Om.git",
+            "main": H1, "operations": H2,
+            "candidate_revision": H1, "candidate_branch": "refs/heads/main",
+            "candidate_branch_head": H1,
+            "semantics": "run-start-snapshot; later branch moves permitted",
+        }
+        (root / "remote-ref-receipt.json").write_text(json.dumps(receipt) + "\n")
+        (runner / "cycle293-run-start-receipt.json").write_bytes((root / "remote-ref-receipt.json").read_bytes())
         environment_values = {
             "ImageOS": "ubuntu24",
             "ImageVersion": "20260915.68.1",
@@ -428,6 +439,7 @@ class FinalizerBehaviorTests(unittest.TestCase):
             )
         observed = 0
         for label in COMMAND_LABELS:
+            executed, executable_identity, child_environment = _execution_contract(label, root, runner)
             log = (label + "\n").encode()
             (root / f"{label}.log").write_bytes(log)
             metadata = {
@@ -435,12 +447,14 @@ class FinalizerBehaviorTests(unittest.TestCase):
                 "label": label,
                 "ordinal": COMMAND_LABELS.index(label),
                 "command": list(expected_command(label, root)),
+                "executed_command": list(executed),
+                "executable_identity": executable_identity,
                 "cwd": str(Path.cwd().resolve()),
                 "execution_environment": {key: self.execution_environment[key] for key in (
                     "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_WORKFLOW_SHA",
                     "GITHUB_WORKSPACE", "RUNNER_TEMP", "PYTHONPYCACHEPREFIX",
                 )},
-                "command_environment": COMMAND_ENVIRONMENT,
+                "command_environment": child_environment,
                 "timeout_seconds": COMMAND_TIMEOUTS[label],
                 "max_output_bytes": 262144,
                 "aggregate_max_bytes": HARD_AGGREGATE_OUTPUT_BYTES,
@@ -464,6 +478,7 @@ class FinalizerBehaviorTests(unittest.TestCase):
     def authenticated_context(self):
         context = ExitStack()
         context.enter_context(patch.dict(os.environ, self.execution_environment, clear=False))
+        context.enter_context(patch("scripts.cycle293_finalize._actual_candidate_cwd", return_value=str(Path.cwd().resolve())))
         context.enter_context(patch(
             "scripts.cycle293_finalize._repository_context",
             return_value=(self.repo, {
@@ -665,6 +680,65 @@ class FinalizerBehaviorTests(unittest.TestCase):
             self.assertEqual(json.loads((root / "finalization.json").read_text())["verdict"],
                              "FAIL_INVALID_EVIDENCE")
 
+    def test_cycle298_path_cwd_and_environment_regressions(self):
+        with tempfile.TemporaryDirectory() as td:
+            runner = Path(td)
+            root = self.seed_valid_operational(runner)
+            fake_bin = runner / "attacker-bin"
+            fake_bin.mkdir()
+            (fake_bin / "python").write_text("#!/bin/sh\necho ATTACKER-NOOP\n")
+            with patch.dict(os.environ, {
+                "PATH": str(fake_bin) + ":" + os.environ.get("PATH", ""),
+                "PYTHONPATH": str(fake_bin), "GITHUB_PATH": str(runner / "inject-path"),
+                "GITHUB_ENV": str(runner / "inject-env"),
+            }):
+                command, identity, env = _execution_contract("compile", root, runner)
+            self.assertNotEqual(command[0], str(fake_bin / "python"))
+            self.assertEqual(command[0], identity["path"])
+            self.assertFalse({"PYTHONPATH", "GITHUB_PATH", "GITHUB_ENV"} & env.keys())
+            self.assertNotIn(str(fake_bin), env["PATH"])
+            for field, replacement in (
+                ("executable_identity", {"path": str(fake_bin / "python"), "sha256": "0" * 64, "size_bytes": 1}),
+                ("command_environment", {**env, "PYTHONPATH": str(fake_bin)}),
+                ("cwd", str(fake_bin)),
+            ):
+                path = root / "compile.json"
+                original = path.read_bytes()
+                value = json.loads(original)
+                value[field] = replacement
+                path.write_text(json.dumps(value) + "\n")
+                with self.authenticated_context():
+                    self.assertEqual(finalize(root, runner, "success", "", OPERATIONAL_REQUIRED, True), 1)
+                path.write_bytes(original)
+
+    def test_cycle298_remote_ref_snapshot_regressions(self):
+        for field, replacement in (("main", H3), ("operations", H3), ("candidate_branch_head", H3)):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as td:
+                runner = Path(td)
+                root = self.seed_valid_operational(runner)
+                trusted = runner / "cycle293-run-start-receipt.json"
+                original = json.loads(trusted.read_text())
+                mutated = dict(original)
+                mutated[field] = replacement
+                encoded = json.dumps(mutated) + "\n"
+                trusted.write_text(encoded)
+                (root / "remote-ref-receipt.json").write_text(encoded)
+                with self.authenticated_context():
+                    self.assertEqual(finalize(root, runner, "success", "", OPERATIONAL_REQUIRED, True), 1)
+                    self.assertEqual(json.loads((root / "finalization.json").read_text())["verdict"], "FAIL_INVALID_EVIDENCE")
+
+    def test_cycle298_local_ref_lookup_ignores_inherited_git_path(self):
+        from scripts.cycle293_finalize import _repository_context
+        with patch.dict(os.environ, {"PATH": "/tmp/attacker", "GIT_CONFIG_GLOBAL": "/tmp/attacker/config"}), \
+             patch("scripts.cycle293_finalize.subprocess.run") as run:
+            run.return_value.stdout = H1 + "\n"
+            _repository_context()
+            self.assertEqual(run.call_count, 3)
+            for call in run.call_args_list:
+                self.assertEqual(call.args[0][0], "/usr/bin/git")
+                self.assertEqual(call.kwargs["env"]["PATH"], "/usr/bin:/bin")
+                self.assertNotIn("/tmp/attacker", str(call.kwargs["env"]))
+
 
 class WorkflowMutationTests(unittest.TestCase):
     @classmethod
@@ -686,7 +760,7 @@ class WorkflowMutationTests(unittest.TestCase):
             "forced-prior-job-success": ("PRIOR_JOB_STATUS: ${{ job.status }}", "PRIOR_JOB_STATUS: success"),
             "artifact-path-substitution": ("path: ${{ runner.temp }}/cycle293-evidence", "path: /tmp/attacker"),
             "checkout-boundary-relative-authority": ('python "$TRUSTED_ROOT/authority.py" credentials', "python scripts/cycle293_authority.py credentials"),
-            "checkout-boundary-relative-finalizer": ('python "$TRUSTED_ROOT/finalize.py"', "python scripts/cycle293_finalize.py"),
+            "checkout-boundary-relative-finalizer": ('/opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py"', "python scripts/cycle293_finalize.py"),
             "checkout-boundary-stage-guard-omission": ('python "$TRUSTED_ROOT/authority.py" verify-stage', "echo stage-ok"),
             "credential-reintroduction": ('          python "$TRUSTED_ROOT/authority.py" credentials', '          export GITHUB_TOKEN=attacker\n          python "$TRUSTED_ROOT/authority.py" credentials'),
             "cancel-in-progress": ("cancel-in-progress: false", "cancel-in-progress: true"),

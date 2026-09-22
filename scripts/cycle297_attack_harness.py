@@ -25,7 +25,7 @@ WORKFLOW_MUTATIONS: dict[str, tuple[str, str]] = {
     "optional-input": ("        required: true", "        required: false"),
     "short-sha": ("^[0-9a-f]{40}$", "^[0-9a-f]{7,40}$"),
     "mixed-case-sha": ("^[0-9a-f]{40}$", "^[0-9A-Fa-f]{40}$"),
-    "branch-fetch": ('git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"', 'git fetch origin main'),
+    "branch-fetch": ('git fetch --no-tags --depth=1 origin "$branch"', 'git fetch origin main'),
     "unsafe-interpolation": ("$CANDIDATE_REVISION", "${{ inputs.candidate_revision }}"),
     "write-permission": ("permissions:\n  contents: read", "permissions:\n  contents: write"),
     "missing-candidate-head-equality": ('test "$resolved_head" = "$CANDIDATE_REVISION"', "true"),
