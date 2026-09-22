@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "cycle": 297,
+  "run_id": "cycle297-p1i01-reliability-20260922T180415Z",
+  "recorded_at_utc": "2026-09-22T18:39:35Z",
+  "candidate": {
+    "pr": 243,
+    "head": "188c7e3a836a2afb0d98a15adbc06b3090fba28d",
+    "tree": "1f5097356916e37d380e90327dad0c598c2ca991",
+    "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft": true
+  },
+  "gates": {
+    "offline_pip_require_hashes": {"packages": 22, "artifacts": 22, "status": "PASS"},
+    "compile": {"status": "PASS"},
+    "yaml_ast_validator": {"status": "PASS"},
+    "targeted_isolated_a": {"tests": 19, "passed": 19, "status": "PASS"},
+    "targeted_isolated_b": {"tests": 19, "passed": 19, "status": "PASS"},
+    "executable_matrix_a": {"cases": 80, "executed": 80, "rejected": 80, "false_accepts": 0, "false_rejects": 0, "unexecuted": 0, "status": "PASS"},
+    "executable_matrix_b": {"cases": 80, "executed": 80, "rejected": 80, "false_accepts": 0, "false_rejects": 0, "unexecuted": 0, "status": "PASS"},
+    "full_repository": {"tests": 60, "passed": 60, "status": "PASS"},
+    "source_pre_post": {"pre_sha256": "02af2a039148fc78fc9655db072d68b92f541d1915f6d86a268ec64d0a40c110", "post_sha256": "02af2a039148fc78fc9655db072d68b92f541d1915f6d86a268ec64d0a40c110", "status": "PASS"}
+  },
+  "published_readback": {
+    ".github/workflows/cycle293-exact-revision-dispatch.yml": {"git_blob_sha": "ca40f4a6d33d89fac5a2c04c0a6198f45a5cb8b9", "sha256": "f98da52afdf0c9532af04cf79901f0db20a940f0db92627938626afecac1ed2c", "size_bytes": 14424},
+    "requirements-cycle296.lock": {"git_blob_sha": "00438e96ee6b5f2456a78980684da1a9b3ae8fc7", "sha256": "4b00c4adec661a4916fe212121dbb4013ed439a30c5d06be2052a67f83475913", "size_bytes": 2123},
+    "scripts/cycle293_authority.py": {"git_blob_sha": "7cd8970c98fe7ef48e3904eb782cb6b1a3ebe679", "sha256": "7566651204daed67a3959af7a6dccd6500b49ab6fcc6c2c1912a2a6d48ea4ce6", "size_bytes": 21657},
+    "scripts/cycle293_finalize.py": {"git_blob_sha": "4b4b2b72e0cde534fc036e03ca72ca1789858ea8", "sha256": "6a4927b32aaa4d776f4ff1ce59e8366d51b6e36563931e892397bb6ab218a386", "size_bytes": 29184},
+    "scripts/cycle297_attack_harness.py": {"git_blob_sha": "f5b257d10c9a93cf80867e61f609fdea18f3ed5f", "sha256": "13891c43b93d69f5e0767e48d9b465b076ee7fd2686f8f1f04379f3716eab74c", "size_bytes": 13907},
+    "scripts/validate_cycle293_dispatcher.py": {"git_blob_sha": "93de7f54fdc1dae95097f576134baa45b35a7077", "sha256": "0b0adf637668025644d4f477f1f60a54d6a05807f91d2cf075783e55a2d91180", "size_bytes": 15175},
+    "tests/test_cycle293_immutable_dispatcher.py": {"git_blob_sha": "b696aee7a77fe19f7dc4e71dcf8daea6c494ef22", "sha256": "58f510d9e32493a37bee6e9127155259e8034f9827d329d1289ae50cd92dd33f", "size_bytes": 32203},
+    "validation/cycle293-dispatcher-attack-ledger.json": {"git_blob_sha": "9e2e78e8ea673d44bac00258c230d3e33c50fae1", "sha256": "4a7e5806339fe4841b759d9c080d11f6936e423c31fb58a1302726b41109835c", "size_bytes": 931},
+    "validation/cycle293-dispatcher-attack-matrix.json": {"git_blob_sha": "08a09f6b8aa458ecd26b9bb2ddfcc56b0c71edc3", "sha256": "24c273e40cfb5ee5192f72073452c76ab747ee0a0821cd412e120b72454853af", "size_bytes": 5419},
+    "validation/cycle296-environment-lock.json": {"git_blob_sha": "2324ae68ef01563d5d95e35d8aa2684aee15c2d4", "sha256": "b5ebb9cb9f73e36762df8c587b0f80d060f405600104c8ab299277e307ce2c0e", "size_bytes": 5280}
+  },
+  "ci": {
+    "run_id": 35768384741,
+    "job_id": 106883605101,
+    "workflow": "Research-99 Core CI",
+    "conclusion": "success",
+    "tests": 60,
+    "checkout_revision": "8f3961c2ec29d2aac50787dc19ad950d3cefc95d",
+    "classification": "SYNTHETIC_PR_MERGE_NOT_EXACT_HEAD",
+    "artifacts": 0
+  },
+  "negative_evidence": {
+    "exact_head_operational_artifact": "ABSENT",
+    "dispatches": 0,
+    "authority_publications": 0,
+    "readiness_publications": 0,
+    "merges": 0
+  }
+}
