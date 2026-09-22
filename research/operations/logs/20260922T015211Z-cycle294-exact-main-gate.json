@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "execution_id": "20260922T015211Z-cycle294-exact-main-gate",
+  "diagnosis": {
+    "prior_workspace_head": "25670ee63dc4931fc463142b3ba01f47f0fbec25",
+    "prior_workspace_extra_non_main_paths": 68,
+    "candidate_paths": 7,
+    "integration_or_other_extra_paths": 61,
+    "main_blob_mismatches_before_correction": 2,
+    "cause": "Cycle293 control used an integration-derived workspace rather than an exact-main-only tree; inherited topology/cache activity invalidated it as exact-current-main evidence."
+  },
+  "reconstruction": {
+    "authenticated_main_blobs": 67,
+    "main_blob_mismatches_after_correction": 0,
+    "computed_tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+    "expected_tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+    "non_overlay_directory": "cycle294-exact-main-recon",
+    "external_pycache": "/workspace/scratch/617a0719676d/c294-pycache-015211"
+  },
+  "commands": [
+    {
+      "command": "python -m compileall -q scripts tests/test_cycle293_immutable_dispatcher.py",
+      "timeout_seconds": 60,
+      "exit": 0
+    },
+    {
+      "command": "python scripts/validate_cycle293_dispatcher.py .github/workflows/cycle293-exact-revision-dispatch.yml",
+      "timeout_seconds": 60,
+      "exit": 0,
+      "summary": "cycle293 immutable staged dispatcher contract PASS"
+    },
+    {
+      "command": "python -m unittest -v tests.test_cycle293_immutable_dispatcher",
+      "timeout_seconds": 120,
+      "exit": 0,
+      "summary": "Ran 14 tests in 1.028s; OK"
+    },
+    {
+      "command": "jq -e '<72-case completeness/rejection predicate>' validation/cycle293-dispatcher-attack-matrix.json",
+      "timeout_seconds": 30,
+      "exit": 0,
+      "summary": "true"
+    },
+    {
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "timeout_seconds": 180,
+      "exit": 0,
+      "summary": "Ran 55 tests in 1.794s; OK"
+    }
+  ],
+  "candidate_files": {
+    ".github/workflows/cycle293-exact-revision-dispatch.yml": {
+      "git_blob": "0601ac474077f9b65ca5606c3d956c5d42a222e6",
+      "sha256": "0c1608b2b05a4fa51c41db8c7a542f5de0f374282d0dd1823e5b52bd6c689f10",
+      "bytes": 11480
+    },
+    "scripts/cycle293_authority.py": {
+      "git_blob": "7cd8970c98fe7ef48e3904eb782cb6b1a3ebe679",
+      "sha256": "7566651204daed67a3959af7a6dccd6500b49ab6fcc6c2c1912a2a6d48ea4ce6",
+      "bytes": 21657
+    },
+    "scripts/cycle293_finalize.py": {
+      "git_blob": "5401a6cf9b01baa6735c2e6f7fd1be6c079b655a",
+      "sha256": "fd5edfecaa8fa6857c40742098c992b216e78c3970dbd8ae28f8d70163f4b8ca",
+      "bytes": 5172
+    },
+    "scripts/validate_cycle293_dispatcher.py": {
+      "git_blob": "fc99a3d4831c099901fca496b4658700bfa1b8db",
+      "sha256": "5e36d0baf2f9822749852b16e1f64482704e34f1b4d495010389ea1b6ba0d447",
+      "bytes": 10684
+    },
+    "tests/test_cycle293_immutable_dispatcher.py": {
+      "git_blob": "c61dd8e27ada956774407c22ee43018fe30c0ef9",
+      "sha256": "d873b38336eeebde180278917c04770cbdc30d7821d2dcb771ee08a458cdc2f8",
+      "bytes": 19055
+    },
+    "validation/cycle293-dispatcher-attack-ledger.json": {
+      "git_blob": "1cc5548acaf6c5cdefeac921b31b9f824e257c7e",
+      "sha256": "c6e700153634d8bb9d47b9e42d9413cef1a6bc5b76f91ca6f08716a4209344fe",
+      "bytes": 863
+    },
+    "validation/cycle293-dispatcher-attack-matrix.json": {
+      "git_blob": "3a1a089466030f1a820567c9c3f595ad0dc728f8",
+      "sha256": "d18c069e60236fe184ad0c309dbe1e029acbe6417af35d5328245d68563f8094",
+      "bytes": 6209
+    }
+  }
+}
