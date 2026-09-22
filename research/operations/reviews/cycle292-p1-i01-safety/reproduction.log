@@ -1,0 +1,55 @@
+Cycle 292 independent safety reproduction
+runtime=/root/cycle292_typed_dispatcher_safety_review
+started=2026-09-22T00:26:00Z
+completed=2026-09-22T00:37:47Z
+repository=dev091/Project-Om
+pr=240
+head=8187a1dc0b28f96456b864a5c00adb826c3e3a3a
+tree=7486544a5f8bf37bac2eeff690cda994662064a0
+base=9a6265a503dcaf2e56298927355859e9e8aa6b9c
+operations_source=fe2491fe03befa99857cba4d92d0eed248ae7cec
+
+remote_blob_readback=7/7 MATCH
+published_unittest=12/12 PASS
+published_validator=PASS
+compile=PASS
+
+independent_driver_sha256=4ad15e63e5a28f4fc7367e0358203998dede075203768122cca200c375c33c4c bytes=13798
+independent_matrix_sha256=94a17f9cdf3eb423fe4b67490ba673b40851006eda51dd9eeedf3d5c0ec49be9 bytes=46409
+published_test_log_sha256=2bdd3cd839d583b6ae2223f2eb423459249ba3c3347e3d499bb440d2776bb8b0 bytes=1901
+published_validator_log_sha256=fb99a69e2f02bad6b68d9b7bf03ba89c9f4e375d3fccba388833362919f0923b bytes=40
+
+independent_matrix_cases=68
+rejected=52
+false_accepts=16
+false_rejects=0
+
+false_accepts:
+- dispatcher-path-substitute-dead-token
+- repository-env-overwrite
+- main-ref-env-overwrite
+- workflow-sha-env-overwrite
+- remote-main-overwrite
+- reviewed-workflow-semantics-dead
+- authority-path-traversal-enabled
+- authority-exception-swallowed
+- finalizer-atomic-replace-omitted
+- authority-module-bytes-changed-no-bind
+- dispatch-provenance-reassignment
+- finalizer-verify-accepts-fail
+- validator-module-ast-disabled
+- validator-module-binding-disabled
+- workflow-failure-status-forced-success
+- artifact-path-substituted
+
+generic_ci_run=35671643891 conclusion=success tests=53/53
+generic_ci_checkout=6bbeefc03f181cb7f6a781e72b673a890a8b534e
+generic_ci_classification=SYNTHETIC_MERGE_COMPATIBILITY_ONLY
+
+dispatcher_authority_lookup=404
+branch_protection_lookup=403 Resource not accessible by integration
+dispatches=0
+merges=0
+authority_publications=0
+source_verdict=REJECT
+operational_state=BLOCKED_NO_DISPATCH
