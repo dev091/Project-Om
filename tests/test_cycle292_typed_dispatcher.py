@@ -198,9 +198,19 @@ class TypedAuthorityTests(unittest.TestCase):
                 self.readiness["revision_registry"] = self.repo.add(H2, index_path, index)
                 self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), code)
                 self.repo, self.dispatcher, self.readiness, self.authority, self.authority_path = fixture()
-        changed = self.repo.objects[(H1, ".github/workflows/reviewed.yml")] + b"disabled\n"
-        self.repo.objects[(H1, ".github/workflows/reviewed.yml")] = changed
-        self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), "IDENTITY_BLOB_MISMATCH")
+        with self.subTest(name="reviewed-workflow-semantics-dead"):
+            changed = self.repo.objects[(H1, ".github/workflows/reviewed.yml")] + b"disabled\n"
+            self.repo.objects[(H1, ".github/workflows/reviewed.yml")] = changed
+            self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), "IDENTITY_BLOB_MISMATCH")
+
+    def test_manifest_omission_from_closure_rejected(self):
+        bad_authority = mutation(self.authority)
+        bad_authority["required_files"] = bad_authority["required_files"][1:]
+        authority_id = self.repo.add(H2, self.authority_path, bad_authority)
+        index_path = f"research/operations/authority-index/{H1}.json"
+        index = {"kind": "project_om_workbench_source_authority_index", "candidate_revision": H1, "source_authority_record": authority_id}
+        self.readiness["revision_registry"] = self.repo.add(H2, index_path, index)
+        self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), "MANIFEST_NOT_IN_CLOSURE")
 
     def test_print_instead_of_fail_not_possible(self):
         bad = mutation(self.dispatcher); bad["repository"] = "forged/repo"
