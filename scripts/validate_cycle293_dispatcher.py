@@ -26,8 +26,8 @@ SETUP_PYTHON_ACTION = "actions/setup-python@42375524e23c412d93fb67b49958b491fce7
 UPLOAD_ACTION = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
 DOWNLOAD_ACTION = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
 ISOLATED_VERIFIER = "scripts/cycle300_receipt_verifier.py"
-ISOLATED_VERIFIER_SHA256 = "83f9d601c34cc0caaa4b9d897f58cc8d771485d19eb2999ad1591231d6188611"
-ISOLATED_VERIFIER_BYTES = 4153
+ISOLATED_VERIFIER_SHA256 = "ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff"
+ISOLATED_VERIFIER_BYTES = 10155
 TRUSTED_PYTHON = "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python"
 TRUSTED_FIELDS = {
     "DISPATCH_REPOSITORY", "DISPATCH_REF", "DISPATCH_WORKFLOW_SHA", "CHECKOUT_HEAD",
@@ -77,7 +77,9 @@ def validate_modules(root: Path, errors: list[str]) -> None:
         verifier_tree = ast.parse(verifier_bytes.decode("utf-8"))
         if (len(verifier_bytes) != ISOLATED_VERIFIER_BYTES
                 or hashlib.sha256(verifier_bytes).hexdigest() != ISOLATED_VERIFIER_SHA256
-                or "verify" not in _function_names(verifier_tree)):
+                or not {"verify", "_runtime_identity", "_trusted_finalizer_verify"}.issubset(
+                    _function_names(verifier_tree)
+                )):
             errors.append("isolated-verifier-identity")
     except (OSError, UnicodeDecodeError, SyntaxError):
         errors.append("isolated-verifier-invalid")
@@ -164,19 +166,21 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
         snapshot_steps, verifier_steps = [], []
     if ("permissions" in snapshot or "permissions" in verifier
             or snapshot.get("runs-on") != "ubuntu-24.04" or verifier.get("runs-on") != "ubuntu-24.04"
-            or len(snapshot_steps) != 3 or len(verifier_steps) != 5
+            or len(snapshot_steps) != 3 or len(verifier_steps) != 7
             or snapshot_steps[0].get("uses") != CHECKOUT_ACTION
             or snapshot_steps[0].get("with", {}).get("ref") != "main"
             or verifier_steps[0].get("uses") != CHECKOUT_ACTION
             or verifier_steps[0].get("with", {}).get("ref") != "main"
+            or verifier_steps[1].get("uses") != SETUP_PYTHON_ACTION
+            or verifier_steps[1].get("with") != {"python-version": "3.12.14"}
             or snapshot_steps[2].get("id") != "snapshot-upload"
             or snapshot_steps[2].get("uses") != UPLOAD_ACTION
             or snapshot_steps[2].get("with", {}).get("path") != "${{ runner.temp }}/cycle293-snapshot/remote-ref-receipt.json"
-            or verifier_steps[1].get("uses") != DOWNLOAD_ACTION
-            or verifier_steps[2].get("uses") != DOWNLOAD_ACTION
-            or verifier_steps[1].get("with", {}).get("artifact-ids") != "${{ needs.remote-snapshot.outputs.artifact_id }}"
-            or verifier_steps[2].get("with", {}).get("artifact-ids") != "${{ needs.exact-revision-evidence.outputs.artifact_id }}"
-            or verifier_steps[4].get("uses") != UPLOAD_ACTION):
+            or verifier_steps[3].get("uses") != DOWNLOAD_ACTION
+            or verifier_steps[4].get("uses") != DOWNLOAD_ACTION
+            or verifier_steps[3].get("with", {}).get("artifact-ids") != "${{ needs.remote-snapshot.outputs.artifact_id }}"
+            or verifier_steps[4].get("with", {}).get("artifact-ids") != "${{ needs.exact-revision-evidence.outputs.artifact_id }}"
+            or verifier_steps[6].get("uses") != UPLOAD_ACTION):
         errors.append("isolated-artifact-contract")
     if snapshot_steps and (
         snapshot_steps[1].get("env") != {
@@ -190,9 +194,16 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     ):
         errors.append("trusted-snapshot-acquisition")
     if verifier_steps and (
-        f"printf '%s  %s\\n' '{ISOLATED_VERIFIER_SHA256}' scripts/cycle300_receipt_verifier.py | sha256sum -c -" not in active_lines(verifier_steps[3].get("run", ""))
-        or not any(line.startswith('python scripts/cycle300_receipt_verifier.py --snapshot ') for line in active_lines(verifier_steps[3].get("run", "")))
-        or '--workflow-sha "${{ github.workflow_sha }}"' not in verifier_steps[3].get("run", "")
+        verifier_steps[2].get("env") != {
+            "CANDIDATE_REVISION": "${{ inputs.candidate_revision }}",
+            "TRUSTED_ROOT": "${{ runner.temp }}/cycle293-verifier-trusted",
+        }
+        or 'git fetch --no-tags origin om-research-operations:refs/remotes/origin/om-research-operations "$CANDIDATE_REVISION"' not in verifier_steps[2].get("run", "")
+        or 'git checkout --detach "$CANDIDATE_REVISION"' not in verifier_steps[2].get("run", "")
+        or 'cp scripts/cycle300_receipt_verifier.py "$TRUSTED_ROOT/receipt_verifier.py"' not in verifier_steps[2].get("run", "")
+        or not any(line.startswith('/opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/receipt_verifier.py" --snapshot ') for line in active_lines(verifier_steps[5].get("run", "")))
+        or '--workflow-sha "${{ github.workflow_sha }}"' not in verifier_steps[5].get("run", "")
+        or 'cycle293-run-start-receipt.json' not in verifier_steps[5].get("run", "")
     ):
         errors.append("trusted-isolated-verification")
     if "permissions" in job or job.get("timeout-minutes") != "20" or job.get("runs-on") != "ubuntu-24.04":
