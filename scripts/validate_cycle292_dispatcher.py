@@ -111,6 +111,28 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
             errors.append("unsafe-input-interpolation")
         if type(run) is str and ("|| true" in run or "check=False" in run):
             errors.append("masked-command")
+    candidate_execution_steps = {
+        "Install candidate dependencies",
+        "Compile and startup",
+        "Focused trust and workbench gates",
+        "Focused PNA evidence water and parallel gates",
+        "Golden water byte comparison",
+        "Full combined repository gate",
+    }
+    for step in steps:
+        if step.get("name") not in candidate_execution_steps:
+            continue
+        run = step.get("run", "")
+        active = [line.strip() for line in run.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+        if "unset GITHUB_TOKEN GH_TOKEN" not in active or "python scripts/cycle292_authority.py credentials" not in active:
+            errors.append(f"credential-guard:{step.get('name')}")
+    after_scrub = active_scripts.split('git config --local --unset-all http.https://github.com/.extraheader', 1)
+    if len(after_scrub) != 2:
+        errors.append("credential-scrub-order")
+    else:
+        for forbidden in ("export GITHUB_TOKEN=", "export GH_TOKEN=", "git config --local http.https://github.com/.extraheader"):
+            if forbidden in after_scrub[1]:
+                errors.append("credential-reintroduction")
     upload = [s for s in steps if s.get("name") == "Upload immutable exact-revision evidence"]
     if len(upload) != 1 or upload[0].get("if") != "${{ always() }}" or upload[0].get("uses") != "actions/upload-artifact@v4" or upload[0].get("with", {}).get("if-no-files-found") != "error":
         errors.append("artifact-contract")
