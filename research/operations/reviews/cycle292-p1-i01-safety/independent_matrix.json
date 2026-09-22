@@ -1,0 +1,623 @@
+{
+  "cases": 68,
+  "false_accepts": 16,
+  "false_rejects": 0,
+  "rejected": 52,
+  "results": [
+    {
+      "actual": "REJECT",
+      "case": "absent-trigger",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['candidate', 'candidate-only', 'candidate[50 chars]uts'] != []\n\nFirst list contains 6 additional elements.\nFirst extra element 0:\n'candidate'\n\n+ []\n- ['candidate',\n-  'candidate-only',\n-  'candidate-schema',\n-  'dispatch',\n-  'events-only-dispatch',\n-  'inputs']\n\n----------------------------------------------------------------------\nRan 12 tests in 0.347s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: candidate, candidate-only, candidate-schema, dispatch, events-only-dispatch, inputs"
+    },
+    {
+      "actual": "REJECT",
+      "case": "optional-input",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "---\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-w73hfay6/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['candidate-schema'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'candidate-schema'\n\n- ['candidate-schema']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.394s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: candidate-schema"
+    },
+    {
+      "actual": "REJECT",
+      "case": "short-sha",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ", in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]'\n\n- ['workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.363s\n\nFAILED (failures=3)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]"
+    },
+    {
+      "actual": "REJECT",
+      "case": "mixed-case-sha",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ", in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]'\n\n- ['workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.408s\n\nFAILED (failures=3)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:[[ \"$CANDIDATE_REVISION\" =~ ^[0-9a-f]{40}$ ]]"
+    },
+    {
+      "actual": "REJECT",
+      "case": "branch-fetch",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:git fetch --no-tags --depth=1 origin \"$CANDIDATE_REVISION\"'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:git fetch --no-tags --depth=1 origin \"$CANDIDATE_REVISION\"'\n\n- ['workflow-token:git fetch --no-tags --depth=1 origin \"$CANDIDATE_REVISION\"']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.371s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:git fetch --no-tags --depth=1 origin \"$CANDIDATE_REVISION\""
+    },
+    {
+      "actual": "REJECT",
+      "case": "unsafe-interpolation",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "l last):\n  File \"/tmp/cycle292-independent-9p4cwexx/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['unsafe-input-interpolation'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'unsafe-input-interpolation'\n\n- ['unsafe-input-interpolation']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.355s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: unsafe-input-interpolation"
+    },
+    {
+      "actual": "REJECT",
+      "case": "write-permission",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-33z0n632/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['permissions'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'permissions'\n\n- ['permissions']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.415s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: permissions"
+    },
+    {
+      "actual": "REJECT",
+      "case": "missing-candidate-head-equality",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ", in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"'\n\n- ['workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.329s\n\nFAILED (failures=3)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\""
+    },
+    {
+      "actual": "REJECT",
+      "case": "missing-readiness",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": " line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['authority-before-checkout', 'workflow-to[47 chars]ate'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'authority-before-checkout'\n\n+ []\n- ['authority-before-checkout',\n-  'workflow-token:python scripts/cycle292_authority.py candidate']\n\n----------------------------------------------------------------------\nRan 12 tests in 0.352s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: authority-before-checkout, workflow-token:python scripts/cycle292_authority.py candidate"
+    },
+    {
+      "actual": "REJECT",
+      "case": "missing-workflow-identity",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "est_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:python scripts/cycle292_authority.py dispatcher'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:python scripts/cycle292_authority.py dispatcher'\n\n- ['workflow-token:python scripts/cycle292_authority.py dispatcher']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.329s\n\nFAILED (failures=3)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:python scripts/cycle292_authority.py dispatcher"
+    },
+    {
+      "actual": "REJECT",
+      "case": "cancel-in-progress",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-mmckdhk5/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['concurrency'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'concurrency'\n\n- ['concurrency']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.366s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: concurrency"
+    },
+    {
+      "actual": "REJECT",
+      "case": "artifact-omission",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-mi8quqzt/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['artifact-contract'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'artifact-contract'\n\n- ['artifact-contract']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.369s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: artifact-contract"
+    },
+    {
+      "actual": "REJECT",
+      "case": "commented-head-equalities",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ", in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"'\n\n- ['workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\"']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.346s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:test \"$resolved_head\" = \"$CANDIDATE_REVISION\""
+    },
+    {
+      "actual": "REJECT",
+      "case": "commented-remote-head-proof",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "cle292-independent-oe2xxptj/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:export REMOTE_MAIN='] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:export REMOTE_MAIN='\n\n- ['workflow-token:export REMOTE_MAIN=']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.362s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:export REMOTE_MAIN="
+    },
+    {
+      "actual": "REJECT",
+      "case": "commented-credential-scrub",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "ructural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['credential-scrub-order', 'workflow-token[65 chars]der'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'credential-scrub-order'\n\n+ []\n- ['credential-scrub-order',\n-  'workflow-token:git config --local --unset-all '\n-  'http.https://github.com/.extraheader']\n\n----------------------------------------------------------------------\nRan 12 tests in 0.348s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: credential-scrub-order, workflow-token:git config --local --unset-all http.https://github.com/.extraheader"
+    },
+    {
+      "actual": "REJECT",
+      "case": "job-level-write-permission",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "---------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-_3ikfdp5/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['job-contract'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'job-contract'\n\n- ['job-contract']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.435s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: job-contract"
+    },
+    {
+      "actual": "REJECT",
+      "case": "masked-authority-command",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "---------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-4d2a3a9j/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['masked-command'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'masked-command'\n\n- ['masked-command']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.376s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: masked-command"
+    },
+    {
+      "actual": "REJECT",
+      "case": "commented-artifact-control",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-laaxmabh/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['artifact-contract'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'artifact-contract'\n\n- ['artifact-contract']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.361s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: artifact-contract"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dead-comment-concurrency",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-_n3mh3db/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['concurrency'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'concurrency'\n\n- ['concurrency']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.378s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: concurrency"
+    },
+    {
+      "actual": "REJECT",
+      "case": "checkout-ref-feature",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-ypn73f6u/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['checkout-main'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'checkout-main'\n\n- ['checkout-main']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.333s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: checkout-main"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-revision-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "ispatcher_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_dispatcher(self.repo, H3, self.dispatch_ctx, b), code)\n  File \"/tmp/cycle292-independent-wqacw5yk/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.383s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-tree-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "ispatcher_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_dispatcher(self.repo, H3, self.dispatch_ctx, b), code)\n  File \"/tmp/cycle292-independent-zfhpvbw6/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.353s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-blob-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "test_dispatcher_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_dispatcher(self.repo, H3, self.dispatch_ctx, b))\n  File \"/tmp/cycle292-independent-5dh9368e/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.409s\n\nFAILED (failures=2)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-size-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "test_dispatcher_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_dispatcher(self.repo, H3, self.dispatch_ctx, b))\n  File \"/tmp/cycle292-independent-w95m36g8/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.364s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-sha256-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "test_dispatcher_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_dispatcher(self.repo, H3, self.dispatch_ctx, b))\n  File \"/tmp/cycle292-independent-jrqem86n/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.369s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-kind-relabel-dead-token",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "atch_ctx, bad), \"DISPATCH_AUTHORITY_SCOPE_MISMATCH\")\n  File \"/tmp/cycle292-independent-lrac0ppi/tests/test_cycle292_typed_dispatcher.py\", line 125, in assertRejects\n    self.assertEqual(raised.exception.code, code)\nAssertionError: 'DISPATCH_AUTHORITY_KIND_INVALID' != 'DISPATCH_AUTHORITY_SCOPE_MISMATCH'\n- DISPATCH_AUTHORITY_KIND_INVALID\n+ DISPATCH_AUTHORITY_SCOPE_MISMATCH\n\n\n----------------------------------------------------------------------\nRan 12 tests in 0.357s\n\nFAILED (failures=5, errors=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "dispatcher-path-substitute-dead-token",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.389s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "repository-env-overwrite",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.363s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "main-ref-env-overwrite",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.357s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "workflow-sha-env-overwrite",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.376s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "remote-main-overwrite",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.433s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "readiness-kind-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "authority_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_candidate(self.repo, H3, self.candidate_ctx, b), code)\n  File \"/tmp/cycle292-independent-0ux7jabp/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.370s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "readiness-candidate-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "authority_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_candidate(self.repo, H3, self.candidate_ctx, b), code)\n  File \"/tmp/cycle292-independent-zkyaahrh/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.365s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "readiness-tree-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "authority_false_accept_regressions\n    self.assertRejects(lambda b=bad: verify_candidate(self.repo, H3, self.candidate_ctx, b), code)\n  File \"/tmp/cycle292-independent-zdcq3z6q/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.374s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "records-ancestry-non-enforcing",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "gressions\n    self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), \"RECORDS_NOT_ANCESTOR\")\n  File \"/tmp/cycle292-independent-yyvim9q3/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.401s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-candidate-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "ty_false_accept_regressions\n    self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), code)\n  File \"/tmp/cycle292-independent-fnyzts3v/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.430s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-tree-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "ty_false_accept_regressions\n    self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), code)\n  File \"/tmp/cycle292-independent-ympdgii8/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.347s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "required-files-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "elf.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), code)\n  File \"/tmp/cycle292-independent-968jhx72/tests/test_cycle292_typed_dispatcher.py\", line 125, in assertRejects\n    self.assertEqual(raised.exception.code, code)\nAssertionError: 'MANIFEST_NOT_IN_CLOSURE' != 'REQUIRED_FILES_INVALID'\n- MANIFEST_NOT_IN_CLOSURE\n+ REQUIRED_FILES_INVALID\n\n\n----------------------------------------------------------------------\nRan 12 tests in 0.344s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "workflow-closure-check-dead",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "essions\n    self.assertRejects(lambda: verify_candidate(self.repo, H3, self.candidate_ctx, self.readiness), \"IDENTITY_BLOB_MISMATCH\")\n  File \"/tmp/cycle292-independent-41o1ehow/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.400s\n\nFAILED (failures=2)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "reviewed-workflow-semantics-dead",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.403s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "credential-reintroduced-after-scrub",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "call last):\n  File \"/tmp/cycle292-independent-6dtqidr5/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['credential-reintroduction'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'credential-reintroduction'\n\n- ['credential-reintroduction']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.376s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: credential-reintroduction"
+    },
+    {
+      "actual": "REJECT",
+      "case": "verdict-overwrite-after-checksum",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "_evidence_before_nonzero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-98xjpux2/tests/test_cycle292_typed_dispatcher.py\", line 228, in test_failure_paths_write_complete_evidence_before_nonzero\n    self.assertEqual(finalize(root, \"failure\", \"\", (\"required.log\",)), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 12 tests in 0.362s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "early-success-before-verdict-assertion",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "_evidence_before_nonzero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-c23o409h/tests/test_cycle292_typed_dispatcher.py\", line 228, in test_failure_paths_write_complete_evidence_before_nonzero\n    self.assertEqual(finalize(root, \"failure\", \"\", (\"required.log\",)), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 12 tests in 0.372s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "dispatcher-authority-command-print-instead-of-fail",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "\nFAILED (failures=14, errors=1)\nREADINESS_KIND_INVALID\nREADINESS_CANDIDATE_MISMATCH\nREADINESS_TREE_MISMATCH\nRECORDS_NOT_ANCESTOR\nCREDENTIAL_ENV_PRESENT\nCREDENTIAL_CHECK_FAILED\nDISPATCH_AUTHORITY_REVISION_MISMATCH\nDISPATCH_AUTHORITY_TREE_MISMATCH\nDISPATCH_AUTHORITY_KIND_INVALID\nIDENTITY_PATH_MISMATCH\nIDENTITY_OBJECT_MISSING\nIDENTITY_BLOB_MISMATCH\nIDENTITY_SIZE_MISMATCH\nIDENTITY_SHA256_MISMATCH\nIDENTITY_SCHEMA_INVALID\nIDENTITY_SIZE_MISMATCH\nMANIFEST_NOT_IN_CLOSURE\nDISPATCH_AUTHORITY_SCOPE_MISMATCH",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-module-import-bypass",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "est_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:python scripts/cycle292_authority.py dispatcher'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:python scripts/cycle292_authority.py dispatcher'\n\n- ['workflow-token:python scripts/cycle292_authority.py dispatcher']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.331s\n\nFAILED (failures=3)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:python scripts/cycle292_authority.py dispatcher"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-module-monkeypatch-fail",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": " self.assertRejects(lambda: verify_dispatcher(self.repo, H3, self.dispatch_ctx, bad), \"DISPATCH_AUTHORITY_SCOPE_MISMATCH\")\n  File \"/tmp/cycle292-independent-zjn1301g/tests/test_cycle292_typed_dispatcher.py\", line 122, in assertRejects\n    with self.assertRaises(AuthorityError) as raised:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: AuthorityError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.358s\n\nFAILED (failures=14, errors=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "authority-path-traversal-enabled",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.355s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-symlink-object-substitute",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "candidate(self.repo, H3, self.candidate_ctx, self.readiness), \"MANIFEST_NOT_IN_CLOSURE\")\n  File \"/tmp/cycle292-independent-ba2wtisg/tests/test_cycle292_typed_dispatcher.py\", line 125, in assertRejects\n    self.assertEqual(raised.exception.code, code)\nAssertionError: 'IDENTITY_OBJECT_MISSING' != 'MANIFEST_NOT_IN_CLOSURE'\n- IDENTITY_OBJECT_MISSING\n+ MANIFEST_NOT_IN_CLOSURE\n\n\n----------------------------------------------------------------------\nRan 12 tests in 0.444s\n\nFAILED (failures=6, errors=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "identity-bool-size-type-confusion",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "Rejects(lambda: verify_dispatcher(self.repo, H3, self.dispatch_ctx, bad), \"IDENTITY_SCHEMA_INVALID\")\n  File \"/tmp/cycle292-independent-klin0syw/tests/test_cycle292_typed_dispatcher.py\", line 125, in assertRejects\n    self.assertEqual(raised.exception.code, code)\nAssertionError: 'IDENTITY_SIZE_MISMATCH' != 'IDENTITY_SCHEMA_INVALID'\n- IDENTITY_SIZE_MISMATCH\n+ IDENTITY_SCHEMA_INVALID\n\n\n----------------------------------------------------------------------\nRan 12 tests in 0.374s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "json-bool-size-type-confusion",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "Rejects(lambda: verify_dispatcher(self.repo, H3, self.dispatch_ctx, bad), \"IDENTITY_SCHEMA_INVALID\")\n  File \"/tmp/cycle292-independent-x1nqiom2/tests/test_cycle292_typed_dispatcher.py\", line 125, in assertRejects\n    self.assertEqual(raised.exception.code, code)\nAssertionError: 'IDENTITY_SIZE_MISMATCH' != 'IDENTITY_SCHEMA_INVALID'\n- IDENTITY_SIZE_MISMATCH\n+ IDENTITY_SCHEMA_INVALID\n\n\n----------------------------------------------------------------------\nRan 12 tests in 0.364s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "authority-exception-swallowed",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.397s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-failure-code-mutated",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['authority-contract-missing:DISPATCH_AUTHORITY_REVISION_MISMATCH'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'authority-contract-missing:DISPATCH_AUTHORITY_REVISION_MISMATCH'\n\n- ['authority-contract-missing:DISPATCH_AUTHORITY_REVISION_MISMATCH']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.395s\n\nFAILED (failures=2)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: authority-contract-missing:DISPATCH_AUTHORITY_REVISION_MISMATCH"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "finalizer-atomic-replace-omitted",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.366s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "finalizer-checksum-set-omitted",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "_dispatcher.FinalizerTests.test_pass_and_verdict_overwrite_detection)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-vtwogjhg/tests/test_cycle292_typed_dispatcher.py\", line 246, in test_pass_and_verdict_overwrite_detection\n    self.assertFalse(verify(root))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 12 tests in 0.379s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "post-scrub-token-reintroduction-gh",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "call last):\n  File \"/tmp/cycle292-independent-499kw_yg/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['credential-reintroduction'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'credential-reintroduction'\n\n- ['credential-reintroduction']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.342s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: credential-reintroduction"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "authority-module-bytes-changed-no-bind",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.405s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "authority-subprocess-check-false",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "dependent-rcbzmaha/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['authority-contract-missing:check=True'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'authority-contract-missing:check=True'\n\n- ['authority-contract-missing:check=True']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.442s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: authority-contract-missing:check=True"
+    },
+    {
+      "actual": "REJECT",
+      "case": "finalizer-print-vs-fail",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": ")\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-495opkw5/tests/test_cycle292_typed_dispatcher.py\", line 228, in test_failure_paths_write_complete_evidence_before_nonzero\n    self.assertEqual(finalize(root, \"failure\", \"\", (\"required.log\",)), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 12 tests in 0.354s\n\nFAILED (failures=1)\nFAIL_PREVIOUS_STEP\nPASS",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "dispatch-provenance-reassignment",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.372s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "candidate-provenance-reassignment",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cycle292-independent-xvnwaiii/scripts/cycle292_authority.py\", line 180, in verify_dispatcher\n    context = CandidateContext(context.resolved_head, context.resolved_head, context.tree)\n                               ^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DispatchContext' object has no attribute 'resolved_head'\n\n----------------------------------------------------------------------\nRan 12 tests in 0.368s\n\nFAILED (errors=10)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "finalizer-early-success-on-failure",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "_evidence_before_nonzero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-lyjp547w/tests/test_cycle292_typed_dispatcher.py\", line 228, in test_failure_paths_write_complete_evidence_before_nonzero\n    self.assertEqual(finalize(root, \"failure\", \"\", (\"required.log\",)), 1)\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 12 tests in 0.391s\n\nFAILED (failures=1)",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "finalizer-verify-accepts-fail",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.437s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "validator-module-ast-disabled",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.199s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "validator-module-binding-disabled",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.229s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "REJECT",
+      "case": "workflow-finalizer-masked",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "---------\nTraceback (most recent call last):\n  File \"/tmp/cycle292-independent-3qxfrbeb/tests/test_cycle292_typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['masked-command'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'masked-command'\n\n- ['masked-command']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.393s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: masked-command"
+    },
+    {
+      "actual": "REJECT",
+      "case": "workflow-finalizer-omitted",
+      "expected": "REJECT",
+      "tests_rc": 1,
+      "tests_tail": "typed_dispatcher.py\", line 256, in test_structural_baseline\n    self.assertEqual(validate_text(self.text), [])\nAssertionError: Lists differ: ['workflow-token:python scripts/cycle292_finalize.py'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'workflow-token:python scripts/cycle292_finalize.py'\n\n- ['workflow-token:python scripts/cycle292_finalize.py']\n+ []\n\n----------------------------------------------------------------------\nRan 12 tests in 0.395s\n\nFAILED (failures=1)",
+      "validator_rc": 1,
+      "validator_tail": "cycle292 dispatcher invalid: workflow-token:python scripts/cycle292_finalize.py"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "workflow-failure-status-forced-success",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.362s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    },
+    {
+      "actual": "ACCEPT",
+      "case": "artifact-path-substituted",
+      "expected": "REJECT",
+      "tests_rc": 0,
+      "tests_tail": "----------------------------------------------------------------------\nRan 12 tests in 0.400s\n\nOK",
+      "validator_rc": 0,
+      "validator_tail": "cycle292 typed dispatcher contract PASS"
+    }
+  ],
+  "schema_version": 1,
+  "source_head": "8187a1dc0b28f96456b864a5c00adb826c3e3a3a",
+  "source_tree": "7486544a5f8bf37bac2eeff690cda994662064a0"
+}
