@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "cycle": 302,
+  "task_id": "P1-S01",
+  "operation_id": "cycle302-p1s01-pr247",
+  "runtime_id": "/root/cycle302_p1s01_pr247_safety",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "state": "COMPLETED",
+  "verdict": "REJECT",
+  "started_at_utc": "2026-09-22T23:50:02Z",
+  "completed_at_utc": "2026-09-22T23:51:28Z",
+  "target": {
+    "pr": 247,
+    "head": "b5b85ba95ffb476b219d8333055d640e1a836070",
+    "tree": "c3e3027bc1b2f3ba5897312c9fe67e183406e81c",
+    "antecedent": "c147e4d7a25e071df5a730ed0c17350b9bdfd259",
+    "operations_anchor": "7c24dffd8313cec1cae64fc2d6eeab346c14b363",
+    "changed_paths": 4
+  },
+  "tests": {
+    "locked_wheels": {
+      "passed": 22,
+      "total": 22
+    },
+    "validator": "PASS",
+    "compile": "PASS",
+    "focused": {
+      "passed": 37,
+      "total": 37,
+      "repetitions": 2
+    },
+    "attack_matrix": {
+      "cases": 83,
+      "repetitions": 2,
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "unexecuted": 0
+    },
+    "full": {
+      "passed": 78,
+      "total": 78
+    }
+  },
+  "diagnostic": {
+    "system_environment": {
+      "tests": 37,
+      "failures": 13,
+      "reason": "package versions did not satisfy committed environment lock",
+      "acceptance_evidence": false
+    }
+  },
+  "independent_attack": {
+    "name": "authenticated command/tree closure",
+    "missing_required_test_modules": 14,
+    "canonical_groups_replayed": 4,
+    "nonzero_groups": 4,
+    "false_accept_family": 1,
+    "detail": "All four authenticated command groups require absent exact-tree modules; exact workflow cannot produce PASS finalization."
+  },
+  "remote": {
+    "exact_head_workflow_runs": 0,
+    "exact_three_job_artifacts": 0
+  },
+  "boundaries": {
+    "source_or_pr_mutation": false,
+    "dispatch": false,
+    "merge": false,
+    "authority_or_readiness_publication": false,
+    "permissions_credentials_deployments": false
+  },
+  "phase_1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY"
+}
