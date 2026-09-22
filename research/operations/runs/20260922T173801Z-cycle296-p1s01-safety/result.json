@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "lifecycle": "COMPLETED",
+  "status": "REJECTED",
+  "verdict": "REJECT",
+  "completed_at_utc": "2026-09-22T17:45:14Z",
+  "task": "P1-S01",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle296_p1s01_governance_review",
+  "target": {
+    "pr": 242,
+    "head": "5afd1e7bd3b01603bbc99ccefaa6f2fd617e4cea",
+    "tree": "9a5cded500c6f64fcd852d68d86c17a32f5a2e75",
+    "parent": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "measured": {
+    "compile": "PASS",
+    "validator": "PASS",
+    "targeted_intended_environment": {
+      "passed": 17,
+      "total": 17
+    },
+    "full_intended_environment": {
+      "passed": 58,
+      "total": 58
+    },
+    "independent_adversarial": {
+      "cases": 8,
+      "rejected": 0,
+      "false_accepts": 8,
+      "false_rejects": 0
+    },
+    "exact_operational_runs": 0,
+    "generic_ci": {
+      "run_id": 35760512687,
+      "checkout": "82356663e304f02a9b143914d93489da77501518",
+      "classification": "SYNTHETIC_MERGE",
+      "tests": "58/58",
+      "artifacts": 0
+    }
+  },
+  "blockers": [
+    "finalizer does not semantically validate or cross-bind required artifact contents",
+    "candidate commands share mutable evidence directory with later finalization",
+    "dependency versions are pinned but distribution artifacts are not hash-bound",
+    "no exact operational artifact run exists"
+  ],
+  "uncertainty": [
+    "hosted ubuntu-24.04 label is fixed but image bytes are not immutable; ImageOS/ImageVersion are observed only",
+    "direct finalizer attacks establish fail-open acceptance of invalid bundles but do not claim a general untrusted-code sandbox exploit"
+  ],
+  "falsification": [
+    "all eight independent invalid bundles reject under exact successor",
+    "per-step evidence becomes write-isolated or append-only authenticated before later candidate execution",
+    "pip artifact hashes and --require-hashes are enforced",
+    "one exact operational artifact run is independently inspected"
+  ],
+  "boundaries": {
+    "phase": "IN_PROGRESS",
+    "source_bodies": "UNVERIFIED_0_OF_4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "writes": [
+    "operations evidence only"
+  ],
+  "prohibited_actions_performed": []
+}
