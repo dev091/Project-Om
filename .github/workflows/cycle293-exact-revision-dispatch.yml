@@ -244,6 +244,33 @@ jobs:
           ref: main
           fetch-depth: 1
           persist-credentials: false
+      - name: Set up trusted verifier Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: 3.12.14
+      - name: Stage trusted verifier and authenticate candidate checkout
+        shell: bash
+        env:
+          CANDIDATE_REVISION: ${{ inputs.candidate_revision }}
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-verifier-trusted
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "${{ github.workflow_sha }}"
+          printf '%s  %s\n%s  %s\n%s  %s\n%s  %s\n' \
+            '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' scripts/cycle293_authority.py \
+            '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' scripts/cycle293_finalize.py \
+            'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' scripts/cycle300_receipt_verifier.py \
+            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' scripts/validate_cycle293_dispatcher.py | sha256sum -c -
+          mkdir -p "$TRUSTED_ROOT"
+          cp scripts/cycle293_authority.py "$TRUSTED_ROOT/authority.py"
+          cp scripts/cycle293_finalize.py "$TRUSTED_ROOT/finalize.py"
+          cp scripts/cycle300_receipt_verifier.py "$TRUSTED_ROOT/receipt_verifier.py"
+          cp scripts/validate_cycle293_dispatcher.py "$TRUSTED_ROOT/validator.py"
+          git fetch --no-tags origin om-research-operations:refs/remotes/origin/om-research-operations "$CANDIDATE_REVISION"
+          git checkout --detach "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_REVISION"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
       - name: Download isolated snapshot by artifact ID
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -256,11 +283,19 @@ jobs:
           path: ${{ runner.temp }}/cycle293-submitted-evidence
       - name: Independently compare receipt and evidence
         shell: bash
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-verifier-trusted
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ github.workflow_sha }}"
-          printf '%s  %s\n' '83f9d601c34cc0caaa4b9d897f58cc8d771485d19eb2999ad1591231d6188611' scripts/cycle300_receipt_verifier.py | sha256sum -c -
-          python scripts/cycle300_receipt_verifier.py --snapshot "$RUNNER_TEMP/cycle293-original-snapshot" --evidence "$RUNNER_TEMP/cycle293-submitted-evidence" --repository "${{ github.repository }}" --revision "${{ inputs.candidate_revision }}" --workflow-sha "${{ github.workflow_sha }}" --output "$RUNNER_TEMP/cycle293-isolated-verdict.json"
+          test "$(git rev-parse HEAD)" = "${{ inputs.candidate_revision }}"
+          printf '%s  %s\n%s  %s\n%s  %s\n%s  %s\n' \
+            '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' "$TRUSTED_ROOT/authority.py" \
+            '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' "$TRUSTED_ROOT/finalize.py" \
+            'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' "$TRUSTED_ROOT/receipt_verifier.py" \
+            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' "$TRUSTED_ROOT/validator.py" | sha256sum -c -
+          cp "$RUNNER_TEMP/cycle293-original-snapshot/remote-ref-receipt.json" "$RUNNER_TEMP/cycle293-run-start-receipt.json"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/receipt_verifier.py" --snapshot "$RUNNER_TEMP/cycle293-original-snapshot" --evidence "$RUNNER_TEMP/cycle293-submitted-evidence" --repository "${{ github.repository }}" --revision "${{ inputs.candidate_revision }}" --workflow-sha "${{ github.workflow_sha }}" --output "$RUNNER_TEMP/cycle293-isolated-verdict.json"
       - name: Upload isolated receipt verdict
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
