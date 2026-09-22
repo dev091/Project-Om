@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "cycle": 296,
+  "task": "P1-S01",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle296_p1s01_governance_review",
+  "started_at_utc": "2026-09-22T17:38:01Z",
+  "completed_at_utc": "2026-09-22T17:45:14Z",
+  "target": {
+    "pr": 242,
+    "head": "5afd1e7bd3b01603bbc99ccefaa6f2fd617e4cea",
+    "tree": "9a5cded500c6f64fcd852d68d86c17a32f5a2e75",
+    "parent": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft": true,
+    "open": true,
+    "merged": false,
+    "changed_files": 9,
+    "exact_local_blob_match": "9/9"
+  },
+  "source_blobs": {
+    ".github/workflows/cycle293-exact-revision-dispatch.yml": "16a4e1e0ee7d9834d35dc0b20f804abd58e1fea5",
+    "requirements-cycle296.lock": "8d31c9ba442afd7ed19033a5715e99a0e63852cc",
+    "scripts/cycle293_authority.py": "7cd8970c98fe7ef48e3904eb782cb6b1a3ebe679",
+    "scripts/cycle293_finalize.py": "cee3cdf08f4600ab0d67e4ed9386f8e135c2c551",
+    "scripts/validate_cycle293_dispatcher.py": "c00161d7a44ceca22eaf0625548533565a993f18",
+    "tests/test_cycle293_immutable_dispatcher.py": "068c45295b41115e2427bd35dc87b769dc87cfd8",
+    "validation/cycle293-dispatcher-attack-ledger.json": "9e2e78e8ea673d44bac00258c230d3e33c50fae1",
+    "validation/cycle293-dispatcher-attack-matrix.json": "c16937731b82c9277306a7feef9b619a3942f290",
+    "validation/cycle296-environment-lock.json": "45c4fe10c2b042d382f588671bd392cf65dd778d"
+  },
+  "action_commit_resolution": {
+    "actions/checkout": "11bd71901bbe5b1630ceea73d27597364c9af683",
+    "actions/setup-python": "42375524e23c412d93fb67b49958b491fce71c38",
+    "actions/upload-artifact": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "source": "GitHub commit API"
+  },
+  "executions": [
+    {
+      "name": "compile",
+      "command": "python -m compileall -q scripts tests/test_cycle293_immutable_dispatcher.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "semantic-validator",
+      "command": "python scripts/validate_cycle293_dispatcher.py .github/workflows/cycle293-exact-revision-dispatch.yml",
+      "exit_code": 0,
+      "result": "PASS",
+      "log_sha256": "233c393f8301f30ed5eb71d0634476a18bcea4c4d68304bc03c7250dc6f205f0",
+      "log_bytes": 51
+    },
+    {
+      "name": "unprepared-host-targeted",
+      "command": "python -m unittest tests.test_cycle293_immutable_dispatcher -v",
+      "exit_code": 1,
+      "result": "16/17 PASS; environment lock correctly failed for missing/version-mismatched host packages",
+      "log_sha256": "1660b1d1db1befa500fc39212d497c0a556752e1b7c25acb66c23f51debcc068",
+      "log_bytes": 3896
+    },
+    {
+      "name": "isolated-lock-install",
+      "command": "python -m pip install --target <isolated> -r requirements-cycle296.lock",
+      "exit_code": 0,
+      "result": "22 pinned versions installed from cache/index"
+    },
+    {
+      "name": "intended-env-targeted",
+      "command": "PYTHONPATH=<isolated> python -m unittest tests.test_cycle293_immutable_dispatcher -v",
+      "exit_code": 0,
+      "result": "17/17 PASS",
+      "log_sha256": "a0d1650bb1bfd4c2457d15b4ce0e9647a68d75d7f5b90967e3d19b138287098d",
+      "log_bytes": 3184
+    },
+    {
+      "name": "intended-env-full",
+      "command": "PYTHONPATH=<isolated> python -m unittest discover -s tests -p 'test_*.py' -v",
+      "exit_code": 0,
+      "result": "58/58 PASS",
+      "log_sha256": "3f715fa2e90aacc4137d8b77def2cf50a90881ce6c9590fd2ccbfcc97b33a70e",
+      "log_bytes": 9164
+    },
+    {
+      "name": "independent-final-evidence-adversarial-matrix",
+      "command": "python cycle296-p1s01-adversarial.py",
+      "exit_code": 1,
+      "result": "8 cases; 8 false accepts; 0 false rejects",
+      "log_sha256": "f1e9cdeafe2d2190d46b428a2955e43d70e6ad0f6d9781f118872cf9de46c453",
+      "log_bytes": 1648
+    }
+  ],
+  "independent_cases": [
+    "empty-placeholder-operational-contract",
+    "invalid-dispatcher-proof",
+    "contradictory-candidate-identities",
+    "stale-invalid-operations-head",
+    "failed-environment-verdict",
+    "failed-command-metadata",
+    "over-limit-command-metadata",
+    "log-digest-contradiction"
+  ],
+  "observed_ci": {
+    "run_id": 35760512687,
+    "workflow": "Research-99 Core CI",
+    "result": "success",
+    "checkout_sha": "82356663e304f02a9b143914d93489da77501518",
+    "classification": "synthetic PR merge only",
+    "merge_parents": [
+      "5afd1e7bd3b01603bbc99ccefaa6f2fd617e4cea",
+      "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+    ],
+    "tests": "58/58 PASS",
+    "exact_operational_artifacts": 0
+  },
+  "measured_constraints": {
+    "requirements_nonblank_lines": 22,
+    "requirements_hash_lines": 0,
+    "pip_require_hashes": false,
+    "source_bodies": "UNVERIFIED_0_OF_4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY",
+    "phase": "IN_PROGRESS"
+  },
+  "verdict": "REJECT"
+}
