@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "cycle_id": "20260922T232727Z-cycle302-p1i01-full-artifact-verifier",
+  "task_id": "P1-I01",
+  "runtime_id": "/root/cycle302_p1i01_full_artifact_verifier",
+  "role": "software_engineering::reliability_engineer",
+  "status": "LOCAL_GREEN_NOT_ACCEPTED",
+  "source": {
+    "antecedent_pr": 246,
+    "antecedent_revision": "c147e4d7a25e071df5a730ed0c17350b9bdfd259",
+    "antecedent_tree": "7ecb04a251bfc66f58d502869c698c803bf6b163",
+    "pr": 247,
+    "branch": "cycle302-p1i01-complete-evidence-verifier",
+    "revision": "b5b85ba95ffb476b219d8333055d640e1a836070",
+    "tree": "c3e3027bc1b2f3ba5897312c9fe67e183406e81c",
+    "parent": "82305db6f210d1f19dd35a8338c55b1d58035df8",
+    "base_branch": "cycle299-p1i01-executor-ref-repair-blocked",
+    "base_revision": "c147e4d7a25e071df5a730ed0c17350b9bdfd259",
+    "changed_files": 4,
+    "blob_identities": {
+      ".github/workflows/cycle293-exact-revision-dispatch.yml": {
+        "git_blob_sha": "103912cc1108f134758d2812c7f7951145930f9c",
+        "sha256": "02afa8f2faa664653b9c5d14b24088fb3eaf1e8642cdfdc8c47a5c1375fc6928",
+        "bytes": 22214
+      },
+      "scripts/cycle300_receipt_verifier.py": {
+        "git_blob_sha": "2ab5481090aa71ff4fbed3ae297dde0bf05dfb2f",
+        "sha256": "ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff",
+        "bytes": 10155
+      },
+      "scripts/validate_cycle293_dispatcher.py": {
+        "git_blob_sha": "53f2529d4e619f4381787f73759407826f82e347",
+        "sha256": "4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca",
+        "bytes": 21227
+      },
+      "tests/test_cycle300_receipt_verifier.py": {
+        "git_blob_sha": "78f8452fd850d166abf01c73cf12ff5ceca9d8df",
+        "sha256": "996fcc158bfe8a1306e0c5bbe7bf207151f5ccc5ba391ff89ea4a2ef30f95a3e",
+        "bytes": 5542
+      }
+    }
+  },
+  "validation": {
+    "validator": "PASS",
+    "compile": "PASS",
+    "focused_runs": [
+      {
+        "passed": 37,
+        "failed": 0
+      },
+      {
+        "passed": 37,
+        "failed": 0
+      }
+    ],
+    "attack_matrix_runs": [
+      {
+        "cases": 83,
+        "rejected": 83,
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "unexecuted": 0
+      },
+      {
+        "cases": 83,
+        "rejected": 83,
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "unexecuted": 0
+      }
+    ],
+    "full_suite": {
+      "passed": 78,
+      "failed": 0
+    },
+    "hash_locked_wheels": {
+      "installed": 22,
+      "expected": 22,
+      "wrong_hash_exit": 1
+    },
+    "cycle301_minimal_fixture": "REJECTED_MEMBER_SET_MISMATCH",
+    "exact_head_workflow_runs": 0
+  },
+  "boundaries": {
+    "operational_run": false,
+    "operational_artifact": false,
+    "safety_review": false,
+    "metrology_review": false,
+    "authority_or_readiness_published": false,
+    "merged": false,
+    "dispatched": false
+  },
+  "phase1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY",
+  "next": "Independent Safety and Metrology review of exact PR247 head; an exact three-job run and artifact inspection remain required after accepted source review and authorized workflow availability."
+}
