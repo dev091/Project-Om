@@ -656,6 +656,15 @@ class FinalizerBehaviorTests(unittest.TestCase):
                 self.assertEqual(json.loads((root / "finalization.json").read_text())["verdict"],
                                  "FAIL_INVALID_EVIDENCE")
 
+    def test_unavailable_trusted_authenticator_retains_failure_record(self):
+        with tempfile.TemporaryDirectory() as td:
+            runner = Path(td)
+            root = self.seed_valid_operational(runner)
+            with patch("scripts.cycle293_finalize._repository_context", side_effect=ImportError("missing")):
+                self.assertEqual(finalize(root, runner, "success", "", OPERATIONAL_REQUIRED, True), 1)
+            self.assertEqual(json.loads((root / "finalization.json").read_text())["verdict"],
+                             "FAIL_INVALID_EVIDENCE")
+
 
 class WorkflowMutationTests(unittest.TestCase):
     @classmethod

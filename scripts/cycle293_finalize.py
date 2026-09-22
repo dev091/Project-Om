@@ -492,7 +492,7 @@ def _single_hex(path: Path) -> str:
 def _semantic_evidence(root: Path) -> dict:
     try:
         authenticated_dispatcher, authenticated_candidate = _authenticate_repository(root)
-    except (KeyError, OSError, subprocess.CalledProcessError, RuntimeError) as exc:
+    except (ImportError, KeyError, OSError, subprocess.CalledProcessError, RuntimeError) as exc:
         raise ValueError("REPOSITORY_REAUTHENTICATION_FAILED") from exc
     requested = _single_hex(root / "requested-revision.txt")
     tree = _single_hex(root / "authenticated-tree.txt")
