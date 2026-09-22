@@ -29,6 +29,7 @@ from scripts.cycle293_authority import (
 )
 from scripts.cycle293_finalize import (
     COMMAND_LABELS,
+    COMMAND_ENVIRONMENT,
     COMMAND_TIMEOUTS,
     HARD_AGGREGATE_OUTPUT_BYTES,
     OPERATIONAL_REQUIRED,
@@ -439,6 +440,7 @@ class FinalizerBehaviorTests(unittest.TestCase):
                     "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_WORKFLOW_SHA",
                     "GITHUB_WORKSPACE", "RUNNER_TEMP", "PYTHONPYCACHEPREFIX",
                 )},
+                "command_environment": COMMAND_ENVIRONMENT,
                 "timeout_seconds": COMMAND_TIMEOUTS[label],
                 "max_output_bytes": 262144,
                 "aggregate_max_bytes": HARD_AGGREGATE_OUTPUT_BYTES,
@@ -622,6 +624,7 @@ class FinalizerBehaviorTests(unittest.TestCase):
             root = self.seed_valid_operational(runner)
             for field, value in (("timeout_seconds", 1), ("max_output_bytes", 1),
                                  ("cwd", "/tmp/unrelated"),
+                                 ("command_environment", {**COMMAND_ENVIRONMENT, "PYTHONHASHSEED": "1"}),
                                  ("execution_environment", {**json.loads(
                                      (root / "install.json").read_text()
                                  )["execution_environment"], "GITHUB_REF": "refs/heads/attacker"})):

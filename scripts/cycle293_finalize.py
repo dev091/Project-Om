@@ -85,6 +85,11 @@ COMMAND_TIMEOUTS = {
     "water-output": 30, "water-golden": 30, "full-suite": 300,
 }
 
+COMMAND_ENVIRONMENT = {
+    "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+    "PYTHONHASHSEED": "0", "PYTHONNOUSERSITE": "1",
+}
+
 
 def _repository_context():
     # When staged, Python imports from the immutable trusted directory first.
@@ -228,7 +233,9 @@ def bounded_run(
         raise ValueError("AGGREGATE_OUTPUT_LIMIT_EXHAUSTED")
 
     process = subprocess.Popen(
-        list(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True
+        list(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        start_new_session=True, cwd=Path.cwd().resolve(),
+        env={**os.environ, **COMMAND_ENVIRONMENT} if label in COMMAND_LABELS else os.environ.copy(),
     )
     assert process.stdout is not None
     os.set_blocking(process.stdout.fileno(), False)
@@ -300,6 +307,7 @@ def bounded_run(
                 "GITHUB_WORKSPACE", "RUNNER_TEMP", "PYTHONPYCACHEPREFIX",
             )
         },
+        "command_environment": COMMAND_ENVIRONMENT if label in COMMAND_LABELS else {},
         "timeout_seconds": timeout_seconds,
         "max_output_bytes": max_output_bytes,
         "aggregate_max_bytes": aggregate_max_bytes,
@@ -583,6 +591,7 @@ def _semantic_evidence(root: Path) -> dict:
     for label in COMMAND_LABELS:
         metadata = _json_object(root / f"{label}.json", {
             "schema_version", "label", "ordinal", "command", "cwd", "execution_environment",
+            "command_environment",
             "timeout_seconds", "max_output_bytes",
             "aggregate_max_bytes", "observed_bytes", "observed_sha256", "retained_bytes",
             "truncated", "process_returncode", "status",
@@ -611,6 +620,7 @@ def _semantic_evidence(root: Path) -> dict:
             or not all(metadata["execution_environment"].values())
             or metadata["execution_environment"]["GITHUB_WORKSPACE"] != metadata["cwd"]
             or metadata["execution_environment"]["RUNNER_TEMP"] != str(root.parent)
+            or metadata["command_environment"] != COMMAND_ENVIRONMENT
             or type(metadata["timeout_seconds"]) is not int
             or not 1 <= metadata["timeout_seconds"] <= HARD_TIMEOUT_SECONDS
             or type(metadata["max_output_bytes"]) is not int
