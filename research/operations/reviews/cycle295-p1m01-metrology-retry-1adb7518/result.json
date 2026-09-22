@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "run_identity": "cycle295-p1m01-metrology-retry-1adb7518",
+  "task_id": "P1-M01",
+  "team": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "runtime_id": "/root/cycle295_p1m01_metrology_retry",
+  "started_at": "2026-09-22T16:01:55Z",
+  "completed_at": "2026-09-22T16:07:49Z",
+  "repository": "dev091/Project-Om",
+  "pr": 241,
+  "exact_head": "1adb7518cd963da0e93ea95528848370144257a1",
+  "exact_tree": "3654344a7ed0dbaa0bd4051edd82a647e562762a",
+  "parent_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "verdict": "REJECT",
+  "operational_state": "NO_DISPATCH_NOT_ACCEPTED",
+  "replay": {
+    "compile": "PASS",
+    "validator": "PASS",
+    "targeted_runs": [
+      {
+        "tests": 14,
+        "passed": 14,
+        "pycache": "external-a"
+      },
+      {
+        "tests": 14,
+        "passed": 14,
+        "pycache": "external-b"
+      }
+    ],
+    "attack_matrix": {
+      "cases": 72,
+      "rejected": 72,
+      "false_accepts": 0,
+      "false_rejects": 0
+    },
+    "initial_full_environment_control": {
+      "executed_tests": 53,
+      "errors": 1,
+      "error": "ModuleNotFoundError: fastapi",
+      "retained": true
+    },
+    "diagnosed_full_replay": {
+      "tests": 55,
+      "passed": 55,
+      "errors": 0
+    },
+    "source_pre_post": "BYTE_IDENTICAL",
+    "relative_manifest_sha256": "d925e9830814ba74926ed70c5c7ccb4b89bba0a9b0ada2bad8f1f22104751604"
+  },
+  "generic_ci": {
+    "run_id": 35677527127,
+    "job_id": 106587054047,
+    "conclusion": "success",
+    "tests": 55,
+    "checkout_commit": "1b99118aa581fbc3945cd752a99c9af47bf746d8",
+    "checkout_kind": "PR_SYNTHETIC_MERGE",
+    "checkout_tree": "3654344a7ed0dbaa0bd4051edd82a647e562762a",
+    "tree_equal_to_candidate": true,
+    "exact_head_identity": false,
+    "artifacts": 0
+  },
+  "rejection_findings": [
+    "M1 mutable and incompletely recorded runner/action/Python dependency environment",
+    "M2 no repository-enforced per-command or aggregate output-byte bound",
+    "M3 no exact operational dispatcher/finalization/artifact run"
+  ],
+  "constraints": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies": "UNVERIFIED_0_OF_4",
+    "vishnu": "NOT_GRANTED",
+    "mahesh": "DIGITAL_ONLY"
+  }
+}
