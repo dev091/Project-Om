@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260922T001632Z-cycle292-typed-dispatcher-recovery",
+  "task_id": "P1-I01",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle292_typed_dispatcher_recovery",
+  "started_at": "2026-09-22T00:16:32Z",
+  "status": "running",
+  "source_provenance": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "operations": "5610bb43b9212923f4c2f07ec966ef952fa2a2e5",
+    "cycle291_rejected_pr": 239,
+    "cycle291_rejected_head": "53dd58a983f8f2abdb4259a3d96ef55e3c99b89a"
+  },
+  "ownership": {
+    "branch": "feat/cycle292-typed-dispatcher-recovery",
+    "paths": [
+      ".github/workflows/cycle292-exact-revision-dispatch.yml",
+      "scripts/cycle292_authority.py",
+      "scripts/cycle292_finalize.py",
+      "scripts/validate_cycle292_dispatcher.py",
+      "tests/test_cycle292_typed_dispatcher.py",
+      "validation/cycle292-dispatcher-attack-ledger.json"
+    ],
+    "exclusive_check": "operations unchanged and no cycle292 branch before publication"
+  },
+  "acceptance": "typed repository-backed authority and atomic finalizer; 44/44 regression matrix; no dispatch/merge/authority publication"
+}
