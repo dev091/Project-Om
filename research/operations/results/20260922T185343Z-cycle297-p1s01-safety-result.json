@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "cycle": 297,
+  "task": "P1-S01",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle297_p1s01_review",
+  "started_at_utc": "2026-09-22T18:45:01Z",
+  "completed_at_utc": "2026-09-22T18:53:43Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pr": 243,
+    "state": "OPEN_DRAFT_UNMERGED",
+    "head": "188c7e3a836a2afb0d98a15adbc06b3090fba28d",
+    "tree": "1f5097356916e37d380e90327dad0c598c2ca991",
+    "parent": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "changed_files": 10
+  },
+  "provenance": {
+    "github_path_blob_sha256_bytes_match": "10/10",
+    "operations_predecessor": "50b0a460167c726b43b8d4934071d4af43833147"
+  },
+  "committed_replay": {
+    "validator": "PASS",
+    "compile": "PASS",
+    "focused": {
+      "passed": 19,
+      "total": 19
+    },
+    "matrix": {
+      "passed": 80,
+      "total": 80,
+      "executed": 80,
+      "false_accepts": 0,
+      "false_rejects": 0,
+      "unexecuted": 0
+    },
+    "full_suite": {
+      "passed": 60,
+      "total": 60
+    }
+  },
+  "independent_matrix": {
+    "cases": 14,
+    "expected_accepts": 1,
+    "actual_accepts": 4,
+    "false_accepts": 3,
+    "false_rejects": 0,
+    "false_accept_case_ids": [
+      "no-op-command-substitution",
+      "self-consistent-stale-repository-proofs",
+      "forged-structurally-consistent-dispatcher-proof"
+    ],
+    "correct_reject_case_ids": [
+      "blank-dispatcher-identity",
+      "contradictory-candidate-tree",
+      "command-failure",
+      "command-timeout",
+      "command-output-overflow",
+      "altered-log-digest",
+      "missing-candidate-proof",
+      "duplicate-case-id",
+      "missing-case-id",
+      "unexecuted-case-anchor"
+    ],
+    "output_sha256": "1028c5b2b0ce66e3244d75305e649168a3d82024b1cab8f5a6799c52e9548368",
+    "output_bytes": 2608
+  },
+  "dependencies": {
+    "requirements": 22,
+    "pinned": 22,
+    "hashed": 22,
+    "workflow_require_hashes": true,
+    "workflow_only_binary": true
+  },
+  "exact_operational_evidence": {
+    "qualifying_runs": 0,
+    "qualifying_artifacts": 0
+  },
+  "verdict": "REJECT",
+  "acceptance": false,
+  "review_ready": false,
+  "blockers": [
+    "required labels are not bound to canonical authorized command identities",
+    "candidate repository and operations truth can be replaced by self-consistent stale values",
+    "dispatcher repository/module identities can be forged as a coherent proof set",
+    "exact-head operational artifact is absent"
+  ],
+  "falsification": [
+    "bind every required label to canonical argv or authenticated command-spec digest",
+    "reauthenticate final candidate, operations, dispatcher, path, blob, SHA-256, size and bytes against immutable repository objects",
+    "reject all three independent false-accept regressions without new false rejects",
+    "verify one authorized exact-head operational artifact independently"
+  ],
+  "mutations": {
+    "dispatch": 0,
+    "retry": 0,
+    "merge": 0,
+    "pr": 0,
+    "authority_publication": 0,
+    "readiness_publication": 0,
+    "permissions": 0,
+    "credentials": 0,
+    "deployments": 0,
+    "other_repositories": 0
+  },
+  "phase1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY"
+}
