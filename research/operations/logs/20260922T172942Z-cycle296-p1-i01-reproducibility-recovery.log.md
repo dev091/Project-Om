@@ -47,7 +47,7 @@ Verified action sources (accessed 2026-09-22):
 | `scripts/validate_cycle293_dispatcher.py` | `c00161d7a44ceca22eaf0625548533565a993f18` | `2ba81d28341685a85a60a89d7c36b9935822b7b360c200c5934fd58dfb39f8e2` | 14621 |
 | `tests/test_cycle293_immutable_dispatcher.py` | `068c45295b41115e2427bd35dc87b769dc87cfd8` | `3e7fa6751ca6f308dd80fa7f1b5f57cbdd8f56156251d098e3f3e643cf00051a` | 23458 |
 | `validation/cycle293-dispatcher-attack-ledger.json` | `9e2e78e8ea673d44bac00258c230d3e33c50fae1` | `4a7e5806339fe4841b759d9c080d11f6936e423c31fb58a1302726b41109835c` | 931 |
-| `validation/cycle293-dispatcher-attack-matrix.json` | `c16937731b82c9277306a7feef9b619a3942f290` | `6c5567852aee67dd48b7e9ae22ddfdcc6e1120f0fbba56a3e5cf830ded545` | 6822 |
+| `validation/cycle293-dispatcher-attack-matrix.json` | `c16937731b82c9277306a7feef9b619a3942f290` | `6c5567852aee67dd48b7e9ae8ae22ddfdcc6e1120f0fbba56a3e5cf830ded545` | 6822 |
 | `requirements-cycle296.lock` | `8d31c9ba442afd7ed19033a5715e99a0e63852cc` | `6fb297563d22ca9c183d27cd62406c5434b7350d8e22691b2da14a5ec08394ba` | 385 |
 | `validation/cycle296-environment-lock.json` | `45c4fe10c2b042d382f588671bd392cf65dd778d` | `9328318eec3a49cccf7e35d4309911cf279d39a01fb935c77775df3f344d09fd` | 1142 |
 
@@ -65,3 +65,5 @@ Verified action sources (accessed 2026-09-22):
 No dispatch, merge, authority/readiness publication, accepted verdict, permission/credential/billing mutation, deployment, paid API, external message or physical action occurred. Exact operational artifacts remain absent by design; candidate source explicitly fails closed on that absence. Package versions are exactly locked and the lock file is checksummed, but PyPI distribution-file hashes are not claimed. The hosted runner selector is fixed but its resolved image is only runtime-observed because GitHub does not support a hosted image digest in `runs-on` syntax.
 
 Falsify this local-green disposition if any independent review finds a mutation accepted, a missing/oversized operational artifact accepted, a command capable of bypassing the trusted bounded runner, a dependency/environment identity mismatch accepted, a source blob mismatch, or a purported exact run that checks out anything other than frozen head `5afd1e7bd3b01603bbc99ccefaa6f2fd617e4cea` with required artifacts. Phase 1 remains `IN_PROGRESS`; source bodies `UNVERIFIED_0_OF_4`; Vishnu `NOT_GRANTED`; Mahesh `DIGITAL_ONLY`.
+
+Correction provenance: the first operations commit for this log omitted the three characters `8ae` while transcribing the attack-matrix SHA-256. The source blob and repository read-back were correct; this successor operations commit records the full 64-hex digest shown above and retains the erroneous predecessor in Git history.
