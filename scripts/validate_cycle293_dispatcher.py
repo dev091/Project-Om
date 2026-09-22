@@ -24,6 +24,10 @@ FINALIZER_BYTES = 40635
 CHECKOUT_ACTION = "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
 SETUP_PYTHON_ACTION = "actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38"
 UPLOAD_ACTION = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+DOWNLOAD_ACTION = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+ISOLATED_VERIFIER = "scripts/cycle300_receipt_verifier.py"
+ISOLATED_VERIFIER_SHA256 = "83f9d601c34cc0caaa4b9d897f58cc8d771485d19eb2999ad1591231d6188611"
+ISOLATED_VERIFIER_BYTES = 4153
 TRUSTED_PYTHON = "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python"
 TRUSTED_FIELDS = {
     "DISPATCH_REPOSITORY", "DISPATCH_REF", "DISPATCH_WORKFLOW_SHA", "CHECKOUT_HEAD",
@@ -68,6 +72,15 @@ def validate_modules(root: Path, errors: list[str]) -> None:
         )
         if not expected.issubset(names):
             errors.append(f"module-functions:{relative}")
+    try:
+        verifier_bytes = (root / ISOLATED_VERIFIER).read_bytes()
+        verifier_tree = ast.parse(verifier_bytes.decode("utf-8"))
+        if (len(verifier_bytes) != ISOLATED_VERIFIER_BYTES
+                or hashlib.sha256(verifier_bytes).hexdigest() != ISOLATED_VERIFIER_SHA256
+                or "verify" not in _function_names(verifier_tree)):
+            errors.append("isolated-verifier-identity")
+    except (OSError, UnicodeDecodeError, SyntaxError):
+        errors.append("isolated-verifier-invalid")
     try:
         validator_tree = ast.parse((root / VALIDATOR).read_text(encoding="utf-8"))
     except (OSError, SyntaxError):
@@ -133,9 +146,55 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     }:
         errors.append("concurrency")
     jobs = mapping(top.get("jobs"), "jobs", errors)
-    if set(jobs) != {"exact-revision-evidence"}:
-        errors.append("single-job")
+    if set(jobs) != {"remote-snapshot", "exact-revision-evidence", "verify-isolated-receipt"}:
+        errors.append("isolated-jobs")
     job = mapping(jobs.get("exact-revision-evidence"), "job", errors)
+    snapshot = mapping(jobs.get("remote-snapshot"), "snapshot-job", errors)
+    verifier = mapping(jobs.get("verify-isolated-receipt"), "verifier-job", errors)
+    if (job.get("needs") != "remote-snapshot"
+            or job.get("outputs") != {"artifact_id": "${{ steps.evidence-upload.outputs.artifact-id }}"}
+            or snapshot.get("outputs") != {"artifact_id": "${{ steps.snapshot-upload.outputs.artifact-id }}"}
+            or verifier.get("needs") != ["remote-snapshot", "exact-revision-evidence"]
+            or verifier.get("if") != "${{ always() && needs.remote-snapshot.result == 'success' && needs.exact-revision-evidence.result == 'success' }}"):
+        errors.append("isolated-job-dependencies")
+    snapshot_steps = snapshot.get("steps")
+    verifier_steps = verifier.get("steps")
+    if not isinstance(snapshot_steps, list) or not isinstance(verifier_steps, list):
+        errors.append("isolated-steps")
+        snapshot_steps, verifier_steps = [], []
+    if ("permissions" in snapshot or "permissions" in verifier
+            or snapshot.get("runs-on") != "ubuntu-24.04" or verifier.get("runs-on") != "ubuntu-24.04"
+            or len(snapshot_steps) != 3 or len(verifier_steps) != 5
+            or snapshot_steps[0].get("uses") != CHECKOUT_ACTION
+            or snapshot_steps[0].get("with", {}).get("ref") != "main"
+            or verifier_steps[0].get("uses") != CHECKOUT_ACTION
+            or verifier_steps[0].get("with", {}).get("ref") != "main"
+            or snapshot_steps[2].get("id") != "snapshot-upload"
+            or snapshot_steps[2].get("uses") != UPLOAD_ACTION
+            or snapshot_steps[2].get("with", {}).get("path") != "${{ runner.temp }}/cycle293-snapshot/remote-ref-receipt.json"
+            or verifier_steps[1].get("uses") != DOWNLOAD_ACTION
+            or verifier_steps[2].get("uses") != DOWNLOAD_ACTION
+            or verifier_steps[1].get("with", {}).get("artifact-ids") != "${{ needs.remote-snapshot.outputs.artifact_id }}"
+            or verifier_steps[2].get("with", {}).get("artifact-ids") != "${{ needs.exact-revision-evidence.outputs.artifact_id }}"
+            or verifier_steps[4].get("uses") != UPLOAD_ACTION):
+        errors.append("isolated-artifact-contract")
+    if snapshot_steps and (
+        snapshot_steps[1].get("env") != {
+            "CANDIDATE_REVISION": "${{ inputs.candidate_revision }}",
+            "SNAPSHOT": "${{ runner.temp }}/cycle293-snapshot",
+        }
+        or 'python scripts/cycle293_authority.py remote-receipt --candidate "$CANDIDATE_REVISION"' not in snapshot_steps[1].get("run", "")
+        or 'test "$(git rev-parse HEAD)" = "${{ github.workflow_sha }}"' not in snapshot_steps[1].get("run", "")
+        or '[[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]' not in snapshot_steps[1].get("run", "")
+        or '${{ inputs.candidate_revision }}' in snapshot_steps[1].get("run", "")
+    ):
+        errors.append("trusted-snapshot-acquisition")
+    if verifier_steps and (
+        f"printf '%s  %s\\n' '{ISOLATED_VERIFIER_SHA256}' scripts/cycle300_receipt_verifier.py | sha256sum -c -" not in active_lines(verifier_steps[3].get("run", ""))
+        or not any(line.startswith('python scripts/cycle300_receipt_verifier.py --snapshot ') for line in active_lines(verifier_steps[3].get("run", "")))
+        or '--workflow-sha "${{ github.workflow_sha }}"' not in verifier_steps[3].get("run", "")
+    ):
+        errors.append("trusted-isolated-verification")
     if "permissions" in job or job.get("timeout-minutes") != "20" or job.get("runs-on") != "ubuntu-24.04":
         errors.append("job-contract")
     expected_env = {
@@ -282,6 +341,7 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     upload = [step for step in steps if step.get("name") == "Upload immutable exact-revision evidence"]
     if (
         len(upload) != 1 or upload[0].get("if") != "${{ always() }}"
+        or upload[0].get("id") != "evidence-upload"
         or upload[0].get("uses") != UPLOAD_ACTION
         or upload[0].get("with", {}).get("path") != "${{ runner.temp }}/cycle293-evidence"
         or upload[0].get("with", {}).get("if-no-files-found") != "error"
