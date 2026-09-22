@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "cycle_id": "20260922T223209Z-cycle301-p1m01-pr246",
+  "task_id": "P1-M01",
+  "status": "completed",
+  "verdict": "REJECT",
+  "role": {
+    "team": "metrology_verification",
+    "role": "reproducibility_reviewer",
+    "runtime_id": "/root/cycle301_p1m01_pr246_metrology"
+  },
+  "started_at": "2026-09-22T22:32:09Z",
+  "completed_at": "2026-09-22T22:33:29Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pr": 246,
+    "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "head": "c147e4d7a25e071df5a730ed0c17350b9bdfd259",
+    "tree": "7ecb04a251bfc66f58d502869c698c803bf6b163",
+    "parent": "8fdb30415cbc162a3d6d68a5b4fc637f93c85f13",
+    "changed_paths": 12,
+    "exact_identities": 12,
+    "total_bytes": 185043,
+    "aggregate_sha256": "039409744e54c18e4a1ec6e5bfe441a75ba152a4f8f430d8b1deb8efb67768d1"
+  },
+  "tests": {
+    "offline_hash_install": {
+      "artifacts": 22,
+      "passed": true
+    },
+    "wrong_hash": {
+      "exit_code": 1,
+      "rejected": true
+    },
+    "validator": "PASS",
+    "compile": "PASS",
+    "focused_runs": [
+      {
+        "passed": 32,
+        "total": 32,
+        "seconds": 99.168
+      },
+      {
+        "passed": 32,
+        "total": 32,
+        "seconds": 93.128
+      }
+    ],
+    "matrix_runs": [
+      {
+        "cases": 83,
+        "rejected": 83,
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "unexecuted": 0
+      },
+      {
+        "cases": 83,
+        "rejected": 83,
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "unexecuted": 0
+      }
+    ],
+    "matrix_projection_sha256": "dc77cdd52b0ff7826a77b4e6c8f94354fccf7abf0a36984efee38756e4123b47",
+    "full_suite": {
+      "passed": 73,
+      "total": 73,
+      "seconds": 95.163
+    }
+  },
+  "independent_falsification": {
+    "case": "minimal-untrusted-artifact-without-operational-evidence",
+    "expected": "REJECT",
+    "actual": "PASS_ISOLATED_RECEIPT",
+    "false_accepts": 1,
+    "command_logs": 0,
+    "command_metadata": 0,
+    "environment": false,
+    "candidate_authority_proof": false,
+    "authenticated_tree": false,
+    "clean_state": false
+  },
+  "workflow_evidence": {
+    "generic_run_id": 35785261702,
+    "generic_checkout": "d633cd1540e4c4de9cac6bef850c40fff129070c",
+    "generic_jobs": 1,
+    "generic_artifacts": 0,
+    "exact_three_job_runs": 0,
+    "exact_three_job_artifacts": 0
+  },
+  "blockers": [
+    "fresh verifier accepts a minimal forged PASS artifact without command/log/environment/proof/clean-state evidence",
+    "fresh verifier does not independently recompute repository/operations object identities or complete checksum graph",
+    "exact frozen-head three-job operational run and downloaded artifacts are absent"
+  ],
+  "phase1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY"
+}
