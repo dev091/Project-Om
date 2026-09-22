@@ -1,0 +1,34 @@
+{
+    "schema_version": "1.0",
+    "cycle_id": "20260922T171158Z",
+    "run_id": "20260922T171158Z-cycle296-p1-i01-reproducibility-recovery",
+    "status": "running",
+    "started_at": "2026-09-22T17:11:58.416Z",
+    "execution_reference": "/root/cycle296_reproducibility_recovery",
+    "backend": "ChatGPT task-scoped collaboration agent",
+    "task_id": "P1-I01-reproducibility-recovery/software_engineering::reliability_engineer",
+    "agent_id": "software_engineering::reliability_engineer",
+    "team_id": "software_engineering",
+    "role": "reliability_engineer",
+    "question": "Create a separately versioned successor to the exact PR #241 rejection, remediating only immutable action/environment selection, bounded command output/time, and fail-closed exact operational evidence requirements.",
+    "source_context": {
+        "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+        "main_tree": "c5dfc94d4eff8e145ec966430955600da6da55ee",
+        "pr1_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+        "pr2_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+        "pr3_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e",
+        "rejected_pr241_revision": "1adb7518cd963da0e93ea95528848370144257a1",
+        "rejected_pr241_tree": "3654344a7ed0dbaa0bd4051edd82a647e562762a",
+        "metrology_rejection_revision": "96f0e530a4f03d248d958dfb663bc3409820a23e",
+        "operations_revision": "58e162fedeb2bc54e963668766d79f3bc47ebc0c"
+    },
+    "acceptance_criteria": [
+        "Preserve PR #241 unchanged and rejected; recover its seven files by exact repository identities into an exact-main reconstruction.",
+        "Pin third-party actions to full commits and use the most reviewable fixed hosted runner selector supported by GitHub syntax.",
+        "Bind an exact transitive dependency lock and checksummed environment manifest.",
+        "Enforce deterministic per-command and aggregate time/output limits with explicit over-limit regressions.",
+        "Fail closed when exact operational evidence artifacts are absent or oversized.",
+        "Pass compile, semantic/YAML validation, retained targeted cases, new blocker regressions, full exact-main gate, clean pre/post, and exact blob read-back before publication."
+    ],
+    "ownership": "Fresh successor source branch and draft PR only; no PR #241 mutation, workflow dispatch, merge, authority/readiness publication, permissions, credentials, billing, deployment, external message, paid API or physical action."
+}
