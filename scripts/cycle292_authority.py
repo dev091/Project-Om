@@ -253,6 +253,8 @@ def verify_candidate(
     paths = [item.path for item in identities]
     if len(paths) != len(set(paths)):
         fail("REQUIRED_FILES_DUPLICATE")
+    if manifest_id not in identities:
+        fail("MANIFEST_NOT_IN_CLOSURE")
     workflow = Identity.parse(authority["execution_workflow"], "WORKFLOW_IDENTITY_INVALID")
     if workflow not in identities:
         fail("WORKFLOW_NOT_IN_CLOSURE")
