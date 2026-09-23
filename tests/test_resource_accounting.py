@@ -319,8 +319,18 @@ class ExactArithmeticTests(unittest.TestCase):
             for i in range(10)
         ]
         self.assertEqual(sum_quantities(items), Decimal("1.0"))
-        # The float version of the same sum does not equal 1.0.
-        self.assertNotEqual(sum(0.1 for _ in range(10)), 1.0)
+        # The float version of the same accumulation does not equal 1.0.
+        #
+        # Deliberately accumulated in a loop rather than with sum(). CPython
+        # 3.12 gave sum() Neumaier compensated summation for floats, so
+        # sum(0.1 for _ in range(10)) is exactly 1.0 from 3.12 onward and this
+        # assertion would pass for the wrong reason on the pinned interpreter
+        # while still failing on 3.11. Plain accumulation drifts on every
+        # version, which is the property the Decimal ledger exists to avoid.
+        accumulated = 0.0
+        for _ in range(10):
+            accumulated += 0.1
+        self.assertNotEqual(accumulated, 1.0)
 
     def test_float_values_are_rejected_for_conserved_quantities(self):
         with self.assertRaises(ValueError) as ctx:
