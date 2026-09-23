@@ -1,0 +1,65 @@
+test_pna_contract (unittest.loader._FailedTest.test_pna_contract) ... ERROR
+test_evidence_contract (unittest.loader._FailedTest.test_evidence_contract) ... ERROR
+test_evidence_redteam_cycle8 (unittest.loader._FailedTest.test_evidence_redteam_cycle8) ... ERROR
+test_definitions_and_queue_are_not_running (tests.test_operations.OperationsTests.test_definitions_and_queue_are_not_running) ... ok
+test_duplicate_definitions_and_backlog_mismatch_rejected (tests.test_operations.OperationsTests.test_duplicate_definitions_and_backlog_mismatch_rejected) ... ok
+test_duplicate_execution_id_rejected (tests.test_operations.OperationsTests.test_duplicate_execution_id_rejected) ... ok
+test_exact_roster_and_question_mapping (tests.test_operations.OperationsTests.test_exact_roster_and_question_mapping) ... ok
+test_failed_batch_does_not_partially_modify_input (tests.test_operations.OperationsTests.test_failed_batch_does_not_partially_modify_input) ... ok
+test_failure_retains_error_and_partial_output (tests.test_operations.OperationsTests.test_failure_retains_error_and_partial_output) ... ok
+test_invalid_lifecycle_and_duplicate_results_rejected (tests.test_operations.OperationsTests.test_invalid_lifecycle_and_duplicate_results_rejected) ... ok
+test_observed_start_and_completion_leave_inputs_unchanged (tests.test_operations.OperationsTests.test_observed_start_and_completion_leave_inputs_unchanged) ... ok
+test_timestamps_and_execution_provenance_required (tests.test_operations.OperationsTests.test_timestamps_and_execution_provenance_required) ... ok
+test_unknown_and_mismatched_role_identity_rejected (tests.test_operations.OperationsTests.test_unknown_and_mismatched_role_identity_rejected) ... ok
+test_cli_reproduces_report_and_rejects_invalid_manifest (tests.test_water_reference.WaterReferenceTests.test_cli_reproduces_report_and_rejects_invalid_manifest) ... ok
+test_excess_feedstock_remains_in_inventory (tests.test_water_reference.WaterReferenceTests.test_excess_feedstock_remains_in_inventory) ... ok
+test_invalid_or_missing_inventory_is_rejected (tests.test_water_reference.WaterReferenceTests.test_invalid_or_missing_inventory_is_rejected) ... ok
+test_manifest_binding_is_stable_and_changes_with_inventory (tests.test_water_reference.WaterReferenceTests.test_manifest_binding_is_stable_and_changes_with_inventory) ... ok
+test_metadata_and_critical_assumptions_cannot_be_omitted (tests.test_water_reference.WaterReferenceTests.test_metadata_and_critical_assumptions_cannot_be_omitted) ... ok
+test_no_or_insufficient_feedstock_cannot_make_water (tests.test_water_reference.WaterReferenceTests.test_no_or_insufficient_feedstock_cannot_make_water) ... ok
+test_nonfinite_json_constant_is_rejected_at_load (tests.test_water_reference.WaterReferenceTests.test_nonfinite_json_constant_is_rejected_at_load) ... ok
+test_recorded_output_is_bound_to_the_stored_manifest (tests.test_water_reference.WaterReferenceTests.test_recorded_output_is_bound_to_the_stored_manifest) ... ok
+test_recorded_output_is_byte_identical_on_the_pinned_interpreter (tests.test_water_reference.WaterReferenceTests.test_recorded_output_is_byte_identical_on_the_pinned_interpreter) ... ok
+test_reference_accounting_and_uncertainty_are_distinct (tests.test_water_reference.WaterReferenceTests.test_reference_accounting_and_uncertainty_are_distinct) ... ok
+test_reference_state_mismatch_or_omission_fails (tests.test_water_reference.WaterReferenceTests.test_reference_state_mismatch_or_omission_fails) ... ok
+test_source_tampering_phase_swap_and_unit_magnitude_error_rejected (tests.test_water_reference.WaterReferenceTests.test_source_tampering_phase_swap_and_unit_magnitude_error_rejected) ... ok
+test_stored_manifest_reproduces_the_recorded_reference_output (tests.test_water_reference.WaterReferenceTests.test_stored_manifest_reproduces_the_recorded_reference_output)
+Phase 1 exit gate: the benchmark reproduces from the stored manifest. ... ok
+
+======================================================================
+ERROR: test_pna_contract (unittest.loader._FailedTest.test_pna_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pna_contract
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_pna_contract'
+
+
+======================================================================
+ERROR: test_evidence_contract (unittest.loader._FailedTest.test_evidence_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_evidence_contract
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_evidence_contract'
+
+
+======================================================================
+ERROR: test_evidence_redteam_cycle8 (unittest.loader._FailedTest.test_evidence_redteam_cycle8)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_evidence_redteam_cycle8
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_evidence_redteam_cycle8'
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.438s
+
+FAILED (errors=3)

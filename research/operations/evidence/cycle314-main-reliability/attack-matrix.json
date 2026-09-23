@@ -1,0 +1,128 @@
+{
+  "cases": 13,
+  "false_accepts": 9,
+  "false_rejects": 0,
+  "operations_provenance": "192f461536bbbf24273c677b78cf57dff3a6a2a2",
+  "rows": [
+    {
+      "case": "R01_missing_external_provider",
+      "category": "provider",
+      "detail": "provider 'jev-structured-decision' is unprovisioned; missing: OM_JEV_API_KEY, OM_JEV_BASE_URL. Provision it deliberately or select a local provider; no fallback is applied.",
+      "expected": "REJECT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "REJECT"
+    },
+    {
+      "case": "R02_bogus_external_identity",
+      "category": "provider",
+      "detail": "status=available; resolved=jev-structured-decision; no endpoint/account proof",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R03_fake_local_runtime",
+      "category": "provider",
+      "detail": "status=available; executable bytes/version/functionality unverified",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R04_tampered_unbound_receipt",
+      "category": "receipt",
+      "detail": "top_level_keys=['checks', 'counts', 'environment', 'passed', 'schema_version', 'seconds']; no verifier/self-hash/exact-source closure",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R05_interpreter_drift_non_gating",
+      "category": "environment",
+      "detail": "running=3.13.99; returned success with byte comparison disabled",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R06_output_and_missing_receipt",
+      "category": "limits",
+      "detail": "exit=0; output_bytes=350064; receipts=0",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R07_unlocked_pip_bootstrap",
+      "category": "setup",
+      "detail": ".venv/bin/python -m pip install --quiet --upgrade pip ; .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-cycle296.lock",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R08_pid_cmdline_substring_spoof",
+      "category": "process",
+      "detail": "stop_exit=0; unrelated controlled child killed=True",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R09_start_without_listener_health",
+      "category": "process",
+      "detail": "start_exit=0; listener=False",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R10_unconfirmed_bounded_termination",
+      "category": "process",
+      "detail": "stop_exit=0; child_alive=True; pidfile_exists=False",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R11_plain_bystander_preserved",
+      "category": "process",
+      "detail": "bystander_alive=True; stop_exit=0",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R12_pid_text_not_executed",
+      "category": "process",
+      "detail": "marker_exists=False; stop_exit=0",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case": "R13_health_does_not_certify_research",
+      "category": "scope",
+      "detail": "{\"independent_workers_started_by_api\": 0, \"model_backend_configured\": false, \"research_execution_verified_by_health\": false, \"runtime_scope\": \"planning_and_registry\"}",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    }
+  ],
+  "schema_version": 1,
+  "source_commit": "4d2ecdf1c56b1f2339628a033f2b38e4d6c3740f",
+  "source_tree": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d"
+}

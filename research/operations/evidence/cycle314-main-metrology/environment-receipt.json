@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "runtime_id": "/root/cycle314_main_metrology",
+  "review_started_utc": "2026-09-23T10:34:17Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "4d2ecdf1c56b1f2339628a033f2b38e4d6c3740f",
+    "tree": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d",
+    "operations_provenance": "192f461536bbbf24273c677b78cf57dff3a6a2a2",
+    "reconstructed_tree": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d",
+    "local_non_authoritative_commit": "9d049cb4991250fdc8b19b4a2fdf3412de4bede9"
+  },
+  "host": {
+    "python_implementation": "CPython",
+    "python_version": "3.12.14",
+    "kernel": "Linux 6.18.44 x86_64",
+    "lock_runner_label": "ubuntu-24.04",
+    "lock_runner_environment_available": false,
+    "explanation": "ImageOS, ImageVersion, RUNNER_ARCH, and RUNNER_OS were absent on this non-GitHub host; no equivalence claim is made."
+  },
+  "dependency_lock": {
+    "path": "requirements-cycle296.lock",
+    "sha256": "4b00c4adec661a4916fe212121dbb4013ed439a30c5d06be2052a67f83475913",
+    "packages_expected": 22,
+    "packages_installed": 22,
+    "offline": true,
+    "require_hashes": true,
+    "only_binary": true,
+    "wheel_hashes_matched": 22,
+    "pip_version": "25.0.1",
+    "pip_is_lock_bound": false
+  },
+  "commands": [
+    {"label": "offline_install", "timeout_seconds": 180, "exit_code": 0, "log": "install.log"},
+    {"label": "compile", "timeout_seconds": 60, "exit_code": 0, "log": "compile.log"},
+    {"label": "dispatcher_validator", "timeout_seconds": 60, "exit_code": 0, "log": "dispatcher-validator.log"},
+    {"label": "full_suite", "timeout_seconds": 240, "exit_code": 0, "tests_run": 59, "failures": 0, "errors": 0, "skips": 0, "log": "full-suite.log"},
+    {"label": "focused_runtime_water", "timeout_seconds": 120, "exit_code": 0, "tests_run": 28, "failures": 0, "errors": 0, "skips": 0, "log": "focused-runtime-water.log"},
+    {"label": "metrology_matrix", "timeout_seconds": 60, "exit_code": 0, "cases": 13, "false_accepts": 10, "false_rejects": 0, "log": "metrology-matrix.json"}
+  ],
+  "tree_cleanliness": {
+    "before_tracked_changes": 0,
+    "after_tracked_changes": 0,
+    "untracked_review_output_excluded": true
+  },
+  "authority_precondition": {
+    "connector_authenticated_main": true,
+    "connector_authenticated_operations_commit": true,
+    "local_origin_main_ref_available": false,
+    "local_origin_operations_ref_available": false,
+    "complete_operations_object_graph_available_in_checkout": false,
+    "classification": "FAILED_PRECONDITION_FOR_OPERATIONAL_AUTHORITY_REPLAY",
+    "note": "Exact source tree authenticated; unavailable Git credentials prevented importing the original commit and complete operations graph. No synthetic ref was presented as authority."
+  }
+}

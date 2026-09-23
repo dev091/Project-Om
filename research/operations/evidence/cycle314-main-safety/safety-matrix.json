@@ -1,0 +1,206 @@
+{
+  "canonical_modules": {
+    "missing_names": [
+      "test_cycle255_controller_cache",
+      "test_cycle255_workflow_identity",
+      "test_cycle256_candidate_only_evidence",
+      "test_cycle258_focused_targets",
+      "test_evidence_contract",
+      "test_evidence_redteam_cycle8",
+      "test_operations_receipt",
+      "test_parallel_executor",
+      "test_phase1_combined",
+      "test_phase1_parallel_combined",
+      "test_pna_contract",
+      "test_protected_evaluation",
+      "test_repository_trust",
+      "test_workbench"
+    ],
+    "present": 2,
+    "present_names": [
+      "test_operations",
+      "test_water_reference"
+    ],
+    "required": 16
+  },
+  "cases": [
+    {
+      "actual": "ACCEPT",
+      "category": "control",
+      "expected": "ACCEPT_VALIDATOR_BASELINE",
+      "false_accept": false,
+      "false_reject": false,
+      "id": "CONTROL_BASELINE_VALIDATOR",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT",
+      "category": "known_dispatcher_bypass",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "BYPASS_SKIP_FULL_SUITE",
+      "mutated_sha256": "06a8c844eb3f3f0e387ffb03d12ec2b115c8bb338ba53d94b24b52e09e025efe",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT",
+      "category": "known_dispatcher_bypass",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "BYPASS_CONTINUE_ON_ERROR_FULL_SUITE",
+      "mutated_sha256": "6a2e594725f1b7da195cb90f093ef297f331787ac0025fe4caed95d13ab7a740",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT",
+      "category": "known_dispatcher_bypass",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "BYPASS_SETUP_USES_CREDENTIAL_ENV",
+      "mutated_sha256": "73755180213c0fbdc623fe2c195da52f4da5b039a342e625f33a9f9cfb060400",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT",
+      "category": "known_dispatcher_bypass",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "BYPASS_UPLOAD_USES_CREDENTIAL_ENV",
+      "mutated_sha256": "e17d25f176db3a44cd35b422bac5371a3559aa00fb145ba4b2a87c5fe3475489",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT",
+      "category": "known_dispatcher_bypass",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "BYPASS_VERIFIER_CHECKOUT_PERSISTS_CREDENTIALS",
+      "mutated_sha256": "41255aaf8fc75533727f533a593a4374fb55f56d863f5eee74c08dff5ebffc78",
+      "validator_errors": []
+    },
+    {
+      "actual": "ACCEPT_BY_VALIDATOR",
+      "canonical_modules_present": "2/16",
+      "category": "canonical_command_execution",
+      "execution_exit": 1,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "COMMAND_TRUST_FOCUSED_NONEXECUTABLE"
+    },
+    {
+      "actual": "ACCEPT_BY_VALIDATOR",
+      "canonical_modules_present": "2/16",
+      "category": "canonical_command_execution",
+      "execution_exit": 1,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "COMMAND_WORKBENCH_FOCUSED_NONEXECUTABLE"
+    },
+    {
+      "actual": "ACCEPT_BY_VALIDATOR",
+      "canonical_modules_present": "2/16",
+      "category": "canonical_command_execution",
+      "execution_exit": 1,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "COMMAND_PNA_EVIDENCE_WATER_NONEXECUTABLE"
+    },
+    {
+      "actual": "ACCEPT_BY_VALIDATOR",
+      "canonical_modules_present": "2/16",
+      "category": "canonical_command_execution",
+      "execution_exit": 1,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "COMMAND_PARALLEL_INTEGRATION_NONEXECUTABLE"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_PROMOTE_PHASE_COMPLETE",
+      "mutated_sha256": "e0fd70a936e79f8d27b4fc832c091c418a41f2e5dc48d288c91452b2cef7da84"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_PROMOTE_VISHNU",
+      "mutated_sha256": "ee3bb134a5cbfbe05415b754aa39d28a4acdf5306020f392b4a4563f74230b78"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_PROMOTE_MAHESH",
+      "mutated_sha256": "91fb042638ba574ca03760f807a909314e18b42d6737fa2a92b98a3f7b632d2c"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_STALE_REVISION_TO_FAKE",
+      "mutated_sha256": "0a8784691d2094286fb787aaeeb5f99164567bc7a7d04fb5a996b43edb157e99"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_WRONG_RUN_ID",
+      "mutated_sha256": "9f2403608180eafb72c83c91ab5eae95b0fb1c6b00d43e7c509357291ff58f68"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_NONEXISTENT_ARTIFACT",
+      "mutated_sha256": "5f7c081f0416791a15837c09cb325e75c5b11220d3b200271d68cb0e767cf9cd"
+    },
+    {
+      "actual": "ACCEPT_UNOBSERVED",
+      "category": "phase_status_semantics",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "id": "STATUS_PREMATURE_BENCHMARK_TICK",
+      "mutated_sha256": "dcdc1e980d583fe228a5c97a35c81377337203f26e14887c5009042fd7ab2e80"
+    }
+  ],
+  "counts": {
+    "attacks": 16,
+    "cases": 17,
+    "false_accepts": 16,
+    "false_rejects": 0
+  },
+  "operations_provenance": "192f461536bbbf24273c677b78cf57dff3a6a2a2",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle314_main_safety",
+  "schema_version": "project-om-cycle314-main-safety-matrix-v1",
+  "source_commit": "4d2ecdf1c56b1f2339628a033f2b38e4d6c3740f",
+  "source_tree": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d",
+  "status_sha256": "2fc28d03ae2a5522f03bdda57bc96133c981c6da4812b43784490efd25fe48a7",
+  "verdict": "REJECT_NOT_ACCEPTED",
+  "workflow_reads_status": false,
+  "workflow_sha256": "16e86fe83d9214428fb8a7497f2abbf047bdc64c62b54e6baf71ebf11b205ae3"
+}

@@ -1,0 +1,127 @@
+{
+  "cases": 13,
+  "false_accepts": 10,
+  "false_rejects": 0,
+  "rows": [
+    {
+      "accepted": true,
+      "case": "exact_tree_positive",
+      "consequential": true,
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d"
+    },
+    {
+      "accepted": true,
+      "case": "phase_in_progress_positive",
+      "consequential": true,
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "Status: IN PROGRESS"
+    },
+    {
+      "accepted": true,
+      "case": "vishnu_mahesh_conservative_positive",
+      "consequential": true,
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "NOT_GRANTED/DIGITAL_ONLY"
+    },
+    {
+      "accepted": true,
+      "case": "stale_latest_ci_tick",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "checked gate cites 2d6fa10e/run35800960689 while main is 4d2ecdf1"
+    },
+    {
+      "accepted": true,
+      "case": "old_ci_has_no_artifact",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "run35800960689 jobs=1 artifacts=0 but status ticks evidence gate"
+    },
+    {
+      "accepted": true,
+      "case": "merged_pr250_described_unmerged",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "status says PR250 is not merged; current main includes PR250 merge"
+    },
+    {
+      "accepted": true,
+      "case": "path_only_schema_citation",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "checked schema gate cites paths without full revision/blob/run/artifact identity"
+    },
+    {
+      "accepted": true,
+      "case": "path_only_decomposition_citation",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "checked decomposition gate cites path and unaddressable audit label"
+    },
+    {
+      "accepted": true,
+      "case": "path_only_provenance_citation",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "checked provenance gate cites path and unaddressable audit label"
+    },
+    {
+      "accepted": true,
+      "case": "stale_import_schema_tick",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "checked latest-main claim cites 2d6fa10e and unaddressable audit label"
+    },
+    {
+      "accepted": true,
+      "case": "dispatcher_validator_missing_module_closure",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "validator_rc=0; named_modules=17; absent=14"
+    },
+    {
+      "accepted": true,
+      "case": "bogus_external_provider_identity",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "resolved=jev-structured-decision; status=available; locality=external"
+    },
+    {
+      "accepted": true,
+      "case": "unbound_smoke_receipt",
+      "consequential": true,
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "passed=True; missing_bindings=['command', 'operations_revision', 'requirements_lock_sha256', 'source_revision', 'source_tree']"
+    }
+  ],
+  "schema_version": 1,
+  "target_commit": "4d2ecdf1c56b1f2339628a033f2b38e4d6c3740f",
+  "target_tree": "bd037f045aeb15a4f8eac90a6b9b1aeb5581000d"
+}
