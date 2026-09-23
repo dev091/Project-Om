@@ -1,0 +1,104 @@
+name: Cycle 279 reviewed-head integration evidence
+
+on:
+  push:
+    branches: [integration/phase1-pr1-pr2-20260911]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cycle279-reviewed-integration
+  cancel-in-progress: false
+
+jobs:
+  exact-head-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Fetch authenticated operations authority
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Initialize evidence and install dependencies
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-install-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cycle279-evidence" "$PYTHONPYCACHEPREFIX"
+          python -m pip install -r requirements.txt 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/install.log"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/cycle279-evidence/source-head.txt"
+          git rev-parse HEAD^{tree} | tee "$RUNNER_TEMP/cycle279-evidence/source-tree.txt"
+          git status --porcelain=v1 --untracked-files=all | tee "$RUNNER_TEMP/cycle279-evidence/pre-status.txt"
+          test ! -s "$RUNNER_TEMP/cycle279-evidence/pre-status.txt"
+      - name: Compile and startup
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-compile-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PYTHONPYCACHEPREFIX"
+          python -m compileall -q src examples 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/compile.log"
+          python - <<'PY' 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/startup.log"
+          from src.council.api import app
+          assert app is not None
+          print('startup import PASS')
+          PY
+      - name: Focused trust and workbench gates
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-trust-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PYTHONPYCACHEPREFIX"
+          python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/trust-focused.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/workbench-focused.log"
+      - name: Focused PNA evidence water and parallel gates
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-pna-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PYTHONPYCACHEPREFIX"
+          python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/pna-evidence-water.log"
+          python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/parallel-integration.log"
+      - name: Golden water byte comparison
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-golden-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PYTHONPYCACHEPREFIX"
+          tmp="$RUNNER_TEMP/cycle279-water.json"
+          python -m src.simulation.water_reference > "$tmp"
+          cmp --silent "$tmp" research/cycles/2026-09-10-water-reference-output.json
+          sha256sum "$tmp" research/cycles/2026-09-10-water-reference-output.json | tee "$RUNNER_TEMP/cycle279-evidence/water-golden.sha256"
+      - name: Full combined repository gate
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle279-full-pycache-${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PYTHONPYCACHEPREFIX"
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/cycle279-evidence/full-suite.log"
+      - name: Clean proof and checksums
+        if: always()
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/cycle279-evidence"
+          git status --porcelain=v1 --untracked-files=all | tee "$EVIDENCE/post-status.txt"
+          test ! -s "$EVIDENCE/post-status.txt"
+          (cd "$EVIDENCE" && find . -type f ! -name checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > checksums.sha256)
+          (cd "$EVIDENCE" && sha256sum -c checksums.sha256)
+      - name: Upload immutable integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle279-reviewed-integration-evidence
+          path: ${{ runner.temp }}/cycle279-evidence
+          if-no-files-found: error
+          retention-days: 90
