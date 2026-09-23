@@ -4,6 +4,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
+from .resources import ResourceLedger
+
 
 class EvidenceState(str, Enum):
     DEMONSTRATED = "DEMONSTRATED"
@@ -65,6 +67,10 @@ class CandidatePathway:
     assumptions: list[ResearchAssumption] = field(default_factory=list)
     uncertainties: list[ResearchUncertainty] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)
+    # Optional resource/energy accounting (Phase 1 R5). Defaults to None,
+    # meaning "not estimated" -- never an empty ledger, which would read as
+    # "nothing required", and never zero.
+    resource_ledger: ResourceLedger | None = None
 
 
 @dataclass
