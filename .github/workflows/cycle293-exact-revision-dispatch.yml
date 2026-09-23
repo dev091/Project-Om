@@ -1,0 +1,350 @@
+name: Cycle 293 immutable staged exact-revision evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_revision:
+        description: Exact repository-authorized 40-character lowercase commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cycle293-exact-revision-${{ inputs.candidate_revision }}
+  cancel-in-progress: false
+
+jobs:
+  remote-snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      artifact_id: ${{ steps.snapshot-upload.outputs.artifact-id }}
+    steps:
+      - name: Checkout trusted dispatcher for remote snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Acquire remote heads before candidate execution
+        shell: bash
+        env:
+          CANDIDATE_REVISION: ${{ inputs.candidate_revision }}
+          SNAPSHOT: ${{ runner.temp }}/cycle293-snapshot
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "${{ github.workflow_sha }}"
+          mkdir -p "$SNAPSHOT"
+          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
+          python scripts/cycle293_authority.py remote-receipt --candidate "$CANDIDATE_REVISION" --evidence "$SNAPSHOT" --trusted-root "$RUNNER_TEMP/cycle293-trusted" --main "$(git rev-parse HEAD)" --operations "$(git rev-parse refs/remotes/origin/om-research-operations)"
+      - name: Upload isolated run-start snapshot
+        id: snapshot-upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cycle293-snapshot-${{ github.run_id }}
+          path: ${{ runner.temp }}/cycle293-snapshot/remote-ref-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+  exact-revision-evidence:
+    needs: remote-snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      artifact_id: ${{ steps.evidence-upload.outputs.artifact-id }}
+    env:
+      CANDIDATE_REVISION: ${{ inputs.candidate_revision }}
+      AUTHORITY_SHA256: 748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb
+      FINALIZER_SHA256: 02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277
+      AUTHORITY_BYTES: '24739'
+      FINALIZER_BYTES: '40635'
+      COMMAND_OUTPUT_BYTES: '262144'
+      AGGREGATE_OUTPUT_BYTES: '2097152'
+    steps:
+      - name: Checkout reviewed dispatcher from main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Authenticate and stage reviewed dispatcher modules
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$PYTHONPYCACHEPREFIX"
+          exec > >(tee -a "$EVIDENCE/dispatcher.log") 2>&1
+          checkout_head="$(git rev-parse HEAD)"
+          checkout_tree="$(git rev-parse HEAD^{tree})"
+          remote_main="$(git ls-remote --exit-code --heads origin refs/heads/main | awk 'NR == 1 { print $1 }')"
+          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
+          operations_head="$(git rev-parse refs/remotes/origin/om-research-operations)"
+          python scripts/cycle293_authority.py dispatcher --operations-head "$operations_head" --repository "${{ github.repository }}" --ref "${{ github.ref }}" --workflow-sha "${{ github.workflow_sha }}" --checkout-head "$checkout_head" --remote-main "$remote_main" --checkout-tree "$checkout_tree" --output "$EVIDENCE/dispatcher-authority-proof.json"
+          python scripts/cycle293_authority.py stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          test "$(wc -c < "$TRUSTED_ROOT/authority.py")" = "$AUTHORITY_BYTES"
+          test "$(wc -c < "$TRUSTED_ROOT/finalize.py")" = "$FINALIZER_BYTES"
+          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          printf '%s\n' "$operations_head" > "$EVIDENCE/operations-head.txt"
+
+      - name: Validate immutable candidate request and dispatcher structure
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          printf '%s\n' "$CANDIDATE_REVISION" > "$EVIDENCE/requested-revision.txt"
+
+      - name: Fetch and authenticate exact branch-head candidate
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          python "$TRUSTED_ROOT/authority.py" remote-receipt --candidate "$CANDIDATE_REVISION" --evidence "$EVIDENCE" --trusted-root "$TRUSTED_ROOT" --main "$(git rev-parse HEAD)" --operations "$(tr -d '\n' < "$EVIDENCE/operations-head.txt")"
+          branch="$(python -c 'import json,os; print(json.load(open(os.environ["EVIDENCE"]+"/remote-ref-receipt.json"))["candidate_branch"])')"
+          git fetch --no-tags --depth=1 origin "$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE_REVISION"
+          resolved_head="$(git rev-parse "$CANDIDATE_REVISION^{commit}")"
+          test "$resolved_head" = "$CANDIDATE_REVISION"
+          resolved_tree="$(git rev-parse "$CANDIDATE_REVISION^{tree}")"
+          operations_head="$(tr -d '\n' < "$EVIDENCE/operations-head.txt")"
+          python "$TRUSTED_ROOT/authority.py" candidate --operations-head "$operations_head" --revision "$CANDIDATE_REVISION" --resolved-head "$resolved_head" --tree "$resolved_tree" --proof "$EVIDENCE/dispatcher-authority-proof.json" --output "$EVIDENCE/candidate-authority-proof.json"
+          printf '%s\n' "$resolved_tree" > "$EVIDENCE/authenticated-tree.txt"
+
+      - name: Checkout authenticated candidate and irrevocably scrub credentials
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          git checkout --detach "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD^{tree})" = "$(tr -d '\n' < "$EVIDENCE/authenticated-tree.txt")"
+          git config --local --unset-all http.https://github.com/.extraheader
+          unset GITHUB_TOKEN GH_TOKEN
+          python "$TRUSTED_ROOT/authority.py" credentials
+          git status --porcelain=v1 --untracked-files=all > "$EVIDENCE/pre-status.txt"
+          test ! -s "$EVIDENCE/pre-status.txt"
+
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: '3.12.14'
+
+      - name: Install candidate dependencies
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label install --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m pip install --require-hashes --only-binary=:all: -r requirements-cycle296.lock
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" environment --lock validation/cycle296-environment-lock.json --output "$EVIDENCE/environment.json"
+
+      - name: Compile and startup
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/validate.py" .github/workflows/cycle293-exact-revision-dispatch.yml
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label compile --timeout-seconds 60 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m compileall -q src examples
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label startup --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_council_startup -v
+
+      - name: Focused trust and workbench gates
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label trust-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label workbench-focused --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v
+
+      - name: Focused PNA evidence water and parallel gates
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label pna-evidence-water --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label parallel-integration --timeout-seconds 120 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v
+
+      - name: Golden water byte comparison
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-output --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m src.simulation.water_reference
+          cmp --silent "$EVIDENCE/water-output.log" research/cycles/2026-09-10-water-reference-output.json
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label water-golden --timeout-seconds 30 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- sha256sum "$EVIDENCE/water-output.log" research/cycles/2026-09-10-water-reference-output.json
+
+      - name: Full combined repository gate
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          unset GITHUB_TOKEN GH_TOKEN
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" credentials
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" run --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --label full-suite --timeout-seconds 300 --max-output-bytes "$COMMAND_OUTPUT_BYTES" --aggregate-max-bytes "$AGGREGATE_OUTPUT_BYTES" -- python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Capture clean state
+        if: ${{ always() }}
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          git status --porcelain=v1 --untracked-files=all > "$EVIDENCE/dirty-input.txt"
+
+      - name: Atomically finalize evidence
+        if: ${{ always() }}
+        shell: bash
+        env:
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-trusted
+          EVIDENCE: ${{ runner.temp }}/cycle293-evidence
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+          PRIOR_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n%s  %s\n' "$AUTHORITY_SHA256" "$TRUSTED_ROOT/authority.py" "$FINALIZER_SHA256" "$TRUSTED_ROOT/finalize.py" | sha256sum -c -
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/authority.py" verify-stage --proof "$EVIDENCE/dispatcher-authority-proof.json" --stage-dir "$TRUSTED_ROOT"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/finalize.py" finalize --evidence "$EVIDENCE" --runner-temp "$RUNNER_TEMP" --prior-status "$PRIOR_JOB_STATUS" --dirty-file "$EVIDENCE/dirty-input.txt" --contract cycle296-exact-operational --required dispatcher-authority-proof.json --required candidate-authority-proof.json --required requested-revision.txt --required authenticated-tree.txt --required operations-head.txt --required remote-ref-receipt.json --required environment.json --required pre-status.txt --required dirty-input.txt --required install.log --required install.json --required compile.log --required compile.json --required startup.log --required startup.json --required trust-focused.log --required trust-focused.json --required workbench-focused.log --required workbench-focused.json --required pna-evidence-water.log --required pna-evidence-water.json --required parallel-integration.log --required parallel-integration.json --required water-output.log --required water-output.json --required water-golden.log --required water-golden.json --required full-suite.log --required full-suite.json
+
+      - name: Upload immutable exact-revision evidence
+        id: evidence-upload
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cycle293-exact-revision-evidence-${{ inputs.candidate_revision }}
+          path: ${{ runner.temp }}/cycle293-evidence
+          if-no-files-found: error
+          retention-days: 90
+
+  verify-isolated-receipt:
+    needs: [remote-snapshot, exact-revision-evidence]
+    if: ${{ always() && needs.remote-snapshot.result == 'success' && needs.exact-revision-evidence.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted dispatcher for verification
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up trusted verifier Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: 3.12.14
+      - name: Stage trusted verifier and authenticate candidate checkout
+        shell: bash
+        env:
+          CANDIDATE_REVISION: ${{ inputs.candidate_revision }}
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-verifier-trusted
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "${{ github.workflow_sha }}"
+          printf '%s  %s\n%s  %s\n%s  %s\n%s  %s\n' \
+            '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' scripts/cycle293_authority.py \
+            '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' scripts/cycle293_finalize.py \
+            'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' scripts/cycle300_receipt_verifier.py \
+            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' scripts/validate_cycle293_dispatcher.py | sha256sum -c -
+          mkdir -p "$TRUSTED_ROOT"
+          cp scripts/cycle293_authority.py "$TRUSTED_ROOT/authority.py"
+          cp scripts/cycle293_finalize.py "$TRUSTED_ROOT/finalize.py"
+          cp scripts/cycle300_receipt_verifier.py "$TRUSTED_ROOT/receipt_verifier.py"
+          cp scripts/validate_cycle293_dispatcher.py "$TRUSTED_ROOT/validator.py"
+          git fetch --no-tags origin om-research-operations:refs/remotes/origin/om-research-operations "$CANDIDATE_REVISION"
+          git checkout --detach "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_REVISION"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+      - name: Download isolated snapshot by artifact ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.remote-snapshot.outputs.artifact_id }}
+          path: ${{ runner.temp }}/cycle293-original-snapshot
+      - name: Download execution evidence by artifact ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.exact-revision-evidence.outputs.artifact_id }}
+          path: ${{ runner.temp }}/cycle293-submitted-evidence
+      - name: Independently compare receipt and evidence
+        shell: bash
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}
+          TRUSTED_ROOT: ${{ runner.temp }}/cycle293-verifier-trusted
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ inputs.candidate_revision }}"
+          printf '%s  %s\n%s  %s\n%s  %s\n%s  %s\n' \
+            '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' "$TRUSTED_ROOT/authority.py" \
+            '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' "$TRUSTED_ROOT/finalize.py" \
+            'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' "$TRUSTED_ROOT/receipt_verifier.py" \
+            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' "$TRUSTED_ROOT/validator.py" | sha256sum -c -
+          cp "$RUNNER_TEMP/cycle293-original-snapshot/remote-ref-receipt.json" "$RUNNER_TEMP/cycle293-run-start-receipt.json"
+          /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/receipt_verifier.py" --snapshot "$RUNNER_TEMP/cycle293-original-snapshot" --evidence "$RUNNER_TEMP/cycle293-submitted-evidence" --repository "${{ github.repository }}" --revision "${{ inputs.candidate_revision }}" --workflow-sha "${{ github.workflow_sha }}" --output "$RUNNER_TEMP/cycle293-isolated-verdict.json"
+      - name: Upload isolated receipt verdict
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cycle293-isolated-verdict-${{ github.run_id }}
+          path: ${{ runner.temp }}/cycle293-isolated-verdict.json
+          if-no-files-found: ignore
+          retention-days: 90
