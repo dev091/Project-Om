@@ -45,6 +45,7 @@ from src.trimurti.improvement import (
     Observation,
     RuleDelta,
 )
+from src.vishnu.memory import VerificationHistory
 
 __all__ = [
     "Deviation",
@@ -257,15 +258,41 @@ class VishnuEngine:
 
     # -- the Gita 4.7-8 trigger -------------------------------------------
 
-    def should_intervene(self, result: VerificationResult) -> bool:
+    def should_intervene(
+        self,
+        result: VerificationResult,
+        history: "VerificationHistory | None" = None,
+        subject_id: str | None = None,
+    ) -> bool:
         """Conditional, not continuous: fires on a measured decline only.
 
         An unmeasured key is not a decline -- it is a gap in the
         specification, which `verify` already reports and recommends closing.
         Treating it as a decline would make intervention continuous, which is
         the thing 4.7's *yada yada* rules out.
+
+        With a `history`, a second decline becomes visible: a measurement
+        walking steadily toward its limit across cycles while every single
+        report reads "within tolerance". That is 4.8's *yuge yuge* -- the
+        recurrence the single-cycle form had no memory to express.
+
+        The two are ORed, never substituted. Drift can add an intervention
+        and can never argue a real exceedance down to acceptable.
         """
-        return bool(result.exceeded)
+        exceeded = bool(result.exceeded)
+        if history is None:
+            return exceeded
+        if not subject_id or not str(subject_id).strip():
+            raise ValueError(
+                "a history is keyed by subject, so should_intervene needs a "
+                "subject_id to read a series against"
+            )
+        drifting = any(
+            history.drift(str(subject_id).strip(), deviation.key).calls_for_intervention
+            for deviation in result.deviations
+            if deviation.outcome is MeasurementOutcome.WITHIN
+        )
+        return exceeded or drifting
 
     # -- self-improvement, ratcheted --------------------------------------
 

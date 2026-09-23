@@ -134,11 +134,16 @@ boundary is stated in every report the runner writes.
 ## 10. Still open
 
 - **Decomposition nodes are not evidence-backed** — 0/8.
-- **Vishnu has no memory across cycles.** Every verification is independent,
-  so drift that only shows over weeks is invisible. Gita 4.7's *yuge yuge* is
-  the part not yet built.
-- **`om_dsl` has one module.** `substrate.py` states the Pañca Mahābhūta and
-  the graded life preconditions; nothing yet writes pathways in it.
+- ~~Vishnu has no memory across cycles.~~ **Done.** `src/vishnu/memory.py`:
+  a measurement walking toward its limit across cycles is now caught while
+  every single report still reads "within tolerance", correctly. Direction,
+  not a threshold — a slope or a control chart would need a distribution this
+  project has not established for any quantity it measures.
+- ~~`om_dsl` has one module.~~ **Two.** `substrate.py` states the Pañca
+  Mahābhūta bound to measurable quantities; `biosynthesis.py` grades the
+  DNA → cell → tissue → organ ladder and records that every solved rung was
+  an information problem and every unsolved one is a transport problem.
+  Nothing yet *writes pathways* in either, which is the remaining gap.
 - **The daily workflow only runs once merged to `main`.**
 
 ---
