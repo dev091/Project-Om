@@ -7,7 +7,11 @@ Callers must verify execution references against their actual runtime; a valid
 JSON record alone cannot prove a model ran or establish independent review.
 
 All updates return a new JSON-serializable manifest, leaving their input intact.
-Persistence and locking belong to the caller (one writer per manifest).
+Schema 1.1 manifests carry a monotonic ``manifest_revision``. Callers can pass
+``expected_revision`` for optimistic stale-snapshot detection. Persistence and
+an atomic compare-and-swap still belong to the caller (one writer per manifest);
+this pure module does not provide distributed locking or reconcile two writers
+that independently update the same snapshot.
 """
 
 from __future__ import annotations
@@ -21,6 +25,14 @@ from typing import Any, Mapping
 
 
 STATES = ("queued", "running", "completed", "failed")
+SCHEMA_VERSION = "1.1"
+LEGACY_SCHEMA_VERSION = "1.0"
+_CODE_REVISION = re.compile(r"[0-9a-f]{40}")
+_PLACEHOLDER = re.compile(
+    r"(?:unknown|placeholder|tbd|todo|n/?a|none|null|unspecified|pending)"
+    r"(?:$|[:/_. -])",
+    re.IGNORECASE,
+)
 
 
 def _text(value: Any, field: str) -> str:
@@ -51,6 +63,48 @@ def _strings(value: Any, field: str, *, nonempty: bool = True) -> list[str]:
     if not isinstance(value, list) or (nonempty and not value):
         raise ValueError(f"{field} must be a {'nonempty ' if nonempty else ''}list")
     return [_text(item, field) for item in value]
+
+
+def _substantive_text(value: Any, field: str) -> str:
+    """Reject explicit stand-ins without pretending a reference was verified."""
+    value = _text(value, field)
+    if _PLACEHOLDER.match(value.strip()):
+        raise ValueError(f"{field} must not be a placeholder")
+    return value
+
+
+def _manifest_revision(manifest: Mapping[str, Any]) -> int:
+    """Read a v1.1 revision or treat an unversioned v1.0 manifest as revision 0."""
+    schema_version = manifest.get("schema_version", LEGACY_SCHEMA_VERSION)
+    if schema_version not in (LEGACY_SCHEMA_VERSION, SCHEMA_VERSION):
+        raise ValueError(f"unsupported schema_version: {schema_version!r}")
+    if "manifest_revision" not in manifest:
+        if schema_version == SCHEMA_VERSION:
+            raise ValueError("schema 1.1 manifest requires manifest_revision")
+        return 0
+    revision = manifest["manifest_revision"]
+    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 0:
+        raise ValueError("manifest_revision must be a nonnegative integer")
+    return revision
+
+
+def _check_revision(manifest: Mapping[str, Any], expected_revision: int | None) -> int:
+    revision = _manifest_revision(manifest)
+    if expected_revision is None:
+        return revision
+    if (isinstance(expected_revision, bool)
+            or not isinstance(expected_revision, int) or expected_revision < 0):
+        raise ValueError("expected_revision must be a nonnegative integer")
+    if expected_revision != revision:
+        raise ValueError(
+            f"manifest revision conflict: expected {expected_revision}, actual {revision}"
+        )
+    return revision
+
+
+def _commit_revision(manifest: dict[str, Any], previous_revision: int) -> None:
+    manifest["schema_version"] = SCHEMA_VERSION
+    manifest["manifest_revision"] = previous_revision + 1
 
 
 def build_roster(config: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -124,7 +178,8 @@ def build_initial_manifest(
             "error": None,
         })
     return {
-        "schema_version": "1.0",
+        "schema_version": SCHEMA_VERSION,
+        "manifest_revision": 0,
         "council": config.get("council"),
         "cycle_id": cycle_id,
         "created_at": created_at,
@@ -167,8 +222,14 @@ def record_start(
     backend: str,
     execution_reference: str,
     started_at: str,
+    expected_revision: int | None = None,
 ) -> dict[str, Any]:
-    """Record an observed external execution start, never a scheduling event."""
+    """Record an observed external execution start, never a scheduling event.
+
+    ``expected_revision`` is optional for call compatibility. Supplying it is
+    required when a caller needs optimistic stale-snapshot protection.
+    """
+    revision = _check_revision(manifest, expected_revision)
     updated = deepcopy(manifest)
     task = _task(updated, task_id)
     _identity(task, {"agent_id": agent_id, "team_id": team_id, "role": role})
@@ -176,27 +237,19 @@ def record_start(
         raise ValueError("only a queued task can start")
     _text(run_id, "run_id")
     _text(backend, "backend")
-    _text(execution_reference, "execution_reference")
+    _substantive_text(execution_reference, "execution_reference")
     if any(item.get("run_id") == run_id for item in updated["tasks"]):
         raise ValueError("duplicate run_id; every role execution requires its own ID")
     if _timestamp(started_at, "started_at") < _timestamp(task["queued_at"], "queued_at"):
         raise ValueError("started_at precedes queued_at")
     task.update(status="running", run_id=run_id, backend=backend,
                 execution_reference=execution_reference, started_at=started_at)
+    _commit_revision(updated, revision)
     return updated
 
 
-def record_result(manifest: Mapping[str, Any], result: Mapping[str, Any]) -> dict[str, Any]:
-    """Close one observed run with actual output/provenance or an explicit error.
-
-    Required: task_id, agent_id, team_id, role, run_id, backend, started_at,
-    finished_at, status, provenance. Provenance requires execution_reference,
-    code_revision and sources (list of citation, dataset or artifact references).
-    A completed result also requires nonempty output and sources. A failed
-    result requires error; optional partial output is retained. Terminal results
-    cannot be overwritten or replayed. A retry must use a new cycle/task.
-    """
-    updated = deepcopy(manifest)
+def _apply_result(updated: dict[str, Any], result: Mapping[str, Any]) -> None:
+    """Validate and apply one result to a private mutable manifest copy."""
     task = _task(updated, result.get("task_id"))
     _identity(task, result)
     if task["status"] != "running":
@@ -215,8 +268,20 @@ def record_result(manifest: Mapping[str, Any], result: Mapping[str, Any]) -> dic
         raise ValueError("provenance must be an object")
     if provenance.get("execution_reference") != task["execution_reference"]:
         raise ValueError("provenance does not identify the recorded execution")
-    _text(provenance.get("code_revision"), "provenance.code_revision")
-    _strings(provenance.get("sources"), "provenance.sources", nonempty=status == "completed")
+    _substantive_text(provenance.get("execution_reference"),
+                      "provenance.execution_reference")
+    code_revision = _substantive_text(
+        provenance.get("code_revision"), "provenance.code_revision"
+    )
+    if status == "completed" and _CODE_REVISION.fullmatch(code_revision) is None:
+        raise ValueError(
+            "completed provenance.code_revision must be 40 lowercase hexadecimal characters"
+        )
+    sources = _strings(
+        provenance.get("sources"), "provenance.sources", nonempty=status == "completed"
+    )
+    for source in sources:
+        _substantive_text(source, "provenance.sources")
     output = result.get("output")
     error = result.get("error")
     if status == "completed":
@@ -232,19 +297,42 @@ def record_result(manifest: Mapping[str, Any], result: Mapping[str, Any]) -> dic
         raise ValueError("output_sha256 does not match actual output")
     task.update(status=status, finished_at=finished_at, output=output,
                 output_sha256=digest, provenance=deepcopy(provenance), error=error)
+
+
+def record_result(
+    manifest: Mapping[str, Any], result: Mapping[str, Any], *,
+    expected_revision: int | None = None,
+) -> dict[str, Any]:
+    """Close one observed run with actual output/provenance or an explicit error.
+
+    Required: task_id, agent_id, team_id, role, run_id, backend, started_at,
+    finished_at, status, provenance. Provenance requires execution_reference,
+    code_revision and sources (list of citation, dataset or artifact references).
+    A completed result also requires nonempty output and sources. A failed
+    result requires error; optional partial output is retained. Terminal results
+    cannot be overwritten or replayed. A retry must use a new cycle/task.
+    """
+    revision = _check_revision(manifest, expected_revision)
+    updated = deepcopy(manifest)
+    _apply_result(updated, result)
+    _commit_revision(updated, revision)
     return updated
 
 
 def record_results(
     manifest: Mapping[str, Any], results: list[Mapping[str, Any]],
+    *, expected_revision: int | None = None,
 ) -> dict[str, Any]:
-    """Validate a bounded batch atomically; duplicate task results fail closed."""
+    """Validate a bounded batch atomically and commit one manifest revision."""
+    revision = _check_revision(manifest, expected_revision)
     task_ids = [result.get("task_id") for result in results]
     if len(task_ids) != len(set(task_ids)):
         raise ValueError("duplicate task results")
     updated = deepcopy(manifest)
     for result in results:
-        updated = record_result(updated, result)
+        _apply_result(updated, result)
+    if results:
+        _commit_revision(updated, revision)
     return updated
 
 
