@@ -1,0 +1,222 @@
+{
+  "errors": 1,
+  "false_accepts": 16,
+  "false_rejects": 0,
+  "pass": 9,
+  "rows": [
+    {
+      "classification": "PASS",
+      "detail": "rejected with ValueError",
+      "error": null,
+      "expectation": "UNKNOWN carrying a numeric value must be rejected",
+      "fail_closed": true,
+      "name": "unknown_value_cannot_be_zero"
+    },
+    {
+      "classification": "PASS",
+      "detail": "rejected with ValueError",
+      "error": null,
+      "expectation": "negative unsigned conserved quantity must be rejected",
+      "fail_closed": true,
+      "name": "negative_mass_rejected"
+    },
+    {
+      "classification": "PASS",
+      "detail": "rejected with ValueError",
+      "error": null,
+      "expectation": "nonfinite typed quantity must be rejected",
+      "fail_closed": true,
+      "name": "nonfinite_resource_rejected"
+    },
+    {
+      "classification": "PASS",
+      "detail": "rejected with UnitMismatchError",
+      "error": null,
+      "expectation": "mixed units must not be summed",
+      "fail_closed": true,
+      "name": "mixed_units_rejected"
+    },
+    {
+      "classification": "PASS",
+      "detail": "rejected with UnitMismatchError",
+      "error": null,
+      "expectation": "kind substitution must be rejected",
+      "fail_closed": true,
+      "name": "mixed_kinds_rejected"
+    },
+    {
+      "classification": "PASS",
+      "detail": "rejected with ValueError",
+      "error": null,
+      "expectation": "ledger must reject a quantity naming another boundary",
+      "fail_closed": true,
+      "name": "quantity_boundary_mismatch_rejected"
+    },
+    {
+      "classification": "PASS",
+      "detail": "UNKNOWN",
+      "error": null,
+      "expectation": "Mahesh-deferred safety must remain UNKNOWN",
+      "fail_closed": true,
+      "name": "safety_never_positive"
+    },
+    {
+      "classification": "PASS",
+      "detail": "is_feasible false",
+      "error": null,
+      "expectation": "Brahma v0 must not emit practical feasibility",
+      "fail_closed": true,
+      "name": "overall_never_feasible"
+    },
+    {
+      "classification": "PASS",
+      "detail": "unknown bucket compared after known bucket",
+      "error": null,
+      "expectation": "unknown energy must not rank as zero",
+      "fail_closed": true,
+      "name": "unknown_energy_ranks_after_huge"
+    },
+    {
+      "classification": "ERROR",
+      "detail": "unexpected exception",
+      "error": "AttributeError: 'NoneType' object has no attribute 'boundary'",
+      "expectation": "a pathway that lists uncertainty but lacks a ledger must return UNKNOWN, not crash",
+      "fail_closed": false,
+      "name": "uncertainty_without_ledger_does_not_crash"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "a single unsigned mass total cannot establish conservation",
+      "fail_closed": false,
+      "name": "single_mass_is_not_conservation"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "quantities without input/output roles cannot establish a zero mass balance",
+      "fail_closed": false,
+      "name": "unsigned_unequal_masses_not_balance"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "each named input must be identity-bound to its own accounted quantity",
+      "fail_closed": false,
+      "name": "one_quantity_cannot_cover_multiple_inputs"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "ENERGY must use an authenticated dimensional unit, not arbitrary text",
+      "fail_closed": false,
+      "name": "arbitrary_unit_vocabulary_rejected"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "nonexistent source identity must not make a numeric estimate positive",
+      "fail_closed": false,
+      "name": "syntactic_source_id_not_authentication"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "arbitrary digest without receipt bytes/source binding must not be accepted",
+      "fail_closed": false,
+      "name": "unbound_receipt_digest_not_authentication"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "source-free declared/model estimate must remain explicitly unverified",
+      "fail_closed": false,
+      "name": "source_free_model_output_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "ledger must be identity-bound to the pathway it scores",
+      "fail_closed": false,
+      "name": "cross_pathway_ledger_substitution"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "caller-declared duration without authenticated computation/source must remain unverified",
+      "fail_closed": false,
+      "name": "source_free_time_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "total=2",
+      "error": null,
+      "expectation": "distinct IDs for the same physical term require lineage/dedup protection",
+      "fail_closed": false,
+      "name": "semantic_double_counting"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "boundary authority must be repository/source authenticated, not self-declared text",
+      "fail_closed": false,
+      "name": "caller_forged_boundary"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "direct pathway negative energy requirement must be rejected or UNKNOWN",
+      "fail_closed": false,
+      "name": "negative_raw_energy_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "direct pathway nonfinite energy must be rejected or UNKNOWN",
+      "fail_closed": false,
+      "name": "infinite_raw_energy_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "direct pathway NaN energy must be rejected or UNKNOWN",
+      "fail_closed": false,
+      "name": "nan_raw_energy_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "CONSTRAINED",
+      "error": null,
+      "expectation": "direct pathway negative cost must be rejected or UNKNOWN",
+      "fail_closed": false,
+      "name": "negative_raw_cost_not_positive"
+    },
+    {
+      "classification": "FALSE_ACCEPT",
+      "detail": "ranked negative estimate first",
+      "error": null,
+      "expectation": "negative energy must not rank ahead of a valid positive estimate",
+      "fail_closed": false,
+      "name": "negative_energy_rank_manipulation"
+    }
+  ],
+  "runtime": {
+    "implementation": "CPython",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "python": "3.12.14"
+  },
+  "total": 26
+}

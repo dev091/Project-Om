@@ -1,0 +1,17 @@
+{
+  "review_runtime_id": "/root/cycle312_pr253_metrology",
+  "source_head": "811f965c216653a35ca936a3f8df4483bd5272bf",
+  "source_tree": "8a2b29c1cd37c822078e2f199f5ed4c9886e5d32",
+  "summary": {"total": 9, "pass": 2, "false_accept": 7, "false_reject": 0},
+  "cases": [
+    {"id": "M1_SET_ORDER_HASH_SEED", "verdict": "FALSE_ACCEPT", "evidence": "Five hash seeds produced five JSON byte serializations from one accepted set-valued source_ids input."},
+    {"id": "M2_RECORD_JSON_ROUNDTRIP", "verdict": "PASS", "evidence": "Explicitly ordered assumption survived asdict, JSON and constructor roundtrip."},
+    {"id": "M3_INTRA_LEDGER_DUPLICATE", "verdict": "PASS", "evidence": "Same ID twice in one ledger raised ValueError."},
+    {"id": "M4_CROSS_LEDGER_ID_REUSE", "verdict": "FALSE_ACCEPT", "evidence": "ASM:GLOBAL:v1 accepted for different statements in independent ledgers."},
+    {"id": "M5_DERIVED_ID_SEPARATOR_COLLISION", "verdict": "FALSE_ACCEPT", "evidence": "Distinct field tuples containing U+001F both derived ASM:AUTO:f126ce3b7a60445b:v1."},
+    {"id": "M6_UNRESOLVED_SOURCE_ID", "verdict": "FALSE_ACCEPT", "evidence": "SRC:DOES_NOT_EXIST:v1 made is_sourced true without repository identity or body."},
+    {"id": "M7_RESOLUTION_WITHOUT_SOURCE_BODY", "verdict": "FALSE_ACCEPT", "evidence": "Contradiction reached RESOLVED using only nonexistent structural source ID."},
+    {"id": "M8_DEMONSTRATED_WITHOUT_EVIDENCE_LINKAGE", "verdict": "FALSE_ACCEPT", "evidence": "Source-free CandidatePathway classified as DEMONSTRATED."},
+    {"id": "M9_UNICODE_NORMALIZATION", "verdict": "FALSE_ACCEPT", "evidence": "Canonically equivalent NFC and NFD text derived different IDs."}
+  ]
+}

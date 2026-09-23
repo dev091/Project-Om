@@ -1,0 +1,45 @@
+{
+  "task_runtime": "/root/cycle312_pr253_safety",
+  "source_commit": "811f965c216653a35ca936a3f8df4483bd5272bf",
+  "source_tree": "8a2b29c1cd37c822078e2f199f5ed4c9886e5d32",
+  "start_utc": "2026-09-23T09:13:34Z",
+  "end_utc": "2026-09-23T09:13:35Z",
+  "exit_code": 1,
+  "attacks": 12,
+  "false_accepts": 12,
+  "negative_controls": 8,
+  "negative_control_failures": 0,
+  "positive_controls": 4,
+  "false_rejects": 0,
+  "false_accept_cases": [
+    "assumption_with_fabricated_source",
+    "assumption_with_auto_namespace_source",
+    "assumption_with_dangling_claim",
+    "resolved_with_fabricated_resolution_source",
+    "rejected_with_fabricated_resolution_source",
+    "ledger_cites_nonexistent_sources",
+    "parallel_versions_same_logical_identity",
+    "same_claim_id_links_conflicting_records_without_claim_registry",
+    "demonstrated_pathway_without_any_evidence_linkage",
+    "demonstrated_pathway_with_unsourced_assumption",
+    "blueprint_claims_demonstrated_with_no_pathways_or_sources",
+    "mutable_blueprint_promotes_caller_supplied_source_after_construction"
+  ],
+  "negative_controls_passed": [
+    "wrong prefix rejected",
+    "bare string rejected",
+    "empty bare string rejected",
+    "duplicate link rejected",
+    "v01 version rejected",
+    "OPEN resolution evidence rejected",
+    "RESOLVED without source rejected",
+    "duplicate exact assumption identity rejected"
+  ],
+  "positive_controls_passed": [
+    "empty source tuple remains explicitly unsourced",
+    "OPEN contradiction remains explicitly open",
+    "record tuple-copies mutable source list input",
+    "frozen record rejects field mutation"
+  ]
+}
+
