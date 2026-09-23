@@ -65,6 +65,10 @@ class BrahmaEngine:
                 statement="Requested target remains within the declared safe/legal scope",
                 rationale=request.allowed_scope,
                 critical=True,
+                # Registered ledger identity. Deliberately carries no
+                # source_ids: this is a declared policy scope, not a sourced
+                # finding, and the ledger must report it as unsourced.
+                assumption_id="ASM:SCOPE:SAFE_LEGAL_NONWEAPON_NONHUMAN:v1",
             )
         ]
 
