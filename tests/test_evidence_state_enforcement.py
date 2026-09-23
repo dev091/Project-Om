@@ -142,5 +142,56 @@ class SourceIdIsNotProofTests(unittest.TestCase):
             pathway(EvidenceState.DEMONSTRATED, [prose])
 
 
+class EvidenceStateMustBeTheEnumTests(unittest.TestCase):
+    """The state must be an `EvidenceState` member, not a lookalike.
+
+    `EvidenceState` subclasses `str`, so a raw `"DEMONSTRATED"` compares and
+    orders like the member almost everywhere. `classify_blueprint` honours it
+    and returns DEMONSTRATED. But an independent review of PR #255 found that
+    `state_overreach()` skips any pathway whose state is not an
+    `EvidenceState` instance, so a raw string is classified as a strong claim
+    while being silently excluded from the check that names over-assertion.
+
+    The first version of the linkage guard here made it worse: it tested
+    `is not EvidenceState.SPECULATIVE`, which a raw string passes, and then
+    formatted `self.evidence_state.name` — raising AttributeError instead of
+    the ValueError the rule promises. A guard that crashes on the input it
+    exists to reject is not a guard.
+    """
+
+    LOOKALIKES = ("DEMONSTRATED", "SPECULATIVE", "", "demonstrated", 1, None)
+
+    def test_a_lookalike_state_is_refused_with_a_clear_error(self):
+        for value in self.LOOKALIKES:
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(ValueError) as caught:
+                    CandidatePathway(
+                        pathway_id="P",
+                        name="p",
+                        description="d",
+                        evidence_state=value,
+                        assumptions=[sourced_assumption()],
+                    )
+                self.assertIn("EvidenceState", str(caught.exception))
+
+    def test_a_lookalike_is_refused_even_with_no_assumptions(self):
+        """Must be a ValueError, not the AttributeError the first guard gave."""
+        with self.assertRaises(ValueError):
+            CandidatePathway(
+                pathway_id="P", name="p", description="d",
+                evidence_state="DEMONSTRATED",
+            )
+
+    def test_the_real_members_still_construct(self):
+        for state in EvidenceState:
+            with self.subTest(state=state.name):
+                assumptions = (
+                    [] if state is EvidenceState.SPECULATIVE
+                    else [sourced_assumption()]
+                )
+                built = pathway(state, assumptions)
+                self.assertIs(built.evidence_state, state)
+
+
 if __name__ == "__main__":
     unittest.main()

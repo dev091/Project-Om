@@ -388,6 +388,20 @@ class CandidatePathway:
         # record under that name -- nothing about the source's existence,
         # retrieval, authenticity or correctness. This stops an *unlinked*
         # claim, not an unverified one.
+        # Type first. `EvidenceState` subclasses `str`, so a raw
+        # "DEMONSTRATED" passes `is not EvidenceState.SPECULATIVE`, compares
+        # equal to the member, and `classify_blueprint` honours it -- while
+        # `state_overreach()` skips any pathway whose state is not an
+        # `EvidenceState` instance. A lookalike therefore classified as a
+        # strong claim and was silently excluded from the check that names
+        # over-assertion. The first version of this guard also formatted
+        # `.name` on it and raised AttributeError instead of ValueError.
+        if not isinstance(self.evidence_state, EvidenceState):
+            raise ValueError(
+                f"pathway {self.pathway_id!r} has evidence_state "
+                f"{self.evidence_state!r}, which is not an EvidenceState "
+                "member. A string that looks like one is not one."
+            )
         if self.evidence_state is not EvidenceState.SPECULATIVE:
             if not any(
                 getattr(assumption, "source_ids", None)
