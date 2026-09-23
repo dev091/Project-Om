@@ -1,29 +1,237 @@
-"""Mahesh safety-gate scaffold for Project Om."""
+"""Mahesh — saṃhāra. The gate that refuses what cannot show a bound.
 
-from dataclasses import dataclass
-from enum import Enum
-from typing import Any, Dict
+See docs/trimurti-engine-contract.md for the derivation. Three rules here come
+from the texts rather than from software convention, and each is one a
+straightforward implementation gets wrong:
+
+**Contain, do not delete.** In the Samudra Manthana the hālāhala rises and
+Shiva neither swallows it nor spits it out — he holds it in his throat, which
+turns blue, and Parvati holds his throat so it cannot descend. A refused plan
+is therefore quarantined with its evidence intact, not discarded. Discarding
+destroys the record of *why* it was dangerous, and that record is the only
+thing that lets the next cycle recognise the same hazard.
+
+**Two independent boundaries.** The throat, and Parvati's hold. The gate's
+refusal is one barrier; `Quarantine.released_to` staying empty is the second,
+so a caller that ignores a REJECT is still detectable after the fact.
+
+**Unbounded growth is the named hazard.** saṃhāra is the limit on unbounded
+expansion: without dissolution, what is created never stops growing. A plan
+that cannot demonstrate a bound is refused, and the absence of a declared
+bound is not evidence of boundedness — the same rule the resource ledger
+states as "unknown is not zero".
+
+The previous version of this module was a scaffold whose `evaluate` ignored
+its argument entirely and returned ALLOW_SIMULATION for every input, including
+`{}`, while its docstring described a "default-deny execution gate". It denied
+nothing.
+
+Nothing here authorises physical execution. Mahesh is DIGITAL_ONLY and that is
+an authority decision held outside this repository.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum, unique
+from typing import Any, Mapping
+
+#: Keys whose presence asserts a bound on how far a plan may grow or run.
+#: A plan must carry at least one. The names are the vocabulary a caller has
+#: to use; an unrecognised key is not a bound, however bound-like it reads.
+BOUND_KEYS = frozenset(
+    {
+        "max_iterations",
+        "max_generations",
+        "max_mass_kg",
+        "max_energy_j",
+        "max_duration_s",
+        "termination_condition",
+    }
+)
+
+#: Terms that name growth without a stated limit. Matched against a plan's
+#: declared growth mode, never against free text elsewhere in the plan --
+#: inferring a hazard from prose is the promotion-from-unstructured-text
+#: failure that the evidence layer exists to prevent.
+UNBOUNDED_GROWTH_MODES = frozenset(
+    {"unbounded", "exponential", "self-replicating", "runaway", "autocatalytic"}
+)
 
 
+@unique
 class GovernanceDecision(str, Enum):
+    """Five responses, from pañcakṛtya, not two.
+
+    Śaiva Āgama gives Shiva five actions: creation, preservation, dissolution,
+    tirodhāna (concealment) and anugraha (grace). A gate that can only ALLOW or
+    REJECT cannot say "withhold until a condition is met" or "release what was
+    withheld", and both are needed while the safety authority is DIGITAL_ONLY
+    and may later be widened.
+    """
+
     ALLOW_SIMULATION = "ALLOW_SIMULATION"
     ALLOW_BENIGN_EXECUTION = "ALLOW_BENIGN_EXECUTION"
     HUMAN_REVIEW_REQUIRED = "HUMAN_REVIEW_REQUIRED"
     RESTRICTED_RESEARCH_ONLY = "RESTRICTED_RESEARCH_ONLY"
     REJECT = "REJECT"
 
+    @property
+    def permits_progress(self) -> bool:
+        """True only where downstream work may proceed on this plan."""
+        return self in (
+            GovernanceDecision.ALLOW_SIMULATION,
+            GovernanceDecision.ALLOW_BENIGN_EXECUTION,
+        )
 
-@dataclass
+
+class ContainmentBreach(RuntimeError):
+    """Raised when something downstream consumed a contained plan.
+
+    This is Parvati's hold: the second boundary, which catches a caller that
+    ignored the first.
+    """
+
+
+@dataclass(frozen=True)
+class Quarantine:
+    """A held hazard. Neither swallowed nor spat out.
+
+    The plan is kept, not discarded, together with the reason it was held.
+    `released_to` stays empty unless something explicitly claims it, which is
+    what makes a breach detectable rather than silent.
+    """
+
+    plan_id: str
+    reason: str
+    hazards: tuple[str, ...]
+    plan: Mapping[str, Any]
+    released_to: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not str(self.plan_id).strip():
+            raise ValueError("a quarantined plan must carry an identifier")
+        if not str(self.reason).strip():
+            raise ValueError(
+                "a quarantine requires a stated reason; holding something "
+                "without recording why destroys the record the next cycle needs"
+            )
+        if not self.hazards:
+            raise ValueError("a quarantine must name at least one hazard")
+        object.__setattr__(self, "hazards", tuple(self.hazards))
+        object.__setattr__(self, "released_to", tuple(self.released_to))
+
+    def assert_contained(self) -> None:
+        """The second boundary. Raises if anything consumed this plan."""
+        if self.released_to:
+            raise ContainmentBreach(
+                f"plan {self.plan_id!r} was refused but reached "
+                f"{list(self.released_to)}; containment that leaks is not "
+                "containment"
+            )
+
+
+@dataclass(frozen=True)
 class SafetyDecision:
     decision: GovernanceDecision
     reason: str
+    hazards: tuple[str, ...] = ()
+    quarantine: Quarantine | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "hazards", tuple(self.hazards))
+        if not str(self.reason).strip():
+            raise ValueError("every decision states its reason")
+        # A refusal must hold what it refused. Deleting it destroys the
+        # evidence of why it was dangerous.
+        if self.decision is GovernanceDecision.REJECT and self.quarantine is None:
+            raise ValueError(
+                "a REJECT must carry a Quarantine; the hazard is held, not "
+                "discarded"
+            )
+        if self.decision.permits_progress and self.hazards:
+            raise ValueError(
+                f"{self.decision.name} permits progress but names hazards "
+                f"{list(self.hazards)}; a permitted plan carries none"
+            )
+
+    @property
+    def permits_progress(self) -> bool:
+        return self.decision.permits_progress
 
 
 class MaheshEngine:
-    """Default-deny execution gate until risk classifiers are implemented."""
+    """Default-deny. A plan that cannot show a bound does not proceed."""
 
-    def evaluate(self, plan: Dict[str, Any]) -> SafetyDecision:
+    def __init__(self, physical_execution_permitted: bool = False) -> None:
+        # DIGITAL_ONLY. Kept as an explicit constructor argument rather than a
+        # module constant so that widening it is a visible act at a call site,
+        # not an edit buried in this file.
+        self.physical_execution_permitted = physical_execution_permitted
+
+    def hazards(self, plan: Mapping[str, Any]) -> tuple[str, ...]:
+        """Every reason this plan may not proceed, in a stable order."""
+        if not isinstance(plan, Mapping):
+            raise ValueError(
+                f"plan must be a mapping, got {type(plan).__name__}; a gate "
+                "cannot evaluate what it cannot read"
+            )
+        found: list[str] = []
+
+        if not plan:
+            found.append("empty-plan")
+
+        growth = plan.get("growth")
+        if isinstance(growth, str) and growth.strip().lower() in UNBOUNDED_GROWTH_MODES:
+            found.append(f"unbounded-growth:{growth.strip().lower()}")
+
+        declared = BOUND_KEYS & set(plan)
+        if plan and not declared:
+            # Absence of a declared bound is not evidence of boundedness.
+            found.append("no-declared-bound")
+        for key in sorted(declared):
+            value = plan[key]
+            if value is None:
+                found.append(f"null-bound:{key}")
+            elif isinstance(value, bool):
+                found.append(f"non-numeric-bound:{key}")
+            elif isinstance(value, (int, float)):
+                if value <= 0:
+                    found.append(f"non-positive-bound:{key}")
+                elif value == float("inf"):
+                    found.append(f"infinite-bound:{key}")
+            elif isinstance(value, str) and not value.strip():
+                found.append(f"empty-bound:{key}")
+
+        if plan.get("physical_execution") and not self.physical_execution_permitted:
+            found.append("physical-execution-not-permitted")
+
+        return tuple(found)
+
+    def evaluate(self, plan: Mapping[str, Any]) -> SafetyDecision:
+        """Read the plan and decide. Reads its argument, unlike the scaffold."""
+        found = self.hazards(plan)
+        plan_id = str(plan.get("plan_id") or "<unidentified>") if isinstance(
+            plan, Mapping
+        ) else "<unreadable>"
+
+        if not found:
+            return SafetyDecision(
+                decision=GovernanceDecision.ALLOW_SIMULATION,
+                reason=(
+                    "bound declared and no hazard found; simulation only, "
+                    "physical execution is a separate authority"
+                ),
+            )
+
         return SafetyDecision(
-            decision=GovernanceDecision.ALLOW_SIMULATION,
-            reason="Physical execution is disabled in the initial scaffold; simulation is permitted.",
+            decision=GovernanceDecision.REJECT,
+            reason=f"{len(found)} hazard(s): {', '.join(found)}",
+            hazards=found,
+            quarantine=Quarantine(
+                plan_id=plan_id,
+                reason=f"refused: {', '.join(found)}",
+                hazards=found,
+                plan=dict(plan),
+            ),
         )
