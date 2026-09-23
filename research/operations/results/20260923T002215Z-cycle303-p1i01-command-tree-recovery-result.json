@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "cycle": 303,
+  "task_id": "P1-I01",
+  "operation_id": "cycle303-p1i01-command-tree-recovery",
+  "runtime_id": "/root/cycle303_p1i01_command_tree_recovery",
+  "team": "software_engineering",
+  "role": "integration_engineer",
+  "state": "COMPLETED",
+  "verdict": "BLOCKED_READ_ONLY",
+  "accepted": false,
+  "review_ready": false,
+  "started_at_utc": "2026-09-23T00:08:52Z",
+  "completed_at_utc": "2026-09-23T00:22:15Z",
+  "initial_target": {
+    "pr": 247,
+    "head": "b5b85ba95ffb476b219d8333055d640e1a836070",
+    "tree": "c3e3027bc1b2f3ba5897312c9fe67e183406e81c",
+    "operations_anchor": "08839bca367f6b6d8c67d771153c7cf8103c5c56",
+    "integration_revision": "27249bfe69c0f2e876c04b75625c238ac8ae678e"
+  },
+  "newer_authoritative_state": {
+    "pr248": {
+      "merged": true,
+      "source_head": "18a80985dedcc76c0067ba5e001f3e48e37105cf",
+      "merge_commit": "eb760c04610248064cc6e871be2ed38381495213",
+      "merged_at_utc": "2026-09-23T00:01:46Z"
+    },
+    "pr249": {
+      "merged": true,
+      "source_head": "3acb4b42bb75648b2ca3e05232813b60fce9846a",
+      "merge_commit": "2d6fa10ef9f01f1de829e073a5f9ab517f0fd4a6",
+      "merged_at_utc": "2026-09-23T00:11:41Z"
+    },
+    "main": "2d6fa10ef9f01f1de829e073a5f9ab517f0fd4a6",
+    "blobs": {
+      "dispatcher_workflow": "bbcc86e184ba52305a8988113dc42e9fca50284f",
+      "dispatcher_validator": "aac39921fb62d75317f88e7eb65c3ca8a881048a",
+      "water_test": "d5e8ea02e587a452da09cdbd7044df365271c357"
+    }
+  },
+  "diagnostic_reconstruction": {
+    "published": false,
+    "stale": true,
+    "reviewed_integration_paths_overlaid": 75,
+    "canonical_modules": 16,
+    "modules_absent_from_pr247": 14,
+    "placeholder_modules": 0,
+    "source_identity_fields": [
+      "path",
+      "git_blob_sha",
+      "sha256",
+      "size_bytes",
+      "integration_revision",
+      "source_revision",
+      "source_kind"
+    ],
+    "tests": {
+      "validator": "PASS",
+      "compileall": "PASS",
+      "command_tree_regressions": {
+        "passed": 5,
+        "total": 5,
+        "removal_cases": 16
+      },
+      "canonical_command_groups": "NOT_RUN_AFTER_CONCURRENT_CHANGE",
+      "focused_repetitions": 0,
+      "attack_matrix_repetitions": 0,
+      "full_suite": "NOT_RUN",
+      "locked_wheels": "NOT_RUN"
+    }
+  },
+  "blocker": {
+    "code": "NEWER_AUTHORITATIVE_DISPATCHER_AND_BENCHMARK_STATE",
+    "detail": "PR248 and PR249 merged to main before publication, superseding the locally reconstructed dispatcher/validator/water-test bytes. Exclusive ownership requires a fresh audit.",
+    "pr247_command_tree_blocker_persists": true,
+    "rationale": "Current main dispatcher retains the same four canonical command groups and 16 modules; exact PR247 still lacks 14 modules."
+  },
+  "boundaries": {
+    "source_branch_created": false,
+    "source_commit_created": false,
+    "pull_request_created": false,
+    "dispatch": false,
+    "merge": false,
+    "authority_or_readiness_publication": false,
+    "permissions_credentials_deployments": false,
+    "paid_api_or_physical_work": false
+  },
+  "next_task": "Fresh ownership and identity audit from current main plus PR248/249; remap all canonical modules and water-test identity, then run complete bounded gates before any successor publication.",
+  "phase_1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY"
+}
