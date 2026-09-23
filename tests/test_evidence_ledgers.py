@@ -349,3 +349,43 @@ class BlueprintLedgerIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BareStringDegradationTests(unittest.TestCase):
+    """A bare string must not silently become "no records" (R3 F4).
+
+    `tuple("")` is `()`, so `EvidenceLedger("", ())` constructed an empty
+    ledger from what was almost certainly a mistake at the call site. An
+    empty ledger reads as "nothing was assumed", which is a claim, not an
+    absence -- the same confusion `unsourced_assumption_ids()` exists to
+    prevent. A non-empty string was already caught, but only incidentally:
+    `tuple("abc")` yields characters, which fail the isinstance check for a
+    reason unrelated to the real error.
+    """
+
+    def test_an_empty_string_is_refused_rather_than_read_as_no_records(self):
+        with self.assertRaises(ValueError) as caught:
+            EvidenceLedger("", ())
+        self.assertIn("not a bare string", str(caught.exception))
+
+    def test_an_empty_string_is_refused_for_contradictions_too(self):
+        with self.assertRaises(ValueError) as caught:
+            EvidenceLedger((), "")
+        self.assertIn("not a bare string", str(caught.exception))
+
+    def test_a_non_empty_string_fails_for_the_right_reason(self):
+        for field in (("ASM:X:v1", ()), ((), "CTR:X:v1")):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError) as caught:
+                    EvidenceLedger(*field)
+                self.assertIn("not a bare string", str(caught.exception))
+
+    def test_bytes_are_refused(self):
+        with self.assertRaises(ValueError):
+            EvidenceLedger(b"", ())
+
+    def test_an_empty_ledger_is_still_constructible_when_meant(self):
+        """Explicitly empty stays legal; only the bare string is refused."""
+        ledger = EvidenceLedger((), ())
+        self.assertEqual(ledger.assumptions, ())
+        self.assertEqual(ledger.contradictions, ())

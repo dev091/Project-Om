@@ -257,6 +257,21 @@ class EvidenceLedger:
     contradictions: tuple[ContradictionRecord, ...] = ()
 
     def __post_init__(self) -> None:
+        # `tuple("")` is `()`, so a bare string would construct an empty
+        # ledger from a call-site mistake, and an empty ledger reads as
+        # "nothing was assumed" -- a claim, not an absence. A non-empty
+        # string was already rejected, but only incidentally: `tuple("abc")`
+        # yields characters that fail the isinstance check below for a reason
+        # unrelated to the actual error. Both are caught here instead.
+        for value, field_name in (
+            (self.assumptions, "assumptions"),
+            (self.contradictions, "contradictions"),
+        ):
+            if isinstance(value, (str, bytes, bytearray)):
+                raise ValueError(
+                    f"ledger {field_name} must be a sequence of records, "
+                    "not a bare string"
+                )
         assumptions = tuple(self.assumptions)
         contradictions = tuple(self.contradictions)
         for record in assumptions:
