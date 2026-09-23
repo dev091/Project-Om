@@ -33,6 +33,50 @@ DOWNLOAD_ACTION = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5
 ISOLATED_VERIFIER = "scripts/cycle300_receipt_verifier.py"
 ISOLATED_VERIFIER_SHA256 = "ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff"
 ISOLATED_VERIFIER_BYTES = 10155
+
+
+# Every sha256 literal the workflow pins, keyed by the path token it is paired
+# with in the workflow text. Both the repository path and the staged copy are
+# checked, so a pin cannot drift from the file it claims to identify.
+PINNED_BY_TOKEN = {
+    AUTHORITY: AUTHORITY,
+    '"$TRUSTED_ROOT/authority.py"': AUTHORITY,
+    FINALIZER: FINALIZER,
+    '"$TRUSTED_ROOT/finalize.py"': FINALIZER,
+    ISOLATED_VERIFIER: ISOLATED_VERIFIER,
+    '"$TRUSTED_ROOT/receipt_verifier.py"': ISOLATED_VERIFIER,
+    VALIDATOR: VALIDATOR,
+    '"$TRUSTED_ROOT/validator.py"': VALIDATOR,
+}
+
+PIN_PATTERN = re.compile(r"'([0-9a-f]{64})'\s+(\S+)")
+
+
+def validate_workflow_pins(text: str, root: Path, errors: list[str]) -> None:
+    """Fail when a digest the workflow pins no longer matches the file it names.
+
+    The validator is itself pinned by the workflow it validates, so without this
+    it reports PASS on a workflow whose own trust anchor has gone stale -- which
+    is exactly how a stale validator pin reached main once before. Checking the
+    literals against the files closes the defect class, not one instance.
+    """
+    seen: set[str] = set()
+    for digest, token in PIN_PATTERN.findall(text):
+        relative = PINNED_BY_TOKEN.get(token)
+        if relative is None:
+            errors.append("pin-unknown-target")
+            continue
+        seen.add(token)
+        try:
+            data = (root / relative).read_bytes()
+        except OSError:
+            errors.append(f"pin-target-unreadable:{relative}")
+            continue
+        if hashlib.sha256(data).hexdigest() != digest:
+            errors.append(f"pin-stale:{relative}")
+    missing = sorted(set(PINNED_BY_TOKEN) - seen)
+    if missing:
+        errors.append("pin-missing")
 TRUSTED_PYTHON = "/opt/hostedtoolcache/Python/3.12.14/x64/bin/python"
 TRUSTED_FIELDS = {
     "DISPATCH_REPOSITORY", "DISPATCH_REF", "DISPATCH_WORKFLOW_SHA", "CHECKOUT_HEAD",
@@ -206,6 +250,13 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
         or 'git fetch --no-tags origin om-research-operations:refs/remotes/origin/om-research-operations "$CANDIDATE_REVISION"' not in verifier_steps[2].get("run", "")
         or 'git checkout --detach "$CANDIDATE_REVISION"' not in verifier_steps[2].get("run", "")
         or 'cp scripts/cycle300_receipt_verifier.py "$TRUSTED_ROOT/receipt_verifier.py"' not in verifier_steps[2].get("run", "")
+        # Exact, like step 2 above: the run-text scan never sees env blocks, so a
+        # subset check here would let a credential back in past the scrub one job
+        # over from where that is already enforced.
+        or verifier_steps[5].get("env") != {
+            "PYTHONPYCACHEPREFIX": "${{ runner.temp }}/cycle293-pycache-${{ inputs.candidate_revision }}",
+            "TRUSTED_ROOT": "${{ runner.temp }}/cycle293-verifier-trusted",
+        }
         or not any(line.startswith('/opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/receipt_verifier.py" --snapshot ') for line in active_lines(verifier_steps[5].get("run", "")))
         or '--workflow-sha "${{ github.workflow_sha }}"' not in verifier_steps[5].get("run", "")
         or 'cycle293-run-start-receipt.json' not in verifier_steps[5].get("run", "")
@@ -392,6 +443,7 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     ):
         errors.append("operational-evidence-contract")
     validate_modules(root, errors)
+    validate_workflow_pins(text, root, errors)
     return sorted(set(errors))
 
 
