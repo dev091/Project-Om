@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "cycle": 304,
+  "task_id": "P1-I01",
+  "operation_id": "cycle304-pr250-ownership-audit",
+  "runtime_id": "/root/cycle304_pr250_ownership_audit",
+  "team": "software_engineering",
+  "role": "reliability_engineer",
+  "state": "COMPLETED",
+  "verdict": "DIAGNOSTIC_ONLY_BLOCKED_READ_ONLY",
+  "accepted": false,
+  "review_ready": false,
+  "started_at_utc": "2026-09-23T01:10:36Z",
+  "completed_at_utc": "2026-09-23T01:14:02Z",
+  "target": {
+    "pr": 250,
+    "head": "6d5cdce3922036232f097501217c21991fc7970a",
+    "tree": "ba3a7fca71e2c56abcaec726bd54ef0795d79427",
+    "parent": "08189946249d581c8cea19b72d7bef0c63a2c46c",
+    "content_base_source": "3acb4b42bb75648b2ca3e05232813b60fce9846a",
+    "current_main": "2d6fa10ef9f01f1de829e073a5f9ab517f0fd4a6",
+    "content_base_tree": "98d70e85969dcffae9dd522c3a7f278076b07a24",
+    "ancestry_vs_main": {
+      "status": "diverged",
+      "ahead_by": 2,
+      "behind_by": 1,
+      "reason": "PR250 linearly descends from PR249 source while main is the two-parent merge commit; source and main have the same tree."
+    }
+  },
+  "changed_paths": [
+    {
+      "path": ".github/workflows/cycle293-exact-revision-dispatch.yml",
+      "blob": "f2d5695082133cd839272f14f52597b3a12afc40",
+      "sha256": "1e36b48ea0750389d14fc5b90544fd9cfe1a1d4742303c6397ec644c7dcc2f40",
+      "size_bytes": 24756
+    },
+    {
+      "path": "scripts/validate_cycle293_dispatcher.py",
+      "blob": "3514d85007a5fb8a0f81ec7fbe4122a3604510da",
+      "sha256": "d410c1a4fa72484d243dbd56362194f22aef1a693b0923e1a8e2afb98253599c",
+      "size_bytes": 22157
+    },
+    {
+      "path": "tests/test_water_reference.py",
+      "blob": "2dcc2324aa1d626b5657044f6fe1a9e2f95a089d",
+      "sha256": "f05fa31519c800e31f5509b59a8fdf7cf803b996230f9781bf75ebe885af81c8",
+      "size_bytes": 9201
+    }
+  ],
+  "diagnostics": {
+    "validator_pin": {
+      "status": "SOURCE_FIX_CONFIRMED",
+      "workflow_literals": 2,
+      "literal_sha256": "d410c1a4fa72484d243dbd56362194f22aef1a693b0923e1a8e2afb98253599c",
+      "recomputed_validator_sha256": "d410c1a4fa72484d243dbd56362194f22aef1a693b0923e1a8e2afb98253599c"
+    },
+    "candidate_step_environment": {
+      "status": "SOURCE_FIX_CONFIRMED",
+      "ordinary_exact_keys": ["EVIDENCE", "PYTHONPYCACHEPREFIX", "TRUSTED_ROOT"],
+      "finalizer_addition": "PRIOR_JOB_STATUS"
+    },
+    "water_runtime_provenance": {
+      "status": "SOURCE_FIX_CONFIRMED_OPERATIONALLY_UNVERIFIED",
+      "external_lock_blob": "2324ae68ef01563d5d95e35d8aa2684aee15c2d4",
+      "python_implementation": "CPython",
+      "python_version": "3.12.14"
+    },
+    "generic_ci": {
+      "run_id": 35802333921,
+      "job_id": 106995264906,
+      "conclusion": "success",
+      "tests": "44/44",
+      "checkout_revision": "dd3d830c2675b7d1fda6957010495b917035a808",
+      "checkout_kind": "synthetic_pr_merge",
+      "artifacts": 0,
+      "acceptance_evidence": false
+    },
+    "exact_operational": {
+      "runs": 0,
+      "jobs": 0,
+      "artifacts": 0
+    },
+    "combined_status": "CONNECTOR_403_UNAVAILABLE",
+    "pr_reviews": 0,
+    "review_threads": 0
+  },
+  "command_tree": {
+    "canonical_modules": 16,
+    "pr247_present": 2,
+    "pr247_absent": 14,
+    "pr250_present": 2,
+    "pr250_absent": 14,
+    "present_paths": ["tests/test_operations.py", "tests/test_water_reference.py"],
+    "blocker_persists": true,
+    "fresh_successor_owner_found": false
+  },
+  "boundaries": {
+    "acceptance_review": false,
+    "source_or_pr_mutation": false,
+    "dispatch": false,
+    "merge": false,
+    "authority_or_readiness_publication": false,
+    "permissions_credentials_deployments": false,
+    "external_messages": false,
+    "paid_api_or_physical_work": false
+  },
+  "next_task": "Freeze or close PR250 ownership, then build a separately versioned current-main successor containing all 16 authenticated repository-backed canonical modules and reviewed PR250 identities; rerun bounded gates before any exact three-job dispatch.",
+  "phase_1": "IN_PROGRESS",
+  "source_bodies": "UNVERIFIED_0_OF_4",
+  "vishnu": "NOT_GRANTED",
+  "mahesh": "DIGITAL_ONLY"
+}
