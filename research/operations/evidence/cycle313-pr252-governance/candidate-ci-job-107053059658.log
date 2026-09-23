@@ -1,0 +1,317 @@
+2026-09-23T05:08:04.3574482Z Current runner version: '2.337.0'
+2026-09-23T05:08:04.3601442Z ##[group]Runner Image Provisioner
+2026-09-23T05:08:04.3602497Z Hosted Compute Agent
+2026-09-23T05:08:04.3603156Z Version: 20260828.587
+2026-09-23T05:08:04.3603858Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-23T05:08:04.3605077Z Build Date: 2026-08-28T16:44:25Z
+2026-09-23T05:08:04.3605894Z Worker ID: {451ffb42-77d6-49be-8148-d0d0bce23074}
+2026-09-23T05:08:04.3606760Z Azure Region: centralus
+2026-09-23T05:08:04.3607429Z ##[endgroup]
+2026-09-23T05:08:04.3609164Z ##[group]Operating System
+2026-09-23T05:08:04.3610134Z Ubuntu
+2026-09-23T05:08:04.3610764Z 24.04.5
+2026-09-23T05:08:04.3611372Z LTS
+2026-09-23T05:08:04.3611948Z ##[endgroup]
+2026-09-23T05:08:04.3612576Z ##[group]Runner Image
+2026-09-23T05:08:04.3613310Z Image: ubuntu-24.04
+2026-09-23T05:08:04.3614180Z Version: 20260907.300.1
+2026-09-23T05:08:04.3615681Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260907.300/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-23T05:08:04.3617377Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260907.300
+2026-09-23T05:08:04.3618541Z ##[endgroup]
+2026-09-23T05:08:04.3619956Z ##[group]GITHUB_TOKEN Permissions
+2026-09-23T05:08:04.3622176Z Contents: read
+2026-09-23T05:08:04.3622858Z Metadata: read
+2026-09-23T05:08:04.3623573Z Packages: read
+2026-09-23T05:08:04.3624998Z ##[endgroup]
+2026-09-23T05:08:04.3627430Z Secret source: Actions
+2026-09-23T05:08:04.3628584Z Cache mode: write
+2026-09-23T05:08:04.3629372Z Prepare workflow directory
+2026-09-23T05:08:04.4062026Z Prepare all required actions
+2026-09-23T05:08:04.4155419Z Getting action download info
+2026-09-23T05:08:04.7717119Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-23T05:08:05.0208718Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-23T05:08:05.2832931Z Complete job name: core-tests
+2026-09-23T05:08:05.3449418Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-23T05:08:05.3457100Z ##[group]Run actions/checkout@v4
+2026-09-23T05:08:05.3457787Z with:
+2026-09-23T05:08:05.3458347Z   repository: dev091/Project-Om
+2026-09-23T05:08:05.3461609Z   token: ***
+2026-09-23T05:08:05.3462054Z   ssh-strict: true
+2026-09-23T05:08:05.3462494Z   ssh-user: git
+2026-09-23T05:08:05.3462952Z   persist-credentials: true
+2026-09-23T05:08:05.3463475Z   clean: true
+2026-09-23T05:08:05.3463907Z   sparse-checkout-cone-mode: true
+2026-09-23T05:08:05.3464543Z   fetch-depth: 1
+2026-09-23T05:08:05.3464988Z   fetch-tags: false
+2026-09-23T05:08:05.3465418Z   show-progress: true
+2026-09-23T05:08:05.3465906Z   lfs: false
+2026-09-23T05:08:05.3466451Z   submodules: false
+2026-09-23T05:08:05.3466919Z   set-safe-directory: true
+2026-09-23T05:08:05.3467402Z   allow-unsafe-pr-checkout: false
+2026-09-23T05:08:05.3468042Z ##[endgroup]
+2026-09-23T05:08:05.5408062Z Syncing repository: dev091/Project-Om
+2026-09-23T05:08:05.5410338Z ##[group]Getting Git version info
+2026-09-23T05:08:05.5411266Z Working directory is '/home/runner/work/Project-Om/Project-Om'
+2026-09-23T05:08:05.5412693Z [command]/usr/bin/git version
+2026-09-23T05:08:05.5413385Z git version 2.55.0
+2026-09-23T05:08:05.5429973Z ##[endgroup]
+2026-09-23T05:08:05.5435661Z Temporarily overriding HOME='/home/runner/work/_temp/f308ab22-b96f-4273-8ac8-baae7720d297' before making global git config changes
+2026-09-23T05:08:05.5437443Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-23T05:08:05.5438924Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Project-Om/Project-Om
+2026-09-23T05:08:05.5441149Z Deleting the contents of '/home/runner/work/Project-Om/Project-Om'
+2026-09-23T05:08:05.5442792Z ##[group]Initializing the repository
+2026-09-23T05:08:05.5443774Z [command]/usr/bin/git init /home/runner/work/Project-Om/Project-Om
+2026-09-23T05:08:05.5447924Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-23T05:08:05.5449275Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-23T05:08:05.5450472Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-23T05:08:05.5451489Z hint: call:
+2026-09-23T05:08:05.5452104Z hint:
+2026-09-23T05:08:05.5452873Z hint: 	git config --global init.defaultBranch <name>
+2026-09-23T05:08:05.5453836Z hint:
+2026-09-23T05:08:05.5463349Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-23T05:08:05.5464726Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-23T05:08:05.5465783Z hint:
+2026-09-23T05:08:05.5466404Z hint: 	git branch -m <name>
+2026-09-23T05:08:05.5467149Z hint:
+2026-09-23T05:08:05.5467997Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-23T05:08:05.5469316Z Initialized empty Git repository in /home/runner/work/Project-Om/Project-Om/.git/
+2026-09-23T05:08:05.5482744Z [command]/usr/bin/git remote add origin https://github.com/dev091/Project-Om
+2026-09-23T05:08:05.5485580Z ##[endgroup]
+2026-09-23T05:08:05.5486674Z ##[group]Disabling automatic garbage collection
+2026-09-23T05:08:05.5487547Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-23T05:08:05.5489417Z ##[endgroup]
+2026-09-23T05:08:05.5490339Z ##[group]Setting up auth
+2026-09-23T05:08:05.5491215Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-23T05:08:05.5493919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-23T05:08:05.5955751Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-23T05:08:05.5980547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-23T05:08:05.6148009Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-23T05:08:05.6168668Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-23T05:08:05.6340576Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-23T05:08:05.6363866Z ##[endgroup]
+2026-09-23T05:08:05.6365783Z ##[group]Fetching the repository
+2026-09-23T05:08:05.6373081Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c42847192457f84234298782dd802ab3bdfc9c49:refs/remotes/pull/252/merge
+2026-09-23T05:08:06.1124732Z From https://github.com/dev091/Project-Om
+2026-09-23T05:08:06.1232261Z  * [new ref]         c42847192457f84234298782dd802ab3bdfc9c49 -> pull/252/merge
+2026-09-23T05:08:06.1239029Z ##[endgroup]
+2026-09-23T05:08:06.1241450Z ##[group]Determining the checkout info
+2026-09-23T05:08:06.1244350Z ##[endgroup]
+2026-09-23T05:08:06.1246071Z [command]/usr/bin/git sparse-checkout disable
+2026-09-23T05:08:06.1262971Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-23T05:08:06.1268482Z ##[group]Checking out the ref
+2026-09-23T05:08:06.1270545Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/252/merge
+2026-09-23T05:08:06.1315563Z Note: switching to 'refs/remotes/pull/252/merge'.
+2026-09-23T05:08:06.1317221Z 
+2026-09-23T05:08:06.1319530Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-09-23T05:08:06.1321446Z changes and commit them, and you can discard any commits you make in this
+2026-09-23T05:08:06.1323304Z state without impacting any branches by switching back to a branch.
+2026-09-23T05:08:06.1324964Z 
+2026-09-23T05:08:06.1325993Z If you want to create a new branch to retain commits you create, you may
+2026-09-23T05:08:06.1328620Z do so (now or later) by using -c with the switch command. Example:
+2026-09-23T05:08:06.1329966Z 
+2026-09-23T05:08:06.1330564Z   git switch -c <new-branch-name>
+2026-09-23T05:08:06.1331557Z 
+2026-09-23T05:08:06.1332410Z Or undo this operation with:
+2026-09-23T05:08:06.1333516Z 
+2026-09-23T05:08:06.1334493Z   git switch -
+2026-09-23T05:08:06.1335413Z 
+2026-09-23T05:08:06.1336728Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-09-23T05:08:06.1340612Z 
+2026-09-23T05:08:06.1342907Z HEAD is now at c428471 Merge e812e8b93cb21b42a2e40cecc2c63ec81c7d2fd1 into 2d6fa10ef9f01f1de829e073a5f9ab517f0fd4a6
+2026-09-23T05:08:06.1351011Z ##[endgroup]
+2026-09-23T05:08:06.1365583Z [command]/usr/bin/git log -1 --format=%H
+2026-09-23T05:08:06.1385076Z c42847192457f84234298782dd802ab3bdfc9c49
+2026-09-23T05:08:06.1762854Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-23T05:08:06.1767824Z ##[group]Run actions/setup-python@v5
+2026-09-23T05:08:06.1768937Z with:
+2026-09-23T05:08:06.1769799Z   python-version: 3.12
+2026-09-23T05:08:06.1770735Z   check-latest: false
+2026-09-23T05:08:06.1778832Z   token: ***
+2026-09-23T05:08:06.1779737Z   update-environment: true
+2026-09-23T05:08:06.1780736Z   allow-prereleases: false
+2026-09-23T05:08:06.1781730Z   freethreaded: false
+2026-09-23T05:08:06.1782642Z ##[endgroup]
+2026-09-23T05:08:06.2981389Z ##[group]Installed versions
+2026-09-23T05:08:06.3891060Z (node:1922) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-23T05:08:06.3894671Z Successfully set up CPython (3.12.14)
+2026-09-23T05:08:06.3896410Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-23T05:08:06.3899009Z ##[endgroup]
+2026-09-23T05:08:06.4169718Z ##[group]Run python -m pip install -r requirements.txt
+2026-09-23T05:08:06.4171798Z [36;1mpython -m pip install -r requirements.txt[0m
+2026-09-23T05:08:06.4510941Z shell: /usr/bin/bash -e {0}
+2026-09-23T05:08:06.4511907Z env:
+2026-09-23T05:08:06.4512903Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:06.4514926Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-09-23T05:08:06.4516766Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:06.4518206Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:06.4519628Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:06.4521091Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-09-23T05:08:06.4522317Z ##[endgroup]
+2026-09-23T05:08:07.4567560Z Collecting fastapi<1.0,>=0.115 (from -r requirements.txt (line 1))
+2026-09-23T05:08:07.5363443Z   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+2026-09-23T05:08:07.5760070Z Collecting uvicorn<1.0,>=0.30 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:07.5900634Z   Downloading uvicorn-0.53.0-py3-none-any.whl.metadata (6.6 kB)
+2026-09-23T05:08:07.7035945Z Collecting pydantic<3.0,>=2.8 (from -r requirements.txt (line 3))
+2026-09-23T05:08:07.7162934Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+2026-09-23T05:08:07.7712801Z Collecting PyYAML<7.0,>=6.0 (from -r requirements.txt (line 4))
+2026-09-23T05:08:07.7840141Z   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-09-23T05:08:07.8084556Z Collecting httpx<1.0,>=0.27 (from -r requirements.txt (line 5))
+2026-09-23T05:08:07.8224493Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+2026-09-23T05:08:07.8581856Z Collecting starlette>=0.46.0 (from fastapi<1.0,>=0.115->-r requirements.txt (line 1))
+2026-09-23T05:08:07.8723882Z   Downloading starlette-1.6.0-py3-none-any.whl.metadata (6.4 kB)
+2026-09-23T05:08:08.0065293Z Collecting typing-extensions>=4.8.0 (from fastapi<1.0,>=0.115->-r requirements.txt (line 1))
+2026-09-23T05:08:08.0189269Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-09-23T05:08:08.0374726Z Collecting typing-inspection>=0.4.2 (from fastapi<1.0,>=0.115->-r requirements.txt (line 1))
+2026-09-23T05:08:08.0503701Z   Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+2026-09-23T05:08:08.0672735Z Collecting annotated-doc>=0.0.2 (from fastapi<1.0,>=0.115->-r requirements.txt (line 1))
+2026-09-23T05:08:08.0800335Z   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+2026-09-23T05:08:08.1019658Z Collecting click>=7.0 (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:08.1148663Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-09-23T05:08:08.2447713Z Collecting h11>=0.8 (from uvicorn<1.0,>=0.30->uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:08.2575959Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-09-23T05:08:08.2744702Z Collecting annotated-types>=0.6.0 (from pydantic<3.0,>=2.8->-r requirements.txt (line 3))
+2026-09-23T05:08:08.2872476Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-09-23T05:08:08.8468504Z Collecting pydantic-core==2.46.5 (from pydantic<3.0,>=2.8->-r requirements.txt (line 3))
+2026-09-23T05:08:08.8598108Z   Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+2026-09-23T05:08:10.4928295Z Collecting anyio (from httpx<1.0,>=0.27->-r requirements.txt (line 5))
+2026-09-23T05:08:10.5068994Z   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+2026-09-23T05:08:11.2767987Z Collecting certifi (from httpx<1.0,>=0.27->-r requirements.txt (line 5))
+2026-09-23T05:08:11.2901989Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+2026-09-23T05:08:11.5472272Z Collecting httpcore==1.* (from httpx<1.0,>=0.27->-r requirements.txt (line 5))
+2026-09-23T05:08:11.5601182Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-09-23T05:08:12.2068783Z Collecting idna (from httpx<1.0,>=0.27->-r requirements.txt (line 5))
+2026-09-23T05:08:12.2199543Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-09-23T05:08:13.1285147Z Collecting httptools>=0.8.0 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:13.1416941Z   Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-09-23T05:08:13.1853299Z Collecting python-dotenv>=0.13 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:13.1980778Z   Downloading python_dotenv-1.2.3-py3-none-any.whl.metadata (29 kB)
+2026-09-23T05:08:13.2358007Z Collecting uvloop>=0.15.1 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:13.2486252Z   Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+2026-09-23T05:08:13.3146455Z Collecting watchfiles>=0.20 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:13.3273789Z   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-09-23T05:08:13.4287618Z Collecting websockets>=13.0 (from uvicorn[standard]<1.0,>=0.30->-r requirements.txt (line 2))
+2026-09-23T05:08:13.4414876Z   Downloading websockets-17.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-09-23T05:08:13.4675051Z Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+2026-09-23T05:08:13.5577394Z Downloading uvicorn-0.53.0-py3-none-any.whl (87 kB)
+2026-09-23T05:08:13.5913864Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+2026-09-23T05:08:13.6255349Z Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-09-23T05:08:13.7905214Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 11.2 MB/s  0:00:00
+2026-09-23T05:08:13.8043840Z Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+2026-09-23T05:08:13.8279801Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 25.9 MB/s  0:00:00
+2026-09-23T05:08:13.8408471Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-09-23T05:08:13.8567553Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-09-23T05:08:14.0262523Z Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+2026-09-23T05:08:14.0415266Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-09-23T05:08:14.0573504Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-09-23T05:08:14.0764979Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-09-23T05:08:14.0916962Z Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (523 kB)
+2026-09-23T05:08:14.2591887Z Downloading python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+2026-09-23T05:08:14.2763459Z Downloading starlette-1.6.0-py3-none-any.whl (75 kB)
+2026-09-23T05:08:14.3164593Z Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+2026-09-23T05:08:14.3370975Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-09-23T05:08:14.3525159Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-09-23T05:08:14.3683618Z Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+2026-09-23T05:08:14.3840563Z Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+2026-09-23T05:08:14.4740595Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 47.8 MB/s  0:00:00
+2026-09-23T05:08:14.4875339Z Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+2026-09-23T05:08:14.5075127Z Downloading websockets-17.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (224 kB)
+2026-09-23T05:08:14.5242634Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+2026-09-23T05:08:14.6343776Z Installing collected packages: websockets, uvloop, typing-extensions, PyYAML, python-dotenv, idna, httptools, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, httpcore, anyio, watchfiles, starlette, pydantic, httpx, fastapi
+2026-09-23T05:08:15.8704619Z 
+2026-09-23T05:08:15.8716017Z Successfully installed PyYAML-6.0.3 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 certifi-2026.7.22 click-8.5.0 fastapi-0.141.1 h11-0.16.0 httpcore-1.0.9 httptools-0.8.0 httpx-0.28.1 idna-3.20 pydantic-2.13.5 pydantic-core-2.46.5 python-dotenv-1.2.3 starlette-1.6.0 typing-extensions-4.16.0 typing-inspection-0.4.4 uvicorn-0.53.0 uvloop-0.22.1 watchfiles-1.3.0 websockets-17.1
+2026-09-23T05:08:15.9517558Z ##[group]Run python -m compileall -q src
+2026-09-23T05:08:15.9517941Z [36;1mpython -m compileall -q src[0m
+2026-09-23T05:08:15.9539364Z shell: /usr/bin/bash -e {0}
+2026-09-23T05:08:15.9539717Z env:
+2026-09-23T05:08:15.9540030Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:15.9540514Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-09-23T05:08:15.9540936Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:15.9541318Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:15.9541724Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:15.9542107Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-09-23T05:08:15.9542437Z ##[endgroup]
+2026-09-23T05:08:16.0042928Z ##[group]Run python -m unittest discover -s tests -p 'test_*.py' -v
+2026-09-23T05:08:16.0043393Z [36;1mpython -m unittest discover -s tests -p 'test_*.py' -v[0m
+2026-09-23T05:08:16.0061661Z shell: /usr/bin/bash -e {0}
+2026-09-23T05:08:16.0062081Z env:
+2026-09-23T05:08:16.0062426Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:16.0062861Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib/pkgconfig
+2026-09-23T05:08:16.0063297Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:16.0063716Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:16.0064310Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.14/x64
+2026-09-23T05:08:16.0064721Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.14/x64/lib
+2026-09-23T05:08:16.0065066Z ##[endgroup]
+2026-09-23T05:08:16.6295525Z /opt/hostedtoolcache/Python/3.12.14/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-09-23T05:08:16.6297244Z   from starlette.testclient import TestClient as TestClient  # noqa
+2026-09-23T05:08:16.6816603Z test_multiscale_contract_is_complete (test_brahma_phase1.BrahmaPhase1Tests.test_multiscale_contract_is_complete) ... ok
+2026-09-23T05:08:16.6818140Z test_provenance_is_stable (test_brahma_phase1.BrahmaPhase1Tests.test_provenance_is_stable) ... ok
+2026-09-23T05:08:16.6819387Z test_safe_scope_assumption_is_explicit (test_brahma_phase1.BrahmaPhase1Tests.test_safe_scope_assumption_is_explicit) ... ok
+2026-09-23T05:08:16.6820459Z test_unknown_science_fails_closed (test_brahma_phase1.BrahmaPhase1Tests.test_unknown_science_fails_closed) ... ok
+2026-09-23T05:08:16.6940565Z test_health_loads_real_registry_without_claiming_workers (test_council_startup.CouncilStartupTests.test_health_loads_real_registry_without_claiming_workers) ... ok
+2026-09-23T05:08:16.6961116Z test_invalid_request_is_rejected (test_council_startup.CouncilStartupTests.test_invalid_request_is_rejected) ... ok
+2026-09-23T05:08:16.6987438Z test_plan_routes_water_to_chemistry_and_thermodynamics (test_council_startup.CouncilStartupTests.test_plan_routes_water_to_chemistry_and_thermodynamics) ... ok
+2026-09-23T05:08:16.6989702Z test_any_blank_or_placeholder_source_blocks_metadata_readiness (test_integrity_regressions.IntegrityRegressions.test_any_blank_or_placeholder_source_blocks_metadata_readiness) ... ok
+2026-09-23T05:08:16.6991656Z test_blank_identity_cannot_complete_quorum (test_integrity_regressions.IntegrityRegressions.test_blank_identity_cannot_complete_quorum) ... ok
+2026-09-23T05:08:16.6993284Z test_complete_manifest_is_metadata_validation_only (test_integrity_regressions.IntegrityRegressions.test_complete_manifest_is_metadata_validation_only) ... ok
+2026-09-23T05:08:16.6995125Z test_distinct_specialists_can_complete_metadata_quorum (test_integrity_regressions.IntegrityRegressions.test_distinct_specialists_can_complete_metadata_quorum) ... ok
+2026-09-23T05:08:16.6996889Z test_duplicate_rows_cannot_impersonate_independent_quorum (test_integrity_regressions.IntegrityRegressions.test_duplicate_rows_cannot_impersonate_independent_quorum) ... ok
+2026-09-23T05:08:16.6998744Z test_placeholder_manifest_cannot_claim_ready_metadata (test_integrity_regressions.IntegrityRegressions.test_placeholder_manifest_cannot_claim_ready_metadata) ... ok
+2026-09-23T05:08:16.7000506Z test_target_intent_does_not_establish_scientific_evidence (test_integrity_regressions.IntegrityRegressions.test_target_intent_does_not_establish_scientific_evidence) ... ok
+2026-09-23T05:08:16.7032742Z test_unknown_target_receives_full_council_intake (test_integrity_regressions.IntegrityRegressions.test_unknown_target_receives_full_council_intake) ... ok
+2026-09-23T05:08:16.7066737Z test_water_routes_to_relevant_science_and_required_reviews (test_integrity_regressions.IntegrityRegressions.test_water_routes_to_relevant_science_and_required_reviews) ... ok
+2026-09-23T05:08:16.7106094Z test_definitions_and_queue_are_not_running (test_operations.OperationsTests.test_definitions_and_queue_are_not_running) ... ok
+2026-09-23T05:08:16.7147140Z test_duplicate_definitions_and_backlog_mismatch_rejected (test_operations.OperationsTests.test_duplicate_definitions_and_backlog_mismatch_rejected) ... ok
+2026-09-23T05:08:16.7206739Z test_duplicate_execution_id_rejected (test_operations.OperationsTests.test_duplicate_execution_id_rejected) ... ok
+2026-09-23T05:08:16.7251125Z test_exact_roster_and_question_mapping (test_operations.OperationsTests.test_exact_roster_and_question_mapping) ... ok
+2026-09-23T05:08:16.7342512Z test_failed_batch_does_not_partially_modify_input (test_operations.OperationsTests.test_failed_batch_does_not_partially_modify_input) ... ok
+2026-09-23T05:08:16.7577142Z test_failure_retains_error_and_partial_output (test_operations.OperationsTests.test_failure_retains_error_and_partial_output) ... ok
+2026-09-23T05:08:16.7670210Z test_invalid_lifecycle_and_duplicate_results_rejected (test_operations.OperationsTests.test_invalid_lifecycle_and_duplicate_results_rejected) ... ok
+2026-09-23T05:08:16.7731215Z test_observed_start_and_completion_leave_inputs_unchanged (test_operations.OperationsTests.test_observed_start_and_completion_leave_inputs_unchanged) ... ok
+2026-09-23T05:08:16.8068681Z test_timestamps_and_execution_provenance_required (test_operations.OperationsTests.test_timestamps_and_execution_provenance_required) ... ok
+2026-09-23T05:08:16.8265953Z test_unknown_and_mismatched_role_identity_rejected (test_operations.OperationsTests.test_unknown_and_mismatched_role_identity_rejected) ... ok
+2026-09-23T05:08:16.8272750Z test_benchmark_fail_closed (test_research_stack.ResearchStackTests.test_benchmark_fail_closed) ... ok
+2026-09-23T05:08:16.8274719Z test_calibration (test_research_stack.ResearchStackTests.test_calibration) ... ok
+2026-09-23T05:08:16.8275758Z test_physics_gate (test_research_stack.ResearchStackTests.test_physics_gate) ... ok
+2026-09-23T05:08:16.8276838Z test_quality_research99_candidate (test_research_stack.ResearchStackTests.test_quality_research99_candidate) ... ok
+2026-09-23T05:08:16.8277936Z test_reproducibility_manifest (test_research_stack.ResearchStackTests.test_reproducibility_manifest) ... ok
+2026-09-23T05:08:16.8985152Z test_cli_reproduces_report_and_rejects_invalid_manifest (test_water_reference.WaterReferenceTests.test_cli_reproduces_report_and_rejects_invalid_manifest) ... ok
+2026-09-23T05:08:16.8995078Z test_excess_feedstock_remains_in_inventory (test_water_reference.WaterReferenceTests.test_excess_feedstock_remains_in_inventory) ... ok
+2026-09-23T05:08:16.9003474Z test_invalid_or_missing_inventory_is_rejected (test_water_reference.WaterReferenceTests.test_invalid_or_missing_inventory_is_rejected) ... ok
+2026-09-23T05:08:16.9013425Z test_manifest_binding_is_stable_and_changes_with_inventory (test_water_reference.WaterReferenceTests.test_manifest_binding_is_stable_and_changes_with_inventory) ... ok
+2026-09-23T05:08:16.9015517Z test_metadata_and_critical_assumptions_cannot_be_omitted (test_water_reference.WaterReferenceTests.test_metadata_and_critical_assumptions_cannot_be_omitted) ... ok
+2026-09-23T05:08:16.9019007Z test_no_or_insufficient_feedstock_cannot_make_water (test_water_reference.WaterReferenceTests.test_no_or_insufficient_feedstock_cannot_make_water) ... ok
+2026-09-23T05:08:16.9023382Z test_nonfinite_json_constant_is_rejected_at_load (test_water_reference.WaterReferenceTests.test_nonfinite_json_constant_is_rejected_at_load) ... ok
+2026-09-23T05:08:16.9028864Z test_recorded_output_is_bound_to_the_stored_manifest (test_water_reference.WaterReferenceTests.test_recorded_output_is_bound_to_the_stored_manifest) ... ok
+2026-09-23T05:08:16.9033589Z test_recorded_output_is_byte_identical_on_the_pinned_interpreter (test_water_reference.WaterReferenceTests.test_recorded_output_is_byte_identical_on_the_pinned_interpreter) ... ok
+2026-09-23T05:08:16.9036522Z test_reference_accounting_and_uncertainty_are_distinct (test_water_reference.WaterReferenceTests.test_reference_accounting_and_uncertainty_are_distinct) ... ok
+2026-09-23T05:08:16.9039988Z test_reference_state_mismatch_or_omission_fails (test_water_reference.WaterReferenceTests.test_reference_state_mismatch_or_omission_fails) ... ok
+2026-09-23T05:08:16.9045106Z test_source_tampering_phase_swap_and_unit_magnitude_error_rejected (test_water_reference.WaterReferenceTests.test_source_tampering_phase_swap_and_unit_magnitude_error_rejected) ... ok
+2026-09-23T05:08:16.9047173Z test_stored_manifest_reproduces_the_recorded_reference_output (test_water_reference.WaterReferenceTests.test_stored_manifest_reproduces_the_recorded_reference_output)
+2026-09-23T05:08:16.9048607Z Phase 1 exit gate: the benchmark reproduces from the stored manifest. ... ok
+2026-09-23T05:08:16.9049139Z 
+2026-09-23T05:08:16.9049573Z ----------------------------------------------------------------------
+2026-09-23T05:08:16.9050446Z Ran 44 tests in 0.224s
+2026-09-23T05:08:16.9050867Z 
+2026-09-23T05:08:16.9051158Z OK
+2026-09-23T05:08:16.9647864Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-23T05:08:16.9648897Z Post job cleanup.
+2026-09-23T05:08:17.0706498Z (node:1971) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-23T05:08:17.0710504Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-23T05:08:17.0974774Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-23T05:08:17.0976424Z Post job cleanup.
+2026-09-23T05:08:17.1834739Z [command]/usr/bin/git version
+2026-09-23T05:08:17.1887526Z git version 2.55.0
+2026-09-23T05:08:17.1947295Z Temporarily overriding HOME='/home/runner/work/_temp/7afc7dd6-f656-4114-84e0-95248f845804' before making global git config changes
+2026-09-23T05:08:17.1948375Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-23T05:08:17.1949431Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Project-Om/Project-Om
+2026-09-23T05:08:17.1986292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-23T05:08:17.2065596Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-23T05:08:17.2277987Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-23T05:08:17.2299970Z http.https://github.com/.extraheader
+2026-09-23T05:08:17.2320290Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-23T05:08:17.2355852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-23T05:08:17.2626677Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-23T05:08:17.2653299Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-23T05:08:17.3139307Z Cleaning up orphan processes
+2026-09-23T05:08:17.3319374Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

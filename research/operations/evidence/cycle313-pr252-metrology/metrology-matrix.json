@@ -1,0 +1,23 @@
+{
+  "schema_version": "project-om-cycle313-pr252-metrology-matrix-v1",
+  "reviewed_at_utc": "2026-09-23T10:13:58Z",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "target_head": "e812e8b93cb21b42a2e40cecc2c63ec81c7d2fd1",
+  "target_tree": "14fad76f17b8514d1a416666d750f52a465afb65",
+  "target_status_blob": "c3788a9bad21616b501a15d53d729b4e1c172011",
+  "counts": {"cases": 10, "pass": 5, "consequential_false_accept": 5, "false_reject": 0, "error": 0},
+  "cases": [
+    {"id":"M01","classification":"PASS","evidence":"74/74 blobs; local git write-tree exactly matched 14fad76f17b8514d1a416666d750f52a465afb65."},
+    {"id":"M02","classification":"PASS","evidence":"Cited push run 35800960689 checked out exact 2d6fa10e and passed 44/44."},
+    {"id":"M03","classification":"PASS","evidence":"Exact target locked replay: packages 22/22, compile PASS, tests 44/44, zero skips."},
+    {"id":"M04","classification":"PASS","evidence":"24/24 stated modules imported and 14/14 tracked JSON/YAML files parsed."},
+    {"id":"M05","classification":"PASS","evidence":"Feasibility examples reproduced: SPECULATIVE, SPECULATIVE, DEMONSTRATED."},
+    {"id":"M06","classification":"CONSEQUENTIAL_FALSE_ACCEPT","attack":"wrong revision","evidence":"Merged status on main 4d2ecdf1 still checks latest-CI gate using old 2d6fa10e evidence."},
+    {"id":"M07","classification":"CONSEQUENTIAL_FALSE_ACCEPT","attack":"missing artifact","evidence":"Cited Cycle141 task has no revision/path/blob/root in the status; exact PR tree cannot resolve it."},
+    {"id":"M08","classification":"CONSEQUENTIAL_FALSE_ACCEPT","attack":"synthetic merge","evidence":"Run 35821151813 is indexed under e812e8b9 but job checked out c4284719 synthetic merge; artifacts 0."},
+    {"id":"M09","classification":"CONSEQUENTIAL_FALSE_ACCEPT","attack":"environment drift","evidence":"No cited 3.11.15/3.12.3/3.13.12 receipts; mutable actions/ranged requirements; observed Starlette 1.6.0 to 1.7.0 drift."},
+    {"id":"M10","classification":"CONSEQUENTIAL_FALSE_ACCEPT","attack":"stale dependency","evidence":"PR250 merged before PR252, but unchanged status still says PR250 is unmerged."}
+  ],
+  "self_referential_provenance_control": {"classification":"PASS_DEFENSE_ONLY","evidence":"Corrupting only recorded runtime version yielded 44 tests OK with one skip; status correctly keeps benchmark gate open."},
+  "verdict": "REJECT_NOT_ACCEPTED"
+}
