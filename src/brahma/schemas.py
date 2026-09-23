@@ -6,6 +6,8 @@ from hashlib import sha256
 import re
 from typing import Any
 
+from .resources import ResourceLedger
+
 
 # --------------------------------------------------------------------------
 # Stable identifier grammar for the Phase 1 evidence ledgers (R3).
@@ -349,6 +351,10 @@ class CandidatePathway:
     assumptions: list[ResearchAssumption] = field(default_factory=list)
     uncertainties: list[ResearchUncertainty] = field(default_factory=list)
     blockers: list[str] = field(default_factory=list)
+    # Optional resource/energy accounting (Phase 1 R5). Defaults to None,
+    # meaning "not estimated" -- never an empty ledger, which would read as
+    # "nothing required", and never zero.
+    resource_ledger: ResourceLedger | None = None
 
 
 @dataclass
