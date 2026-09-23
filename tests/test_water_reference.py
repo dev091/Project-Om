@@ -2,12 +2,15 @@ import copy
 from decimal import Decimal
 import json
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tempfile
 import unittest
 
 from src.simulation.water_reference import BenchmarkValidationError, evaluate, load_manifest
+
+RECORDED_OUTPUT = Path("research/cycles/2026-09-10-water-reference-output.json")
 
 
 class WaterReferenceTests(unittest.TestCase):
@@ -110,6 +113,52 @@ class WaterReferenceTests(unittest.TestCase):
             path.write_text('{"inputs": {"hydrogen_mol": NaN}}', encoding="utf-8")
             with self.assertRaises(BenchmarkValidationError):
                 load_manifest(path)
+
+
+    def test_stored_manifest_reproduces_the_recorded_reference_output(self):
+        """Phase 1 exit gate: the benchmark reproduces from the stored manifest.
+
+        Only runtime.version depends on the environment, so it is asserted
+        against the running interpreter and compared separately. The pinned
+        environment (CPython 3.12.14) additionally reproduces the recorded
+        file byte for byte, which is what the operational golden step checks.
+        """
+        recorded = json.loads(RECORDED_OUTPUT.read_text(encoding="utf-8"))
+        produced = evaluate(load_manifest())
+
+        self.assertEqual(produced["runtime"]["version"], platform.python_version())
+        self.assertEqual(
+            {key: value for key, value in produced["runtime"].items() if key != "version"},
+            {key: value for key, value in recorded["runtime"].items() if key != "version"},
+        )
+        self.assertEqual(
+            {key: value for key, value in produced.items() if key != "runtime"},
+            {key: value for key, value in recorded.items() if key != "runtime"},
+        )
+
+    def test_recorded_output_is_byte_identical_on_the_pinned_interpreter(self):
+        recorded_bytes = RECORDED_OUTPUT.read_bytes()
+        recorded = json.loads(recorded_bytes.decode("utf-8"))
+        if platform.python_version() != recorded["runtime"]["version"]:
+            self.skipTest(
+                f"recorded on CPython {recorded['runtime']['version']}, "
+                f"running {platform.python_version()}"
+            )
+        produced = json.dumps(
+            evaluate(load_manifest()), indent=2, sort_keys=True, allow_nan=False
+        ) + "\n"
+        self.assertEqual(produced.encode("utf-8"), recorded_bytes)
+
+    def test_recorded_output_is_bound_to_the_stored_manifest(self):
+        recorded = json.loads(RECORDED_OUTPUT.read_text(encoding="utf-8"))
+        self.assertEqual(
+            recorded["manifest_sha256"], evaluate(load_manifest())["manifest_sha256"]
+        )
+        mutated = load_manifest()
+        mutated["inputs"]["hydrogen_mol"] = "2"
+        self.assertNotEqual(
+            recorded["manifest_sha256"], evaluate(mutated)["manifest_sha256"]
+        )
 
 
 if __name__ == "__main__":
