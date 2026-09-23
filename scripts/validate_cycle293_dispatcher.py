@@ -234,10 +234,14 @@ def validate_text(text: str, root: Path = Path(".")) -> list[str]:
     for step in steps:
         if type(step.get("run")) is not str:
             continue
-        step_env = step.get("env")
-        if type(step_env) is not dict or any(
-            step_env.get(key) != value for key, value in RUNNER_SCOPED_ENV.items()
-        ):
+        # Exact equality, not a subset: an extra key here would reintroduce a
+        # credential past the scrub, and the run-text scan never sees env blocks.
+        # The finalizer legitimately adds PRIOR_JOB_STATUS and is checked exactly
+        # on its own below.
+        expected = dict(RUNNER_SCOPED_ENV)
+        if step.get("name") == "Atomically finalize evidence":
+            expected["PRIOR_JOB_STATUS"] = "${{ job.status }}"
+        if step.get("env") != expected:
             errors.append("step-runner-env")
             break
     names = [step.get("name") for step in steps]
