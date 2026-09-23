@@ -8,7 +8,7 @@
 #   make smoke     prove the local stack runs; writes a JSON receipt
 #   make test      the repository test suite
 #   make start     run the council planning/registry API locally
-#   make restart   stop anything already bound to the port, then start
+#   make restart   stop our server if running, then start it again
 #   make stop      stop a running local API
 #   make rollback  restore the working tree to a known-good revision
 #   make providers show which inference providers are local vs unprovisioned
@@ -71,8 +71,9 @@ print(json.dumps(providers.environment_report(), indent=2, sort_keys=True))"
 # server's stdout and block waiting for it to close.
 LOGDIR := .om-logs
 start:
-	@if [ -f $(PIDFILE) ] && kill -0 $$(cat $(PIDFILE)) 2>/dev/null; then \
+	@if $(pid_is_ours); then \
 	  echo "already running (pid $$(cat $(PIDFILE))); use 'make restart'"; exit 1; fi
+	@rm -f $(PIDFILE)
 	@mkdir -p $(LOGDIR)
 	@nohup $(if $(wildcard $(VPY)),$(VPY),$(PY)) -m uvicorn src.council.api:app \
 	  --host 127.0.0.1 --port $(PORT) >$(LOGDIR)/api.log 2>&1 </dev/null & \
@@ -85,12 +86,30 @@ start:
 	  echo "failed to start; last log lines:"; tail -n 20 $(LOGDIR)/api.log; \
 	  rm -f $(PIDFILE); exit 1; fi
 
+# Verifies the recorded PID is still OUR server before signalling it. A pidfile
+# left by a crash names a PID the OS may have recycled, and killing whatever now
+# owns it is worse than failing to stop.
+define pid_is_ours
+[ -f $(PIDFILE) ] && pid=$$(cat $(PIDFILE) 2>/dev/null) && [ -n "$$pid" ] && \
+  kill -0 "$$pid" 2>/dev/null && \
+  tr '\0' ' ' < /proc/$$pid/cmdline 2>/dev/null | grep -q 'src.council.api'
+endef
+
 stop:
-	@if [ -f $(PIDFILE) ]; then \
-	  kill $$(cat $(PIDFILE)) 2>/dev/null || true; rm -f $(PIDFILE); echo "stopped"; \
+	@if $(pid_is_ours); then \
+	  pid=$$(cat $(PIDFILE)); kill "$$pid" 2>/dev/null || true; rm -f $(PIDFILE); \
+	  echo "stopped (pid $$pid)"; \
+	elif [ -f $(PIDFILE) ]; then \
+	  echo "stale pidfile (pid $$(cat $(PIDFILE)) is not our server); removing it, killing nothing"; \
+	  rm -f $(PIDFILE); \
 	else echo "not running"; fi
 
-restart: stop start
+# One recipe, not two prerequisites: under -j make may start `start` before
+# `stop` finishes, and `stop` would then delete the new pidfile and kill the
+# server that was just started.
+restart:
+	@$(MAKE) --no-print-directory stop
+	@$(MAKE) --no-print-directory start
 
 # Restores tracked files to REV. Refuses to discard uncommitted work unless
 # FORCE=1 is passed, because an unreviewed local change is the most expensive
@@ -101,7 +120,10 @@ rollback:
 	  echo "refusing: working tree is dirty. Commit, stash, or pass FORCE=1."; \
 	  git status --short; exit 1; fi
 	git fetch origin
-	git checkout --detach $(ROLLBACK_REV)
+	git checkout -f --detach $(ROLLBACK_REV)
+	@if [ -n "$$(git status --porcelain --untracked-files=no)" ]; then \
+	  echo "rollback incomplete: tracked files still differ from $(ROLLBACK_REV)"; \
+	  git status --short; exit 1; fi
 	@echo "rolled back to $(ROLLBACK_REV) = $$(git rev-parse HEAD)"
 	@echo "run 'make smoke' to confirm the restored revision is healthy"
 
