@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "check": "default_provider_is_local",
+      "detail": {
+        "locality": "local",
+        "provider": "deterministic-local"
+      },
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "check": "external_providers_refuse_cleanly",
+      "detail": {
+        "correctly_refused": [],
+        "declared": [
+          "jev-structured-decision"
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0
+    },
+    {
+      "check": "research_kernel_imports",
+      "detail": {
+        "modules": [
+          "src.brahma.core",
+          "src.brahma.decomposition",
+          "src.brahma.feasibility",
+          "src.brahma.provenance",
+          "src.brahma.schemas"
+        ]
+      },
+      "passed": true,
+      "seconds": 0.0079
+    },
+    {
+      "check": "evidence_store_readable",
+      "detail": {
+        "artifacts": {
+          "benchmarks/water_reference.json": "00e592e3e846cbf4682838bd244e9301fc77abc812504b5f8ad1a56b344f122f",
+          "research/cycles/2026-09-10-water-reference-output.json": "794304050d5670a5733e35597605799c246e7dae57a53f873760311b59687682",
+          "validation/cycle296-environment-lock.json": "b5ebb9cb9f73e36762df8c587b0f80d060f405600104c8ab299277e307ce2c0e"
+        }
+      },
+      "passed": true,
+      "seconds": 0.0004
+    },
+    {
+      "check": "water_benchmark_reproduces",
+      "detail": {
+        "byte_comparison_enforced": true,
+        "byte_identical": true,
+        "manifest_sha256": "72851c73a300ddb3e275862f6a208088c3650368739feff72e610e2b4725e70a",
+        "pinned_interpreter": "3.12.14",
+        "running_interpreter": "3.12.14"
+      },
+      "passed": true,
+      "seconds": 0.0052
+    }
+  ],
+  "counts": {
+    "passed": 5,
+    "total": 5
+  },
+  "environment": {
+    "default_provider": "deterministic-local",
+    "executable": "/workspace/scratch/617a0719676d/cycle311-pr251-metrology-20260923T0805Z/run-a/.venv/bin/python",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+    "providers": [
+      {
+        "locality": "local",
+        "missing": [],
+        "name": "deterministic-local",
+        "notes": [
+          "Runs the research kernel, benchmarks and evaluator.",
+          "Reproducible offline; used for every stored-manifest comparison."
+        ],
+        "status": "available",
+        "summary": "In-process deterministic evaluation; no model inference, no network."
+      },
+      {
+        "locality": "external",
+        "missing": [],
+        "name": "jev-structured-decision",
+        "notes": [
+          "Candidate for routing and stopping decisions only, never for research reasoning or code generation.",
+          "Paid early-access API. Not provisioned by this repository. Offline adapter tests exist; live behaviour is UNVERIFIED."
+        ],
+        "status": "available",
+        "summary": "TypeSafe AI Jev; optional structured/typed decision component."
+      },
+      {
+        "locality": "local",
+        "missing": [],
+        "name": "local-llm-runtime",
+        "notes": [
+          "Optional. Absent by default; its absence never blocks the kernel, benchmarks or evaluator."
+        ],
+        "status": "available",
+        "summary": "Operator-supplied local inference server on this machine."
+      }
+    ],
+    "python_implementation": "CPython",
+    "python_version": "3.12.14"
+  },
+  "passed": true,
+  "schema_version": 1,
+  "seconds": 0.0137
+}

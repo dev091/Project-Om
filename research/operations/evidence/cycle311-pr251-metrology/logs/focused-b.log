@@ -1,0 +1,32 @@
+test_default_provider_is_local_and_available (tests.test_runtime_providers.ProviderRegistryTests.test_default_provider_is_local_and_available) ... ok
+test_empty_name_is_a_supplied_value_not_an_omission (tests.test_runtime_providers.ProviderRegistryTests.test_empty_name_is_a_supplied_value_not_an_omission)
+resolve("") must raise. Only None means "unspecified". ... ok
+test_environment_report_declares_every_provider_with_a_locality (tests.test_runtime_providers.ProviderRegistryTests.test_environment_report_declares_every_provider_with_a_locality) ... ok
+test_external_provider_becomes_available_only_when_provisioned (tests.test_runtime_providers.ProviderRegistryTests.test_external_provider_becomes_available_only_when_provisioned) ... ok
+test_external_provider_must_declare_a_requirement (tests.test_runtime_providers.ProviderRegistryTests.test_external_provider_must_declare_a_requirement)
+An EXTERNAL provider requiring nothing is available with no provisioning. ... ok
+test_provider_never_reads_credential_values (tests.test_runtime_providers.ProviderRegistryTests.test_provider_never_reads_credential_values)
+Only presence is checked; a value must not appear in any output. ... ok
+test_resolve_never_substitutes_a_different_provider (tests.test_runtime_providers.ProviderRegistryTests.test_resolve_never_substitutes_a_different_provider)
+A caller must never silently receive a backend it did not request. ... ok
+test_unknown_provider_is_an_error_not_a_fallback (tests.test_runtime_providers.ProviderRegistryTests.test_unknown_provider_is_an_error_not_a_fallback) ... ok
+test_unprovisioned_external_provider_raises_and_names_what_is_missing (tests.test_runtime_providers.ProviderRegistryTests.test_unprovisioned_external_provider_raises_and_names_what_is_missing) ... ok
+test_a_failing_check_fails_the_run_and_is_not_swallowed (tests.test_runtime_providers.SmokeTests.test_a_failing_check_fails_the_run_and_is_not_swallowed) ... ok
+test_benchmark_check_detects_drift_in_the_recording (tests.test_runtime_providers.SmokeTests.test_benchmark_check_detects_drift_in_the_recording) ... ok
+test_receipt_is_written_from_the_same_run_that_is_rendered (tests.test_runtime_providers.SmokeTests.test_receipt_is_written_from_the_same_run_that_is_rendered)
+One execution. A receipt describing a different run is not evidence. ... ok
+test_smoke_passes_offline (tests.test_runtime_providers.SmokeTests.test_smoke_passes_offline) ... ok
+test_smoke_receipt_is_json_serializable (tests.test_runtime_providers.SmokeTests.test_smoke_receipt_is_json_serializable) ... ok
+test_smoke_reports_every_declared_check (tests.test_runtime_providers.SmokeTests.test_smoke_reports_every_declared_check) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.037s
+
+OK
+Project Om local smoke test — CPython 3.12.14
+  [PASS] default_provider_is_local (0.0s)
+  [PASS] external_providers_refuse_cleanly (0.0001s)
+  [PASS] research_kernel_imports (0.0101s)
+  [PASS] evidence_store_readable (0.0002s)
+  [PASS] water_benchmark_reproduces (0.0008s)
+5/5 checks passed in 0.0113s

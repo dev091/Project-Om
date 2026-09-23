@@ -1,0 +1,4 @@
+python3 -m venv .probe-venv
+.probe-venv/bin/python -m pip install --quiet --upgrade pip
+.probe-venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-cycle296.lock
+echo "setup complete: $(.probe-venv/bin/python -V) in .probe-venv"
