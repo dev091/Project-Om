@@ -43,7 +43,7 @@ merely appears to exist.
       `src/brahma/decomposition.py`, eight-level `LEVELS`. Structure only: the
       council audit records `structural_decomposition: PASS_STRUCTURE_ONLY_0/8_EVIDENCE`.
       The contract exists; the nodes are not yet evidence-backed (remaining work item 1).
-- [~] **Feasibility classification is fail-closed — aggregation only.**
+- [x] **Feasibility classification is fail-closed — both halves.**
       Two statements were in conflict here: this file recorded `[x]` while
       `phase1-exit-gate-truth-audit-cycle141-1` recorded `fail_closed_feasibility: REJECT`.
       Both were describing different halves. Re-measured directly against
@@ -53,33 +53,33 @@ merely appears to exist.
         `SPECULATIVE`, and a mixed set returns the most conservative member
         (`DEMONSTRATED` + `SPECULATIVE` -> `SPECULATIVE`). Absence of evidence
         is never read as feasibility.
-      - The input claim is **still not** validated. A pathway constructed as
-        `DEMONSTRATED` with zero sources and zero assumptions classifies as
-        `DEMONSTRATED`. The classifier faithfully propagates a claim it never
-        checks.
+      - The input claim **is now** validated. `CandidatePathway.__post_init__`
+        refuses any state above `SPECULATIVE` unless at least one assumption
+        carries a `source_id`. Verified on `b708d46c` + this change:
 
-      Defaults are conservative (`schemas.py` and `decomposition.py` both
-      default to `SPECULATIVE`). The gate closes when `evidence_state` cannot be
-      asserted without linked sources.
+            bare DEMONSTRATED (zero sources)  ->  REFUSED
+            DEMONSTRATED + linked source      ->  DEMONSTRATED
+            empty set                         ->  SPECULATIVE
+            DEMONSTRATED + SPECULATIVE        ->  SPECULATIVE
 
-      **This is now Phase 1's only open gate.** Two things are needed and only
-      one of them exists.
+      It refuses at construction rather than downgrading at classification.
+      A silent downgrade would leave the false claim in the record and answer
+      a different question than the caller asked; refusing fails at the point
+      the claim is made. Pinned by `tests/test_evidence_state_enforcement.py`
+      and by six mutations, all of which turn the suite red — including the
+      downgrade-instead-of-raise variant.
 
-      PR #255 (R2) supplies the *measurement*: `evidence_backed_state()`
-      computes what a record's citations actually support, and
-      `state_overreach()` names every pathway asserting more. Its CI is green
-      (run `35858051281`), and it is unmerged pending independent review.
+      The linkage uses R3's `ResearchAssumption.source_ids`, already on main,
+      so the rule did not need R2's evidence index.
 
-      But #255 states plainly that it does **not** close this gate: both
-      functions report into `missing_knowledge`, and `classify_blueprint`
-      does not enforce them, so an over-asserted pathway is named and then
-      classified at its asserted state anyway. Enforcement was deferred
-      because it means changing `schemas.py` and `feasibility.py`, which R5
-      was rewriting concurrently.
-
-      R5 landed in `bc99caed`, so that follow-up is now unblocked. The gate
-      ticks when over-assertion is **refused**, not merely reported — which
-      is a change after #255, not #255 itself.
+      **Scope, stated plainly: this closes an *unlinked* claim, not an
+      unverified one.** Resolving a `SRC:` id proves somebody registered a
+      record under that name — nothing about the source's existence,
+      retrieval, authenticity or correctness. PR #255 adds the attestation
+      levels that separate a bare identifier from an authenticated body, and
+      `state_overreach()`, which measures whether the cited evidence actually
+      supports the asserted grade. Until #255 lands, a linked source is a
+      label. That is a real limit on what this gate now means.
 - [x] **Provenance fingerprint implemented.**
       `src/brahma/provenance.py`. Deterministic only; the council audit records
       `PASS_DETERMINISTIC_ONLY`.
@@ -103,15 +103,21 @@ merely appears to exist.
       cleanly, and every tracked `.json` and `.yaml` parses. Zero failures in
       either sweep.
 
-**Six of seven gates pass on re-run evidence. One remains partial.** Phase 1 is
-not complete until all gates pass, and the feasibility gate is deliberately
-recorded as `[~]` rather than forced to `[x]` or `[ ]`, because neither is
-accurate: one half is demonstrably fail-closed and the other demonstrably is
-not.
+**All seven exit gates now pass on re-run evidence.** Each was verified
+against the current tree, not carried forward from an earlier revision.
 
-Gates are necessary, not sufficient: the remaining work items above still gate
-Phase 1 independently — decomposition nodes are not evidence-backed,
-`enumerate_candidate_pathways` returns `[]`, and the v0.1 contract freeze has
-not happened. Vishnu is `NOT_GRANTED` and Mahesh is `DIGITAL_ONLY`, which is
-why the feasibility engine's `safety` dimension is permanently `UNKNOWN` and
-`is_feasible` is unreachable at Brahma v0 by construction.
+**Phase 1 is still not complete.** The gates are necessary, not sufficient,
+and three remaining work items are independently blocking:
+
+1. **Decomposition nodes are not evidence-backed.** The eight-level contract
+   exists; the council audit records `PASS_STRUCTURE_ONLY_0/8_EVIDENCE`.
+2. **There are no pathways to score.** `enumerate_candidate_pathways` returns
+   `[]` by design, so the whole feasibility engine runs on records a caller
+   hands it rather than on anything the system generates.
+3. **The v0.1 contract freeze has not happened.**
+
+And two authority facts constrain what any of this can mean: Vishnu is
+`NOT_GRANTED` and Mahesh is `DIGITAL_ONLY`. That is why the feasibility
+engine's `safety` dimension is permanently `UNKNOWN`, and therefore why
+`is_feasible` is unreachable at Brahma v0 by construction. No green gate
+changes that.

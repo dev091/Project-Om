@@ -371,6 +371,35 @@ class CandidatePathway:
     # "nothing required", and never zero.
     resource_ledger: ResourceLedger | None = None
 
+    def __post_init__(self) -> None:
+        # A state above SPECULATIVE is a claim about evidence, so it has to
+        # link some. `classify_blueprint` was fail-closed on aggregation but
+        # never checked its inputs, so a pathway constructed DEMONSTRATED
+        # with zero sources classified as DEMONSTRATED -- the classifier
+        # faithfully propagating a claim nothing verified. That is the half
+        # of the Phase 1 feasibility gate that stayed open.
+        #
+        # Refused at construction rather than downgraded at classification.
+        # A silent downgrade would leave the false claim sitting in the
+        # record and answer a different question than the caller asked; this
+        # fails at the point the claim is made.
+        #
+        # Linkage only. Resolving a SRC: id proves somebody registered a
+        # record under that name -- nothing about the source's existence,
+        # retrieval, authenticity or correctness. This stops an *unlinked*
+        # claim, not an unverified one.
+        if self.evidence_state is not EvidenceState.SPECULATIVE:
+            if not any(
+                getattr(assumption, "source_ids", None)
+                for assumption in self.assumptions
+            ):
+                raise ValueError(
+                    f"pathway {self.pathway_id!r} asserts "
+                    f"{self.evidence_state.name} but links no source: no "
+                    "assumption carries a source_id. Only SPECULATIVE may be "
+                    "asserted without linkage."
+                )
+
 
 @dataclass
 class BrahmaResearchBlueprint:

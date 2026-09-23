@@ -42,7 +42,12 @@ from src.brahma.resources import (
     sum_quantities,
     unknown_quantity,
 )
-from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchUncertainty
+from src.brahma.schemas import (
+    CandidatePathway,
+    EvidenceState,
+    ResearchAssumption,
+    ResearchUncertainty,
+)
 
 
 BOUNDARY = SystemBoundary(
@@ -82,9 +87,30 @@ def pathway(pid="PATH:TEST:v1", **kwargs):
         pathway_id=pid,
         name=kwargs.pop("name", "test pathway"),
         description="a test pathway",
-        evidence_state=kwargs.pop("evidence_state", EvidenceState.FRONTIER),
+        # SPECULATIVE, not FRONTIER: these cases exercise resource and
+        # feasibility dimensions, and the evidence state was incidental. A
+        # pathway may now only assert above SPECULATIVE when an assumption
+        # links a source, so an asserted default would make every case here
+        # carry evidence it is not about.
+        evidence_state=kwargs.pop("evidence_state", EvidenceState.SPECULATIVE),
     )
     base.update(kwargs)
+    # Where a case genuinely wants an asserted state -- classification,
+    # maturity, ranking by evidence -- satisfy the linkage rule here rather
+    # than at every call site. This is a convenience for tests that are not
+    # about linkage; the rule itself is pinned in
+    # tests/test_evidence_state_enforcement.py, which builds its pathways
+    # directly and would catch this helper masking it.
+    if base["evidence_state"] is not EvidenceState.SPECULATIVE and not base.get(
+        "assumptions"
+    ):
+        base["assumptions"] = [
+            ResearchAssumption(
+                statement="test linkage",
+                rationale="satisfies the source-linkage rule",
+                source_ids=["SRC:TEST:FIXTURE:v1"],
+            )
+        ]
     return CandidatePathway(**base)
 
 
@@ -762,7 +788,7 @@ class ReviewFindingRegressionTests(unittest.TestCase):
             "P1",
             "p1",
             "d",
-            EvidenceState.FRONTIER,
+            EvidenceState.SPECULATIVE,
             uncertainties=[ResearchUncertainty("yield unknown", "lit")],
         )
         report = score_pathway(pathway)
@@ -806,16 +832,16 @@ class ReviewFindingRegressionTests(unittest.TestCase):
         module exists to prevent, reached by a different arithmetic route.
         """
         wide = [
-            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1e30),
-            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=1e-30),
+            CandidatePathway("a", "a", "", EvidenceState.SPECULATIVE, estimated_energy_j=1e30),
+            CandidatePathway("b", "b", "", EvidenceState.SPECULATIVE, estimated_energy_j=1e-30),
         ]
         with self.assertRaises(InexactSumError):
             known_energy_total(wide)
 
     def test_f3_known_energy_total_is_exact_when_representable(self):
         pathways = [
-            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1.5),
-            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=2.25),
+            CandidatePathway("a", "a", "", EvidenceState.SPECULATIVE, estimated_energy_j=1.5),
+            CandidatePathway("b", "b", "", EvidenceState.SPECULATIVE, estimated_energy_j=2.25),
         ]
         self.assertEqual(known_energy_total(pathways), Decimal("3.75"))
 
