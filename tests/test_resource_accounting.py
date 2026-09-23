@@ -820,5 +820,79 @@ class ReviewFindingRegressionTests(unittest.TestCase):
         self.assertEqual(known_energy_total(pathways), Decimal("3.75"))
 
 
+class NegativeEnergyTests(unittest.TestCase):
+    """A required energy input cannot be negative (R5 F4).
+
+    `resources.py` already refuses it as a class invariant: `SIGNED_KINDS` is
+    `{ENERGY_DELTA}` alone, so an `ENERGY` quantity below zero cannot be
+    constructed. `feasibility.py` accepted the same figure through
+    `estimated_energy_j` and returned CONSTRAINED, so the two halves of the
+    engine disagreed about whether the value was representable at all.
+
+    Ranking made it worse than a cosmetic inconsistency. `energy_sort_key`
+    orders ascending, so -5.0 J sorted *ahead* of a real 1e18 J estimate: a
+    pathway claiming energy comes out of nothing ranked best. That is the
+    same failure as treating `None` as zero, which mutation M5 pins.
+    """
+
+    @staticmethod
+    def pathway(pathway_id, energy):
+        return CandidatePathway(
+            pathway_id=pathway_id,
+            name=pathway_id,
+            description="d",
+            evidence_state=EvidenceState.SPECULATIVE,
+            estimated_energy_j=energy,
+        )
+
+    def energy_verdict(self, pathway):
+        for assessment in score_pathway(pathway).assessments:
+            if assessment.dimension is FeasibilityDimension.ENERGY_REQUIREMENTS:
+                return assessment
+        self.fail("no ENERGY_REQUIREMENTS assessment")
+
+    def test_a_negative_required_energy_is_unknown_not_constrained(self):
+        assessment = self.energy_verdict(self.pathway("neg", -5.0))
+        self.assertIs(assessment.verdict, DimensionVerdict.UNKNOWN)
+        # The reason must name the offending value and say it was refused,
+        # not merely mention negativity somewhere. A mutation dropping
+        # "a negative" from the value clause survived an
+        # `assertIn("negative", ...)` because the explanatory sentence that
+        # follows still contained the word.
+        self.assertIn("a negative estimated_energy_j", assessment.reason)
+        self.assertIn("-5", assessment.reason)
+        self.assertIn("refused", assessment.reason)
+        self.assertIsNone(
+            assessment.boundary_id,
+            "a refused figure must not carry a declared boundary",
+        )
+
+    def test_a_negative_estimate_never_outranks_a_real_one(self):
+        negative = self.pathway("neg", -5.0)
+        enormous = self.pathway("big", 1e18)
+        ranked = [p.pathway_id for p in rank_pathways([negative, enormous])]
+        self.assertEqual(
+            ranked[0],
+            "big",
+            "a pathway claiming energy from nothing ranked ahead of a real "
+            f"estimate: {ranked}",
+        )
+
+    def test_zero_is_still_distinct_from_negative_and_from_unknown(self):
+        self.assertIs(
+            self.energy_verdict(self.pathway("zero", 0.0)).verdict,
+            DimensionVerdict.CONSTRAINED,
+        )
+        self.assertIs(
+            self.energy_verdict(self.pathway("none", None)).verdict,
+            DimensionVerdict.UNKNOWN,
+        )
+
+    def test_a_positive_estimate_is_unaffected(self):
+        assessment = self.energy_verdict(self.pathway("pos", 42.0))
+        self.assertIs(assessment.verdict, DimensionVerdict.CONSTRAINED)
+        self.assertIn("42", assessment.reason)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -471,10 +471,31 @@ def _energy(
             "estimated_energy_j is None, meaning not estimated. This is not an "
             "estimate of zero and must not rank better than a large estimate.",
         )
+    declared = Decimal(str(pathway.estimated_energy_j))
+    if declared < 0:
+        # `resources.py` already refuses this: SIGNED_KINDS is {ENERGY_DELTA}
+        # alone, so a negative ENERGY quantity cannot be constructed there. A
+        # required energy *input* below zero is a claim that the pathway
+        # produces energy from nothing, and accepting it here while the
+        # resource layer rejects it left the two halves of the engine
+        # disagreeing about whether the figure was representable.
+        #
+        # Ranking made that concrete: energy_sort_key orders ascending, so
+        # -5.0 J sorted ahead of a real 1e18 J estimate and the free-energy
+        # claim ranked best. Same failure as reading None as zero.
+        return DimensionAssessment(
+            dimension,
+            DimensionVerdict.UNKNOWN,
+            f"pathway asserts a negative estimated_energy_j={declared} J. A "
+            "required energy input cannot be negative; only a state-function "
+            "ENERGY_DELTA may be signed. The figure is refused rather than "
+            "ranked, since a negative value would sort ahead of every real "
+            "estimate.",
+        )
     return DimensionAssessment(
         dimension,
         DimensionVerdict.CONSTRAINED,
-        f"pathway asserts estimated_energy_j={Decimal(str(pathway.estimated_energy_j))} J. "
+        f"pathway asserts estimated_energy_j={declared} J. "
         "Asserted by the record, not validated, and carries no boundary of its "
         "own beyond the pathway-declared one.",
         boundary_id=_DECLARED_BOUNDARY,
