@@ -69,21 +69,25 @@ name the branch and the command that reaches it:
 
 **No decision needed after all.** Nothing needs moving.
 
-## 4. PR #254 — merge `[!]`
+## 4. PR #254 — merge `[x]`
 
 Re-review returned **FIXES_VERIFIED** on `67dd1e53`: the 3072-input sweep
 went from 384 crashes to 0, ten fresh mutants against the new guards all
 died, CI run 192 is green, and `git merge-tree` against `117a6f73` is clean
 with 162 tests passing on the merged tree.
 
-**Blocked, deliberately.** That verdict is from a subagent of this session,
-not an independent gate. Calling it independent consensus would break a
-constraint this project has stated repeatedly. The merge is the user's call.
+Merged as `bc99caed` on the user's decision. The verdict was recorded as
+coming from a review agent of this session, not an outside gate.
 
-## 5. PR #255 (R2) — independent review `[ ]`
+## 5. PR #255 (R2) — review and merge `[x]`
 
-Still needs Safety and Metrology review. Same caveat as #4 applies to
-whatever verdict comes back.
+Reviewed against current main: APPROVE_WITH_FINDINGS, no blocking defect,
+384-cell entitlement sweep clean, merge clean, merged tree 238 tests. Merged
+as `a5af336a`. Four non-blocking findings are recorded in the merge commit
+rather than dropped; one of them (`state_overreach` skipping a non-enum
+evidence_state) is separately closed by the lookalike guard in `schemas.py`.
+
+Same caveat as #4: the reviewer was an agent of this session.
 
 ## 6. Known follow-ups, carried forward `[ ]`
 
@@ -99,10 +103,43 @@ Recorded so they are not silently dropped:
   `__main__` block: `unittest discover` collects 67, running the file
   directly collects 62 and silently omits the regression tests.
 
-## 7. Phase 1 exit gates `[ ]`
+## 7. Phase 1 exit gates `[x]`
 
-`validation/phase1-status.md` has two gates open. Neither closes by passing
-CI. Phase 1 stays IN PROGRESS until every gate has evidence against it.
+All seven pass on re-run evidence. Phase 1 is **still not complete**: the
+gates are necessary, not sufficient. Decomposition nodes are not
+evidence-backed (0/8), the v0.1 contract freeze has not happened, and Vishnu
+is `NOT_GRANTED` with Mahesh `DIGITAL_ONLY`.
+
+## 8. Trimurti built and wired `[x]`
+
+Mahesh and Vishnu were constants that ignored their arguments; Brahma
+generated nothing and did not say why. All three now work, learn under a
+ratchet that lets them tighten and never loosen, and run as one cycle where a
+refused pathway cannot reach the verifier.
+
+`src/council/seeds.py` connects the thirteen domain teams: a team charters
+the claims it owns, the router picks who is asked, and seeds derive from
+claims with substantive support. Ownership is declared, never inferred from
+claim text.
+
+## 9. The cycle runs without being asked `[x]`
+
+`src/trimurti/autonomy.py` plus `.github/workflows/om-daily-cycle.yml`: a
+daily run with no model, no network and no operator in the path, verified
+deterministic by regenerating the report and diffing it against itself.
+
+A model's only job is adding evidence to the index, under review. That
+boundary is stated in every report the runner writes.
+
+## 10. Still open
+
+- **Decomposition nodes are not evidence-backed** — 0/8.
+- **Vishnu has no memory across cycles.** Every verification is independent,
+  so drift that only shows over weeks is invisible. Gita 4.7's *yuge yuge* is
+  the part not yet built.
+- **`om_dsl` has one module.** `substrate.py` states the Pañca Mahābhūta and
+  the graded life preconditions; nothing yet writes pathways in it.
+- **The daily workflow only runs once merged to `main`.**
 
 ---
 
