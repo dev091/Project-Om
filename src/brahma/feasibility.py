@@ -24,17 +24,19 @@ this engine must never issue a safety verdict that could be mistaken for one.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, Inexact
 from enum import Enum
 from typing import Sequence
 
 from .resources import (
     DECLARED_BOUNDARY,
     RECORD_BOUNDARY,
+    InexactSumError,
     QuantityKind,
     ResourceEstimator,
     ResourceLedger,
     UnknownQuantityError,
+    exact_arithmetic,
 )
 from .schemas import CandidatePathway, EvidenceState
 
@@ -269,7 +271,19 @@ def known_energy_total(pathways: Sequence[CandidatePathway]) -> Decimal:
         raise UnknownQuantityError(
             "cannot total energy over an empty pathway set; absence is not zero"
         )
-    return sum((Decimal(str(p.estimated_energy_j)) for p in pathways), Decimal(0))
+    terms = [Decimal(str(p.estimated_energy_j)) for p in pathways]
+    try:
+        with exact_arithmetic():
+            total = Decimal(0)
+            for term in terms:
+                total += term
+            return total
+    except Inexact as exc:
+        # Rounding here would understate the requirement, which is the failure
+        # this function's own docstring refuses.
+        raise InexactSumError(
+            "energy total is not exactly representable; refusing to round"
+        ) from exc
 
 
 # ---------------------------------------------------------------------------
@@ -514,6 +528,18 @@ def _uncertainty(
             f"{len(unknown_quantities)} ledger quantities remain UNKNOWN, so the "
             "uncertainty budget is incomplete",
             evidence_quantity_ids=tuple(q.quantity_id for q in unknown_quantities),
+        )
+    if ledger is None:
+        # Uncertainties recorded against no ledger at all. The positive branch
+        # below would read this as CONSTRAINED -- absence of an accounting
+        # standing in for a complete one -- and would dereference a None
+        # boundary doing it.
+        return DimensionAssessment(
+            dimension,
+            DimensionVerdict.UNKNOWN,
+            f"{len(pathway.uncertainties)} uncertainties are recorded but no "
+            "resource ledger is declared, so there is no boundary against which "
+            "the uncertainty budget could be complete",
         )
     return DimensionAssessment(
         dimension,

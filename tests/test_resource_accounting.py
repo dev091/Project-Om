@@ -42,7 +42,7 @@ from src.brahma.resources import (
     sum_quantities,
     unknown_quantity,
 )
-from src.brahma.schemas import CandidatePathway, EvidenceState
+from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchUncertainty
 
 
 BOUNDARY = SystemBoundary(
@@ -722,3 +722,93 @@ class EstimatorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFindingRegressionTests(unittest.TestCase):
+    """Pins the three blocking defects found by independent Safety red-team.
+
+    Each of these reproduced against the reviewed head a4f7e291. They are kept
+    as named regressions because each was a silent or crashing violation of an
+    invariant this module advertises as load-bearing.
+    """
+
+    @staticmethod
+    def _quantity(kind, value, unit, quantity_id):
+        return ResourceQuantity(
+            quantity_id=quantity_id,
+            kind=kind,
+            status=QuantityStatus.KNOWN,
+            value=Decimal(value),
+            unit=unit,
+            boundary_id="BND:TEST:v1",
+            label=QuantityLabel.MODEL_OUTPUT,
+            uncertainty="n/a",
+            falsifier="n/a",
+        )
+
+    def test_f1_uncertainties_without_a_ledger_is_unknown_not_a_crash(self):
+        """Was: AttributeError on None.boundary, for 12.5% of the input space.
+
+        The masked branch was also wrong: it would have returned CONSTRAINED --
+        a positive verdict -- for "uncertainties recorded, no ledger at all".
+        """
+        pathway = CandidatePathway(
+            "P1",
+            "p1",
+            "d",
+            EvidenceState.FRONTIER,
+            uncertainties=[ResearchUncertainty("yield unknown", "lit")],
+        )
+        report = score_pathway(pathway)
+        uncertainty = next(
+            a for a in report.assessments
+            if a.dimension is FeasibilityDimension.UNCERTAINTY
+        )
+        self.assertIs(uncertainty.verdict, DimensionVerdict.UNKNOWN)
+        self.assertIn("no resource ledger", uncertainty.reason)
+        # rank_pathways is pre-existing public API and must not regress.
+        self.assertEqual([p.name for p in rank_pathways([pathway])], ["p1"])
+
+    def test_f2_balance_refuses_across_kinds_and_units(self):
+        """Was: balance([1 kg], [1 g]) == 0, i.e. a closed mass balance."""
+        cases = (
+            ("kg vs g", QuantityKind.MASS, "1", "kg", QuantityKind.MASS, "1", "g"),
+            ("mass vs energy", QuantityKind.MASS, "10", "kg", QuantityKind.ENERGY, "3", "J"),
+            ("energy vs delta", QuantityKind.ENERGY, "1000", "J", QuantityKind.ENERGY_DELTA, "-500", "J"),
+        )
+        for name, in_kind, in_val, in_unit, out_kind, out_val, out_unit in cases:
+            with self.subTest(name=name):
+                with self.assertRaises(UnitMismatchError):
+                    balance(
+                        [self._quantity(in_kind, in_val, in_unit, "QTY:IN:v1")],
+                        [self._quantity(out_kind, out_val, out_unit, "QTY:OUT:v1")],
+                    )
+
+    def test_f2_balance_still_works_within_one_kind_and_unit(self):
+        self.assertEqual(
+            balance(
+                [self._quantity(QuantityKind.MASS, "10", "kg", "QTY:IN:v1")],
+                [self._quantity(QuantityKind.MASS, "4", "kg", "QTY:OUT:v1")],
+            ),
+            Decimal("6"),
+        )
+
+    def test_f3_known_energy_total_refuses_rather_than_rounding(self):
+        """Was: builtin sum() at default precision silently dropped a term.
+
+        A silently understated energy requirement is the exact failure this
+        module exists to prevent, reached by a different arithmetic route.
+        """
+        wide = [
+            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1e30),
+            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=1e-30),
+        ]
+        with self.assertRaises(InexactSumError):
+            known_energy_total(wide)
+
+    def test_f3_known_energy_total_is_exact_when_representable(self):
+        pathways = [
+            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1.5),
+            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=2.25),
+        ]
+        self.assertEqual(known_energy_total(pathways), Decimal("3.75"))

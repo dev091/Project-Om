@@ -467,6 +467,18 @@ def balance(
     inputs: Sequence[ResourceQuantity], outputs: Sequence[ResourceQuantity]
 ) -> Decimal:
     """Exact ``sum(inputs) - sum(outputs)``. Raises if anything is UNKNOWN."""
+    # sum_quantities enforces same-kind/same-unit WITHIN each side. Without
+    # this, the two sides were never compared to each other, so a kilogram in
+    # against a gram out reported a closed balance, and an ENERGY_DELTA could
+    # stand in for an ENERGY requirement by the one route ledger.total() closes.
+    sides = [q for q in list(inputs) + list(outputs)]
+    kinds = {q.kind for q in sides}
+    units = {q.unit for q in sides}
+    if len(kinds) > 1 or len(units) > 1:
+        raise UnitMismatchError(
+            "balance requires one kind and one unit across both sides; got "
+            f"kinds={sorted(k.value for k in kinds)} units={sorted(units)}"
+        )
     total_in = sum_quantities(inputs)
     total_out = sum_quantities(outputs)
     try:
