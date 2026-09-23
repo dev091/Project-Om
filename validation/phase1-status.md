@@ -15,13 +15,17 @@ Status: IN PROGRESS
 
 ## Remaining Phase 1 work
 
-- Populate decomposition nodes from evidence-backed domain adapters rather than unresolved placeholders.
-- Integrate Council evidence ledger directly into blueprint claims.
-- Add dedicated assumption/contradiction ledgers with stable IDs and source links.
-- Add evidence-backed pathway generators for the first safe benchmark.
-- Add resource/energy accounting schema and conservative estimator interface.
-- Create a stored first-benchmark manifest and reproducible expected-output assertions.
-- Freeze v0.1 contracts after CI and schema review.
+- [ ] Populate decomposition nodes from evidence-backed domain adapters rather than unresolved placeholders.
+- [ ] Integrate Council evidence ledger directly into blueprint claims. **In PR #255, unmerged.**
+- [x] Add dedicated assumption/contradiction ledgers with stable IDs and source links.
+      Landed as R3 (#253): `assumption_id`, `contradiction_id`, `claim_ids`,
+      `source_ids` on the records, with `EvidenceLedger` over them.
+- [ ] Add evidence-backed pathway generators for the first safe benchmark.
+      `enumerate_candidate_pathways` still returns `[]` by design.
+- [x] Add resource/energy accounting schema and conservative estimator interface.
+      Landed as R5 (#254): `src/brahma/resources.py`, nine scored dimensions,
+      Decimal arithmetic with an `Inexact` trap.
+- [ ] Freeze v0.1 contracts after CI and schema review.
 
 ## Exit gates
 
@@ -30,8 +34,9 @@ is ticked only when that evidence exists and was re-run, not when the code
 merely appears to exist.
 
 - [x] **Core CI green on latest Phase 1 commit.**
-      `2d6fa10e`; Research-99 Core CI run `35800960689`, conclusion `success`,
-      2026-09-23T00:11:43Z. Re-verify on each new main commit.
+      `bc99caed`; Research-99 Core CI run `35884434071` (run number 193),
+      conclusion `success`, 2026-09-23T15:50:11Z. Re-verify on each new main
+      commit.
 - [x] **Canonical request and blueprint schemas implemented.**
       `src/brahma/schemas.py` — `BrahmaResearchRequest`, `BrahmaResearchBlueprint`.
 - [x] **Multiscale decomposition contract implemented.**
@@ -41,44 +46,61 @@ merely appears to exist.
 - [~] **Feasibility classification is fail-closed — aggregation only.**
       Two statements were in conflict here: this file recorded `[x]` while
       `phase1-exit-gate-truth-audit-cycle141-1` recorded `fail_closed_feasibility: REJECT`.
-      Both were describing different halves. Measured directly against
-      `src/brahma/feasibility.py`:
+      Both were describing different halves. Re-measured directly against
+      `src/brahma/feasibility.py` on `9aae8a45`:
 
       - Aggregation **is** fail-closed. `classify_blueprint([])` returns
         `SPECULATIVE`, and a mixed set returns the most conservative member
         (`DEMONSTRATED` + `SPECULATIVE` -> `SPECULATIVE`). Absence of evidence
         is never read as feasibility.
-      - The input claim is **not** validated. `CandidatePathway.evidence_state`
-        is a plain field with no evidence linkage, so a pathway constructed as
-        `DEMONSTRATED` with zero sources classifies as `DEMONSTRATED`. The
-        classifier faithfully propagates a claim it never checks.
+      - The input claim is **still not** validated. A pathway constructed as
+        `DEMONSTRATED` with zero sources and zero assumptions classifies as
+        `DEMONSTRATED`. The classifier faithfully propagates a claim it never
+        checks.
 
       Defaults are conservative (`schemas.py` and `decomposition.py` both
       default to `SPECULATIVE`). The gate closes when `evidence_state` cannot be
-      asserted without linked sources — remaining work items 2 and 3.
+      asserted without linked sources.
+
+      **This is now Phase 1's only open gate, and the change that closes it
+      exists.** PR #255 (R2) adds `evidence_backed_state()`, which computes what
+      a record's citations actually support, and `state_overreach()`, which
+      names pathways asserting more than that. #255 is unmerged and awaiting
+      independent Safety and Metrology review; its CI is green (run
+      `35858051281`). Tick this gate when #255 lands and the over-assertion is
+      refused rather than merely reported.
 - [x] **Provenance fingerprint implemented.**
       `src/brahma/provenance.py`. Deterministic only; the council audit records
       `PASS_DETERMINISTIC_ONLY`.
-- [ ] **First safe benchmark reproducible from a stored manifest.**
-      Reproduction itself is verified: `benchmarks/water_reference.json` ->
+- [x] **First safe benchmark reproducible from a stored manifest.**
+      `benchmarks/water_reference.json` ->
       `research/cycles/2026-09-10-water-reference-output.json` differs only in
       `runtime.version` across CPython 3.11.15, 3.12.3 and 3.13.12, and
-      `tests/test_water_reference.py` on `2d6fa10e` asserts it.
-      **Not ticked** because on `2d6fa10e` the recording still certifies its own
-      provenance: corrupting `recorded.runtime.version` alone passes every test
-      and permanently disables the byte-identity check. The binding to
-      `validation/cycle296-environment-lock.json` that closes this is in PR #250
-      and is not merged. Tick when #250 lands.
-- [x] **No unresolved import/schema failures on latest main.**
-      `2d6fa10e`: every module under `src/brahma`, `src/council`, `src/mahesh`,
-      `src/vishnu`, `src/simulation` imports cleanly; every tracked `.json` and
-      `.yaml` parses. Corroborated by the council audit
-      `current_main_import_schema: PASS`.
+      `tests/test_water_reference.py` asserts it.
 
-Phase 1 is not complete until all exit gates pass. Three gates above are ticked
-on measured evidence that was previously unrecorded; two remain open, and the
-feasibility gate is explicitly partial rather than either `[x]` or `[ ]`,
-because neither was accurate.
+      Previously held open because the recording certified its own provenance:
+      corrupting `recorded.runtime.version` alone passed every test and
+      permanently disabled the byte-identity check. PR #250 merged
+      2026-09-23T10:01:49Z binds the pin to
+      `validation/cycle296-environment-lock.json`. Re-verified empirically on
+      `9aae8a45`: corrupting `recorded.runtime.version` alone now yields
+      `FAILED (failures=1)`, and the file was restored byte-identical
+      afterwards.
+- [x] **No unresolved import/schema failures on latest main.**
+      Re-run on `9aae8a45`: every module under `src/brahma`, `src/council`,
+      `src/mahesh`, `src/vishnu`, `src/simulation` and `src/runtime` imports
+      cleanly, and every tracked `.json` and `.yaml` parses. Zero failures in
+      either sweep.
+
+**Six of seven gates pass on re-run evidence. One remains partial.** Phase 1 is
+not complete until all gates pass, and the feasibility gate is deliberately
+recorded as `[~]` rather than forced to `[x]` or `[ ]`, because neither is
+accurate: one half is demonstrably fail-closed and the other demonstrably is
+not.
 
 Gates are necessary, not sufficient: the remaining work items above still gate
-Phase 1 independently, Vishnu is `NOT_GRANTED` and Mahesh is `DIGITAL_ONLY`.
+Phase 1 independently — decomposition nodes are not evidence-backed,
+`enumerate_candidate_pathways` returns `[]`, and the v0.1 contract freeze has
+not happened. Vishnu is `NOT_GRANTED` and Mahesh is `DIGITAL_ONLY`, which is
+why the feasibility engine's `safety` dimension is permanently `UNKNOWN` and
+`is_feasible` is unreachable at Brahma v0 by construction.
