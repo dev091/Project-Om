@@ -16,7 +16,10 @@ Status: IN PROGRESS
 ## Remaining Phase 1 work
 
 - Populate decomposition nodes from evidence-backed domain adapters rather than unresolved placeholders.
-- Integrate Council evidence ledger directly into blueprint claims.
+- ~~Integrate Council evidence ledger directly into blueprint claims.~~ Wired on `claude/r2-evidence-wiring`: `src/brahma/evidence_adapter.py`
+  resolves each record's declared `claim_ids`/`source_ids` against
+  `src/council/evidence.py`'s `EvidenceIndex`, and `BrahmaEngine` consumes it.
+  Ticks when that branch merges.
 - Add dedicated assumption/contradiction ledgers with stable IDs and source links.
 - Add evidence-backed pathway generators for the first safe benchmark.
 - Add resource/energy accounting schema and conservative estimator interface.
@@ -56,6 +59,18 @@ merely appears to exist.
       Defaults are conservative (`schemas.py` and `decomposition.py` both
       default to `SPECULATIVE`). The gate closes when `evidence_state` cannot be
       asserted without linked sources — remaining work items 2 and 3.
+
+      Item 2 supplies the missing half on `claude/r2-evidence-wiring`:
+      `evidence_backed_state()` computes the state a pathway's citations
+      actually support (`SPECULATIVE` when it cites nothing, cites something
+      absent from the index, or cites a claim under an open contradiction), and
+      `state_overreach()` names every pathway asserting more than that. The gate
+      is **still open**: those findings are reported into `missing_knowledge`,
+      not enforced in `classify_blueprint`, because a pathway's asserted
+      `evidence_state` is still a plain unchecked field. Closing it means making
+      `CandidatePathway.evidence_state` underivable without citations, which is
+      a change to `feasibility.py`/`schemas.py` that item 5
+      (`claude/r5-resource-accounting`) is concurrently rewriting.
 - [x] **Provenance fingerprint implemented.**
       `src/brahma/provenance.py`. Deterministic only; the council audit records
       `PASS_DETERMINISTIC_ONLY`.
