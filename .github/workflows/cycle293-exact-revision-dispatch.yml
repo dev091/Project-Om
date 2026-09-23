@@ -305,7 +305,7 @@ jobs:
             '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' scripts/cycle293_authority.py \
             '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' scripts/cycle293_finalize.py \
             'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' scripts/cycle300_receipt_verifier.py \
-            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' scripts/validate_cycle293_dispatcher.py | sha256sum -c -
+            '6c1e8d48d3a8915af856faeb0989289e6a5c910fd0eb02ec783e5dcd7a4f5cb2' scripts/validate_cycle293_dispatcher.py | sha256sum -c -
           mkdir -p "$TRUSTED_ROOT"
           cp scripts/cycle293_authority.py "$TRUSTED_ROOT/authority.py"
           cp scripts/cycle293_finalize.py "$TRUSTED_ROOT/finalize.py"
@@ -337,7 +337,7 @@ jobs:
             '748c594b3ad3b0c74427d3a857164bdadc870e1a3ac8cc76e939f26713f500bb' "$TRUSTED_ROOT/authority.py" \
             '02cd6840147ae581413adf49a01f2cb4730e5f7b622b86aee8d00b353d479277' "$TRUSTED_ROOT/finalize.py" \
             'ee14075225418fcb1be50b97bef7fe0392b2793187d88f96ede856b1dcbef7ff' "$TRUSTED_ROOT/receipt_verifier.py" \
-            '4d5b0194829f674928c455635a70427ae7e60e9db213fd74fd06f57ea4052fca' "$TRUSTED_ROOT/validator.py" | sha256sum -c -
+            '6c1e8d48d3a8915af856faeb0989289e6a5c910fd0eb02ec783e5dcd7a4f5cb2' "$TRUSTED_ROOT/validator.py" | sha256sum -c -
           cp "$RUNNER_TEMP/cycle293-original-snapshot/remote-ref-receipt.json" "$RUNNER_TEMP/cycle293-run-start-receipt.json"
           /opt/hostedtoolcache/Python/3.12.14/x64/bin/python "$TRUSTED_ROOT/receipt_verifier.py" --snapshot "$RUNNER_TEMP/cycle293-original-snapshot" --evidence "$RUNNER_TEMP/cycle293-submitted-evidence" --repository "${{ github.repository }}" --revision "${{ inputs.candidate_revision }}" --workflow-sha "${{ github.workflow_sha }}" --output "$RUNNER_TEMP/cycle293-isolated-verdict.json"
       - name: Upload isolated receipt verdict

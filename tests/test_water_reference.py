@@ -11,11 +11,25 @@ import unittest
 from src.simulation.water_reference import BenchmarkValidationError, evaluate, load_manifest
 
 RECORDED_OUTPUT = Path("research/cycles/2026-09-10-water-reference-output.json")
+ENVIRONMENT_LOCK = Path("validation/cycle296-environment-lock.json")
 
 
 class WaterReferenceTests(unittest.TestCase):
     def setUp(self):
         self.manifest = load_manifest()
+
+    @staticmethod
+    def pinned_version() -> str:
+        """The interpreter the recording must declare, read from the lock.
+
+        Taking this from the environment lock rather than from the recorded
+        file keeps the recording from certifying its own provenance: a
+        corrupted runtime.version would otherwise pass every assertion and
+        silently disable the byte-identity check on every interpreter.
+        """
+        lock = json.loads(ENVIRONMENT_LOCK.read_text(encoding="utf-8"))
+        assert lock["python_implementation"] == "CPython", lock["python_implementation"]
+        return lock["python_version"]
 
     def test_reference_accounting_and_uncertainty_are_distinct(self):
         report = evaluate(self.manifest)
@@ -127,6 +141,7 @@ class WaterReferenceTests(unittest.TestCase):
         produced = evaluate(load_manifest())
 
         self.assertEqual(produced["runtime"]["version"], platform.python_version())
+        self.assertEqual(recorded["runtime"]["version"], self.pinned_version())
         self.assertEqual(
             {key: value for key, value in produced["runtime"].items() if key != "version"},
             {key: value for key, value in recorded["runtime"].items() if key != "version"},
@@ -138,12 +153,9 @@ class WaterReferenceTests(unittest.TestCase):
 
     def test_recorded_output_is_byte_identical_on_the_pinned_interpreter(self):
         recorded_bytes = RECORDED_OUTPUT.read_bytes()
-        recorded = json.loads(recorded_bytes.decode("utf-8"))
-        if platform.python_version() != recorded["runtime"]["version"]:
-            self.skipTest(
-                f"recorded on CPython {recorded['runtime']['version']}, "
-                f"running {platform.python_version()}"
-            )
+        pinned = self.pinned_version()
+        if platform.python_version() != pinned:
+            self.skipTest(f"lock pins CPython {pinned}, running {platform.python_version()}")
         produced = json.dumps(
             evaluate(load_manifest()), indent=2, sort_keys=True, allow_nan=False
         ) + "\n"
