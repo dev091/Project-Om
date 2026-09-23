@@ -27,8 +27,31 @@ class BrahmaEngine:
     later without changing the canonical contract.
     """
 
-    def __init__(self, code_revision: str = "unknown") -> None:
+    def __init__(
+        self,
+        code_revision: str = "unknown",
+        generator=None,
+        seeds=(),
+        kalpa=None,
+    ) -> None:
         self.code_revision = code_revision
+        # Generation is optional and off by default, so a kernel built the
+        # old way fingerprints exactly as it did before. When a generator is
+        # attached it must come with a declared kalpa: creation is bounded,
+        # and an unbounded generator is what Mahesh exists to refuse.
+        if generator is not None and kalpa is None:
+            raise ValueError(
+                "a pathway generator requires a declared kalpa; creation is "
+                "bounded, and a generator with no cycle bound is exactly what "
+                "MaheshEngine refuses"
+            )
+        self.generator = generator
+        self.seeds = tuple(seeds)
+        self.kalpa = kalpa
+        #: Reasons from the most recent generation, surfaced into the
+        #: blueprint's missing_knowledge so an empty pathway list is never
+        #: silent.
+        self._generation_reasons: tuple[str, ...] = ()
 
     def plan(self, request: BrahmaResearchRequest) -> BrahmaResearchBlueprint:
         graph = build_multiscale_graph(request)
@@ -55,9 +78,22 @@ class BrahmaEngine:
         )
 
     def enumerate_candidate_pathways(self, request: BrahmaResearchRequest) -> list[CandidatePathway]:
-        # Phase 1 deliberately returns no invented pathway. Domain/evidence
-        # adapters will populate this in later Phase 1 increments.
-        return []
+        """Generate from supplied seeds, or say why nothing was generated.
+
+        With no generator attached this still returns `[]`, which was always
+        correct -- but it now records the reason, so a caller can tell "no
+        generator was attached" from "the generator produced nothing".
+        Silence about producing nothing was the actual defect.
+        """
+        if self.generator is None:
+            self._generation_reasons = (
+                "no pathway generator is attached, so no pathway is proposed; "
+                "inventing one would assert evidence that does not exist",
+            )
+            return []
+        report = self.generator.generate(self.seeds, self.kalpa)
+        self._generation_reasons = report.reasons
+        return list(report.pathways)
 
     def initial_assumptions(self, request: BrahmaResearchRequest) -> list[ResearchAssumption]:
         return [
@@ -91,6 +127,10 @@ class BrahmaEngine:
         ]
         if not pathways:
             missing.append("Evidence-backed candidate synthesis/fabrication pathways")
+        # Why generation produced what it produced. Without this an empty
+        # pathway list reads the same whether no generator was attached, no
+        # seed was supplied, or every seed was suppressed.
+        missing.extend(self._generation_reasons)
         missing.extend([
             "Resource and energy estimates",
             "Applicable validated simulation models",
