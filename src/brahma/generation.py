@@ -150,6 +150,20 @@ class PathwayGenerator:
         """Emit at most `kalpa.max_pathways`, and say why anything was skipped."""
         if isinstance(seeds, (str, bytes, bytearray)):
             raise ValueError("seeds must be a sequence of PathwaySeed records")
+        # Checked before anything else, so a suppressed or unsourced seed
+        # cannot hide a clash: two seeds sharing an id produced two pathways
+        # sharing a pathway_id, and everything downstream keys on that id.
+        seen: set[str] = set()
+        for candidate in seeds:
+            if not isinstance(candidate, PathwaySeed):
+                raise ValueError("every seed must be a PathwaySeed record")
+            if candidate.seed_id in seen:
+                raise ValueError(
+                    f"duplicate seed_id {candidate.seed_id!r}; pathway ids are "
+                    "derived from it and the cycle keys observations, "
+                    "quarantines and verifications on them"
+                )
+            seen.add(candidate.seed_id)
         pathways: list[CandidatePathway] = []
         reasons: list[str] = []
 

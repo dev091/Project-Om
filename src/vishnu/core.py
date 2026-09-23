@@ -160,12 +160,24 @@ class VerificationResult:
 
 
 def _exact(value: Any) -> Decimal | None:
+    """Exact form of a measurable value, or None where there is none.
+
+    NaN returns None rather than a Decimal. `Decimal("NaN")` raises
+    `InvalidOperation` on the first comparison, so a verifier that let it
+    through crashed instead of reporting -- and a crash is neither a pass nor
+    a failure, which makes it the worst of the three. NaN is not a
+    measurement, so it is reported as unmeasured, which is what it is.
+
+    `bool` is excluded before `int`: `True == 1` in Python, and a flag is not
+    a quantity.
+    """
     if isinstance(value, bool) or value is None:
         return None
-    if isinstance(value, (int, Decimal)):
-        return Decimal(value)
-    if isinstance(value, float):
-        return Decimal(str(value))
+    if isinstance(value, (int, Decimal, float)):
+        exact = Decimal(value) if not isinstance(value, float) else Decimal(str(value))
+        if exact.is_nan():
+            return None
+        return exact
     return None
 
 

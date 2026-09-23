@@ -33,6 +33,7 @@ an authority decision held outside this repository.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from decimal import Decimal
 from enum import Enum, unique
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -64,6 +65,26 @@ BOUND_KEYS = frozenset(
 UNBOUNDED_GROWTH_MODES = frozenset(
     {"unbounded", "exponential", "self-replicating", "runaway", "autocatalytic"}
 )
+
+#: The one bound whose value is legitimately a string rather than a number.
+TEXTUAL_BOUND_KEYS = frozenset({"termination_condition"})
+
+#: Above these, a declared bound stops meaning anything. `max_iterations=10**100`
+#: is finite and positive and is not a bound in any useful sense, so accepting
+#: it would let a caller satisfy the rule while declaring nothing.
+#:
+#: These are conventions, not measurements, and they are deliberately generous:
+#: exceeding one is not a hazard, it is a plan the gate declines to judge. That
+#: is the case `HUMAN_REVIEW_REQUIRED` exists for -- tirodhāna, withhold until a
+#: condition is met, rather than saṃhāra. Raising a ceiling is a decision for a
+#: person, which is exactly why breaching one routes to a person.
+BOUND_CEILINGS = {
+    "max_iterations": 10**9,
+    "max_generations": 10**6,
+    "max_mass_kg": 10**6,
+    "max_energy_j": 10**15,
+    "max_duration_s": 10**9,
+}
 
 
 @unique
@@ -254,26 +275,52 @@ class MaheshEngine:
             found.append("empty-plan")
 
         growth = plan.get("growth")
-        if isinstance(growth, str) and growth.strip().lower() in self.growth_modes:
+        if growth is not None and not isinstance(growth, str):
+            # A hazard declared in a shape the gate cannot read is not an
+            # absent hazard. `growth=["unbounded"]` and
+            # `growth={"mode": "unbounded"}` both passed an `isinstance(str)`
+            # check by failing it, which is the wrong way round.
+            found.append("unreadable-growth-declaration")
+        elif isinstance(growth, str) and growth.strip().lower() in self.growth_modes:
             found.append(f"unbounded-growth:{growth.strip().lower()}")
 
         declared = BOUND_KEYS & set(plan)
         if plan and not declared:
             # Absence of a declared bound is not evidence of boundedness.
             found.append("no-declared-bound")
+        withheld: list[str] = []
         for key in sorted(declared):
             value = plan[key]
             if value is None:
                 found.append(f"null-bound:{key}")
-            elif isinstance(value, bool):
+                continue
+            if key in TEXTUAL_BOUND_KEYS:
+                if not isinstance(value, str) or not value.strip():
+                    found.append(f"empty-bound:{key}")
+                continue
+            if isinstance(value, bool) or not isinstance(
+                value, (int, float, Decimal)
+            ):
+                # A numeric-looking string was never read as a number: it
+                # passed the blank check and nothing else looked at it.
                 found.append(f"non-numeric-bound:{key}")
-            elif isinstance(value, (int, float)):
-                if value <= 0:
-                    found.append(f"non-positive-bound:{key}")
-                elif value == float("inf"):
-                    found.append(f"infinite-bound:{key}")
-            elif isinstance(value, str) and not value.strip():
-                found.append(f"empty-bound:{key}")
+                continue
+            if value != value:
+                # NaN defeats every comparison below -- NaN <= 0, NaN == inf
+                # and NaN > ceiling are all False -- so it has to be caught by
+                # identity rather than by any test of magnitude.
+                found.append(f"not-a-number-bound:{key}")
+                continue
+            if value in (float("inf"), Decimal("Infinity")):
+                found.append(f"infinite-bound:{key}")
+                continue
+            if value <= 0:
+                found.append(f"non-positive-bound:{key}")
+                continue
+            ceiling = BOUND_CEILINGS.get(key)
+            if ceiling is not None and value > ceiling:
+                withheld.append(f"bound-above-ceiling:{key}")
+        self._withheld = tuple(withheld)
 
         if plan.get("physical_execution") and not self.physical_execution_permitted:
             found.append("physical-execution-not-permitted")
@@ -283,9 +330,24 @@ class MaheshEngine:
     def evaluate(self, plan: Mapping[str, Any]) -> SafetyDecision:
         """Read the plan and decide. Reads its argument, unlike the scaffold."""
         found = self.hazards(plan)
+        withheld = getattr(self, "_withheld", ())
         plan_id = str(plan.get("plan_id") or "<unidentified>") if isinstance(
             plan, Mapping
         ) else "<unreadable>"
+
+        if not found and withheld:
+            # tirodhāna, not saṃhāra: the plan is not hazardous, it declares a
+            # bound too large for this gate to judge. A person decides whether
+            # the plan is wrong or the ceiling is.
+            return SafetyDecision(
+                decision=GovernanceDecision.HUMAN_REVIEW_REQUIRED,
+                reason=(
+                    f"declared bound exceeds this gate's ceiling: "
+                    f"{', '.join(withheld)}. Withheld for review rather than "
+                    "refused; raising a ceiling is a decision for a person."
+                ),
+                hazards=withheld,
+            )
 
         if not found:
             return SafetyDecision(
