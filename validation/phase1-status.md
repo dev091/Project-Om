@@ -62,13 +62,24 @@ merely appears to exist.
       default to `SPECULATIVE`). The gate closes when `evidence_state` cannot be
       asserted without linked sources.
 
-      **This is now Phase 1's only open gate, and the change that closes it
-      exists.** PR #255 (R2) adds `evidence_backed_state()`, which computes what
-      a record's citations actually support, and `state_overreach()`, which
-      names pathways asserting more than that. #255 is unmerged and awaiting
-      independent Safety and Metrology review; its CI is green (run
-      `35858051281`). Tick this gate when #255 lands and the over-assertion is
-      refused rather than merely reported.
+      **This is now Phase 1's only open gate.** Two things are needed and only
+      one of them exists.
+
+      PR #255 (R2) supplies the *measurement*: `evidence_backed_state()`
+      computes what a record's citations actually support, and
+      `state_overreach()` names every pathway asserting more. Its CI is green
+      (run `35858051281`), and it is unmerged pending independent review.
+
+      But #255 states plainly that it does **not** close this gate: both
+      functions report into `missing_knowledge`, and `classify_blueprint`
+      does not enforce them, so an over-asserted pathway is named and then
+      classified at its asserted state anyway. Enforcement was deferred
+      because it means changing `schemas.py` and `feasibility.py`, which R5
+      was rewriting concurrently.
+
+      R5 landed in `bc99caed`, so that follow-up is now unblocked. The gate
+      ticks when over-assertion is **refused**, not merely reported — which
+      is a change after #255, not #255 itself.
 - [x] **Provenance fingerprint implemented.**
       `src/brahma/provenance.py`. Deterministic only; the council audit records
       `PASS_DETERMINISTIC_ONLY`.
