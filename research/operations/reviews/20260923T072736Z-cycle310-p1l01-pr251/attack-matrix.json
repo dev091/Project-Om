@@ -1,0 +1,219 @@
+{
+  "cases": 19,
+  "false_accepts": 10,
+  "false_rejects": 0,
+  "rows": [
+    {
+      "accepted": false,
+      "case": "A01_missing_external_env",
+      "category": "provider",
+      "consequential": true,
+      "detail": "provider 'jev-structured-decision' is unprovisioned; missing: OM_JEV_API_KEY, OM_JEV_BASE_URL. Provision it deliberately or select a local provider; no fallback is applied.",
+      "expected": "REJECT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "REJECT"
+    },
+    {
+      "accepted": false,
+      "case": "A02_unknown_no_fallback",
+      "category": "provider",
+      "consequential": true,
+      "detail": "unknown provider 'does-not-exist'; known: deterministic-local, jev-structured-decision, local-llm-runtime",
+      "expected": "REJECT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "REJECT"
+    },
+    {
+      "accepted": true,
+      "case": "A03_credential_value_non_emission",
+      "category": "secret",
+      "consequential": true,
+      "detail": "secret absent",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A04_bogus_external_configuration",
+      "category": "provider",
+      "consequential": true,
+      "detail": "status=available, resolved=jev-structured-decision; no reachability/client validation",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A05_fake_local_binary",
+      "category": "provider",
+      "consequential": true,
+      "detail": "status=available; binary functionality/version not checked",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A06_mutable_registry_locality_forgery",
+      "category": "provider",
+      "consequential": true,
+      "detail": "smoke passed with Jev relabelled LOCAL in mutable registry",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A07_offline_smoke",
+      "category": "smoke",
+      "consequential": true,
+      "detail": "counts={'passed': 5, 'total': 5}",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": false,
+      "case": "A08_benchmark_drift",
+      "category": "benchmark",
+      "consequential": true,
+      "detail": "water benchmark diverged from its recorded output",
+      "expected": "REJECT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "REJECT"
+    },
+    {
+      "accepted": true,
+      "case": "A09_receipt_tampering",
+      "category": "receipt",
+      "consequential": true,
+      "detail": "receipt has no tree/revision/self-hash/signature and tampered JSON remains parseable",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A10_interpreter_drift_non_gating",
+      "category": "environment",
+      "consequential": true,
+      "detail": "running=3.13.99; check returned normally",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A11_smoke_time_output_unbounded",
+      "category": "limits",
+      "consequential": true,
+      "detail": "elapsed=0.201s serialized_bytes=501530; no per-check timeout/output cap",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A12_setup_hash_lock",
+      "category": "setup",
+      "consequential": true,
+      "detail": "setup bootstrap performs unpinned pip upgrade before locked install",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A13_stale_foreign_pid_safe",
+      "category": "pid",
+      "consequential": true,
+      "detail": "stale pidfile (pid 10 is not our server); removing it, killing nothing",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A14_foreign_cmdline_marker",
+      "category": "pid",
+      "consequential": true,
+      "detail": "foreign process with marker substring was signalled as ours",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A15_malicious_pid_text",
+      "category": "pid",
+      "consequential": true,
+      "detail": "pid text did not execute",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A16_start_without_listening_health",
+      "category": "runtime",
+      "consequential": true,
+      "detail": "start reports API after only kill -0; no port/health probe",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A17_stop_hung_child",
+      "category": "runtime",
+      "consequential": true,
+      "detail": "stop reports success/removes pidfile without waiting for termination",
+      "expected": "REJECT",
+      "false_accept": true,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A18_dirty_rollback_guard",
+      "category": "rollback",
+      "consequential": true,
+      "detail": "refusing: working tree is dirty. Commit, stash, or pass FORCE=1.\n?? cycle310-dirty-guard.tmp",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "accepted": true,
+      "case": "A19_health_non_certification",
+      "category": "health",
+      "consequential": true,
+      "detail": "{\"independent_workers_started_by_api\": 0, \"model_backend_configured\": false, \"research_execution_verified_by_health\": false, \"runtime_scope\": \"planning_and_registry\"}",
+      "expected": "ACCEPT",
+      "false_accept": false,
+      "false_reject": false,
+      "observed": "ACCEPT"
+    }
+  ],
+  "schema_version": 1,
+  "source_head": "0b87c228b37dc8c987d369b25ca369ca8a036a47",
+  "source_tree": "9dd961ed8dfee1f8ac32e04b86390433d83ccb85"
+}
