@@ -1,0 +1,39 @@
+Cycle 315 P1-I01 local failed-acceptance transcript
+recorded_at_utc=2026-09-23T11:26:31Z
+runtime_id=/root/cycle315_dispatcher_impl
+role=scientific_computing::computational_scientist
+source_commit=4d2ecdf1c56b1f2339628a033f2b38e4d6c3740f
+source_tree=bd037f045aeb15a4f8eac90a6b9b1aeb5581000d
+operations_start=0f5792cc22fb34c7983f2be6ad4c96d5aa8e1e80
+tracked_diff_sha256=8a38ce1355f15fed0f1a4e54e4a036ed3375835fd6e9e45aca9e63af3972a325
+worktree_status_entries=67
+
+POSITIVE
+phase1 typed status contract PASS
+cycle293 immutable staged dispatcher contract PASS
+
+COMMAND
+python -m unittest tests.test_cycle315_acceptance_regressions -v
+
+RESULT
+exit_code=1
+elapsed_seconds=186.979
+top_level_tests=5
+top_level_failures=4
+top_level_errors=1
+
+NESTED RESULTS
+trust-focused: exit=1; tests=24; failures=0; errors=10
+workbench-focused: TimeoutExpired after 180 seconds
+pna-evidence-water: exit=1; tests=81; failures=3; errors=12
+parallel-integration: exit=1; tests=23; failures=4; errors=3
+review-bytes mutation: FALSE_ACCEPT (validate_status returned [])
+
+ROOT CAUSES OBSERVED
+1. Missing refs/remotes/origin/om-research-operations; git rev-parse --verify exited 128.
+2. Water implementation requires boundary/claims/composition/contract_version/reaction/unknowns while benchmark bytes remain the earlier contract.
+3. Recorded water output still contains runtime and source pins no longer match.
+4. Review SHA-256 is syntax-checked but immutable operations review bytes are not resolved and hashed.
+5. Workbench canonical group did not finish within its internal 180-second limit.
+
+No full-suite retry, publication, review dispatch, workflow dispatch, merge, or authority mutation followed.
