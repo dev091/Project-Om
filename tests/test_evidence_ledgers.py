@@ -347,10 +347,6 @@ class BlueprintLedgerIntegrationTests(unittest.TestCase):
         self.assertEqual(classify_blueprint([]), EvidenceState.SPECULATIVE)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BareStringDegradationTests(unittest.TestCase):
     """A bare string must not silently become "no records" (R3 F4).
 
@@ -389,3 +385,7 @@ class BareStringDegradationTests(unittest.TestCase):
         ledger = EvidenceLedger((), ())
         self.assertEqual(ledger.assumptions, ())
         self.assertEqual(ledger.contradictions, ())
+
+
+if __name__ == "__main__":
+    unittest.main()

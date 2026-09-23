@@ -730,10 +730,6 @@ class EstimatorTests(unittest.TestCase):
             self.assertFalse(report.is_feasible)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ReviewFindingRegressionTests(unittest.TestCase):
     """Pins the three blocking defects found by independent Safety red-team.
 
@@ -822,3 +818,7 @@ class ReviewFindingRegressionTests(unittest.TestCase):
             CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=2.25),
         ]
         self.assertEqual(known_energy_total(pathways), Decimal("3.75"))
+
+
+if __name__ == "__main__":
+    unittest.main()

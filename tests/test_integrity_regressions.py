@@ -1,6 +1,8 @@
 """Regressions for observed routing and evidence-integrity failures."""
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from src.brahma.core import BrahmaEngine
 from src.brahma.schemas import BrahmaResearchRequest, EvidenceState
@@ -77,6 +79,60 @@ class IntegrityRegressions(unittest.TestCase):
         report = reproducibility_check(RunManifest("test", "abc123", "solver-v1", {}, ["source-a"]))
         self.assertTrue(report["reproducible_manifest"])
         self.assertEqual(report["validation_scope"], "metadata_only")
+
+
+class TestFileStructureRegressions(unittest.TestCase):
+    """No test class may be defined after its file's `__main__` block.
+
+    `tests/test_resource_accounting.py` had `ReviewFindingRegressionTests`
+    defined below `if __name__ == "__main__": unittest.main()`. Under
+    `unittest discover` -- what CI runs -- all 67 tests collected and passed.
+    Running the file directly collected 62 and silently omitted the five
+    regression tests for the Safety review findings, because `unittest.main()`
+    had already executed against the module as it stood at that line.
+
+    A green run that quietly drops its regression tests is worse than a red
+    one, so this pins the file layout rather than trusting the convention.
+    """
+
+    @staticmethod
+    def _classes_after_main(path):
+        """Names of classes defined below the file's `__main__` guard."""
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for index, line in enumerate(lines):
+            if line.startswith('if __name__ == "__main__":'):
+                return [
+                    stripped.split()[1].split("(")[0]
+                    for stripped in lines[index + 1:]
+                    if stripped.startswith("class ")
+                ]
+        return []
+
+    def test_no_test_file_defines_a_class_after_its_main_block(self):
+        offenders = {}
+        for path in sorted(Path(__file__).parent.glob("test_*.py")):
+            stranded = self._classes_after_main(path)
+            if stranded:
+                offenders[path.name] = stranded
+        self.assertEqual(
+            offenders,
+            {},
+            "these classes are never collected when the file is run "
+            f"directly: {offenders}",
+        )
+
+    def test_the_guard_detects_a_stranded_class(self):
+        """The check must fail when a file really is malformed."""
+        with TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "test_bad.py"
+            bad.write_text(
+                'if __name__ == "__main__":\n'
+                "    unittest.main()\n\n\n"
+                "class StrandedTests(unittest.TestCase):\n"
+                "    pass\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(self._classes_after_main(bad), ["StrandedTests"])
 
 
 if __name__ == "__main__":
