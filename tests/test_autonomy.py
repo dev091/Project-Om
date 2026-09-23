@@ -103,15 +103,16 @@ class DeterminismTests(RunnerTestCase):
         self.assertIn("2020-01-01", runner.run_once("2020-01-01"))
         self.assertNotIn("2020-01-01", runner.run_once(DATE))
 
-    def test_a_blank_date_is_refused_by_the_guard_itself(self):
+    def test_a_blank_or_shapeless_date_is_refused_by_the_guard_itself(self):
         """Pin the message: "" also raises from Observation further down, so
         an unmessaged assertRaises(ValueError) passed with the guard deleted.
+        The date guard is now the ISO-day check, which subsumes the blank case.
         """
-        for bad in ("", "   ", None, 20260923):
+        for bad in ("", "   ", None, 20260923, "23-09-2026", "2026-9-3"):
             with self.subTest(date=repr(bad)):
                 with self.assertRaises(ValueError) as caught:
                     DailyRunner(self.root).run_once(bad)
-                self.assertIn("not by a clock", str(caught.exception))
+                self.assertIn("YYYY-MM-DD", str(caught.exception))
 
 
 class NoModelInThePathTests(RunnerTestCase):
@@ -267,6 +268,92 @@ class QuarantineAndUnmeasuredAppearInTheReportTests(RunnerTestCase):
         self.assertIn("- admitted: 1", report)
         self.assertIn("- verified: 0", report)
         self.assertIn("- observed but unmeasured: 1", report)
+
+class DateCannotEscapeTheJournalTests(RunnerTestCase):
+    """`date` reaches the filesystem, and the workflow takes it from an input.
+
+    `.github/workflows/om-daily-cycle.yml` passes `inputs.date` straight
+    through on a `workflow_dispatch`, so this string is attacker-influenced in
+    exactly the way a filename should never be. Before this, `date="/tmp/evil"`
+    wrote to an absolute path and `"../../../tmp/pwned"` escaped the journal.
+    """
+
+    ESCAPES = (
+        "/tmp/evil",
+        "../../../tmp/pwned",
+        "..",
+        "2026/09/23",
+        "2026-09-23/../../x",
+        "2026-09-23\x00",
+        ".",
+    )
+
+    def test_a_date_that_is_not_a_plain_iso_day_is_refused(self):
+        runner = DailyRunner(self.root)
+        for bad in self.ESCAPES:
+            with self.subTest(date=bad):
+                with self.assertRaises(ValueError) as caught:
+                    runner.run_once(bad)
+                self.assertIn("YYYY-MM-DD", str(caught.exception))
+
+    def test_write_refuses_an_escaping_date_too(self):
+        """Both entry points check: write() is reachable without run_once()."""
+        runner = DailyRunner(self.root)
+        for bad in self.ESCAPES:
+            with self.subTest(date=bad):
+                with self.assertRaises(ValueError):
+                    runner.write(bad, "a report")
+
+    def test_nothing_was_written_outside_the_journal(self):
+        runner = DailyRunner(self.root)
+        for bad in self.ESCAPES:
+            try:
+                runner.write(bad, "x")
+            except ValueError:
+                pass
+        written = list(self.root.rglob("*.md"))
+        self.assertEqual(written, [], f"escaped the journal: {written}")
+
+    def test_an_impossible_calendar_date_is_refused(self):
+        runner = DailyRunner(self.root)
+        for bad in ("2026-13-01", "2026-02-30", "0000-00-00"):
+            with self.subTest(date=bad):
+                with self.assertRaises(ValueError):
+                    runner.run_once(bad)
+
+    def test_a_real_date_still_works(self):
+        self.assertTrue(DailyRunner(self.root).run_once("2026-09-23"))
+
+
+class ConfigErrorsNameTheirFileTests(RunnerTestCase):
+    """A backend nobody watches has to say which file broke."""
+
+    def test_malformed_json_names_the_file(self):
+        (self.root / "evidence.json").write_text("{not json", encoding="utf-8")
+        with self.assertRaises(ValueError) as caught:
+            load_charter(self.root)
+        self.assertIn("evidence.json", str(caught.exception))
+
+    def test_a_missing_field_names_the_file_and_the_field(self):
+        (self.root / "evidence.json").write_text(
+            json.dumps({"sources": [{"source_id": "SRC:A:B:v1"}]}), encoding="utf-8"
+        )
+        with self.assertRaises(ValueError) as caught:
+            load_charter(self.root)
+        message = str(caught.exception)
+        self.assertIn("evidence.json", message)
+        self.assertIn("citation", message)
+
+    def test_a_duplicate_team_is_caught_at_load_not_at_a_distance(self):
+        team = CHARTERS["teams"][0]
+        (self.root / "charters.json").write_text(
+            json.dumps({"teams": [team, team]}), encoding="utf-8"
+        )
+        with self.assertRaises(ValueError) as caught:
+            load_charter(self.root)
+        message = str(caught.exception)
+        self.assertIn("charters.json", message)
+        self.assertIn("chemistry_molecular", message)
 
 if __name__ == "__main__":
     unittest.main()

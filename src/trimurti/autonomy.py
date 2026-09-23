@@ -30,6 +30,7 @@ that can revise yesterday's finding is a run that can quietly erase one.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -58,6 +59,64 @@ __all__ = ["AutonomousCharter", "DailyRunner", "load_charter", "render_report"]
 #: to maintain.
 DEFAULT_ROOT = Path("research/autonomy")
 
+#: A run date, and nothing that can also be a path. The workflow passes
+#: `inputs.date` from a workflow_dispatch straight into this, so the string is
+#: attacker-influenced in exactly the way a filename must never be: before
+#: this check, `date="/tmp/evil"` wrote to an absolute path and
+#: `"../../../tmp/pwned"` escaped the journal entirely.
+#
+#: Deliberately unanchored: `fullmatch` anchors, so `\A...\Z` here would be a
+#: second copy of the same guarantee and would read as load-bearing while
+#: mutating it changed nothing. Measured: with the anchors removed *and*
+#: `fullmatch` relaxed to `search`, `fromisoformat` below still refuses every
+#: escape, so the calendar check is the independent second layer.
+ISO_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _iso_day(date: Any) -> str:
+    """Return `date` if it is a real calendar day, else raise.
+
+    Both the shape and the calendar are checked. `2026-02-30` matches the
+    pattern and is not a day, and a report filed under a date that does not
+    exist is a report nobody will find again.
+    """
+    from datetime import date as _date
+
+    if not isinstance(date, str) or not ISO_DAY.fullmatch(date.strip()):
+        raise ValueError(
+            f"date must be a plain calendar day, YYYY-MM-DD; got {date!r}. "
+            "It becomes a filename, so it may not carry a path."
+        )
+    value = date.strip()
+    try:
+        _date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(
+            f"date must be a plain calendar day, YYYY-MM-DD; {value!r} is not "
+            f"one ({exc})"
+        ) from None
+    return value
+
+
+def _read_json(path: Path) -> Any:
+    """Parse one config file, naming it on failure.
+
+    A backend nobody watches has to say which file broke. A bare
+    JSONDecodeError names a line and column in nothing in particular.
+    """
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path.name} is not valid JSON: {exc}") from None
+
+
+def _require(record: Mapping[str, Any], field: str, path: Path, what: str) -> Any:
+    if field not in record:
+        raise ValueError(
+            f"{path.name}: {what} is missing required field {field!r}"
+        )
+    return record[field]
+
 
 @dataclass(frozen=True)
 class AutonomousCharter:
@@ -83,12 +142,12 @@ class AutonomousCharter:
             )
 
 
-def _index_from(payload: Mapping[str, Any]) -> EvidenceIndex:
+def _index_from(payload: Mapping[str, Any], path: Path) -> EvidenceIndex:
     return EvidenceIndex(
         sources=[
             SourceRecord(
-                source_id=s["source_id"],
-                citation=s["citation"],
+                source_id=_require(s, "source_id", path, "a source"),
+                citation=_require(s, "citation", path, "a source"),
                 attestation=SourceAttestation(
                     s.get("attestation", SourceAttestation.IDENTIFIER_ONLY.value)
                 ),
@@ -96,14 +155,19 @@ def _index_from(payload: Mapping[str, Any]) -> EvidenceIndex:
             for s in payload.get("sources", [])
         ],
         claims=[
-            ClaimRecord(claim_id=c["claim_id"], statement=c["statement"])
+            ClaimRecord(
+                claim_id=_require(c, "claim_id", path, "a claim"),
+                statement=_require(c, "statement", path, "a claim"),
+            )
             for c in payload.get("claims", [])
         ],
         edges=[
             SupportEdge(
-                claim_id=e["claim_id"],
-                source_id=e["source_id"],
-                modality=EvidenceModality(e["modality"]),
+                claim_id=_require(e, "claim_id", path, "an edge"),
+                source_id=_require(e, "source_id", path, "an edge"),
+                modality=EvidenceModality(
+                    _require(e, "modality", path, "an edge")
+                ),
             )
             for e in payload.get("edges", [])
         ],
@@ -121,15 +185,26 @@ def load_charter(root: Path = DEFAULT_ROOT) -> AutonomousCharter:
             "files and will not invent its own inputs"
         )
 
-    run = json.loads((root / "run.json").read_text(encoding="utf-8"))
-    evidence = json.loads((root / "evidence.json").read_text(encoding="utf-8"))
-    charters = json.loads((root / "charters.json").read_text(encoding="utf-8"))
+    run = _read_json(root / "run.json")
+    evidence = _read_json(root / "evidence.json")
+    charters_path = root / "charters.json"
+    charters = _read_json(charters_path)
+
+    # Caught here rather than by CouncilSeedRegistry, which raises correctly
+    # but a long way from the file that is wrong.
+    declared = [c.get("team_id") for c in charters.get("teams", [])]
+    duplicates = sorted({t for t in declared if declared.count(t) > 1})
+    if duplicates:
+        raise ValueError(
+            f"charters.json declares {duplicates} more than once; a team "
+            "speaks with one voice or its seeds cannot be attributed"
+        )
 
     return AutonomousCharter(
         question=run["question"],
         cycle_id=run["cycle_id"],
         max_pathways=run["max_pathways"],
-        index=_index_from(evidence),
+        index=_index_from(evidence, root / "evidence.json"),
         sources=tuple(
             TeamSeedSource(
                 SeedCharter(
@@ -266,8 +341,7 @@ class DailyRunner:
         reproducible, and a function that reads the time cannot be compared
         against its own previous output.
         """
-        if not isinstance(date, str) or not date.strip():
-            raise ValueError("a run is dated by its caller, not by a clock")
+        date = _iso_day(date)
         charter = charter or load_charter(self.root)
         cycle = self.build_cycle(charter)
         registry = CouncilSeedRegistry(
@@ -299,6 +373,8 @@ class DailyRunner:
 
     def write(self, date: str, report: str) -> Path:
         """Append-only: a day's report is written once and never rewritten."""
+        # Checked here too: write() is reachable without run_once().
+        date = _iso_day(date)
         self.journal.mkdir(parents=True, exist_ok=True)
         path = self.journal / f"{date}.md"
         if path.exists():
