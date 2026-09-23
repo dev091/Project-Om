@@ -179,9 +179,22 @@ def run() -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit the receipt as JSON")
+    parser.add_argument(
+        "--receipt",
+        type=Path,
+        help="also write the JSON receipt here, from this same run",
+    )
     args = parser.parse_args()
 
+    # One execution. Writing the receipt from one run and rendering the human
+    # view from another lets the two disagree, which would make the citable
+    # artifact describe a run nobody saw.
     report = run()
+    if args.receipt is not None:
+        args.receipt.parent.mkdir(parents=True, exist_ok=True)
+        args.receipt.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
     else:
@@ -190,6 +203,13 @@ def main() -> int:
         for row in report["checks"]:
             mark = "PASS" if row["passed"] else "FAIL"
             print(f"  [{mark}] {row['check']} ({row['seconds']}s)")
+            detail = row.get("detail") or {}
+            if detail.get("byte_comparison_enforced") is False:
+                print(
+                    f"         WARN byte comparison not enforced: lock pins "
+                    f"{detail.get('pinned_interpreter')}, running "
+                    f"{detail.get('running_interpreter')}"
+                )
             if not row["passed"]:
                 print(f"         {row['error']}")
         counts = report["counts"]

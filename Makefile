@@ -53,13 +53,11 @@ print('match   :', run == lock['python_version'])"
 # the JSON is kept even when a check fails, and the exit status is preserved.
 smoke:
 	@mkdir -p $(RECEIPTS)
-	@set -o pipefail; \
-	stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
-	$(if $(wildcard $(VPY)),$(VPY),$(PY)) -m src.runtime.smoke --json \
-	  | tee $(RECEIPTS)/smoke-$$stamp.json >/dev/null; \
+	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+	receipt=$(RECEIPTS)/smoke-$$stamp.json; \
+	$(if $(wildcard $(VPY)),$(VPY),$(PY)) -m src.runtime.smoke --receipt "$$receipt"; \
 	status=$$?; \
-	$(if $(wildcard $(VPY)),$(VPY),$(PY)) -m src.runtime.smoke; \
-	echo "receipt: $(RECEIPTS)/smoke-$$stamp.json"; \
+	echo "receipt: $$receipt"; \
 	exit $$status
 
 test:

@@ -54,6 +54,16 @@ class Provider:
     required_binaries: tuple[str, ...] = ()
     notes: tuple[str, ...] = field(default_factory=tuple)
 
+    def __post_init__(self) -> None:
+        # An EXTERNAL provider that requires nothing is AVAILABLE the moment it is
+        # declared, with no operator action, and smoke's refusal check skips
+        # anything already AVAILABLE. Refuse the combination at declaration.
+        if self.locality is Locality.EXTERNAL and not (self.required_env or self.required_binaries):
+            raise ValueError(
+                f"external provider {self.name!r} declares no requirement; "
+                "it would report available without any provisioning"
+            )
+
     def missing(self) -> list[str]:
         absent = [name for name in self.required_env if not os.environ.get(name)]
         absent += [
@@ -137,7 +147,10 @@ def resolve(name: str | None = None) -> Provider:
     provider are both errors, because silently continuing on a different
     backend would make any evidence record produced downstream untrue.
     """
-    requested = name or DEFAULT_PROVIDER
+    # `or` would coalesce on falsiness: an empty string is a value the caller
+    # supplied, not an omission, and silently swapping it for the default is
+    # exactly the substitution this function exists to prevent.
+    requested = DEFAULT_PROVIDER if name is None else name
     provider = _REGISTRY.get(requested)
     if provider is None:
         known = ", ".join(sorted(_REGISTRY))

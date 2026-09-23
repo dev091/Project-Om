@@ -1,6 +1,7 @@
 import json
 import os
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from src.runtime import providers, smoke
@@ -29,6 +30,28 @@ class ProviderRegistryTests(unittest.TestCase):
                 except providers.ProviderUnavailable:
                     continue
                 self.assertEqual(resolved.name, name)
+
+    def test_empty_name_is_a_supplied_value_not_an_omission(self):
+        """resolve("") must raise. Only None means "unspecified".
+
+        A config key that is present but blank, or os.environ.get(k, ""), would
+        otherwise silently receive the default backend while the caller believes
+        it got what it named -- and any evidence record citing that provider
+        would be untrue.
+        """
+        with self.assertRaises(providers.ProviderUnavailable):
+            providers.resolve("")
+        self.assertEqual(providers.resolve(None).name, providers.DEFAULT_PROVIDER)
+
+    def test_external_provider_must_declare_a_requirement(self):
+        """An EXTERNAL provider requiring nothing is available with no provisioning."""
+        with self.assertRaises(ValueError) as caught:
+            providers.Provider(
+                name="ghost-cloud",
+                locality=providers.Locality.EXTERNAL,
+                summary="declares nothing",
+            )
+        self.assertIn("no requirement", str(caught.exception))
 
     def test_unknown_provider_is_an_error_not_a_fallback(self):
         with self.assertRaises(providers.ProviderUnavailable) as caught:
@@ -83,6 +106,26 @@ class SmokeTests(unittest.TestCase):
             [name for name, _ in smoke.CHECKS],
         )
         self.assertEqual(report["counts"]["total"], len(smoke.CHECKS))
+
+    def test_receipt_is_written_from_the_same_run_that_is_rendered(self):
+        """One execution. A receipt describing a different run is not evidence."""
+        import tempfile
+        from unittest.mock import patch as _patch
+
+        calls = []
+        real_run = smoke.run
+
+        def counting_run():
+            calls.append(1)
+            return real_run()
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "nested" / "receipt.json"
+            with _patch.object(smoke, "run", counting_run):
+                with _patch("sys.argv", ["smoke", "--receipt", str(target)]):
+                    code = smoke.main()
+        self.assertEqual(len(calls), 1, "smoke.run must be invoked exactly once")
+        self.assertEqual(code, 0)
 
     def test_smoke_receipt_is_json_serializable(self):
         json.dumps(smoke.run(), sort_keys=True)
