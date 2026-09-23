@@ -44,22 +44,27 @@ unverified claim.
 **Decision needed:** whether to declare the team or retire the id. That is a
 Council decision and is deliberately left open.
 
-## 3. `state.json` is not on `main` `[ ]`
+## 3. The operational record is on a separate branch `[x]`
 
-`research/operations/MANIFEST-OF-RECORD.md` names
-`research/operations/state.json` authoritative. That file is **not on the
-default branch** — it lives on a cycle branch (`e55892fc`). So the manifest
-of record is unreachable from `main`, and `scripts/om_state.py` cannot run
-there.
+Corrected after checking. The first reading of this was wrong, and the
+correction changes what there is to decide.
 
-Three of the four manifests that *are* on `main` are the stale ones.
+`research/operations/state.json` and `research/operations/MANIFEST-OF-RECORD.md`
+are both on the long-lived `om-research-operations` branch. `main` carries
+code and neither file. That is not a file that went missing -- it reads as a
+deliberate split, and a sensible one: a 46 MB operational record does not
+belong in a code branch, and the repository carries 328 remote branches.
 
-**Done when:** either `state.json` is on `main`, or MANIFEST-OF-RECORD states
-plainly that the authoritative manifest lives off the default branch and
-names the branch.
+The actual gap was that **nothing said so**. `scripts/om_state.py` was
+committed to `main`, where the manifest it queries does not exist, and its
+failure message said only "not found".
 
-**Decision needed:** which of those two. Moving a 3.6 MB manifest onto `main`
-is a repository-shape decision, not a cleanup.
+Closed by stating the split in the script's docstring and making its failure
+name the branch and the command that reaches it:
+
+    git worktree add ../om-ops origin/om-research-operations
+
+**No decision needed after all.** Nothing needs moving.
 
 ## 4. PR #254 — merge `[!]`
 

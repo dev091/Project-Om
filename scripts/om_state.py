@@ -12,6 +12,16 @@ asked for. A targeted query is a few hundred tokens against ~954,000.
 Nothing here writes. The manifest is append-only history and a query tool has
 no business modifying it.
 
+**The manifest is not on `main`.** `research/operations/state.json` and
+`research/operations/MANIFEST-OF-RECORD.md` both live on the long-lived
+`om-research-operations` branch; `main` carries code. That split looks
+deliberate -- a 46 MB operational record does not belong in a code branch --
+but nothing in the repository stated it, so this script ran from `main` and
+found nothing. To query the record:
+
+    git worktree add ../om-ops origin/om-research-operations
+    cd ../om-ops && python3 path/to/om_state.py summary
+
     om_state.py summary
     om_state.py team safety_ethics_governance --status failed
     om_state.py task phase1-brahma-blueprint-readiness-1/systems_control...
@@ -45,7 +55,13 @@ def load(path: Path | None = None) -> dict:
     # reading the real 3.6 MB manifest instead of its fixture.
     path = STATE if path is None else path
     if not path.exists():
-        sys.exit(f"{path} not found; run from the repository root")
+        sys.exit(
+            f"{path} not found.\n"
+            "The operational record is not on `main` -- it lives on the "
+            "`om-research-operations` branch. Run this from a checkout of "
+            "that branch:\n"
+            "  git worktree add ../om-ops origin/om-research-operations"
+        )
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
 
