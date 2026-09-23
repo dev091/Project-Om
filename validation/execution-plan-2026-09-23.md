@@ -9,11 +9,11 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done ·
 
 ---
 
-## 1. Routing contract — close the three surviving mutants `[~]`
+## 1. Routing contract — close the three surviving mutants `[x]`
 
 `src/council/routing_contract.py` + `tests/test_routing_contract.py` exist in
 a worktree: 28 tests green, 20 mutations applied, **17 killed, 3 survived**.
-Three survivors mean three rules the tests do not actually pin:
+Three survivors meant three rules the tests did not actually pin:
 
 | Mutant | What survives | Fix |
 |---|---|---|
@@ -21,16 +21,19 @@ Three survivors mean three rules the tests do not actually pin:
 | M12 | duplicate entries in `inputs` are accepted | assert duplicates are refused |
 | M19 | a blank string passes `_text()` | assert blank is refused at the primitive |
 
-**Done when:** 20/20 killed and the suite is green. A surviving mutant is an
+**Done:** 30 tests green, **20/20 mutants killed**, landed in `ca7a1c7e`.
+Each survivor got a test rather than an excuse.
+
+**Was done when:** 20/20 killed and the suite is green. A surviving mutant is an
 unpinned rule, not a cosmetic gap — the contract's whole claim is that states
 are not substitutable, and an unpinned rule is a state that can be faked.
 
 **Decision needed:** none.
 
-## 2. Land the routing contract `[ ]`
+## 2. Land the routing contract `[x]`
 
-Push `claude/routing-contract`, open a draft PR describing the measured gap
-it encodes: `systems_control_engineering` executed under runtime
+Landed in `ca7a1c7e` on `claude/dekho-project-overview-7ozf0g` (full suite
+143 tests OK). It encodes the measured gap: `systems_control_engineering` executed under runtime
 `/root/c51_brahma_readiness` while absent from both `agents/council.yaml`
 **and** the manifest's own 13-team roster.
 
