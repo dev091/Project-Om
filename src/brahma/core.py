@@ -6,7 +6,10 @@ physical capabilities that have not been demonstrated.
 
 from __future__ import annotations
 
+from src.council.evidence import EvidenceIndex
+
 from .decomposition import build_multiscale_graph
+from .evidence_adapter import BlueprintEvidenceReport, audit_blueprint_evidence
 from .feasibility import classify_blueprint, rank_pathways
 from .provenance import build_provenance_fingerprint
 from .schemas import (
@@ -33,6 +36,7 @@ class BrahmaEngine:
         generator=None,
         seeds=(),
         kalpa=None,
+        evidence_index: EvidenceIndex | None = None,
     ) -> None:
         self.code_revision = code_revision
         # Generation is optional and off by default, so a kernel built the
@@ -52,6 +56,10 @@ class BrahmaEngine:
         #: blueprint's missing_knowledge so an empty pathway list is never
         #: silent.
         self._generation_reasons: tuple[str, ...] = ()
+        # The Council evidence layer (architecture section 2.4). ``None`` means
+        # no evidence is attached, which makes every blueprint record unsourced
+        # by construction -- never implicitly sourced.
+        self.evidence_index = evidence_index
 
     def plan(self, request: BrahmaResearchRequest) -> BrahmaResearchBlueprint:
         graph = build_multiscale_graph(request)
@@ -60,10 +68,33 @@ class BrahmaEngine:
         uncertainties = self.initial_uncertainties(graph)
         contradictions: list[ContradictionRecord] = []
         missing = self.identify_missing_knowledge(graph, pathways)
+
+        # Resolve every citing record against the Council evidence layer. Each
+        # unsourced record, dangling citation, unsettled contradiction and
+        # over-asserted pathway becomes an explicit missing-knowledge entry, so
+        # a reader of the blueprint alone can tell what rests on nothing.
+        report = self.audit_evidence(
+            assumptions=assumptions, contradictions=contradictions, pathways=pathways
+        )
+        missing.extend(report.missing_knowledge_entries())
+
+        provenance_inputs: dict = {
+            "decomposition_nodes": len(graph),
+            "pathway_count": len(pathways),
+        }
+        if self.evidence_index is not None:
+            # Only recorded when evidence is actually attached, so a plan made
+            # without an index keeps the fingerprint it had before this wiring.
+            provenance_inputs["evidence"] = {
+                "cited_source_ids": list(report.cited_source_ids()),
+                "attested_source_ids": list(report.attested_source_ids()),
+                "unsourced_records": list(report.unsourced_identities()),
+                "dangling_records": list(report.dangling_identities()),
+            }
         fingerprint = build_provenance_fingerprint(
             request,
             code_revision=self.code_revision,
-            inputs={"decomposition_nodes": len(graph), "pathway_count": len(pathways)},
+            inputs=provenance_inputs,
         )
         return BrahmaResearchBlueprint(
             request=request,
@@ -75,6 +106,23 @@ class BrahmaEngine:
             missing_knowledge=missing,
             evidence_state=classify_blueprint(pathways),
             provenance_fingerprint=fingerprint,
+        )
+
+    def audit_evidence(
+        self,
+        *,
+        assumptions: list[ResearchAssumption],
+        contradictions: list[ContradictionRecord],
+        pathways: list[CandidatePathway],
+    ) -> BlueprintEvidenceReport:
+        """Resolve the blueprint's citing records against the evidence index."""
+        return audit_blueprint_evidence(
+            _CitingRecords(
+                assumptions=assumptions,
+                contradictions=contradictions,
+                pathways=pathways,
+            ),
+            self.evidence_index,
         )
 
     def enumerate_candidate_pathways(self, request: BrahmaResearchRequest) -> list[CandidatePathway]:
@@ -136,3 +184,19 @@ class BrahmaEngine:
             "Applicable validated simulation models",
         ])
         return missing
+
+
+class _CitingRecords:
+    """The citing records of a blueprint, before the blueprint is assembled.
+
+    ``audit_blueprint_evidence`` accepts any object exposing ``assumptions``,
+    ``contradictions`` and ``pathways``; this lets the engine audit the records
+    it is about to place on a blueprint without constructing a throwaway one.
+    """
+
+    __slots__ = ("assumptions", "contradictions", "pathways")
+
+    def __init__(self, *, assumptions, contradictions, pathways) -> None:
+        self.assumptions = assumptions
+        self.contradictions = contradictions
+        self.pathways = pathways

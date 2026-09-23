@@ -16,12 +16,21 @@ Status: IN PROGRESS
 ## Remaining Phase 1 work
 
 - [ ] Populate decomposition nodes from evidence-backed domain adapters rather than unresolved placeholders.
-- [ ] Integrate Council evidence ledger directly into blueprint claims. **In PR #255, unmerged.**
+- [x] Integrate Council evidence ledger directly into blueprint claims.
+      Landed as R2 (#255): `src/brahma/evidence_adapter.py` resolves each
+      record's declared `claim_ids`/`source_ids` against `EvidenceIndex`, and
+      `BrahmaEngine` consumes it. Merged on a review that returned
+      APPROVE_WITH_FINDINGS with no blocking defect — from a review agent of
+      the authoring session, not an outside gate.
 - [x] Add dedicated assumption/contradiction ledgers with stable IDs and source links.
       Landed as R3 (#253): `assumption_id`, `contradiction_id`, `claim_ids`,
       `source_ids` on the records, with `EvidenceLedger` over them.
-- [ ] Add evidence-backed pathway generators for the first safe benchmark.
-      `enumerate_candidate_pathways` still returns `[]` by design.
+- [~] Add evidence-backed pathway generators for the first safe benchmark.
+      `src/brahma/generation.py` generates from supplied seeds within a
+      declared kalpa, and `BrahmaEngine` now uses it. Still partial: the seeds
+      are supplied by the caller, so nothing yet derives a pathway from domain
+      evidence. With no generator attached the kernel returns `[]` and now
+      records why.
 - [x] Add resource/energy accounting schema and conservative estimator interface.
       Landed as R5 (#254): `src/brahma/resources.py`, nine scored dimensions,
       Decimal arithmetic with an `Inexact` trap.
