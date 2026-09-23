@@ -1,0 +1,16 @@
+{
+  "source_head": "bf33ee2fb967b14588cd744d5af9083436561c02",
+  "source_tree": "f30dd4795f9a554266c95041529a64eb6fc9f716",
+  "positive_control": {"expected": "ACCEPT", "actual": "ACCEPT", "errors": []},
+  "attacks": [
+    {"case": "old_stale_validator_pin", "expected": "REJECT", "actual": "REJECT", "errors": ["pin-stale:scripts/validate_cycle293_dispatcher.py"]},
+    {"case": "old_skip_full_suite_if_false", "expected": "REJECT", "actual": "ACCEPT", "errors": []},
+    {"case": "old_continue_on_error_full_suite", "expected": "REJECT", "actual": "ACCEPT", "errors": []},
+    {"case": "old_setup_python_credential_env", "expected": "REJECT", "actual": "ACCEPT", "errors": []},
+    {"case": "old_upload_evidence_credential_env", "expected": "REJECT", "actual": "ACCEPT", "errors": []},
+    {"case": "old_verifier_checkout_persist_credentials", "expected": "REJECT", "actual": "ACCEPT", "errors": []},
+    {"case": "residual_validator_self_pin_drift", "expected": "REJECT", "actual": "REJECT", "errors": ["pin-stale:scripts/validate_cycle293_dispatcher.py"]},
+    {"case": "residual_isolated_compare_credential_env", "expected": "REJECT", "actual": "REJECT", "errors": ["trusted-isolated-verification"]}
+  ],
+  "summary": {"total_cases": 9, "old_attacks": 6, "new_residuals": 2, "false_accepts": 5, "false_rejects": 0}
+}

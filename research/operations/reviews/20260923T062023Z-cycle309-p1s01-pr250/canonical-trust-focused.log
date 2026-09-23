@@ -1,0 +1,69 @@
+command: /tmp/cycle309-pr250-safety-venv/bin/python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v
+exit_code: 1
+wall_time_seconds: 0.225035941
+
+test_repository_trust (unittest.loader._FailedTest.test_repository_trust) ... ERROR
+test_cycle255_controller_cache (unittest.loader._FailedTest.test_cycle255_controller_cache) ... ERROR
+test_cycle255_workflow_identity (unittest.loader._FailedTest.test_cycle255_workflow_identity) ... ERROR
+test_cycle256_candidate_only_evidence (unittest.loader._FailedTest.test_cycle256_candidate_only_evidence) ... ERROR
+test_cycle258_focused_targets (unittest.loader._FailedTest.test_cycle258_focused_targets) ... ERROR
+
+======================================================================
+ERROR: test_repository_trust (unittest.loader._FailedTest.test_repository_trust)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_repository_trust
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_repository_trust'
+
+
+======================================================================
+ERROR: test_cycle255_controller_cache (unittest.loader._FailedTest.test_cycle255_controller_cache)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cycle255_controller_cache
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_cycle255_controller_cache'
+
+
+======================================================================
+ERROR: test_cycle255_workflow_identity (unittest.loader._FailedTest.test_cycle255_workflow_identity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cycle255_workflow_identity
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_cycle255_workflow_identity'
+
+
+======================================================================
+ERROR: test_cycle256_candidate_only_evidence (unittest.loader._FailedTest.test_cycle256_candidate_only_evidence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cycle256_candidate_only_evidence
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_cycle256_candidate_only_evidence'
+
+
+======================================================================
+ERROR: test_cycle258_focused_targets (unittest.loader._FailedTest.test_cycle258_focused_targets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cycle258_focused_targets
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_cycle258_focused_targets'
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (errors=5)

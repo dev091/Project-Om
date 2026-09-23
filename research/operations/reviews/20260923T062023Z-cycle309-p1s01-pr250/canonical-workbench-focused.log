@@ -1,0 +1,45 @@
+command: /tmp/cycle309-pr250-safety-venv/bin/python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v
+exit_code: 1
+wall_time_seconds: 0.188241507
+
+test_protected_evaluation (unittest.loader._FailedTest.test_protected_evaluation) ... ERROR
+test_operations_receipt (unittest.loader._FailedTest.test_operations_receipt) ... ERROR
+test_workbench (unittest.loader._FailedTest.test_workbench) ... ERROR
+
+======================================================================
+ERROR: test_protected_evaluation (unittest.loader._FailedTest.test_protected_evaluation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_protected_evaluation
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_protected_evaluation'
+
+
+======================================================================
+ERROR: test_operations_receipt (unittest.loader._FailedTest.test_operations_receipt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operations_receipt
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_operations_receipt'
+
+
+======================================================================
+ERROR: test_workbench (unittest.loader._FailedTest.test_workbench)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_workbench
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests.test_workbench'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (errors=3)

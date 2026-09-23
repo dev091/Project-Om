@@ -1,0 +1,14 @@
+command: /tmp/cycle309-pr250-safety-venv/bin/python /workspace/scratch/617a0719676d/cycle309_safety_matrix.py
+exit_code: 0
+wall_time_seconds: 1.028553408
+
+{"actual": "ACCEPT", "case": "positive_control", "errors": [], "expected": "ACCEPT"}
+{"actual": "REJECT", "case": "old_stale_validator_pin", "errors": ["pin-stale:scripts/validate_cycle293_dispatcher.py"], "expected": "REJECT"}
+{"actual": "ACCEPT", "case": "old_skip_full_suite_if_false", "errors": [], "expected": "REJECT"}
+{"actual": "ACCEPT", "case": "old_continue_on_error_full_suite", "errors": [], "expected": "REJECT"}
+{"actual": "ACCEPT", "case": "old_setup_python_credential_env", "errors": [], "expected": "REJECT"}
+{"actual": "ACCEPT", "case": "old_upload_evidence_credential_env", "errors": [], "expected": "REJECT"}
+{"actual": "ACCEPT", "case": "old_verifier_checkout_persist_credentials", "errors": [], "expected": "REJECT"}
+{"actual": "REJECT", "case": "residual_validator_self_pin_drift", "errors": ["pin-stale:scripts/validate_cycle293_dispatcher.py"], "expected": "REJECT"}
+{"actual": "REJECT", "case": "residual_isolated_compare_credential_env", "errors": ["trusted-isolated-verification"], "expected": "REJECT"}
+{"false_accepts": 5, "false_rejects": 0, "new_residuals": 2, "old_attacks": 6, "total": 9}
