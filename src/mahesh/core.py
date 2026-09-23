@@ -34,7 +34,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum, unique
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping, Sequence
+
+from src.trimurti.improvement import (
+    Direction,
+    ImprovementLedger,
+    Observation,
+    RuleDelta,
+)
 
 #: Keys whose presence asserts a bound on how far a plan may grow or run.
 #: A plan must carry at least one. The names are the vocabulary a caller has
@@ -163,11 +170,76 @@ class SafetyDecision:
 class MaheshEngine:
     """Default-deny. A plan that cannot show a bound does not proceed."""
 
-    def __init__(self, physical_execution_permitted: bool = False) -> None:
+    def __init__(
+        self,
+        physical_execution_permitted: bool = False,
+        learned_growth_modes: Iterable[str] = (),
+    ) -> None:
         # DIGITAL_ONLY. Kept as an explicit constructor argument rather than a
         # module constant so that widening it is a visible act at a call site,
         # not an edit buried in this file.
         self.physical_execution_permitted = physical_execution_permitted
+        if isinstance(learned_growth_modes, (str, bytes, bytearray)):
+            raise ValueError("learned_growth_modes must be a sequence of modes")
+        # Learned hazards live beside the declared ones and are never merged
+        # into them, so what the gate was born knowing stays distinguishable
+        # from what it inferred.
+        self._learned: set[str] = {
+            m.strip().lower() for m in learned_growth_modes if m.strip()
+        }
+        self.ledger = ImprovementLedger("mahesh")
+
+    @property
+    def growth_modes(self) -> frozenset[str]:
+        """Declared hazards plus learned ones. This set only ever grows."""
+        return frozenset(UNBOUNDED_GROWTH_MODES | self._learned)
+
+    @property
+    def learned_growth_modes(self) -> tuple[str, ...]:
+        return tuple(sorted(self._learned))
+
+    def observe_breach(self, plan_id: str, mode: str, at: str) -> None:
+        """Record a growth mode that turned out to be hazardous."""
+        if not str(mode).strip():
+            raise ValueError("a learned hazard must name a growth mode")
+        self.ledger.observe(
+            Observation(
+                observed_at=at,
+                engine="mahesh",
+                subject_id=plan_id,
+                outcome="hazardous-growth-mode",
+                detail={"mode": str(mode).strip().lower()},
+            )
+        )
+
+    def learn_growth_mode(self, mode: str, at: str) -> RuleDelta:
+        """Add a hazard, citing the breaches that motivated it.
+
+        Always a TIGHTEN. There is deliberately no counterpart that removes a
+        hazard: forgetting one would widen what the gate permits, and the
+        ledger refuses that without an authority this engine cannot grant
+        itself. A gate that can forget a hazard can relearn it the hard way.
+        """
+        normalised = str(mode).strip().lower()
+        if not normalised:
+            raise ValueError("a learned hazard must name a growth mode")
+        evidence = tuple(
+            o for o in self.ledger.observations if o.detail.get("mode") == normalised
+        )
+        if not evidence:
+            raise ValueError(
+                f"no breach recorded for growth mode {normalised!r}; a new "
+                "hazard has to cite what went wrong"
+            )
+        delta = RuleDelta(
+            rule_id=f"growth-mode:{normalised}",
+            direction=Direction.TIGHTEN,
+            description=f"treat {normalised!r} as unbounded growth, from {at}",
+            evidence=evidence,
+        )
+        self.ledger.propose(delta)
+        self._learned.add(normalised)
+        return delta
 
     def hazards(self, plan: Mapping[str, Any]) -> tuple[str, ...]:
         """Every reason this plan may not proceed, in a stable order."""
@@ -182,7 +254,7 @@ class MaheshEngine:
             found.append("empty-plan")
 
         growth = plan.get("growth")
-        if isinstance(growth, str) and growth.strip().lower() in UNBOUNDED_GROWTH_MODES:
+        if isinstance(growth, str) and growth.strip().lower() in self.growth_modes:
             found.append(f"unbounded-growth:{growth.strip().lower()}")
 
         declared = BOUND_KEYS & set(plan)
