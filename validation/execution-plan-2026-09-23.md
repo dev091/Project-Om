@@ -89,19 +89,52 @@ evidence_state) is separately closed by the lookalike guard in `schemas.py`.
 
 Same caveat as #4: the reviewer was an agent of this session.
 
-## 6. Known follow-ups, carried forward `[ ]`
+## 6. Known follow-ups, carried forward `[~]`
 
-Recorded so they are not silently dropped:
+Re-audited against the code rather than against this list. Three of the four
+were already closed and the list was stale, which is its own defect — a
+carried-forward item nobody re-checks becomes a false open.
 
-- R3 `EvidenceLedger("", ())` is silently empty (F4); five R3 mutants survive.
-- R5 F4: `feasibility.py` accepts `estimated_energy_j=-5.0` as CONSTRAINED
-  while `resources.py` refuses negatives as a class invariant. The two halves
-  disagree.
-- R5 F5–F7: thirteen unpinned rules, untested `resource_ledger` fallback, no
-  committed mutation table.
-- `tests/test_resource_accounting.py` defines a test class *after* its
-  `__main__` block: `unittest discover` collects 67, running the file
-  directly collects 62 and silently omits the regression tests.
+- ~~R3 `EvidenceLedger("", ())` is silently empty (F4).~~ **Closed.**
+  `src/brahma/schemas.py` refuses a bare string in either field, and says
+  why: `tuple("")` is `()`, so the mistake constructed an *empty* ledger,
+  which reads as "nothing was assumed" — a claim, not an absence.
+- ~~R5 F4: `feasibility.py` accepts `estimated_energy_j=-5.0`.~~ **Closed.**
+  `NegativeEnergyTests` pins it, and records the part that made it more than
+  a cosmetic inconsistency: `energy_sort_key` orders ascending, so −5.0 J
+  sorted *ahead* of a real 1e18 J estimate. A pathway claiming energy comes
+  out of nothing ranked best.
+- ~~`tests/test_resource_accounting.py` defines a class after `__main__`.~~
+  **Closed.** `if __name__` is last; `discover` and a direct run collect the
+  same set. (A direct run now fails on `sys.path` instead of silently
+  omitting tests — loud beats silent.)
+- R5 F5–F7: thirteen unpinned rules and an untested `resource_ledger`
+  fallback **remain open**. A mutation table is now committed for the five
+  skill tools (59/59) and the panel contract (26/26), but not for
+  `resources.py`.
+
+## 6b. The Council's panel size had nothing behind it `[x]`
+
+`QuorumPolicy.min_agents = 3` was a number with no measurement under it.
+Below a single-checker accuracy of 0.5 more checkers make a panel *worse*, so
+without a measured rate even the **sign** of that 3 was unknown.
+
+`src/council/panel.py` now types it. Two measured rates decide a panel —
+`q` (false-approve) and `rho` (error correlation) — and the common-cause
+model `escape(k) = rho*q + (1-rho)*q**k` gives a floor of `rho*q` that no
+panel size crosses. Every verdict is computed against the **upper bound** of
+both intervals: a claim that survives only the flattering end of its own
+uncertainty is not a claim.
+
+With nothing measured it returns `UNMEASURED`, which is this project's actual
+state. `evaluate_quorum` now carries that verdict in its report, so a
+structural pass can no longer read as a sufficiency claim by omission.
+`calibration_report` reports the Wilson upper bound beside its zero observed
+high-confidence errors — after ten clean points the true rate may still be
+27.75%.
+
+A zone label is recorded, never converted into a correlation. Reading `rho`
+off the wiring would be assuming the number the module exists to demand.
 
 ## 7. Phase 1 exit gates `[x]`
 
