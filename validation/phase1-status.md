@@ -61,9 +61,18 @@ is ticked only when that evidence exists and was re-run, not when the code
 merely appears to exist.
 
 - [x] **Core CI green on latest Phase 1 commit.**
-      `bc99caed`; Research-99 Core CI run `35884434071` (run number 193),
-      conclusion `success`, 2026-09-23T15:50:11Z. Re-verify on each new main
-      commit.
+      Re-verified on `fa24cc16` (PR #256 head): check run `core-tests`,
+      workflow run `35994044439`, conclusion `success`,
+      2026-09-24T11:37:13Z.
+      That job runs `python -m unittest discover -s tests -p 'test_*.py'` on
+      CPython **3.12.14** — the whole suite on the pinned interpreter, not a
+      subset, which is what makes this gate worth anything.
+      It is the **only** check on this repository. Green here means the suite
+      passes; it does not mean anything was reviewed.
+      *Previously recorded against `bc99caed` while `main` had moved to
+      `a5af336a`. The note said "re-verify on each new main commit" and
+      nobody did, so a ticked gate was stale — a false pass, which is the
+      same defect as a stale open item and harder to notice.*
 - [x] **Canonical request and blueprint schemas implemented.**
       `src/brahma/schemas.py` — `BrahmaResearchRequest`, `BrahmaResearchBlueprint`.
 - [x] **Multiscale decomposition contract implemented.**
@@ -125,13 +134,19 @@ merely appears to exist.
       `FAILED (failures=1)`, and the file was restored byte-identical
       afterwards.
 - [x] **No unresolved import/schema failures on latest main.**
-      Re-run on `9aae8a45`: every module under `src/brahma`, `src/council`,
-      `src/mahesh`, `src/vishnu`, `src/simulation` and `src/runtime` imports
-      cleanly, and every tracked `.json` and `.yaml` parses. Zero failures in
+      Re-run on `fa24cc16`: **40/40** modules under `src/` import cleanly and
+      **18/18** tracked `.json` and `.yaml` files parse. Zero failures in
       either sweep.
+      *Previously recorded against `9aae8a45`, which was neither current
+      `main` nor the branch head when it was read.*
 
-**All seven exit gates now pass on re-run evidence.** Each was verified
-against the current tree, not carried forward from an earlier revision.
+**Eleven of twelve gates pass on re-run evidence, verified against `fa24cc16`
+rather than carried forward.** The twelfth is the v0.1 contract freeze, which
+is an authority decision and not code.
+
+The count said "seven" until this revision, from when there were seven.
+A summary that does not move when its list does is the same stale-claim
+failure as the two commit references corrected above.
 
 **Phase 1 is still not complete.** The gates are necessary, not sufficient,
 and three remaining work items are independently blocking:
