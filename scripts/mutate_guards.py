@@ -31,6 +31,22 @@ def _raises(node: ast.AST) -> bool:
     return any(isinstance(n, ast.Raise) for n in ast.walk(node))
 
 
+def _is_main_guard(test: ast.AST) -> bool:
+    """`if __name__ == "__main__":` is not a guard.
+
+    Its body is `raise SystemExit(main())`, which matched the raises test and
+    produced two unkillable "survivors" -- a module entry point cannot be
+    pinned by a unit test, and counting it inflates both the denominator and
+    the survivor list. A tool that reports work nobody can do is worse than
+    one that reports less.
+    """
+    return (
+        isinstance(test, ast.Compare)
+        and isinstance(test.left, ast.Name)
+        and test.left.id == "__name__"
+    )
+
+
 def generate(target: pathlib.Path, out_dir: pathlib.Path) -> int:
     """Write one mutant per guard, plus an index describing them."""
     src = target.read_text()
@@ -42,6 +58,8 @@ def generate(target: pathlib.Path, out_dir: pathlib.Path) -> int:
         if isinstance(node, ast.If) and any(_raises(s) for s in node.body):
             test = node.test
             if isinstance(test, ast.Constant):  # already `if False:`
+                continue
+            if _is_main_guard(test):
                 continue
             guards.append(
                 (test.lineno, test.col_offset, test.end_lineno, test.end_col_offset)
