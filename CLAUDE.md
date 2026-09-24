@@ -21,11 +21,28 @@ body and senses.
 tissue creation will need it. It is absent today; do not mistake that for a
 decision that it stays absent.
 
-**Never answer "impossible".** The only impossibility is what a conservation
-law forbids; everything else is an engineering problem with a price tag.
-Grade instead — and `Speculative` means *nobody has shown it yet*, never
-*it cannot be done*. Whenever something is graded Frontier or Speculative,
+**The reference target is a real, specified orange** — not an image, mesh,
+model, coloured sphere, flavour mix or recipe. Intermediate outputs are
+useful; calling one "the orange" changes the goal. Target-equivalent orange
+≠ biological clone ≠ perfect copy of unknown quantum states.
+
+**Never answer "impossible" — and never treat conservation-compatibility as
+sufficiency.** Energy accounting establishes neither mechanism nor
+controllability, and quantum limits such as no-cloning escape it entirely.
+Carry the ladder and do not let the first status stand for the last:
+
+    no known prohibition -> mechanism proposed -> model-supported
+      -> experimentally demonstrated -> reproduced in OM
+
+`Speculative` means *nobody has shown it yet*, never *it cannot be done*. An
+unknown mechanism is a **research question**, not just an expensive
+engineering problem. Whenever something is graded Frontier or Speculative,
 name what would move it: the experiment, the measurement, the missing number.
+
+**Keep the three matter tracks apart** — transforming existing matter,
+changing nuclear identity, and particle production from energy. Electron–
+positron pairs are not a requested atom inventory; fleeting gold nuclei are
+not a gold object.
 
 ## Standing constraints — these do not expire
 

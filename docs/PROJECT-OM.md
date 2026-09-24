@@ -13,10 +13,42 @@ a thing can be assembled at the atom level**.
 This is not a metaphor and not a coding exercise. It is serious research with
 a physical objective. The six-month aim is to take what is researched and
 simulated here and **bring it into the physical world** — simulate a real
-thing, then create it. Not fabrication in the manufacturing sense: creation
-by physics.
+thing, then create it.
+
+**"Physics, not manufacturing" is not a real distinction** and was written
+here once in error. Fabrication, chemistry and biological development are all
+within physics. The question that actually separates this project from a
+recipe is: does OM run an inherited procedure, or does it choose, model,
+control and verify a process *from a specification*?
 
 Everything today is digital. That is the current stage, not the destination.
+
+## The reference target: an orange
+
+**The target is a real, specified orange.** Not an image of one, not a mesh,
+not a plastic model, not a coloured sphere, not a flavour mixture, not a
+recipe. Intermediate outputs are useful; calling one of them "the orange" is
+changing the goal, not reaching it.
+
+Three things must stay separate:
+
+> **target-equivalent orange  ≠  exact biological clone  ≠  a perfect copy of
+> every atom's unknown quantum state**
+
+Atom-level understanding exists to expose mechanisms and constraints. It is
+not a requirement of perfect quantum-state duplication. The no-cloning
+theorem limits copying *arbitrary unknown* quantum states; it is not a
+prohibition on building specified objects.
+
+The specification must state variety and ripeness assumptions, mass, shape,
+peel/pith/segment/juice-sac structure, composition, texture, mechanical
+behaviour, stability and how each is verified. Seeds and reproductive
+viability are target-specific decisions, not automatic requirements.
+Edibility is never certified from appearance or calculation.
+
+The orange is a serious reference target, not the limit of the ambition: the
+point is intelligence and process that transfer to other safe materials and
+objects.
 
 ## The brain
 
@@ -118,32 +150,60 @@ verifying.
 This project refuses a lot: unmeasured rates, unsourced claims, unbounded
 plans, absent estimates read as zero. That can look like caution. It is not.
 
-**The only thing that is truly impossible is what a conservation law
-forbids.** Everything else is an engineering problem with a price tag.
-Five years ago autonomous driving and today's AI were not physics-forbidden —
-they were hard. They arrived.
+Compatibility with conservation laws is **necessary and not sufficient.** An
+earlier version of this document said the only impossibility is what a
+conservation law forbids, and that everything else is engineering. That was
+too broad. Energy accounting does not establish a mechanism, controllability,
+or constructability, and quantum theory carries limits — no-cloning among
+them — that no energy check will catch.
 
-So the question is never *"is this possible"*. It is **"which route, at what
-energy cost, and who measured that number"**. The energy accounting in
+So carry a ladder of statuses, and never let the first stand in for the last:
+
+> **no known prohibition → mechanism proposed → model-supported →
+> experimentally demonstrated → reproduced in OM**
+
+When a mechanism is unknown, that is a **research question**, not merely an
+expensive engineering problem.
+
+The useful question is still not *"is this possible"*. It is **"which route,
+by what mechanism, at what cost, and who measured that number"**. The energy accounting in
 `src/brahma/resources.py` — exact Decimal arithmetic with an `Inexact` trap —
 is not a brake on the ambition. **It is the ambition's scoreboard.** It is
 how a route that works gets told apart from one that only sounds good.
 
-Worked example, computed in this repository:
+Worked figures, computed in this repository, **with what they are not**:
 
-| Route to one mole of water | Energy |
+| Quantity, one mole of water (18.0153 g) | Value |
 |---|---|
-| From pure energy, E = mc² | `1.62 × 10¹⁵ J` |
-| By rearranging atoms that already exist | `2.86 × 10⁵ J`, **released** |
+| Rest-energy equivalent, `mc²` | `1.619 × 10¹⁵ J` |
+| Standard formation enthalpy, `Δ_f H°` | `−285.830 ± 0.040 kJ/mol` *(NIST)* |
+| Ratio | `5.66 × 10⁹` — 9.75 orders of magnitude |
 
-Nine orders of magnitude apart. Both are real physics. Creating matter from
-energy is **demonstrated**, not speculative — pair production has been
-routine since the 1930s, and the Breit-Wheeler process (light into matter)
-was observed at RHIC in 2021. The frontier is **scale and control**, not
-possibility.
+**This is not a comparison of two ready manufacturing routes**, and reading
+it as one is the mistake this table now exists to prevent. The first is a
+rest-energy equivalent. The second is an enthalpy change between reactants
+that already exist. Neither is a machine-design estimate.
 
-Finding the cheapest viable route to a given target *is the research
-programme*.
+A real route estimate must draw its own boundary and state feedstock,
+upstream processing, losses, unwanted products, heat rejection, control and
+measurement. **Unknown is not zero.**
+
+### Three matter tracks, kept apart
+
+| Track | The real question | What is **not** success |
+|---|---|---|
+| **Transforming existing matter** | How are available atoms, molecules and feedstock organised into the desired structure and function? | Calling a composition match a completed object. |
+| **Changing nuclear identity** | What mechanisms, yields and constraints govern changing a nucleus? | Treating a few nuclei forming as usable product manufacturing. |
+| **Particle production from energy/fields** | Which particles form under which conditions, and what further mechanisms reach the desired matter? | Treating particle pairs as evidence of making arbitrary atoms, water, or an orange. |
+
+Concretely: STAR's 2021 result is experimental evidence of **electron–positron
+pairs** from photon interactions. It does not demonstrate synthesis of a
+requested hydrogen and oxygen inventory, still less a stable finished object.
+ALICE's lead-to-gold work is real nuclear transmutation and produced
+**fleeting gold nuclei**, not a process for making a gold object.
+
+Fundamental matter-generation research stays in the mission. Practical
+object-creation work must not be made to wait on it.
 
 ## How to grade a claim
 
@@ -172,8 +232,13 @@ Stated plainly, because a reader should not have to discover it:
 - **104 Council roles are declared, not running.** `routing_contract.py` types
   the difference: `DECLARED → ROUTABLE → EXECUTABLE → EXECUTED → VALIDATED`.
 - **`om_dsl` grades the biology ladder; it writes no pathways.** First
-  unsolved rung: a cell from non-living parts. Every solved rung was an
-  *information* problem. Every unsolved one is a *transport* problem.
+  unsolved rung as graded: a cell from non-living parts.
+  *An earlier note here claimed every solved rung was an information problem
+  and every unsolved one a transport problem. That is an unsupported
+  generalisation — minimal-cell work shows genetic and physiological
+  complexity that neither label covers. Treat it as a discarded hypothesis.*
+  **Building a de novo living cell is not an automatic prerequisite for
+  orange work**, unless a selected pathway actually shows it is needed.
 - **Per-reviewer fidelity has never been measured**, so no ensemble design
   here has a known sign yet.
 - **Vishnu is `NOT_GRANTED`, Mahesh is `DIGITAL_ONLY`.** Authority decisions.
