@@ -149,6 +149,28 @@ class CouncilSeedRegistry:
     def team_ids(self) -> tuple[str, ...]:
         return tuple(sorted(self._sources))
 
+    def owner_of(self, claim_id: str) -> str | None:
+        """The team that declared it owns this claim, or None.
+
+        Looked up in the charters, never read out of the claim's text. A
+        claim nobody declared is unowned, and an unowned claim cannot
+        charter anything -- which is the same rule `seeds_for` applies when
+        it refuses to infer ownership from prose.
+        """
+        owners = sorted(
+            team
+            for team, source in self._sources.items()
+            if claim_id in source.charter.claim_ids
+        )
+        if not owners:
+            return None
+        if len(owners) > 1:
+            raise ValueError(
+                f"{claim_id} is claimed by {', '.join(owners)}; one claim has "
+                "one owner or a finding cannot be attributed"
+            )
+        return owners[0]
+
     def seeds_for(
         self, question: str, index: EvidenceIndex
     ) -> tuple[tuple[PathwaySeed, ...], tuple[str, ...]]:
@@ -182,3 +204,28 @@ class CouncilSeedRegistry:
         if not seeds and not reasons:
             reasons.append("no team was routed and no reason was produced")
         return tuple(seeds), tuple(reasons)
+
+
+def level_charters_for(registry: "CouncilSeedRegistry", levels) -> tuple:
+    """Charters for declared level->claim pairs, attributed to their owner.
+
+    The mapping is an input, because which claim describes which level is a
+    declaration nobody can derive. Ownership is the part that *is* derivable,
+    and it is looked up rather than guessed: a claim no declared team owns
+    cannot charter a level, for the same reason `TeamSeedSource` refuses to
+    read ownership out of a statement.
+    """
+    from src.brahma.decomposition import LevelCharter
+
+    if isinstance(levels, (str, bytes, bytearray)):
+        raise ValueError("levels must be a mapping of level -> claim id")
+    charters = []
+    for level, claim_id in dict(levels).items():
+        owner = registry.owner_of(claim_id)
+        if owner is None:
+            raise ValueError(
+                f"no declared team owns {claim_id!r}, so no team can charter "
+                f"{level!r} with it"
+            )
+        charters.append(LevelCharter(level=level, claim_id=claim_id, team_id=owner))
+    return tuple(charters)

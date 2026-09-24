@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Every guard in a module, disabled one at a time.
 
 Usage:
@@ -5,90 +6,119 @@ Usage:
     python3 scripts/mutate_guards.py src/brahma/resources.py /tmp/mut
     python3 scripts/mutate_guards.py --run /tmp/mut src/brahma/resources.py
 
+A guard is an `if` whose body raises. Replacing its condition with `False`
+is a real semantic change -- the rule stops being enforced -- and is not the
+no-op of deleting the `if` while leaving the body, which still raises
+unconditionally and is a different program rather than an unguarded one.
+
 A mutation table nobody can regenerate is a claim without a method, so the
 generator lives here rather than in a scratch directory. It covers exactly
 one mutation operator -- guard removal -- and says so: a 42/42 result is
 evidence about deletable guards, not about every defect a suite might miss.
-
-
-A guard is an `if` whose body raises. Replacing its condition with `False`
-is a real semantic change -- the rule stops being enforced -- and is not the
-no-op of deleting the `if` while leaving the body.
 """
-import ast, pathlib, sys
+from __future__ import annotations
 
-if sys.argv[1] == "--run":
-    raise SystemExit(run(sys.argv[2], sys.argv[3]))
+import ast
+import json
+import pathlib
+import subprocess
+import sys
 
-target = pathlib.Path(sys.argv[1])
-src = target.read_text()
-tree = ast.parse(src)
-lines = src.splitlines(keepends=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-def raises(node):
+
+def _raises(node: ast.AST) -> bool:
     return any(isinstance(n, ast.Raise) for n in ast.walk(node))
 
-guards = []
-for node in ast.walk(tree):
-    if isinstance(node, ast.If) and any(raises(s) for s in node.body):
-        t = node.test
-        if isinstance(t, ast.Constant):      # already `if False:` etc
-            continue
-        guards.append((t.lineno, t.col_offset, t.end_lineno, t.end_col_offset))
 
-out = []
-for lineno, col, end_lineno, end_col in guards:
-    new = list(lines)
-    if lineno == end_lineno:
-        line = new[lineno - 1]
-        new[lineno - 1] = line[:col] + "False" + line[end_col:]
-    else:
-        first = new[lineno - 1]
-        last = new[end_lineno - 1]
-        new[lineno - 1] = first[:col] + "False" + last[end_col:]
-        for i in range(lineno, end_lineno):
-            new[i] = ""
-    snippet = "".join(lines[lineno - 1:end_lineno]).strip().replace("\n", " ")
-    snippet = " ".join(snippet.split())[:70]
-    out.append((lineno, snippet, "".join(new)))
+def generate(target: pathlib.Path, out_dir: pathlib.Path) -> int:
+    """Write one mutant per guard, plus an index describing them."""
+    src = target.read_text()
+    tree = ast.parse(src)
+    lines = src.splitlines(keepends=True)
 
-import json, os
-d = pathlib.Path(sys.argv[2]); d.mkdir(parents=True, exist_ok=True)
-index = []
-for i, (lineno, snippet, content) in enumerate(out):
-    (d / f"m{i:03d}.py").write_text(content)
-    index.append({"id": f"m{i:03d}", "line": lineno, "guard": snippet})
-(d / "index.json").write_text(json.dumps(index, indent=1))
-print(f"{len(out)} guards found in {target}")
+    guards = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.If) and any(_raises(s) for s in node.body):
+            test = node.test
+            if isinstance(test, ast.Constant):  # already `if False:`
+                continue
+            guards.append(
+                (test.lineno, test.col_offset, test.end_lineno, test.end_col_offset)
+            )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Clear stale mutants: a shorter module would otherwise leave a previous
+    # run's files behind, and a reader of the directory would miscount.
+    for stale in out_dir.glob("m*.py"):
+        stale.unlink()
+
+    index = []
+    for i, (lineno, col, end_lineno, end_col) in enumerate(guards):
+        new = list(lines)
+        if lineno == end_lineno:
+            line = new[lineno - 1]
+            new[lineno - 1] = line[:col] + "False" + line[end_col:]
+        else:
+            new[lineno - 1] = new[lineno - 1][:col] + "False" + new[end_lineno - 1][end_col:]
+            for j in range(lineno, end_lineno):
+                new[j] = ""
+        (out_dir / f"m{i:03d}.py").write_text("".join(new))
+        snippet = " ".join("".join(lines[lineno - 1:end_lineno]).split())[:70]
+        index.append({"id": f"m{i:03d}", "line": lineno, "guard": snippet})
+
+    (out_dir / "index.json").write_text(json.dumps(index, indent=1))
+    print(f"{len(index)} guards found in {target}")
+    return 0
 
 
-def run(directory, target):
+def run(out_dir: pathlib.Path, target: pathlib.Path) -> int:
     """Apply each mutant in turn and report which the suite fails to catch."""
-    import json, subprocess
-
-    root = pathlib.Path(__file__).resolve().parent.parent
-    module = root / target
-    d = pathlib.Path(directory)
-    index = json.loads((d / "index.json").read_text())
-    original = module.read_text()
+    index = json.loads((out_dir / "index.json").read_text())
+    original = target.read_text()
     env = {"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"}
     killed, survived = [], []
     try:
         for entry in index:
-            module.write_text((d / f"{entry['id']}.py").read_text())
+            target.write_text((out_dir / f"{entry['id']}.py").read_text())
             result = subprocess.run(
                 [sys.executable, "-m", "unittest", "discover", "tests", "-q"],
-                cwd=root, capture_output=True, text=True, env=env, timeout=600,
+                cwd=ROOT, capture_output=True, text=True, env=env, timeout=900,
             )
             (survived if result.returncode == 0 else killed).append(entry)
     finally:
-        module.write_text(original)
+        target.write_text(original)
+
     print(f"{len(killed)}/{len(index)} killed")
     for entry in survived:
         print(f"  SURVIVED line {entry['line']:>4}  {entry['guard']}")
+    (out_dir / "result.json").write_text(
+        json.dumps({"target": str(target), "killed": killed, "survived": survived},
+                   indent=1)
+    )
     print(
         "\nA clean sweep is not a zero survival rate. Bound it:\n"
-        f"  python3 skills/fidelity-calibration/calibrate.py --observed "
-        f"{len(survived)}/{len(index)}"
+        f"  python3 skills/fidelity-calibration/calibrate.py "
+        f"--observed {len(survived)}/{len(index)}"
     )
     return 1 if survived else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv:
+        print(__doc__)
+        return 2
+    if argv[0] == "--run":
+        if len(argv) != 3:
+            print("usage: mutate_guards.py --run <mutant-dir> <module>")
+            return 2
+        return run(pathlib.Path(argv[1]), ROOT / argv[2])
+    if len(argv) != 2:
+        print("usage: mutate_guards.py <module> <mutant-dir>")
+        return 2
+    return generate(ROOT / argv[0], pathlib.Path(argv[1]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

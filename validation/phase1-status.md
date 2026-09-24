@@ -15,7 +15,25 @@ Status: IN PROGRESS
 
 ## Remaining Phase 1 work
 
-- [ ] Populate decomposition nodes from evidence-backed domain adapters rather than unresolved placeholders.
+- [x] Populate decomposition nodes from evidence-backed domain adapters rather
+      than unresolved placeholders.
+      `BrahmaEngine` now passes its `evidence_index` and `level_charters`
+      through to `build_multiscale_graph`, so a chartered level with
+      substantive support resolves on the production path. Before this the
+      machinery existed and nothing reached it: `plan()` called
+      `build_multiscale_graph(request)` with neither, and `LevelCharter` was
+      referenced nowhere in `src/`.
+      `src/council/seeds.py:level_charters_for` derives a charter from the
+      Council: the level -> claim mapping is declared, because nobody can
+      derive which claim describes which level, and the *team* is looked up
+      via `owner_of`, because ownership is declared in a charter and must
+      never be read out of a claim's text.
+      **What this does not mean.** A default kernel still resolves 0/8: with
+      no index and no charters the graph is byte-for-byte what it was, which
+      is pinned by a provenance fingerprint recorded before the change
+      (`eb08a738...`). Resolution is available, not automatic, and a resolved
+      node stays SPECULATIVE -- it cites a claim and a source, which is a
+      different and lesser thing than having been demonstrated.
 - [x] Integrate Council evidence ledger directly into blueprint claims.
       Landed as R2 (#255): `src/brahma/evidence_adapter.py` resolves each
       record's declared `claim_ids`/`source_ids` against `EvidenceIndex`, and

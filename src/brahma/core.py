@@ -37,6 +37,7 @@ class BrahmaEngine:
         seeds=(),
         kalpa=None,
         evidence_index: EvidenceIndex | None = None,
+        level_charters=(),
     ) -> None:
         self.code_revision = code_revision
         # Generation is optional and off by default, so a kernel built the
@@ -60,9 +61,27 @@ class BrahmaEngine:
         # no evidence is attached, which makes every blueprint record unsourced
         # by construction -- never implicitly sourced.
         self.evidence_index = evidence_index
+        # A team's declaration that one claim describes one decomposition
+        # level. Declared, never inferred: a claim whose statement mentions
+        # "molecular" does not thereby describe the molecular level.
+        if isinstance(level_charters, (str, bytes, bytearray)):
+            raise ValueError(
+                "level_charters must be a sequence of LevelCharter records, "
+                "not a bare string"
+            )
+        level_charters = tuple(level_charters)
+        if level_charters and evidence_index is None:
+            raise ValueError(
+                "level charters were supplied with no evidence index to "
+                "resolve them against; they would silently resolve nothing, "
+                "which is worse than being told they cannot be used"
+            )
+        self.level_charters = level_charters
 
     def plan(self, request: BrahmaResearchRequest) -> BrahmaResearchBlueprint:
-        graph = build_multiscale_graph(request)
+        graph = build_multiscale_graph(
+            request, index=self.evidence_index, charters=self.level_charters
+        )
         pathways = rank_pathways(self.enumerate_candidate_pathways(request))
         assumptions = self.initial_assumptions(request)
         uncertainties = self.initial_uncertainties(graph)
