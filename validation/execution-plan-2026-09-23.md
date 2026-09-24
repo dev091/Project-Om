@@ -108,10 +108,19 @@ carried-forward item nobody re-checks becomes a false open.
   **Closed.** `if __name__` is last; `discover` and a direct run collect the
   same set. (A direct run now fails on `sys.path` instead of silently
   omitting tests — loud beats silent.)
-- R5 F5–F7: thirteen unpinned rules and an untested `resource_ledger`
-  fallback **remain open**. A mutation table is now committed for the five
-  skill tools (59/59) and the panel contract (26/26), but not for
-  `resources.py`.
+- ~~R5 F5–F7: thirteen unpinned rules, no committed mutation table.~~
+  **Closed, and the count was wrong.** Measured rather than read: every one
+  of the 42 guards in `resources.py` was disabled in turn and the suite run
+  against each. **21 survived, not thirteen** — half the module's refusals
+  were enforced by nothing. `tests/test_resource_guards.py` pins all 21 and
+  the sweep is now 42/42. `validation/mutation-table-resources.md` is the
+  committed table and `scripts/mutate_guards.py` regenerates it, because a
+  mutation table nobody can reproduce is a claim without a method.
+
+  The clean sweep is reported as what it licenses: 0/42 bounds guard
+  survival at **8.38%** (95%), so the supportable claim is "below 10%", not
+  "below 5%" — that would need 73 clean mutants and the module only has 42
+  guards. A small module cannot earn a tight bound by being well tested.
 
 ## 6b. The Council's panel size had nothing behind it `[x]`
 
