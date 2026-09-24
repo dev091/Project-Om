@@ -56,6 +56,41 @@ generate ──▶ [storage] ──▶ [gate: admit / refuse+hold] ──▶ [re
 - Refused candidates are **held with their reason**, not deleted — the record of why is what lets the next cycle recognise it.
 - A second, independent boundary should be able to detect a leak after the fact. One barrier that fails silently is how hazards escape.
 
+## Correlation sets a floor, and that is the whole argument
+
+Sharing a zone does not merely weaken review. It imposes a limit that more
+reviewers cannot cross. With common-cause correlation `rho` between checkers
+at false-approve rate `q`:
+
+```
+escape(k) = rho*q + (1-rho) * q**k        floor = rho*q
+```
+
+As `k` grows `q**k` vanishes and `rho*q` does not.
+
+| 4 vetoers, q=0.45 | escape | floor |
+|---|---|---|
+| separate zones, rho=0.05 | 6.15% | 2.25% |
+| **same zone, rho=0.5** | **24.55%** | **22.50%** |
+
+Four checkers inside the generating context are **6.0x worse** than four
+outside it — and a 5% target is not merely hard there, it is **below the
+floor**. No panel size reaches it. The only move left is separation.
+
+Correlation also makes the useful panel finite: at `q=0.45, rho=0.5` the 6th
+checker is the last one that moves the escape rate by half a point. Past that
+you are paying latency for nothing.
+
+```bash
+python3 zones.py --q 0.45 --rho 0.5  --k 4 --target 0.05   # below the floor
+python3 zones.py --q 0.45 --rho 0.05 --k 4 --target 0.05   # reachable at k=5
+python3 zones.py --q 0.45 --k 4 --target 0.10              # rho you would need
+```
+
+`rho` is **measured, not assumed** — `fidelity-calibration` says how. The tool
+refuses to supply it, because a flattering `rho` here is the same mistake as a
+flattering `q` one level up.
+
 ## Common Mistakes
 
 | Mistake | Reality |
@@ -65,6 +100,8 @@ generate ──▶ [storage] ──▶ [gate: admit / refuse+hold] ──▶ [re
 | Measure first, gate afterwards | Measuring a refused candidate produces a quotable verdict on it. |
 | Deleting refused work | Destroys the evidence of why it was refused. |
 | One boundary | A silent failure at the only barrier is undetectable. |
+| Adding a checker to a correlated panel | Below the floor it buys nothing. Separate one instead. |
+| Assuming rho because it 'feels independent' | Different temperature is not different evidence. Measure it. |
 
 ## Real-World Impact
 

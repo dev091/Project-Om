@@ -55,6 +55,44 @@ Most of the order-of-magnitude comes from evacuating rules into code, not from h
 ❌  a router that picks a default when nothing matches
 ```
 
+## Whether to split comes before how many
+
+Two forces, and the answer is where they cross.
+
+**Dilution** — a unit holding `s` responsibilities errs more *per
+responsibility* than one holding few: `e(s) = e0 * s**gamma`.
+**Handoffs** — each of the `k-1` boundaries succeeds with rate `h`.
+
+```
+P_ok(k) = (1 - e0*(n/k)**gamma)**n  *  h**(k-1)
+```
+
+`gamma` decides everything, and the result is not the usual advice:
+
+| gamma | best k | verdict |
+|---|---|---|
+| **0** (no dilution) | **1** | **DO NOT SPLIT.** Every boundary is pure cost, at any `h`. |
+| 0.5, n=60, h=0.995 | 13 | Split. Error 37.28% → 17.24%. |
+| 0.5, n=60, **h=1.0** | 60 | Free handoffs, split all the way. |
+
+So the first question is never "how many modules". It is **whether `gamma` is
+greater than zero at all** — and that is measurable from two observed unit
+sizes, not arguable:
+
+```
+gamma = ln(e_a/e_b) / ln(s_a/s_b)
+```
+
+```bash
+python3 coupling.py --measure 40 0.0063 5 0.0022   # gamma = 0.506
+python3 coupling.py --n 60 --e0 0.001 --gamma 0.5  # split into 13
+python3 coupling.py --n 60 --e0 0.001 --gamma 0    # DO NOT SPLIT
+```
+
+Exit code is non-zero when the answer is "leave it whole". This is
+`error-budget-composition` applied to a design decision: the module chain is
+the chain, and every handoff is a stage in it.
+
 ## Common Mistakes
 
 | Mistake | Reality |
@@ -64,6 +102,8 @@ Most of the order-of-magnitude comes from evacuating rules into code, not from h
 | Splitting before evacuating | Divides prose that should have been code. |
 | Router defaults silently | Reintroduces the exact failure you split to escape. |
 | Never measuring misroute rate | The split's only falsifier goes unmeasured. |
+| Splitting because decomposition is good practice | At gamma=0 it strictly loses. Measure gamma first. |
+| Picking k by taste | There is an interior optimum and it is computable. |
 
 ## Real-World Impact
 

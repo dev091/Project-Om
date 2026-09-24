@@ -9,10 +9,41 @@ any attempt to combine them needs.
 | Skill | Source architecture | The discipline it carries |
 |---|---|---|
 | `below-threshold-scaling` | Google Willow | Redundancy has a sign, and one measured number sets it. Below threshold, more units is exponentially worse. |
-| `zoned-execution` | Quantinuum QCCD | Generate, gate and measure happen in separate zones. A unit that judges its own output is one zone doing two jobs. |
-| `modular-coupling` | IBM Heron / Kookaburra | Scale by coupling small units, not by growing one. Evacuate before splitting, then couple deliberately. |
+| `zoned-execution` | Quantinuum QCCD | Generate, gate and measure happen in separate zones. Correlation between checkers sets an escape-rate **floor** no panel size can cross. |
+| `modular-coupling` | IBM Heron / Kookaburra | Scale by coupling small units, not by growing one. Dilution vs handoff cost has an interior optimum — and at zero dilution, **do not split at all**. |
 | `error-budget-composition` | **none — the gap between them** | Per-layer numbers multiply. A chain is never better than its worst link, and one unmeasured link makes the budget unmeasured, not optimistic. |
 | `fidelity-calibration` | randomized benchmarking | A rate measured on the thing being judged is not a measurement. Zero observed failures is not a zero failure rate. |
+
+## Every skill computes
+
+All five ship a tool. A skill that makes a quantitative claim and cannot
+produce the number is an opinion with a citation.
+
+| Skill | Tool | Answers |
+|---|---|---|
+| `below-threshold-scaling` | `threshold.py` | Required N, effective N under correlation, sample size |
+| `zoned-execution` | `zones.py` | Escape rate, the floor correlation imposes, useful panel size |
+| `modular-coupling` | `coupling.py` | Whether to split, into how many, measured dilution exponent |
+| `error-budget-composition` | `budget.py` | End-to-end error, worst link, headroom per stage |
+| `fidelity-calibration` | `calibrate.py` | Wilson interval, clean runs needed, sample size |
+
+Each tool exits non-zero on the negative verdict, so any of them drops
+straight into a gate.
+
+## Two results that invert the obvious advice
+
+**More reviewers is sometimes worthless, not merely inefficient.** Four
+vetoers at `q=0.45` escape 4.10% when independent and **24.55%** when they
+share the generating context — 6.0x worse. Worse, the floor at `rho=0.5` is
+22.50%, so a 5% target is unreachable at *any* panel size. Add reviewers or
+separate them: only one of those works, and which one is arithmetic.
+
+**Decomposition is sometimes strictly wrong.** With dilution exponent
+`gamma = 0`, splitting a 60-responsibility unit loses at every `k` and at
+every handoff rate — the monolith wins outright. Only at `gamma > 0` does an
+interior optimum exist (at `gamma=0.5, h=0.995`: split into 13, error
+37.28% → 17.24%). "Decompose" is not a default; it is a claim about `gamma`,
+and `gamma` is measurable from two observed unit sizes.
 
 ## Why the last two are the part that matters
 
@@ -52,7 +83,7 @@ into an unquantified whole.
 
 - **Demonstrated (reproduced here):** every number printed by `threshold.py`,
   `budget.py` and `calibrate.py`. Pinned by `tests/test_quantum_skill_tools.py`
-  — 60 tests, **33/33 mutants killed**. Cross-checks are independent of the
+  — 93 tests, **59/59 mutants killed**. Cross-checks are independent of the
   tools: the n=3 majority against a hand expansion, the Wilson 1/20 interval
   against the standard reference `[0.89%, 23.61%]`, and headroom against a
   recomposition with the stage set to 1.0.
@@ -62,6 +93,19 @@ into an unquantified whole.
 - **Not claimed:** that this project has built or has access to any quantum
   computer. These are engineering disciplines taken from published results,
   applied to agents and pipelines.
+
+## Two survivors that were real unpinned rules
+
+Mutation testing caught two rules the tests had not pinned, and both were
+design faults rather than missing assertions:
+
+- `required_k` returned `None` for "the floor forbids this" **and** for "I
+  hit my iteration cap". Deleting the floor check left the search running to
+  the cap, which returned `None` too — the same answer for a different
+  reason, invisible to any test. The cap now raises.
+- The search started at `k=1` but nothing tested a case whose answer *was*
+  1, so starting at 2 survived. A panel sizer that cannot answer "one is
+  enough" over-orders every time.
 
 ## Two bugs these tests found in their own tools
 

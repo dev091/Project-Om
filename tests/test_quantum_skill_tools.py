@@ -37,6 +37,8 @@ def load(skill: str, module: str):
 threshold = load("below-threshold-scaling", "threshold")
 budget = load("error-budget-composition", "budget")
 calibrate = load("fidelity-calibration", "calibrate")
+zones = load("zoned-execution", "zones")
+coupling = load("modular-coupling", "coupling")
 
 
 class SkillPackagingTests(unittest.TestCase):
@@ -445,6 +447,224 @@ class ExitCodesGateTests(unittest.TestCase):
         with contextlib.redirect_stdout(stream):
             function(argv)
         return stream.getvalue()
+
+
+class ZoneSeparationTests(unittest.TestCase):
+    """Correlation sets a floor. That floor is the whole argument for zones."""
+
+    def test_independent_checkers_reduce_to_the_product(self):
+        for k in (1, 2, 4, 7):
+            with self.subTest(k=k):
+                self.assertAlmostEqual(
+                    zones.escape_rate(0.45, k, 0.0), 0.45**k, places=12
+                )
+
+    def test_total_correlation_makes_every_extra_checker_worthless(self):
+        for k in (1, 2, 4, 50):
+            with self.subTest(k=k):
+                self.assertAlmostEqual(
+                    zones.escape_rate(0.45, k, 1.0), 0.45, places=12
+                )
+
+    def test_the_floor_is_the_limit_as_checkers_grow(self):
+        limit = zones.floor_rate(0.45, 0.5)
+        self.assertAlmostEqual(limit, 0.225, places=12)
+        self.assertAlmostEqual(zones.escape_rate(0.45, 200, 0.5), limit, places=12)
+
+    def test_no_number_of_checkers_goes_below_the_floor(self):
+        limit = zones.floor_rate(0.45, 0.5)
+        for k in (1, 4, 20, 500):
+            with self.subTest(k=k):
+                self.assertGreater(zones.escape_rate(0.45, k, 0.5), limit - 1e-15)
+
+    def test_correlation_is_never_an_improvement(self):
+        for k in (2, 4, 7):
+            with self.subTest(k=k):
+                self.assertGreater(
+                    zones.escape_rate(0.45, k, 0.5),
+                    zones.escape_rate(0.45, k, 0.0),
+                )
+
+    def test_the_headline_cost_of_sharing_a_zone(self):
+        """Four vetoers inside the generating context are 6x worse."""
+        shared = zones.escape_rate(0.45, 4, 0.5)
+        separate = zones.escape_rate(0.45, 4, 0.0)
+        self.assertAlmostEqual(shared, 0.2455, places=4)
+        self.assertAlmostEqual(separate, 0.0410, places=4)
+        self.assertAlmostEqual(shared / separate, 6.0, delta=0.05)
+
+    def test_more_checkers_always_helps_a_little_but_less_each_time(self):
+        gains = [zones.marginal_gain(0.45, k, 0.3) for k in (1, 2, 3, 4)]
+        for earlier, later in zip(gains, gains[1:]):
+            with self.subTest(gain=later):
+                self.assertGreater(earlier, later)
+                self.assertGreater(later, 0.0)
+
+    def test_the_useful_panel_is_finite_under_correlation(self):
+        useful = zones.max_useful_checkers(0.45, 0.5, 0.005)
+        self.assertLess(useful, 20)
+        self.assertLess(zones.marginal_gain(0.45, useful, 0.5), 0.005)
+        self.assertGreaterEqual(zones.marginal_gain(0.45, useful - 1, 0.5), 0.005)
+
+    def test_a_target_below_the_floor_is_unreachable_by_any_k(self):
+        self.assertIsNone(zones.required_k(0.45, 0.5, 0.05))
+
+    def test_a_below_floor_target_is_refused_by_the_floor_not_by_a_cap(self):
+        """None must mean "the floor forbids it", never "I gave up looking".
+
+        Deleting the floor check left the search running to its iteration
+        cap, which also returned None -- the same answer for a different
+        reason, and no test could tell them apart. The cap now raises.
+        """
+        self.assertIsNone(zones.required_k(0.45, 0.5, 0.05))
+        self.assertGreater(zones.floor_rate(0.45, 0.5), 0.05)
+
+    def test_one_checker_is_reported_when_one_checker_suffices(self):
+        """The search has to be able to answer 1, or it always over-orders."""
+        self.assertEqual(zones.required_k(0.45, 0.05, 0.5), 1)
+        self.assertLess(zones.escape_rate(0.45, 1, 0.05), 0.5)
+
+    def test_a_target_above_the_floor_names_the_panel_size(self):
+        need = zones.required_k(0.45, 0.05, 0.05)
+        self.assertEqual(need, 5)
+        self.assertLess(zones.escape_rate(0.45, need, 0.05), 0.05)
+        self.assertGreaterEqual(zones.escape_rate(0.45, need - 1, 0.05), 0.05)
+
+    def test_required_rho_round_trips_through_the_escape_rate(self):
+        tolerable = zones.required_rho(0.45, 4, 0.10)
+        self.assertIsNotNone(tolerable)
+        self.assertAlmostEqual(
+            zones.escape_rate(0.45, 4, tolerable), 0.10, places=10
+        )
+
+    def test_separation_cannot_save_a_panel_that_is_too_small(self):
+        """4 independent checkers escape 4.1%; 1% needs more of them, not
+        better zoning."""
+        self.assertIsNone(zones.required_rho(0.45, 4, 0.01))
+
+    def test_separation_cannot_help_a_lone_checker(self):
+        self.assertIsNone(zones.required_rho(0.45, 1, 0.30))
+
+    def test_counts_and_rates_are_guarded(self):
+        with self.assertRaises(ValueError):
+            zones.escape_rate(0.45, 0, 0.5)
+        with self.assertRaises(ValueError):
+            zones.escape_rate(1.5, 4, 0.5)
+        with self.assertRaises(ValueError):
+            zones.escape_rate(0.45, 4, 1.5)
+        with self.assertRaises(ValueError):
+            zones.escape_rate(0.45, True, 0.5)
+
+
+class ModularCouplingTests(unittest.TestCase):
+    """Whether to split is decided by gamma, before how many."""
+
+    def test_without_dilution_the_monolith_wins(self):
+        """gamma=0: every boundary is pure cost. This inverts the usual advice."""
+        best_k, _ = coupling.optimal_split(60, 0.001, 0.0, 0.995)
+        self.assertEqual(best_k, 1)
+
+    def test_without_dilution_splitting_strictly_loses(self):
+        whole = coupling.success(60, 1, 0.001, 0.0, 0.995)
+        for k in (2, 10, 60):
+            with self.subTest(k=k):
+                self.assertLess(coupling.success(60, k, 0.001, 0.0, 0.995), whole)
+
+    def test_with_dilution_the_optimum_is_interior(self):
+        best_k, best_p = coupling.optimal_split(60, 0.001, 0.5, 0.995)
+        self.assertGreater(best_k, 1)
+        self.assertLess(best_k, 60)
+        self.assertGreater(best_p, coupling.success(60, 1, 0.001, 0.5, 0.995))
+        self.assertGreater(best_p, coupling.success(60, 60, 0.001, 0.5, 0.995))
+
+    def test_free_handoffs_push_the_split_all_the_way(self):
+        best_k, _ = coupling.optimal_split(60, 0.001, 0.5, 1.0)
+        self.assertEqual(best_k, 60)
+
+    def test_the_optimum_really_is_the_best_k(self):
+        best_k, best_p = coupling.optimal_split(60, 0.001, 0.5, 0.995)
+        for k in range(1, 61):
+            with self.subTest(k=k):
+                self.assertLessEqual(
+                    coupling.success(60, k, 0.001, 0.5, 0.995), best_p + 1e-15
+                )
+        self.assertAlmostEqual(
+            coupling.success(60, best_k, 0.001, 0.5, 0.995), best_p, places=15
+        )
+
+    def test_the_monolith_carries_no_handoff_cost(self):
+        for h in (0.9, 0.995, 1.0):
+            with self.subTest(h=h):
+                self.assertAlmostEqual(
+                    coupling.success(60, 1, 0.001, 0.5, h),
+                    (1 - coupling.item_error(60, 0.001, 0.5)) ** 60,
+                    places=15,
+                )
+
+    def test_dilution_raises_per_item_error_with_size(self):
+        small = coupling.item_error(5, 0.001, 0.5)
+        large = coupling.item_error(50, 0.001, 0.5)
+        self.assertGreater(large, small)
+        self.assertAlmostEqual(large / small, 10**0.5, places=9)
+
+    def test_gamma_is_recoverable_from_two_measured_points(self):
+        e0, gamma = 0.001, 0.73
+        a, b = 40.0, 5.0
+        recovered = coupling.dilution_exponent(
+            a, coupling.item_error(a, e0, gamma),
+            b, coupling.item_error(b, e0, gamma),
+        )
+        self.assertAlmostEqual(recovered, gamma, places=9)
+
+    def test_two_points_at_one_size_measure_nothing(self):
+        with self.assertRaises(ValueError) as caught:
+            coupling.dilution_exponent(10, 0.01, 10, 0.02)
+        self.assertIn("same unit size", str(caught.exception))
+
+    def test_a_negative_exponent_is_refused_as_a_finding(self):
+        with self.assertRaises(ValueError) as caught:
+            coupling.item_error(10, 0.001, -0.5)
+        self.assertIn("more careful per item", str(caught.exception))
+
+    def test_more_modules_than_responsibilities_is_refused(self):
+        with self.assertRaises(ValueError) as caught:
+            coupling.success(10, 11, 0.001, 0.5, 0.995)
+        self.assertIn("a boundary, not a module", str(caught.exception))
+
+    def test_the_model_refuses_where_it_stops_being_a_rate(self):
+        with self.assertRaises(ValueError) as caught:
+            coupling.item_error(10_000, 0.5, 1.0)
+        self.assertIn("does not reach here", str(caught.exception))
+
+    def test_counts_are_guarded(self):
+        for n, k in ((0, 1), (-3, 1), (10, 0)):
+            with self.subTest(n=n, k=k):
+                with self.assertRaises(ValueError):
+                    coupling.success(n, k, 0.001, 0.5, 0.995)
+
+
+class ToolExitCodesTests(unittest.TestCase):
+    def test_zones_fails_when_the_target_is_below_the_floor(self):
+        self.assertEqual(
+            zones.main(["--q", "0.45", "--rho", "0.5", "--k", "4",
+                        "--target", "0.05"]), 1
+        )
+
+    def test_zones_passes_when_separation_makes_it_reachable(self):
+        self.assertEqual(
+            zones.main(["--q", "0.45", "--rho", "0.05", "--k", "4",
+                        "--target", "0.05"]), 0
+        )
+
+    def test_coupling_refuses_to_split_without_dilution(self):
+        self.assertEqual(
+            coupling.main(["--n", "60", "--e0", "0.001", "--gamma", "0"]), 1
+        )
+
+    def test_coupling_recommends_a_split_under_dilution(self):
+        self.assertEqual(
+            coupling.main(["--n", "60", "--e0", "0.001", "--gamma", "0.5"]), 0
+        )
 
 
 if __name__ == "__main__":
