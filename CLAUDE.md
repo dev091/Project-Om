@@ -1,8 +1,31 @@
 # Project-Om — working rules
 
-Quantum-physics + AI research system. Goal is physical creation pathways, not
-research alone. Council of 13 declared teams; `agents/council.yaml` is the
-registry, `src/council/router.py` routes.
+**Read `docs/PROJECT-OM.md` first.** It states the purpose and how the brain
+works, and it exists because a previous session spent a long time on wrong
+assumptions about both.
+
+Project Om turns **human intent into physical reality by scientific method**,
+joining quantum physics, AI, materials science and biology to work out how a
+thing can be **assembled at the atom level**. Serious research with a physical
+objective — everything today is digital, and that is the current stage, not
+the destination.
+
+**Trimurti is the brain, not three modules with mythological names.**
+Brahma **plans**, Vishnu **verifies**, Mahesh **protects** — detecting
+uncontrolled or harmful growth and containing it. They are the core of the
+whole project. The Council of 13 declared teams (`agents/council.yaml`,
+routed by `src/council/router.py`), `om_dsl` and the evidence layer are the
+body and senses.
+
+**Hardware is coming.** Quantum simulation, circuit simulation, product and
+tissue creation will need it. It is absent today; do not mistake that for a
+decision that it stays absent.
+
+**Never answer "impossible".** The only impossibility is what a conservation
+law forbids; everything else is an engineering problem with a price tag.
+Grade instead — and `Speculative` means *nobody has shown it yet*, never
+*it cannot be done*. Whenever something is graded Frontier or Speculative,
+name what would move it: the experiment, the measurement, the missing number.
 
 ## Standing constraints — these do not expire
 
