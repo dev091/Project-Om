@@ -76,9 +76,12 @@ merely appears to exist.
 - [x] **Canonical request and blueprint schemas implemented.**
       `src/brahma/schemas.py` — `BrahmaResearchRequest`, `BrahmaResearchBlueprint`.
 - [x] **Multiscale decomposition contract implemented.**
-      `src/brahma/decomposition.py`, eight-level `LEVELS`. Structure only: the
-      council audit records `structural_decomposition: PASS_STRUCTURE_ONLY_0/8_EVIDENCE`.
-      The contract exists; the nodes are not yet evidence-backed (remaining work item 1).
+      `src/brahma/decomposition.py`, eight-level `LEVELS`. The council audit
+      recorded `structural_decomposition: PASS_STRUCTURE_ONLY_0/8_EVIDENCE`
+      when the nodes could not be backed at all. They can now: a chartered
+      level with substantive support resolves through `plan()`. A kernel
+      given no index still resolves 0/8, so the audit line remains true of
+      the default and false as a statement about the contract.
 - [x] **Feasibility classification is fail-closed — both halves.**
       Two statements were in conflict here: this file recorded `[x]` while
       `phase1-exit-gate-truth-audit-cycle141-1` recorded `fail_closed_feasibility: REJECT`.
@@ -140,23 +143,32 @@ merely appears to exist.
       *Previously recorded against `9aae8a45`, which was neither current
       `main` nor the branch head when it was read.*
 
-**Eleven of twelve gates pass on re-run evidence, verified against `fa24cc16`
-rather than carried forward.** The twelfth is the v0.1 contract freeze, which
-is an authority decision and not code.
+**Eleven of thirteen items pass on re-run evidence, verified against the
+current tree rather than carried forward.** One is partial (`[~]`) and one is
+open (`[ ]`).
 
-The count said "seven" until this revision, from when there were seven.
-A summary that does not move when its list does is the same stale-claim
-failure as the two commit references corrected above.
+The count said "all seven exit gates" until this revision, from when there
+were seven. Correcting it to "eleven of twelve" was also wrong: it skipped
+the `[~]` item entirely, so a partial read as if it did not exist. Both
+errors are the same one — a summary that does not move when its list does.
+`tests/test_tree_integrity.py` now asserts this sentence against the actual
+checkbox counts, so it cannot drift again.
 
 **Phase 1 is still not complete.** The gates are necessary, not sufficient,
-and three remaining work items are independently blocking:
+and two remaining work items are independently blocking:
 
-1. **Decomposition nodes are not evidence-backed.** The eight-level contract
-   exists; the council audit records `PASS_STRUCTURE_ONLY_0/8_EVIDENCE`.
-2. **There are no pathways to score.** `enumerate_candidate_pathways` returns
-   `[]` by design, so the whole feasibility engine runs on records a caller
-   hands it rather than on anything the system generates.
-3. **The v0.1 contract freeze has not happened.**
+1. **Nothing derives a pathway from domain evidence.** `src/brahma/generation.py`
+   generates within a declared kalpa and `BrahmaEngine` uses it, but the
+   seeds are supplied by the caller. With no generator attached the kernel
+   returns `[]` and now records why. This is the `[~]` item above.
+2. **The v0.1 contract freeze has not happened.** An authority decision, not
+   code.
+
+*Previously this list had three entries and led with "decomposition nodes
+are not evidence-backed". That closed when `BrahmaEngine` began passing its
+index and charters through, and the entry survived the change — a stale
+blocker, which reads as more work outstanding than there is and is the mirror
+of a stale gate reading as less.*
 
 And two authority facts constrain what any of this can mean: Vishnu is
 `NOT_GRANTED` and Mahesh is `DIGITAL_ONLY`. That is why the feasibility
