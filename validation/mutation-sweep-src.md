@@ -13,15 +13,58 @@ measurement.
 
 | | guards | killed | **survived** |
 |---|---|---|---|
-| whole of `src/` | **297** | 220 | **77** |
+| before | **294** | 219 | **75** |
+| **after** | **294** | **293** | **1** |
 
-`77` rules across the repository were enforced by nothing.
+`75` rules across the repository were enforced by nothing. One survivor
+remains and is proven unreachable — see below.
+
+**The first count was 297, and three of those were not rules.** `if __name__
+== "__main__":` has a body that raises `SystemExit(main())`, which matched
+the detector's "body raises" test, so three module entry points were counted
+as guards and reported as unkillable survivors. A tool that reports work
+nobody can do is worse than one that reports less;
+`scripts/mutate_guards.py` skips them now. A fourth guard left the count
+legitimately: an unreachable duplicate type check in `generation.py`, deleted
+because an unreachable guard reads as load-bearing while mutating it changes
+nothing.
+
+## The one survivor, and why it stays
+
+`src/simulation/water_reference.py:162` — `if not all(checks.values())`.
+
+It cannot fail for any manifest `evaluate` accepts, and the reason is
+arithmetic rather than a failure of imagination. An earlier guard pins
+`target_water_mol` to exactly one mole, and `_same` pins every molar mass and
+the formation enthalpy. With `extent = 1`:
+
+```
+hydrogen_out = 2*extent + 2*(h2 - extent) = 2*h2 = hydrogen_in
+oxygen_out   = extent + 2*(o2 - extent/2) = 2*o2 = oxygen_in
+```
+
+Identities in the feed, true for any `h2` and `o2`. The mass residual and the
+enthalpy error both reduce to constants times `extent`. All four checks are
+determined; nothing a caller supplies can move them.
+
+It is **kept**, unlike the unreachable duplicate deleted from
+`generation.py`. That one restated a type check two lines above it. This one
+is a different kind of check standing behind a *value* constraint, and it
+goes live the moment anyone relaxes the one-mole rule. Deleting it would
+remove the net exactly when it starts holding weight.
+
+The first attempt to describe it claimed unreachability after a single failed
+perturbation. That was a guess wearing the shape of a finding; the algebra
+above is what replaced it.
 
 ## What the number licenses
 
 ```
-$ python3 skills/fidelity-calibration/calibrate.py --observed 77/297
-observed  : 77/297 = 25.93% [21.27%, 31.19%] at 95%
+$ python3 skills/fidelity-calibration/calibrate.py --observed 75/294
+observed  : 75/294 = 25.51% [20.86%, 30.78%] at 95%      # before
+
+$ python3 skills/fidelity-calibration/calibrate.py --observed 1/294
+observed  : 1/294 = 0.34% [0.06%, 1.90%] at 95%      # after
 ```
 
 The interval matters more than the point estimate here: the survival rate is
@@ -32,7 +75,10 @@ This covers **one mutation operator**. Guard removal says nothing about
 off-by-one boundaries, flipped comparisons or wrong constants, so a clean
 module is one whose refusals are pinned, not one that is correct.
 
-## Per module, worst first
+## Per module, worst first — **before-state**
+
+Every module below now sweeps clean except `water_reference.py`.
+
 
 | module | guards | killed | survived |
 |---|---|---|---|
@@ -70,7 +116,10 @@ Three modules -- `council/quality.py`, `council/physics_verifier.py` and
 which is how it happened and is not an excuse: a module whose every refusal
 can be deleted silently is a module whose refusals are decoration.
 
-## Every survivor
+## Every survivor — **before-state**
+
+Pinned by `tests/test_unenforced_guards.py` and
+`tests/test_unenforced_guards_part2.py`.
 
 ### `src/brahma/generation.py` — 9 of 15
 

@@ -122,6 +122,11 @@ carried-forward item nobody re-checks becomes a false open.
   "below 5%" — that would need 73 clean mutants and the module only has 42
   guards. A small module cannot earn a tight bound by being well tested.
 
+  **Extended to the whole repository.** `validation/mutation-sweep-src.md`:
+  294 guards, **75 enforced by nothing**, now **1**. Survival went from
+  25.51% [20.86%, 30.78%] to 0.34% [0.06%, 1.90%]. The remaining one is
+  proven unreachable by algebra and kept deliberately.
+
 ## 6b. The Council's panel size had nothing behind it `[x]`
 
 `QuorumPolicy.min_agents = 3` was a number with no measurement under it.
