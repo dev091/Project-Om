@@ -61,9 +61,17 @@ is ticked only when that evidence exists and was re-run, not when the code
 merely appears to exist.
 
 - [x] **Core CI green on latest Phase 1 commit.**
-      Re-verified on `fa24cc16` (PR #256 head): check run `core-tests`,
-      workflow run `35994044439`, conclusion `success`,
-      2026-09-24T11:37:13Z.
+      Re-verified on `5fe7f47d` (PR #256 head): check run `core-tests`,
+      workflow run `36019714972`, conclusion `success`,
+      2026-09-24T15:22:54Z.
+      **This citation lags by exactly the commit that writes it**, and there
+      is no way around that: a document cannot name the hash it is part of.
+      What makes it checkable rather than a promise is that every commit
+      after `5fe7f47d` on this branch touches only this file — verifiable
+      from the diff — and the live result is on PR #256 either way. Every
+      other gate here is now checked by `tests/test_tree_integrity.py` on
+      whatever tree is present, precisely so this is the only one left with
+      this problem.
       That job runs `python -m unittest discover -s tests -p 'test_*.py'` on
       CPython **3.12.14** — the whole suite on the pinned interpreter, not a
       subset, which is what makes this gate worth anything.
