@@ -30,6 +30,23 @@ produce the number is an opinion with a citation.
 Each tool exits non-zero on the negative verdict, so any of them drops
 straight into a gate.
 
+## Calling the tools
+
+```bash
+python3 skills/<skill>/<tool>.py ...          # from the repository root
+python3 <base directory>/<tool>.py ...        # from anywhere; the harness
+                                              # prints the base directory
+```
+
+Every documented invocation is executed by
+`tests/test_quantum_skill_tools.py` from the repository root, so a command
+that stops working fails the suite rather than failing a reader.
+
+**Skill text is read when a session starts.** Editing an installed
+`SKILL.md` does not change what a session already has loaded; the new text
+arrives at the next session. The tools themselves are read at each
+invocation, so a tool fix takes effect immediately.
+
 ## Two results that invert the obvious advice
 
 **More reviewers is sometimes worthless, not merely inefficient.** Four

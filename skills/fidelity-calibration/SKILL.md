@@ -90,13 +90,24 @@ Measure each unit separately, or you have measured nothing you can act on.
 ## Run the numbers
 
 ```bash
-python3 calibrate.py --observed 0/30                 # what a clean run allows
-python3 calibrate.py --observed 7/120 --ceiling 0.05 # is the claim supported?
-python3 calibrate.py --ceiling 0.05                  # clean cases needed
-python3 calibrate.py --p 0.05 --halfwidth 0.02       # labelled cases needed
+python3 skills/fidelity-calibration/calibrate.py --observed 0/30                 # what a clean run allows
+python3 skills/fidelity-calibration/calibrate.py --observed 7/120 --ceiling 0.05 # is the claim supported?
+python3 skills/fidelity-calibration/calibrate.py --ceiling 0.05                  # clean cases needed
+python3 skills/fidelity-calibration/calibrate.py --p 0.05 --halfwidth 0.02       # labelled cases needed
 ```
 
-Exit code is non-zero when a claim is not supported. See `calibrate.py`.
+**Two forms work; the bare filename is not one of them.** The path above is
+relative to the repository root, which is where a session runs. From anywhere
+else, use the absolute path the harness prints when this skill loads
+("Base directory for this skill: ..."):
+
+    python3 <base directory>/calibrate.py ...
+
+`python3 calibrate.py` is what the skill directory looks like from inside it, and
+nothing runs from there.
+
+
+Exit code is non-zero when a claim is not supported. See `skills/fidelity-calibration/calibrate.py`.
 
 ## Common Mistakes
 

@@ -15,7 +15,21 @@ import sys
 import unittest
 from pathlib import Path
 
+import re
+import subprocess
+
 SKILLS = Path(__file__).resolve().parent.parent / "skills"
+REPO = SKILLS.parent
+
+#: A documented invocation, as it appears in a fenced block.
+_TOOL_PATH = re.compile(r"python3 (skills/[A-Za-z0-9_-]+/[A-Za-z0-9_]+\.py)")
+_COMMAND = re.compile(r"^python3 skills/.*$", re.MULTILINE)
+_FENCE = re.compile(r"```[a-z]*\n(.*?)```", re.DOTALL)
+
+
+def _fenced(text: str) -> str:
+    """Just the fenced code blocks. Prose may discuss a broken command."""
+    return "\n".join(_FENCE.findall(text))
 
 
 def load(skill: str, module: str):
@@ -119,18 +133,36 @@ class SkillPackagingTests(unittest.TestCase):
                 )
 
     def test_every_referenced_tool_exists(self):
-        """`python3 foo.py` in a SKILL.md with no foo.py beside it is a lie."""
-        import re
-
-        pattern = re.compile(r"python3 ([A-Za-z0-9_]+\.py)")
+        """A documented path with nothing at the end of it is a lie."""
         checked = 0
         for directory in self.frontmatter_dirs():
             text = (directory / "SKILL.md").read_text(encoding="utf-8")
-            for name in set(pattern.findall(text)):
+            for path in set(_TOOL_PATH.findall(text)):
                 checked += 1
-                with self.subTest(skill=directory.name, tool=name):
-                    self.assertTrue((directory / name).is_file())
-        self.assertGreaterEqual(checked, 3, "the three tools should be referenced")
+                with self.subTest(skill=directory.name, tool=path):
+                    self.assertTrue((SKILLS.parent / path).is_file())
+        self.assertGreaterEqual(checked, 5, "all five tools should be referenced")
+
+    def test_no_skill_still_documents_a_bare_filename(self):
+        """The original form, `python3 threshold.py`, never worked.
+
+        It is what the skill directory looks like from inside it, and a
+        session runs from the repository root, so every documented
+        invocation failed with "can't open file" -- in all five skills, for
+        as long as they had tools.
+
+        Only fenced blocks are scanned. A first pass checked the whole file
+        and failed on the note warning readers off the bare form, which
+        would have meant a skill could not name its own failure mode. The
+        rule is about commands, and commands live in fences.
+        """
+        bare = re.compile(r"python3 (?!skills/)([A-Za-z0-9_]+\.py)")
+        for directory in self.frontmatter_dirs():
+            text = (directory / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=directory.name):
+                self.assertEqual(bare.findall(_fenced(text)), [])
+                # And the warning itself is still expected in the prose.
+                self.assertIn("nothing runs from there", text)
 
 
 class MajorityArithmeticTests(unittest.TestCase):
@@ -693,6 +725,54 @@ class ToolExitCodesTests(unittest.TestCase):
         self.assertEqual(
             coupling.main(["--n", "60", "--e0", "0.001", "--gamma", "0.5"]), 0
         )
+
+
+class EveryDocumentedCommandActuallyRunsTests(unittest.TestCase):
+    """Run what the skills tell a reader to run. Do not assume it works.
+
+    Every one of these failed with "can't open file" until the paths were
+    fixed: the skills were written as though the working directory were the
+    skill's own folder, and a session runs from the repository root. A
+    documented command nobody executes is a command nobody knows is broken.
+    """
+
+    def documented_commands(self):
+        for skill_md in sorted(SKILLS.glob("*/SKILL.md")):
+            text = skill_md.read_text(encoding="utf-8")
+            for line in _COMMAND.findall(text):
+                # Strip the trailing `# explanation` the docs use.
+                command = line.split("#", 1)[0].strip()
+                yield skill_md.parent.name, command
+
+    def test_the_docs_contain_commands_to_check(self):
+        """A vacuous pass here would hide every other failure in this class."""
+        commands = list(self.documented_commands())
+        self.assertGreaterEqual(len(commands), 15)
+        self.assertEqual(
+            len({skill for skill, _ in commands}), 5, "all five documented"
+        )
+
+    def test_every_documented_command_runs_from_the_repository_root(self):
+        import shlex
+
+        for skill, command in self.documented_commands():
+            with self.subTest(skill=skill, command=command):
+                result = subprocess.run(
+                    [sys.executable, *shlex.split(command)[1:]],
+                    cwd=REPO, capture_output=True, text=True, timeout=60,
+                    env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"},
+                )
+                self.assertNotIn("can't open file", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                # 1 is a real verdict here (below the floor, target missed,
+                # do not split), so only 2 -- argparse usage -- is a failure.
+                self.assertIn(
+                    result.returncode, (0, 1),
+                    f"exit {result.returncode}: {result.stderr[:300]}",
+                )
+                self.assertTrue(
+                    result.stdout.strip(), "produced no output to read"
+                )
 
 
 if __name__ == "__main__":

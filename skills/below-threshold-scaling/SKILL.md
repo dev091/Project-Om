@@ -55,13 +55,24 @@ At p=0.45 more voters is **catastrophically** worse. At p=0.55, reaching 95% nee
 ## Run the numbers, do not estimate them
 
 ```bash
-python3 threshold.py --p 0.55 --target 0.05
-python3 threshold.py --p 0.55 --n 7 --rho 0.5      # correlated units
-python3 threshold.py --q 0.45 --veto 4             # veto/AND instead
-python3 threshold.py --sample-size --p 0.05 --halfwidth 0.02
+python3 skills/below-threshold-scaling/threshold.py --p 0.55 --target 0.05
+python3 skills/below-threshold-scaling/threshold.py --p 0.55 --n 7 --rho 0.5      # correlated units
+python3 skills/below-threshold-scaling/threshold.py --q 0.45 --veto 4             # veto/AND instead
+python3 skills/below-threshold-scaling/threshold.py --sample-size --p 0.05 --halfwidth 0.02
 ```
 
-See `threshold.py` in this directory.
+**Two forms work; the bare filename is not one of them.** The path above is
+relative to the repository root, which is where a session runs. From anywhere
+else, use the absolute path the harness prints when this skill loads
+("Base directory for this skill: ..."):
+
+    python3 <base directory>/threshold.py ...
+
+`python3 threshold.py` is what the skill directory looks like from inside it, and
+nothing runs from there.
+
+
+See `skills/below-threshold-scaling/threshold.py`.
 
 ## Two things this skill cannot do alone
 

@@ -83,10 +83,21 @@ sizes, not arguable:
 gamma = ln(e_a/e_b) / ln(s_a/s_b)
 ```
 
+**Two forms work; the bare filename is not one of them.** The path above is
+relative to the repository root, which is where a session runs. From anywhere
+else, use the absolute path the harness prints when this skill loads
+("Base directory for this skill: ..."):
+
+    python3 <base directory>/coupling.py ...
+
+`python3 coupling.py` is what the skill directory looks like from inside it, and
+nothing runs from there.
+
+
 ```bash
-python3 coupling.py --measure 40 0.0063 5 0.0022   # gamma = 0.506
-python3 coupling.py --n 60 --e0 0.001 --gamma 0.5  # split into 13
-python3 coupling.py --n 60 --e0 0.001 --gamma 0    # DO NOT SPLIT
+python3 skills/modular-coupling/coupling.py --measure 40 0.0063 5 0.0022   # gamma = 0.506
+python3 skills/modular-coupling/coupling.py --n 60 --e0 0.001 --gamma 0.5  # split into 13
+python3 skills/modular-coupling/coupling.py --n 60 --e0 0.001 --gamma 0    # DO NOT SPLIT
 ```
 
 Exit code is non-zero when the answer is "leave it whole". This is

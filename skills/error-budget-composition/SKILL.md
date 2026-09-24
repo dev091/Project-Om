@@ -74,12 +74,23 @@ work, not after.
 ## Run the numbers
 
 ```bash
-python3 budget.py parse:0.999 route:0.999 review:0.95 --target 0.02
-python3 budget.py generate:0.98 review:? merge:0.999     # ? = never measured
+python3 skills/error-budget-composition/budget.py parse:0.999 route:0.999 review:0.95 --target 0.02
+python3 skills/error-budget-composition/budget.py generate:0.98 review:? merge:0.999     # ? = never measured
 ```
 
+**Two forms work; the bare filename is not one of them.** The path above is
+relative to the repository root, which is where a session runs. From anywhere
+else, use the absolute path the harness prints when this skill loads
+("Base directory for this skill: ..."):
+
+    python3 <base directory>/budget.py ...
+
+`python3 budget.py` is what the skill directory looks like from inside it, and
+nothing runs from there.
+
+
 Exit code is non-zero when the target is missed or unreachable, so it drops
-straight into a gate. See `budget.py` in this directory.
+straight into a gate. See `skills/error-budget-composition/budget.py`.
 
 ## What to do with an unmeasured link
 

@@ -82,10 +82,21 @@ checker is the last one that moves the escape rate by half a point. Past that
 you are paying latency for nothing.
 
 ```bash
-python3 zones.py --q 0.45 --rho 0.5  --k 4 --target 0.05   # below the floor
-python3 zones.py --q 0.45 --rho 0.05 --k 4 --target 0.05   # reachable at k=5
-python3 zones.py --q 0.45 --k 4 --target 0.10              # rho you would need
+python3 skills/zoned-execution/zones.py --q 0.45 --rho 0.5  --k 4 --target 0.05   # below the floor
+python3 skills/zoned-execution/zones.py --q 0.45 --rho 0.05 --k 4 --target 0.05   # reachable at k=5
+python3 skills/zoned-execution/zones.py --q 0.45 --k 4 --target 0.10              # rho you would need
 ```
+
+**Two forms work; the bare filename is not one of them.** The path above is
+relative to the repository root, which is where a session runs. From anywhere
+else, use the absolute path the harness prints when this skill loads
+("Base directory for this skill: ..."):
+
+    python3 <base directory>/zones.py ...
+
+`python3 zones.py` is what the skill directory looks like from inside it, and
+nothing runs from there.
+
 
 `rho` is **measured, not assumed** — `fidelity-calibration` says how. The tool
 refuses to supply it, because a flattering `rho` here is the same mistake as a
