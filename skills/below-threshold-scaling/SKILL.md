@@ -63,6 +63,23 @@ python3 threshold.py --sample-size --p 0.05 --halfwidth 0.02
 
 See `threshold.py` in this directory.
 
+## Two things this skill cannot do alone
+
+**It cannot get you p.** The iron rule says measure the single unit and does
+not say how, and almost every rate that exists in practice was obtained
+circularly — by scoring a unit on the cases it is already judging, or against
+its own output. `fidelity-calibration` is the protocol, and the arithmetic
+showing that ten clean runs is compatible with a **27.75%** true failure rate.
+
+**Its veto table assumes independence, which is usually false.** Four vetoers
+escape 4.10% only when uncorrelated. Sharing the generating context takes that
+to **24.55%**, and imposes a floor of 22.50% that *no* panel size crosses.
+`zoned-execution` computes that floor and says when to separate a checker
+instead of adding one.
+
+Neither omission is cosmetic: without the first the plan has no number, and
+without the second the number it does have is the flattering case.
+
 ## Independence is the hidden assumption
 
 Identical model, identical prompt, identical context ⇒ correlated errors. With pairwise error correlation ρ:
@@ -88,3 +105,10 @@ Seven samples of one model are not a consensus. Do not report them as one.
 ## Real-World Impact
 
 Google Willow, 2024: 3×3 → 5×5 → 7×7 surface code, logical error halving at each step — the first below-threshold demonstration. Above threshold the identical scaling degrades. One measured number decides which regime you are in.
+
+*Evidence: Willow's below-threshold surface-code result is
+**Engineering-feasible** — published, not reproduced here. Every rate,
+required-N and sample size above is **Demonstrated**: computed by
+`threshold.py` and pinned by `tests/test_quantum_skill_tools.py`, with the
+n=3 case cross-checked against a hand expansion rather than against the
+tool.*

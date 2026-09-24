@@ -106,3 +106,10 @@ flattering `q` one level up.
 ## Real-World Impact
 
 Quantinuum QCCD separates storage, gate and readout zones on a surface-electrode trap and shuttles ions between them. It is more mechanism than operating in place, and it holds the highest gate fidelities of any qubit modality.
+
+*Evidence: QCCD zone separation and its gate fidelities are
+**Engineering-feasible** — published, not reproduced here. Every escape
+rate, floor and panel size above is **Demonstrated**: computed by `zones.py`
+and pinned by `tests/test_quantum_skill_tools.py`. The common-cause model
+itself is a **model**, not a law: it is the standard two-component form, and
+`rho` is an input to be measured, never a constant to be assumed.*

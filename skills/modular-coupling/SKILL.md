@@ -108,3 +108,11 @@ the chain, and every handoff is a stage in it.
 ## Real-World Impact
 
 IBM Quantum System Two: Heron at 156 qubits, and >4,000 qubits reached by coupling three Kookaburra modules rather than fabricating one chip that size.
+
+*Evidence: IBM's modular coupling figures are **Engineering-feasible** —
+published, not reproduced here. Every optimum, error and measured exponent
+above is **Demonstrated**: computed by `coupling.py` and pinned by
+`tests/test_quantum_skill_tools.py`. The dilution form `e(s) = e0*s**gamma`
+is a **model** and is marked as one: what is demonstrated is that it has no
+interior optimum at gamma=0 and does have one above it, not that any
+particular unit obeys it. Measure gamma before trusting a k.*

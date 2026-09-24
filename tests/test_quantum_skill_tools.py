@@ -90,6 +90,34 @@ class SkillPackagingTests(unittest.TestCase):
                 text = (directory / "SKILL.md").read_text(encoding="utf-8")
                 self.assertRegex(text, r"\ndescription: Use (when|before) ")
 
+    def test_every_skill_grades_its_evidence(self):
+        """CLAUDE.md: an ungraded quantitative claim is a defect.
+
+        Three of these shipped quoting published figures with no grade at
+        all, which is the project's own rule broken in its own skills.
+        """
+        for directory in self.frontmatter_dirs():
+            with self.subTest(skill=directory.name):
+                text = (directory / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("Demonstrated", text)
+                self.assertIn("Engineering-feasible", text)
+
+    def test_every_skill_points_at_the_ones_that_complete_it(self):
+        """A skill nobody can reach from is a skill nobody reaches.
+
+        `below-threshold-scaling` referenced none of the others, though its
+        iron rule is unusable without `fidelity-calibration` and its veto
+        table is the flattering case without `zoned-execution`.
+        """
+        names = {d.name for d in self.frontmatter_dirs()}
+        for directory in self.frontmatter_dirs():
+            text = (directory / "SKILL.md").read_text(encoding="utf-8")
+            referenced = {n for n in names if n != directory.name and n in text}
+            with self.subTest(skill=directory.name):
+                self.assertTrue(
+                    referenced, f"{directory.name} references no sibling skill"
+                )
+
     def test_every_referenced_tool_exists(self):
         """`python3 foo.py` in a SKILL.md with no foo.py beside it is a lie."""
         import re
