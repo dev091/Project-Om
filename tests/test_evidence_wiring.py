@@ -730,11 +730,33 @@ class EntitlementTests(unittest.TestCase):
             contested_claim_ids([Contradictionish(resolution_status=1)])
 
     def test_overreaching_pathway_is_named(self):
+        """Linkage is not entitlement, and this is where the two rules differ.
+
+        `CandidatePathway.__post_init__` refuses a state above SPECULATIVE
+        unless an assumption carries a source_id, so the original form of this
+        case -- DEMONSTRATED with no assumptions at all -- can no longer be
+        built. That rule stops an *unlinked* claim.
+
+        It does not stop an *unsupported* one, which is what
+        `state_overreach` is for. The pathway below satisfies linkage: it
+        carries an assumption with a source_id. But `CandidatePathway` has no
+        `claim_ids`/`source_ids` of its own, so it cites nothing the index can
+        resolve, its entitlement is SPECULATIVE, and asserting DEMONSTRATED
+        over that is still overreach. The two rules are complementary rather
+        than redundant.
+        """
         pathway = CandidatePathway(
             pathway_id="PW:1",
-            name="unsourced but confident",
+            name="linked but not entitled",
             description="",
             evidence_state=EvidenceState.DEMONSTRATED,
+            assumptions=[
+                ResearchAssumption(
+                    statement="water is H2O",
+                    rationale="periodic table",
+                    source_ids=["SRC:WAT:PNA:PERIODIC:v1"],
+                )
+            ],
         )
         findings = state_overreach([pathway], self.index)
         self.assertEqual(

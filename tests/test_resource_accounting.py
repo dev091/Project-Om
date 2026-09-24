@@ -42,7 +42,12 @@ from src.brahma.resources import (
     sum_quantities,
     unknown_quantity,
 )
-from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchUncertainty
+from src.brahma.schemas import (
+    CandidatePathway,
+    EvidenceState,
+    ResearchAssumption,
+    ResearchUncertainty,
+)
 
 
 BOUNDARY = SystemBoundary(
@@ -82,9 +87,30 @@ def pathway(pid="PATH:TEST:v1", **kwargs):
         pathway_id=pid,
         name=kwargs.pop("name", "test pathway"),
         description="a test pathway",
-        evidence_state=kwargs.pop("evidence_state", EvidenceState.FRONTIER),
+        # SPECULATIVE, not FRONTIER: these cases exercise resource and
+        # feasibility dimensions, and the evidence state was incidental. A
+        # pathway may now only assert above SPECULATIVE when an assumption
+        # links a source, so an asserted default would make every case here
+        # carry evidence it is not about.
+        evidence_state=kwargs.pop("evidence_state", EvidenceState.SPECULATIVE),
     )
     base.update(kwargs)
+    # Where a case genuinely wants an asserted state -- classification,
+    # maturity, ranking by evidence -- satisfy the linkage rule here rather
+    # than at every call site. This is a convenience for tests that are not
+    # about linkage; the rule itself is pinned in
+    # tests/test_evidence_state_enforcement.py, which builds its pathways
+    # directly and would catch this helper masking it.
+    if base["evidence_state"] is not EvidenceState.SPECULATIVE and not base.get(
+        "assumptions"
+    ):
+        base["assumptions"] = [
+            ResearchAssumption(
+                statement="test linkage",
+                rationale="satisfies the source-linkage rule",
+                source_ids=["SRC:TEST:FIXTURE:v1"],
+            )
+        ]
     return CandidatePathway(**base)
 
 
@@ -730,10 +756,6 @@ class EstimatorTests(unittest.TestCase):
             self.assertFalse(report.is_feasible)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ReviewFindingRegressionTests(unittest.TestCase):
     """Pins the three blocking defects found by independent Safety red-team.
 
@@ -766,7 +788,7 @@ class ReviewFindingRegressionTests(unittest.TestCase):
             "P1",
             "p1",
             "d",
-            EvidenceState.FRONTIER,
+            EvidenceState.SPECULATIVE,
             uncertainties=[ResearchUncertainty("yield unknown", "lit")],
         )
         report = score_pathway(pathway)
@@ -810,15 +832,93 @@ class ReviewFindingRegressionTests(unittest.TestCase):
         module exists to prevent, reached by a different arithmetic route.
         """
         wide = [
-            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1e30),
-            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=1e-30),
+            CandidatePathway("a", "a", "", EvidenceState.SPECULATIVE, estimated_energy_j=1e30),
+            CandidatePathway("b", "b", "", EvidenceState.SPECULATIVE, estimated_energy_j=1e-30),
         ]
         with self.assertRaises(InexactSumError):
             known_energy_total(wide)
 
     def test_f3_known_energy_total_is_exact_when_representable(self):
         pathways = [
-            CandidatePathway("a", "a", "", EvidenceState.FRONTIER, estimated_energy_j=1.5),
-            CandidatePathway("b", "b", "", EvidenceState.FRONTIER, estimated_energy_j=2.25),
+            CandidatePathway("a", "a", "", EvidenceState.SPECULATIVE, estimated_energy_j=1.5),
+            CandidatePathway("b", "b", "", EvidenceState.SPECULATIVE, estimated_energy_j=2.25),
         ]
         self.assertEqual(known_energy_total(pathways), Decimal("3.75"))
+
+
+class NegativeEnergyTests(unittest.TestCase):
+    """A required energy input cannot be negative (R5 F4).
+
+    `resources.py` already refuses it as a class invariant: `SIGNED_KINDS` is
+    `{ENERGY_DELTA}` alone, so an `ENERGY` quantity below zero cannot be
+    constructed. `feasibility.py` accepted the same figure through
+    `estimated_energy_j` and returned CONSTRAINED, so the two halves of the
+    engine disagreed about whether the value was representable at all.
+
+    Ranking made it worse than a cosmetic inconsistency. `energy_sort_key`
+    orders ascending, so -5.0 J sorted *ahead* of a real 1e18 J estimate: a
+    pathway claiming energy comes out of nothing ranked best. That is the
+    same failure as treating `None` as zero, which mutation M5 pins.
+    """
+
+    @staticmethod
+    def pathway(pathway_id, energy):
+        return CandidatePathway(
+            pathway_id=pathway_id,
+            name=pathway_id,
+            description="d",
+            evidence_state=EvidenceState.SPECULATIVE,
+            estimated_energy_j=energy,
+        )
+
+    def energy_verdict(self, pathway):
+        for assessment in score_pathway(pathway).assessments:
+            if assessment.dimension is FeasibilityDimension.ENERGY_REQUIREMENTS:
+                return assessment
+        self.fail("no ENERGY_REQUIREMENTS assessment")
+
+    def test_a_negative_required_energy_is_unknown_not_constrained(self):
+        assessment = self.energy_verdict(self.pathway("neg", -5.0))
+        self.assertIs(assessment.verdict, DimensionVerdict.UNKNOWN)
+        # The reason must name the offending value and say it was refused,
+        # not merely mention negativity somewhere. A mutation dropping
+        # "a negative" from the value clause survived an
+        # `assertIn("negative", ...)` because the explanatory sentence that
+        # follows still contained the word.
+        self.assertIn("a negative estimated_energy_j", assessment.reason)
+        self.assertIn("-5", assessment.reason)
+        self.assertIn("refused", assessment.reason)
+        self.assertIsNone(
+            assessment.boundary_id,
+            "a refused figure must not carry a declared boundary",
+        )
+
+    def test_a_negative_estimate_never_outranks_a_real_one(self):
+        negative = self.pathway("neg", -5.0)
+        enormous = self.pathway("big", 1e18)
+        ranked = [p.pathway_id for p in rank_pathways([negative, enormous])]
+        self.assertEqual(
+            ranked[0],
+            "big",
+            "a pathway claiming energy from nothing ranked ahead of a real "
+            f"estimate: {ranked}",
+        )
+
+    def test_zero_is_still_distinct_from_negative_and_from_unknown(self):
+        self.assertIs(
+            self.energy_verdict(self.pathway("zero", 0.0)).verdict,
+            DimensionVerdict.CONSTRAINED,
+        )
+        self.assertIs(
+            self.energy_verdict(self.pathway("none", None)).verdict,
+            DimensionVerdict.UNKNOWN,
+        )
+
+    def test_a_positive_estimate_is_unaffected(self):
+        assessment = self.energy_verdict(self.pathway("pos", 42.0))
+        self.assertIs(assessment.verdict, DimensionVerdict.CONSTRAINED)
+        self.assertIn("42", assessment.reason)
+
+
+if __name__ == "__main__":
+    unittest.main()

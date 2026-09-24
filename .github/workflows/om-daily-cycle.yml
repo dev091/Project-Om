@@ -1,0 +1,96 @@
+name: Om daily cycle
+
+# The backend that runs without being asked. No model, no network, no
+# operator: the cycle reads declared files from the repository, runs
+# Brahma -> Mahesh -> Vishnu, and commits a dated report.
+#
+# `workflow_dispatch` is kept so a run can be reproduced on demand, which is
+# the point of `run_once` taking its date as an argument rather than reading
+# a clock: the same date and the same files give the same bytes.
+
+on:
+  schedule:
+    # 06:15 UTC daily. Not on the hour, so this does not queue behind the
+    # crowd of workflows every repository schedules at :00.
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Run date (YYYY-MM-DD). Defaults to today."
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # One cycle at a time. Two runs writing the same dated report would race,
+  # and the journal is append-only precisely so that cannot resolve silently.
+  group: om-daily-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # Pinned to the interpreter validation/cycle296-environment-lock.json
+          # declares. A floating patch would let a float-precision assertion
+          # skip silently.
+          python-version: "3.12.14"
+
+      - name: Install
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Full suite
+        # The cycle does not run if the engines are not green. A daily report
+        # produced by a broken gate is worse than no report.
+        run: python -B -m unittest discover tests
+
+      - name: Resolve date
+        id: when
+        run: echo "date=${{ inputs.date || '' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Run the cycle
+        run: |
+          set -euo pipefail
+          DATE="${{ steps.when.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
+          echo "running cycle for $DATE"
+          if [ -f "research/autonomy/journal/$DATE.md" ]; then
+            echo "report for $DATE already exists; the journal is append-only"
+            exit 0
+          fi
+          python -B -m src.trimurti.autonomy "$DATE" --write
+
+      - name: Verify the run was deterministic
+        # Regenerate and compare. A report that differs between two runs of
+        # the same inputs means something non-deterministic entered the path,
+        # and that is worth failing the job over.
+        run: |
+          set -euo pipefail
+          DATE="${{ steps.when.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
+          FILE="research/autonomy/journal/$DATE.md"
+          [ -f "$FILE" ] || exit 0
+          python -B -m src.trimurti.autonomy "$DATE" > /tmp/regenerated.md
+          diff -u "$FILE" /tmp/regenerated.md
+
+      - name: Commit the report
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain research/autonomy/journal)" ]; then
+            echo "no new report"
+            exit 0
+          fi
+          git config user.name "om-daily-cycle"
+          git config user.email "noreply@anthropic.com"
+          git add research/autonomy/journal
+          git commit -m "ops: autonomous cycle report $(date -u +%Y-%m-%d)
+
+          Produced by .github/workflows/om-daily-cycle.yml with no model in
+          the path. Regenerated and diffed against itself in the same job, so
+          a non-deterministic report fails rather than lands."
+          git push

@@ -259,6 +259,21 @@ class EvidenceLedger:
     contradictions: tuple[ContradictionRecord, ...] = ()
 
     def __post_init__(self) -> None:
+        # `tuple("")` is `()`, so a bare string would construct an empty
+        # ledger from a call-site mistake, and an empty ledger reads as
+        # "nothing was assumed" -- a claim, not an absence. A non-empty
+        # string was already rejected, but only incidentally: `tuple("abc")`
+        # yields characters that fail the isinstance check below for a reason
+        # unrelated to the actual error. Both are caught here instead.
+        for value, field_name in (
+            (self.assumptions, "assumptions"),
+            (self.contradictions, "contradictions"),
+        ):
+            if isinstance(value, (str, bytes, bytearray)):
+                raise ValueError(
+                    f"ledger {field_name} must be a sequence of records, "
+                    "not a bare string"
+                )
         assumptions = tuple(self.assumptions)
         contradictions = tuple(self.contradictions)
         for record in assumptions:
@@ -355,6 +370,49 @@ class CandidatePathway:
     # meaning "not estimated" -- never an empty ledger, which would read as
     # "nothing required", and never zero.
     resource_ledger: ResourceLedger | None = None
+
+    def __post_init__(self) -> None:
+        # A state above SPECULATIVE is a claim about evidence, so it has to
+        # link some. `classify_blueprint` was fail-closed on aggregation but
+        # never checked its inputs, so a pathway constructed DEMONSTRATED
+        # with zero sources classified as DEMONSTRATED -- the classifier
+        # faithfully propagating a claim nothing verified. That is the half
+        # of the Phase 1 feasibility gate that stayed open.
+        #
+        # Refused at construction rather than downgraded at classification.
+        # A silent downgrade would leave the false claim sitting in the
+        # record and answer a different question than the caller asked; this
+        # fails at the point the claim is made.
+        #
+        # Linkage only. Resolving a SRC: id proves somebody registered a
+        # record under that name -- nothing about the source's existence,
+        # retrieval, authenticity or correctness. This stops an *unlinked*
+        # claim, not an unverified one.
+        # Type first. `EvidenceState` subclasses `str`, so a raw
+        # "DEMONSTRATED" passes `is not EvidenceState.SPECULATIVE`, compares
+        # equal to the member, and `classify_blueprint` honours it -- while
+        # `state_overreach()` skips any pathway whose state is not an
+        # `EvidenceState` instance. A lookalike therefore classified as a
+        # strong claim and was silently excluded from the check that names
+        # over-assertion. The first version of this guard also formatted
+        # `.name` on it and raised AttributeError instead of ValueError.
+        if not isinstance(self.evidence_state, EvidenceState):
+            raise ValueError(
+                f"pathway {self.pathway_id!r} has evidence_state "
+                f"{self.evidence_state!r}, which is not an EvidenceState "
+                "member. A string that looks like one is not one."
+            )
+        if self.evidence_state is not EvidenceState.SPECULATIVE:
+            if not any(
+                getattr(assumption, "source_ids", None)
+                for assumption in self.assumptions
+            ):
+                raise ValueError(
+                    f"pathway {self.pathway_id!r} asserts "
+                    f"{self.evidence_state.name} but links no source: no "
+                    "assumption carries a source_id. Only SPECULATIVE may be "
+                    "asserted without linkage."
+                )
 
 
 @dataclass

@@ -114,6 +114,36 @@ JEV_STRUCTURED_DECISION = Provider(
         "reasoning or code generation.",
         "Paid early-access API. Not provisioned by this repository. Offline "
         "adapter tests exist; live behaviour is UNVERIFIED.",
+        "Blocked by policy, not by absence: this project takes no paid "
+        "service and makes no credential change. Provisioning it is an "
+        "operator decision made outside this repository, and a record "
+        "produced through it would have to say so.",
+    ),
+)
+
+# Nous Research Hermes Agent: MIT-licensed, Python, runs against a local
+# inference backend. It is LOCAL because it needs a binary on this machine and
+# no credential anywhere -- the difference from Jev is not a preference, it is
+# what the local-first constraint is about.
+#
+# Declared, not provisioned. This container has no ollama, no GPU and 15 GB of
+# RAM, so nothing here can run Hermes 4.3 36B (~21.8 GB at Q4_K_M). Saying so
+# in the registry is more useful than a provider that appears available and
+# fails at the call site.
+HERMES_AGENT = Provider(
+    name="hermes-agent",
+    locality=Locality.LOCAL,
+    summary="Nous Research Hermes Agent against a local inference backend.",
+    required_binaries=("ollama",),
+    notes=(
+        "MIT licensed, open weights, zero API cost. Backends: ollama, vLLM or "
+        "llama.cpp; the OpenAI-compatible endpoint is http://localhost:11434/v1, "
+        "not the bare port.",
+        "Permitted role: proposing evidence records for the index, under "
+        "review. Never the autonomous cycle, which claims no model in its "
+        "path, and never research reasoning presented as a finding.",
+        "Not provisioned here: no ollama binary, no GPU, 15 GB RAM. Its "
+        "absence never blocks the kernel, benchmarks or evaluator.",
     ),
 )
 
@@ -130,7 +160,12 @@ LOCAL_LLM_RUNTIME = Provider(
 
 _REGISTRY: dict[str, Provider] = {
     provider.name: provider
-    for provider in (DETERMINISTIC_LOCAL, JEV_STRUCTURED_DECISION, LOCAL_LLM_RUNTIME)
+    for provider in (
+        DETERMINISTIC_LOCAL,
+        HERMES_AGENT,
+        JEV_STRUCTURED_DECISION,
+        LOCAL_LLM_RUNTIME,
+    )
 }
 
 DEFAULT_PROVIDER = DETERMINISTIC_LOCAL.name

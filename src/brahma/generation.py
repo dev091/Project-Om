@@ -1,0 +1,271 @@
+"""Brahma — sṛṣṭi. Bounded generation that cannot assert what it cannot link.
+
+`BrahmaEngine.enumerate_candidate_pathways` returns `[]` and says nothing
+about why. That is correct behaviour reported as silence: a caller cannot tell
+"no sourced input was supplied" from "the generator is a stub". This module
+makes the reason explicit and puts a bound on generation.
+
+Two rules from the texts (see docs/trimurti-engine-contract.md):
+
+**Creation is cyclical and bounded, not open-ended.** Brahma's day, a *kalpa*,
+ends in dissolution and the cycle repeats. So a generator declares its bound
+before it runs. An unbounded generator is not Brahma; it is precisely what
+Mahesh exists to refuse, and `MaheshEngine` rejects a plan carrying no
+declared bound.
+
+**A creator who overstates what he made loses standing.** In the Puranic
+contest over the infinite *jyotirliṅga*, Brahma claims to have reached the top
+and is cursed for the claim -- not for failing, since Vishnu also failed and
+said so. So a generated pathway may assert an evidence grade only where it
+links a source. That rule already lives in `CandidatePathway.__post_init__`;
+this module never constructs above SPECULATIVE without linkage, so the two
+agree by construction rather than by coincidence.
+
+**Nothing here invents chemistry.** A pathway is emitted only from a supplied
+`PathwaySeed` that already carries its own sourced assumption. Given no seeds,
+generation yields nothing and states that as the reason. Inventing a plausible
+pathway would be the fabrication this project forbids, and a plausible
+fabrication is worse than an empty list because it looks like progress.
+
+Self-improvement: Brahma records which seeds Mahesh refused and stops emitting
+that shape. The suppression set only grows -- see src/trimurti/improvement.py.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Iterable, Sequence
+
+from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchAssumption
+from src.trimurti.improvement import (
+    Direction,
+    ImprovementLedger,
+    Observation,
+    RuleDelta,
+)
+
+__all__ = ["GenerationReport", "Kalpa", "PathwaySeed", "PathwayGenerator"]
+
+
+@dataclass(frozen=True)
+class Kalpa:
+    """The declared bound on one generation cycle. Brahma's day.
+
+    Declared before generation, not discovered during it. `MaheshEngine`
+    refuses a plan that carries no bound, and this is the bound it means.
+    """
+
+    max_pathways: int
+    cycle_id: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.cycle_id, str) or not self.cycle_id.strip():
+            raise ValueError("a kalpa must be identified")
+        object.__setattr__(self, "cycle_id", self.cycle_id.strip())
+        if isinstance(self.max_pathways, bool) or not isinstance(
+            self.max_pathways, int
+        ):
+            raise ValueError("max_pathways must be an int")
+        if self.max_pathways <= 0:
+            raise ValueError(
+                "a kalpa bounds creation, so max_pathways must be positive; "
+                "zero or negative declares no cycle at all"
+            )
+
+    def as_plan_bound(self) -> dict[str, Any]:
+        """The bound in the vocabulary `MaheshEngine` reads."""
+        return {"max_generations": self.max_pathways}
+
+
+@dataclass(frozen=True)
+class PathwaySeed:
+    """An input a pathway may be generated from, carrying its own evidence.
+
+    The seed supplies the assumption. The generator never manufactures one,
+    which is what keeps it from asserting evidence that does not exist.
+    """
+
+    seed_id: str
+    name: str
+    description: str
+    assumption: ResearchAssumption
+    shape: str
+
+    def __post_init__(self) -> None:
+        for name in ("seed_id", "name", "description", "shape"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"seed {name} must be a non-empty string")
+            object.__setattr__(self, name, value.strip())
+        if not isinstance(self.assumption, ResearchAssumption):
+            raise ValueError("a seed carries a ResearchAssumption, not a claim")
+
+    @property
+    def is_sourced(self) -> bool:
+        return bool(getattr(self.assumption, "source_ids", None))
+
+
+@dataclass(frozen=True)
+class GenerationReport:
+    """What was generated, and — always — why anything was not.
+
+    An empty `pathways` with an empty `reasons` is refused: silence about
+    producing nothing is the defect this module was written to remove.
+    """
+
+    cycle_id: str
+    pathways: tuple[CandidatePathway, ...]
+    reasons: tuple[str, ...]
+    bound: int
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "pathways", tuple(self.pathways))
+        object.__setattr__(self, "reasons", tuple(self.reasons))
+        if not self.pathways and not self.reasons:
+            raise ValueError(
+                "generation produced nothing and gave no reason; a caller "
+                "cannot tell an empty input from a broken generator"
+            )
+        if len(self.pathways) > self.bound:
+            raise ValueError(
+                f"generated {len(self.pathways)} pathways against a declared "
+                f"bound of {self.bound}; the kalpa is the bound, not a hint"
+            )
+
+
+class PathwayGenerator:
+    """Bounded, evidence-only generation with a growing suppression set."""
+
+    def __init__(self, suppressed_shapes: Iterable[str] = ()) -> None:
+        if isinstance(suppressed_shapes, (str, bytes, bytearray)):
+            raise ValueError("suppressed_shapes must be a sequence of shapes")
+        self._suppressed: set[str] = {s.strip() for s in suppressed_shapes if s.strip()}
+        self.ledger = ImprovementLedger("brahma")
+
+    @property
+    def suppressed_shapes(self) -> tuple[str, ...]:
+        return tuple(sorted(self._suppressed))
+
+    def generate(self, seeds: Sequence[PathwaySeed], kalpa: Kalpa) -> GenerationReport:
+        """Emit at most `kalpa.max_pathways`, and say why anything was skipped."""
+        if isinstance(seeds, (str, bytes, bytearray)):
+            raise ValueError("seeds must be a sequence of PathwaySeed records")
+        # Materialised once. A generator is walked twice below, and the
+        # second walk saw nothing: the caller got "generation produced
+        # nothing and gave no reason" while their seed had in fact been
+        # validated and then consumed. `if not seeds` is also always False
+        # for a generator, so the empty case could not report itself either.
+        seeds = tuple(seeds)
+        # Checked before anything else, so a suppressed or unsourced seed
+        # cannot hide a clash: two seeds sharing an id produced two pathways
+        # sharing a pathway_id, and everything downstream keys on that id.
+        seen: set[str] = set()
+        for candidate in seeds:
+            if not isinstance(candidate, PathwaySeed):
+                raise ValueError("every seed must be a PathwaySeed record")
+            if candidate.seed_id in seen:
+                raise ValueError(
+                    f"duplicate seed_id {candidate.seed_id!r}; pathway ids are "
+                    "derived from it and the cycle keys observations, "
+                    "quarantines and verifications on them"
+                )
+            seen.add(candidate.seed_id)
+        pathways: list[CandidatePathway] = []
+        reasons: list[str] = []
+
+        if not seeds:
+            reasons.append(
+                "no seed supplied; nothing is generated from nothing, and "
+                "inventing a plausible pathway would assert evidence that "
+                "does not exist"
+            )
+
+        for seed in seeds:
+            # No type check here. The pass above has already rejected every
+            # non-PathwaySeed in this same materialised tuple, so a second
+            # copy of that guard is unreachable -- and an unreachable guard
+            # reads as load-bearing while mutating it changes nothing.
+            if seed.shape in self._suppressed:
+                reasons.append(f"seed {seed.seed_id}: shape {seed.shape!r} suppressed")
+                continue
+            if not seed.is_sourced:
+                # The jyotirliṅga rule. Not reaching a grade is fine; claiming
+                # it is not. An unsourced seed yields nothing rather than a
+                # SPECULATIVE placeholder that would still look like output.
+                reasons.append(
+                    f"seed {seed.seed_id}: assumption links no source, so no "
+                    "pathway may be asserted from it"
+                )
+                continue
+            if len(pathways) >= kalpa.max_pathways:
+                reasons.append(
+                    f"seed {seed.seed_id}: kalpa bound of {kalpa.max_pathways} "
+                    "reached; creation ends with the cycle"
+                )
+                continue
+            pathways.append(
+                CandidatePathway(
+                    pathway_id=f"{kalpa.cycle_id}:{seed.seed_id}",
+                    name=seed.name,
+                    description=seed.description,
+                    # SPECULATIVE at emission. A generator has performed no
+                    # measurement, so it has nothing to promote a grade with.
+                    # Vishnu measures; Brahma proposes.
+                    evidence_state=EvidenceState.SPECULATIVE,
+                    assumptions=[seed.assumption],
+                )
+            )
+
+        return GenerationReport(
+            cycle_id=kalpa.cycle_id,
+            pathways=tuple(pathways),
+            reasons=tuple(reasons),
+            bound=kalpa.max_pathways,
+        )
+
+    # -- self-improvement, ratcheted --------------------------------------
+
+    def observe_refusal(self, seed: PathwaySeed, hazards: Sequence[str], at: str) -> None:
+        """Record that Mahesh refused what this shape produced."""
+        if not hazards:
+            raise ValueError(
+                "a refusal with no hazard is not a refusal; record what was "
+                "wrong or record nothing"
+            )
+        self.ledger.observe(
+            Observation(
+                observed_at=at,
+                engine="brahma",
+                subject_id=seed.seed_id,
+                outcome="refused-by-mahesh",
+                detail={"shape": seed.shape, "hazards": tuple(hazards)},
+            )
+        )
+
+    def suppress(self, shape: str, at: str) -> RuleDelta:
+        """Stop emitting a shape, citing the refusals that motivated it.
+
+        This is a TIGHTEN: the suppression set only grows. Un-suppressing
+        would widen what Brahma emits, which the ledger refuses without an
+        authority this engine cannot grant itself.
+        """
+        shape = str(shape).strip()
+        if not shape:
+            raise ValueError("a suppressed shape must be named")
+        evidence = tuple(
+            o for o in self.ledger.observations if o.detail.get("shape") == shape
+        )
+        if not evidence:
+            raise ValueError(
+                f"no refusal recorded for shape {shape!r}; suppression has to "
+                "cite what went wrong"
+            )
+        delta = RuleDelta(
+            rule_id=f"suppress:{shape}",
+            direction=Direction.TIGHTEN,
+            description=f"stop emitting shape {shape!r} at {at}",
+            evidence=evidence,
+        )
+        self.ledger.propose(delta)
+        self._suppressed.add(shape)
+        return delta
