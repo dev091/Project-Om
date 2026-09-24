@@ -42,10 +42,17 @@ Every documented invocation is executed by
 `tests/test_quantum_skill_tools.py` from the repository root, so a command
 that stops working fails the suite rather than failing a reader.
 
-**Skill text is read when a session starts.** Editing an installed
-`SKILL.md` does not change what a session already has loaded; the new text
-arrives at the next session. The tools themselves are read at each
-invocation, so a tool fix takes effect immediately.
+**Both the text and the tools are read at invocation.** Editing an installed
+`SKILL.md` takes effect on the next invocation, in the same session. Verified
+by invoking a skill after a path fix and reading the new path back.
+
+An earlier note here claimed the text was cached at session start. It was
+wrong, and the mistake is worth keeping because it is an easy one: a skill
+invoked shortly before a fix showed the old text, and the obvious reading was
+caching. The real explanation was ordering -- the file still held the old text
+at that moment. Two observations, one of them misattributed, is not a
+mechanism. Check the file's content at the time of the call before concluding
+anything about caching.
 
 ## Two results that invert the obvious advice
 
