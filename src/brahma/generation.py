@@ -150,6 +150,12 @@ class PathwayGenerator:
         """Emit at most `kalpa.max_pathways`, and say why anything was skipped."""
         if isinstance(seeds, (str, bytes, bytearray)):
             raise ValueError("seeds must be a sequence of PathwaySeed records")
+        # Materialised once. A generator is walked twice below, and the
+        # second walk saw nothing: the caller got "generation produced
+        # nothing and gave no reason" while their seed had in fact been
+        # validated and then consumed. `if not seeds` is also always False
+        # for a generator, so the empty case could not report itself either.
+        seeds = tuple(seeds)
         # Checked before anything else, so a suppressed or unsourced seed
         # cannot hide a clash: two seeds sharing an id produced two pathways
         # sharing a pathway_id, and everything downstream keys on that id.
@@ -175,8 +181,10 @@ class PathwayGenerator:
             )
 
         for seed in seeds:
-            if not isinstance(seed, PathwaySeed):
-                raise ValueError("every seed must be a PathwaySeed record")
+            # No type check here. The pass above has already rejected every
+            # non-PathwaySeed in this same materialised tuple, so a second
+            # copy of that guard is unreachable -- and an unreachable guard
+            # reads as load-bearing while mutating it changes nothing.
             if seed.shape in self._suppressed:
                 reasons.append(f"seed {seed.seed_id}: shape {seed.shape!r} suppressed")
                 continue
