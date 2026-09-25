@@ -66,17 +66,34 @@ jobs:
           python -B -m src.trimurti.autonomy "$DATE" --write
 
       - name: Verify the run was deterministic
-        # Regenerate and compare. A report that differs between two runs of
-        # the same inputs means something non-deterministic entered the path,
-        # and that is worth failing the job over.
+        # TWO checks, because the previous single one was neither.
+        #
+        # It diffed the written journal entry against the stdout of a second
+        # run -- two different code paths -- and called that determinism. It
+        # never ran the same path twice, so real non-determinism in the
+        # written path would have gone unseen, while a one-byte formatting
+        # difference between the paths failed the first scheduled run
+        # (36132018712). Both are worth catching; neither is the other.
         run: |
           set -euo pipefail
           DATE="${{ steps.when.outputs.date }}"
           if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
           FILE="research/autonomy/journal/$DATE.md"
           [ -f "$FILE" ] || exit 0
-          python -B -m src.trimurti.autonomy "$DATE" > /tmp/regenerated.md
-          diff -u "$FILE" /tmp/regenerated.md
+
+          # 1. Determinism: the same path, twice, same bytes.
+          python -B -m src.trimurti.autonomy "$DATE" > /tmp/first.md
+          python -B -m src.trimurti.autonomy "$DATE" > /tmp/second.md
+          if ! diff -u /tmp/first.md /tmp/second.md; then
+            echo "::error::two runs of the same inputs produced different bytes"
+            exit 1
+          fi
+
+          # 2. Path agreement: what was written is what is printed.
+          if ! diff -u "$FILE" /tmp/first.md; then
+            echo "::error::the written journal entry differs from a regenerated one"
+            exit 1
+          fi
 
       - name: Commit the report
         run: |

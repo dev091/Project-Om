@@ -1,8 +1,48 @@
 # Project-Om — working rules
 
-Quantum-physics + AI research system. Goal is physical creation pathways, not
-research alone. Council of 13 declared teams; `agents/council.yaml` is the
-registry, `src/council/router.py` routes.
+**Read `docs/PROJECT-OM.md` first.** It states the purpose and how the brain
+works, and it exists because a previous session spent a long time on wrong
+assumptions about both.
+
+Project Om turns **human intent into physical reality by scientific method**,
+joining quantum physics, AI, materials science and biology to work out how a
+thing can be **assembled at the atom level**. Serious research with a physical
+objective — everything today is digital, and that is the current stage, not
+the destination.
+
+**Trimurti is the brain, not three modules with mythological names.**
+Brahma **plans**, Vishnu **verifies**, Mahesh **protects** — detecting
+uncontrolled or harmful growth and containing it. They are the core of the
+whole project. The Council of 13 declared teams (`agents/council.yaml`,
+routed by `src/council/router.py`), `om_dsl` and the evidence layer are the
+body and senses.
+
+**Hardware is coming.** Quantum simulation, circuit simulation, product and
+tissue creation will need it. It is absent today; do not mistake that for a
+decision that it stays absent.
+
+**The reference target is a real, specified orange** — not an image, mesh,
+model, coloured sphere, flavour mix or recipe. Intermediate outputs are
+useful; calling one "the orange" changes the goal. Target-equivalent orange
+≠ biological clone ≠ perfect copy of unknown quantum states.
+
+**Never answer "impossible" — and never treat conservation-compatibility as
+sufficiency.** Energy accounting establishes neither mechanism nor
+controllability, and quantum limits such as no-cloning escape it entirely.
+Carry the ladder and do not let the first status stand for the last:
+
+    no known prohibition -> mechanism proposed -> model-supported
+      -> experimentally demonstrated -> reproduced in OM
+
+`Speculative` means *nobody has shown it yet*, never *it cannot be done*. An
+unknown mechanism is a **research question**, not just an expensive
+engineering problem. Whenever something is graded Frontier or Speculative,
+name what would move it: the experiment, the measurement, the missing number.
+
+**Keep the three matter tracks apart** — transforming existing matter,
+changing nuclear identity, and particle production from energy. Electron–
+positron pairs are not a requested atom inventory; fleeting gold nuclei are
+not a gold object.
 
 ## Standing constraints — these do not expire
 
