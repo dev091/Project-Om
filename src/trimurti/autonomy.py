@@ -317,6 +317,21 @@ def render_report(charter: AutonomousCharter, result: CycleResult, date: str) ->
     return "\n".join(lines)
 
 
+def as_document(report: str) -> str:
+    """The one on-disk and on-stdout form: exactly one trailing newline.
+
+    Both output paths go through here, so they cannot drift apart. They had:
+    `print(report)` appended a newline and `Path.write_text(report)` did not,
+    so the written journal entry and a regenerated one differed by one byte
+    and the first scheduled run of the daily cycle failed on it
+    (run 36132018712, 2026-09-25T11:55:30Z).
+
+    A POSIX text file ends with a newline, so that is the form chosen; what
+    matters more is that it is chosen **once**.
+    """
+    return report.rstrip("\n") + "\n"
+
+
 class DailyRunner:
     """Runs one cycle and writes one dated report. Nothing else."""
 
@@ -382,7 +397,7 @@ class DailyRunner:
                 f"{path} already exists. The journal is append-only: a run "
                 "that can revise yesterday's finding can quietly erase one."
             )
-        path.write_text(report, encoding="utf-8")
+        path.write_text(as_document(report), encoding="utf-8")
         return path
 
 
@@ -402,7 +417,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.write:
         print(f"wrote {runner.write(args.date, report)}")
     else:
-        print(report)
+        # `end=""` because as_document already carries the trailing newline.
+        # `print(report)` appended a second one, and that one byte failed the
+        # first scheduled run -- see as_document.
+        print(as_document(report), end="")
     return 0
 
 
