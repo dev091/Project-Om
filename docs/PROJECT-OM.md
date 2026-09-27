@@ -161,6 +161,12 @@ champion; production changes only by reviewed commit. When it saturates it
 says so and names the harder benchmark it needs, because choosing the exam
 is the evaluator's call. Ledger and status: `research/improvement/`.
 
+A second track, `src/quantum/improve.py`, asks whether quantum-inspired
+annealing beats classical on a CPU at an equal budget, against an
+uncoupled-replica control, under the same discipline. So far: no separable
+difference. See `docs/quantum-on-cpu.md` for what the CPU quantum toolkit
+(`src/quantum/`: exact state-vector, MPS, annealing) can and cannot do.
+
 Cycle 1 was a **REJECT**: the chosen detector caught 88.6% of drift against
 the production rule's 33.0% on the holdout, but its false-alarm upper bound
 was 5.83% against a declared 5%. It stays a REJECT.

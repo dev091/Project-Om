@@ -6,6 +6,10 @@ and cannot fool itself about whether it improved.
 Code: `src/trimurti/selfimprove.py`. Tests: `tests/test_selfimprove_loop.py`.
 Runs in `.github/workflows/om-daily-cycle.yml`, after the daily cycle.
 
+A second track with the same discipline lives in `quantum/`: quantum-inspired
+vs classical annealing at equal budget (`src/quantum/improve.py`,
+`docs/quantum-on-cpu.md`).
+
 ## One cycle
 
     ledger (every past cycle)

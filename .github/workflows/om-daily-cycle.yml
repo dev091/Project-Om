@@ -113,6 +113,21 @@ jobs:
           python -B -m src.trimurti.selfimprove advance "$DATE"
           python -B -m src.trimurti.selfimprove verify
 
+      - name: Quantum-inspired annealing cycle
+        # Second track, same discipline: SQA vs SA at an equal budget of spin
+        # updates on planted instances with known ground energy. Records
+        # whether the chosen method beats the tuned classical rival, not
+        # just the default. CPU only; no quantum hardware is involved.
+        run: |
+          set -euo pipefail
+          DATE="${{ steps.when.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
+          # One replay, after the append: it covers every earlier entry too.
+          # About 11 s per entry, so this grows by ~11 s a day; at a year it
+          # is ~1 h and needs a cheaper schedule, not a skipped check.
+          python -B -m src.quantum.improve advance "$DATE"
+          python -B -m src.quantum.improve verify
+
       - name: Commit the report
         run: |
           set -euo pipefail
