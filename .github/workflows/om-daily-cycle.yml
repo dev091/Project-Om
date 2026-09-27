@@ -95,19 +95,53 @@ jobs:
             exit 1
           fi
 
+      - name: Self-improvement cycle
+        # One measured improvement cycle per date: the proposer plans from
+        # the ledger, candidates are scored on a fresh dev set, one is chosen,
+        # and it meets a fresh sealed holdout once. RETAIN / REJECT /
+        # NO_CHANGE are all correct outcomes and all get committed.
+        #
+        # The ledger is replayed BEFORE the new entry -- an edited or
+        # relabelled past cycle stops the job -- and again after, so the new
+        # entry must reproduce from its own record before it lands. A RETAIN
+        # changes the loop's champion, never src/vishnu/memory.py.
+        run: |
+          set -euo pipefail
+          DATE="${{ steps.when.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
+          python -B -m src.trimurti.selfimprove verify
+          python -B -m src.trimurti.selfimprove advance "$DATE"
+          python -B -m src.trimurti.selfimprove verify
+
+      - name: Quantum-inspired annealing cycle
+        # Second track, same discipline: SQA vs SA at an equal budget of spin
+        # updates on planted instances with known ground energy. Records
+        # whether the chosen method beats the tuned classical rival, not
+        # just the default. CPU only; no quantum hardware is involved.
+        run: |
+          set -euo pipefail
+          DATE="${{ steps.when.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE="$(date -u +%Y-%m-%d)"; fi
+          # One replay, after the append: it covers every earlier entry too.
+          # About 11 s per entry, so this grows by ~11 s a day; at a year it
+          # is ~1 h and needs a cheaper schedule, not a skipped check.
+          python -B -m src.quantum.improve advance "$DATE"
+          python -B -m src.quantum.improve verify
+
       - name: Commit the report
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain research/autonomy/journal)" ]; then
+          if [ -z "$(git status --porcelain research/autonomy/journal research/improvement)" ]; then
             echo "no new report"
             exit 0
           fi
           git config user.name "om-daily-cycle"
           git config user.email "noreply@anthropic.com"
-          git add research/autonomy/journal
+          git add research/autonomy/journal research/improvement
           git commit -m "ops: autonomous cycle report $(date -u +%Y-%m-%d)
 
           Produced by .github/workflows/om-daily-cycle.yml with no model in
           the path. Regenerated and diffed against itself in the same job, so
-          a non-deterministic report fails rather than lands."
+          a non-deterministic report fails rather than lands. The
+          self-improvement ledger was replayed before and after its new entry."
           git push

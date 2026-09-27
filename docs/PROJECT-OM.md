@@ -145,6 +145,32 @@ Mahesh's hazard set has no `forget`. Brahma's suppression set has no
 verifier that widens its tolerance until the observations fit has stopped
 verifying.
 
+### The measured loop that runs itself
+
+`src/trimurti/selfimprove.py` improves one of the brain's own rules —
+Vishnu's drift detector first — once a day, inside
+`.github/workflows/om-daily-cycle.yml`, with nobody asking. The **evaluator
+is stronger than the generator**: a proposer plans candidates from the
+ledger of past cycles, they are scored on a fresh dev set, one is chosen, and
+it meets a fresh sealed holdout exactly once. RETAIN, REJECT and NO_CHANGE
+are all correct outcomes. What the loop learns (a dev margin from observed
+optimism, where to search, when to widen) only ever makes it stricter, and it
+cannot change its own rule, alpha, benchmark or baseline — `verify` replays
+every ledger entry and refuses any of those. A RETAIN becomes the loop's
+champion; production changes only by reviewed commit. When it saturates it
+says so and names the harder benchmark it needs, because choosing the exam
+is the evaluator's call. Ledger and status: `research/improvement/`.
+
+A second track, `src/quantum/improve.py`, asks whether quantum-inspired
+annealing beats classical on a CPU at an equal budget, against an
+uncoupled-replica control, under the same discipline. So far: no separable
+difference. See `docs/quantum-on-cpu.md` for what the CPU quantum toolkit
+(`src/quantum/`: exact state-vector, MPS, annealing) can and cannot do.
+
+Cycle 1 was a **REJECT**: the chosen detector caught 88.6% of drift against
+the production rule's 33.0% on the holdout, but its false-alarm upper bound
+was 5.83% against a declared 5%. It stays a REJECT.
+
 ## Why the strictness serves the ambition
 
 This project refuses a lot: unmeasured rates, unsourced claims, unbounded
