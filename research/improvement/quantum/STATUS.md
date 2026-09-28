@@ -7,3 +7,4 @@ Champion: `replicas(P=5,sweeps=20,beta=3)` (classical)
 | cycle | date | decision | dev pick | dev pick holdout | best quantum-inspired holdout | best classical holdout | quantum-inspired vs classical |
 |---|---|---|---|---|---|---|---|
 | QANNEAL-0001 | 2026-09-27 | RETAIN | `replicas(P=5,sweeps=20,beta=3)` | 173/320 = 54.06% [48.59%, 59.44%] | 189/320 = 59.06% [53.60%, 64.31%] | 173/320 = 54.06% [48.59%, 59.44%] | no separable difference (intervals overlap) |
+| QANNEAL-0002 | 2026-09-28 | NO_CHANGE | `sa(sweeps=100,b=0.3->3)` | — | — | — | not tested (no holdout this cycle) |
