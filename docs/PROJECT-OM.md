@@ -116,6 +116,18 @@ not a failure — it is unmeasured**, and it is reported as such. A verifier
 that treats "I did not check" as "fine" is worse than no verifier, because it
 manufactures confidence.
 
+**Tolerance belongs to the specification; uncertainty belongs to the
+measurement**, and Vishnu keeps them apart. With a declared expanded
+uncertainty U the verdict is guard-banded: within only if d + U ≤ L,
+exceeded only if d − U > L, otherwise **inconclusive** — neither a pass nor a
+failure. An honest increase in U is always accepted; a decrease claims a
+better measurement and needs authority. Without a declared U the deviation is
+judged as if U were zero — and the result and the daily report say so.
+
+A crash is not a verdict either. An engine call that raises is recorded as a
+fail-closed **ERROR**: nothing that errored at the gate is admitted or
+refused, and nothing that errored at the verifier counts as measured.
+
 Vishnu also remembers. A measurement walking steadily toward its limit across
 cycles — 18.1, 18.4, 18.7 against a limit of 19 — reads as "within tolerance"
 on every single report. `src/vishnu/memory.py` catches the *direction*. That
@@ -140,10 +152,18 @@ All three engines learn. The direction is constrained:
 > An engine may **tighten** itself on recorded evidence.
 > **Loosening requires an authority it cannot grant itself.**
 
-Mahesh's hazard set has no `forget`. Brahma's suppression set has no
-`unsuppress`. A gate that widens its own permissions is not a gate, and a
-verifier that widens its tolerance until the observations fit has stopped
-verifying.
+Neither Mahesh nor Brahma can forget, on its own authority, what it learned.
+A gate that widens its own permissions is not a gate, and a verifier that
+widens its tolerance until the observations fit has stopped verifying.
+
+The ratchet has exactly one door, because a hazard or suppression learned in
+error would otherwise stay forever and enough of them make the programme
+inert: an `IndependentReview` — a named reviewer who is not the engine, a
+finding, and what was examined — can withdraw a *learned* hazard or
+suppression, recorded as a LOOSEN on the reviewer's authority. It is not
+re-learned from the evidence the review examined, only from what is recorded
+after it. Declared hazards change only in code. A tolerance widens only by a
+declared `SpecificationRevision` naming who approved it.
 
 ### The measured loop that runs itself
 

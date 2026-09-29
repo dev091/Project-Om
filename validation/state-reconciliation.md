@@ -121,6 +121,37 @@ Four kinds, deliberately not mixed.
 produced **0 quarantines**, so no hazard has accumulated. They are queued, not
 urgent — and that is why ORANGE-P01 was done first.
 
+**Status, 2026-09-28 — all four closed in code, on branch
+`claude/om-provider-model-check`: implemented and tested, not yet reviewed,
+merged or CI-verified.** Each was written test-first and pinned with
+hand-written semantic mutants:
+
+| Defect | Closed by | Commit |
+|---|---|---|
+| False-positive hazard permanent | `IndependentReview`; `MaheshEngine.revise_growth_mode` and `PathwayGenerator.revise_suppression` withdraw a *learned* rule as a LOOSEN on the reviewer's authority; re-learning needs evidence recorded after the review | `276b2f54` |
+| No-result reasons free text | `NoResultKind` (only the four kinds something produces: missing evidence, suppressed, budget exhausted, absent adapter) and `GenerationReport.reason_counts()`; unclassified reasons refused | `a72eef49` |
+| Tolerance and uncertainty conflated | `MeasurementUncertainty`; guard-banded verdict with a new INCONCLUSIVE outcome; `revise_uncertainty` (increase = tighten, decrease needs authority); `revise_tolerance` only with a `SpecificationRevision` | `03c7bab3` |
+| No fail-closed ERROR | `EngineError` in `TrimurtiCycle`: an error at the gate admits and quarantines nothing; an error at the verifier measures nothing; the daily report counts them | `9a976de7` |
+
+Two more defects were found and closed on the same branch: a local model
+provider reported AVAILABLE with the `ollama` binary present and **zero
+models pulled** (`94e1743b`), and on Windows the suite reported 47 failures
+that were path-separator and text-encoding artefacts, not code faults
+(`c640e37a`).
+
+What this does **not** mean. Verified on the owner's Windows machine,
+CPython **3.14.3**: 1138 tests, OK, 1 skipped (the water byte-identity check,
+which runs only on the pin). Not yet run on the CI pin **3.12.14**. Mutation:
+**125** hand-written semantic mutants of the new rules, **123 killed**, 2
+equivalent and named as such; 0 non-equivalent survivors bounds survival at
+**≤ 3.03%** (95%). The repository's full `mutate_guards.py` sweep was not
+re-run. Nothing here was independently reviewed — one model's work.
+
+One decision is the owner's, and was deliberately not taken: a key with **no
+declared uncertainty** is still judged as if U were zero (flagged in every
+result and report). Making it block a pass is standing constraint 7 applied
+strictly, and it changes what "verified" means everywhere.
+
 ### 2.2 Missing science — research, not engineering
 
 | Gap | What would move it |
@@ -138,7 +169,7 @@ urgent — and that is why ORANGE-P01 was done first.
 | **Vishnu `NOT_GRANTED`** | `safety` is permanently UNKNOWN, so `is_feasible` is unreachable at v0 by construction |
 | **Mahesh `DIGITAL_ONLY`** | No physical actuation |
 | **v0.1 contract freeze** | Phase 1's last open gate |
-| **No provisioned model** | Hermes needs `ollama` (local, allowed); Jev needs credentials and is paid (blocked by standing constraint). Nothing can add evidence autonomously |
+| **No provisioned model** | Hermes needs `ollama` (local, allowed) **and a named, pulled model** (`OM_HERMES_MODEL`). On the owner's machine ollama is installed with zero models; it has 15.7 GB RAM and an integrated GPU, so Hermes 4.3 36B (~21.8 GB at Q4_K_M) does not fit, while a 7–8B model at 4-bit would. Jev needs credentials and is paid (blocked by standing constraint). Nothing can add evidence autonomously |
 | **No hardware** | Quantum simulation, circuit simulation, tissue creation all need it |
 
 ### 2.4 Future scope — named so it is not mistaken for a blocker
