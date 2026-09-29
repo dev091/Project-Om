@@ -144,8 +144,15 @@ CPython **3.14.3**: 1138 tests, OK, 1 skipped (the water byte-identity check,
 which runs only on the pin). Not yet run on the CI pin **3.12.14**. Mutation:
 **125** hand-written semantic mutants of the new rules, **123 killed**, 2
 equivalent and named as such; 0 non-equivalent survivors bounds survival at
-**≤ 3.03%** (95%). The repository's full `mutate_guards.py` sweep was not
-re-run. Nothing here was independently reviewed — one model's work.
+**≤ 3.03%** (95%). The repository's own guard-removal sweep
+(`scripts/mutate_guards.py`, full suite per mutant, in a separate worktree,
+baseline green under the tool's minimal environment first) was then run on
+every module this branch touches: **111/111 guards killed** — providers 3,
+improvement 17, brahma/core 3, cycle 13, autonomy 7, generation 21,
+mahesh/core 15, vishnu/core 32 — survival **≤ 3.35%** (95%). That covers the
+eight touched modules, not the whole of `src/`; the repository-wide table in
+`validation/mutation-sweep-src.md` is not re-measured by this. Nothing here
+was independently reviewed — one model's work.
 
 One decision is the owner's, and was deliberately not taken: a key with **no
 declared uncertainty** is still judged as if U were zero (flagged in every
