@@ -28,7 +28,9 @@ pathway would be the fabrication this project forbids, and a plausible
 fabrication is worse than an empty list because it looks like progress.
 
 Self-improvement: Brahma records which seeds Mahesh refused and stops emitting
-that shape. The suppression set only grows -- see src/trimurti/improvement.py.
+that shape. On its own authority the suppression set only grows -- see
+src/trimurti/improvement.py; only an IndependentReview can withdraw a learned
+suppression (revise_suppression).
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchAssumpti
 from src.trimurti.improvement import (
     Direction,
     ImprovementLedger,
+    IndependentReview,
     Observation,
     RuleDelta,
 )
@@ -222,6 +225,10 @@ class PathwayGenerator:
         if isinstance(suppressed_shapes, (str, bytes, bytearray)):
             raise ValueError("suppressed_shapes must be a sequence of shapes")
         self._suppressed: set[str] = {s.strip() for s in suppressed_shapes if s.strip()}
+        # Suppressions learned from Mahesh's refusals, kept apart from the
+        # ones this generator was constructed with: only a learned one can be
+        # withdrawn on review. See revise_suppression.
+        self._learned_shapes: set[str] = set()
         self.ledger = ImprovementLedger("brahma")
 
     @property
@@ -344,20 +351,34 @@ class PathwayGenerator:
     def suppress(self, shape: str, at: str) -> RuleDelta:
         """Stop emitting a shape, citing the refusals that motivated it.
 
-        This is a TIGHTEN: the suppression set only grows. Un-suppressing
-        would widen what Brahma emits, which the ledger refuses without an
-        authority this engine cannot grant itself.
+        This is a TIGHTEN. Brahma itself cannot un-suppress: that would widen
+        what it emits, which the ledger refuses without an authority this
+        engine cannot grant itself. The one way out is `revise_suppression`,
+        with an IndependentReview whose reviewer is not Brahma -- and after
+        one, only refusals recorded later can suppress the shape again.
         """
         shape = str(shape).strip()
         if not shape:
             raise ValueError("a suppressed shape must be named")
+        observations = self.ledger.observations
+        last_review = max(
+            (
+                i
+                for i, o in enumerate(observations)
+                if o.detail.get("withdrawn_shape") == shape
+            ),
+            default=-1,
+        )
         evidence = tuple(
-            o for o in self.ledger.observations if o.detail.get("shape") == shape
+            o
+            for i, o in enumerate(observations)
+            if i > last_review and o.detail.get("shape") == shape
         )
         if not evidence:
+            since = " since its independent review" if last_review >= 0 else ""
             raise ValueError(
-                f"no refusal recorded for shape {shape!r}; suppression has to "
-                "cite what went wrong"
+                f"no refusal recorded for shape {shape!r}{since}; suppression "
+                "has to cite what went wrong"
             )
         delta = RuleDelta(
             rule_id=f"suppress:{shape}",
@@ -367,4 +388,57 @@ class PathwayGenerator:
         )
         self.ledger.propose(delta)
         self._suppressed.add(shape)
+        self._learned_shapes.add(shape)
+        return delta
+
+    def revise_suppression(
+        self, shape: str, review: IndependentReview, at: str
+    ) -> RuleDelta:
+        """Withdraw a learned suppression that independent review found false.
+
+        A hypothesis suppressed in error would otherwise never be proposed
+        again, and enough of those leave Brahma with nothing to propose. The
+        withdrawal is a LOOSEN on the reviewer's authority -- never Brahma's
+        -- recorded under `withdrawn_shape` so it never counts as a refusal.
+        A shape suppressed at construction was declared by whoever built this
+        generator, and is not withdrawable here.
+        """
+        if not isinstance(review, IndependentReview):
+            raise ValueError(
+                "a learned suppression is withdrawn only by an IndependentReview"
+            )
+        review.require_independent_of("brahma")
+        shape = str(shape).strip()
+        if shape not in self._learned_shapes:
+            if shape in self._suppressed:
+                raise ValueError(
+                    f"{shape!r} was suppressed at construction, not learned; it "
+                    "changes where the generator is built, not by a runtime review"
+                )
+            raise ValueError(f"no learned suppression {shape!r} to withdraw")
+        record = Observation(
+            observed_at=at,
+            engine="brahma",
+            subject_id=review.review_id,
+            outcome="suppression-withdrawn-on-review",
+            detail={
+                "withdrawn_shape": shape,
+                "reviewer": review.reviewer,
+                "finding": review.finding,
+                "examined": review.examined,
+            },
+        )
+        self.ledger.observe(record)
+        delta = RuleDelta(
+            rule_id=f"suppress:{shape}",
+            direction=Direction.LOOSEN,
+            description=(
+                f"withdraw learned suppression of {shape!r} on review "
+                f"{review.review_id} by {review.reviewer} at {at}"
+            ),
+            evidence=(record,),
+        )
+        self.ledger.propose(delta, authority=review.reviewer)
+        self._suppressed.discard(shape)
+        self._learned_shapes.discard(shape)
         return delta

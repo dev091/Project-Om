@@ -36,6 +36,7 @@ from typing import Any, Mapping
 __all__ = [
     "Direction",
     "ImprovementLedger",
+    "IndependentReview",
     "LoosenRequiresAuthority",
     "Observation",
     "RuleDelta",
@@ -118,6 +119,52 @@ class RuleDelta:
             if not isinstance(item, Observation):
                 raise ValueError("evidence entries must be Observation records")
         object.__setattr__(self, "evidence", evidence)
+
+
+@dataclass(frozen=True)
+class IndependentReview:
+    """A documented review that withdraws a learned rule. Never the engine's own.
+
+    The ratchet lets an engine tighten on evidence and refuses any loosening
+    without an authority the engine cannot grant itself. That is right, and
+    on its own it has one failure mode: a hazard learned in error, or a
+    hypothesis suppressed in error, stays forever, and enough of them make
+    the programme inert. This record is the way back, and the only one: a
+    named reviewer who is not the engine, a stated finding, and what was
+    examined. The reviewer is the authority the ledger records.
+
+    It withdraws *learned* rules only. What an engine was born knowing
+    changes by a reviewed change to the code, not by a runtime record.
+    """
+
+    review_id: str
+    reviewer: str
+    finding: str
+    examined: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        for name in ("review_id", "reviewer", "finding"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"an independent review names its {name}")
+            object.__setattr__(self, name, value.strip())
+        if isinstance(self.examined, (str, bytes, bytearray)):
+            raise ValueError("examined must be a sequence of ids, not one string")
+        examined = tuple(self.examined)
+        if not examined or not all(isinstance(e, str) and e.strip() for e in examined):
+            raise ValueError(
+                "a review states what it examined; a finding that examined "
+                "nothing is an opinion"
+            )
+        object.__setattr__(self, "examined", tuple(e.strip() for e in examined))
+
+    def require_independent_of(self, engine: str) -> None:
+        """Refuse a review written by the engine whose learning it withdraws."""
+        if self.reviewer.lower() == str(engine).strip().lower():
+            raise ValueError(
+                f"{engine} cannot review its own learning; an engine that can "
+                "withdraw its own rules has no ratchet"
+            )
 
 
 class ImprovementLedger:

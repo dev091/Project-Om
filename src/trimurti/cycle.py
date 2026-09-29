@@ -16,8 +16,9 @@ measuring a hazardous plan is itself an act on it, and because a verifier that
 reports "within tolerance" on something the gate refused produces exactly the
 sentence a reader will quote out of context.
 
-Brahma learns last, from what Mahesh refused. Only tightening: the suppression
-set grows and there is no way back. See improvement.py.
+Brahma learns last, from what Mahesh refused. Only tightening: the cycle never
+shrinks the suppression set. The one way back is outside the cycle -- an
+IndependentReview (see improvement.py), never the engines themselves.
 """
 
 from __future__ import annotations

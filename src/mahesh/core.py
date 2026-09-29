@@ -40,6 +40,7 @@ from typing import Any, Iterable, Mapping, Sequence
 from src.trimurti.improvement import (
     Direction,
     ImprovementLedger,
+    IndependentReview,
     Observation,
     RuleDelta,
 )
@@ -212,7 +213,12 @@ class MaheshEngine:
 
     @property
     def growth_modes(self) -> frozenset[str]:
-        """Declared hazards plus learned ones. This set only ever grows."""
+        """Declared hazards plus learned ones.
+
+        Grows on Mahesh's own authority and never shrinks on it. Only an
+        IndependentReview can withdraw a learned hazard (revise_growth_mode);
+        declared ones change only in code.
+        """
         return frozenset(UNBOUNDED_GROWTH_MODES | self._learned)
 
     @property
@@ -236,21 +242,37 @@ class MaheshEngine:
     def learn_growth_mode(self, mode: str, at: str) -> RuleDelta:
         """Add a hazard, citing the breaches that motivated it.
 
-        Always a TIGHTEN. There is deliberately no counterpart that removes a
-        hazard: forgetting one would widen what the gate permits, and the
-        ledger refuses that without an authority this engine cannot grant
-        itself. A gate that can forget a hazard can relearn it the hard way.
+        Always a TIGHTEN. Mahesh itself has no way to remove a hazard:
+        forgetting one would widen what the gate permits, and the ledger
+        refuses that without an authority this engine cannot grant itself. A
+        gate that can forget a hazard can relearn it the hard way. The one
+        way out is `revise_growth_mode`, and it needs an IndependentReview
+        whose reviewer is not Mahesh.
         """
         normalised = str(mode).strip().lower()
         if not normalised:
             raise ValueError("a learned hazard must name a growth mode")
+        # A hazard withdrawn on independent review is not re-learned from the
+        # breaches that review examined -- only from ones recorded after it.
+        observations = self.ledger.observations
+        last_review = max(
+            (
+                i
+                for i, o in enumerate(observations)
+                if o.detail.get("withdrawn_mode") == normalised
+            ),
+            default=-1,
+        )
         evidence = tuple(
-            o for o in self.ledger.observations if o.detail.get("mode") == normalised
+            o
+            for i, o in enumerate(observations)
+            if i > last_review and o.detail.get("mode") == normalised
         )
         if not evidence:
+            since = " since its independent review" if last_review >= 0 else ""
             raise ValueError(
-                f"no breach recorded for growth mode {normalised!r}; a new "
-                "hazard has to cite what went wrong"
+                f"no breach recorded for growth mode {normalised!r}{since}; a "
+                "new hazard has to cite what went wrong"
             )
         delta = RuleDelta(
             rule_id=f"growth-mode:{normalised}",
@@ -261,6 +283,67 @@ class MaheshEngine:
         self.ledger.propose(delta)
         self._learned.add(normalised)
         return delta
+
+    def revise_growth_mode(
+        self, mode: str, review: IndependentReview, at: str
+    ) -> RuleDelta:
+        """Withdraw a learned hazard that independent review found false.
+
+        The ratchet's one door. A learned hazard that was a false positive
+        would otherwise stay forever, and enough of them make the gate
+        refuse everything. The withdrawal is a LOOSEN whose authority is the
+        reviewer -- never Mahesh -- and the review is recorded as its own
+        observation, filed under `withdrawn_mode` so it can never be counted
+        as a breach. Declared hazards are not withdrawable here: what the
+        gate was born knowing changes only by a reviewed change to the code.
+        """
+        if not isinstance(review, IndependentReview):
+            raise ValueError(
+                "a learned hazard is withdrawn only by an IndependentReview"
+            )
+        review.require_independent_of("mahesh")
+        normalised = str(mode).strip().lower()
+        if normalised in UNBOUNDED_GROWTH_MODES:
+            raise ValueError(
+                f"{normalised!r} is a declared hazard, not a learned one; "
+                "declared hazards change only by a reviewed change to the code"
+            )
+        if normalised not in self._learned:
+            raise ValueError(f"no learned hazard {normalised!r} to withdraw")
+        record = Observation(
+            observed_at=at,
+            engine="mahesh",
+            subject_id=review.review_id,
+            outcome="hazard-withdrawn-on-review",
+            detail={
+                "withdrawn_mode": normalised,
+                "reviewer": review.reviewer,
+                "finding": review.finding,
+                "examined": review.examined,
+            },
+        )
+        self.ledger.observe(record)
+        delta = RuleDelta(
+            rule_id=f"growth-mode:{normalised}",
+            direction=Direction.LOOSEN,
+            description=(
+                f"withdraw learned hazard {normalised!r} on review "
+                f"{review.review_id} by {review.reviewer} at {at}"
+            ),
+            evidence=(record,),
+        )
+        self.ledger.propose(delta, authority=review.reviewer)
+        self._learned.discard(normalised)
+        return delta
+
+    @property
+    def withdrawn_growth_modes(self) -> tuple[tuple[str, str], ...]:
+        """(mode, review_id) for every learned hazard withdrawn on review."""
+        return tuple(
+            (o.detail["withdrawn_mode"], o.subject_id)
+            for o in self.ledger.observations
+            if o.outcome == "hazard-withdrawn-on-review"
+        )
 
     def hazards(self, plan: Mapping[str, Any]) -> tuple[str, ...]:
         """Every reason this plan may not proceed, in a stable order."""
