@@ -497,7 +497,7 @@ class ImproveLedgerTests(unittest.TestCase):
         cls.snapshots = []
         for day in ("2026-09-27", "2026-09-28"):
             advance(cls.ledger, cls.dir, day, SMALL)
-            cls.snapshots.append(cls.ledger.read_text())
+            cls.snapshots.append(cls.ledger.read_text(encoding="utf-8"))
 
     @classmethod
     def tearDownClass(cls):
@@ -506,7 +506,7 @@ class ImproveLedgerTests(unittest.TestCase):
     def test_append_only_and_one_per_date(self):
         self.assertTrue(self.snapshots[1].startswith(self.snapshots[0]))
         self.assertIsNone(advance(self.ledger, self.dir, "2026-09-28", SMALL))
-        self.assertEqual(self.ledger.read_text(), self.snapshots[1])
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), self.snapshots[1])
         with self.assertRaises(ValueError):
             advance(self.ledger, self.dir, "28 Sep", SMALL)
 
@@ -514,16 +514,16 @@ class ImproveLedgerTests(unittest.TestCase):
         self.assertEqual(verify_ledger(self.ledger, SMALL), 2)
 
     def test_second_cycle_beats_the_champion_of_the_first(self):
-        lines = [json.loads(x) for x in self.ledger.read_text().splitlines()]
+        lines = [json.loads(x) for x in self.ledger.read_text(encoding="utf-8").splitlines()]
         self.assertEqual(lines[1]["baseline_spec"], champion(lines[:1], SMALL))
 
     def tamper(self, index, edit):
-        lines = self.ledger.read_text().splitlines()
+        lines = self.ledger.read_text(encoding="utf-8").splitlines()
         record = json.loads(lines[index])
         edit(record)
         lines[index] = json.dumps(record, sort_keys=True)
         path = self.dir / "t.jsonl"
-        path.write_text("\n".join(lines) + "\n")
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return path
 
     def test_verify_catches_tampering(self):
@@ -547,15 +547,15 @@ class ImproveLedgerTests(unittest.TestCase):
                 verify_ledger(self.tamper(index, edit), SMALL)
 
     def test_verify_catches_a_dropped_entry(self):
-        lines = self.ledger.read_text().splitlines()
+        lines = self.ledger.read_text(encoding="utf-8").splitlines()
         path = self.dir / "dropped.jsonl"
-        path.write_text(lines[1] + "\n")
+        path.write_text(lines[1] + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "ledger entry 1 is QANNEAL-0002"):
             verify_ledger(path, SMALL)
 
     def test_reports_written(self):
         self.assertTrue((self.dir / "QANNEAL-0001.md").exists())
-        self.assertIn("QANNEAL-0002", (self.dir / "STATUS.md").read_text())
+        self.assertIn("QANNEAL-0002", (self.dir / "STATUS.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

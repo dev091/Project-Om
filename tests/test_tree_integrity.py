@@ -36,7 +36,11 @@ class EveryModuleImportsTests(unittest.TestCase):
         for path in tracked("*.py"):
             if path.parts[len(ROOT.parts)] != "src" or path.name == "__init__.py":
                 continue
-            name = str(path.relative_to(ROOT).with_suffix("")).replace("/", ".")
+            # `.parts`, not `str(...).replace("/", ".")`: on Windows the
+            # separator is `\`, the replace did nothing, and all 46 modules
+            # "failed to import" as `src\brahma\core` -- a gate reporting its
+            # own path handling as 46 import failures.
+            name = ".".join(path.relative_to(ROOT).with_suffix("").parts)
             checked += 1
             with self.subTest(module=name):
                 try:

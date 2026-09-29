@@ -333,7 +333,7 @@ class TheMutationToolRunsAsDocumentedTests(unittest.TestCase):
         import re
 
         table = (Path(__file__).resolve().parent.parent
-                 / "validation/mutation-table-resources.md").read_text()
+                 / "validation/mutation-table-resources.md").read_text(encoding="utf-8")
         scripts = set(re.findall(r"python3 (scripts/[A-Za-z0-9_]+\.py)", table))
         self.assertTrue(scripts, "the table should document how to reproduce it")
         for name in scripts:

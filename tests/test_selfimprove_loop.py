@@ -472,7 +472,7 @@ class Ledger(unittest.TestCase):
         cls.snapshots = []
         for day in ("2026-09-27", "2026-09-28", "2026-09-29"):
             advance(cls.ledger, cls.dir, day)
-            cls.snapshots.append(cls.ledger.read_text())
+            cls.snapshots.append(cls.ledger.read_text(encoding="utf-8"))
 
     @classmethod
     def tearDownClass(cls):
@@ -484,9 +484,9 @@ class Ledger(unittest.TestCase):
             self.assertEqual(later.count("\n"), earlier.count("\n") + 1)
 
     def test_same_date_does_not_run_twice(self):
-        before = self.ledger.read_text()
+        before = self.ledger.read_text(encoding="utf-8")
         self.assertIsNone(advance(self.ledger, self.dir, "2026-09-28"))
-        self.assertEqual(self.ledger.read_text(), before)
+        self.assertEqual(self.ledger.read_text(encoding="utf-8"), before)
 
     def test_refuses_malformed_dates(self):
         for bad in ("2026-9-28", "today", "2026-09-28x"):
@@ -502,19 +502,19 @@ class Ledger(unittest.TestCase):
     def test_reports_and_status_are_written(self):
         for n in (1, 2, 3):
             self.assertTrue((self.dir / f"SELFIMPROVE-{n:04d}.md").exists())
-        self.assertEqual((self.dir / "STATUS.md").read_text(),
+        self.assertEqual((self.dir / "STATUS.md").read_text(encoding="utf-8"),
                          render_status(read_ledger(self.ledger)))
 
     def test_verify_replays_every_entry(self):
         self.assertEqual(verify_ledger(self.ledger), 3)
 
     def tampered(self, index, edit):
-        lines = self.ledger.read_text().splitlines()
+        lines = self.ledger.read_text(encoding="utf-8").splitlines()
         record = json.loads(lines[index])
         edit(record)
         lines[index] = json.dumps(record, sort_keys=True)
         path = self.dir / "tampered.jsonl"
-        path.write_text("\n".join(lines) + "\n")
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return path
 
     def test_verify_catches_edited_scores(self):
@@ -548,9 +548,9 @@ class Ledger(unittest.TestCase):
             verify_ledger(self.tampered(0, edit))
 
     def test_verify_catches_a_dropped_entry(self):
-        lines = self.ledger.read_text().splitlines()
+        lines = self.ledger.read_text(encoding="utf-8").splitlines()
         path = self.dir / "dropped.jsonl"
-        path.write_text(lines[0] + "\n" + lines[2] + "\n")
+        path.write_text(lines[0] + "\n" + lines[2] + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "entry 2"):
             verify_ledger(path)
 

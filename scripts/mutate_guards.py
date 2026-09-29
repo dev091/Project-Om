@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -49,7 +50,7 @@ def _is_main_guard(test: ast.AST) -> bool:
 
 def generate(target: pathlib.Path, out_dir: pathlib.Path) -> int:
     """Write one mutant per guard, plus an index describing them."""
-    src = target.read_text()
+    src = target.read_text(encoding="utf-8")
     tree = ast.parse(src)
     lines = src.splitlines(keepends=True)
 
@@ -81,38 +82,52 @@ def generate(target: pathlib.Path, out_dir: pathlib.Path) -> int:
             new[lineno - 1] = new[lineno - 1][:col] + "False" + new[end_lineno - 1][end_col:]
             for j in range(lineno, end_lineno):
                 new[j] = ""
-        (out_dir / f"m{i:03d}.py").write_text("".join(new))
+        (out_dir / f"m{i:03d}.py").write_text("".join(new), encoding="utf-8")
         snippet = " ".join("".join(lines[lineno - 1:end_lineno]).split())[:70]
         index.append({"id": f"m{i:03d}", "line": lineno, "guard": snippet})
 
-    (out_dir / "index.json").write_text(json.dumps(index, indent=1))
+    (out_dir / "index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
     print(f"{len(index)} guards found in {target}")
     return 0
 
 
 def run(out_dir: pathlib.Path, target: pathlib.Path) -> int:
     """Apply each mutant in turn and report which the suite fails to catch."""
-    index = json.loads((out_dir / "index.json").read_text())
-    original = target.read_text()
+    index = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    original = target.read_text(encoding="utf-8")
     env = {"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"}
+    if os.name == "nt":
+        # Windows cannot start Python without SYSTEMROOT. PATH stays limited
+        # to the system directory, for the same reason it is minimal above:
+        # a mutant's verdict must not depend on what else is installed.
+        system_root = os.environ.get("SYSTEMROOT", r"C:\Windows")
+        env = {
+            "PATH": rf"{system_root}\System32;{system_root}",
+            "SYSTEMROOT": system_root,
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
     killed, survived = [], []
     try:
         for entry in index:
-            target.write_text((out_dir / f"{entry['id']}.py").read_text())
+            target.write_text(
+                (out_dir / f"{entry['id']}.py").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
             result = subprocess.run(
                 [sys.executable, "-m", "unittest", "discover", "tests", "-q"],
                 cwd=ROOT, capture_output=True, text=True, env=env, timeout=900,
             )
             (survived if result.returncode == 0 else killed).append(entry)
     finally:
-        target.write_text(original)
+        target.write_text(original, encoding="utf-8")
 
     print(f"{len(killed)}/{len(index)} killed")
     for entry in survived:
         print(f"  SURVIVED line {entry['line']:>4}  {entry['guard']}")
     (out_dir / "result.json").write_text(
         json.dumps({"target": str(target), "killed": killed, "survived": survived},
-                   indent=1)
+                   indent=1),
+        encoding="utf-8",
     )
     print(
         "\nA clean sweep is not a zero survival rate. Bound it:\n"
