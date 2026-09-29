@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Mapping
@@ -50,7 +50,7 @@ from src.council.router import CouncilRouter
 from src.council.seeds import CouncilSeedRegistry, SeedCharter, TeamSeedSource
 from src.mahesh.core import MaheshEngine
 from src.trimurti.cycle import CycleResult, TrimurtiCycle
-from src.vishnu.core import Tolerance, VishnuEngine
+from src.vishnu.core import MeasurementUncertainty, Tolerance, VishnuEngine
 
 __all__ = ["AutonomousCharter", "DailyRunner", "load_charter", "render_report"]
 
@@ -130,6 +130,9 @@ class AutonomousCharter:
     tolerances: Mapping[str, Tolerance]
     specification: Mapping[str, Any]
     observations: Mapping[str, Mapping[str, Any]]
+    #: Optional. A key with none declared is judged as if its uncertainty
+    #: were zero, and the report says so.
+    uncertainties: Mapping[str, MeasurementUncertainty] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not isinstance(self.question, str) or not self.question.strip():
@@ -221,6 +224,22 @@ def load_charter(root: Path = DEFAULT_ROOT) -> AutonomousCharter:
         },
         specification=run.get("specification", {}),
         observations=run.get("observations", {}),
+        uncertainties={
+            key: _uncertainty_from(key, spec, root / "run.json")
+            for key, spec in run.get("uncertainties", {}).items()
+        },
+    )
+
+
+def _uncertainty_from(
+    key: str, spec: Mapping[str, Any], path: Path
+) -> MeasurementUncertainty:
+    """One declared measurement uncertainty, every field required and named."""
+    return MeasurementUncertainty(
+        key=key,
+        expanded=Decimal(str(_require(spec, "expanded", path, "an uncertainty"))),
+        unit=_require(spec, "unit", path, "an uncertainty"),
+        basis=_require(spec, "basis", path, "an uncertainty"),
     )
 
 
@@ -272,8 +291,20 @@ def render_report(charter: AutonomousCharter, result: CycleResult, date: str) ->
             # the one surface a person actually reads.
             if verification.passed:
                 verdict = "within tolerance"
+                if verification.uncertainty_undeclared:
+                    verdict += (
+                        " — measurement uncertainty undeclared for "
+                        + ", ".join(verification.uncertainty_undeclared)
+                        + ", judged as if zero"
+                    )
             elif verification.exceeded:
                 verdict = "deviation"
+            elif verification.inconclusive:
+                verdict = (
+                    "inconclusive: "
+                    + ", ".join(d.key for d in verification.inconclusive)
+                    + " — the measurement uncertainty straddles the limit"
+                )
             else:
                 verdict = (
                     "unmeasured: "
@@ -367,7 +398,7 @@ class DailyRunner:
         return TrimurtiCycle(
             generator=PathwayGenerator(),
             gate=MaheshEngine(),
-            verifier=VishnuEngine(dict(charter.tolerances)),
+            verifier=VishnuEngine(dict(charter.tolerances), dict(charter.uncertainties)),
         )
 
     def run_once(self, date: str, charter: AutonomousCharter | None = None) -> str:
