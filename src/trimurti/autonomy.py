@@ -243,6 +243,7 @@ def render_report(charter: AutonomousCharter, result: CycleResult, date: str) ->
         f"- quarantined: {len(result.quarantined)}",
         f"- verified: {len(result.verifications)}",
         f"- observed but unmeasured: {len(result.unobserved)}",
+        f"- errored: {len(result.errored)}",
         "",
     ]
 
@@ -296,6 +297,22 @@ def render_report(charter: AutonomousCharter, result: CycleResult, date: str) ->
             "",
         ]
         lines += [f"- `{pathway_id}`" for pathway_id in result.unobserved]
+        lines.append("")
+
+    if result.errored:
+        lines += [
+            "## Errored — fail-closed",
+            "",
+            "An engine raised instead of returning a verdict. Nothing that "
+            "errored at the gate was admitted or refused; nothing that errored "
+            "at the verifier counts as measured.",
+            "",
+        ]
+        lines += [
+            f"- `{error.subject_id}` — {error.stage.value} raised "
+            f"{error.error_type}: {error.message}"
+            for error in result.errored
+        ]
         lines.append("")
 
     if result.generation.reasons:
