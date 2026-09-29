@@ -34,6 +34,7 @@ that shape. The suppression set only grows -- see src/trimurti/improvement.py.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import Enum, unique
 from typing import Any, Iterable, Sequence
 
 from src.brahma.schemas import CandidatePathway, EvidenceState, ResearchAssumption
@@ -44,7 +45,75 @@ from src.trimurti.improvement import (
     RuleDelta,
 )
 
-__all__ = ["GenerationReport", "Kalpa", "PathwaySeed", "PathwayGenerator"]
+__all__ = [
+    "GenerationReport",
+    "Kalpa",
+    "NoResultKind",
+    "NoResultReason",
+    "PathwaySeed",
+    "PathwayGenerator",
+]
+
+
+@unique
+class NoResultKind(Enum):
+    """Why an input produced no pathway. Counted, never parsed out of prose.
+
+    Only kinds that something in this repository actually produces are
+    declared. The brief also names an incompatible target, a model
+    limitation and a scientifically invalid premise; nothing here detects
+    those yet, and declaring a kind with no producer would be a DECLARED
+    entry that reads as a capability. Add each one with its producer.
+    """
+
+    #: No seed was supplied, or a seed's assumption links no source.
+    MISSING_EVIDENCE = "missing-evidence"
+    #: The seed's shape was learned as refused by Mahesh.
+    SUPPRESSED = "suppressed"
+    #: The kalpa's declared bound was reached.
+    BUDGET_EXHAUSTED = "budget-exhausted"
+    #: No generator is attached to the kernel.
+    ABSENT_ADAPTER = "absent-adapter"
+
+
+class NoResultReason(str):
+    """A reason: text for a reader, a `kind` for a count.
+
+    A `str` subclass on purpose. Every existing reader -- the blueprint's
+    missing_knowledge, the daily report, tests that search reasons for a
+    phrase -- treats a reason as text, and it still is. The classification
+    rides along, and `GenerationReport` refuses a reason without one, so free
+    text can no longer stand in for a classified reason.
+    """
+
+    kind: NoResultKind
+    seed_id: str | None
+
+    def __new__(
+        cls, kind: NoResultKind, text: str, seed_id: str | None = None
+    ) -> "NoResultReason":
+        if not isinstance(kind, NoResultKind):
+            raise ValueError(
+                f"kind must be a NoResultKind member, got {kind!r}; a string "
+                "that names a kind is not one"
+            )
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("a reason states itself; blank text says nothing")
+        if seed_id is not None and (
+            not isinstance(seed_id, str) or not seed_id.strip()
+        ):
+            raise ValueError("seed_id, when given, must be a non-empty string")
+        reason = super().__new__(cls, text)
+        object.__setattr__(reason, "kind", kind)
+        object.__setattr__(reason, "seed_id", seed_id)
+        return reason
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        raise AttributeError("a NoResultReason is immutable")
+
+    def __reduce__(self):
+        # copy and pickle rebuild through __new__, so the kind survives.
+        return (NoResultReason, (self.kind, str(self), self.seed_id))
 
 
 @dataclass(frozen=True)
@@ -131,6 +200,19 @@ class GenerationReport:
                 f"generated {len(self.pathways)} pathways against a declared "
                 f"bound of {self.bound}; the kalpa is the bound, not a hint"
             )
+        for reason in self.reasons:
+            if not isinstance(reason, NoResultReason):
+                raise ValueError(
+                    f"reason {reason!r} is not classified; free text cannot be "
+                    "counted, routed or acted on -- give it a NoResultKind"
+                )
+
+    def reason_counts(self) -> dict[NoResultKind, int]:
+        """How many inputs produced nothing, by kind."""
+        counts: dict[NoResultKind, int] = {}
+        for reason in self.reasons:
+            counts[reason.kind] = counts.get(reason.kind, 0) + 1
+        return counts
 
 
 class PathwayGenerator:
@@ -171,13 +253,16 @@ class PathwayGenerator:
                 )
             seen.add(candidate.seed_id)
         pathways: list[CandidatePathway] = []
-        reasons: list[str] = []
+        reasons: list[NoResultReason] = []
 
         if not seeds:
             reasons.append(
-                "no seed supplied; nothing is generated from nothing, and "
-                "inventing a plausible pathway would assert evidence that "
-                "does not exist"
+                NoResultReason(
+                    NoResultKind.MISSING_EVIDENCE,
+                    "no seed supplied; nothing is generated from nothing, and "
+                    "inventing a plausible pathway would assert evidence that "
+                    "does not exist",
+                )
             )
 
         for seed in seeds:
@@ -186,21 +271,35 @@ class PathwayGenerator:
             # copy of that guard is unreachable -- and an unreachable guard
             # reads as load-bearing while mutating it changes nothing.
             if seed.shape in self._suppressed:
-                reasons.append(f"seed {seed.seed_id}: shape {seed.shape!r} suppressed")
+                reasons.append(
+                    NoResultReason(
+                        NoResultKind.SUPPRESSED,
+                        f"seed {seed.seed_id}: shape {seed.shape!r} suppressed",
+                        seed.seed_id,
+                    )
+                )
                 continue
             if not seed.is_sourced:
                 # The jyotirliṅga rule. Not reaching a grade is fine; claiming
                 # it is not. An unsourced seed yields nothing rather than a
                 # SPECULATIVE placeholder that would still look like output.
                 reasons.append(
-                    f"seed {seed.seed_id}: assumption links no source, so no "
-                    "pathway may be asserted from it"
+                    NoResultReason(
+                        NoResultKind.MISSING_EVIDENCE,
+                        f"seed {seed.seed_id}: assumption links no source, so no "
+                        "pathway may be asserted from it",
+                        seed.seed_id,
+                    )
                 )
                 continue
             if len(pathways) >= kalpa.max_pathways:
                 reasons.append(
-                    f"seed {seed.seed_id}: kalpa bound of {kalpa.max_pathways} "
-                    "reached; creation ends with the cycle"
+                    NoResultReason(
+                        NoResultKind.BUDGET_EXHAUSTED,
+                        f"seed {seed.seed_id}: kalpa bound of {kalpa.max_pathways} "
+                        "reached; creation ends with the cycle",
+                        seed.seed_id,
+                    )
                 )
                 continue
             pathways.append(

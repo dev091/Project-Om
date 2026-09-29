@@ -11,6 +11,7 @@ from src.council.evidence import EvidenceIndex
 from .decomposition import build_multiscale_graph
 from .evidence_adapter import BlueprintEvidenceReport, audit_blueprint_evidence
 from .feasibility import classify_blueprint, rank_pathways
+from .generation import NoResultKind, NoResultReason
 from .provenance import build_provenance_fingerprint
 from .schemas import (
     BrahmaResearchBlueprint,
@@ -154,8 +155,11 @@ class BrahmaEngine:
         """
         if self.generator is None:
             self._generation_reasons = (
-                "no pathway generator is attached, so no pathway is proposed; "
-                "inventing one would assert evidence that does not exist",
+                NoResultReason(
+                    NoResultKind.ABSENT_ADAPTER,
+                    "no pathway generator is attached, so no pathway is proposed; "
+                    "inventing one would assert evidence that does not exist",
+                ),
             )
             return []
         report = self.generator.generate(self.seeds, self.kalpa)

@@ -317,7 +317,11 @@ def render_report(charter: AutonomousCharter, result: CycleResult, date: str) ->
 
     if result.generation.reasons:
         lines += ["## Why anything was not generated", ""]
-        lines += [f"- {reason}" for reason in result.generation.reasons]
+        # The kind leads, so a reader can count kinds without parsing prose.
+        lines += [
+            f"- [{reason.kind.value}] {reason}"
+            for reason in result.generation.reasons
+        ]
         lines.append("")
 
     lines += [
