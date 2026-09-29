@@ -20,7 +20,9 @@ provider gets a ProviderUnavailable naming what is missing.
 from __future__ import annotations
 
 import os
+import pathlib
 import platform
+import re
 import shutil
 import sys
 from dataclasses import dataclass, field
@@ -42,6 +44,53 @@ class ProviderUnavailable(RuntimeError):
     """Raised instead of falling back to a provider the caller did not ask for."""
 
 
+# One path segment of an ollama model reference: no separators, and never
+# `.` or `..`, because the first character must be alphanumeric.
+_SEGMENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def _ollama_store() -> pathlib.Path:
+    """Where ollama keeps pulled models: `OLLAMA_MODELS`, else `~/.ollama/models`."""
+    configured = os.environ.get("OLLAMA_MODELS")
+    if configured:
+        return pathlib.Path(configured)
+    return pathlib.Path.home() / ".ollama" / "models"
+
+
+def _manifest_path(reference: str) -> pathlib.Path | None:
+    """Map `[host/][namespace/]name[:tag]` to its manifest file, or None if invalid.
+
+    Defaults match ollama's: host `registry.ollama.ai`, namespace `library`,
+    tag `latest`. Every segment is validated, so a name taken from the
+    environment can never address a file outside the store.
+    """
+    name_part, _, tag = reference.partition(":")
+    tag = tag or "latest"
+    parts = name_part.split("/")
+    if len(parts) == 1:
+        parts = ["registry.ollama.ai", "library", *parts]
+    elif len(parts) == 2:
+        parts = ["registry.ollama.ai", *parts]
+    # `_SEGMENT` requires an alphanumeric first character, so `.` and `..`
+    # can never be a segment; no separate `..` check is needed.
+    if len(parts) != 3 or not all(_SEGMENT.match(p) for p in (*parts, tag)):
+        return None
+    return _ollama_store().joinpath("manifests", *parts, tag)
+
+
+def _model_problem(model_env: str) -> str | None:
+    """What stops the model named in `model_env` being used, or None if nothing."""
+    reference = os.environ.get(model_env, "").strip()
+    if not reference:
+        return f"{model_env} (no local model named)"
+    manifest = _manifest_path(reference)
+    if manifest is None:
+        return f"{model_env}={reference!r} (invalid model reference)"
+    if not manifest.is_file():
+        return f"model {reference!r} (not pulled into the local store)"
+    return None
+
+
 @dataclass(frozen=True)
 class Provider:
     name: str
@@ -52,6 +101,11 @@ class Provider:
     required_env: tuple[str, ...] = ()
     # Executables that must be on PATH for a LOCAL provider to be usable.
     required_binaries: tuple[str, ...] = ()
+    # For a LOCAL model provider: the environment variable in which an operator
+    # names the model to use. A backend binary with no model in it is not a
+    # provisioned provider, so when this is set the named model's manifest
+    # must also be present in the local store. Read from disk; nothing is run.
+    model_env: str | None = None
     notes: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -71,6 +125,10 @@ class Provider:
             for binary in self.required_binaries
             if shutil.which(binary) is None
         ]
+        if self.model_env is not None:
+            problem = _model_problem(self.model_env)
+            if problem is not None:
+                absent.append(problem)
         return absent
 
     def status(self) -> Status:
@@ -126,15 +184,19 @@ JEV_STRUCTURED_DECISION = Provider(
 # no credential anywhere -- the difference from Jev is not a preference, it is
 # what the local-first constraint is about.
 #
-# Declared, not provisioned. This container has no ollama, no GPU and 15 GB of
-# RAM, so nothing here can run Hermes 4.3 36B (~21.8 GB at Q4_K_M). Saying so
-# in the registry is more useful than a provider that appears available and
+# Declared, not provisioned. Provisioned means three things at once: the
+# `ollama` binary on PATH, a model named in OM_HERMES_MODEL, and that model's
+# manifest present in the local store. The binary alone was once read as
+# AVAILABLE -- on the owner's machine, ollama was installed with zero models
+# pulled and `resolve("hermes-agent")` returned it. Saying what is missing in
+# the registry is more useful than a provider that appears available and
 # fails at the call site.
 HERMES_AGENT = Provider(
     name="hermes-agent",
     locality=Locality.LOCAL,
     summary="Nous Research Hermes Agent against a local inference backend.",
     required_binaries=("ollama",),
+    model_env="OM_HERMES_MODEL",
     notes=(
         "MIT licensed, open weights, zero API cost. Backends: ollama, vLLM or "
         "llama.cpp; the OpenAI-compatible endpoint is http://localhost:11434/v1, "
@@ -142,8 +204,10 @@ HERMES_AGENT = Provider(
         "Permitted role: proposing evidence records for the index, under "
         "review. Never the autonomous cycle, which claims no model in its "
         "path, and never research reasoning presented as a finding.",
-        "Not provisioned here: no ollama binary, no GPU, 15 GB RAM. Its "
-        "absence never blocks the kernel, benchmarks or evaluator.",
+        "Provisioned only when ollama is on PATH, OM_HERMES_MODEL names a "
+        "model, and that model has been pulled. The Linux CI container has "
+        "none of the three. Its absence never blocks the kernel, benchmarks "
+        "or evaluator.",
     ),
 )
 
@@ -152,6 +216,7 @@ LOCAL_LLM_RUNTIME = Provider(
     locality=Locality.LOCAL,
     summary="Operator-supplied local inference server on this machine.",
     required_binaries=("ollama",),
+    model_env="OM_LOCAL_LLM_MODEL",
     notes=(
         "Optional. Absent by default; its absence never blocks the kernel, "
         "benchmarks or evaluator.",

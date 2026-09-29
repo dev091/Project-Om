@@ -61,9 +61,17 @@ class BothAreDeclaredTests(unittest.TestCase):
                 self.assertIn("no fallback is applied", message)
 
     def test_the_refusal_names_what_is_missing(self):
+        # Asserting the literal "ollama" held only where the binary was
+        # absent: on a machine with ollama installed and no model pulled, the
+        # refusal correctly names the missing model instead. The rule is that
+        # the refusal names *whatever* is missing, so assert exactly that;
+        # the binary case is pinned hermetically in test_provider_model_check.
+        missing = registry()["hermes-agent"].missing()
+        self.assertTrue(missing, "hermes-agent must be unprovisioned here")
         with self.assertRaises(ProviderUnavailable) as caught:
             resolve("hermes-agent")
-        self.assertIn("ollama", str(caught.exception))
+        for item in missing:
+            self.assertIn(item, str(caught.exception))
         with self.assertRaises(ProviderUnavailable) as caught:
             resolve("jev-structured-decision")
         self.assertIn("OM_JEV_API_KEY", str(caught.exception))
