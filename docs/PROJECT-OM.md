@@ -167,6 +167,12 @@ uncoupled-replica control, under the same discipline. So far: no separable
 difference. See `docs/quantum-on-cpu.md` for what the CPU quantum toolkit
 (`src/quantum/`: exact state-vector, MPS, annealing) can and cannot do.
 
+The first molecule is done on that toolkit: `src/quantum/chem.py` takes H2
+from its geometry through STO-3G integrals, Hartree-Fock, a Jordan-Wigner
+Hamiltonian on four qubits, exact diagonalisation and VQE, and lands on
+Szabo & Ostlund's published −1.1373 Ha. Reproduced in OM. Only s-type
+integrals exist, so the next number is p-type integrals (LiH, H2O).
+
 Cycle 1 was a **REJECT**: the chosen detector caught 88.6% of drift against
 the production rule's 33.0% on the holdout, but its false-alarm upper bound
 was 5.83% against a declared 5%. It stays a REJECT.

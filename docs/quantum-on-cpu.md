@@ -82,7 +82,37 @@ impossible. What has happened, repeatedly, is narrower and real:
 
 ## Where this meets the orange
 
-Atom-level assembly is quantum chemistry at the bottom. The honest route on a
-CPU is small molecules exactly, larger ones only where entanglement stays
-low. The next measured step is a molecule whose answer is published, with the
-simulator's number compared to it before anything larger is attempted.
+Atom-level assembly is quantum chemistry at the bottom. The first molecule
+is done end to end on the CPU simulator, `src/quantum/chem.py`, with no
+library beyond the standard one:
+
+    H2 geometry -> STO-3G integrals -> Hartree-Fock -> MO integrals
+      -> Jordan-Wigner, 4 qubits, 14 Pauli terms
+      -> exact diagonalisation, and VQE on the state-vector simulator
+
+Every stage is pinned to Szabo & Ostlund's tabulated calculation (STO-3G,
+zeta 1.24, R = 1.4 bohr):
+
+| quantity | published | reproduced here |
+|---|---|---|
+| overlap S12 | 0.6593 | 0.6593 |
+| (11\|11), (22\|11), (21\|11), (21\|21) | 0.7746, 0.5697, 0.4441, 0.2970 | same to 4 decimals |
+| MO h11, h22 | −1.2528, −0.4756 | same |
+| MO (11\|11), (22\|22), (11\|22), (12\|12) | 0.6746, 0.6975, 0.6636, 0.1813 | same |
+| orbital energies | −0.5782, 0.6703 | same |
+| Hartree-Fock energy | −1.1167 Ha | −1.116714 Ha |
+| full CI energy | −1.1373 Ha | −1.137276 Ha |
+| VQE (one-parameter UCC doubles) | — | −1.137276 Ha, 1e-14 Ha from exact |
+
+Grade: **Demonstrated, reproduced in OM** for the textbook numbers. The
+whole run takes 0.4 s. VQE lands on the exact answer because for two
+electrons in two orbitals the single double-excitation ansatz *is* full CI;
+that is a property of H2, not of VQE.
+
+**What this does not reach.** Only s-type Gaussian integrals exist here, so
+the same code stops at H2 and helium-like systems. The number that moves it
+is p-type integrals (Obara-Saika recursion), which open LiH (12 qubits) and
+H2O (14 qubits) inside the 22-qubit state-vector ceiling, each with a
+published energy to land on first. Beyond that the exact method is out of
+reach and the MPS, with its bond dimension as the measured cost, is the
+honest tool.
