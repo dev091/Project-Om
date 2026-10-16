@@ -27,3 +27,4 @@ Production rule in `src/vishnu/memory.py`: `monotonic(w=3)`, unchanged. Adopting
 | SELFIMPROVE-0017 | 2026-10-13 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
 | SELFIMPROVE-0018 | 2026-10-14 | REJECT | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2)` | 1777/2000 = 88.85% [87.40%, 90.16%] | 81/2000 = 4.05% [3.27%, 5.01%] |
 | SELFIMPROVE-0019 | 2026-10-15 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
+| SELFIMPROVE-0020 | 2026-10-16 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
