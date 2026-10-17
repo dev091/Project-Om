@@ -26,3 +26,4 @@ Champion: `replicas(P=5,sweeps=20,beta=3)` (classical)
 | QANNEAL-0018 | 2026-10-14 | REJECT | `replicas(P=4,sweeps=25,beta=3)` | 179/320 = 55.94% [50.46%, 61.27%] | 176/320 = 55.00% [49.52%, 60.36%] | 179/320 = 55.94% [50.46%, 61.27%] | no separable difference (intervals overlap) |
 | QANNEAL-0019 | 2026-10-15 | NO_CHANGE | `replicas(P=4,sweeps=25,beta=3)` | — | — | — | not tested (no holdout this cycle) |
 | QANNEAL-0020 | 2026-10-16 | REJECT | `sqa(P=4,sweeps=25,beta=3,G=6->0.01)` | 180/320 = 56.25% [50.77%, 61.58%] | 180/320 = 56.25% [50.77%, 61.58%] | 178/320 = 55.62% [50.15%, 60.97%] | no separable difference (intervals overlap) |
+| QANNEAL-0021 | 2026-10-17 | REJECT | `replicas(P=4,sweeps=25,beta=3)` | 174/320 = 54.37% [48.90%, 59.75%] | 177/320 = 55.31% [49.83%, 60.66%] | 174/320 = 54.37% [48.90%, 59.75%] | no separable difference (intervals overlap) |
