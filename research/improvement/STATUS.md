@@ -6,7 +6,7 @@ Champion (the spec the next cycle must beat): `slope_t(w=10,t>2.25)`
 
 Production rule in `src/vishnu/memory.py`: `monotonic(w=3)`, unchanged. Adopting a champion is a reviewed commit, never a step this loop takes.
 
-**Saturated:** the last 8 cycles found nothing that beats the champion on this benchmark. Further gain needs a harder declared benchmark (autocorrelated or heavy-tailed noise, or instrument data). Choosing the exam is an evaluator decision, so the loop reports this rather than changing its own benchmark.
+**Saturated:** the last 9 cycles found nothing that beats the champion on this benchmark. Further gain needs a harder declared benchmark (autocorrelated or heavy-tailed noise, or instrument data). Choosing the exam is an evaluator decision, so the loop reports this rather than changing its own benchmark.
 
 | cycle | date | decision | baseline | dev pick | dev pick holdout detection | dev pick holdout false alarm |
 |---|---|---|---|---|---|---|
@@ -36,3 +36,4 @@ Production rule in `src/vishnu/memory.py`: `monotonic(w=3)`, unchanged. Adopting
 | SELFIMPROVE-0024 | 2026-10-20 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
 | SELFIMPROVE-0025 | 2026-10-21 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
 | SELFIMPROVE-0026 | 2026-10-22 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
+| SELFIMPROVE-0027 | 2026-11-01 | NO_CHANGE | `slope_t(w=10,t>2.25)` | `slope_t(w=10,t>2.5)` | — | — |
