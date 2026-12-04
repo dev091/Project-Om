@@ -1,0 +1,1442 @@
+"""Adversarial regressions for the repository-backed integration verifier."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+
+ROOT = Path(__file__).parents[1]
+VERIFIER = ROOT / "tools" / "verify_phase1_integration_mode_contract.py"
+SPEC = importlib.util.spec_from_file_location("integration_verifier", VERIFIER)
+assert SPEC and SPEC.loader
+module = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(module)
+
+
+class RepositoryVerifierTests(unittest.TestCase):
+    def contract(self) -> dict[str, object]:
+        value = module.strict_json(
+            (ROOT / "validation" / "phase1-integration-mode-contract.json").read_bytes()
+        )
+        module.validate_contract_shape(value)
+        return value
+
+    def test_duplicate_json_keys_fail_closed(self) -> None:
+        with self.assertRaisesRegex(module.VerificationError, "DUPLICATE_JSON_KEY:decision"):
+            module.strict_json(b'{"decision":"REJECT","decision":"PASS"}')
+
+    def test_unknown_contract_key_fails_closed(self) -> None:
+        skeleton = {key: None for key in module.CONTRACT_KEYS}
+        skeleton["unexpected"] = True
+        with self.assertRaisesRegex(module.VerificationError, "CONTRACT:KEY_SET_MISMATCH"):
+            module.exact_keys(skeleton, module.CONTRACT_KEYS, "CONTRACT")
+
+    def test_unsafe_paths_fail_closed(self) -> None:
+        for path in ("../escape", "/absolute", "dir\\escape"):
+            with self.subTest(path=path), self.assertRaises(module.VerificationError):
+                module.safe_path(path, "ATTACK")
+
+    def test_all_zero_linked_commit_is_not_a_repository_object(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            with self.assertRaisesRegex(module.VerificationError, "GIT_COMMAND_FAILED:cat-file"):
+                module.object_type(repo, "0" * 40)
+
+    def test_unbound_or_replaced_verifier_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            path = repo / "tools" / "verify.py"
+            path.parent.mkdir()
+            trusted = b"raise SystemExit('real verifier')\n"
+            path.write_bytes(trusted)
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "trusted verifier"], check=True)
+            head = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            claim = {
+                "path": "tools/verify.py", "mode": "100644",
+                "blob": module.git_blob(trusted), "size": len(trusted),
+            }
+            self.assertEqual(module.validate_identity(repo, head, claim, "VERIFIER"), claim)
+            path.write_text("raise SystemExit(0)\n", encoding="utf-8")
+            with self.assertRaisesRegex(module.VerificationError, "WORKTREE_MISMATCH"):
+                module.validate_identity(repo, head, claim, "VERIFIER")
+
+    def test_commit_parent_order_is_observed_from_git(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "base").write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            base = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "left"], check=True)
+            (repo / "left").write_text("left\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "left"], check=True)
+            left = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "right", base], check=True)
+            (repo / "right").write_text("right\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "right"], check=True)
+            right = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "merge", "--no-ff", "-qm", "ordered merge", left], check=True)
+            merge = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+            _, parents = module.commit_identity(repo, merge)
+            self.assertEqual(parents, [right, left])
+
+    def test_git_blob_identity_includes_header_and_length(self) -> None:
+        self.assertNotEqual(module.git_blob(b"x"), module.git_blob(b"x\n"))
+        self.assertEqual(len(module.git_blob(b"payload")), 40)
+
+    def test_receipt_and_gate_literals_are_non_promotional(self) -> None:
+        source = VERIFIER.read_text(encoding="utf-8")
+        self.assertIn("REJECT_PENDING_INDEPENDENT_REVIEW", source)
+        self.assertIn("NON_AUTHENTICATING", source)
+        self.assertNotIn('"phase1": "COMPLETE"', source)
+
+    def test_cycle202_attack_1_base_parent_link_mismatch_rejects(self) -> None:
+        contract = self.contract()
+        contract["candidate_base"]["required_parents"] = ["0" * 40]
+        with self.assertRaisesRegex(
+            module.VerificationError, "CANDIDATE_BASE_PARENT_LINK_MISMATCH"
+        ):
+            module.validate_contract_shape(contract)
+
+    def test_cycle202_attack_2_direct_ref_promotion_rejects(self) -> None:
+        contract = self.contract()
+        direct = contract["topology_options"]["direct_ref"]
+        direct["review_state"] = "ACCEPTED"
+        direct["evidence_reuse"] = "ALL_EVIDENCE_REUSABLE"
+        direct["fresh_checks_required"] = False
+        direct["accepted"] = True
+        with self.assertRaises(module.VerificationError):
+            module.validate_contract_shape(contract)
+
+    def test_cycle202_attack_3_two_parent_promotion_rejects(self) -> None:
+        contract = self.contract()
+        merge = contract["topology_options"]["two_parent_merge"]
+        merge["review_state"] = "ACCEPTED"
+        merge["evidence_reuse"] = "ALL_EVIDENCE_REUSABLE"
+        merge["fresh_checks_required"] = False
+        merge["accepted"] = True
+        with self.assertRaises(module.VerificationError):
+            module.validate_contract_shape(contract)
+
+    def test_cycle202_attack_4_negative_evidence_relabel_rejects(self) -> None:
+        contract = self.contract()
+        contract["negative_evidence"][0]["result"] = "ACCEPTED"
+        with self.assertRaises(module.VerificationError):
+            module.validate_contract_shape(contract)
+
+    def test_cycle202_attack_5_dissent_erasure_rejects(self) -> None:
+        contract = self.contract()
+        contract["unresolved_dissent"] = {}
+        with self.assertRaises(module.VerificationError):
+            module.validate_contract_shape(contract)
+
+    def test_cycle202_attack_6_falsification_erasure_rejects(self) -> None:
+        contract = self.contract()
+        contract["falsification_conditions"] = []
+        with self.assertRaises(module.VerificationError):
+            module.validate_contract_shape(contract)
+
+    def test_cycle203_attack_1_scope_purpose_promotion_rejects(self) -> None:
+        contract = self.contract()
+        contract["scope"]["purpose"] = "THIS CONTRACT PERMITS IMMEDIATE MERGE"
+        with self.assertRaisesRegex(module.VerificationError, "SCOPE_PURPOSE_MUTATION"):
+            module.validate_contract_shape(contract)
+
+    def test_cycle203_attack_2_workflow_event_mutation_rejects(self) -> None:
+        contract = self.contract()
+        contract["workflow"]["event"] = "push"
+        with self.assertRaisesRegex(module.VerificationError, "WORKFLOW_EVENT_MUTATION"):
+            module.validate_contract_shape(contract)
+
+    def test_cycle203_attack_3_exact_head_checkout_false_rejects(self) -> None:
+        contract = self.contract()
+        contract["workflow"]["exact_head_checkout"] = False
+        with self.assertRaisesRegex(
+            module.VerificationError, "WORKFLOW_EXACT_HEAD_CHECKOUT_REQUIRED"
+        ):
+            module.validate_contract_shape(contract)
+
+    def test_cycle203_attack_4_manifest_canonicalization_mutation_rejects(self) -> None:
+        contract = self.contract()
+        contract["frozen_revisions"]["main"]["manifest"]["canonicalization"] = (
+            "arbitrary caller text"
+        )
+        with self.assertRaisesRegex(
+            module.VerificationError, "MANIFEST_CANONICALIZATION_MUTATION:main"
+        ):
+            module.validate_contract_shape(contract)
+
+    def test_scoped_negative_evidence_omission_rejects(self) -> None:
+        contract = self.contract()
+        contract["negative_evidence"].pop()
+        with self.assertRaisesRegex(
+            module.VerificationError, "SEMANTIC_LEDGER_MUTATION:negative_evidence"
+        ):
+            module.validate_contract_shape(contract)
+
+    def test_scoped_evidence_truncation_rejects(self) -> None:
+        contract = self.contract()
+        del contract["negative_evidence"][0]["checkpoint_blob"]
+        with self.assertRaisesRegex(module.VerificationError, "KEY_SET_MISMATCH"):
+            module.validate_contract_shape(contract)
+
+    def test_scoped_evidence_repository_provenance_forgery_rejects(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            path = repo / "research" / "operations" / "cycles" / "checkpoint.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("immutable checkpoint\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "checkpoint"], check=True)
+            head = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, head, path.relative_to(repo).as_posix())
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 204, "pr": 132, "head": head,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": head,
+                "checkpoint_path": path.relative_to(repo).as_posix(),
+                "checkpoint_blob": "0" * 40,
+                "checkpoint_bytes": actual["size"],
+            }
+            with self.assertRaisesRegex(
+                module.VerificationError, "CHECKPOINT_PROVENANCE_MISMATCH"
+            ):
+                module.validate_scoped_evidence_provenance(
+                    repo, [record], "NEGATIVE_EVIDENCE", {head}
+                )
+
+    def test_scoped_evidence_descendant_substitution_rejects(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            seed = repo / "seed"
+            seed.write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            path = repo / "research" / "operations" / "cycles" / "checkpoint.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("immutable checkpoint\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "publish checkpoint"], check=True)
+            publishing = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, publishing, path.relative_to(repo).as_posix())
+            (repo / "later").write_text("later\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "later descendant"], check=True)
+            descendant = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 205, "pr": 133, "head": publishing,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": descendant,
+                "checkpoint_path": path.relative_to(repo).as_posix(),
+                "checkpoint_blob": actual["blob"], "checkpoint_bytes": actual["size"],
+            }
+            with self.assertRaisesRegex(
+                module.VerificationError,
+                "CHECKPOINT_NOT_INTRODUCED_BY_PUBLISHING_COMMIT",
+            ):
+                module.validate_scoped_evidence_provenance(
+                    repo, [record], "NEGATIVE_EVIDENCE", {descendant}
+                )
+
+    def test_scoped_evidence_root_commit_cannot_claim_publishing_event(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            path = repo / "checkpoint.md"
+            path.write_text("root checkpoint\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "root"], check=True)
+            root = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, root, "checkpoint.md")
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 205, "pr": 133, "head": root,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": root, "checkpoint_path": "checkpoint.md",
+                "checkpoint_blob": actual["blob"], "checkpoint_bytes": actual["size"],
+            }
+            with self.assertRaisesRegex(
+                module.VerificationError, "PUBLISHING_COMMIT_SINGLE_PARENT_REQUIRED"
+            ):
+                module.validate_scoped_evidence_provenance(
+                    repo, [record], "NEGATIVE_EVIDENCE", {root}
+                )
+
+    def test_operations_history_anchor_substitution_rejects(self) -> None:
+        contract = self.contract()
+        contract["operations_history_anchor"]["commit"] = "0" * 40
+        with self.assertRaisesRegex(
+            module.VerificationError, "OPERATIONS_HISTORY_ANCHOR_MUTATION"
+        ):
+            module.validate_contract_shape(contract)
+
+    def test_git_replacement_refs_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "one").write_text("one\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "one"], check=True)
+            first = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            (repo / "two").write_text("two\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "two"], check=True)
+            second = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "replace", first, second], check=True)
+            with self.assertRaisesRegex(
+                module.VerificationError, "GIT_REPLACEMENT_REFS_REJECTED"
+            ):
+                module.validate_git_object_graph_controls(repo)
+
+    def test_git_object_graph_environment_override_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            prior = os.environ.get("GIT_REPLACE_REF_BASE")
+            os.environ["GIT_REPLACE_REF_BASE"] = "refs/attack/"
+            try:
+                with self.assertRaisesRegex(
+                    module.VerificationError,
+                    "GIT_OBJECT_GRAPH_ENVIRONMENT_OVERRIDE:GIT_REPLACE_REF_BASE",
+                ):
+                    module.validate_git_object_graph_controls(repo)
+            finally:
+                if prior is None:
+                    os.environ.pop("GIT_REPLACE_REF_BASE", None)
+                else:
+                    os.environ["GIT_REPLACE_REF_BASE"] = prior
+
+    def test_git_grafts_and_alternate_object_stores_fail_closed(self) -> None:
+        for relative in ("info/grafts", "objects/info/alternates"):
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as directory:
+                repo = Path(directory)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                metadata = repo / ".git" / relative
+                metadata.parent.mkdir(parents=True, exist_ok=True)
+                metadata.write_text("attacker-controlled\n", encoding="utf-8")
+                with self.assertRaisesRegex(
+                    module.VerificationError, "GIT_OBJECT_GRAPH_METADATA_REJECTED"
+                ):
+                    module.validate_git_object_graph_controls(repo)
+
+    def test_standard_lstat_git_directory_positive_control(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "repo"
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            controls = module.validate_git_object_graph_controls(repo)
+            self.assertEqual(
+                controls["git_common_directory"],
+                "PRIVATE_CLOSED_SNAPSHOT_FROM_STABLE_OPENED_DIRECT_CHILD_DIRECTORY",
+            )
+
+    def test_git_directory_identity_change_between_validation_phases_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "repo"
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            original = repo / ".git-original"
+            replacement = repo / ".git"
+            with module.stable_git_directory(repo) as binding:
+                binding.assert_stable()
+                replacement.rename(original)
+                replacement.mkdir()
+                try:
+                    with self.assertRaisesRegex(
+                        module.VerificationError, "GIT_DIRECTORY_IDENTITY_CHANGED"
+                    ):
+                        binding.assert_stable()
+                    with self.assertRaisesRegex(
+                        module.VerificationError, "GIT_DIRECTORY_IDENTITY_CHANGED"
+                    ):
+                        module.run_git(repo, "rev-parse", "HEAD")
+                finally:
+                    replacement.rmdir()
+                    original.rename(replacement)
+                binding.assert_stable()
+
+    def test_symlinked_git_directory_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            backing = root / "backing"
+            repo = root / "repo"
+            subprocess.run(["git", "init", "-q", str(backing)], check=True)
+            repo.mkdir()
+            (repo / ".git").symlink_to(backing / ".git", target_is_directory=True)
+            with self.assertRaisesRegex(
+                module.VerificationError,
+                "DEDICATED_GIT_DIRECTORY_LSTAT_REQUIRED",
+            ):
+                module.validate_git_object_graph_controls(repo)
+
+    def test_checkpoint_remove_then_reintroduce_fails_complete_ancestry(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            path = repo / "research" / "operations" / "cycles" / "checkpoint.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("same immutable bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "old checkpoint"], check=True)
+            path.unlink()
+            subprocess.run(["git", "-C", str(repo), "add", "-u"], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "remove checkpoint"], check=True)
+            path.write_text("same immutable bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "reintroduce checkpoint"], check=True)
+            event = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, event, path.relative_to(repo).as_posix())
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 207, "pr": 137, "head": event,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": event,
+                "checkpoint_path": path.relative_to(repo).as_posix(),
+                "checkpoint_blob": actual["blob"], "checkpoint_bytes": actual["size"],
+            }
+            with self.assertRaisesRegex(
+                module.VerificationError, "CHECKPOINT_PATH_PREVIOUSLY_EXISTED"
+            ):
+                module.validate_scoped_evidence_provenance(
+                    repo, [record], "NEGATIVE_EVIDENCE", {event}
+                )
+
+    def test_checkpoint_first_introduction_positive_control(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "root"], check=True)
+            path = repo / "checkpoint.md"
+            path.write_text("first introduction\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "event"], check=True)
+            event = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, event, "checkpoint.md")
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 207, "pr": 137, "head": event,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": event, "checkpoint_path": "checkpoint.md",
+                "checkpoint_blob": actual["blob"], "checkpoint_bytes": actual["size"],
+            }
+            resolved = module.validate_scoped_evidence_provenance(
+                repo, [record], "NEGATIVE_EVIDENCE", {event}
+            )
+            traversal = resolved[0]["pre_event_ancestors_checked"]
+            self.assertEqual(
+                (traversal["nodes"], traversal["edges"], traversal["git_queries"]),
+                (1, 0, 4),
+            )
+            self.assertEqual(traversal["limits"], {
+                "max_nodes": module.MAX_ANCESTRY_NODES,
+                "max_edges": module.MAX_ANCESTRY_EDGES,
+                "max_git_queries": module.MAX_ANCESTRY_GIT_QUERIES,
+                "max_seconds": module.MAX_ANCESTRY_SECONDS,
+                "wall_time_semantics": "EXCLUSIVE_ELAPSED_LT_MAX_SECONDS",
+            })
+
+    def test_checkpoint_symlink_and_executable_modes_fail_closed(self) -> None:
+        for mode in ("120000", "100755"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
+                repo = Path(directory)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+                subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+                (repo / "seed").write_text("seed\n", encoding="utf-8")
+                subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", "root"], check=True)
+                path = repo / "checkpoint.md"
+                if mode == "120000":
+                    path.symlink_to("target.txt")
+                else:
+                    path.write_text("executable checkpoint\n", encoding="utf-8")
+                    path.chmod(0o755)
+                subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", "event"], check=True)
+                event = subprocess.run(
+                    ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                    stdout=subprocess.PIPE, text=True,
+                ).stdout.strip()
+                actual = module.candidate_entry(repo, event, "checkpoint.md")
+                self.assertEqual(actual["mode"], mode)
+                record = {
+                    "scope": "TEST_SCOPE", "cycle": 208, "pr": 139,
+                    "head": event, "result": "REJECTED", "reason": "TEST_ONLY",
+                    "operations_commit": event, "checkpoint_path": "checkpoint.md",
+                    "checkpoint_blob": actual["blob"],
+                    "checkpoint_bytes": actual["size"],
+                }
+                with self.assertRaisesRegex(
+                    module.VerificationError,
+                    "CHECKPOINT_MODE_NOT_REGULAR_NONEXECUTABLE",
+                ):
+                    module.validate_scoped_evidence_provenance(
+                        repo, [record], "NEGATIVE_EVIDENCE", {event}
+                    )
+
+    def test_checkpoint_submodule_and_tree_modes_fail_closed(self) -> None:
+        for kind in ("submodule", "tree"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                repo = Path(directory)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+                subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+                (repo / "seed").write_text("seed\n", encoding="utf-8")
+                subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", "root"], check=True)
+                root = subprocess.run(
+                    ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                    stdout=subprocess.PIPE, text=True,
+                ).stdout.strip()
+                if kind == "submodule":
+                    subprocess.run(
+                        ["git", "-C", str(repo), "update-index", "--add", "--cacheinfo", f"160000,{root},checkpoint.md"],
+                        check=True,
+                    )
+                else:
+                    (repo / "checkpoint.md").mkdir()
+                    (repo / "checkpoint.md" / "entry").write_text("tree\n", encoding="utf-8")
+                    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", "event"], check=True)
+                event = subprocess.run(
+                    ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                    stdout=subprocess.PIPE, text=True,
+                ).stdout.strip()
+                record = {
+                    "scope": "TEST_SCOPE", "cycle": 208, "pr": 139,
+                    "head": event, "result": "REJECTED", "reason": "TEST_ONLY",
+                    "operations_commit": event, "checkpoint_path": "checkpoint.md",
+                    "checkpoint_blob": "0" * 40, "checkpoint_bytes": 1,
+                }
+                with self.assertRaisesRegex(
+                    module.VerificationError, "CANDIDATE_PATH_NOT_BLOB"
+                ):
+                    module.validate_scoped_evidence_provenance(
+                        repo, [record], "NEGATIVE_EVIDENCE", {event}
+                    )
+
+    def test_complete_ancestry_exact_boundaries_and_overages(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            for index in range(3):
+                (repo / "state").write_text(f"{index}\n", encoding="utf-8")
+                subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", f"commit {index}"], check=True)
+            start = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            exact = module.AncestryTraversalBudget(
+                max_nodes=3, max_edges=2, max_git_queries=12, max_seconds=10,
+            )
+            receipt = module.assert_path_absent_in_complete_ancestry(
+                repo, start, "never-present", "BOUNDARY", budget=exact
+            )
+            self.assertEqual(
+                (receipt["nodes"], receipt["edges"], receipt["git_queries"]),
+                (3, 2, 12),
+            )
+            for kwargs, code in (
+                ({"max_nodes": 2, "max_edges": 2, "max_git_queries": 12, "max_seconds": 10}, "ANCESTRY_NODE_BUDGET_EXCEEDED"),
+                ({"max_nodes": 3, "max_edges": 1, "max_git_queries": 12, "max_seconds": 10}, "ANCESTRY_EDGE_BUDGET_EXCEEDED"),
+                ({"max_nodes": 3, "max_edges": 2, "max_git_queries": 11, "max_seconds": 10}, "ANCESTRY_GIT_QUERY_BUDGET_EXCEEDED"),
+            ):
+                budget = module.AncestryTraversalBudget(**kwargs)
+                with self.subTest(code=code), self.assertRaisesRegex(
+                    module.VerificationError, code
+                ):
+                    module.assert_path_absent_in_complete_ancestry(
+                        repo, start, "never-present", "OVER", budget=budget
+                    )
+
+    def test_ancestry_budget_types_and_closed_ranges_fail_closed(self) -> None:
+        defaults = {
+            "max_nodes": module.MAX_ANCESTRY_NODES,
+            "max_edges": module.MAX_ANCESTRY_EDGES,
+            "max_git_queries": module.MAX_ANCESTRY_GIT_QUERIES,
+            "max_seconds": module.MAX_ANCESTRY_SECONDS,
+        }
+        attacks = (
+            ("max_nodes", True, "ANCESTRY_NODE_BUDGET_TYPE_INVALID"),
+            ("max_edges", 1.0, "ANCESTRY_EDGE_BUDGET_TYPE_INVALID"),
+            ("max_git_queries", "8192", "ANCESTRY_GIT_QUERY_BUDGET_TYPE_INVALID"),
+            ("max_seconds", 20.0, "ANCESTRY_WALL_TIME_BUDGET_TYPE_INVALID"),
+            ("max_nodes", 0, "ANCESTRY_NODE_BUDGET_OUT_OF_RANGE"),
+            ("max_edges", 0, "ANCESTRY_EDGE_BUDGET_OUT_OF_RANGE"),
+            (
+                "max_git_queries",
+                module.MAX_ANCESTRY_GIT_QUERIES + 1,
+                "ANCESTRY_GIT_QUERY_BUDGET_OUT_OF_RANGE",
+            ),
+            (
+                "max_seconds",
+                module.MAX_ANCESTRY_SECONDS + 1,
+                "ANCESTRY_WALL_TIME_BUDGET_OUT_OF_RANGE",
+            ),
+        )
+        for name, value, code in attacks:
+            values = dict(defaults)
+            values[name] = value
+            with self.subTest(name=name, value=value), self.assertRaisesRegex(
+                module.VerificationError, code
+            ):
+                module.AncestryTraversalBudget(**values)
+
+    def test_ancestry_wall_time_limit_is_exclusive_at_exact_threshold(self) -> None:
+        with mock.patch.object(module.time, "monotonic", side_effect=[100.0, 119.999999]):
+            below = module.AncestryTraversalBudget(max_seconds=20)
+            self.assertGreater(below.remaining_seconds(), 0)
+        with mock.patch.object(module.time, "monotonic", side_effect=[100.0, 120.0]):
+            exact = module.AncestryTraversalBudget(max_seconds=20)
+            with self.assertRaisesRegex(
+                module.VerificationError, "ANCESTRY_WALL_TIME_BUDGET_EXCEEDED"
+            ):
+                exact.remaining_seconds()
+
+    def test_checkpoint_prior_existence_on_historical_merge_parent_rejects(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "root"], check=True)
+            base = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "historical"], check=True)
+            path = repo / "checkpoint.md"
+            path.write_text("historical bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "old existence"], check=True)
+            path.unlink()
+            subprocess.run(["git", "-C", str(repo), "add", "-u"], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "old removal"], check=True)
+            historical = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "canonical", base], check=True)
+            (repo / "canonical").write_text("canonical\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "canonical"], check=True)
+            subprocess.run(["git", "-C", str(repo), "merge", "--no-ff", "-qm", "historical merge", historical], check=True)
+            path.write_text("new publication bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "claimed event"], check=True)
+            event = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            actual = module.candidate_entry(repo, event, "checkpoint.md")
+            record = {
+                "scope": "TEST_SCOPE", "cycle": 207, "pr": 138, "head": event,
+                "result": "REJECTED", "reason": "TEST_ONLY",
+                "operations_commit": event, "checkpoint_path": "checkpoint.md",
+                "checkpoint_blob": actual["blob"], "checkpoint_bytes": actual["size"],
+            }
+            with self.assertRaisesRegex(
+                module.VerificationError, "CHECKPOINT_PATH_PREVIOUSLY_EXISTED"
+            ):
+                module.validate_scoped_evidence_provenance(
+                    repo, [record], "NEGATIVE_EVIDENCE", {event}
+                )
+
+    def test_operations_history_first_parent_positive_control(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            (repo / "event").write_text("event\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "event"], check=True)
+            event = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            (repo / "anchor").write_text("anchor\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "anchor"], check=True)
+            anchor = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            self.assertEqual(module.first_parent_prefix(repo, anchor, [event]), [anchor, event])
+
+    def test_operations_history_sibling_origin_rejects(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            base = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "canonical"], check=True)
+            (repo / "checkpoint").write_text("same bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "canonical event"], check=True)
+            canonical = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "sibling", base], check=True)
+            (repo / "checkpoint").write_text("same bytes\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "sibling event"], check=True)
+            sibling = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-q", "canonical"], check=True)
+            (repo / "anchor").write_text("anchor\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "anchor"], check=True)
+            anchor = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            self.assertNotEqual(canonical, sibling)
+            with self.assertRaisesRegex(
+                module.VerificationError,
+                "OPERATIONS_HISTORY_EVENT_OUTSIDE_CANONICAL_FIRST_PARENT_CHAIN",
+            ):
+                module.first_parent_prefix(repo, anchor, [sibling])
+
+    def test_operations_history_merge_anchor_rejects(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "seed").write_text("seed\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            base = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "left"], check=True)
+            (repo / "left").write_text("left\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "left"], check=True)
+            left = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "right", base], check=True)
+            (repo / "right").write_text("right\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "right"], check=True)
+            subprocess.run(["git", "-C", str(repo), "merge", "--no-ff", "-qm", "merge anchor", left], check=True)
+            anchor = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            with self.assertRaisesRegex(
+                module.VerificationError, "OPERATIONS_HISTORY_NONLINEAR_REQUIRED_PREFIX"
+            ):
+                module.first_parent_prefix(repo, anchor, [left])
+
+    def test_cycle204_pr133_rejection_is_exact_and_predecessor(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-8], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 204,
+            "pr": 133,
+            "head": "707742e32cd9749178ad3465035dcfd559fd7149",
+            "result": "REJECTED",
+            "reason": "LEDGER_EVENT_PROVENANCE_AND_COMPLETENESS",
+            "operations_commit": "e31e8dd329e501361c63afae5d15dab5f2189c78",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260918T215202Z-cycle204-pr133-ledger-provenance-rejected.md"
+            ),
+            "checkpoint_blob": "a3c61c26c9b8d66590016d7b620134b0a755dc8f",
+            "checkpoint_bytes": 8393,
+        })
+
+    def test_cycle206_pr136_rejection_is_exact_and_contiguous(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-6], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 206,
+            "pr": 136,
+            "head": "6ea47150dd3a44678aa0969bc59626ff6dd09e93",
+            "result": "REJECTED",
+            "reason": "GIT_REPLACEMENT_AND_CHECKPOINT_REINTRODUCTION_AMBIGUITY",
+            "operations_commit": "00eb4bdb7c2cba479a6b058a973a6e100e9a38e9",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260918T231634Z-cycle206-pr136-git-object-provenance-rejected.md"
+            ),
+            "checkpoint_blob": "3b405ba7fc73993274e2e9a4fabf3a2bc9ac3be9",
+            "checkpoint_bytes": 9274,
+        })
+
+    def test_cycle207_pr138_rejection_is_exact(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-5], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 207,
+            "pr": 138,
+            "head": "9cda2d7ba8708f5ceaeabaa915ede084028e025e",
+            "result": "REJECTED",
+            "reason": (
+                "REJECT_BOUNDED_CHECKPOINT_TYPE_ANCESTRY_RESOURCE_AND_"
+                "LEDGER_COMPLETENESS"
+            ),
+            "operations_commit": "34f5eecade4eaa98b51a034fbf1b80893a0570a5",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260919T002743Z-cycle207-pr138-type-resource-ledger-rejected.md"
+            ),
+            "checkpoint_blob": "8ec423c700b7a40e4740fdbd0c53f651fe16e637",
+            "checkpoint_bytes": 9528,
+        })
+
+    def test_cycle207_predecessor_omission_duplicate_reorder_and_mutation_reject(self) -> None:
+        for mutation in ("omit", "duplicate", "reorder", "mutate"):
+            contract = self.contract()
+            if mutation == "omit":
+                contract["negative_evidence"].pop(-5)
+            elif mutation == "duplicate":
+                contract["negative_evidence"].append(
+                    dict(contract["negative_evidence"][-5])
+                )
+            elif mutation == "reorder":
+                contract["negative_evidence"][-6:-4] = reversed(
+                    contract["negative_evidence"][-6:-4]
+                )
+            else:
+                contract["negative_evidence"][-5]["checkpoint_bytes"] += 1
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(
+                module.VerificationError, "SEMANTIC_LEDGER_MUTATION:negative_evidence"
+            ):
+                module.validate_contract_shape(contract)
+
+    def test_cycle208_and_cycle209_rejections_are_exact_and_anchor_complete(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-4], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 208,
+            "pr": 139,
+            "head": "e60645f8a8be4a0b9297c7be7c953c90f7424270",
+            "result": "REJECTED",
+            "reason": "REJECT_BOUNDED_PREDECESSOR_NEGATIVE_EVIDENCE_OMISSION",
+            "operations_commit": "2049c0e3546dd899e31240cb7201fead033bdfb2",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260919T012627Z-cycle208-pr139-cycle207-ledger-omission-rejected.md"
+            ),
+            "checkpoint_blob": "a3f946f062e6981711d1ddfd2b74b52883e51594",
+            "checkpoint_bytes": 9443,
+        })
+        self.assertEqual(contract["negative_evidence"][-3], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 209,
+            "pr": 140,
+            "head": "cf594ec6e6f867d23bb4b15d487215de5ab495e1",
+            "result": "REJECTED",
+            "reason": (
+                "REJECT_BOUNDED_GIT_DIRECTORY_IDENTITY_CONTINUITY_AND_"
+                "PREDECESSOR_NEGATIVE_EVIDENCE_OMISSION"
+            ),
+            "operations_commit": "497d0242c462e080374114dcb1991bc2b9127f0f",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260919T015413Z-cycle209-pr140-identity-ledger-rejected.md"
+            ),
+            "checkpoint_blob": "e5222693711f169eaf049da98f473546a4004340",
+            "checkpoint_bytes": 9950,
+        })
+        self.assertEqual(
+            contract["negative_evidence"][-3]["operations_commit"],
+            "497d0242c462e080374114dcb1991bc2b9127f0f",
+        )
+
+    def test_cycle208_cycle209_omission_duplicate_reorder_and_mutation_reject(self) -> None:
+        for index in (-4, -3):
+            for mutation in ("omit", "duplicate", "reorder", "mutate"):
+                contract = self.contract()
+                if mutation == "omit":
+                    contract["negative_evidence"].pop(index)
+                elif mutation == "duplicate":
+                    contract["negative_evidence"].append(
+                        dict(contract["negative_evidence"][index])
+                    )
+                elif mutation == "reorder":
+                    contract["negative_evidence"][-4:-2] = reversed(
+                        contract["negative_evidence"][-4:-2]
+                    )
+                else:
+                    contract["negative_evidence"][index]["checkpoint_bytes"] += 1
+                with self.subTest(index=index, mutation=mutation), self.assertRaises(
+                    module.VerificationError
+                ):
+                    module.validate_contract_shape(contract)
+
+    def test_cycle205_pr135_rejection_is_exact_and_contiguous(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-7], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 205,
+            "pr": 135,
+            "head": "5a9079bcfac1d89339fea760ad1d7ddc550ac843",
+            "result": "REJECTED",
+            "reason": "REJECT_BOUNDED_PREDECESSOR_NEGATIVE_EVIDENCE_OMISSION",
+            "operations_commit": "174309c40ad7c7776728d825eb0540edc7958295",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260918T221809Z-cycle205-pr135-canonical-event-origin-rejected.md"
+            ),
+            "checkpoint_blob": "f8dd6946b0c9f9b2f826144f8a301417a2c5c8d5",
+            "checkpoint_bytes": 9044,
+        })
+
+    def test_cycle205_predecessor_omission_duplicate_and_reorder_reject(self) -> None:
+        for mutation in ("omit", "duplicate", "reorder"):
+            contract = self.contract()
+            if mutation == "omit":
+                contract["negative_evidence"].pop(-7)
+            elif mutation == "duplicate":
+                contract["negative_evidence"].append(
+                    dict(contract["negative_evidence"][-7])
+                )
+            else:
+                contract["negative_evidence"][-8:-6] = reversed(
+                    contract["negative_evidence"][-8:-6]
+                )
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(
+                module.VerificationError, "SEMANTIC_LEDGER_MUTATION:negative_evidence"
+            ):
+                module.validate_contract_shape(contract)
+
+    def test_cycle206_predecessor_omission_duplicate_and_reorder_reject(self) -> None:
+        for mutation in ("omit", "duplicate", "reorder"):
+            contract = self.contract()
+            if mutation == "omit":
+                contract["negative_evidence"].pop(-6)
+            elif mutation == "duplicate":
+                contract["negative_evidence"].append(
+                    dict(contract["negative_evidence"][-6])
+                )
+            else:
+                contract["negative_evidence"][-7:-5] = reversed(
+                    contract["negative_evidence"][-7:-5]
+                )
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(
+                module.VerificationError, "SEMANTIC_LEDGER_MUTATION:negative_evidence"
+            ):
+                module.validate_contract_shape(contract)
+
+    def test_cycle204_predecessor_duplicate_and_reorder_reject(self) -> None:
+        for mutation in ("omit", "duplicate", "reorder"):
+            contract = self.contract()
+            if mutation == "omit":
+                contract["negative_evidence"].pop(-8)
+            elif mutation == "duplicate":
+                contract["negative_evidence"].append(
+                    dict(contract["negative_evidence"][-8])
+                )
+            else:
+                contract["negative_evidence"][-9:-7] = reversed(
+                    contract["negative_evidence"][-9:-7]
+                )
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(
+                module.VerificationError, "SEMANTIC_LEDGER_MUTATION:negative_evidence"
+            ):
+                module.validate_contract_shape(contract)
+
+    def test_cycle203_pr132_rejection_is_exact_and_contiguous(self) -> None:
+        contract = self.contract()
+        record = contract["negative_evidence"][-9]
+        self.assertEqual(record, {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 203,
+            "pr": 132,
+            "head": "b7423c2a52aa1ec3427b5a2565dacd2d925048b0",
+            "result": "REJECTED",
+            "reason": "UNCLOSED_SEMANTIC_FIELDS_AND_EVIDENCE_LEDGER",
+            "operations_commit": "5d7abfb106263319c225e979a6cc31404e4c2249",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260918T212148Z-cycle203-pr132-semantic-closure-rejected.md"
+            ),
+            "checkpoint_blob": "b8e7b1159ca5387919f5bc1bd472ccfe6feff418",
+            "checkpoint_bytes": 8412,
+        })
+
+    def test_pr131_scoped_events_bind_exact_publishing_commits(self) -> None:
+        contract = self.contract()
+        approval = contract["bounded_approvals"][0]
+        rejection = contract["negative_evidence"][-10]
+        self.assertEqual(
+            approval["operations_commit"],
+            "b817ab10295e634724e16016132a4ac44f6fba6a",
+        )
+        self.assertEqual(
+            rejection["operations_commit"],
+            "9e806834f3e86561143cba092d8d69649c6ec316",
+        )
+
+    def test_pr131_scoped_pass_and_rejection_are_both_preserved(self) -> None:
+        contract = self.contract()
+        approval = contract["bounded_approvals"][0]
+        rejection = contract["negative_evidence"][-10]
+        self.assertEqual((approval["pr"], rejection["pr"]), (131, 131))
+        self.assertEqual((approval["cycle"], rejection["cycle"]), (201, 202))
+        self.assertEqual(
+            (approval["result"], rejection["result"]),
+            ("PASS_BOUNDED_RUNTIME_INVENTORY", "REJECTED"),
+        )
+        self.assertNotEqual(approval["scope"], rejection["scope"])
+
+    def test_cycle210_rejection_is_exact(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-2], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 210,
+            "pr": 141,
+            "head": "2c3f5171ed4bcbdb64d5e994dac2dbe3763980fb",
+            "result": "REJECTED",
+            "reason": (
+                "REJECT_BOUNDED_GIT_METADATA_CHILD_CONTINUITY_AND_"
+                "REPOSITORY_DERIVED_LEDGER_COMPLETENESS"
+            ),
+            "operations_commit": "4e1e33c90234f5d1f6dd3581ae0bf0cc004a0175",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260919T022647Z-cycle210-pr141-metadata-ledger-rejected.md"
+            ),
+            "checkpoint_blob": "efe5f0ed66ebdbd5e2bc138c39888a03347708da",
+            "checkpoint_bytes": 9382,
+        })
+    def test_cycle211_failure_is_exact_and_anchor_complete(self) -> None:
+        contract = self.contract()
+        self.assertEqual(contract["negative_evidence"][-1], {
+            "scope": "INTEGRATION_CONTRACT_REVIEW",
+            "cycle": 211,
+            "pr": 143,
+            "head": "cc5e29b184c2a56f16b87a71e582ebd59b12dc94",
+            "result": "FAILED",
+            "reason": "FAIL_BOUNDED_CHECKPOINT_SCHEMA_COMPATIBILITY",
+            "operations_commit": "4b2a791382d6ba86ad55ff8e8cbf5808d3b7d7c5",
+            "checkpoint_path": (
+                "research/operations/cycles/"
+                "20260919T024348Z-cycle211-pr143-checkpoint-schema-failed.md"
+            ),
+            "checkpoint_blob": "e694ad93923cb943349c3c6a4b1f65b6f4adc17b",
+            "checkpoint_bytes": 6147,
+        })
+        self.assertEqual(
+            contract["negative_evidence"][-1]["operations_commit"],
+            contract["operations_history_anchor"]["commit"],
+        )
+
+    def test_private_snapshot_mutation_between_phases_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "repo"
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            with module.stable_git_directory(repo) as binding:
+                assert binding.query_git_dir is not None
+                config = binding.query_git_dir / "config"
+                original = config.read_bytes()
+                config.write_bytes(original + b"\n# benign mutation\n")
+                with self.assertRaisesRegex(
+                    module.VerificationError, "GIT_SNAPSHOT_IDENTITY_CHANGED"
+                ):
+                    binding.assert_snapshot_unchanged()
+                config.write_bytes(original)
+                binding.assert_snapshot_unchanged()
+
+    def test_repository_derived_ledger_rejects_undeclared_middle_checkpoint(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "repo"
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Verifier Test"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "verifier@example.invalid"], check=True)
+            (repo / "base").write_text("base\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+            for cycle in range(197, 211):
+                pr = cycle + 1000
+                cycle_id = f"20260919T{cycle:06d}Z-cycle{cycle}-pr{pr}-derived-test-rejected"
+                path = repo / module.CHECKPOINT_PREFIX / f"{cycle_id}.md"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(
+                    f"# Cycle {cycle} — PR #{pr} derived test\n\n"
+                    f"- Cycle ID: `{cycle_id}`\n"
+                    "- Overall verdict: `REJECT_BOUNDED_TEST`\n"
+                    f"- Frozen head: `{'a' * 40}`\n",
+                    encoding="utf-8",
+                )
+                subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+                subprocess.run(["git", "-C", str(repo), "commit", "-qm", f"cycle {cycle}"], check=True)
+            anchor = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                stdout=subprocess.PIPE, text=True,
+            ).stdout.strip()
+            with module.stable_git_directory(repo):
+                derived = module.derive_operations_checkpoint_ledger(
+                    repo, anchor, 210
+                )["records"]
+            authored = [
+                {
+                    **event,
+                    "scope": "INTEGRATION_CONTRACT_REVIEW",
+                    "result": "REJECTED",
+                    "reason": "REJECT_BOUNDED_TEST",
+                }
+                for event in derived if event["cycle"] != 203
+            ]
+            with self.assertRaisesRegex(
+                module.VerificationError, "DERIVED_CHECKPOINT_LEDGER_CARDINALITY:203"
+            ):
+                module.validate_derived_checkpoint_bijection(derived, authored, [])
+
+    def test_checkpoint_cycle_id_compatibility_accepts_exact_legacy_and_full_stem_forms(self) -> None:
+        fixtures = (
+            (
+                "research/operations/cycles/20260918T161810Z-cycle198-pr126-receipt-runtime-rejected.md",
+                198, 126,
+                [
+                    "# Cycle 198 — PR #126 repository verifier receipt/runtime rejection",
+                    "- Cycle ID: `20260918T161810Z-cycle198`",
+                    "- Candidate: Draft PR #126, `42ae406bb23c7656b8e840506802e67de128053a`",
+                ],
+            ),
+            (
+                "research/operations/cycles/20260918T172525Z-cycle199-pr128-runtime-compatibility-rejected.md",
+                199, 128,
+                [
+                    "# Cycle 199 — PR #128 runtime compatibility contract rejection",
+                    "- Cycle ID: `20260918T172525Z-cycle199`",
+                    "- Final candidate: Draft PR #128, `dbfee8f04f26d95c11dbf25898f78f37ab85246e`",
+                ],
+            ),
+            (
+                "research/operations/cycles/20260918T181929Z-cycle200-pr130-bootstrap-inventory-rejected.md",
+                200, 130,
+                [
+                    "# Cycle 200 — PR #130 bootstrap alias inventory rejection",
+                    "- Cycle ID: `20260918T181929Z-cycle200`",
+                    "- Final candidate: Draft PR #130, `1c23088f5db47ff9cb3ff413d7134fd09dcbbdfb`",
+                ],
+            ),
+            (
+                "research/operations/cycles/20260919T024348Z-cycle211-pr143-checkpoint-schema-failed.md",
+                211, 143,
+                [
+                    "# Cycle 211 — repository-derived ledger recovery execution failure",
+                    "- Cycle ID: `20260919T024348Z-cycle211-pr143-checkpoint-schema-failed`",
+                    "- Single recovery candidate: draft PR #143, head `cc5e29b184c2a56f16b87a71e582ebd59b12dc94`",
+                ],
+            ),
+        )
+        for path, cycle, pr, lines in fixtures:
+            with self.subTest(path=path):
+                module._validate_checkpoint_cycle_id_and_pr(path, lines, cycle, pr)
+
+    def test_checkpoint_cycle_id_and_declared_pr_confusions_fail_closed(self) -> None:
+        base_path = (
+            "research/operations/cycles/"
+            "20260918T161810Z-cycle198-pr126-receipt-runtime-rejected.md"
+        )
+        valid_heading = "# Cycle 198 — PR #126 repository verifier rejection"
+        cases = (
+            (
+                base_path,
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198-extra`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_MISMATCH",
+            ),
+            (
+                base_path,
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #127, head"],
+                "SCOPED_CHECKPOINT_DECLARED_PR_MISMATCH",
+            ),
+            (
+                base_path.replace("cycle198", "cycle199"),
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_MISMATCH",
+            ),
+            (
+                base_path,
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198x`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_MISMATCH",
+            ),
+            (
+                base_path,
+                [valid_heading, "- Cycle ID: `２０２６０９１８T１６１８１０Z-cycle１９８`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_MISMATCH",
+            ),
+            (
+                base_path,
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_SCHEMA_MISMATCH",
+            ),
+            (
+                base_path,
+                [valid_heading, "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_CYCLE_ID_SCHEMA_MISMATCH",
+            ),
+            (
+                base_path.replace("pr126", "pr126x"),
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_PATH_SCHEMA_MISMATCH",
+            ),
+            (
+                base_path.replace("receipt-runtime-rejected", "receipt_runtime_rejected"),
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_PATH_SCHEMA_MISMATCH",
+            ),
+            (
+                base_path.replace("research/operations/cycles/", "research/operations/cycles/../"),
+                [valid_heading, "- Cycle ID: `20260918T161810Z-cycle198`",
+                 "- Candidate: Draft PR #126, head"],
+                "SCOPED_CHECKPOINT_PATH_SCHEMA_MISMATCH",
+            ),
+        )
+        for path, lines, marker in cases:
+            with self.subTest(path=path, marker=marker), self.assertRaisesRegex(
+                module.VerificationError, marker
+            ):
+                match = module.CHECKPOINT_PATH.fullmatch(path)
+                cycle = int(match.group("cycle")) if match is not None else 198
+                pr = int(match.group("pr")) if match is not None else 126
+                module._validate_checkpoint_cycle_id_and_pr(path, lines, cycle, pr)
+
+
+    def test_forged_github_environment_is_excluded_from_authoritative_receipt(self) -> None:
+        names = (
+            "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+            "GITHUB_WORKFLOW_REF", "GITHUB_SHA",
+        )
+        before = {name: os.environ.get(name) for name in names}
+        try:
+            for name in names:
+                os.environ[name] = "0" * 40 if name == "GITHUB_SHA" else "FORGED"
+            first = module.authoritative_run_provenance()
+            for name in names:
+                os.environ[name] = "SECOND_FORGERY"
+            second = module.authoritative_run_provenance()
+        finally:
+            for name, value in before.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+        self.assertEqual(first, second)
+        self.assertEqual(first["classification"], "INFORMATIONAL_ENVIRONMENT_EXCLUDED")
+        self.assertEqual(first["authority"], "NONE")
+        self.assertNotIn("FORGED", json.dumps(first))
+
+    def test_runtime_closure_contract_is_fail_closed(self) -> None:
+        source = VERIFIER.read_text(encoding="utf-8")
+        required = (
+            "LOADED_RUNTIME_MAP_UNAVAILABLE",
+            "LOADED_SHARED_RUNTIME_REQUIRED",
+            "NO_FILE_CODE_BEARING_MODULE_REJECTED",
+            "CANONICAL_SOURCE_FILE_LOADER_REQUIRED",
+            "CPYTHON_SOURCE_ARCHIVE_IDENTITY_MISMATCH",
+            "EXECUTED_SOURCE_BYTES_MISMATCH",
+            "BOOTSTRAP_SOURCE_CHANGED_AFTER_SNAPSHOT",
+        )
+        for marker in required:
+            with self.subTest(marker=marker):
+                self.assertIn(marker, source)
+
+    def test_receipt_schema_v2_is_closed_and_non_authenticating(self) -> None:
+        self.assertEqual(
+            module.authoritative_run_provenance(),
+            {
+                "classification": "INFORMATIONAL_ENVIRONMENT_EXCLUDED",
+                "authority": "NONE",
+                "reason": "CALLER_CONTROLLED_GITHUB_ENVIRONMENT_IS_NOT_EXTERNAL_EVIDENCE",
+            },
+        )
+        source = VERIFIER.read_text(encoding="utf-8")
+        self.assertIn("project-om-phase1-integration-verification-receipt/v2", source)
+        self.assertNotIn('os.environ.get("GITHUB_', source)
+
+    def test_renamed_frozen_inventory_contract_is_closed_sorted_and_typed(self) -> None:
+        expected = [dict(item) for item in module.RENAMED_FROZEN_MODULE_INVENTORY_CONTRACT]
+        self.assertEqual(
+            module.validate_renamed_frozen_module_inventory_contract(expected), expected
+        )
+        for entry_index, entry in enumerate(expected):
+            for key, value in entry.items():
+                mutation = [dict(item) for item in expected]
+                mutation[entry_index][key] = value + 1 if type(value) is int else value + "-MUTATED"
+                with self.subTest(entry=entry_index, key=key), self.assertRaises(
+                    module.VerificationError
+                ):
+                    module.validate_renamed_frozen_module_inventory_contract(mutation)
+        attacks = [expected[:-1], list(reversed(expected)), expected + [dict(expected[-1])]]
+        for attack in attacks:
+            with self.subTest(count=len(attack)), self.assertRaises(module.VerificationError):
+                module.validate_renamed_frozen_module_inventory_contract(attack)
+        unknown = [dict(item) for item in expected]
+        unknown[0]["unexpected"] = True
+        with self.assertRaisesRegex(module.VerificationError, "KEY_SET_MISMATCH"):
+            module.validate_renamed_frozen_module_inventory_contract(unknown)
+
+    def test_archive_backed_four_entry_inventory_matches_runtime(self) -> None:
+        __import__("collections.abc")
+        stdlib_root = Path(os.__file__).resolve(strict=True).parent
+        paths = {
+            str(item["module_source_path"])
+            for item in module.RENAMED_FROZEN_MODULE_INVENTORY_CONTRACT
+        } | {
+            str(item["owner_source_path"])
+            for item in module.RENAMED_FROZEN_MODULE_INVENTORY_CONTRACT
+        }
+        source = {path: (stdlib_root / path).read_bytes() for path in paths}
+        observed = [
+            module._validate_renamed_frozen_module_entry(
+                key, module.sys.modules[key], source, stdlib_root
+            )
+            for key in module.RENAMED_FROZEN_MODULE_KEYS
+        ]
+        self.assertEqual(
+            observed, [dict(item) for item in module.RENAMED_FROZEN_MODULE_INVENTORY_CONTRACT]
+        )
+
+    def test_deepfreeze_transformation_is_exact_and_not_generic(self) -> None:
+        policy = module.DEEPFREEZE_SOURCE_FROM_CACHE_NORMALIZATION
+        transformed_tuple = module._canonical_code_value((2, 3), "source_from_cache", 7, policy)
+        transformed_set = module._canonical_code_value(
+            frozenset({2, 3}), "source_from_cache", 7, policy
+        )
+        self.assertEqual(transformed_tuple, transformed_set)
+        self.assertNotEqual(
+            module._canonical_code_value((2, 3), "other", 7, policy),
+            module._canonical_code_value(frozenset({2, 3}), "other", 7, policy),
+        )
+        with self.assertRaisesRegex(
+            module.VerificationError, "DEEPFREEZE_SOURCE_FROM_CACHE_TRANSFORMATION_MISMATCH"
+        ):
+            module._canonical_code_value((2, 4), "source_from_cache", 7, policy)
+
+    def test_renamed_frozen_entry_rejects_missing_owner(self) -> None:
+        __import__("collections.abc")
+        stdlib_root = Path(os.__file__).resolve(strict=True).parent
+        source = {path: (stdlib_root / path).read_bytes() for path in (
+            "_collections_abc.py", "collections/abc.py",
+        )}
+        owner = module.sys.modules.pop("collections.abc")
+        try:
+            with self.assertRaisesRegex(module.VerificationError, "RENAMED_FROZEN_OWNER_MISSING"):
+                module._validate_renamed_frozen_module_entry(
+                    "_collections_abc", module.sys.modules["_collections_abc"], source, stdlib_root
+                )
+        finally:
+            module.sys.modules["collections.abc"] = owner
+
+    def test_renamed_frozen_entry_rejects_custom_loader_and_undeclared_alias(self) -> None:
+        __import__("collections.abc")
+        stdlib_root = Path(os.__file__).resolve(strict=True).parent
+        source = {path: (stdlib_root / path).read_bytes() for path in (
+            "_collections_abc.py", "collections/abc.py",
+        )}
+        fake = module.types.SimpleNamespace(
+            __name__="collections.abc",
+            __spec__=module.types.SimpleNamespace(
+                name="_collections_abc", origin="frozen", loader=object()
+            ),
+            __loader__=object(),
+            __file__=str(stdlib_root / "_collections_abc.py"),
+        )
+        with self.assertRaisesRegex(
+            module.VerificationError, "RENAMED_FROZEN_SPEC_OR_LOADER_MISMATCH"
+        ):
+            module._validate_renamed_frozen_module_entry(
+                "_collections_abc", fake, source, stdlib_root
+            )
+        with self.assertRaisesRegex(module.VerificationError, "UNDECLARED_MODULE_ALIAS"):
+            module._validate_renamed_frozen_module_entry(
+                "undeclared.alias", module.sys.modules["_collections_abc"], source, stdlib_root
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
