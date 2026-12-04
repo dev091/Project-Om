@@ -1,0 +1,18 @@
+{
+  "schema_version": "project-om.authority-join-v6-regression-inventory.v1",
+  "candidate_id": "C101-AUTHORITY-JOIN-V6",
+  "source_safety_head": "2a86d00ddadd147cb1162336acacaaf2dbbe9c0d",
+  "source_safety_manifest_blob": "4b407e4aef9c569c446da42c6d5b24f6edc4320a",
+  "source_fresh_receipt_sha256": "982b12ee2615d1ef81fb7fe12330e2006e04240052ba962f28940e7d7628d782",
+  "blockers": [
+    {"finding_id":"C100-SAF-V5-001","regressions":["V6-REG-C100-SAF-V5-001-DRIVE-RELATIVE"],"controls":["V6-CTRL-C100-SAF-V5-001-UTF8"]},
+    {"finding_id":"C100-SAF-V5-002","regressions":["V6-REG-C100-SAF-V5-002-PREDECODE-BYTES"],"controls":["V6-CTRL-C100-SAF-V5-002-BOUNDED-JSON"]},
+    {"finding_id":"C100-SAF-V5-003","regressions":["V6-REG-C100-SAF-V5-003-NAN","V6-REG-C100-SAF-V5-003-INFINITY"],"controls":[]},
+    {"finding_id":"C100-SAF-V5-004","regressions":["V6-REG-C100-SAF-V5-004-HUGE-INTEGER-TYPED"],"controls":[]},
+    {"finding_id":"C100-SAF-V5-005","regressions":["V6-REG-C100-SAF-V5-005-OBJECTS-SYMLINK","V6-REG-C100-SAF-V5-005-ALTERNATES","V6-REG-C100-SAF-V5-005-COMMONDIR"],"controls":["V6-CTRL-C100-SAF-V5-005-NORMAL-BARE"]},
+    {"finding_id":"C100-SAF-V5-006","regressions":[],"controls":["V6-CTRL-C100-SAF-V5-006-CALLER-PATH-IGNORED"]},
+    {"finding_id":"C100-SAF-V5-007","regressions":["V6-REG-C100-SAF-V5-007-POST-LSTAT-SWAP"],"controls":["V6-CTRL-C100-SAF-V5-007-FD-CLEANUP"]}
+  ],
+  "counts": {"regressions":9,"controls":5,"total":14},
+  "required_zeroes": {"unsafe_accepts":0,"false_rejects":0,"untyped_errors":0,"fd_delta":0}
+}

@@ -1,0 +1,1639 @@
+{
+  "blockers_closed_locally": [
+    "C100-SAF-V5-001",
+    "C100-SAF-V5-002",
+    "C100-SAF-V5-003",
+    "C100-SAF-V5-004",
+    "C100-SAF-V5-005",
+    "C100-SAF-V5-006",
+    "C100-SAF-V5-007"
+  ],
+  "candidate_id": "C101-AUTHORITY-JOIN-V6",
+  "case_summary": {
+    "cycle100_v6_regressions_and_controls": "14/14",
+    "cycle98_v4_regressions": "5/5",
+    "cycle99_v5_regressions_and_controls": "14/14",
+    "false_rejects": 0,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "focused_bool_int": "4/4",
+    "focused_filesystem": "3/3",
+    "git_and_path_mechanics": "17/17",
+    "git_path_object_negatives": "15/15",
+    "matched": 220,
+    "retained_cycle97_safety_semantics": "97/97",
+    "retained_v2": "66/66",
+    "retained_v3": "187/187",
+    "retained_v4": "192/192",
+    "retained_v5": "206/206",
+    "synthetic_controls": "2/2",
+    "total": 220,
+    "unsafe_accepts": 0,
+    "untyped_errors": 0
+  },
+  "command_contract": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v6.py",
+  "determinism": "NO_CLOCK_RANDOM_NETWORK_CALLER_AUTHORITY_OR_EXTERNAL_SOURCE_AUTHENTICATION",
+  "input_identities": [
+    {
+      "bytes": 1367,
+      "git_blob": "a11abeb928797e13e2311faeda3c1d736bf1efef",
+      "path": "repository-authority-index.v6.json",
+      "sha256": "2a72d20353a5a9654bf8a40472066bf43051a4cfb86093f17f34a91f946bc2ce"
+    },
+    {
+      "bytes": 2375,
+      "git_blob": "f3be9fb0caee89eaa0f85fd7d12d2f818df10bba",
+      "path": "authority-join.v6.json",
+      "sha256": "165424a32e5d7d2b7a65a6b27badd73ee214056c97b82ef6940b97ed3a30a135"
+    },
+    {
+      "bytes": 2985,
+      "git_blob": "24cef9651364cd98073147596c29fa13b7ac775c",
+      "path": "rights-matrix.v6.json",
+      "sha256": "7b3b6def44eb6382bad61b803d77680166a29466d1f105a0651c8d4636c02b95"
+    },
+    {
+      "bytes": 790,
+      "git_blob": "0eb73ca8fd74dc843c66b282be883d92cf8869f7",
+      "path": "cases.v6.json",
+      "sha256": "7a002d4ef6d49c32b92183be98dc66245b0faab3a0a666aa49464823607f362d"
+    },
+    {
+      "bytes": 67270,
+      "git_blob": "ecd955ce28898202a2e725a9faf9a61ba3785eda",
+      "path": "validate_authority_join_v6.py",
+      "sha256": "f80d351f75a9b1143691f8fb85022069ba22543b1d93803276c2de6d3d4ca788"
+    }
+  ],
+  "limits": {
+    "git_timeout_seconds": 5,
+    "json_max_bytes": 262144,
+    "json_max_container_width": 4096,
+    "json_max_depth": 128,
+    "json_max_nodes": 20000
+  },
+  "production_authority": {
+    "fixed_git_dir": ".repository-object-db",
+    "ordinary_local_files_authoritative": false,
+    "state": "AUTHORITY_UNAVAILABLE",
+    "synthetic_git_authoritative": false
+  },
+  "results": [
+    {
+      "case_id": "V2-RET-V1-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-RET-V1-002",
+      "diagnostic": "duplicate body slots SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-003",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-004",
+      "diagnostic": "duplicate canonical sources SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-005",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-006",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-007",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['candidate_hints']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-010",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-RET-V1-011",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-012",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-013",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-014",
+      "diagnostic": "rights source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-015",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-016",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-017",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-018",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-019",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-020",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-021",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-022",
+      "diagnostic": "duplicate actual mappings SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-023",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-V1-024",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-RET-C96-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-RET-C96-003",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-004",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-005",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-006",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-007",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['source_authenticated_by_caller']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-010",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-011",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-012",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-013",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-014",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['republication_authorized_by_policy']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-015",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-007",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-016",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-017",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-018",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-019",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-020",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['receipt_bytes_drift']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-021",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-022",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-023",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-024",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-025",
+      "diagnostic": "authority gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-026",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-027",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-028",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-029",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-RET-C96-030",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-CTRL-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-003",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-004",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-005",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-006",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-REG-001",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-002",
+      "diagnostic": "rights schema mismatch missing=[] unknown=['publisher_proof']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-003",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['hidden_promotion']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-004",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-005",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-006",
+      "diagnostic": "rights gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-002",
+      "diagnostic": "duplicate body slots SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-003",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-004",
+      "diagnostic": "duplicate canonical sources SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-005",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-006",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-007",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['candidate_hints']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-010",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-011",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-012",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-013",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-014",
+      "diagnostic": "rights source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-015",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-016",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-017",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-018",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-019",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-020",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-021",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-022",
+      "diagnostic": "duplicate actual mappings SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-023",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-V1-024",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-003",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-004",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-005",
+      "diagnostic": "body set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-006",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-007",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['source_authenticated_by_caller']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-010",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-011",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-012",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-013",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-014",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['republication_authorized_by_policy']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-015",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-007",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-016",
+      "diagnostic": "Rossini authority not established",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-017",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-018",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-019",
+      "diagnostic": "repository object cardinality drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-020",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['receipt_bytes_drift']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-021",
+      "diagnostic": "repository object identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-022",
+      "diagnostic": "evidence transcription drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-023",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-024",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-025",
+      "diagnostic": "authority gate must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-026",
+      "diagnostic": "rights promotion or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-027",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-028",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-029",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-V2-RET-C96-030",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-003",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-004",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['raw_body_path']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-005",
+      "diagnostic": "publisher_authenticated_second_paths must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-006",
+      "diagnostic": "rights_permissions must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-007",
+      "diagnostic": "approved_shared_key_records must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-008",
+      "diagnostic": "authority generated_from_operations_head drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-009",
+      "diagnostic": "authority index source_operations_head drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-010",
+      "diagnostic": "authority authority_index_path drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-011",
+      "diagnostic": "authority authority_index_path drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-012",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-013",
+      "diagnostic": "canonical source drift SRC-WAT-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-014",
+      "diagnostic": "authority must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-015",
+      "diagnostic": "rights must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-016",
+      "diagnostic": "authority index must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-017",
+      "diagnostic": "canonical sources must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-018",
+      "diagnostic": "source rights must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-019",
+      "diagnostic": "official evidence[0] must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-020",
+      "diagnostic": "actual mappings[0].body_id must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-021",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-022",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-023",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-024",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-025",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-026",
+      "diagnostic": "rights SRC-WAT-001.evidence_ids must be exact list",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-027",
+      "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['caller_verified']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FRESH-DOC-028",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C97-PUB-002",
+      "diagnostic": "publication payload cardinality",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-003",
+      "diagnostic": "publication payload cardinality",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-004",
+      "diagnostic": "publication root drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-005",
+      "diagnostic": "publication identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-006",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-007",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-008",
+      "diagnostic": "publication tree drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-009",
+      "diagnostic": "publication bytes must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-010",
+      "diagnostic": "publication payload missing",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-011",
+      "diagnostic": "publication fixture schema mismatch missing=[] unknown=['extra']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-PUB-012",
+      "diagnostic": "publication identity drift",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FS-001-SYMLINK",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FS-002-HARDLINK",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C97-FS-003-FIFO",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-TYPE-001",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-TYPE-002",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-TYPE-003",
+      "diagnostic": "body SB-001.body_evidence_present must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-TYPE-004",
+      "diagnostic": "rights gate.legal_advice_claimed must be exact bool",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-FS-001-SYMLINK",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-FS-002-HARDLINK",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FOCUS-FS-003-FIFO",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-CTRL-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "GIT-CTRL-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "GIT-NEG-WRONG-COMMIT",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: Git object or path unavailable",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-MISSING-PATH",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: exact Git path missing or ambiguous",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-MODE",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-TYPE",
+      "diagnostic": "Git record specification requires regular blob mode",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-BLOB",
+      "diagnostic": "Git tree path/mode/type/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-BYTES",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-SHA",
+      "diagnostic": "Git object bytes/SHA/blob identity mismatch",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-ABSOLUTE-PATH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-DOT-PATH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-PARENT-PATH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-WINDOWS-PATH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-GITDIR-SYMLINK",
+      "diagnostic": "Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-GITDIR-NONDIR",
+      "diagnostic": "Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-GITDIR-DEVICE",
+      "diagnostic": "Git object database must be a non-symlink directory",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "GIT-NEG-GITDIR-ABSENT",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: fixed Git object database absent",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-001-DUPLICATE-TOPLEVEL",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-002-DUPLICATE-NESTED-GATE",
+      "diagnostic": "duplicate JSON member rejected: raw_bodies_published",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-003-MUTABLE-40CHAR-REF",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-004-WINDOWS-DRIVE-FORWARD-SLASH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-005-PATH-NUL",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-001-001-LF",
+      "diagnostic": "v5 path regression.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-001-002-TAB",
+      "diagnostic": "v5 path regression.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-001-003-CR",
+      "diagnostic": "v5 path regression.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-001-004-DEL",
+      "diagnostic": "v5 path regression.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-001-005-C0-US",
+      "diagnostic": "v5 path regression.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-CTRL-C99-SAF-V4-001-UTF8",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-002-REPLACE-REF",
+      "diagnostic": "Git replacement refs are forbidden at the authority boundary",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-CTRL-C99-SAF-V4-002-NO-REPLACE",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-003-PARENT-SYMLINK",
+      "diagnostic": "Git object database parent symlink rejected",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-CTRL-C99-SAF-V4-003-NORMAL-PARENTS",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-004-DEPTH-20000",
+      "diagnostic": "JSON structure exceeds depth 128",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-CTRL-C99-SAF-V4-004-DEPTH-64",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V5-REG-C99-SAF-V4-005-MIXED-KEYS",
+      "diagnostic": "mixed-key regression key must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V5-CTRL-C99-SAF-V4-005-CANONICAL-KEYS",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-001-DRIVE-RELATIVE",
+      "diagnostic": "ContractError: v6 path.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-CTRL-C100-SAF-V5-001-UTF8",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-002-PREDECODE-BYTES",
+      "diagnostic": "ContractError: JSON document exceeds 262144 bytes",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-CTRL-C100-SAF-V5-002-BOUNDED-JSON",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-003-NAN",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: NaN",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-003-INFINITY",
+      "diagnostic": "ContractError: non-finite JSON constant rejected: Infinity",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-004-HUGE-INTEGER-TYPED",
+      "diagnostic": "ContractError: JSON integer token exceeds 256 digits",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-CTRL-C100-SAF-V5-005-NORMAL-BARE",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-005-OBJECTS-SYMLINK",
+      "diagnostic": "ContractError: Git metadata symlink forbidden: objects",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-005-ALTERNATES",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: alternates",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-005-COMMONDIR",
+      "diagnostic": "ContractError: Git object-store indirection forbidden: commondir",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-CTRL-C100-SAF-V5-006-CALLER-PATH-IGNORED",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V6-REG-C100-SAF-V5-007-POST-LSTAT-SWAP",
+      "diagnostic": "AuthorityUnavailable: AUTHORITY_UNAVAILABLE: Git directory cannot be pinned without following links",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V6-CTRL-C100-SAF-V5-007-FD-CLEANUP",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    }
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "schema_version": "authority-join-execution-receipt.v6",
+  "trusted_git": {
+    "absolute_path": "/usr/local/bin/git",
+    "bytes": 19135768,
+    "sha256": "2dae8066ef4d6a926561b4b0eaca7b458d4f5b56bb83760656e6baa7fc3e974f"
+  },
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY"
+}
