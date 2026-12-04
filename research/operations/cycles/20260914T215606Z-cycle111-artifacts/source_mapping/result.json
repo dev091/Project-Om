@@ -1,0 +1,41 @@
+{
+  "schema_version": "project-om.specialist-result.v1",
+  "task_id": "phase1-remediation-2-source-mapping-cycle111",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "candidate_id": "C111-SOURCE-BODY-SHARED-KEY-MAPPING-V1",
+  "base_head": "afc98c7cd8bb814067934e3d6a4914cfee4f65d4",
+  "verdict": "PASS_BOUNDED_MAPPING_ONLY_CANDIDATE",
+  "decision": {
+    "explicit_shared_key_mappings": "4/4",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "mapping_basis": "Stable mapping IDs and shared keys join exact immutable repository-backed source, body-slot and rights records. Array order, labels, URL similarity, HTTP status, caller flags and local positive-control bytes are non-authoritative.",
+  "rights_interpretation": "Cycle110 dispositions are bound byte-for-byte and remain separate from mapping. SRC-WAT-001/002/003 are WITHHOLD_PENDING_EXPLICIT_PERMISSION; SRC-WAT-007 is rights-supported for citation/reproduction only. None has publisher-authenticated first acquisition, independent second acquisition or authenticated body bytes.",
+  "retained_negative_result": {
+    "cycle": 95,
+    "status": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+    "commit": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9"
+  },
+  "test_evidence": {
+    "compileall": "PASS",
+    "focused": "40/40 cases x2 PASS",
+    "repository_gate": "54/54 PASS",
+    "unsafe_mapping_accepts": 0,
+    "false_mapping_rejects": 0,
+    "untyped_errors": 0
+  },
+  "open_blockers": [
+    "publisher-authenticated first acquisition is absent for all four sources",
+    "independent second acquisition is absent for all four sources",
+    "exact authenticated body-byte evidence is absent for all four sources",
+    "explicit publication permission remains pending for SRC-WAT-001/002/003",
+    "independent exact-head Safety and Metrology review of this mapping candidate are pending"
+  ],
+  "promotion": "NONE"
+}

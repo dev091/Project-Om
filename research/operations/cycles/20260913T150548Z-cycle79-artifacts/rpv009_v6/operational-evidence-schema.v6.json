@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-om.rpv009-operational-packet.v6",
+  "title": "Project Om RPV-009 v6 synthetic packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_record_ids","mode","production_acceptance","records","schema_version","signed_message_record_id","target"],
+  "properties": {
+    "manifest_record_ids": {"type":"array","minItems":33,"maxItems":33,"uniqueItems":true,"items":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"}},
+    "mode": {"const":"SYNTHETIC_TEST_ONLY"},
+    "production_acceptance": {"const":false},
+    "records": {
+      "type":"array","minItems":33,"maxItems":33,
+      "items": {
+        "type":"object","additionalProperties":false,
+        "required":["bytes_b64u","bytes_len","bytes_sha256","id","kind"],
+        "properties": {
+          "bytes_b64u":{"type":"string","pattern":"^[A-Za-z0-9_-]*$"},
+          "bytes_len":{"type":"string","pattern":"^(0|[1-9][0-9]*)$"},
+          "bytes_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+          "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"},
+          "kind":{"enum":["AUTHORITY_ROOT","CREDENTIAL","OPERATION_START","RUNTIME_OBSERVATION","OPERATION_RESULT","REPLAY_TRANSITION","PROOF","RAW_EVIDENCE","REVALIDATION","REVIEW_START","REVIEW_RESULT","REVIEW_PUBLICATION","SUPERSESSION_STATE","SIGNED_OPERATION"]}
+        }
+      }
+    },
+    "schema_version":{"const":"project-om.rpv009-operational-packet.v6"},
+    "signed_message_record_id":{"const":"signed-operation"},
+    "target":{"type":"object"}
+  },
+  "x-project-om-invariants": [
+    "Evaluator compares whole packet to canonical UTF-8 bytes.",
+    "Record universe, order, kinds, fields, byte lengths and digests are closed and recomputed.",
+    "Raw request, argv, runtime manifest, output, clock, revocation, policy and initial replay anchor evidence are mandatory.",
+    "Review, proof, revalidation, replay, counter and cross-record semantics are evaluator-owned.",
+    "This schema cannot certify operational authority evidence without the evaluator and external evidence."
+  ]
+}

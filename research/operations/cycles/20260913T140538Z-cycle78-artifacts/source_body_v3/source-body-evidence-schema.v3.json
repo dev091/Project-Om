@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:project-om:source-body-evidence:v3",
+  "title": "Source body v3 relational packet envelope",
+  "description": "Syntactic boundary only. All authority, identity, byte, lifecycle, review, monotonic and transition relations MUST be recomputed by verify_source_body_v3.py. Schema validity never authenticates a source.",
+  "type": "object",
+  "required": ["schema_version", "mode", "source_manifest_digest", "source", "acquisitions", "quorum", "locators", "rights", "lifecycle", "publication", "reviews", "predicate_evidence", "monotonic", "transition", "fixture_provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "3.0.0"},
+    "mode": {"enum": ["SPECIFICATION_TEST", "OPERATIONAL"]},
+    "source_manifest_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source": {"type": "object"},
+    "acquisitions": {"type": "array", "minItems": 2, "maxItems": 3},
+    "quorum": {"type": "object"},
+    "locators": {"type": "array"},
+    "rights": {"type": "object"},
+    "lifecycle": {"type": "object"},
+    "publication": {"type": "object"},
+    "reviews": {"type": "array"},
+    "predicate_evidence": {"type": "array"},
+    "monotonic": {"type": "object"},
+    "transition": {"type": "object"},
+    "fixture_provenance": {"enum": ["SYNTHETIC_TEST_ONLY", "EXTERNAL_CONTROLLER_OBSERVED"]}
+  },
+  "x-relational-authority": {
+    "closed_source_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+    "evaluator_required": "verify_source_body_v3.py",
+    "caller_fields_are_authority": false,
+    "local_fixture_bytes_authenticate_source": false,
+    "missing_external_body_result": "UNAVAILABLE_UNVERIFIED",
+    "promotion_requires_external_controller": true
+  }
+}

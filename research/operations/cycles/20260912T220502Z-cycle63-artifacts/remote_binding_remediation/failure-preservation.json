@@ -1,0 +1,41 @@
+{
+  "runtime_id": "20260912T220502Z-pr23-remote-binding-remediation",
+  "failures": [
+    {
+      "attempt": "initial-focused",
+      "status": "FAILED_PRESERVED",
+      "evidence": "37 tests; 2 failures in test_cycle61_external_target_git_config_and_file_mode_attacks_reject",
+      "diagnosis": "Inherited assertion expected a local same-tree sibling to be rejected. The intended architecture can only mark it LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH; expectation was corrected without promoting it to PASS."
+    },
+    {
+      "attempt": "initial-historical-replay",
+      "status": "FAILED_PRESERVED",
+      "evidence": "logs-historical54.txt",
+      "diagnosis": "Artifact runner pointed at obsolete exact-work path; corrected once to work and replay passed."
+    },
+    {
+      "attempt": "exact-fetch",
+      "status": "BLOCKED_PRESERVED",
+      "evidence": "git fetch returned: could not read Username for https://github.com",
+      "diagnosis": "No Git credential was exposed. Exact commit object was reconstructed from connector-authenticated Git-data metadata and verified to hash to the published SHA."
+    },
+    {
+      "attempt": "parallel-exact-replays",
+      "status": "FAILED_PRESERVED",
+      "evidence": "logs-targeted32-exact.txt; logs-fresh38-exact.txt; logs-historical24-exact.txt; logs-implementation15-exact.txt",
+      "diagnosis": "Concurrent adversarial scripts intentionally mutated shared worktree/config, causing false control rejects and one historical error. Each affected matrix was rerun once sequentially and passed."
+    },
+    {
+      "attempt": "startup-wrong-module",
+      "status": "FAILED_PRESERVED",
+      "evidence": "logs-startup-exact.txt",
+      "diagnosis": "Invoked nonexistent tests.test_startup_guard; corrected once to tests.test_council_startup and 3/3 passed."
+    },
+    {
+      "attempt": "combined-status-read",
+      "status": "BLOCKED_PRESERVED",
+      "evidence": "GitHub connector returned HTTP 403 Resource not accessible by integration",
+      "diagnosis": "Workflow-run query was authoritative and returned an empty list; no CI run or CI success is claimed."
+    }
+  ]
+}

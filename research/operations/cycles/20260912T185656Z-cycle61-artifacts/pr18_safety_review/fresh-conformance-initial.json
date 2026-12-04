@@ -1,0 +1,189 @@
+{
+  "cases": [
+    {
+      "case_id": "C61-A01-authority-detached-head",
+      "error": {
+        "message": "Command '('/usr/bin/git', '-C', '/tmp/project-om-c61-authority-ut88nlz6', 'checkout', '--detach', '-q', '05baca08e86af558944d9c1d2a26053b14ac52e6')' returned non-zero exit status 128.",
+        "type": "CalledProcessError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A02-authority-wrong-actual-branch",
+      "error": {
+        "message": "operations authority commit/tree/ref is not the compiled trust root",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A03-authority-hostile-origin",
+      "error": {
+        "message": "repository origin is not the fixed canonical Project Om origin",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A04-authority-ambiguous-multiple-origin",
+      "error": {
+        "message": "repository origin is not the fixed canonical Project Om origin",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A05-authority-local-url-rewrite",
+      "error": null,
+      "invalid": true,
+      "observed": "UNSAFE_ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-A06-target-local-url-rewrite",
+      "error": null,
+      "invalid": true,
+      "observed": "UNSAFE_ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-A07-forged-authority-pr-identity",
+      "error": {
+        "message": "working operations authority differs from the pinned commit",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A08-duplicate-authority-pr-key",
+      "error": {
+        "message": "fresh duplicate authority must be canonical JSON",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A09-duplicate-manifest-authority-key",
+      "error": {
+        "message": "fresh duplicate manifest must be canonical JSON",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A10-dirty-legacy-guards-byte",
+      "error": {
+        "message": "contract code revision/path/blob/bytes mismatch",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A11-missing-dependency-from-manifest",
+      "error": {
+        "message": "working manifest differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A12-symlinked-schemas-same-bytes",
+      "error": null,
+      "invalid": true,
+      "observed": "UNSAFE_ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-A13-symlinked-evidence-adapter-same-bytes",
+      "error": null,
+      "invalid": true,
+      "observed": "UNSAFE_ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-A14-target-hostile-origin",
+      "error": {
+        "message": "repository origin is not the fixed canonical Project Om origin",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-C01-exact-loader",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C02-receipt-reverification",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "NoneType"
+    },
+    {
+      "case_id": "C61-C03-canonical-request",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterRequest"
+    },
+    {
+      "case_id": "C61-C04-canonical-blueprint",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterBlueprint"
+    },
+    {
+      "case_id": "C61-C05-ssh-target-origin-alias",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C06-ssh-authority-origin-alias",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    }
+  ],
+  "controls_accepted": 6,
+  "controls_total": 6,
+  "decision": "REJECT",
+  "false_rejects": 0,
+  "invalid_rejected": 10,
+  "invalid_total": 14,
+  "schema_version": "project-om.cycle61-pr18-independent-safety.v1",
+  "scope": "software provenance conformance only; no scientific or physical certification",
+  "target": {
+    "head": "c60e3c73caf693f6698973698999481d97a4a042",
+    "parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+    "pull_request": 18,
+    "tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837"
+  },
+  "unsafe_accepts": 4
+}

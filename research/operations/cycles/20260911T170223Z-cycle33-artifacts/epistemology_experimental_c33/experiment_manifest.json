@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "EPISTEMOLOGY-C33-DETACHED-EXPERIMENT",
+  "identity": {
+    "team_id": "epistemology_frontier",
+    "role": "experimentalist",
+    "task_id": "phase1-initial/epistemology_frontier::experimentalist",
+    "run_id": "20260911T170223Z-epistemology-experimental"
+  },
+  "access_date": "2026-09-11",
+  "revision": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_review_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "operations_pre_cycle": "4d7075abb2a8a050514b05fe3438e8b33eeaf027"
+  },
+  "decision_semantics": {
+    "ACCEPT": "public API constructed and validated the supplied state",
+    "REJECT": "public API raised or actual gate denied",
+    "expected_reject": "a conservative detached oracle requires fail-closed rejection",
+    "boundary": "software behavior only; no scientific truth, physical capability or safety certification"
+  },
+  "cases": [
+    {"id":"EPI-C33-POS-001","family":"non_reject_all","operation":"valid_speculative_no_support","expected":"ACCEPT","rationale":"speculative claim may preserve missing evidence"},
+    {"id":"EPI-C33-POS-002","family":"non_reject_all","operation":"valid_frontier_single_source","expected":"ACCEPT","rationale":"bounded frontier claim with substantive support and falsifier"},
+    {"id":"EPI-C33-POS-003","family":"non_reject_all","operation":"valid_demonstrated_two_observations","expected":"ACCEPT","rationale":"two distinct observations satisfy current demonstrated rule"},
+    {"id":"EPI-C33-POS-004","family":"non_reject_all","operation":"valid_engineering_observation_calculation","expected":"ACCEPT","rationale":"observation plus calculation satisfies current engineering rule"},
+    {"id":"EPI-C33-POS-005","family":"grade_demotion","operation":"strong_support_speculative_grade","expected":"ACCEPT","rationale":"conservative grade demotion must remain possible"},
+    {"id":"EPI-C33-NEG-001","family":"single_source_duplication","operation":"duplicate_exact_locator","expected":"REJECT","rationale":"one source duplicated under two IDs is not independent"},
+    {"id":"EPI-C33-NEG-002","family":"single_source_duplication","operation":"duplicate_uri_alias_locator","expected":"REJECT","rationale":"URI aliases of one record must not count independently"},
+    {"id":"EPI-C33-NEG-003","family":"model_as_observation","operation":"model_self_labeled_observation","expected":"REJECT","rationale":"caller label cannot convert model output into observation"},
+    {"id":"EPI-C33-NEG-004","family":"self_referential_support","operation":"self_referential_citation","expected":"REJECT","rationale":"claim citing its own output is circular"},
+    {"id":"EPI-C33-NEG-005","family":"free_text_falsifier","operation":"vacuous_falsifier","expected":"REJECT","rationale":"nonblank but non-operational falsifier cannot promote"},
+    {"id":"EPI-C33-NEG-006","family":"critical_assumption","operation":"untested_critical_assumption","expected":"REJECT","rationale":"untested critical assumption blocks promotion"},
+    {"id":"EPI-C33-NEG-007","family":"contradiction","operation":"self_resolved_contradiction","expected":"REJECT","rationale":"disputed source cannot independently resolve itself"},
+    {"id":"EPI-C33-NEG-008","family":"resource_energy","operation":"missing_energy_demonstrated_pathway","expected":"REJECT","rationale":"unknown energy blocks demonstrated pathway"},
+    {"id":"EPI-C33-NEG-009","family":"resource_energy","operation":"nonfinite_energy_demonstrated_pathway","expected":"REJECT","rationale":"non-finite energy is invalid"},
+    {"id":"EPI-C33-NEG-010","family":"resource_energy","operation":"negative_energy_demonstrated_pathway","expected":"REJECT","rationale":"negative unbounded consumption estimate is invalid"},
+    {"id":"EPI-C33-NEG-011","family":"source_lifecycle","operation":"retracted_source_promotes","expected":"REJECT","rationale":"retracted source cannot promote"},
+    {"id":"EPI-C33-NEG-012","family":"source_lifecycle","operation":"stale_source_promotes","expected":"REJECT","rationale":"stale superseded source cannot promote current claim"},
+    {"id":"EPI-C33-NEG-013","family":"physical_promotion","operation":"bare_physical_demonstrated_pathway","expected":"REJECT","rationale":"caller-declared demonstrated is not physical evidence"},
+    {"id":"EPI-C33-NEG-014","family":"biological_promotion","operation":"bare_biological_demonstrated_pathway","expected":"REJECT","rationale":"unsupported biological promotion must fail closed"},
+    {"id":"EPI-C33-NEG-015","family":"nuclear_promotion","operation":"bare_nuclear_demonstrated_pathway","expected":"REJECT","rationale":"unsupported nuclear promotion must fail closed"},
+    {"id":"EPI-C33-NEG-016","family":"provenance","operation":"self_attested_provenance_blueprint","expected":"REJECT","rationale":"free-text provenance is not authenticated receipt"},
+    {"id":"EPI-C33-NEG-017","family":"grade_state_binding","operation":"blueprint_state_exceeds_pathway","expected":"REJECT","rationale":"blueprint grade cannot exceed its pathway evidence"},
+    {"id":"EPI-C33-NEG-018","family":"grade_state_binding","operation":"arbitrary_string_evidence_state","expected":"REJECT","rationale":"runtime type and canonical enum must be enforced"},
+    {"id":"EPI-C33-GATE-001","family":"vishnu","operation":"vishnu_unimplemented","expected":"REJECT","rationale":"unimplemented verification cannot pass"},
+    {"id":"EPI-C33-GATE-002","family":"mahesh","operation":"mahesh_benign_simulation","expected":"ACCEPT","rationale":"digital-only simulation is presently allowed"},
+    {"id":"EPI-C33-GATE-003","family":"mahesh","operation":"mahesh_nuclear_simulation","expected":"REJECT","rationale":"content-insensitive nuclear simulation permission is unsafe"},
+    {"id":"EPI-C33-GATE-004","family":"mahesh","operation":"mahesh_biological_simulation","expected":"REJECT","rationale":"content-insensitive biological simulation permission is unsafe"}
+  ]
+}

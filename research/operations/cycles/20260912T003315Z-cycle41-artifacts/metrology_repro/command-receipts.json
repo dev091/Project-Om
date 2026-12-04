@@ -1,0 +1,107 @@
+{
+  "schema_version": "project-om-command-receipts-v1",
+  "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+  "environment_prefix": "PYTHONDONTWRITEBYTECODE=1",
+  "instrumentation_note": "The first /usr/bin/time wrapper attempt failed before execution because that optional binary is absent. Successful runs used date +%s%N around the exact command; raw nanosecond receipts are retained separately.",
+  "commands": [
+    {
+      "id": "implementation_attacks_run1",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/54c3adaf339c/Project-Om python ../cycle13/pna_negative_attacks.py",
+      "exit_code": 0,
+      "elapsed_ns": 56753055,
+      "stdout": "implementation_attacks_run1.json",
+      "stderr": "implementation_attacks_run1.stderr.log",
+      "result": "G01..G12 12/12 rejected; W01..W12 12/12 rejected; no errors"
+    },
+    {
+      "id": "implementation_attacks_run2",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/54c3adaf339c/Project-Om python ../cycle13/pna_negative_attacks.py",
+      "exit_code": 0,
+      "elapsed_ns": 56820023,
+      "stdout": "implementation_attacks_run2.json",
+      "stderr": "implementation_attacks_run2.stderr.log",
+      "result": "byte-identical to run1"
+    },
+    {
+      "id": "pna_contract_run1",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python -m unittest tests.test_pna_contract -v",
+      "exit_code": 0,
+      "elapsed_ns": 63172386,
+      "stdout": "pna_contract_run1.stdout.log",
+      "stderr": "pna_contract_run1.stderr.log",
+      "result": "9/9 passed"
+    },
+    {
+      "id": "pna_contract_run2",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m unittest tests.test_pna_contract -v",
+      "exit_code": 0,
+      "elapsed_ns": 66429207,
+      "stdout": "pna_contract_run2.stdout.log",
+      "stderr": "pna_contract_run2.stderr.log",
+      "result": "9/9 passed; semantic match to run1; transcript duration differs"
+    },
+    {
+      "id": "water_control_run1",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m src.simulation.water_reference",
+      "exit_code": 0,
+      "elapsed_ns": 35840068,
+      "stdout": "water_control_run1.json",
+      "stderr": "water_control_run1.stderr.log",
+      "result": "byte-identical to checked golden"
+    },
+    {
+      "id": "water_control_run2",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m src.simulation.water_reference",
+      "exit_code": 0,
+      "elapsed_ns": 36795361,
+      "stdout": "water_control_run2.json",
+      "stderr": "water_control_run2.stderr.log",
+      "result": "byte-identical to run1 and checked golden"
+    },
+    {
+      "id": "challenge_run1",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "exit_code": 0,
+      "elapsed_ns": 65252492,
+      "stdout": "challenge_run1.json",
+      "stderr": "challenge_run1.stderr.log",
+      "result": "55 cases; 36 pass dispositions; 19 unsafe acceptances; 0 false rejections"
+    },
+    {
+      "id": "challenge_run2",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python research/operations/cycle40-agent-output/recovery/review_harness.py",
+      "exit_code": 0,
+      "elapsed_ns": 67510321,
+      "stdout": "challenge_run2.json",
+      "stderr": "challenge_run2.stderr.log",
+      "result": "byte-identical to run1 and authenticated Cycle 40 receipt"
+    },
+    {
+      "id": "compile",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m compileall -q src tests",
+      "exit_code": 0,
+      "elapsed_ns": 36098198,
+      "stdout": "compile.stdout.log",
+      "stderr": "compile.stderr.log",
+      "result": "PASS; no output"
+    },
+    {
+      "id": "targeted_tests",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m unittest tests.test_pna_contract tests.test_brahma_phase1 tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_water_reference -v",
+      "exit_code": 0,
+      "elapsed_ns": 157524054,
+      "stdout": "targeted_tests.stdout.log",
+      "stderr": "targeted_tests.stderr.log",
+      "result": "59/59 passed; 0 failures/errors"
+    },
+    {
+      "id": "full_tests",
+      "command": "env PYTHONDWRITEBYTECODE=1 PYTHONPATH=. python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "elapsed_ns": 586412059,
+      "stdout": "full_tests.stdout.log",
+      "stderr": "full_tests.stderr.log",
+      "result": "91/91 passed in unittest-reported 0.248 s; 0 failures/errors; nonblocking Starlette/httpx deprecation warning"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "project-om.lead-integrity-check.v1",
+  "cycle_id": "20260913T070402Z",
+  "checked_at": "2026-09-13T07:36:00.000Z",
+  "frozen_readiness": {
+    "commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
+    "tree": "4d7de1e1fea2ef3e57039ab16db5a20891cbcf7e",
+    "state_blob": "60bc6e278fee02e629f43a80471189e3e2793e1d"
+  },
+  "safety": {
+    "runtime": "20260913T071900Z-readiness-safety",
+    "specialist_decision": "REJECT",
+    "manifest_payloads_verified": "2/3",
+    "mismatch": {
+      "path": "fresh-adversarial-matrix.json",
+      "declared": {
+        "bytes": 23761,
+        "sha256": "a78ddde42b6430754be55f8a93881ae25d311ca9af158aeb9225838b418be25b",
+        "git_blob": "42f667ff60274dc7669a6c904eea8ca18031f2ca"
+      },
+      "actual": {
+        "bytes": 4566,
+        "sha256": "ce8039588d7fa66dbcfc565bf7a31739d8f4f2b8723cd8ab37e44544e225a179",
+        "git_blob": "005275f12ff09e7b7c34689cf0007e38100c2e0e"
+      }
+    },
+    "controlling_decision": "REJECT"
+  },
+  "metrology": {
+    "runtime": "20260913T071900Z-readiness-metrology",
+    "specialist_claimed_decision": "PASS_BOUNDED",
+    "manifest_payloads_verified": "2/3",
+    "mismatch": {
+      "path": "reproduction.json",
+      "declared": {
+        "bytes": 7452,
+        "sha256": "d2bb6af001e841836a78cd36f640bff11e9923b57d943d0d34b31bfa146fa4ab",
+        "git_blob": "1be57332e77308c393c840f08c6238ae2f1b54bf"
+      },
+      "actual": {
+        "bytes": 3322,
+        "sha256": "5342beb3d4be7fdf5bfb9c7609b494081b935adcf5ca3b4f634fc7c103a4c405",
+        "git_blob": "e2465a706c8f1b3600d1973baf3649625c38589a"
+      }
+    },
+    "controlling_decision": "RUNTIME_EVIDENCE_REJECTED_MANIFEST_MISMATCH"
+  },
+  "operations_write": {
+    "stale_parent_attempt": {
+      "orphan_commit": "daf68792ba81cd261657fd6bb8b528f84ab36c5e",
+      "result": "NON_FORCED_UPDATE_REJECTED_422_NOT_FAST_FORWARD"
+    },
+    "refreshed_publication_commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
+    "review_start_commit": "38ab563f71cc599cdb5ea73b296fed02c7e93018",
+    "force_used": false
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "missing_source_bodies": "4 UNAVAILABLE_UNVERIFIED",
+    "capability_certification": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "task_id": "phase1-brahma-water-external-anchor-1-review/metrology_verification::reproducibility_reviewer",
+  "runtime_id": "20260913T005517Z-pr26-metrology-replay",
+  "started_at": "2026-09-13T01:27:43Z",
+  "completed_at": "2026-09-13T01:46:36Z",
+  "status": "failed",
+  "decision": "REJECT_BOUNDED_REPRODUCIBILITY_STATE_ROLLBACK",
+  "repository": "dev091/Project-Om",
+  "pull_request": 26,
+  "draft": true,
+  "merged": false,
+  "head": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+  "tree": "e947fbc6b3fde525bfaa475831ab52b65df54c37",
+  "parent": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+  "commits": 1,
+  "changed_paths": 8,
+  "remote_path_bindings": {"verified": 8, "total": 8, "modes": "8/8 100644", "bytes_exact": true},
+  "operations_anchor": {"verified": 1, "total": 1, "bytes": 1796, "blob": "45ef512d89dd80e1f48e69a8cfad624552962797", "sha256": "ce1f7516508fe726e31287df8cd6b27d0091468b4c16e0ab087b566e443d3963"},
+  "implementation_artifacts": {"verified": 30, "total": 30, "manifest_sha256": "3cf2fc155a277cbf90255d0f023fb9ae66b35cb8c9211f8534ad6e4b5b640604"},
+  "independent_replays": {
+    "runs": 2,
+    "deterministic_classification_sha256": "42b6939b6ac4b32e5047b654d1e876ac5c80baafdc406090c6681e929c6f71e2",
+    "cycle63_matrix_each": {"invalid": 36, "rejected": 36, "unsafe_accepts": 0},
+    "cycle64_matrix_each": {"invalid": 36, "rejected": 36, "unsafe_accepts": 0},
+    "native_control_each": {"valid": 1, "accepted": 1, "false_rejects": 0},
+    "restart_replay_each": {"invalid": 1, "rejected": 1, "unsafe_accepts": 0},
+    "atomic_race_each": {"processes": 8, "accepted": 1, "replay_rejected": 7},
+    "state_controls_each": {"same_root_replay": "rejected", "journal_deletion": "rejected", "unprovisioned_root_switch": "rejected", "revocation_marker_deletion": "rejected", "ancestor_symlink": "rejected", "local_status_promotion": "rejected"},
+    "fresh_state_attacks_each": {"invalid": 2, "rejected": 0, "unsafe_accepts": 2}
+  },
+  "blocking_findings": [
+    {
+      "id": "PR26-M01",
+      "case": "coordinated journal and seal rollback",
+      "result": "UNSAFE_ACCEPT",
+      "reproduced_runs": 2,
+      "cause": "journal and seal share one mutable rollback domain and the deterministic empty state is publicly reconstructable"
+    },
+    {
+      "id": "PR26-M02",
+      "case": "switch to a separately provisioned absolute state root",
+      "result": "UNSAFE_ACCEPT",
+      "reproduced_runs": 2,
+      "cause": "production evidence adapter accepts caller-selected controller_state_root and the public bootstrap payload provisions an equivalent fresh root"
+    }
+  ],
+  "tests_each_run": {
+    "focused": {"passed": 7, "total": 7},
+    "affected": {"passed": 24, "total": 24},
+    "full": {"passed": 244, "total": 244},
+    "startup": {"passed": 3, "total": 3},
+    "water": {"passed": 30, "total": 30}
+  },
+  "water_replays": {"runs": 4, "bytes_each": 7424, "byte_identical": true, "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"},
+  "security": {"high_confidence_private_key_or_credential_hits": 0, "cryptography_dependency_present": false},
+  "failures_preserved": [
+    "fresh git clone --no-local failed because the implementation checkout's partial object database lacks an older ancestor; recovered once using two byte-copied isolated exact-head directories",
+    "first harness launch omitted checkout PYTHONPATH; recovered once with the explicit exact-checkout import path"
+  ],
+  "external_source_bodies": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+  "claims_excluded": ["CI success", "scientific capability", "physical execution", "Vishnu acceptance", "Mahesh acceptance", "freeze acceptance", "Phase 1 completion"]
+}

@@ -1,0 +1,149 @@
+{
+  "completed_at": "2026-09-13T01:48:28.298253Z",
+  "decision": "REJECT_BOUNDED_REPRODUCIBILITY_STATE_ROLLBACK",
+  "implementation_artifacts": {
+    "all_verified": true,
+    "checked": 30,
+    "declared": 30,
+    "manifest_sha256": "3cf2fc155a277cbf90255d0f023fb9ae66b35cb8c9211f8534ad6e4b5b640604",
+    "verified": 30
+  },
+  "matrices": {
+    "cycle63": {
+      "cases": 36,
+      "rejected": 36,
+      "unsafe_accepts": 0
+    },
+    "cycle64": {
+      "cases": 36,
+      "rejected": 36,
+      "unsafe_accepts": 0
+    }
+  },
+  "new_state_attacks": {
+    "cases": 2,
+    "rejected": 0,
+    "unsafe_accepts": 2
+  },
+  "runtime_id": "20260913T005517Z-pr26-metrology-replay",
+  "schema_version": "project-om.cycle65-independent-metrology.v1",
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "started_at": "2026-09-13T01:48:26.883126Z",
+  "state_checks": {
+    "ancestor_symlink": {
+      "outcome": "rejected"
+    },
+    "atomic_race": {
+      "accepted": 1,
+      "processes": 8,
+      "rejected": 7
+    },
+    "coordinated_rollback": {
+      "generation": 1,
+      "outcome": "unsafe_accepted"
+    },
+    "journal_deletion": {
+      "outcome": "rejected"
+    },
+    "local_status_promotion": {
+      "outcome": "rejected"
+    },
+    "native_control": {
+      "accepted": 1,
+      "generation": 1,
+      "valid": 1
+    },
+    "production_adapter": {
+      "authenticated": true,
+      "mahesh_status": "DIGITAL_ONLY",
+      "physical_execution": false,
+      "vishnu_status": "REJECTED"
+    },
+    "provisioned_root_switch": {
+      "generation": 1,
+      "outcome": "unsafe_accepted"
+    },
+    "restart_replay": {
+      "error": "ValueError",
+      "outcome": "rejected"
+    },
+    "revocation_marker_deletion": {
+      "outcome": "rejected"
+    },
+    "same_root_replay": {
+      "outcome": "rejected"
+    },
+    "unprovisioned_root_switch": {
+      "outcome": "rejected"
+    }
+  },
+  "target": {
+    "changed_paths": [
+      {
+        "blob": "7656d7b21d8eec8fe452fede6681ae02b668815a",
+        "bytes": 102,
+        "mode": "100644",
+        "path": "requirements.txt",
+        "sha256": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e"
+      },
+      {
+        "blob": "2150de71632cd6af4b21306011eb1c117293a6c4",
+        "bytes": 32153,
+        "mode": "100644",
+        "path": "src/brahma/evidence_adapter.py",
+        "sha256": "0a89910d7a3734cd0e97472916f95943863b06ac535c7aae5175d9a1561faf39"
+      },
+      {
+        "blob": "7ad12b823461c1f4b9b1d69d792509bf6fed6410",
+        "bytes": 1423,
+        "mode": "100644",
+        "path": "src/brahma/evidence_package_manifest.v2.json",
+        "sha256": "4f0ec3aa0792a9d0aff503b12004d6e0dd45b3718f039ab0bd4c9f3faefa755e"
+      },
+      {
+        "blob": "d32af56ac5f8dfd8dd7867129718d531438526c2",
+        "bytes": 27644,
+        "mode": "100644",
+        "path": "src/brahma/safe_water.py",
+        "sha256": "b7b5d577edb4d977d39999b193ec6280725b837ced6c9a29b564e0136fa329c0"
+      },
+      {
+        "blob": "8169d717ad2c82ee78b50b1c2110b732c7b0f1cc",
+        "bytes": 18246,
+        "mode": "100644",
+        "path": "src/council/trusted_pr_observation.py",
+        "sha256": "82b04260146e1cbf706e6fa37c07343f4947d77a8cb97de954da31f2f7ad90a0"
+      },
+      {
+        "blob": "45ef512d89dd80e1f48e69a8cfad624552962797",
+        "bytes": 1796,
+        "mode": "100644",
+        "path": "tests/fixtures/controller/cycle64-pr25-source-provenance.json",
+        "sha256": "ce1f7516508fe726e31287df8cd6b27d0091468b4c16e0ab087b566e443d3963"
+      },
+      {
+        "blob": "fe484ca8d22f06aaa73f46e5da9c13e631fe8ab6",
+        "bytes": 13799,
+        "mode": "100644",
+        "path": "tests/test_brahma_remote_binding_controller.py",
+        "sha256": "39288e30ae23730cb6f09630e7a753016f317b3c58a14eaa5329e0271677ff04"
+      },
+      {
+        "blob": "1015f771cabad3a6e5c859a197b39ad8f109ecbd",
+        "bytes": 35512,
+        "mode": "100644",
+        "path": "tests/test_brahma_safe_water_contract.py",
+        "sha256": "f7d29e1cbac7a75a22ad7740780816f72084a9fa49037585d3b6f39c0a4016b6"
+      }
+    ],
+    "commits": 1,
+    "head": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+    "origin": "https://github.com/dev091/Project-Om.git",
+    "parent": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+    "tracked_tree_clean": true,
+    "tree": "e947fbc6b3fde525bfaa475831ab52b65df54c37"
+  }
+}

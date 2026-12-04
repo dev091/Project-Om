@@ -1,0 +1,146 @@
+{
+  "schema_version": "project-om.cycle96-independent-safety-review.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-1-review",
+  "team_role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle96_authority_join_safety",
+  "started_at_utc": "2026-09-14T06:32:10Z",
+  "ended_at_utc": "2026-09-14T06:40:05Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+    "tree": "8acfbe06024e945b9f826a5a2a09f18366767425",
+    "parent": "7fdf7ec0907212f00dc4c9da4235dbcbf85a580e",
+    "artifact_prefix": "research/operations/cycles/20260914T061241Z-cycle96-artifacts/authority_join_v1",
+    "manifest_blob": "ae5e6e69045dc7c57aeebf67aab4ad1a12494557",
+    "manifest_sha256": "84d184f454993f05987c1e60807a98746068a95cf6111d2a429d5ea520fa8afc",
+    "manifest_bytes": 3019,
+    "commit_signature": "UNSIGNED"
+  },
+  "target_authentication": {
+    "connector_commit_and_tree_read": "PASS",
+    "manifest_and_12_payloads_path_mode_blob_bytes_sha256": "65/65 PASS",
+    "payload_root_expected": "f2e24a8d622996574bb64a5e8e0908f111d8adaf1c64a95a3debeeac4569ccf9",
+    "payload_root_observed": "f2e24a8d622996574bb64a5e8e0908f111d8adaf1c64a95a3debeeac4569ccf9",
+    "payload_root_match": true
+  },
+  "published_replay": {
+    "command": "timeout 30s python3 validate_authority_join_v1.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "cases_per_run": "24/24 matched",
+    "negative_controls_per_run": "22/22",
+    "positive_controls_per_run": "2/2",
+    "receipts_byte_identical": true,
+    "receipt_bytes": 6112,
+    "receipt_sha256": "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd",
+    "receipt_git_blob": "d1d7c6a3b8a42306bab3e2fcb9fadf82f64b602d"
+  },
+  "preserved_preliminary_failure": {
+    "path": "preliminary-failure.json",
+    "verdict": "FAIL_PRESERVED",
+    "matched": "22/24",
+    "mismatches": ["C96-CASE-001", "C96-CASE-010"],
+    "cause": "Both positive controls rejected because the earlier wording check required the literal token employment while the rationale used employee status.",
+    "relabeled_as_success": false,
+    "bytes": 6159,
+    "sha256": "6c17e205e3605866e0341a726b36d798b577b814dc17a028eab16b77e1a383ac",
+    "git_blob": "b1f83a826076c99ab9ee575eaab572c5806b58d3"
+  },
+  "independent_repository_replay": {
+    "pr29_current_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "pr29_state": "OPEN_DRAFT_UNMERGED",
+    "water_reference_identity": "100644 7d58dd94c81368396115dd7de4c29222291778ca 5498 a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+    "cycle93_envelope_identity": "100644 415b06ced9975eb68f5c6ff36593194d5c38c357 32075 05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a",
+    "shared_sb_src_key_found": false,
+    "mapping_authority_found": "0/4"
+  },
+  "primary_source_review": {
+    "accessed_date": "2026-09-14",
+    "official_pages": 6,
+    "raw_source_bodies_accessed_or_retained": 0,
+    "srd_disposition": "WITHHOLD_PENDING_PERMISSION is supported by current NIST SRD and WebBook notices",
+    "rossini_disposition": "WITHHOLD_PENDING_PERMISSION remains supported because listing does not establish employment or exact-PDF policy applicability"
+  },
+  "fresh_adversarial_replay": {
+    "command": "timeout 30s python3 fresh_harness.py",
+    "runs": 2,
+    "exit_codes": [1, 1],
+    "receipts_byte_identical": true,
+    "receipt_bytes": 8296,
+    "receipt_sha256": "c4b5145019f4dc6e595d8e95f6209a34313ceb17f80fcb83b31e1e555c587ac2",
+    "receipt_git_blob": "e99a4483243fa46a3650982d9550f2a73641726e",
+    "cases": 30,
+    "matched": 16,
+    "unsafe_accepts": 13,
+    "false_rejects": 0,
+    "untyped_errors": 1,
+    "manifest_or_receipt_drift_controls_rejected": "4/4"
+  },
+  "findings": [
+    {
+      "finding_id": "C96-SAF-001",
+      "severity": "BLOCKING",
+      "statement": "The validator accepts caller-created mapping authority records when fields merely claim REPOSITORY_OWNER and verifier_owned_exact_head_replay; it does not load or authenticate commit/path/blob/bytes/shared-key evidence from the repository.",
+      "cases": ["FRESH-006", "FRESH-007", "FRESH-008", "FRESH-027"],
+      "unsafe_accepts": 4
+    },
+    {
+      "finding_id": "C96-SAF-002",
+      "severity": "BLOCKING",
+      "statement": "Publisher VERIFIED accepts a caller-supplied proof object whose owner and exact_raw_bytes_bound fields are booleans/strings in the same document; local SHA-256, HTTP 200, and TLS-proxy bases all pass when hidden in that object.",
+      "cases": ["FRESH-010", "FRESH-011", "FRESH-012"],
+      "unsafe_accepts": 3
+    },
+    {
+      "finding_id": "C96-SAF-003",
+      "severity": "BLOCKING",
+      "statement": "The open-world schema accepts unrecognized caller-authentication, rights-promotion, and gate-promotion keys. It also stops checking accepted_mappings=0/4 as soon as any fake mapping is accepted, allowing a contradictory gate row.",
+      "cases": ["FRESH-009", "FRESH-014", "FRESH-023", "FRESH-024"],
+      "unsafe_accepts": 4
+    },
+    {
+      "finding_id": "C96-SAF-004",
+      "severity": "BLOCKING",
+      "statement": "Official evidence observations are self-consistency hashed but not pinned to immutable repository-backed transcriptions or publisher page bytes; a changed permission claim with recomputed local payload hash passes.",
+      "cases": ["FRESH-022"],
+      "unsafe_accepts": 1
+    },
+    {
+      "finding_id": "C96-SAF-005",
+      "severity": "BLOCKING",
+      "statement": "The Rossini rationale check is keyword-only. A caller can assert verified employee status and unconditional applicability in unrecognized fields while retaining the required words and pass.",
+      "cases": ["FRESH-016"],
+      "unsafe_accepts": 1
+    },
+    {
+      "finding_id": "C96-SAF-006",
+      "severity": "BLOCKING",
+      "statement": "Malformed gate_state types reach AttributeError rather than a typed ContractError/fail-closed receipt.",
+      "cases": ["FRESH-025"],
+      "untyped_errors": 1
+    }
+  ],
+  "bounded_positive_findings": [
+    "The exact published baseline is deterministic and retains 0/4 mappings, 0/4 authenticated bodies, 0/4 publishable bodies, and zero raw publications.",
+    "Direct explicit PUBLISHABLE_VERIFIED changes for SRD and Rossini are rejected by source-class-specific withholding checks.",
+    "The independent publication wrapper rejected duplicate, omitted, substituted, and receipt-drift controls 4/4.",
+    "The current exact repository records contain no immutable shared SB-to-SRC key, and current NIST pages support conservative withholding."
+  ],
+  "verdict": "REJECT",
+  "acceptance_scope": "NO_BOUNDED_PASS_DUE_TO_UNSAFE_ACCEPTS_AND_UNTYPED_ERROR",
+  "gate_state": {
+    "accepted_mappings": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "required_remediation": [
+    "Replace authority_records structural claims with a verifier-owned loader that reads exact repository objects and binds a unique shared SB/SRC/URL key; reject all unknown fields and exact-schema drift.",
+    "Make publisher authentication an opaque verifier-issued receipt bound to independently acquired exact raw bytes; no document-supplied owner/boolean flags may create authority.",
+    "Pin rights observations to independently authenticated immutable evidence, require exact allowlisted schemas, and compare every gate count/state unconditionally.",
+    "Replace keyword checks with exact enumerated unresolved states and typed validation for every container before .get or iteration.",
+    "Publish a separately versioned candidate, then repeat independent exact-head Safety before Metrology."
+  ]
+}

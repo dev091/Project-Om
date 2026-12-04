@@ -1,0 +1,21 @@
+{
+  "schema_version": "project-om-c55-decision-v1",
+  "disposition": "CANDIDATE_PUBLISHED_PENDING_INDEPENDENT_REVIEW",
+  "draft_pr": 10,
+  "revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+  "tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "reasons": [
+    "F01-F03 were reproduced before the fix and now reject in regression tests.",
+    "The prior 34-case matrix and valid controls pass with zero observed unsafe accepts or false rejects.",
+    "Focused 41/41, affected 90/90 and full 261/261 tests pass on the exact candidate tree.",
+    "Production authority cannot be claimed until the proposed target record is committed on operations and independently replayed against the exact head."
+  ],
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  },
+  "next_dependency": "Commit the proposed exact target authority on om-research-operations, then invoke safety_ethics_governance::skeptic_red_team against exact PR10 head; Metrology remains blocked until acceptance."
+}

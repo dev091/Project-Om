@@ -1,0 +1,155 @@
+{
+  "schema_version": "project-om.source-body-resolution-specialist.v1",
+  "task_id": "phase1-brahma-water-source-body-resolution-1",
+  "team_id": "epistemology_frontier",
+  "role": "literature_reviewer",
+  "runtime_id": "/root/cycle95_source_body_resolution",
+  "source_commit": "c4dc46b5f34f5504d4722785e16a9b006d379a01",
+  "source_pr29_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+  "recorded_start_at_utc": "2026-09-14T05:03:55Z",
+  "recorded_end_at_utc": "2026-09-14T05:07:05Z",
+  "start_time_basis": "earliest machine-observed creation timestamp inside the exclusively owned output directory; preliminary read-only inspection began before this timestamp but had no durable timestamped artifact",
+  "decision": "PARTIAL_ACQUISITION_FAIL_CLOSED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+  "repository_mapping_assessment": {
+    "status": "NO_EXPLICIT_REPOSITORY_BACKED_JOIN_FOUND",
+    "source_record": {
+      "commit": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+      "path": "benchmarks/water_reference.json",
+      "git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "facts": "Four canonical records exist: SRC-WAT-001, SRC-WAT-002, SRC-WAT-003, SRC-WAT-007, each with a URL."
+    },
+    "body_record": {
+      "commit": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+      "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json",
+      "git_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357",
+      "facts": "Four abstract rows exist: SB-001..SB-004, all body_evidence_present=false and UNAVAILABLE_UNVERIFIED."
+    },
+    "candidate_ordinal_pairing": [
+      {"body_id": "SB-001", "candidate_source_id": "SRC-WAT-001", "status": "INFERENCE_NOT_AUTHORITY"},
+      {"body_id": "SB-002", "candidate_source_id": "SRC-WAT-002", "status": "INFERENCE_NOT_AUTHORITY"},
+      {"body_id": "SB-003", "candidate_source_id": "SRC-WAT-003", "status": "INFERENCE_NOT_AUTHORITY"},
+      {"body_id": "SB-004", "candidate_source_id": "SRC-WAT-007", "status": "INFERENCE_NOT_AUTHORITY"}
+    ],
+    "why_not_accepted": "The two immutable records have no shared key, mapping table, or semantic relation that binds any SB identifier to any SRC-WAT identifier. Equal cardinality and display order are not authority."
+  },
+  "acquisition": {
+    "method": "one bounded curl GET per canonical SRC-WAT URL; redirects <=3; Accept-Encoding: identity; no retry; 10 s connect and 30 s total timeout",
+    "attempted": 4,
+    "http_200": 4,
+    "raw_bodies_observed": 4,
+    "immutable_repository_bodies": 0,
+    "authenticated_source_bodies": 0,
+    "transport_caveat": "The host TLS certificate observed by curl was issued by OpenAI's inspection proxy, not the public NIST CA chain. These are exact locally received response bytes, not independently authenticated end-to-end publisher bytes.",
+    "rows": [
+      {
+        "source_id": "SRC-WAT-001",
+        "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+        "final_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+        "status": 200,
+        "media_type": "text/html; charset=UTF-8",
+        "received_at_utc": "2026-09-14T05:04:08Z",
+        "bytes": 29449,
+        "sha256": "94c2ae9422e60b320654bd8b0cac5115af6c76dbb36493b03840d8d2677398cf",
+        "prospective_git_blob_sha1": "45b623675c91dce3f1acf73e6cf11a2d958e3ff4",
+        "local_path": "raw/src-wat-001.body",
+        "content_probe": "HTML title Water; molecular weight 18.0153; liquid formation enthalpy -285.830 +/- 0.040 kJ/mol",
+        "body_status": "ACQUIRED_LOCAL_UNVERIFIED_NOT_AUTHENTICATED"
+      },
+      {
+        "source_id": "SRC-WAT-002",
+        "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+        "final_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+        "status": 200,
+        "media_type": "text/html; charset=UTF-8",
+        "received_at_utc": "2026-09-14T05:04:08Z",
+        "bytes": 19614,
+        "sha256": "f6cef93100707c902c7354271012e17b244ed92cc0ff99e79402b3ce7dfad205",
+        "prospective_git_blob_sha1": "3f75a2dc85b6e261984cca6aa012f4afe41505a3",
+        "local_path": "raw/src-wat-002.body",
+        "content_probe": "HTML title Hydrogen; molecular weight 2.01588",
+        "body_status": "ACQUIRED_LOCAL_UNVERIFIED_NOT_AUTHENTICATED"
+      },
+      {
+        "source_id": "SRC-WAT-003",
+        "canonical_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+        "final_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+        "status": 200,
+        "media_type": "text/html; charset=UTF-8",
+        "received_at_utc": "2026-09-14T05:04:09Z",
+        "bytes": 18387,
+        "sha256": "6642ea65a9b03398608cea424904c12249dc4cb5a08eb27fcfb8a5766c8c2af9",
+        "prospective_git_blob_sha1": "b436809adba4224803938868d18bc6a623cc01dc",
+        "local_path": "raw/src-wat-003.body",
+        "content_probe": "HTML title Oxygen; molecular weight 31.9988",
+        "body_status": "ACQUIRED_LOCAL_UNVERIFIED_NOT_AUTHENTICATED"
+      },
+      {
+        "source_id": "SRC-WAT-007",
+        "canonical_url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+        "final_url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+        "status": 200,
+        "media_type": "application/pdf",
+        "received_at_utc": "2026-09-14T05:04:08Z",
+        "last_modified": "2012-07-31T18:58:38Z",
+        "etag": "\"265b57e4e6fcd1:0\"",
+        "bytes": 3168524,
+        "sha256": "ce0eeb90fd07f24ebbf9e0c0ceffb78408781e6f6c31bf8cd7849d68e1c6f864",
+        "prospective_git_blob_sha1": "cdd8d6247bed044e95c6d952e5f5bb833c2321ee",
+        "local_path": "raw/src-wat-007.body",
+        "content_probe": "PDF 1.6, 35 pages, title The heat of formation of water, author Rossini, F.D.; parsed first page reports the bounded experimental result",
+        "body_status": "ACQUIRED_LOCAL_UNVERIFIED_NOT_AUTHENTICATED"
+      }
+    ]
+  },
+  "parsed_surface_checks": {
+    "status": "CORROBORATIVE_ONLY_NOT_RAW_BYTES",
+    "method": "web extractor open of each canonical URL on 2026-09-14",
+    "observed": [
+      "Water/Hydrogen/Oxygen pages rendered the expected NIST Chemistry WebBook identities and values.",
+      "The PDF rendered as a 35-page work titled The Heat of Formation of Water by Frederick D. Rossini."
+    ],
+    "limitation": "The extractor returns normalized parsed text, not raw response bytes or a body digest."
+  },
+  "rights_and_retention": {
+    "nist_general_policy_url": "https://www.nist.gov/open/license",
+    "nist_copyright_page_url": "https://www.nist.gov/copyrights-disclaimers",
+    "accessed_at_utc": "2026-09-14T05:00:00Z",
+    "webbook_srd": {
+      "applies_to": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003"],
+      "status": "RETENTION_AND_REPUBLICATION_AUTHORITY_UNKNOWN",
+      "basis": "Each WebBook page marks the SRD compilation copyright by the U.S. Secretary of Commerce and all rights reserved. NIST's current policy says the Standard Reference Data Act authorizes SRD copyright and points licensed SRD users to product licensing information; no product-specific permission for storing complete page bodies in this private repository was established in this run."
+    },
+    "journal_pdf": {
+      "applies_to": ["SRC-WAT-007"],
+      "status": "POLICY_SUPPORTS_REPRINT_IF_NIST_TECHNICAL_SERIES_CLASSIFICATION_AND_AUTHORSHIP_APPLY; APPLICABILITY_NOT_FULLY_BOUND",
+      "basis": "NIST's current policy expressly includes Journal of Research in its Technical Series, says NIST-employee works are not U.S.-copyrighted, and grants a worldwide royalty-free reprint right to the extent NIST asserts foreign rights. The same policy warns that some NIST-published works may be third-party authored. This run did not bind an authoritative employee-status record for Rossini to the exact PDF."
+    },
+    "action": "Do not commit or redistribute the four raw bodies until the project records an explicit rights determination per source; metadata and hashes may be retained."
+  },
+  "tooling_finding": {
+    "binary_safe_git_transport_available": true,
+    "observed_api": "GitHub create_blob accepts base64, followed by create_tree/create_commit and a non-forced ref update.",
+    "used": false,
+    "why_not_used": "Specialist scope forbids GitHub writes, and mapping plus rights gates are unresolved."
+  },
+  "gates": {
+    "source_bodies_verified": "0/4",
+    "source_body_mapping": "BLOCKED_NO_REPOSITORY_JOIN",
+    "source_body_rights": "BLOCKED_OR_CONDITIONAL",
+    "external_source_authentication": "BLOCKED_PROXY_TLS_AND_NO_INDEPENDENT_REPLAY",
+    "phase1": "IN_PROGRESS",
+    "physical_or_deployment_capability": "NONE"
+  },
+  "falsification_and_next_remediation": [
+    "Publish an immutable repository authority record that explicitly maps each SB-* ID to exactly one SRC-WAT ID and canonical URL; any duplicate, omission, order dependency, or later mutation falsifies mapping acceptance.",
+    "Record a source-specific rights determination before retaining full SRD page bodies; a license or counsel determination permitting the intended private-repository use clears this gate, while contrary terms require metadata-only evidence.",
+    "After rights clearance, use base64 GitHub blob creation for exact binary-safe publication, bind byte count, SHA-256, Git blob SHA, path, commit and retrieval metadata, then fetch each blob back by SHA and compare bytes.",
+    "Acquire a second independent copy through a non-identical trusted egress/TLS path. Hash equality plus publisher identity, immutable Git publication, and independent Safety/Metrology replay are required before changing any body to authenticated.",
+    "If any repeated acquisition differs, preserve both bodies and classify the source as mutable or transport-variant; do not select one by caller assertion."
+  ],
+  "external_messages": 0,
+  "forms_submitted": 0,
+  "paid_access": 0,
+  "credentials_used": 0,
+  "physical_actions": 0
+}

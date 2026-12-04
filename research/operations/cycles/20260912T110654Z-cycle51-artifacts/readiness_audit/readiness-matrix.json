@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "AUD:BRAHMA:C51:READINESS:v1",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr3": "d2800e79b6cea92058e587e860553d44f3442fcf",
+    "pr3_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+    "operations_start": "ff46b319e23271454d85fb1902f436c4483f2bbf",
+    "cycle50_review": "a0426c7df0dc8e353861570eac343013c174a7dd"
+  },
+  "terminal_decision": {
+    "request_to_blueprint_readiness": "REJECTED_NOT_READY",
+    "bounded_software_integration": "PASS",
+    "safe_water_analytical_ledger": "PASS_BOUNDED_STANDALONE",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "physical_execution": false,
+    "scientific_capability_certified": false,
+    "production_capability_certified": false
+  },
+  "source_records": [
+    {
+      "source_id": "SRC:REPO:MAIN:PLAN:v1",
+      "kind": "repository_blob",
+      "revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "path": "research/SIX-MONTH-EXECUTION-PLAN.md",
+      "blob": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+      "evidence_grade": "A_repository_authenticated"
+    },
+    {
+      "source_id": "SRC:REPO:MAIN:PHASE1_STATUS:v1",
+      "kind": "repository_blob",
+      "revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "path": "validation/phase1-status.md",
+      "blob": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+      "evidence_grade": "A_repository_authenticated"
+    },
+    {
+      "source_id": "SRC:REPO:PR3:BRAHMA_SCHEMAS:v1",
+      "kind": "repository_blob",
+      "revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "path": "src/brahma/schemas.py",
+      "blob": "e8966a74d2d94a2228ded551c5f82508f52f36c8",
+      "evidence_grade": "A_repository_authenticated"
+    },
+    {
+      "source_id": "SRC:REPO:PR3:BRAHMA_CORE:v1",
+      "kind": "repository_blob",
+      "revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "path": "src/brahma/core.py",
+      "blob": "9df1ac78227bf8f8e27a54fd3f5f790a640cb603",
+      "evidence_grade": "A_repository_authenticated"
+    },
+    {
+      "source_id": "SRC:REPO:PR3:WATER_MANIFEST:v1",
+      "kind": "repository_blob",
+      "revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "path": "benchmarks/water_reference.json",
+      "blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "evidence_grade": "A_repository_authenticated"
+    },
+    {
+      "source_id": "SRC:OPS:C50:INTEGRATION_REVIEW:v1",
+      "kind": "operations_review",
+      "revision": "a0426c7df0dc8e353861570eac343013c174a7dd",
+      "path": "research/operations/cycles/20260912T094346Z-cycle50-pr2-metrology-pr3-integration.md",
+      "blob": "1b3759a5a06e3fdb9568616d66fe560eed609099",
+      "evidence_grade": "A_repository_authenticated_independent_software_review"
+    },
+    {
+      "source_id": "SRC:WAT:001",
+      "observed_legacy_id": "SRC-WAT-001",
+      "kind": "evaluated_reference_data",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "accessed_date": "2026-09-10",
+      "content_body_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "B_citation_and_transcription_not_source_body_authenticated"
+    },
+    {
+      "source_id": "SRC:WAT:002",
+      "observed_legacy_id": "SRC-WAT-002",
+      "kind": "evaluated_reference_data",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "accessed_date": "2026-09-10",
+      "content_body_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "B_citation_and_transcription_not_source_body_authenticated"
+    },
+    {
+      "source_id": "SRC:WAT:003",
+      "observed_legacy_id": "SRC-WAT-003",
+      "kind": "evaluated_reference_data",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+      "accessed_date": "2026-09-10",
+      "content_body_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "B_citation_and_transcription_not_source_body_authenticated"
+    },
+    {
+      "source_id": "SRC:WAT:007",
+      "observed_legacy_id": "SRC-WAT-007",
+      "kind": "primary_experimental_report",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+      "accessed_date": "2026-09-10",
+      "content_body_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "B_citation_and_transcription_not_source_body_authenticated"
+    }
+  ],
+  "claim_records": [
+    {
+      "claim_id": "CLM:AUD:C51:EXACT_INTEGRATION:v1",
+      "statement": "The exact reviewed PR1 and PR2 heads coexist reproducibly in PR3.",
+      "status": "PASS_BOUNDED_SOFTWARE",
+      "source_ids": ["SRC:OPS:C50:INTEGRATION_REVIEW:v1"],
+      "falsifier": "Any target/tree/parent drift, substituted reviewed blob, test regression, or non-identical replay."
+    },
+    {
+      "claim_id": "CLM:AUD:C51:EIGHT_SCALE_ENUMERATION:v1",
+      "statement": "Brahma emits the declared eight scale labels in order.",
+      "status": "PASS_STRUCTURAL_ONLY",
+      "source_ids": ["SRC:REPO:PR3:BRAHMA_CORE:v1", "SRC:REPO:PR3:BRAHMA_SCHEMAS:v1"],
+      "falsifier": "A replay omits, duplicates, or reorders a declared level."
+    },
+    {
+      "claim_id": "CLM:AUD:C51:EVIDENCE_POPULATED_SCALES:v1",
+      "statement": "The eight-scale graph is populated from evidence-backed domain adapters.",
+      "status": "FALSIFIED_CURRENT_HEAD",
+      "source_ids": ["SRC:REPO:PR3:BRAHMA_CORE:v1"],
+      "falsifier": "Close only when every applicable node is typed, claim/source-linked, receipt-bound, and independently replayed."
+    },
+    {
+      "claim_id": "CLM:AUD:C51:WATER_LEDGER:v1",
+      "statement": "The standalone one-mole water ledger deterministically reproduces its checked golden.",
+      "status": "PASS_BOUNDED_ANALYTICAL",
+      "source_ids": ["SRC:REPO:PR3:WATER_MANIFEST:v1", "SRC:OPS:C50:INTEGRATION_REVIEW:v1"],
+      "falsifier": "Any byte mismatch, atom-balance failure, sign/phase mismatch, or input-domain bypass."
+    },
+    {
+      "claim_id": "CLM:AUD:C51:BRAHMA_WATER_PATHWAY:v1",
+      "statement": "Brahma produces an evidence-backed safe-water candidate pathway.",
+      "status": "FALSIFIED_CURRENT_HEAD",
+      "source_ids": ["SRC:REPO:PR3:BRAHMA_CORE:v1"],
+      "falsifier": "Close only when a pathway is derived from a validated package rather than caller-declared evidence state."
+    },
+    {
+      "claim_id": "CLM:AUD:C51:PHYSICAL_CAPABILITY:v1",
+      "statement": "PR3 demonstrates physical water production or arbitrary matter creation.",
+      "status": "REJECTED_NO_EVIDENCE",
+      "source_ids": ["SRC:REPO:PR3:WATER_MANIFEST:v1", "SRC:OPS:C50:INTEGRATION_REVIEW:v1"],
+      "falsifier": "Would require separately authorized measurement-backed physical evidence; none exists in scope."
+    }
+  ],
+  "assumption_records": [
+    {
+      "assumption_id": "ASM:AUD:C51:EXISTING_FEEDSTOCK:v1",
+      "statement": "The analytical boundary begins with 1 mol H2 and 0.5 mol O2 already available.",
+      "critical": true,
+      "source_ids": ["SRC:REPO:PR3:WATER_MANIFEST:v1"]
+    },
+    {
+      "assumption_id": "ASM:AUD:C51:REFERENCE_STATE:v1",
+      "statement": "Endpoints are at 298.15 K and 1 bar, with liquid water and constant-pressure heat-sign conventions.",
+      "critical": true,
+      "source_ids": ["SRC:REPO:PR3:WATER_MANIFEST:v1"]
+    },
+    {
+      "assumption_id": "ASM:AUD:C51:DIGITAL_ONLY:v1",
+      "statement": "All execution in this audit and benchmark is analytical/digital; no apparatus or material process exists in the boundary.",
+      "critical": true,
+      "source_ids": ["SRC:OPS:C50:INTEGRATION_REVIEW:v1"]
+    },
+    {
+      "assumption_id": "ASM:AUD:C51:SOURCE_BODY_UNAVAILABLE:v1",
+      "statement": "External scientific response bodies were not immutably preserved, so URL/value transcription is not source-body authentication.",
+      "critical": true,
+      "source_ids": ["SRC:WAT:001", "SRC:WAT:002", "SRC:WAT:003", "SRC:WAT:007"]
+    }
+  ],
+  "contradiction_records": [
+    {
+      "contradiction_id": "CTR:AUD:C51:WATER_ID_NAMESPACE:v1",
+      "status": "OPEN",
+      "claim": "The water manifest can feed the Council claim ledger directly.",
+      "conflicting_observation": "CLM-WAT-* and SRC-WAT-* are rejected by the Council CLM:/SRC: namespace validator.",
+      "impact": "No direct claim/source ledger integration."
+    },
+    {
+      "contradiction_id": "CTR:AUD:C51:UNRECEIPTED_PROMOTION:v1",
+      "status": "OPEN_CRITICAL",
+      "claim": "Brahma evidence state is derived from validated evidence receipts.",
+      "conflicting_observation": "Current public constructors accept unreceipted ENGINEERING-FEASIBLE/FRONTIER pathways and an empty ENGINEERING-FEASIBLE blueprint.",
+      "impact": "Vishnu/freeze remains rejected."
+    },
+    {
+      "contradiction_id": "CTR:AUD:C51:ENERGY_DOMAIN:v1",
+      "status": "OPEN_CRITICAL",
+      "claim": "Candidate energy is conservative, finite, unit-typed, and boundary-qualified.",
+      "conflicting_observation": "CandidatePathway accepts -1.0 J and NaN and has no mass/resource ledger, quantity type, boundary, uncertainty, or falsifier field.",
+      "impact": "Resource/energy interface is not ready."
+    },
+    {
+      "contradiction_id": "CTR:AUD:C51:VISHNU_DISCRIMINATION:v1",
+      "status": "OPEN_CRITICAL",
+      "claim": "Vishnu verifies nominal outputs and distinguishes deviations.",
+      "conflicting_observation": "The implementation returns passed=false and the same unimplemented-rule deviation for nominal and grossly different observations.",
+      "impact": "Verification cannot support freeze."
+    },
+    {
+      "contradiction_id": "CTR:AUD:C51:MAHESH_SCOPE:v1",
+      "status": "OPEN_CRITICAL",
+      "claim": "Mahesh rejects scope-conflicting physical plans by default.",
+      "conflicting_observation": "Mahesh returns ALLOW_SIMULATION for both a digital input and explicit physical_execution=true chemical input without inspecting the plan.",
+      "impact": "Only external DIGITAL_ONLY boundary prevents escalation; the gate itself is non-discriminating."
+    }
+  ],
+  "interface_records": [
+    {
+      "interface_id": "INT:BRAHMA:REQUEST:v1",
+      "status": "PARTIAL",
+      "implemented": "Typed intent/target/safe scope with immutable generic property maps.",
+      "missing": "Closed safe-water request schema, canonical request ID, evidence-package reference, quantities/units, and ambiguity receipt."
+    },
+    {
+      "interface_id": "INT:BRAHMA:DECOMPOSITION:v1",
+      "status": "STRUCTURAL_ONLY",
+      "implemented": "Eight ordered nodes.",
+      "missing": "Validated node IDs, typed per-scale fields, evidence links, N/A semantics, and domain-adapter receipts."
+    },
+    {
+      "interface_id": "INT:BRAHMA:CLAIM_LEDGER:v1",
+      "status": "MISSING",
+      "implemented": "Council ClaimLedger exists separately; Brahma blueprint has assumption and contradiction lists.",
+      "missing": "Blueprint claim/source/support collection and receipt-bound integration; water ID namespace migration."
+    },
+    {
+      "interface_id": "INT:BRAHMA:PNA:v1",
+      "status": "IMPLEMENTED_SEPARATELY_NOT_CONNECTED",
+      "implemented": "Typed H/O identity, element/charge conservation, unresolved isotope and digital-process receipts.",
+      "missing": "Adapter into decomposition, claim ledger, pathway, resource ledger, Vishnu and blueprint. External source bodies remain unavailable."
+    },
+    {
+      "interface_id": "INT:BRAHMA:PATHWAY:v1",
+      "status": "NOT_READY",
+      "implemented": "A generic dataclass and ranker; default planner emits no pathways.",
+      "missing": "Evidence-derived state, stepwise causal claims, quantities/units, finite-domain validation, blockers and gate receipts."
+    },
+    {
+      "interface_id": "INT:BRAHMA:RESOURCE_ENERGY:v1",
+      "status": "NOT_READY",
+      "implemented": "Standalone water ledger gives feed/output mass and conditional enthalpy; candidate has one optional float energy field.",
+      "missing": "Typed mass/resource/energy quantities, system boundary, source/model label, uncertainty, equipment, efficiency, minimum electricity, upstream energy and falsifiers."
+    },
+    {
+      "interface_id": "INT:BRAHMA:VISHNU:v1",
+      "status": "MISSING_RULES",
+      "implemented": "A result shape and always-fail scaffold.",
+      "missing": "Exact-package binding, recomputation, tolerances, units, uncertainty, source/run provenance, reproducibility, contradictions and distinct accept/reject reasons."
+    },
+    {
+      "interface_id": "INT:BRAHMA:MAHESH:v1",
+      "status": "NON_DISCRIMINATING_DIGITAL_SCAFFOLD",
+      "implemented": "Decision enum and simulation-only text response.",
+      "missing": "Derived scope/risk classification, plan inspection, caller-grant rejection, physical-conflict rejection, hazard/legal/misuse receipts and same-package binding."
+    },
+    {
+      "interface_id": "INT:BRAHMA:REPRODUCIBILITY:v1",
+      "status": "PARTIAL",
+      "implemented": "Deterministic request fingerprint and a standalone byte-identical water golden.",
+      "missing": "Blueprint-level exact manifest/model/source/run/gate identities and a stored request-to-blueprint golden."
+    },
+    {
+      "interface_id": "INT:BRAHMA:SOLVER:v1",
+      "status": "MISSING_EXPLICIT_UNKNOWN",
+      "implemented": "No quantum, kinetic, dynamic, or process solver is invoked.",
+      "missing": "Applicable validated solver identity, inputs, convergence, sensitivity, uncertainty, and reference comparison; not required to call the narrow transcription arithmetic a solver."
+    }
+  ],
+  "eight_scale_coverage": [
+    {"level": "product", "structural": true, "evidence_populated": false, "observed": "water intent only", "evidence_state": "SPECULATIVE"},
+    {"level": "system", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "component", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "material", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "molecular", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "elemental", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "atomic", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"},
+    {"level": "quantum_physical_model", "structural": true, "evidence_populated": false, "observed": "UNRESOLVED"}
+  ],
+  "coverage_counts": {
+    "scale_labels_present": 8,
+    "scale_labels_required": 8,
+    "evidence_populated_scales": 0,
+    "candidate_pathways_emitted": 0,
+    "implemented_interface_records": 0,
+    "partial_or_separate_interface_records": 4,
+    "missing_or_not_ready_interface_records": 6,
+    "open_critical_contradictions": 4
+  },
+  "candidate_pathway_state": {
+    "pathway_id": "PATH:WAT:EXISTING_FEEDSTOCK:v1",
+    "repository_output_status": "NOT_EMITTED",
+    "scientific_boundary": "A cited, atom-balanced one-mole endpoint exists, but no kinetics, yield, purity, process equipment, device energy, safety, solver, or verification package exists.",
+    "maximum_current_blueprint_state": "SPECULATIVE",
+    "physical_execution_authorized": false,
+    "blockers": [
+      "no claim-ledger adapter",
+      "no typed populated decomposition",
+      "no receipt-derived candidate pathway",
+      "no conservative resource/energy ledger",
+      "Vishnu rules unimplemented",
+      "Mahesh non-discriminating",
+      "external source bodies unverified",
+      "isotope/sample state unresolved",
+      "quantum/kinetic/dynamic solver absent"
+    ]
+  },
+  "resource_energy_accounting": {
+    "boundary": "1 mol H2O analytical endpoint from existing H2/O2 at 298.15 K and 1 bar; no upstream production, equipment, kinetics, efficiency, recovery, or physical device",
+    "quantities": [
+      {"quantity_id": "QTY:WAT:H2_INPUT:v1", "value": "1", "unit": "mol", "label": "MODEL_INPUT", "source_ids": ["SRC:WAT:002"]},
+      {"quantity_id": "QTY:WAT:O2_INPUT:v1", "value": "0.5", "unit": "mol", "label": "MODEL_INPUT", "source_ids": ["SRC:WAT:003"]},
+      {"quantity_id": "QTY:WAT:INPUT_MASS:v1", "value": "18.01528", "unit": "g", "label": "MODEL_OUTPUT_FROM_SOURCE_TRANSCRIPTION"},
+      {"quantity_id": "QTY:WAT:WATER_MASS:v1", "value": "18.0153", "unit": "g", "label": "MODEL_OUTPUT_FROM_SOURCE_TRANSCRIPTION"},
+      {"quantity_id": "QTY:WAT:MASS_RESIDUAL:v1", "value": "0.00002", "unit": "g", "label": "ROUNDING_RESIDUAL_NOT_EXPERIMENTAL_UNCERTAINTY"},
+      {"quantity_id": "QTY:WAT:DELTA_H:v1", "value": "-285.830", "unit": "kJ per 1 mol reaction extent", "label": "MODEL_OUTPUT_FROM_EVALUATED_REFERENCE_VALUE", "source_ids": ["SRC:WAT:001"]},
+      {"quantity_id": "QTY:WAT:HEAT_SURROUNDINGS:v1", "value": "285.830", "unit": "kJ per 1 mol reaction extent", "label": "MODEL_OUTPUT_CONDITIONAL_ON_BOUNDARY"},
+      {"quantity_id": "QTY:WAT:SOURCE_UNCERTAINTY:v1", "value": "0.040", "unit": "kJ/mol", "label": "SOURCE_TRANSCRIPTION", "coverage": "unknown"},
+      {"quantity_id": "QTY:WAT:MIN_ELECTRICITY:v1", "value": null, "unit": "kJ", "label": "UNKNOWN_NOT_ZERO"},
+      {"quantity_id": "QTY:WAT:UPSTREAM_ENERGY:v1", "value": null, "unit": "kJ", "label": "UNKNOWN_NOT_ZERO"}
+    ],
+    "measurement_label": "NO_NEW_MEASUREMENT",
+    "speculation_label": "No physical yield, rate, purity, controllability, apparatus, cost, or arbitrary-matter claim is inferred.",
+    "uncertainties": [
+      "source uncertainty coverage and covariance",
+      "isotopic composition and sample provenance",
+      "kinetics, conversion, yield and purity",
+      "device efficiency and heat recovery",
+      "minimum electricity and upstream resources",
+      "external source response bytes"
+    ],
+    "falsifiers": [
+      "nonzero exact atom residual",
+      "mass residual above 0.0001 g under the declared rounded-molar-mass model",
+      "enthalpy arithmetic error above 0.000001 kJ",
+      "wrong phase, sign, units, temperature or pressure",
+      "missing existing feedstock accepted",
+      "null upstream/device quantities presented as zero",
+      "model output presented as measurement or physical capability"
+    ]
+  },
+  "preserved_unknowns": [
+    "isotope/sample composition",
+    "minimum electricity and upstream energy/resources",
+    "quantum/kinetic/dynamic solver validation",
+    "unavailable external source-body bytes"
+  ],
+  "historical_failures": {
+    "preserved": true,
+    "expanded_ledger_failed_count_at_start": 9,
+    "cycle42_hardcoded_fixture_candidate_relabelled": false,
+    "cycle49_rejected_conformance_review_relabelled": false
+  }
+}

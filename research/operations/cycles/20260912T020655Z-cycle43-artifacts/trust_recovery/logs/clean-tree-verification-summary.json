@@ -1,0 +1,60 @@
+{
+  "schema_version": "project-om-clean-tree-verification-v1",
+  "cycle_id": "20260912T020655Z",
+  "run_id": "20260912T020655Z-rem2-trust-recovery",
+  "parent": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+  "method": {
+    "source": "local PR candidate after CI correction",
+    "copy": "tar stream",
+    "excluded": [
+      "research/operations/cycle40-agent-output",
+      "__pycache__",
+      "*.pyc"
+    ],
+    "excluded_operations_path_absent": true,
+    "runtime_network_fetch": false
+  },
+  "fixture_bindings": [
+    {
+      "path": "tests/fixtures/pna/cycle40_review_harness.py",
+      "sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10",
+      "git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "authority_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+      "authority_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py"
+    },
+    {
+      "path": "tests/fixtures/pna/cycle40_sources.json",
+      "sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867",
+      "git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "authority_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+      "authority_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json"
+    }
+  ],
+  "results": {
+    "py_compile": "PASS",
+    "compileall": "PASS",
+    "immutable_harness": {
+      "output_sha256": "70faa3deb89196acffa48dec1b62473a30b23e6cb57a1fed5433c07357e33938",
+      "total": 55,
+      "pass": 55,
+      "invalid_rejected": 52,
+      "positive_accepted": 3,
+      "unsafe_acceptance": 0,
+      "false_rejection": 0
+    },
+    "affected_tests": "38/38 PASS",
+    "full_discovery": "98/98 PASS",
+    "repository_positive": {
+      "provenance": "PASS",
+      "isotope": "UNRESOLVED",
+      "nuclide": "NOT_EVALUATED",
+      "minimum_electricity_kJ": null,
+      "upstream_energy_kJ": null,
+      "physical_device_present": false,
+      "physical_execution": false
+    },
+    "water_golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "completed_at": "2026-09-12T02:41:54.657Z"
+}
+

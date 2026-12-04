@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "decision": "PASS",
+  "task_id": "phase1-integration-refresh-1",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/c50_pr3_integration",
+  "durable_run_id": "20260912T094346Z-pr3-integration-refresh",
+  "started_at": "2026-09-12T09:43:46Z",
+  "finished_at": "2026-09-12T10:07:55.079Z",
+  "branch": "integration/phase1-pr1-pr2-20260911",
+  "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "prior_pr3_head": "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+  "pr1_head": "934fc0194b014b65588191f61ec698ffe1d864d0",
+  "pr2_head": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+  "new_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "new_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
+  "parents": [
+    "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+    "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d"
+  ],
+  "source_authentication": {
+    "pr1_changed_paths": 19,
+    "pr2_changed_paths": 22,
+    "overlapping_changed_paths": 0,
+    "pr1_blob_mismatches": 0,
+    "pr2_blob_mismatches": 0,
+    "obsolete_v1_manifest_present": false,
+    "current_v2_manifest_blob": "316db32eedbdb6c14996d281883ed60f8911613d"
+  },
+  "tests": {
+    "compile": {"passed": true},
+    "pr1_focused": {"passed": 78, "failed": 0, "errors": 0},
+    "pr2_focused_initial": {
+      "passed": 96,
+      "failed": 0,
+      "errors": 2,
+      "classification": "environment_missing_git_repository"
+    },
+    "pr2_focused_retry": {"passed": 98, "failed": 0, "errors": 0},
+    "integration_initial": {"total": 23, "failures": 2, "errors": 4},
+    "integration_intermediate": {"total": 23, "failures": 2, "errors": 0},
+    "integration_final": {"passed": 23, "failed": 0, "errors": 0},
+    "startup": {"passed": 3, "failed": 0, "errors": 0},
+    "full_local": {"passed": 220, "failed": 0, "errors": 0},
+    "github_ci": {"passed": 220, "failed": 0, "errors": 0}
+  },
+  "water_golden": {
+    "byte_identical": true,
+    "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "ci": {
+    "run_id": 34687590778,
+    "job_id": 103537191420,
+    "workflow": "Research-99 Core CI",
+    "conclusion": "success",
+    "checkout": "7ef924d",
+    "tested_pr_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+    "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "gates": {
+    "software_integration": "PASS",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_certification": false,
+    "institutional_certification": false,
+    "production_promotion": false,
+    "physical_execution": false
+  }
+}

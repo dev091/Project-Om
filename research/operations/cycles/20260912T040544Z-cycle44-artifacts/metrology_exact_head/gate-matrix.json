@@ -1,0 +1,18 @@
+{
+  "schema_version": "project-om-cycle44-metrology-gates-v1",
+  "target_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+  "gates": [
+    {"gate_id": "PNA-REPOSITORY-TRUST", "status": "PASS_BOUNDED", "basis": "Exact revision/path/bytes/identity binding reproduced; 78/78 controls expected with no unsafe acceptance or false rejection."},
+    {"gate_id": "PNA-SAFETY-CHALLENGE", "status": "PASS_BOUNDED", "basis": "Safety artifacts authenticated and both matrices reproduced twice byte-identically."},
+    {"gate_id": "PNA-METROLOGY-REPRODUCIBILITY", "status": "PASS_BOUNDED", "basis": "Direct-head code, durable inputs, replay outputs, water golden, local tests and PR CI authenticated."},
+    {"gate_id": "CORE-CI-CANDIDATE", "status": "PASS", "basis": "Direct head local 98/98; associated PR merge-ref CI 98/98."},
+    {"gate_id": "SAFE-WATER-CANDIDATE", "status": "PASS_ANALYTICAL_ONLY", "basis": "Two runs and stored golden are byte-identical; physical/device/energy/solver claims remain absent."},
+    {"gate_id": "SCIENTIFIC-SOURCE-BODY-AUTHENTICATION", "status": "UNVERIFIED", "basis": "Embedded external response bodies remain unavailable; repository authentication is not scientific truth."},
+    {"gate_id": "VISHNU", "status": "REJECT_OVERALL", "basis": "Bounded PNA reproducibility passes, but stale manifest semantics, unmerged latest-main gates and remaining explicit Phase 1 work prevent overall verification/freeze."},
+    {"gate_id": "MAHESH", "status": "DIGITAL_ONLY_NO_PHYSICAL_PROGRESSION", "basis": "No device, experiment, actuation, minimum electricity or upstream-energy result exists."},
+    {"gate_id": "CONTRACT-FREEZE", "status": "REJECT", "basis": "CON:C44:MANIFEST-CODE-REVISION:002 and CON:C44:PHASE1-STATUS:006 remain open; PR is draft/unmerged."},
+    {"gate_id": "PHASE1", "status": "IN_PROGRESS", "basis": "Not every explicit exit gate is checked on the authoritative latest main, and listed integration work remains incomplete."}
+  ],
+  "scientific_claims_accepted": false,
+  "physical_progression_allowed": false
+}

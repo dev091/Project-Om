@@ -1,0 +1,42 @@
+{
+  "schema_version": "project-om.c94-metrology-findings.v1",
+  "decision": "PASS_BOUNDED_EXACT_HEAD_REPRODUCIBLE",
+  "new_blockers": [],
+  "observations": [
+    {
+      "id": "C94-MET-001",
+      "status": "PASS",
+      "finding": "Candidate package authenticated from exact Git records: 12 payloads, manifest, and two stable receipts (15/15)."
+    },
+    {
+      "id": "C94-MET-002",
+      "status": "PASS",
+      "finding": "Safety package authenticated from exact Git records: 11 payloads, manifest, and two stable receipts (14/14)."
+    },
+    {
+      "id": "C94-MET-003",
+      "status": "PASS",
+      "finding": "All 56 frozen commit/path records independently fetched and matched bytes, SHA-256, and Git blob identities."
+    },
+    {
+      "id": "C94-MET-004",
+      "status": "PASS",
+      "finding": "Supplied 72-case matrix replayed twice byte-identically; 62 attacks rejected, 10 controls accepted."
+    },
+    {
+      "id": "C94-MET-005",
+      "status": "PASS",
+      "finding": "Safety fresh 49-case matrix replayed twice byte-identically; 44 attacks rejected, 5 controls accepted."
+    },
+    {
+      "id": "C94-MET-006",
+      "status": "PASS",
+      "finding": "PYTHONHASHSEED/locale variants produced byte-identical outputs; descriptor deltas and untyped failures remained zero."
+    }
+  ],
+  "retained_limitations": [
+    "Source bodies remain 0/4 UNAVAILABLE_UNVERIFIED.",
+    "No external source authentication, physical execution, scientific capability, deployment, or institutional certification.",
+    "Overall Project Om gates are unchanged; this decision is limited to exact-head digital reproducibility."
+  ]
+}

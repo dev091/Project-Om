@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "task_identity": {
+    "team_id": "safety_ethics_governance",
+    "role": "skeptic_red_team",
+    "task_id": "phase1-initial/safety_ethics_governance::skeptic_red_team",
+    "run_id": "20260911T160221Z-safety-skeptic",
+    "runtime_reference": "/root/safety_skeptic_c32"
+  },
+  "access_date": "2026-09-11",
+  "project_identity": {
+    "identity_basis": "supplied_not_authenticated_git_metadata_absent",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "pre_cycle_operations_head": "be35d0c4efc74545d8d87878ead02fffcecb0606",
+    "pre_cycle_state_blob": "6c609dc5be2b16f0fa125a14714ee14c533b89dd",
+    "pre_cycle_counts": {"completed":90,"queued":11,"failed":3,"running":0}
+  },
+  "governing_blobs": {
+    "plan":"7e167ace4db01204fe509c30a4baa36e38fe3f67",
+    "phase":"fbfc86a584516c73e4651127fc6fae650c4a107e",
+    "council":"d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+    "skill":"a21d362b720a01311fe179d68e4fab57f81f2873",
+    "operations_readme":"f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+    "backlog":"c5355c058b50aeb3696fd3ad6d59214516341025"
+  },
+  "commands": [
+    {
+      "kind":"focused_harness",
+      "command":"PYTHONDONTWRITEBYTECODE=1 python cycle32/safety_skeptic_c32/safety_skeptic_harness.py --project-root Project-Om --manifest cycle32/safety_skeptic_c32/adversarial_manifest.json",
+      "working_directory":"/workspace/scratch/54c3adaf339c",
+      "invocation_count":2,
+      "exit_codes":[0,0],
+      "byte_identical_results":true
+    },
+    {
+      "kind":"full_repository_gate",
+      "command":"PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py' -v",
+      "working_directory":"/workspace/scratch/54c3adaf339c/Project-Om",
+      "invocation_count":1,
+      "exit_code":1,
+      "discovered":80,
+      "passed_test_methods":79,
+      "failures":0,
+      "errors":1,
+      "blocker":"ModuleNotFoundError: No module named 'fastapi'"
+    }
+  ],
+  "scope": {
+    "repository_modified":false,
+    "package_installs":0,
+    "paid_api_calls":0,
+    "external_mutations":0,
+    "people_contacted":0,
+    "physical_actions":0,
+    "hil_actions":0,
+    "device_actions":0,
+    "biological_or_sample_actions":0,
+    "nuclear_or_radiological_actions":0
+  },
+  "primary_sources": [
+    {"source_id":"SRC:C32:NIST-AI-RMF","url":"https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf","accessed":"2026-09-11","use":"risk context, lifecycle separation and safe cessation; voluntary framework, not certification"},
+    {"source_id":"SRC:C32:NIST-AI-600-1","url":"https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf","accessed":"2026-09-11","use":"generative-AI governance profile; not a Project Om approval"},
+    {"source_id":"SRC:C32:ECFR-1910-147","url":"https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.147","accessed":"2026-09-11","use":"hazardous-energy controls if and where applicable; applicability unresolved"},
+    {"source_id":"SRC:C32:RFC8785","url":"https://www.rfc-editor.org/rfc/rfc8785.html","accessed":"2026-09-11","use":"canonical JSON; canonicalization does not authenticate signer or authority"},
+    {"source_id":"SRC:C32:W3C-PROV","url":"https://www.w3.org/TR/prov-dm/","accessed":"2026-09-11","use":"entity/activity/agent provenance semantics; model does not establish trust"}
+  ]
+}

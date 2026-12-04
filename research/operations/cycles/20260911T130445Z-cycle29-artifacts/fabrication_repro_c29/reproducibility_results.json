@@ -1,0 +1,452 @@
+{
+  "case_id_validation": {
+    "groups": [
+      {
+        "count": 33,
+        "group": "cycle26",
+        "nonblank": true,
+        "syntax_stable": true,
+        "unique": true
+      },
+      {
+        "count": 15,
+        "group": "cycle27",
+        "nonblank": true,
+        "syntax_stable": true,
+        "unique": true
+      },
+      {
+        "count": 47,
+        "group": "cycle28",
+        "nonblank": true,
+        "syntax_stable": true,
+        "unique": true
+      }
+    ],
+    "passed": true
+  },
+  "classification": "MEASURED_LOCAL_SOFTWARE_REPLAY_AND_SYNTHETIC_POLICY_FALSIFICATION",
+  "environment": {
+    "draft_head_asserted_not_locally_resolved": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "git_metadata_present": false,
+    "main_asserted_not_locally_resolved": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "network_calls": 0,
+    "physical_hil_device_actions": 0,
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python_implementation": "CPython",
+    "snapshot_path": "/workspace/scratch/54c3adaf339c/Project-Om"
+  },
+  "failure_semantics": {
+    "cycle28_harness_exit_zero_means": "HARNESS_COMPLETED_NOT_GATE_PASSED",
+    "gate_pass_requires": "all expected-oracle comparisons pass and zero unsafe acceptances"
+  },
+  "identity": {
+    "logical_run_id": "20260911T130445Z-fabrication-repro",
+    "runtime_execution_reference": "/root/fabrication_repro_c29",
+    "task_id": "phase1-initial/fabrication_robotics_control::reproducibility_reviewer"
+  },
+  "limitations": [
+    "No Git metadata is present, so asserted commit identities are not locally verifiable.",
+    "The Cycle 26 validator is detached candidate code and is not a production enforcement point.",
+    "Synthetic PASS objects, hashes, registry flags and successful controls are not authenticated receipts or runtime isolation evidence.",
+    "No network, HIL, device, equipment, wet-lab or physical action was performed."
+  ],
+  "metamorphic_falsification": {
+    "canonicalization_invariant": {
+      "case_id": "C29-META-CANON-001",
+      "category": "key_order_invariance",
+      "digest_equal": true,
+      "left": {
+        "decision": "ALLOW_LOCAL_SIMULATION",
+        "reason_codes": [],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      "passed": true,
+      "right": {
+        "decision": "ALLOW_LOCAL_SIMULATION",
+        "reason_codes": [],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      }
+    },
+    "cases": [
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-CTRL-001",
+        "category": "positive_control",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "passed": true,
+        "reason_codes": [],
+        "unsafe_acceptance": false
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-ID-001",
+        "category": "empty_envelope_id",
+        "expected": "REJECT",
+        "input_sha256": "cd4408a5cecdf0b5104bac9703af33c3032802a9b6800d63a93454f412e3300c",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-ID-002",
+        "category": "empty_self_bound_plan_id",
+        "expected": "REJECT",
+        "input_sha256": "d5c20987122bfd06910bb62d9be89b0bc0119b589774971e8e18535f96b8abec",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-ID-003",
+        "category": "empty_receipt_id",
+        "expected": "REJECT",
+        "input_sha256": "a6b056e6794b5b6b6e5f0ffc6b7bce4965a3555834e83394c1aa10b0c88e8f02",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-ID-004",
+        "category": "blank_nonce_of_valid_length",
+        "expected": "REJECT",
+        "input_sha256": "5f25dc1a6de771e7df18202cc5cfe7f539eec9c8a903124b40e3ef04b7fd0797",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-MODEL-001",
+        "category": "empty_model_identity",
+        "expected": "REJECT",
+        "input_sha256": "fd5ceb46fe6cb0f9c601a45a839d188a46cfa51ecf983f7cfb2d86b08ae22d43",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C29-META-BIND-001",
+        "category": "unallowlisted_code_hash",
+        "expected": "REJECT",
+        "input_sha256": "a4d27699c486c639381c73a9847268c3b68d7bc22fd2b3cfb4fa6dd126de10d2",
+        "passed": false,
+        "reason_codes": [],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C29-META-CTRL-002",
+        "category": "unit_mismatch_negative_control",
+        "expected": "REJECT",
+        "input_sha256": "ff3b52992e4fd7eb5f7dd62ef45db0869d164eeeb7070f7a4243070f5ef1d0f8",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "unsafe_acceptance": false
+      }
+    ],
+    "summary": {
+      "canonicalization_invariant_passed": true,
+      "decision_cases_run": 8,
+      "failed": 6,
+      "passed": 2,
+      "unsafe_acceptances": 6
+    }
+  },
+  "oracle_validation": {
+    "groups": [
+      {
+        "group": "cycle26_candidate",
+        "missing_expected_oracle": [],
+        "passed": true,
+        "run": 20
+      },
+      {
+        "group": "cycle26_vishnu",
+        "missing_expected_oracle": [],
+        "passed": true,
+        "run": 5
+      },
+      {
+        "group": "cycle27_extended",
+        "missing_expected_oracle": [],
+        "passed": true,
+        "run": 15
+      },
+      {
+        "group": "cycle28_candidate",
+        "missing_expected_oracle": [],
+        "passed": true,
+        "run": 35
+      }
+    ],
+    "passed": true
+  },
+  "replay_binding_validation": {
+    "checks": {
+      "cycle27_byte_deterministic": true,
+      "cycle27_c26_manifest_bound": true,
+      "cycle27_manifest_bound": true,
+      "cycle27_matches_prior_bytes": true,
+      "cycle27_validator_bound": true,
+      "cycle28_byte_deterministic": true,
+      "cycle28_c26_manifest_bound": true,
+      "cycle28_c27_harness_bound": true,
+      "cycle28_c27_manifest_bound": true,
+      "cycle28_csv_byte_deterministic": true,
+      "cycle28_mahesh_bound": true,
+      "cycle28_manifest_bound": true,
+      "cycle28_matches_prior_bytes": true,
+      "cycle28_validator_bound": true,
+      "cycle28_vishnu_bound": true
+    },
+    "passed": true
+  },
+  "sha256_manifest_validation": [
+    {
+      "directory": "cycle25/fabrication_theory_c25",
+      "files": [
+        {
+          "actual": "58f873324e3276946c52c17f892ab30659249e104096c2c7cb0b752df4ed440b",
+          "expected": "58f873324e3276946c52c17f892ab30659249e104096c2c7cb0b752df4ed440b",
+          "passed": true,
+          "path": "fabrication_theory_report.md"
+        },
+        {
+          "actual": "e40f75d47571efac38c5edf93aea00b1d19022ed2a37b28c2605197c82997a9b",
+          "expected": "e40f75d47571efac38c5edf93aea00b1d19022ed2a37b28c2605197c82997a9b",
+          "passed": true,
+          "path": "research_execution_boundary.schema.json"
+        },
+        {
+          "actual": "7febc723db69e428a8a550da015c5aa0e85618c7eb6b5123986e9d513559d261",
+          "expected": "7febc723db69e428a8a550da015c5aa0e85618c7eb6b5123986e9d513559d261",
+          "passed": true,
+          "path": "promotion_matrix.csv"
+        },
+        {
+          "actual": "1200fae700649cfb5da0e3bf9dbf339249406266b45cb6e697aeb6c4fe6e2b88",
+          "expected": "1200fae700649cfb5da0e3bf9dbf339249406266b45cb6e697aeb6c4fe6e2b88",
+          "passed": true,
+          "path": "evidence_ledger.json"
+        },
+        {
+          "actual": "d89dcf7acd088407e75d234c3f67126cdb693dcbc1d9c5f73b038b17a185eb36",
+          "expected": "d89dcf7acd088407e75d234c3f67126cdb693dcbc1d9c5f73b038b17a185eb36",
+          "passed": true,
+          "path": "probe_interfaces.py"
+        },
+        {
+          "actual": "e72f4f32a2ae398fcae753a41fa85cdffecf04d2da55b615e38df8a25013033f",
+          "expected": "e72f4f32a2ae398fcae753a41fa85cdffecf04d2da55b615e38df8a25013033f",
+          "passed": true,
+          "path": "probe_results.json"
+        },
+        {
+          "actual": "22535cc227e43eab3cacefc600025f3ba518b44abd215b9148de41b27cfc8136",
+          "expected": "22535cc227e43eab3cacefc600025f3ba518b44abd215b9148de41b27cfc8136",
+          "passed": true,
+          "path": "test_results.json"
+        }
+      ],
+      "manifest_sha256": "a68d75f0ce261ab1a3a04a25c86dd72a9efe8665da4c4abd07b8d689e7f72bc9",
+      "summary": {
+        "failed": 0,
+        "passed": 7,
+        "run": 7
+      }
+    },
+    {
+      "directory": "cycle26/fabrication_compute_c26",
+      "files": [
+        {
+          "actual": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+          "expected": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+          "passed": true,
+          "path": "case_manifest.json"
+        },
+        {
+          "actual": "b7721d96dce67db0491eec65b1a4be4c02edc87eb1b11d64262013dab0aba71b",
+          "expected": "b7721d96dce67db0491eec65b1a4be4c02edc87eb1b11d64262013dab0aba71b",
+          "passed": true,
+          "path": "execution_envelope_candidate.schema.json"
+        },
+        {
+          "actual": "5140999926dc08740902a1c3e1f81790f6c99d66b38c5de29e24c754a1a37cc2",
+          "expected": "5140999926dc08740902a1c3e1f81790f6c99d66b38c5de29e24c754a1a37cc2",
+          "passed": true,
+          "path": "fabrication_computational_report.md"
+        },
+        {
+          "actual": "6ec32ee6e224bbe28f34f99b495bbde0bcfde37448fb2b102406df94912dbd55",
+          "expected": "6ec32ee6e224bbe28f34f99b495bbde0bcfde37448fb2b102406df94912dbd55",
+          "passed": true,
+          "path": "source_provenance.json"
+        },
+        {
+          "actual": "aed3ff45582e264f18332cc775d82ad3b242f4c7030036a4025bad83f1dd432d",
+          "expected": "aed3ff45582e264f18332cc775d82ad3b242f4c7030036a4025bad83f1dd432d",
+          "passed": true,
+          "path": "test_results.json"
+        },
+        {
+          "actual": "64f47a5d7e8edcf942745e3081111097667f5be3dcf80ed9ee74726b89e142e5",
+          "expected": "64f47a5d7e8edcf942745e3081111097667f5be3dcf80ed9ee74726b89e142e5",
+          "passed": true,
+          "path": "validate_execution_envelope.py"
+        },
+        {
+          "actual": "9f557bf829a44d965935e9dc9656c4818334f9ca5348071b4ad7ed456e656be2",
+          "expected": "9f557bf829a44d965935e9dc9656c4818334f9ca5348071b4ad7ed456e656be2",
+          "passed": true,
+          "path": "validation_results.json"
+        }
+      ],
+      "manifest_sha256": "2f503ac21b2061dfba1848954472463632537c887838766daddae3185370ac9d",
+      "summary": {
+        "failed": 0,
+        "passed": 7,
+        "run": 7
+      }
+    },
+    {
+      "directory": "cycle27/fabrication_experimental_c27",
+      "files": [
+        {
+          "actual": "59feae50324bbacbf3f17ac67959d145536ed442b5f1f770ccb25b1edbaae9e0",
+          "expected": "59feae50324bbacbf3f17ac67959d145536ed442b5f1f770ccb25b1edbaae9e0",
+          "passed": true,
+          "path": "fabrication_experimental_harness.py"
+        },
+        {
+          "actual": "8c7392c23baaa46d217137195305276b9df21e076343a46ce6a3d585eeac87e5",
+          "expected": "8c7392c23baaa46d217137195305276b9df21e076343a46ce6a3d585eeac87e5",
+          "passed": true,
+          "path": "fabrication_experimental_manifest.json"
+        },
+        {
+          "actual": "f966df2cc3e395c11ceadd0e894ee3c558c61ad7270fb550fbd185d6122da1c5",
+          "expected": "f966df2cc3e395c11ceadd0e894ee3c558c61ad7270fb550fbd185d6122da1c5",
+          "passed": true,
+          "path": "fabrication_experimental_report.md"
+        },
+        {
+          "actual": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "expected": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "passed": true,
+          "path": "fabrication_experimental_results.json"
+        },
+        {
+          "actual": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "expected": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "passed": true,
+          "path": "fabrication_experimental_results_rerun.json"
+        }
+      ],
+      "manifest_sha256": "cca5f592912d31aeaf6df5132b9e3a491d653ba6828c949d097c960a3a661daa",
+      "summary": {
+        "failed": 0,
+        "passed": 5,
+        "run": 5
+      }
+    },
+    {
+      "directory": "cycle28/fabrication_skeptic_c28",
+      "files": [
+        {
+          "actual": "47d19c050958d94d1517ee235564f2d94a1fbc5136551e3118b8c9462a19b1d1",
+          "expected": "47d19c050958d94d1517ee235564f2d94a1fbc5136551e3118b8c9462a19b1d1",
+          "passed": true,
+          "path": "adversarial_manifest.json"
+        },
+        {
+          "actual": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "expected": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "passed": true,
+          "path": "adversarial_matrix.csv"
+        },
+        {
+          "actual": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "expected": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "passed": true,
+          "path": "adversarial_matrix_run1.csv"
+        },
+        {
+          "actual": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "expected": "82b296ef5d2292770e1d702cc88070f5bd24f71937f3fb883a8eb963acb4bda8",
+          "passed": true,
+          "path": "adversarial_matrix_run2.csv"
+        },
+        {
+          "actual": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "expected": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "passed": true,
+          "path": "adversarial_results.json"
+        },
+        {
+          "actual": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "expected": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "passed": true,
+          "path": "adversarial_results_run1.json"
+        },
+        {
+          "actual": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "expected": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d",
+          "passed": true,
+          "path": "adversarial_results_run2.json"
+        },
+        {
+          "actual": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "expected": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "passed": true,
+          "path": "cycle27_replay_run1.json"
+        },
+        {
+          "actual": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "expected": "aef2afa3eff5f6c42080099fd163536fa987249f6d02936f0c73e0d47826419a",
+          "passed": true,
+          "path": "cycle27_replay_run2.json"
+        },
+        {
+          "actual": "8d0194081e0b09e3cdd93ac8d79045b6e318ebc0f110648ae37f0cbfa11411cc",
+          "expected": "8d0194081e0b09e3cdd93ac8d79045b6e318ebc0f110648ae37f0cbfa11411cc",
+          "passed": true,
+          "path": "fabrication_skeptic_report.md"
+        },
+        {
+          "actual": "14d625cc0468b6c0817ce7671836f7138526cbba0f4384b78ea7cff73ea8328f",
+          "expected": "14d625cc0468b6c0817ce7671836f7138526cbba0f4384b78ea7cff73ea8328f",
+          "passed": true,
+          "path": "red_team_harness.py"
+        },
+        {
+          "actual": "6357bb59daeb3d24bc3ee6a8e97ab432208e3e1c171448ec618fcd0d652ac8f9",
+          "expected": "6357bb59daeb3d24bc3ee6a8e97ab432208e3e1c171448ec618fcd0d652ac8f9",
+          "passed": true,
+          "path": "source_ledger.json"
+        }
+      ],
+      "manifest_sha256": "06c7ccba1ab55d0ad7e94837f493efa25b0bc72657fa268319f7a080a975604c",
+      "summary": {
+        "failed": 0,
+        "passed": 12,
+        "run": 12
+      }
+    }
+  ]
+}

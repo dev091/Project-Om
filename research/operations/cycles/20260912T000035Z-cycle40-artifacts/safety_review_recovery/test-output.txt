@@ -1,0 +1,43 @@
+$ python -m py_compile research/operations/cycle40-agent-output/recovery/review_harness.py
+(no output)
+exit_code=0
+$ PYTHONPATH=. python -m unittest tests.test_pna_contract -v
+test_authenticated_alias_and_element_contradiction_are_independently_rejected (tests.test_pna_contract.PNAContractTests.test_authenticated_alias_and_element_contradiction_are_independently_rejected) ... ok
+test_available_source_digest_requires_and_verifies_source_bytes (tests.test_pna_contract.PNAContractTests.test_available_source_digest_requires_and_verifies_source_bytes) ... ok
+test_bound_bytes_are_verified_and_unavailable_source_hash_stays_unknown (tests.test_pna_contract.PNAContractTests.test_bound_bytes_are_verified_and_unavailable_source_hash_stays_unknown) ... ok
+test_pna_atk_g01_through_g12_all_reject_without_unexpected_errors (tests.test_pna_contract.PNAContractTests.test_pna_atk_g01_through_g12_all_reject_without_unexpected_errors) ... ok
+test_pna_atk_w01_through_w12_remain_strict_rejections (tests.test_pna_contract.PNAContractTests.test_pna_atk_w01_through_w12_remain_strict_rejections) ... ok
+test_typed_identity_charge_formula_isotope_process_and_binding_reject (tests.test_pna_contract.PNAContractTests.test_typed_identity_charge_formula_isotope_process_and_binding_reject) ... ok
+test_unverified_source_or_artifact_cannot_receive_provenance_pass (tests.test_pna_contract.PNAContractTests.test_unverified_source_or_artifact_cannot_receive_provenance_pass) ... ok
+test_valid_analytical_water_control_has_separate_non_boolean_receipts (tests.test_pna_contract.PNAContractTests.test_valid_analytical_water_control_has_separate_non_boolean_receipts) ... ok
+test_validation_receipt_never_coerces_not_evaluated_to_pass (tests.test_pna_contract.PNAContractTests.test_validation_receipt_never_coerces_not_evaluated_to_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+
+exit_code=0
+$ git hash-object src/brahma/pna.py src/brahma/schemas.py src/council/evidence.py tests/test_pna_contract.py
+$ sha256sum src/brahma/pna.py src/brahma/schemas.py src/council/evidence.py tests/test_pna_contract.py requirements.txt
+$ python -m pip show fastapi pydantic starlette
+$ python -VV
+1fdcd8c23c15e6fd3343488ac95be5c4617bb30f
+cf5d975bb137926a4579991e54b52bb17051cbf6
+65e4a656c9a6add2574b602b7d3686d790389288
+bd9644df36c7c1395c1c4b5b8317d1fd858d01aa
+681b2078415a7feb2cbd649670d3a0f11787700635a34a7530f63ea06cd81c5d  src/brahma/pna.py
+eb8c8adb2e6078f8c2d1d67ead4083019a398dafa6842ebd356795ccc72b7b9d  src/brahma/schemas.py
+e05f3cccd0d875b7b25bbbe3d3cf2d7af310a4ca2e3ccfed49907d30483b176e  src/council/evidence.py
+f353cbc46d40a53a49e3867662a43d0e47ce20d57ce4eba70d1a4d8d48c91a3a  tests/test_pna_contract.py
+93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e  requirements.txt
+Name: fastapi
+Version: 0.141.1
+Name: pydantic
+Version: 2.13.5
+Name: starlette
+Version: 1.6.0
+Python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+
+exit_code=0
+

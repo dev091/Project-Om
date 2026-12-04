@@ -1,0 +1,20 @@
+{
+  "schema_version": "project-om.rpv009-v11-blocker-closure.v1",
+  "source_safety_decision": "REJECT",
+  "closures": [
+    {"id": "C86-V10-B01", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_SAFETY", "regressions": ["C86-V10-REL-001", "NEG-METROLOGY-RESULT", "NEG-METROLOGY-PUBLICATION", "NEG-SAFETY-PASS-FORGED"], "control": "CTRL-SAFETY-REJECT"},
+    {"id": "C86-V10-B02", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_SAFETY", "regressions": ["C86-V10-REL-002", "NEG-REVOCATION-ROOT", "NEG-REVOCATION-ISSUER", "NEG-REVOCATION-TARGET"], "control": "CTRL-REVOCATION-BINDING"},
+    {"id": "C86-V10-B03", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_SAFETY", "regressions": ["C86-V10-FS-002"], "control": "CTRL-GIT-BODY"},
+    {"id": "C86-V10-B04", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_SAFETY", "regressions": ["C86-V10-FS-003"], "controls": ["CTRL-PUBLICATION-HANDOFF", "CTRL-FD-STABILITY"]},
+    {"id": "C86-V10-B05", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_SAFETY", "regressions": ["C86-V10-PORT-001"], "control": "CTRL-CAPABILITY-TYPED"}
+  ],
+  "retained_v10": "120/120 x2 byte-identical",
+  "fresh_v11": "17/17",
+  "operational_executions": 0,
+  "external_authority_calls": 0,
+  "deployment_actions": 0,
+  "provisioning_actions": 0,
+  "gate_promotions": 0,
+  "decision": "CANDIDATE_ONLY_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY"
+}
+

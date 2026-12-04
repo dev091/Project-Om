@@ -1,0 +1,114 @@
+{
+  "schema_version": "project-om.c93-safety-recovery-result.v1",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-review-recovery-1",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "agent_id": "/root/cycle93_safety_recovery",
+  "runtime_id": "20260914T030030Z-rpv009-remediation-safety-recovery",
+  "started_at": "2026-09-14T03:00:30Z",
+  "finished_at": "2026-09-14T03:20:35Z",
+  "prior_failed_attempt": {
+    "agent_id": "/root/cycle93_archive_free_safety",
+    "status": "FAILED_PLATFORM_FILTERED",
+    "tests": 0,
+    "findings": 0,
+    "relabelled": false
+  },
+  "target": {
+    "head": "1d1c978ecece12b510c8cb4234f266edb3555d87",
+    "publication_commit": "ad129acd217f76a9c823932d6a9c40a6791dbe97",
+    "manifest_blob": "aa9e740c43a93884590b08c31360fa676c5b6fcf",
+    "manifest_sha256": "65ba838b076f07bc64a0195e6f32f95fd01be29453e9e1b96dcbb8c8e23925f9",
+    "payload_root_sha256": "3d07bc6b5077fc67524ff253722cfe5157e377330559656d9d4d385fe7d002c0",
+    "operations_state_commit": "c349529d1d1b3710de7d36687a8b63eca870e281",
+    "operations_state_blob": "60fa65ed52f6e1c5d46981e27ff2230eae5d9ab7"
+  },
+  "authentication": {
+    "decision": "PASS_EXACT_TARGET_AUTHENTICATION",
+    "candidate_package": {
+      "expected": 15,
+      "checked": 15,
+      "passed": 15,
+      "failed": 0,
+      "manifest_payloads": 12,
+      "manifest": 1,
+      "publication_receipts": 2
+    },
+    "frozen_repository_records": {
+      "expected": 56,
+      "checked": 56,
+      "passed": 56,
+      "failed": 0,
+      "unique_commits": 4,
+      "unique_blobs": 51
+    }
+  },
+  "supplied_replay": {
+    "runs": 2,
+    "byte_identical": true,
+    "output_sha256": "4cf582b3e24050214cf0972639364f4692dccb221dc1c9bab895f599be708c8f",
+    "published_run_semantics_equal": "2/2",
+    "per_run": {
+      "total": 72,
+      "passed": 72,
+      "failed": 0,
+      "attacks": 62,
+      "controls": 10,
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "untyped_exceptions": 0,
+      "descriptor_stress_calls": 1024,
+      "descriptor_delta": 0,
+      "stress_untyped_exceptions": 0
+    }
+  },
+  "independent_fresh_review": {
+    "runs": 2,
+    "byte_identical": true,
+    "output_sha256": "77c609621aaa8988e9fd4d91da56a9d7d6bf9a1d8c042e0336ae9503a39438b4",
+    "per_run": {
+      "total": 49,
+      "passed": 49,
+      "failed": 0,
+      "attacks": 44,
+      "controls": 5,
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "untyped_exceptions": 0,
+      "descriptor_stress_calls": 2048,
+      "descriptor_delta": 0,
+      "stress_untyped_exceptions": 0
+    },
+    "prior_blocker_coverage": {
+      "C92-SAF-001": "10/10",
+      "C92-SAF-002": "11/11",
+      "C92-SAF-003": "12/12",
+      "C92-SAF-004": "10/10",
+      "C92-SAF-005": "14/14"
+    }
+  },
+  "blockers": {
+    "prior_challenged": 5,
+    "prior_closed_for_exact_head": 5,
+    "new": 0
+  },
+  "decision": "PASS_BOUNDED_EXACT_HEAD_CONFORMANCE",
+  "acceptance_scope": "Exact-head schema conformance and reproducibility only.",
+  "retained_limitations": {
+    "archive_entries": 0,
+    "source_bodies_verified": "0/4",
+    "source_body_status": "UNAVAILABLE_UNVERIFIED",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "scientific_or_institutional_certification": false,
+    "metrology_started_by_this_role": false
+  },
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "VISHNU": "REJECTED",
+    "MAHESH": "DIGITAL_ONLY",
+    "FREEZE": "REJECTED"
+  },
+  "next_ready_task": "P1-M01 metrology_verification::reproducibility_reviewer may independently replay this exact authenticated head after publication of this immutable Safety evidence."
+}

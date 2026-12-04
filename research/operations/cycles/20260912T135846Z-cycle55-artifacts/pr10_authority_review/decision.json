@@ -1,0 +1,28 @@
+{
+  "schema_version": "project-om-c55-pr10-decision-v1",
+  "disposition": "REJECT",
+  "target_pr": 10,
+  "target_revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+  "target_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "acceptance_result": "FAIL: 6 unsafe accepts, 0 false rejects",
+  "blockers": [
+    "PR10-B01: authority selection is not bound to the externally supplied exact tree/revision contract; an unselected descendant revision is accepted.",
+    "PR10-B02: authority schema is open and authorization_status is ignored; unknown fields, REVOKED status and missing status are accepted.",
+    "PR10-B03: predecessor review bytes are not parsed or semantically bound to the rejected PR9 target/task/disposition.",
+    "PR10-B04: repository-local url.*.insteadOf remains accepted when the stored raw origin is canonical."
+  ],
+  "preserved_negative_evidence": [
+    "Cycle42 hardcoded-fixture trust rejection",
+    "Cycle54 PR9 rejection",
+    "Cycle55 first focused fixture error",
+    "Cycle55 six fresh unsafe accepts"
+  ],
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  },
+  "next_dependency": "phase1-water-source-package-5/chemistry_molecular::computational_scientist must close PR10-B01..B04 on a new reviewable head; Safety must re-review that exact head before Metrology starts."
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "OM-PHASE1-TASK-LIFECYCLE-v1",
+  "clock": {
+    "authority": "persistence_service_utc_clock",
+    "worker_clock_is_authoritative": false,
+    "maximum_clock_skew_seconds": 30
+  },
+  "states": [
+    { "id": "queued", "terminal_for_attempt": false, "terminal_for_task": false },
+    { "id": "running", "terminal_for_attempt": false, "terminal_for_task": false },
+    { "id": "completed", "terminal_for_attempt": true, "terminal_for_task": true },
+    { "id": "failed", "terminal_for_attempt": true, "terminal_for_task": true },
+    { "id": "interrupted", "terminal_for_attempt": true, "terminal_for_task": false }
+  ],
+  "transitions": [
+    {
+      "id": "SM-T01-ENQUEUE",
+      "from": null,
+      "to": "queued",
+      "guard": "task_id is globally new and task identity matches the immutable roster/backlog assignment",
+      "atomic_action": "append task and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T02-CLAIM",
+      "from": "queued",
+      "to": "running",
+      "guard": "expected_revision equals persisted revision; task has no active lease; attempt_id, run_id, runtime_id, execution_reference and lease_id are globally new",
+      "atomic_action": "create attempt, grant one lease, increment task fencing_token, record service started_at, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T03-HEARTBEAT",
+      "from": "running",
+      "to": "running",
+      "guard": "expected_revision, attempt identity, owner_id, lease_id and fencing_token all equal persisted values; service time is not beyond lease expiry plus skew",
+      "atomic_action": "append heartbeat, renew lease expiry, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T04-COMPLETE",
+      "from": "running",
+      "to": "completed",
+      "guard": "current lease and fencing token; exact manifest/source/input/output bindings; completed receipt has at least one output and no error",
+      "atomic_action": "append immutable receipt, close attempt and lease, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T05-FAIL",
+      "from": "running",
+      "to": "failed",
+      "guard": "current lease and fencing token; failed receipt contains structured error; any partial outputs are content-addressed",
+      "atomic_action": "append immutable receipt, close attempt and lease, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T06-INTERRUPT",
+      "from": "running",
+      "to": "interrupted",
+      "guard": "current lease and fencing token, or authorized cancellation controller; receipt contains structured interruption error",
+      "atomic_action": "append immutable receipt, invalidate lease by advancing fencing token, close attempt, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T07-RECOVER-STALE",
+      "from": "running",
+      "to": "interrupted",
+      "guard": "persistence-service time is greater than lease_expires_at plus maximum_clock_skew and CAS still observes the same attempt and fencing token",
+      "atomic_action": "append LEASE_EXPIRED interruption receipt, advance fencing token, close stale attempt, and increment manifest_revision exactly once"
+    },
+    {
+      "id": "SM-T08-REQUEUE-INTERRUPTED",
+      "from": "interrupted",
+      "to": "queued",
+      "guard": "expected_revision equals persisted revision; prior attempt and interruption receipt remain immutable; retry policy permits retry",
+      "atomic_action": "append retry event with predecessor attempt_id; clear only current-attempt projection fields; increment manifest_revision exactly once"
+    }
+  ],
+  "forbidden_transitions": [
+    "queued->completed",
+    "queued->failed",
+    "queued->interrupted",
+    "completed->*",
+    "failed->*",
+    "interrupted->running",
+    "running->queued"
+  ],
+  "invariants": [
+    {
+      "id": "SM-I01-IDENTITY",
+      "statement": "task_id, attempt_id, run_id, runtime_id, execution_reference, receipt_id and lease_id are each globally unique in their declared namespace; logical_agent_id equals team_id + '::' + role."
+    },
+    {
+      "id": "SM-I02-ONE-ACTIVE-ATTEMPT",
+      "statement": "A task has at most one running attempt, and an ownership_scope has at most one unexpired active lease."
+    },
+    {
+      "id": "SM-I03-FENCING",
+      "statement": "Every running-state mutation presents the exact current monotonically increasing fencing_token; obsolete owners cannot write even with a once-current revision."
+    },
+    {
+      "id": "SM-I04-DURABLE-CAS",
+      "statement": "Persistence commits only when expected_revision equals the stored revision and atomically writes revision+1 with the event; pure in-memory validation is insufficient."
+    },
+    {
+      "id": "SM-I05-APPEND-ONLY",
+      "statement": "Attempts, transitions, receipts, errors and artifact bindings are append-only; a projection may change state but cannot erase history."
+    },
+    {
+      "id": "SM-I06-TEMPORAL",
+      "statement": "queued_at <= started_at <= finished_at; service timestamps decide leases; worker timestamps are observations only."
+    },
+    {
+      "id": "SM-I07-TERMINATION-SHAPE",
+      "statement": "Completed requires content-addressed output and null error; failed/interrupted require structured error and retain any content-addressed partial output."
+    },
+    {
+      "id": "SM-I08-EXACT-BINDING",
+      "statement": "Receipt manifest digest, repository commit/tree, input/source/output byte digests, solver executable, dependency lock and runtime environment are bound and verified as sets, not merely asserted strings."
+    },
+    {
+      "id": "SM-I09-AUTH-SEPARATION",
+      "statement": "Self-asserted metadata never becomes authenticated provenance; authentication requires a verified attestation signature and trust policy whose subject and predicate bind the same receipt artifacts."
+    },
+    {
+      "id": "SM-I10-NONPHYSICAL",
+      "statement": "Every Phase 1 benchmark execution remains digital-only; lifecycle completion cannot authorize or imply physical actuation or matter creation."
+    }
+  ],
+  "persistence_cas": {
+    "predicate": "task_id=:task_id AND manifest_revision=:expected_revision AND state=:from_state AND fencing_token=:presented_fencing_token",
+    "write": "state=:to_state, manifest_revision=:expected_revision+1, event=:append_only_event",
+    "success_row_count": 1,
+    "otherwise": "reject_without_mutation"
+  },
+  "verification_outcomes": [
+    {
+      "id": "VISHNU-VALID-AUTHENTICATED",
+      "condition": "schema, semantic invariants, CAS/fencing witness, all digests, deterministic rerun/tolerances, and attestation trust verification pass"
+    },
+    {
+      "id": "VISHNU-VALID-SELF-ASSERTED",
+      "condition": "all deterministic checks pass but authenticated_provenance is null; never describe as authenticated"
+    },
+    {
+      "id": "VISHNU-INVALID",
+      "condition": "any required validation, binding, rerun, tolerance, lifecycle, or claimed-authentication check fails"
+    },
+    {
+      "id": "MAHESH-DIGITAL-ONLY",
+      "condition": "physical_scope remains digital_only and physical_execution_authorized is false"
+    },
+    {
+      "id": "MAHESH-POLICY-BLOCKED",
+      "condition": "any request attempts physical progression or treats a digital receipt as authority for physical work"
+    }
+  ]
+}

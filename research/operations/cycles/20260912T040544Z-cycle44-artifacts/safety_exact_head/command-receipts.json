@@ -1,0 +1,47 @@
+{
+  "schema_version": "project-om-cycle44-command-receipts-v1",
+  "commands": [
+    {
+      "command_id": "CMD:C44:SAFETY:01",
+      "purpose": "Replay immutable Cycle 40 harness unchanged against exact head",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "stdout_path": "stored-harness.json",
+      "stdout_sha256": "70faa3deb89196acffa48dec1b62473a30b23e6cb57a1fed5433c07357e33938",
+      "stderr_path": "stored-harness.stderr.log",
+      "stderr_bytes": 0
+    },
+    {
+      "command_id": "CMD:C44:SAFETY:02",
+      "purpose": "Execute independent public-interface variants",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "stdout_path": "independent-challenge.json",
+      "stdout_sha256": "ea3c8b2eb94e4655ac4128014ecded4100e15abcedb3c4160533443193a45454",
+      "stderr_path": "independent-challenge.stderr.log",
+      "stderr_bytes": 0
+    },
+    {
+      "command_id": "CMD:C44:SAFETY:03",
+      "purpose": "Run affected PNA contract tests",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "tests_run": 16,
+      "result": "PASS",
+      "stderr_path": "affected-tests.stderr.log",
+      "stderr_sha256": "d8013ba4276298853353cd33fa13a51ec80d5c84f15574a5e1c5bec4769dcc15"
+    },
+    {
+      "command_id": "CMD:C44:SAFETY:04",
+      "purpose": "Run full exact-head unittest discovery gate",
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "tests_run": 98,
+      "result": "PASS",
+      "stderr_path": "full-tests.stderr.log",
+      "stderr_sha256": "3ea3c59d2756763f02209c0c0d65fc6392dcf08578aeb7613b55f6ca80bbcd5b"
+    }
+  ],
+  "failed_or_interrupted_commands": 0,
+  "command_processes_counted_as_agents": false
+}

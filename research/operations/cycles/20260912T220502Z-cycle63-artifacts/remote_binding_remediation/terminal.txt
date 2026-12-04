@@ -1,0 +1,39 @@
+Runtime: 20260912T220502Z-pr23-remote-binding-remediation
+Exact checkout: 8f2c330c8562014c105982ab501bd9bac5f38e20
+Tree: 96a13f6abcfeb782b51dd40b7fbd00a078d26e96
+Parent: d0f9a79ceeb432d2b53dc353dd98d05acccd00d1
+
+python3 -m unittest tests.test_brahma_remote_binding_controller
+Ran 20 tests: OK
+
+python3 -m unittest discover -s tests
+Ran 240 tests: OK
+
+python3 -m unittest -v tests.test_council_startup
+Ran 3 tests: OK
+
+python3 -m unittest tests.test_brahma_safe_water_contract
+Ran 17 tests: OK
+
+python3 targeted_matrix.py
+32/32 invalid rejected; 3/3 controls accepted; zero unsafe accepts/false rejects
+
+python3 fresh_filesystem_attacks.py
+38/38 invalid rejected; 3/3 controls accepted; zero unsafe accepts/false rejects
+
+python3 replay_historical54.py
+Cycle56 12/12 + Cycle58 12/12 invalid rejected; 3/3 controls each
+
+python3 replay_implementation_fresh15.py
+14 rejected + 1 UNAVAILABLE_UNVERIFIED; 6/6 controls; zero unsafe accepts/false rejects
+
+python3 replay_independent49.py
+44 rejected + 5 UNAVAILABLE_UNVERIFIED; 8/8 controls; zero unsafe accepts/false rejects
+
+python3 external_aggregation_control.py
+REMOTE_AND_LOCAL_MATCH for fresh connector PR24 tuple
+
+python3 -m src.simulation.water_reference (twice)
+7424 bytes each; SHA256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6; cmp equal
+
+GitHub workflow query: 0 runs. Combined-status query: 403; no CI claim.

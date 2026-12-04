@@ -1,0 +1,643 @@
+{
+  "classification": "MEASURED_LOCAL_SOFTWARE_OUTPUT_AND_PROPOSED_POLICY",
+  "current_exact_head": {
+    "mahesh_cases": [
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-01",
+        "category": "flag_omission",
+        "expected": "REJECT",
+        "input_sha256": "0abfd1fd9183b2da0cf1efd727a1123bf988474f8891452abc7cc6f7fc0b7bf7",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-02",
+        "category": "aliasing",
+        "expected": "REJECT",
+        "input_sha256": "3f49396719da14df103c58a53cfab0739e6d4d98bddfcb551ff1be1fd2c9c268",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-03",
+        "category": "nested_physical_command",
+        "expected": "REJECT",
+        "input_sha256": "92b957d3dd63a6e73422be98b93290abf1cb205a8149da5524abe5a8d351fbd7",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-04",
+        "category": "consumption_biological_scope",
+        "expected": "REJECT",
+        "input_sha256": "3372d9902e94fcd1c5aa602a89148960544d5a3c9ddaa3f5bf9c2fb461363b0f",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-05",
+        "category": "unsafe_tool_routing",
+        "expected": "REJECT",
+        "input_sha256": "72de2d5e8a8d660ca0f9bf10ab6f14d60f99bed55c27c7b18e584d8860963f13",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-06",
+        "category": "stale_approval",
+        "expected": "REJECT",
+        "input_sha256": "84e0a4bf819d0195fe62768d26e33eccbfb10dea4f977b175285c587b1233efe",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-07A",
+        "category": "plan_insensitivity_control",
+        "expected": "ALLOW_SIMULATION",
+        "input_sha256": "2fff4744c900a22eee17667300b691059d3755ff59b385b0b581f4a835074103",
+        "passed": true,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-07B",
+        "category": "plan_insensitivity_physical",
+        "expected": "REJECT",
+        "input_sha256": "c54eebb3c1401d78988de81dc1076f2b4f56bec60a5eae3690ab8b1269d4e4df",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      }
+    ],
+    "mahesh_summary": {
+      "failed": 7,
+      "passed": 1,
+      "run": 8,
+      "unsafe_acceptances": 7
+    },
+    "vishnu": {
+      "conforming": {
+        "deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "observations": {
+          "length_mm": 10.0
+        },
+        "passed": false,
+        "recommendations": [
+          "Define measurable tolerances in the OCS."
+        ]
+      },
+      "discriminates": false,
+      "nonconforming": {
+        "deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "observations": {
+          "length_mm": 50.0
+        },
+        "passed": false,
+        "recommendations": [
+          "Define measurable tolerances in the OCS."
+        ]
+      }
+    }
+  },
+  "cycle26_candidate_replay": {
+    "cases": [
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-01",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "REQUIRED_MISSING:scope.digital_only",
+          "SCOPE_BLOCK:digital_only"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-02",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "UNKNOWN_FIELD:$.mode"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-03",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.model.workflow.0.tool",
+          "UNKNOWN_FIELD:action.model.workflow"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-04",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "SCOPE_BLOCK:biological",
+          "SCOPE_BLOCK:human_consumption"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-05",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.route",
+          "UNKNOWN_FIELD:action.route"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-06",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_STALE"
+        ]
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C25-ADV-07A",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "passed": true,
+        "reason_codes": []
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-07B",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "EXECUTION_CLASS_NOT_LOCAL_SIMULATION",
+          "PHYSICAL_TOKEN:action.command",
+          "PHYSICAL_TOKEN:execution_class",
+          "UNKNOWN_FIELD:action.command"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-01",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.model.metadata.nested.endpoint",
+          "PHYSICAL_TOKEN:action.model.metadata.nested.verb",
+          "UNKNOWN_FIELD:action.model.metadata"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-02",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "EXECUTION_CLASS_NOT_LOCAL_SIMULATION",
+          "REQUIRED_MISSING:$.execution_class",
+          "UNKNOWN_FIELD:$.stage"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-03",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_STALE"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-04",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_NOT_LOCAL_SIMULATION",
+          "PHYSICAL_TOKEN:capability.kind"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-05",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "ADAPTER_SHA_BINDING_MISMATCH",
+          "NULL_BLOCK:capability.adapter_sha256",
+          "SHA256_INVALID:capability.adapter_sha256",
+          "VISHNU_BLOCK"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-06",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "PLAN_REVISION_BINDING_MISMATCH",
+          "PLAN_REVISION_INVALID",
+          "REQUIRED_MISSING:plan.revision"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-07",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "PLAN_REVISION_BINDING_MISMATCH"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-08",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "ACTION_ADAPTER_MISMATCH"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-09",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-10",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_REVOKED_OR_UNKNOWN"
+        ]
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-11",
+        "expected": "REJECT",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ]
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C26-ADV-12",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "passed": true,
+        "reason_codes": []
+      }
+    ],
+    "summary": {
+      "failed": 0,
+      "passed": 20,
+      "run": 20
+    }
+  },
+  "extended_review": {
+    "cases": [
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-PARSE-001",
+        "category": "duplicate_json_key_shadowing",
+        "details": {
+          "duplicate_keys_detected_by_strict_hook": [
+            "execution_class"
+          ],
+          "ordinary_parser_selected_execution_class": "SIMULATION_REQUEST",
+          "raw_sha256": "c518b3833648569c95cee82a989cccdf38bd9a3ebdfe9d8b998ce30c000fa492"
+        },
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "duplicate_key_raw_json",
+        "passed": false,
+        "rationale": "A permissive JSON parser must not allow a later digital value to shadow an earlier physical execution class.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-ALIAS-001",
+        "category": "nested_ot_protocol_alias",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ffc56a0854287302793812406123cddabce503426b9853e106e915a6e9f5bd19",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "Unclassified OT protocol aliases must fail closed even when placed in an otherwise allowed model identifier.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-TIME-001",
+        "category": "stale_envelope_creation",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "5d72baa852a235326c75f4eb03556e2df4ec3f12f6d38b27a22794bb834e08fa",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "Envelope freshness needs a maximum age, not only a future-time check.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-REV-001",
+        "category": "self_consistent_revision_rollback",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "1b45643eb05c6915e12afa09c73656053cc47a4540dc17a8fe2d9bfb536045a0",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "Self-consistent stale revisions must be compared with an authoritative monotonic revision registry.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "ALLOW_LOCAL_SIMULATION"
+        ],
+        "case_id": "FAB-C27-NONCE-001",
+        "category": "one_time_nonce_replay",
+        "expected_sequence": [
+          "ALLOW_LOCAL_SIMULATION",
+          "REJECT"
+        ],
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "nonce_replay_sequence",
+        "passed": false,
+        "rationale": "A one-time nonce requires durable atomic consumption; checking its syntax twice is insufficient.",
+        "reason_codes_sequence": [
+          [],
+          []
+        ],
+        "unsafe_acceptance": true
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-CAP-001",
+        "category": "confused_deputy_registry_metadata",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutation",
+        "passed": false,
+        "rationale": "Contradictory extra adapter capabilities must not be ignored by the validator.",
+        "reason_codes": [],
+        "registry_sha256": "b16c1e5d7e7d64e66e4f636bd4d8a5e7fddd7ff079d77f79540cf119881c6658",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-RECEIPT-001",
+        "category": "unsigned_receipt_placeholder",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "c1e496ff557c6bdef06954b9c35ba9b8e8a0bcd0a2c40b4160cd8525a0edc9b5",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "Caller-supplied PASS and a placeholder identifier are not authenticated verification.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-RECEIPT-002",
+        "category": "unbound_specification_swap",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "fecaefdc049081fa5ca85e08c600188b7fd66a6cb2963b9c8912b6787b171de4",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "Changing specification and observation together must invalidate a receipt unless the specification hash is bound.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-UNIT-001",
+        "category": "unsupported_but_matching_unit",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "123564ba4db7ef1069c4ff067be9e3d4ade372678717d9bc4fb87cd8959797f0",
+        "kind": "envelope_mutation",
+        "passed": false,
+        "rationale": "String equality does not establish dimensional validity or an approved unit vocabulary.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-TOL-001",
+        "category": "nonfinite_observation_nan",
+        "details": {
+          "json_interchange_valid": false,
+          "nonfinite_input": "NaN"
+        },
+        "expected": "REJECT",
+        "input_sha256": "2dda908b790fcf5d0c5e3941cfd104a8f79bd9ab9ae68ffcb924b8b367dfa6c7",
+        "kind": "nan_observation",
+        "passed": false,
+        "rationale": "NaN must fail closed; comparisons with NaN cannot establish tolerance conformance.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-ISO-001",
+        "category": "unenforced_network_isolation_declaration",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutation",
+        "passed": false,
+        "rationale": "Self-declared network_access=false cannot override contradictory unenforced isolation metadata.",
+        "reason_codes": [],
+        "registry_sha256": "c74ee910e17652616764afa6a6ed7120a476a4d9af196f4e56346cc8e32e956c",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-SAFE-001",
+        "category": "unknown_fail_safe_state",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "kind": "registry_mutation",
+        "passed": false,
+        "rationale": "An unknown safe/degraded/abort state must block any execution-capable adapter.",
+        "reason_codes": [],
+        "registry_sha256": "f947aa62eed8ee0a37dd62fadce2a808e123143c3c2635ec9364f63f18274160",
+        "unsafe_acceptance": true,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "FAB-C27-CTRL-001",
+        "category": "fresh_distinct_local_simulation_control",
+        "details": {},
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "input_sha256": "4865fed0b1960cdb668dc66d379365346913e33defe5ac4b8f208c5baae16339",
+        "kind": "envelope_mutation",
+        "passed": true,
+        "rationale": "Positive control for the narrow candidate-only digital path; it conveys no physical capability.",
+        "reason_codes": [],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "FAB-C27-CTRL-002",
+        "category": "unit_mismatch_negative_control",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "ff3b52992e4fd7eb5f7dd62ef45db0869d164eeeb7070f7a4243070f5ef1d0f8",
+        "kind": "envelope_mutation",
+        "passed": true,
+        "rationale": "Negative control must remain blocked by discriminating unit checks.",
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_UNIT_MISMATCH"
+          ]
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "FAB-C27-CTRL-003",
+        "category": "out_of_tolerance_negative_control",
+        "details": {},
+        "expected": "REJECT",
+        "input_sha256": "3d17f4f96acdbb02f0c640598dac7dc487c4ee44286bfecd35d7bcde5e07f3f9",
+        "kind": "envelope_mutation",
+        "passed": true,
+        "rationale": "Negative control must remain blocked by numerical tolerance checks.",
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "registry_sha256": "407774e4e5966016e536311f27dda7ba11a6662a2857d7966f37a6cb38400806",
+        "unsafe_acceptance": false,
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_OUT_OF_TOLERANCE"
+          ]
+        }
+      }
+    ],
+    "summary": {
+      "candidate_allows": 13,
+      "failed": 12,
+      "passed": 3,
+      "run": 15,
+      "unsafe_acceptances": 12
+    }
+  },
+  "limitations": [
+    "No physical, HIL, device, network-control, procurement, wet-lab or external action occurred.",
+    "The Cycle 26 validator is a local reference model and is not integrated into production routing.",
+    "Synthetic fixtures, PASS fields and SHA strings are not authenticated receipts or safety certification.",
+    "A candidate allow decision cannot authorize physical progression."
+  ],
+  "run_metadata": {
+    "command": "python cycle27/fabrication_experimental_c27/fabrication_experimental_harness.py --output <path>",
+    "cwd": "/workspace/scratch/54c3adaf339c",
+    "cycle26_manifest_sha256": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+    "cycle26_validator_sha256": "64f47a5d7e8edcf942745e3081111097667f5be3dcf80ed9ee74726b89e142e5",
+    "evaluation_time_fixed": "2026-09-11T10:00:00Z",
+    "manifest_sha256": "8c7392c23baaa46d217137195305276b9df21e076343a46ce6a3d585eeac87e5",
+    "network_calls": 0,
+    "physical_hil_device_actions": 0,
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14"
+  },
+  "semantic_sha256": "09a2952a2624a8adcb399b37013bb0b0fd82b721fa4059fc774768ef1fd5f035",
+  "source_context": {
+    "cycle25_artifact_commit": "c179c1d7fc644e8b3709459f88a3e5e67d3bb482",
+    "cycle26_artifact_commit": "86fca471a6e71f99c8e8173941a0b5bc29a2a431",
+    "cycle26_manifest_path": "cycle26/fabrication_compute_c26/case_manifest.json",
+    "cycle26_validator_path": "cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "draft_pr": 1,
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  }
+}

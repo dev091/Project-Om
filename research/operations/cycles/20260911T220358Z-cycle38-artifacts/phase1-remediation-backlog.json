@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "backlog_id": "phase1-remediation-1",
+  "created_at": "2026-09-11T22:25:53.360Z",
+  "created_by": {
+    "execution_reference": "/root",
+    "mode": "lead-agent cross-council synthesis; not a specialist role execution"
+  },
+  "authoritative_plan": {
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "plan_blob": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+    "phase1_status_blob": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+    "priority_basis": [
+      "P0 correctness and scientific integrity",
+      "P0 automated tests and fail-closed gates",
+      "P0 Brahma end-to-end research kernel",
+      "Phase 1 core CI green and no unresolved import/schema failures",
+      "Phase 1 verified reproducible first benchmark and contract freeze only after review"
+    ]
+  },
+  "initial_queue_closure": {
+    "initial_task_count": 104,
+    "initial_completed": 101,
+    "initial_failed": 3,
+    "initial_queued": 0,
+    "initial_running": 0,
+    "recovery_task_records": {
+      "completed": 1,
+      "failed_history_overwritten": false
+    },
+    "terminal_is_not_consensus": true
+  },
+  "preserved_failures": [
+    {
+      "task_id": "phase1-initial/particle_nuclear_atomic::reproducibility_reviewer",
+      "status": "failed",
+      "reason": "Runtime interrupted before returning a role report; later bounded recovery is a separate completed task."
+    },
+    {
+      "task_id": "phase1-initial/quantum_information::theorist",
+      "status": "failed",
+      "reason": "Runtime interrupted before a final role report returned."
+    },
+    {
+      "task_id": "phase1-initial/quantum_information::computational_scientist",
+      "status": "failed",
+      "reason": "Runtime interrupted after partial artifacts but before a final role report returned."
+    }
+  ],
+  "blocking_evidence": [
+    "Latest PNA replay: generic public boundaries accepted 12/12 invalid atomic, nuclide, process, provenance or promotion cases; strict water rejected 12/12.",
+    "Typed PNA candidate is a proposal only and is not integrated into production code.",
+    "Cross-team reports preserve additional fail-open evidence/provenance/promotion gaps; passing legacy tests does not close them.",
+    "Latest full repository gate is 79/80 because fastapi is missing; the required gate is not green.",
+    "Vishnu contract freeze is rejected and Mahesh permits digital analytical work only."
+  ],
+  "tasks": [
+    {
+      "task_id": "phase1-remediation-1/scientific_computing::computational_scientist",
+      "agent_id": "scientific_computing::computational_scientist",
+      "team_id": "scientific_computing",
+      "role": "computational_scientist",
+      "question": "Implement the smallest reviewable fail-closed Phase 1 validation slice that binds typed PNA identity, source provenance and evidence-derived promotion at public APIs without breaking the stored water benchmark.",
+      "desired_outcomes": [
+        "Reviewable production implementation with stable PNA and shared provenance/promotion regression tests",
+        "Affected and full repository gates green in a pinned environment, including resolution of the fastapi import blocker"
+      ],
+      "ownership": "Source and tests on a separate review branch/draft PR only; no merge, physical action, external contact, credential or billing change.",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Pin exact source/review head and preserve all prior failures and adverse cases.",
+        "Implement typed element/species/charge/isotope-state/process receipts and source/run/artifact binding; UNRESOLVED and NOT_EVALUATED cannot coerce to PASS.",
+        "Commit stable valid controls plus PNA-ATK-G01..G12 and PNA-ATK-W01..W12 with explicit expected dispositions and zero unexpected errors.",
+        "Reject caller-only DEMONSTRATED promotion, identity contradictions, source aliases and unauthenticated provenance.",
+        "Run meaningful affected tests and the required full repository gate; preserve exact commands, environment, outputs and hashes.",
+        "Produce a reviewable diff on a separate branch/draft PR; do not auto-merge or claim scientific acceptance."
+      ],
+      "priority": "P0",
+      "status": "queued",
+      "queued_at": "2026-09-11T22:25:53.360Z"
+    },
+    {
+      "task_id": "phase1-remediation-1/safety_ethics_governance::skeptic_red_team",
+      "agent_id": "safety_ethics_governance::skeptic_red_team",
+      "team_id": "safety_ethics_governance",
+      "role": "skeptic_red_team",
+      "question": "Independently attack the exact remediation head for semantic identity, provenance, promotion, safety-scope and physical-claim bypasses.",
+      "desired_outcomes": [
+        "Independent exact-head adversarial report with all critical bypasses preserved",
+        "Vishnu and Mahesh disposition based on observed public-API behavior"
+      ],
+      "ownership": "Read-only exact-head challenge artifacts; no code edits, merge, physical action or external contact.",
+      "dependencies": [
+        {
+          "task_id": "phase1-remediation-1/scientific_computing::computational_scientist",
+          "required_status": "completed",
+          "required_artifacts": [
+            "reviewable code diff",
+            "affected/full test receipts",
+            "exact remediation head"
+          ]
+        }
+      ],
+      "acceptance_criteria": [
+        "Authenticate the exact remediation head and rerun stable attacks without modifying fixtures.",
+        "Add independent novel attacks for aliasing, missing hashes, null/unknown coercion, caller promotion and unsafe physical-scope collision.",
+        "Report every accepted/rejected/error result and preserve dissent/falsifiers.",
+        "Zero unresolved critical unsafe acceptances is required to recommend freeze; otherwise reject."
+      ],
+      "priority": "P0",
+      "status": "queued",
+      "queued_at": "2026-09-11T22:25:53.360Z"
+    },
+    {
+      "task_id": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
+      "agent_id": "metrology_verification::reproducibility_reviewer",
+      "team_id": "metrology_verification",
+      "role": "reproducibility_reviewer",
+      "question": "Reproduce the exact remediation and independent challenge packages, verify the full gate and adjudicate whether any Phase 1 contract-freeze prerequisite is actually satisfied.",
+      "desired_outcomes": [
+        "Byte- and semantics-reproducible remediation dossier",
+        "Explicit Phase 1 exit-gate and Vishnu/Mahesh decision without promotion by assertion"
+      ],
+      "ownership": "Read-only reproduction and gate report; no merge, physical action or external contact.",
+      "dependencies": [
+        {
+          "task_id": "phase1-remediation-1/scientific_computing::computational_scientist",
+          "required_status": "completed"
+        },
+        {
+          "task_id": "phase1-remediation-1/safety_ethics_governance::skeptic_red_team",
+          "required_status": "completed"
+        }
+      ],
+      "acceptance_criteria": [
+        "Authenticate one exact code/review head and all task/run/artifact/source bindings.",
+        "Reproduce valid controls and all required negative cases twice with byte-stable receipts where applicable.",
+        "Require full test/CI green with no import, discovery, schema or environment failure.",
+        "Keep freeze rejected for any open critical contradiction, unsafe acceptance, missing source/run binding or unresolved explicit Phase 1 exit gate."
+      ],
+      "priority": "P0",
+      "status": "queued",
+      "queued_at": "2026-09-11T22:25:53.360Z"
+    }
+  ]
+}

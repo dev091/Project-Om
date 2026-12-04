@@ -1,0 +1,17 @@
+{
+  "schema_version": "project-om.rpv009-v15-failure.v1",
+  "runtime_id": "20260914T012748Z-rpv009-v15-recovery",
+  "stage": "MANDATORY_PRE_WORK_SOURCE_AUTHENTICATION",
+  "status": "FAILED_PRESERVED",
+  "candidate_created": false,
+  "failures": [
+    "source-v13.tar.gz: declared 188903/c799acb92c3a1ae171e1bff5c75e9f1391fedc96; observed 344935/431cf346120ce25c05ce8f93f66dc5095849e2f4",
+    "source-safety.tar.gz: declared 209929/68fc2d7c9ac64316b0f54ee10d95abee3f47d942; observed 382395/2829ae506efe8d0bf4a53de8b1d1aaf27580db91"
+  ],
+  "preserved_prior_failures": [
+    "Cycle90 platform-filtered failure",
+    "Cycle91 v14 Safety REJECT with C91-SAF-001..006",
+    "Cycle91 Safety harness development failure"
+  ],
+  "next_remediation": "publish a new immutable self-consistent recovery envelope binding the actual v14 directory inventory, or recover the exact archive blobs declared by manifest; then independently authenticate and only then restart v15 under a new runtime identity"
+}

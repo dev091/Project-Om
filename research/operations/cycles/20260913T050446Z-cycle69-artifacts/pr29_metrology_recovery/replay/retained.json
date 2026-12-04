@@ -1,0 +1,255 @@
+{
+  "checks": {
+    "audit_state_delete_reprovision": {
+      "detail": "ValueError: external authority did not atomically advance exact state",
+      "rejected": true
+    },
+    "caller_selected_fixed_policy_inputs": [
+      {
+        "detail": "TypeError: use TrustedPrObservationVerifier.production()",
+        "rejected": true
+      },
+      {
+        "detail": "TypeError: TrustedPrObservationVerifier.production() got an unexpected keyword argument 'state_root'",
+        "rejected": true
+      },
+      {
+        "detail": "TypeError: load_authenticated_evidence_package() got an unexpected keyword argument 'controller_state_root'",
+        "rejected": true
+      }
+    ],
+    "construction_and_copy_paths": [
+      {
+        "case": "public_observation_constructor",
+        "detail": "TypeError: AuthenticatedObservationReceipt is verifier issued",
+        "rejected": true
+      },
+      {
+        "case": "public_package_constructor",
+        "detail": "TypeError: AuthenticatedEvidencePackage is composition-root issued",
+        "rejected": true
+      },
+      {
+        "case": "shallow_observation_copy",
+        "detail": "TypeError: AuthenticatedObservationReceipt is verifier issued",
+        "rejected": true
+      },
+      {
+        "case": "deep_package_copy",
+        "detail": "TypeError: AuthenticatedEvidencePackage is composition-root issued",
+        "rejected": true
+      }
+    ],
+    "coordinated_journal_seal_rollback": {
+      "detail": "ValueError: external authority did not atomically advance exact state",
+      "rejected": true
+    },
+    "exact_observation_reconstruction": {
+      "detail": "ValueError: observation receipt was not issued by this controller process",
+      "rejected": true
+    },
+    "forked_process_inherited_registry": {
+      "cases": [
+        {
+          "case": "observation",
+          "detail": "rejected:ValueError:observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        {
+          "case": "package",
+          "detail": "rejected:ValueError:authenticated evidence package was not controller-issued",
+          "rejected": true
+        }
+      ],
+      "child_exit_status": 0
+    },
+    "fresh_wrapper_around_issued_components": {
+      "detail": "ValueError: authenticated evidence package was not controller-issued",
+      "rejected": true
+    },
+    "independently_issued_observation_component_substitution": {
+      "detail": "ValueError: authenticated evidence package was not controller-issued",
+      "rejected": true
+    },
+    "issued_observation_authority_field_mutation": [
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "tree",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "base",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "pull_request",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "repository_id",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "content_sha256",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "anchor_sha256",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "operations_commit",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "replay_generation",
+        "rejected": true
+      },
+      {
+        "detail": "ValueError: authenticated evidence package was not controller-issued",
+        "field": "observed_at",
+        "rejected": true
+      }
+    ],
+    "issued_positive_control": {
+      "accepted": true,
+      "authority": "in-process atomic test double only",
+      "detail": "accepted"
+    },
+    "missing_external_authority": {
+      "detail": "ValueError: external monotonic authority is unavailable",
+      "rejected": true
+    },
+    "module_restart_invalidation": {
+      "cases": [
+        {
+          "case": "observation",
+          "detail": "rejected:ValueError:observation receipt was not issued by this controller process",
+          "rejected": true
+        },
+        {
+          "case": "package",
+          "detail": "rejected:TypeError:composition-root authenticated evidence package required",
+          "rejected": true
+        }
+      ],
+      "child_exit_status": 0
+    },
+    "registry_lifecycle_loss": {
+      "observation_detail": "ValueError: observation receipt was not issued by this controller process",
+      "observation_rejected": true,
+      "package_detail": "ValueError: authenticated evidence package was not controller-issued",
+      "package_rejected": true
+    },
+    "revocation_persistence": {
+      "after_delete_detail": "ValueError: connector observation already revoked",
+      "after_marker_delete_rejected": true,
+      "first_detail": "ValueError: connector observation has been revoked",
+      "first_rejected": true
+    },
+    "same_content_evidence_component_substitution": {
+      "detail": "ValueError: authenticated evidence package was not controller-issued",
+      "rejected": true
+    },
+    "same_process_exact_object_reuse": [
+      {
+        "accepted": true,
+        "detail": "accepted"
+      },
+      {
+        "accepted": true,
+        "detail": "accepted"
+      }
+    ],
+    "same_semantic_observation_new_timestamp": {
+      "detail": "ValueError: connector observation already accepted",
+      "rejected": true
+    }
+  },
+  "classification": {
+    "false_rejects": 0,
+    "invalid_cases": 32,
+    "rejected": 32,
+    "unsafe_accepts": 0,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3
+  },
+  "completed_at": "2026-09-13T05:50:06.145733Z",
+  "decision": "PASS_BOUNDED_ISSUANCE_BINDING_CANDIDATE_ONLY",
+  "external_service_instantiated": false,
+  "falsification_conditions": [
+    "all authenticated observation authority fields are re-derived from immutable controller evidence or covered by an unforgeable controller issuance digest",
+    "the composed package itself is issuance-bound rather than accepting a caller-recomputed checksum",
+    "the same fresh matrix reports zero unsafe accepts and zero false rejects on the exact remediation head",
+    "a forked child process cannot validate receipts issued only by its parent process"
+  ],
+  "runtime_id": "20260913T040426Z-pr28-safety-recovery",
+  "schema_version": "project-om.cycle68-independent-safety.v1",
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "started_at": "2026-09-13T05:50:02.460736Z",
+  "target": {
+    "changed_paths": [
+      {
+        "blob": "65606be67d213d8af5234c697520037045f204b1",
+        "bytes": 32938,
+        "mode": "100644",
+        "path": "src/brahma/evidence_adapter.py",
+        "sha256": "6ca55d017d8dbae5cc0c98c7b7dab669476be86cfff70dde5d2d50b2ffbadb2d"
+      },
+      {
+        "blob": "79d1f0e5af2d0383edb60e4a9328c8d6a3c060a7",
+        "bytes": 1423,
+        "mode": "100644",
+        "path": "src/brahma/evidence_package_manifest.v2.json",
+        "sha256": "7ff0e2580c3fd29d673c095153b8483038ab50f502c18318d6f7f9d24bc21a18"
+      },
+      {
+        "blob": "952de35dca8ba7dca140a9bca7978cc565c4786e",
+        "bytes": 24602,
+        "mode": "100644",
+        "path": "src/council/trusted_pr_observation.py",
+        "sha256": "c66202c60d7d13c8bdb27ecf3ecc0b82048e1435b66be3eb3b1973d9a96bc484"
+      },
+      {
+        "blob": "564fffbd5e7fef72dd793972ef901e9abd49321b",
+        "bytes": 3978,
+        "mode": "100644",
+        "path": "tests/fixtures/controller/cycle68-pr28-safety-provenance.json",
+        "sha256": "0de495fff421a752850f12c685c95a6307109acf386b0c4b08e0a88233de4887"
+      },
+      {
+        "blob": "5554061fd61aeb26b254b2caec396b43e387b0ff",
+        "bytes": 18799,
+        "mode": "100644",
+        "path": "tests/test_brahma_remote_binding_controller.py",
+        "sha256": "322f2570c4e51f143212f6d2ab4743b49a7df62ca8f59b3a4896149dc374b366"
+      },
+      {
+        "blob": "8bdb50cbd1f3864675a0bb5998eef35befda42c1",
+        "bytes": 35646,
+        "mode": "100644",
+        "path": "tests/test_brahma_safe_water_contract.py",
+        "sha256": "9fe220fd318195790be6f7505472c72bf61cefd968ee1e2bae93fc9ee3b44b34"
+      }
+    ],
+    "commits": 1,
+    "local_reconstruction_commit": "3eca7bb7d06bc533ba861a51fe66161de00ad1c9",
+    "origin": "https://github.com/dev091/Project-Om.git",
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "pull_request": 28,
+    "remote_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "repository": "dev091/Project-Om",
+    "tracked_tree_clean_before_execution": true,
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906"
+  }
+}

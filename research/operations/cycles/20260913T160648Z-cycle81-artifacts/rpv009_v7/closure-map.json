@@ -1,0 +1,34 @@
+{
+  "schema_version": "project-om.rpv009-v7-cycle80-closure-map.v1",
+  "source": {
+    "v6_commit": "f5ae765a5edaeeaec10c274b38750e58f86e2453",
+    "v6_tree": "749fb3d109fce464885666d9192377e43799a528",
+    "v6_state_blob": "ba6928977becd5f1b0679e3d875200a27324ed8b",
+    "safety_review_blob": "d32e47a87c680792a6ee0e21c843f875e4fbb063",
+    "safety_fresh_checks_blob": "e0c81e5267d73c42cae30e51f68e9c43b189ca9b",
+    "safety_result_blob": "0ef852ab662e295db8422a3cced2d50394bd0fa6",
+    "safety_manifest_blob": "cdffef3c8fa158ad2c7c2c15ab3370b15a86eccd"
+  },
+  "closures": [
+    {"finding": "C80-RPV6-001", "cases": ["C80-F001", "C80-F002", "C80-F003"], "predicate": "runtime evidence equals exact closed v7 object and variant joins request"},
+    {"finding": "C80-RPV6-002", "cases": ["C80-F004", "C80-F005", "C80-F006"], "predicate": "output evidence equals exact closed success object and variant joins request"},
+    {"finding": "C80-RPV6-003", "cases": ["C80-F007", "C80-F008", "C80-F009"], "predicate": "exact review counts/timestamps plus operation-Safety-Metrology dependency ordering"},
+    {"finding": "C80-RPV6-004", "cases": ["C80-F010"], "predicate": "global counters equal verifier-derived variant base and consecutive sequence"},
+    {"finding": "C80-RPV6-005", "cases": ["C80-F011", "C80-F012"], "predicate": "initial epoch/root and each replay root are recomputed from verifier-owned formulas"},
+    {"finding": "C80-RPV6-006", "cases": ["C80-F013", "C80-F014", "C80-F015"], "predicate": "revocation evidence has exact closed fields, serials, statuses, revoked=false and variant"},
+    {"finding": "C80-RPV6-007", "cases": ["C80-F016", "C80-F017", "C80-F018"], "predicate": "prior policy, clock and credential window equal exact verifier-owned values"},
+    {"finding": "C80-RPV6-008", "cases": ["C80-F019"], "predicate": "nonce and transaction derive exactly from verifier-owned control variant"}
+  ],
+  "counts": {
+    "findings_mapped": 8,
+    "findings_total": 8,
+    "cycle80_cases_mapped": 19,
+    "cycle80_cases_total": 19,
+    "retained_attacks": 40,
+    "total_attacks": 59
+  },
+  "operational_executions": 0,
+  "external_authority_calls": 0,
+  "deployment_actions": 0,
+  "provisioning_actions": 0
+}

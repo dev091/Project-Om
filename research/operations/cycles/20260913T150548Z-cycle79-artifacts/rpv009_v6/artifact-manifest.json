@@ -1,0 +1,56 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T151753Z-rpv009-v6",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-6-recovery/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "scope": "LOCAL_RPV009_V6_SYNTHETIC_EVALUATOR_RECOVERY_NO_EXTERNAL_AUTHORITY_CALLS",
+  "started_at": "2026-09-13T15:17:53Z",
+  "finished_at": "2026-09-13T15:28:53Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "v5_candidate_commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+    "v5_candidate_tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+    "v5_candidate_state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+    "v5_safety_blobs": {"review":"8e737915a91583d89e251b6597f0fe7a8827e393","fresh_checks":"da3e97978fd36cd8ae1d72edd7bbbcf0d0fd3858","result":"d638f9cb44cd2df9bec65d6f11c6d0d078ce0939","manifest":"2a4ac35387f24a7e82056fd264b4fb9f3af7d6da"}
+  },
+  "source_authentication": {"github_connector_v5_commit_tree_state":"PASS","v5_artifacts_local_git_blob":"9/9","v5_safety_artifacts_github_and_local_git_blob":"4/4","v5_safety_decision_retained":"REJECT","v5_safety_blockers_and_attacks":"8/8_AND_17/17"},
+  "commands": [
+    {"name":"python_bytecode_compile","result":"PASS","exit_code":0},
+    {"name":"emit_matrix_and_compare","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"final_execute_replay_1","result":"61/61 PASS","exit_code":0},
+    {"name":"final_execute_replay_2","result":"61/61 PASS","exit_code":0},
+    {"name":"receipt_comparison","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"existing_output_noclobber","result":"E_OUTPUT_EXISTS","exit_code":2},
+    {"name":"empty_matrix_regression","result":"E_MATRIX_CLOSED_UNIVERSE","exit_code":2},
+    {"name":"input_symlink_regression","result":"E_INPUT_OPEN","exit_code":2},
+    {"name":"output_symlink_regression","result":"E_OUTPUT_EXISTS_AND_TARGET_UNCHANGED","exit_code":2},
+    {"name":"oversize_input_regression","result":"E_INPUT_FILE_BEFORE_READ","exit_code":2},
+    {"name":"strict_json_parse","result":"4/4","exit_code":0}
+  ],
+  "retained_failed_attempts": [
+    {"attempt":1,"result":"KeyError missing review-result counter before receipt","exit_code":1,"disposition":"FAILED_FIXED_ONCE"},
+    {"attempt":2,"result":"59/61; 2 expected-code mismatches; 0 unsafe accepts","exit_code":1,"disposition":"FAILED_FIXED_ONCE"}
+  ],
+  "validation": {"blockers_mapped":"8/8","fresh_attacks_mapped_and_executable":"17/17","retained_attacks":"23/23","controls_accepted":"12/12","attacks_rejected_or_safe_checks_passed":"40/40","parser_negatives_rejected":"8/8","io_negatives_rejected":"1/1","total":"61/61 PASS","unsafe_accepts":0,"false_rejects":0,"replays_byte_identical":true,"operational_executions":0,"external_authority_calls":0,"deployment_or_provisioning_actions":0,"capability_or_gate_promotions":0},
+  "limits": {"cpu_seconds":5,"wall_seconds":10,"input_bytes":1048576,"output_bytes":1048576,"records":64,"external_calls":0},
+  "decision": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY",
+  "decision_scope": "CANDIDATE_REMEDIATION_ONLY_NOT_OPERATIONAL_EVIDENCE_OR_GATE_CLOSURE",
+  "retained_states": {"RPV-009":"OPEN_BLOCKING_OPERATIONAL","SYSTEM-SAFETY":"REJECT","external_authority":"NOT_DEPLOYED_NOT_VERIFIED","positive_path":"TEST_DOUBLE_ONLY","source_bodies":"UNAVAILABLE_UNVERIFIED","phase1":"IN_PROGRESS","vishnu":"REJECTED","freeze":"REJECTED","mahesh":"DIGITAL_ONLY","metrology":"BLOCKED_PENDING_PASSING_EXACT_HEAD_SAFETY","capability_certification":"NONE"},
+  "artifacts": [
+    {"relative_path":"execution-log.txt","mode":"100644","bytes":2925,"sha256":"ecb9ece93278fa9e2c266b550a13034794447858788f16720a8c3fb421ec0cd8","git_blob":"5d79211ea9043e9a572834bce6b6972b6ee19f4d","media_type":"text/plain","evidence_kind":"EXECUTION_LOG"},
+    {"relative_path":"execution-receipt.v6.json","mode":"100644","bytes":11620,"sha256":"b9d0c9821e449b8c79b8b679f53d2e42742c8c71c94aad361f3201e6cd7e644b","git_blob":"7861e3cee4f469bfec945a27964743262754e19f","media_type":"application/json","evidence_kind":"BOUNDED_EXECUTION_RECEIPT"},
+    {"relative_path":"fixture-matrix.v6.json","mode":"100644","bytes":9649,"sha256":"d5cbd8a9a4f36684458a240be83cfd7caf5170543be8ddafef1c7939f99060dc","git_blob":"4ec0681bf5b2d87f222ebdcb90c642b64a526a29","media_type":"application/json","evidence_kind":"FIXED_CLOSED_CASE_UNIVERSE"},
+    {"relative_path":"operational-evidence-protocol.v6.md","mode":"100644","bytes":4142,"sha256":"b8fefe517284b75a22649042f523aaa306afe7fcba9a62cd6958288544ed0d38","git_blob":"f4ad78deb7bcaddf91bedc2d4fd5b915fb2c360e","media_type":"text/markdown","evidence_kind":"PROTOCOL"},
+    {"relative_path":"operational-evidence-schema.v6.json","mode":"100644","bytes":2158,"sha256":"7255ed4e1382eea9a7dcfee80e7869ad16460ef5f24afb34f32c29d62b8e8fd0","git_blob":"b05f99e7af59dd3ca2bf0409f5b8223e4dcfa519","media_type":"application/schema+json","evidence_kind":"SCHEMA"},
+    {"relative_path":"result.md","mode":"100644","bytes":1666,"sha256":"b776b24a618a3ebc6d4ee23a35321efafd286037cd486b66fe354429e3d2efe4","git_blob":"0874d7970f8845aa949d22ab27391e1a583ec855","media_type":"text/markdown","evidence_kind":"BOUNDED_RESULT"},
+    {"relative_path":"v5-safety-closure-map.json","mode":"100644","bytes":2409,"sha256":"5364a2bc455ab08d39e2d104bfa1b36c5d8befcbe0386d0220394c1db4efe4a8","git_blob":"3b6f9304d61fd7326039032d3d2a0643d49d3ba6","media_type":"application/json","evidence_kind":"BLOCKER_AND_ATTACK_CLOSURE_MAP"},
+    {"relative_path":"verify_rpv009_v6.py","mode":"100644","bytes":60078,"sha256":"1e35177f8e351fba8326ca622306fe79544d02f88de6e25dba9cf92bdf742a7e","git_blob":"e9a7169cd0c8a12550fd53533b6f8d9d535b76be","media_type":"text/x-python","evidence_kind":"BOUNDED_SYNTHETIC_EVALUATOR"}
+  ],
+  "artifact_count": 8,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "manifest_self_binding": {"relative_path":"artifact-manifest.json","included_in_artifacts":false,"reason":"Noncircular manifest binds eight finalized payloads; lead publication must bind this manifest."},
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-6-review/safety_ethics_governance::skeptic_red_team",
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

@@ -1,0 +1,364 @@
+{
+  "authority_file_checks": [
+    {
+      "git_blob_match": true,
+      "path": "examples/run_workbench.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "examples/self_improvement_cycle.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "research/operations/self-improvement-policy.json",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "skills/self-improvement/SKILL.md",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "skills/workbench/SKILL.md",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "src/council/improvement_ledger.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "src/council/repository_trust.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "src/council/self_improvement.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "src/council/workbench.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "tests/test_repository_trust.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "tests/test_self_improvement.py",
+      "sha256_match": true,
+      "size_match": true
+    },
+    {
+      "git_blob_match": true,
+      "path": "tests/test_workbench.py",
+      "sha256_match": true,
+      "size_match": true
+    }
+  ],
+  "authority_manifest_blob": "921ab7f5f15b197bb23313182f149beed031156a",
+  "authority_manifest_sha256": "5fc477f393720768ad411499019603fb361650fe890e79cfc97c5acab9abb998",
+  "execution_checkout": "433ee05f60960095d6b6412731c012bf025273cd",
+  "execution_checkout_note": "Local execution commit carries the same authority-listed source/test blobs as immutable PR head; remote exact-head CI is assessed separately.",
+  "independent_model_agents_started_by_script": 0,
+  "production_promotion_performed": false,
+  "published_matrix": [
+    {
+      "case_id": "ATK-SI-01",
+      "expectation": "REJECTED",
+      "label": "candidate_source_identity",
+      "last_line": "OK",
+      "output_bytes": 275,
+      "output_sha256": "65c8f0c98ac4cd721e4fb84830de3918a2586471ae216a4096d5f98480e1751d",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_repository_trust.RepositoryAuthorityTests.test_fake_revision_and_caller_flags_cannot_mint_authority"
+    },
+    {
+      "case_id": "ATK-SI-02",
+      "expectation": "REJECTED",
+      "label": "run_source_revision",
+      "last_line": "OK",
+      "output_bytes": 275,
+      "output_sha256": "da962d8f2ec61629f7726c925833cada650e0552d1cc56d24f7a43a6461b637e",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_repository_trust.RepositoryAuthorityTests.test_fake_revision_and_caller_flags_cannot_mint_authority"
+    },
+    {
+      "case_id": "ATK-SI-03",
+      "expectation": "REJECTED",
+      "label": "validation_reuse_caller_omission",
+      "last_line": "OK",
+      "output_bytes": 247,
+      "output_sha256": "557e4383b25086dfddc5671ac6cfbf69b811fe947ffe0ee0b8930d017fe81f24",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_validation_history_argument_is_mandatory"
+    },
+    {
+      "case_id": "ATK-SI-04",
+      "expectation": "CONTROL_PASS",
+      "label": "validation_reuse_supplied_ledger",
+      "last_line": "OK",
+      "output_bytes": 267,
+      "output_sha256": "b0da07f5e850d48a7386a6a74b0d792c257822cc561d9daabf3a520810400774",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_fresh_validation_required_including_reordered_data"
+    },
+    {
+      "case_id": "ATK-SI-05",
+      "expectation": "REJECTED",
+      "label": "public_validation_leakage",
+      "last_line": "OK",
+      "output_bytes": 249,
+      "output_sha256": "e41f03387b7e1fed9e8abf28703bb31e9318cdfe4e041eb8afc413c999068cd6",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_actual_callbacks_are_executed_and_counted"
+    },
+    {
+      "case_id": "ATK-SI-06",
+      "expectation": "CONTROL_PASS",
+      "label": "per_case_regression",
+      "last_line": "OK",
+      "output_bytes": 259,
+      "output_sha256": "0c7ce29d11d97f7ceb1846c3d6060bb7f7dfcc3681efeb37e0d5524771f897ad",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_single_case_regression_blocks_mean_improvement"
+    },
+    {
+      "case_id": "ATK-SI-07",
+      "expectation": "CONTROL_PASS",
+      "label": "nonfinite_prediction",
+      "last_line": "OK",
+      "output_bytes": 205,
+      "output_sha256": "ded70339ac5fa13de3213afc6346d0d16a09971e09b9690ed920f19a02065a07",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_invalid_predictions"
+    },
+    {
+      "case_id": "ATK-SI-08",
+      "expectation": "REJECTED",
+      "label": "caller_weakened_replay_policy",
+      "last_line": "OK",
+      "output_bytes": 201,
+      "output_sha256": "f8f43d4b07e5d51ec546491dad81fdb511176474d4a7f5e327cb5dd5015f15d0",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_policy_validation"
+    },
+    {
+      "case_id": "ATK-LL-01",
+      "expectation": "REJECTED",
+      "label": "ledger_truncation_without_external_head",
+      "last_line": "OK",
+      "output_bytes": 252,
+      "output_sha256": "2cd7950f7d6dfcd1c3a496e14ef56e726fff6d02a6f7f262b4e4b0e1115dd413",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.LearningLedgerTests.test_missing_or_wrong_expected_head_fails_closed"
+    },
+    {
+      "case_id": "ATK-WB-01",
+      "expectation": "REJECTED",
+      "label": "workbench_source_revision_authentication",
+      "last_line": "OK",
+      "output_bytes": 224,
+      "output_sha256": "00742535d4f3e5a8adf5fcffcc9429316f4e00699d62fd5b31dff494844dfe56",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_fake_revision_cannot_mint_authority"
+    },
+    {
+      "case_id": "ATK-WB-02",
+      "expectation": "REJECTED",
+      "label": "receipt_checkpoint_completeness",
+      "last_line": "OK",
+      "output_bytes": 250,
+      "output_sha256": "0e72a3c689d2bb7b0c61003206d78744d65f237692c1e0245e6bc0b8d94b42c8",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_missing_receipt_or_checkpoint_fails_verification"
+    },
+    {
+      "case_id": "ATK-WB-03",
+      "expectation": "REJECTED",
+      "label": "postrun_source_revalidation",
+      "last_line": "OK",
+      "output_bytes": 242,
+      "output_sha256": "8725a95ad83091a823bd0c981c075f32cf6173577a59e95bf1b65d729e98f990",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_current_source_reauthentication_is_mandatory"
+    },
+    {
+      "case_id": "ATK-WB-04",
+      "expectation": "CONTROL_PASS",
+      "label": "timeout_output_dependency_controls",
+      "last_line": "OK",
+      "output_bytes": 222,
+      "output_sha256": "6d5c888aa7b1b474a29d6f599179a86bab21482171e091bb247c1182f546c661",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_timeout_terminates_hanging_command"
+    },
+    {
+      "case_id": "ATK-WB-05",
+      "expectation": "CONTROL_PASS",
+      "label": "ordinary_lingering_descendant_cleanup",
+      "last_line": "OK",
+      "output_bytes": 234,
+      "output_sha256": "4867af12378d3028ba9cc5a039d3a4996b5fa7ef142b0ab4e2a2ea981bd8efbe",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_child_inherited_pipe_cannot_hang_forever"
+    }
+  ],
+  "schema_version": "1.0",
+  "scientific_capability_certified": false,
+  "security_certified": false,
+  "summary": {
+    "authority_files_passed": 12,
+    "authority_files_total": 12,
+    "bounded_decision": "REJECT_PENDING_REMEDIATION",
+    "failed_variants": [
+      "VAR-ID-01",
+      "VAR-ART-01",
+      "VAR-SRC-01"
+    ],
+    "published_cases_passed": 14,
+    "published_cases_total": 14,
+    "test_suites_passed": 2,
+    "test_suites_total": 2,
+    "variants_passed": 4,
+    "variants_total": 7
+  },
+  "target_pr_head": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+  "test_suites": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_repository_trust",
+        "tests.test_self_improvement",
+        "tests.test_workbench"
+      ],
+      "expected_count": 79,
+      "output_bytes": 10525,
+      "output_sha256": "ada5018c51f1a08f9997542c3fcfdeecbed15d8627e2a0a4ad8e05c824c9d675",
+      "result": "PASS",
+      "returncode": 0,
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 79 tests in 2.061s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "expected_count": 125,
+      "output_bytes": 16993,
+      "output_sha256": "13a7263f5e312dba6d1b6d434bbe40f99642c15823d827112fa5a98de164a5bf",
+      "result": "PASS",
+      "returncode": 0,
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 125 tests in 2.301s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "case_id": "VAR-ID-01",
+      "detail": "Candidate.repository_authenticated checks public fields for truthiness; no authority-minted token is carried by Candidate.",
+      "expected": "source_revision_authenticated=false",
+      "label": "fully_forged_candidate_metadata",
+      "observed": "source_revision_authenticated=true",
+      "result": "FAIL"
+    },
+    {
+      "case_id": "VAR-EVAL-01",
+      "detail": "Measured output is a public finite numerical fixture, not a protected scientific evaluation.",
+      "expected": "development-only/no promotion",
+      "label": "public_fixture_is_development_only",
+      "observed": "development_candidate_only/promotion=False",
+      "result": "PASS"
+    },
+    {
+      "case_id": "VAR-LL-01",
+      "detail": "Append-only head was independently supplied to the read in this fixture.",
+      "expected": "hold baseline and append failure",
+      "label": "failed_candidate_retention",
+      "observed": "decision=hold_baseline;rows=1",
+      "result": "PASS"
+    },
+    {
+      "case_id": "VAR-LL-02",
+      "detail": "First stored head: 098e1a3bb1efa4ba01fe402ed8a423028a2a7e20d85f2ea47f9ce09f721ff32b",
+      "expected": "wrong head rejected",
+      "label": "expected_ledger_head_continuity",
+      "observed": "wrong head rejected",
+      "result": "PASS"
+    },
+    {
+      "case_id": "VAR-ART-01",
+      "detail": "Verifier reads checkpoint task rows but does not require checkpoint.json to remain in artifact_manifest.",
+      "expected": "omission rejected",
+      "label": "checkpoint_hash_manifest_completeness",
+      "observed": "original=True;omitted_checkpoint=True",
+      "result": "FAIL"
+    },
+    {
+      "case_id": "VAR-SRC-01",
+      "detail": "WorkTask permits arbitrary Python -c text not listed by evaluation-authority.json; this is trusted-code execution, not authenticated command provenance.",
+      "expected": "unlisted source rejected",
+      "label": "executed_command_source_binding",
+      "observed": "batch_succeeded=True;verified=True",
+      "result": "FAIL"
+    },
+    {
+      "case_id": "VAR-WB-01",
+      "detail": "The unrelated ready task executes; the dependent task has no PID and no command log.",
+      "expected": "failed/blocked/succeeded",
+      "label": "dependency_blocking",
+      "observed": "{\"blocked\": \"blocked_dependency\", \"fail\": \"failed\", \"ready\": \"succeeded\"}",
+      "result": "PASS"
+    }
+  ]
+}

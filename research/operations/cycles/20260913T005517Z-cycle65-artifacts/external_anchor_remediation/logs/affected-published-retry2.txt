@@ -1,0 +1,422 @@
+Script started on 2026-09-13 06:55:31+05:30 [COMMAND="/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/.venv/bin/python -m unittest -v tests.test_brahma_remote_binding_controller tests.test_brahma_safe_water_contract" <not executed on terminal>]
+setUpClass (tests.test_brahma_remote_binding_controller.BrahmaRemoteBindingControllerTests) ... ERROR
+test_all_cycle52_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_all_cycle52_attacks_reject) ... ERROR
+test_all_cycle54_semantic_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_all_cycle54_semantic_attacks_reject) ... ERROR
+test_closed_resource_ledger_has_exact_kind_cardinality (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_closed_resource_ledger_has_exact_kind_cardinality) ... ERROR
+test_cycle57_exact_operations_authority_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle57_exact_operations_authority_attacks_reject) ... ERROR
+test_cycle58_authority_ref_and_all_executed_dependencies_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle58_authority_ref_and_all_executed_dependencies_reject) ... ERROR
+test_cycle61_external_target_git_config_and_file_mode_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle61_external_target_git_config_and_file_mode_attacks_reject) ... ERROR
+test_cycle62_descriptor_relative_target_and_authority_paths_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle62_descriptor_relative_target_and_authority_paths_reject) ... ERROR
+test_cycle62_open_descriptor_detects_path_swap (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle62_open_descriptor_detects_path_swap) ... ERROR
+test_cycle63_caller_cannot_promote_local_receipt_status (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle63_caller_cannot_promote_local_receipt_status) ... ERROR
+test_cycle63_historical_local_pr_claim_is_excluded_from_comparison (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle63_historical_local_pr_claim_is_excluded_from_comparison) ... ERROR
+test_every_scale_link_is_receipt_authenticated (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_every_scale_link_is_receipt_authenticated) ... ERROR
+test_provenance_fingerprint_is_content_recomputed (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_provenance_fingerprint_is_content_recomputed) ... ERROR
+test_removed_caller_authority_paths_fail_closed (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_removed_caller_authority_paths_fail_closed) ... ERROR
+test_repository_loader_binds_exact_revision_paths_blobs_bytes_and_ids (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_repository_loader_binds_exact_revision_paths_blobs_bytes_and_ids) ... ERROR
+test_unknown_device_energy_is_not_coerced_to_zero (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_unknown_device_energy_is_not_coerced_to_zero) ... ERROR
+test_unverified_source_values_are_never_labeled_transcriptions (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_unverified_source_values_are_never_labeled_transcriptions) ... ERROR
+test_valid_blueprint_is_typed_linked_and_digital_only (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_valid_blueprint_is_typed_linked_and_digital_only) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_brahma_remote_binding_controller.BrahmaRemoteBindingControllerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_remote_binding_controller.py", line 54, in setUpClass
+    receipt = load_evidence_package(ROOT, authority_repository_root=cls.authority_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_all_cycle52_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_all_cycle52_attacks_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_all_cycle54_semantic_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_all_cycle54_semantic_attacks_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_closed_resource_ledger_has_exact_kind_cardinality (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_closed_resource_ledger_has_exact_kind_cardinality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle57_exact_operations_authority_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle57_exact_operations_authority_attacks_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle58_authority_ref_and_all_executed_dependencies_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle58_authority_ref_and_all_executed_dependencies_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle61_external_target_git_config_and_file_mode_attacks_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle61_external_target_git_config_and_file_mode_attacks_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle62_descriptor_relative_target_and_authority_paths_reject (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle62_descriptor_relative_target_and_authority_paths_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle62_open_descriptor_detects_path_swap (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle62_open_descriptor_detects_path_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle63_caller_cannot_promote_local_receipt_status (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle63_caller_cannot_promote_local_receipt_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_cycle63_historical_local_pr_claim_is_excluded_from_comparison (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_cycle63_historical_local_pr_claim_is_excluded_from_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_every_scale_link_is_receipt_authenticated (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_every_scale_link_is_receipt_authenticated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_provenance_fingerprint_is_content_recomputed (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_provenance_fingerprint_is_content_recomputed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_removed_caller_authority_paths_fail_closed (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_removed_caller_authority_paths_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_repository_loader_binds_exact_revision_paths_blobs_bytes_and_ids (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_repository_loader_binds_exact_revision_paths_blobs_bytes_and_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_unknown_device_energy_is_not_coerced_to_zero (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_unknown_device_energy_is_not_coerced_to_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_unverified_source_values_are_never_labeled_transcriptions (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_unverified_source_values_are_never_labeled_transcriptions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+======================================================================
+ERROR: test_valid_blueprint_is_typed_linked_and_digital_only (tests.test_brahma_safe_water_contract.BrahmaSafeWaterContractTests.test_valid_blueprint_is_typed_linked_and_digital_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 229, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/work'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/tests/test_brahma_safe_water_contract.py", line 148, in setUp
+    self.receipt = load_evidence_package(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 403, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle65/external_anchor_remediation/published-checkout/src/brahma/evidence_adapter.py", line 231, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.121s
+
+FAILED (errors=18)
+
+Script done on 2026-09-13 06:55:31+05:30 [COMMAND_EXIT_CODE="1"]

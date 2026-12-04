@@ -1,0 +1,26 @@
+Cycle 62 task-scoped specialist terminal summary
+
+Authenticated exact PR22: 7ed090e40f0c3afd0246f72adfc92556e2c6ba39
+Tree: 17705a04a057e6551ab8f560589b62e6320a89a6
+Parent: c60e3c73caf693f6698973698999481d97a4a042
+
+Fresh 49-case reproduction:
+invalid_total=49 invalid_rejected=33 unsafe_accepts=16
+controls_total=8 controls_accepted=8 false_rejects=0 decision=REJECT
+
+Historical replays:
+Cycle52+54 30/30 invalid rejected (covered by focused repository tests)
+Cycle56 12/12 invalid rejected; controls 3/3; unsafe_accepts=0 false_rejects=0
+Cycle58 12/12 invalid rejected; controls 3/3; unsafe_accepts=0 false_rejects=0
+Implementation fresh 15/15 invalid rejected; controls 6/6; unsafe_accepts=0 false_rejects=0
+
+Repository checks:
+focused 13/13 PASS
+affected 49/49 PASS
+full initial command: 0 tests, FAILED_PRESERVED (missing -s tests)
+full corrected once: 233/233 PASS
+startup 3/3 PASS
+water: 7424 bytes, byte-identical
+water sha256: 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+
+Decision: BLOCKED. No candidate branch, commit, draft PR, authority record, or CI run created.

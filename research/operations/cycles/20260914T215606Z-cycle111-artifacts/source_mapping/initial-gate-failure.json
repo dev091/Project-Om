@@ -1,0 +1,14 @@
+{
+  "schema_version": "project-om.failed-run-receipt.v1",
+  "status": "FAILED_PRESERVED_SETUP_ERROR",
+  "candidate_id": "C111-SOURCE-BODY-SHARED-KEY-MAPPING-V1",
+  "command": "python -m unittest discover -s tests -p test_*.py -v",
+  "observed": {"failures": 4, "errors": 11},
+  "root_cause": [
+    "manually assembled checkout contained a non-PR36 root benchmark blob",
+    "reviewed research protocol files required by existing tests were absent"
+  ],
+  "interpretation": "Execution-host assembly failure, not a candidate acceptance result.",
+  "retry_policy": "One corrected acceptance run after diagnosing and reconstructing the exact checkout.",
+  "gate_effect": "NONE"
+}

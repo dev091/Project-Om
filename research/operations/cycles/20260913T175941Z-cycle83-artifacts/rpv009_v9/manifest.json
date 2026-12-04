@@ -1,0 +1,150 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T232900Z-rpv009-v9",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-9-recovery/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "execution_reference": "/root/c83_rpv_v9",
+  "scope": "LOCAL_OFFLINE_RPV009_V9_SYNTHETIC_EVALUATOR_ONLY",
+  "finished_at": "2026-09-13T18:11:58Z",
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "uid": 0
+  },
+  "source": {
+    "repository": "dev091/Project-Om",
+    "candidate_commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+    "candidate_state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0",
+    "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8",
+    "manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+    "safety_artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8_safety",
+    "safety_blobs": {
+      "review": "ca8c6bb86997b04ca53ee760a2a4a701c2e0b2ef",
+      "fresh_checks": "35e9735af5a401b22eea513a46102403baadbd28",
+      "result": "214dac90e5cf52fa70e59053d0f9ee5d0747f343",
+      "manifest": "e9cca6d92d09991c11d05dc4c0997f4747791c62"
+    }
+  },
+  "source_authentication": {
+    "candidate_commit_via_repository_connector": "PASS",
+    "candidate_state_blob_via_repository_connector": "PASS",
+    "source_manifest_git_object_recomputed": "PASS",
+    "candidate_path_identities": "10/10",
+    "candidate_manifest_payload_sha256_and_bytes": "9/9",
+    "safety_artifact_connector_retrieval": "4/4",
+    "safety_artifact_git_object_recomputation": "4/4",
+    "retained_safety_decision": "REJECT"
+  },
+  "commands": [
+    {"name": "python_bytecode_compile", "result": "PASS", "exit_code": 0},
+    {"name": "first_emit_and_execute", "result": "E_IO_ROOT; ZERO_CASES; PRESERVED", "exit_code": 2},
+    {"name": "single_diagnosed_absolute_root_retry", "result": "PASS", "exit_code": 0},
+    {"name": "failure_path_descriptor_probe_initial", "result": "PREEXISTING_TEMP_SENTINEL_CLEANUP_DEFECT; PRESERVED", "exit_code": 0, "acceptance": false},
+    {"name": "single_diagnosed_owned_temp_cleanup_retry", "result": "5/5 PATHS; 640 REPETITIONS; ALL FD_DELTA_0; SENTINEL PRESERVED", "exit_code": 0},
+    {"name": "final_matrix_run_1", "result": "108/108 PASS", "exit_code": 0},
+    {"name": "final_matrix_run_2", "result": "108/108 PASS", "exit_code": 0},
+    {"name": "final_receipt_comparison", "result": "BYTE_IDENTICAL", "exit_code": 0},
+    {"name": "strict_json_parse", "result": "6/6 PRE_MANIFEST", "exit_code": 0},
+    {"name": "static_external_path_scan", "result": "NO NETWORK OR SUBPROCESS IMPORT", "exit_code": 0}
+  ],
+  "counts": {
+    "retained_v8_cases": 98,
+    "packet_controls": 16,
+    "attacks": 67,
+    "parser_negatives": 9,
+    "io_negatives_and_regressions": 11,
+    "fresh_io_controls": 5,
+    "total": 108,
+    "passed": 108,
+    "failed": 0,
+    "blockers_mapped": "3/3",
+    "unsafe_accept_regressions_mapped": "5/5",
+    "fresh_regressions_passed": "5/5",
+    "fresh_controls_passed": "5/5",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "successful_read_fd_repetitions": 256,
+    "successful_read_fd_delta": 0,
+    "failure_path_families": 5,
+    "failure_path_repetitions": 640,
+    "failure_path_fd_delta": 0,
+    "final_replays": 2,
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "replay": {
+    "byte_identical": true,
+    "sha256": "9ebc5b20bfac4896bc27bc995ae78dd5fc57ea236c46efb526ead8e052c980e3"
+  },
+  "assumptions": [
+    "Execution is on Linux with O_DIRECTORY, O_NOFOLLOW, O_CLOEXEC and descriptor-relative open/link/unlink behavior matching the tested kernel and CPython runtime.",
+    "The current UID and kernel enforce descriptor identity after pathname rename.",
+    "The assigned final root is current-user-owned and exact mode 0700.",
+    "This closed matrix is synthetic and does not enumerate hostile-kernel or already-open-inode mutation behavior."
+  ],
+  "uncertainty": [
+    "Independent Safety may identify filesystem or semantic edges outside the fixed 108-case universe.",
+    "No claim is made for non-Linux portability, external authority availability, deployed behavior, real credentials, source bodies, or physical/scientific capability."
+  ],
+  "falsifiers": [
+    "Any mismatch in the immutable source or Safety artifact identities.",
+    "Any intermediate path symlink accepted by safe_root, safe_read, or safe_write.",
+    "Any substituted pathname root used after a different root descriptor was validated.",
+    "Any nonzero descriptor delta after repeated success or rejection paths.",
+    "Any mutation or removal of a pre-existing input, output, or temporary sentinel.",
+    "Any failed retained case, fresh regression, or valid control; any receipt byte mismatch; or any nonzero operational, external, deployment, or provisioning count."
+  ],
+  "retained_failures": [
+    {"path": "failed-run-receipt.json", "diagnosed_retries": 1, "acceptance_evidence": false},
+    {"path": "failed-probe-receipt.json", "diagnosed_retries": 1, "acceptance_evidence": false}
+  ],
+  "limits": {
+    "cpu_seconds": 5,
+    "wall_seconds": 10,
+    "input_bytes": 1048576,
+    "output_bytes": 1048576,
+    "records": 64,
+    "external_calls": 0
+  },
+  "decision": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY",
+  "decision_scope": "CANDIDATE_REMEDIATION_ONLY_NOT_OPERATIONAL_EVIDENCE_OR_GATE_CLOSURE",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED_PENDING_PASSING_EXACT_HEAD_SAFETY",
+    "capability_certification": "NONE"
+  },
+  "artifacts": [
+    {"relative_path": "closure.json", "bytes": 4137, "sha256": "f2265fef19784287a858c9f0b21483a09935d6d29ea404dd45b978c973fe7b94"},
+    {"relative_path": "evaluator.py", "bytes": 55982, "sha256": "ef7ff1f85c59414f7ef69192897e27845290c458d3ba8dbc02c16b1335a9ee19"},
+    {"relative_path": "failed-probe-receipt.json", "bytes": 718, "sha256": "21778680dd54a482e398dbc89c716cd69177c4cdb2edc54cd02a7f039788681b"},
+    {"relative_path": "failed-run-receipt.json", "bytes": 731, "sha256": "b310378d76f4732ceb72ab3ad5364f1737da4b2a13ac41ac2375718120360632"},
+    {"relative_path": "matrix.json", "bytes": 17042, "sha256": "6295ebce0f2e731462a5fcc9e1f00234fe58bcb8f630a31c8266c656642699e5"},
+    {"relative_path": "protocol.md", "bytes": 7126, "sha256": "0612d4e1fea8909cdc0d005d4a4822512317a5501755a67cf811dd6f4b70404b"},
+    {"relative_path": "replay.json", "bytes": 19799, "sha256": "9ebc5b20bfac4896bc27bc995ae78dd5fc57ea236c46efb526ead8e052c980e3"},
+    {"relative_path": "result.md", "bytes": 2706, "sha256": "9a2c32d75770c3a5240f7de9ad4d8ce31ecef00606a8231041d9f7943f687be8"},
+    {"relative_path": "schema.json", "bytes": 2921, "sha256": "73c9c69784eaf410d87f1d4555705c5c55428891b14ff2d3849ad892d06827c9"}
+  ],
+  "artifact_count": 9,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "manifest_self_binding": {
+    "relative_path": "manifest.json",
+    "included_in_artifacts": false,
+    "reason": "Noncircular manifest hashes every other finalized artifact."
+  },
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-9-review/safety_ethics_governance::skeptic_red_team",
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

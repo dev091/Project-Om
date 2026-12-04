@@ -1,0 +1,42 @@
+{
+  "schema_version": "project-om-github-ci-receipt-v1",
+  "repository": "dev091/Project-Om",
+  "pull_request": 1,
+  "branch": "codex/phase1-contract-hardening-20260910t1458z",
+  "failed_attempt": {
+    "head": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+    "workflow": "Research-99 Core CI",
+    "run_id": 34668003250,
+    "job_id": 103483753700,
+    "conclusion": "failure",
+    "tests_completed_before_collection_error": 83,
+    "error": "FileNotFoundError: clean checkout lacked research/operations/cycle40-agent-output/recovery/review_harness.py"
+  },
+  "corrected_attempt": {
+    "head": "8d99f1dbeea805234e55cead1e66442d73bac401",
+    "workflow": "Research-99 Core CI",
+    "run_number": 20,
+    "run_id": 34668760208,
+    "job_id": 103485943198,
+    "job": "core-tests",
+    "status": "completed",
+    "conclusion": "success",
+    "tests": "98/98 PASS",
+    "compile_step": "success",
+    "test_step": "success",
+    "completed_at_observed_in_log": "2026-09-12T02:50:50.0713544Z"
+  },
+  "correction": {
+    "parent": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+    "commit": "8d99f1dbeea805234e55cead1e66442d73bac401",
+    "tree": "15cc94c69bc23297f919bbe1f2d957299b091915",
+    "force_update": false,
+    "paths": [
+      "tests/test_pna_contract.py",
+      "tests/fixtures/pna/cycle40_review_harness.py",
+      "tests/fixtures/pna/cycle40_sources.json"
+    ],
+    "runtime_network_fetch": false,
+    "authority_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
+  }
+}

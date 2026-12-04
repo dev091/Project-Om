@@ -1,0 +1,20 @@
+{
+  "schema_version": "project-om-c58-pr16-tests-v1",
+  "target_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924",
+  "target_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+  "runs": [
+    {"name": "prior_34", "result": "34/34 PASS after one diagnosed retry", "log": "logs/prior-34-retry.log", "log_sha256": "5a39855867f97e132d1d4333e078a1bbacb29350e99412dc3d9b47066a2314aa"},
+    {"name": "implementation_18", "result": "18/18 safe; zero unsafe accepts/false rejects", "log": "logs/implementation-18.log", "log_sha256": "272e335449b8aabe4d1069d0be1254ee125c4d462b9be891dfe7bad42694305a"},
+    {"name": "cycle56_8", "result": "8/8 safe; zero unsafe accepts/false rejects", "log": "logs/cycle56-8.log", "log_sha256": "9d7eb071b5228a46930801061b0612c793b0593b5afd494b2a3ea2183af7cadb"},
+    {"name": "cycle58_19", "result": "19/19 safe; zero unsafe accepts/false rejects", "log": "logs/cycle58-19.log", "log_sha256": "3adc3268432e3177320412fdecdda584ea118d4d5e93e47ff31b4d3d03c21ea8"},
+    {"name": "focused", "result": "51/51 PASS", "log": "logs/focused.log", "log_sha256": "9791305c263be8178603ecafe8fc926476100a89689d3cc19a3c3ca11d49da67"},
+    {"name": "affected", "result": "100/100 PASS", "log": "logs/affected.log", "log_sha256": "b359d1e89437c611bce493b1670903de5fa4aa2dac809e3f6ac4b94bec6911e8"},
+    {"name": "full", "result": "271/271 PASS", "log": "logs/full.log", "log_sha256": "4550d5b258566c081e0218f42fdea0e18157bc3c1cbe9b8e864d1dada3ebe410"},
+    {"name": "water", "result": "raw and canonical JSON byte-identical", "raw_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "canonical_sha256": "005fd7853b62489037d9cfc62751f77e0215f1bf900359d80e17e8af2e3a9fe3"}
+  ],
+  "preserved_failures": [
+    {"run": "prior_34_initial", "result": "34 import errors", "cause": "launched from artifact directory rather than target checkout", "remediation": "single diagnosed retry from exact source checkout passed 34/34", "log": "logs/prior-34.log", "log_sha256": "9b5cf04770439c37a49a77d55f88462c3de7e7ba645a301f284ad28cb9d2a07a"}
+  ],
+  "workflow_runs": 0,
+  "ci_success_claimed": false
+}

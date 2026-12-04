@@ -1,0 +1,208 @@
+{
+  "counts": {
+    "generic_brahma_or_evidence": {
+      "accepted": 0,
+      "error": 0,
+      "rejected": 12
+    },
+    "water_reference": {
+      "accepted": 0,
+      "error": 0,
+      "rejected": 12
+    }
+  },
+  "results": [
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G01",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: element and atomic_number identity contradiction",
+      "expected": "rejected",
+      "focus": "atomic number"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G02",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: mass_number must be a positive integer",
+      "expected": "rejected",
+      "focus": "mass number"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G03",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: resolved isotope identity requires nonempty typed isotope evidence",
+      "expected": "rejected",
+      "focus": "isotope identity"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G04",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: isotopologue contradicts the declared ordinary-water identity",
+      "expected": "rejected",
+      "focus": "isotopologue conflict"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G05",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: neutral species must declare net_charge_e = 0",
+      "expected": "rejected",
+      "focus": "charge state"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G06",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: chemical-rearrangement request cannot declare a nuclear process",
+      "expected": "rejected",
+      "focus": "process classification"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G07",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: canonical_url must be an unauthenticated-user-free HTTPS URL",
+      "expected": "rejected",
+      "focus": "source identity/provenance"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G08",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: caller-supplied DEMONSTRATED node lacks an evidence receipt",
+      "expected": "rejected",
+      "focus": "unsupported promotion"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G09",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: provenance_fingerprint must bind a 64-character SHA-256 digest",
+      "expected": "rejected",
+      "focus": "blank blueprint provenance"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G10",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: promoted PNA claim CLM:PNA:ATTACK requires a validator-issued report",
+      "expected": "rejected",
+      "focus": "source alias identity"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G11",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: promoted PNA claim CLM:PNA:ATTACK requires a validator-issued report",
+      "expected": "rejected",
+      "focus": "unauthenticated source provenance"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-G12",
+      "contract": "generic_brahma_or_evidence",
+      "detail": "ValueError: PNA claim contains an element-identity contradiction",
+      "expected": "rejected",
+      "focus": "semantic contradiction promotion"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W01",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: reaction.species[0] keys differ; missing=[], extra=['atomic_number']",
+      "expected": "rejected",
+      "focus": "atomic number"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W02",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: composition keys differ; missing=[], extra=['mass_number']",
+      "expected": "rejected",
+      "focus": "mass number"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W03",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing composition.isotope_status",
+      "expected": "rejected",
+      "focus": "isotope identity"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W04",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing reaction.species[2].formula",
+      "expected": "rejected",
+      "focus": "isotopologue formula"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W05",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing composition.charge_state",
+      "expected": "rejected",
+      "focus": "charge state"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W06",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: manifest keys differ; missing=[], extra=['process_class']",
+      "expected": "rejected",
+      "focus": "process classification"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W07",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing sources[0].source_id",
+      "expected": "rejected",
+      "focus": "source identity"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W08",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing sources[0].url",
+      "expected": "rejected",
+      "focus": "source alias"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W09",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: sources[0] keys differ; missing=[], extra=['content_sha256']",
+      "expected": "rejected",
+      "focus": "source provenance"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W10",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing claims[0].claim_type",
+      "expected": "rejected",
+      "focus": "claim promotion"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W11",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: unknowns has unsupported length",
+      "expected": "rejected",
+      "focus": "unknown preservation"
+    },
+    {
+      "actual": "rejected",
+      "attack_id": "PNA-ATK-W12",
+      "contract": "water_reference",
+      "detail": "BenchmarkValidationError: Unsupported or missing boundary.physical_device_present",
+      "expected": "rejected",
+      "focus": "physical boundary"
+    }
+  ]
+}

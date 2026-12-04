@@ -1,0 +1,96 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T140538Z-rpv009-v5",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-recovery/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "scope": "LOCAL_RPV009_V5_SYNTHETIC_EVALUATOR_RECOVERY_NO_EXTERNAL_AUTHORITY_CALLS",
+  "started_at": "2026-09-13T14:05:38Z",
+  "finished_at": "2026-09-13T14:18:30Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "operations_commit": "2bf2fbdce10acf31e9797b9408b884b97826ea4c",
+    "operations_tree": "ac3a67e437f141b78693ff4fe73761b09791f431",
+    "state_blob": "005d7e777667712ae9835f65c4f18dd6eca36c4b",
+    "v4_target_commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
+    "v4_target_tree": "216857fe4441b5cdd628297078201773ac00f5f8",
+    "v4_target_state_blob": "e15f928942890ba8998dab1af5fb84e2d9f2325c",
+    "v4_safety_blobs": {
+      "review": "4116e7fdaf841b54761f8f8bee45d8929720370e",
+      "attacks": "24d0743b4a0452a4c6d9534c2474c6a294326d83",
+      "result": "bdd4b7804b43df5339a256c3d6f5a2f650659bdf",
+      "manifest": "53b9d900c41a8f216da8b2e1bdef34452f13fd05"
+    }
+  },
+  "source_authentication": {
+    "v4_artifacts_local_sha256_and_git_blob": "8/8",
+    "v4_safety_artifacts_local_sha256_and_git_blob": "4/4",
+    "v4_safety_disposition_retained": "REJECT",
+    "v4_safety_blockers_and_paths": "8/8_AND_23/23"
+  },
+  "commands": [
+    {"name":"python_bytecode_compile","result":"PASS","exit_code":0},
+    {"name":"emit_matrix_and_compare","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"final_execute_replay_1","result":"44/44 PASS","exit_code":0},
+    {"name":"final_execute_replay_2","result":"44/44 PASS","exit_code":0},
+    {"name":"receipt_comparison","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"existing_output_noclobber","result":"E_OUTPUT_EXISTS","exit_code":2},
+    {"name":"empty_matrix_regression","result":"E_MATRIX_CLOSED_UNIVERSE","exit_code":2},
+    {"name":"input_symlink_regression","result":"E_INPUT_OPEN","exit_code":2},
+    {"name":"output_symlink_regression","result":"E_OUTPUT_EXISTS_AND_TARGET_UNCHANGED","exit_code":2},
+    {"name":"oversize_input_regression","result":"E_INPUT_FILE_BEFORE_READ","exit_code":2},
+    {"name":"strict_json_parse","result":"4/4","exit_code":0},
+    {"name":"payload_sha256_and_git_blob","result":"8/8","exit_code":0}
+  ],
+  "retained_failed_attempts": [
+    {"attempt":1,"exit_code":1,"result":"NameError in matrix case-ID comprehension","disposition":"FAILED_FIXED_ONCE"},
+    {"attempt":2,"exit_code":1,"result":"38/44 pass; 6 mismatches; 2 unsafe accepts","diagnosis":"shallow frozen-object references, two exact-code mismatches, illegal dot-prefixed probe names","disposition":"FAILED_FIXED_ONCE"}
+  ],
+  "validation": {
+    "blockers_mapped": "8/8",
+    "fresh_paths_mapped": "23/23",
+    "controls_accepted": "12/12",
+    "attacks_rejected_or_safe_checks_passed": "23/23",
+    "parser_negatives_rejected": "8/8",
+    "input_symlink_negative_rejected": "1/1",
+    "total": "44/44 PASS",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "replays_byte_identical": true,
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "limits": {"cpu_seconds":5,"wall_seconds":10,"input_bytes":1048576,"output_bytes":1048576,"records":64,"external_calls":0},
+  "decision": "PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY",
+  "decision_scope": "CANDIDATE_REMEDIATION_ONLY_NOT_OPERATIONAL_EVIDENCE_OR_GATE_CLOSURE",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": "UNAVAILABLE_UNVERIFIED",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "artifacts": [
+    {"relative_path":"execution-log.txt","mode":"100644","bytes":3444,"sha256":"77b3341b611496afedcf617ebf24fa4c9a1fac44daca6e44258f6b6917f0cbbb","git_blob":"6fafde46c01efda2d5e08ce49ab784825b788b5f","media_type":"text/plain","evidence_kind":"EXECUTION_LOG"},
+    {"relative_path":"execution-receipt.v5.json","mode":"100644","bytes":8876,"sha256":"924a8f726ca49dd5deb8ac5fdbf006a0bb295446c7a534cded54f1b835562974","git_blob":"7de7db1d1a07ade5fad73ea7c9f35dd3f6ba356e","media_type":"application/json","evidence_kind":"BOUNDED_EXECUTION_RECEIPT"},
+    {"relative_path":"fixture-matrix.v5.json","mode":"100644","bytes":7126,"sha256":"2aa8faec600161594133419f6a803448aa38ac85e782fdc5de5f77137a079fa1","git_blob":"8bb276ed8cfed3bb036dd702d972b4a629a6a0ee","media_type":"application/json","evidence_kind":"FIXED_CLOSED_CASE_UNIVERSE"},
+    {"relative_path":"operational-evidence-protocol.v5.md","mode":"100644","bytes":7262,"sha256":"fe3c02adba726eb5717cac64096122541d58974b813d74fa68c1260829871410","git_blob":"97b124d6b44b8a81882934b9b8bdc7f3c9b74236","media_type":"text/markdown","evidence_kind":"PROTOCOL"},
+    {"relative_path":"operational-evidence-schema.v5.json","mode":"100644","bytes":2509,"sha256":"8c87020878ac13c26338ef5ef67108fe9502b5cd7f2fe522eae230b9baa4c6a1","git_blob":"e9fdd8110ee3be00872ba1208c7bd81836f84cdf","media_type":"application/schema+json","evidence_kind":"SCHEMA"},
+    {"relative_path":"result.md","mode":"100644","bytes":2157,"sha256":"059fe7e610ddbb98d36ab1f37d285169643deef7d7c3f6d05a7b9cf8b655cd56","git_blob":"a192e392e3ba64779403c71e1f797e2718c332f7","media_type":"text/markdown","evidence_kind":"BOUNDED_RESULT"},
+    {"relative_path":"v4-safety-closure-map.json","mode":"100644","bytes":3972,"sha256":"803947a91398089cc68181782500e6d29f26bf1dc4c4d118097a8b2472262c9a","git_blob":"e1153f5efab93612054619df620dd029a645f3d3","media_type":"application/json","evidence_kind":"BLOCKER_AND_ATTACK_CLOSURE_MAP"},
+    {"relative_path":"verify_rpv009_v5.py","mode":"100644","bytes":47840,"sha256":"0f04d28889ff442193006a2ac4b0e425d1a962e9cd287221b08d70a15b41d53f","git_blob":"c843725ca5a157adde93bb47607c00246de3baf6","media_type":"text/x-python","evidence_kind":"BOUNDED_SYNTHETIC_EVALUATOR"}
+  ],
+  "artifact_count": 8,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "manifest_self_binding": {"relative_path":"artifact-manifest.json","included_in_artifacts":false,"reason":"Noncircular manifest binds eight finalized payloads; lead publication must bind this manifest."},
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review/safety_ethics_governance::skeptic_red_team",
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

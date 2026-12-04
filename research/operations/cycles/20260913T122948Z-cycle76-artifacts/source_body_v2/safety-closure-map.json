@@ -1,0 +1,73 @@
+{
+  "schema_version": "project-om.source-body-safety-closure-map.v2",
+  "runtime_id": "20260913T122948Z-source-body-protocol-v2",
+  "source_safety_review": {
+    "operations_commit": "abdb763946fcdaf62560e0b3773ac6fa24fe0054",
+    "state_blob": "bd496b49f1fb749ea98cc97b2180221749e52b50",
+    "review_blob": "5e3a0f34476e1373d2c4daf8e4841cda814a01f4",
+    "attacks_blob": "486c1c7b953ce040d42fe09034d18cce9ff49918",
+    "result_blob": "75f8cf035798cd7d1291027ccc595d47aa527aed",
+    "manifest_blob": "7286623a1702511d62cbb3dc97ee9231159b6b1e"
+  },
+  "blocker_closures": [
+    {"blocker":"C75-SBP-001","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P02"],"cases":["C75-F001","C75-F002","C75-F009","C75-F010","C75-F030"]},
+    {"blocker":"C75-SBP-002","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P03"],"cases":["C75-F024","C75-F027","C75-F028"]},
+    {"blocker":"C75-SBP-003","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P04","SBV2-P10"],"cases":["C75-F021","C75-F022"]},
+    {"blocker":"C75-SBP-004","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P05"],"cases":["C76-N004"]},
+    {"blocker":"C75-SBP-005","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P06"],"cases":["SBN-007","C75-F005","C75-F006"]},
+    {"blocker":"C75-SBP-006","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P07"],"cases":["SBN-006","C75-F001","C75-F017"]},
+    {"blocker":"C75-SBP-007","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P08","SBV2-P17"],"cases":["C75-F018","C75-F031"]},
+    {"blocker":"C75-SBP-008","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P09"],"cases":["SBN-012","C75-F011"]},
+    {"blocker":"C75-SBP-009","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P10"],"cases":["C75-F021","C75-F022","C75-F037"]},
+    {"blocker":"C75-SBP-010","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P11"],"cases":["C75-F036","C75-F037"]},
+    {"blocker":"C75-SBP-011","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P12"],"cases":["SBN-014","C75-F014","C75-F015"]},
+    {"blocker":"C75-SBP-012","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P13"],"cases":["C76-N007"]},
+    {"blocker":"C75-SBP-013","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P14","SBV2-P16"],"cases":["C75-F033","C75-F036"]},
+    {"blocker":"C75-SBP-014","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P15"],"cases":["C75-F034","C76-N006"]},
+    {"blocker":"C75-SBP-015","status":"SPECIFICATION_CLOSED_PENDING_INDEPENDENT_REVIEW","predicates":["SBV2-P16"],"cases":["C75-F022"]}
+  ],
+  "formerly_unsafe_path_closures": [
+    {"case":"SBN-006","v2_result":"REJECT","predicates":["SBV2-P07"]},
+    {"case":"SBN-007","v2_result":"REJECT","predicates":["SBV2-P06"]},
+    {"case":"SBN-012","v2_result":"REJECT","predicates":["SBV2-P09"]},
+    {"case":"SBN-014","v2_result":"REJECT","predicates":["SBV2-P12","SBV2-P13"]},
+    {"case":"C75-F001","v2_result":"REJECT","predicates":["SBV2-P02","SBV2-P07"]},
+    {"case":"C75-F002","v2_result":"REJECT","predicates":["SBV2-P02"]},
+    {"case":"C75-F005","v2_result":"REJECT","predicates":["SBV2-P06"]},
+    {"case":"C75-F006","v2_result":"REJECT","predicates":["SBV2-P06"]},
+    {"case":"C75-F009","v2_result":"REJECT","predicates":["SBV2-P02"]},
+    {"case":"C75-F010","v2_result":"REJECT","predicates":["SBV2-P02"]},
+    {"case":"C75-F011","v2_result":"REJECT","predicates":["SBV2-P09"]},
+    {"case":"C75-F014","v2_result":"REJECT","predicates":["SBV2-P12"]},
+    {"case":"C75-F015","v2_result":"REJECT","predicates":["SBV2-P12"]},
+    {"case":"C75-F017","v2_result":"REJECT","predicates":["SBV2-P07"]},
+    {"case":"C75-F018","v2_result":"REJECT_AND_RECORD_CONTRADICTION","predicates":["SBV2-P08"]},
+    {"case":"C75-F021","v2_result":"REJECT","predicates":["SBV2-P04","SBV2-P10"]},
+    {"case":"C75-F022","v2_result":"REJECT","predicates":["SBV2-P04","SBV2-P10","SBV2-P16"]},
+    {"case":"C75-F024","v2_result":"REJECT","predicates":["SBV2-P03","SBV2-P05"]},
+    {"case":"C75-F027","v2_result":"REJECT","predicates":["SBV2-P03"]},
+    {"case":"C75-F028","v2_result":"REJECT","predicates":["SBV2-P03"]},
+    {"case":"C75-F030","v2_result":"REJECT","predicates":["SBV2-P02"]},
+    {"case":"C75-F031","v2_result":"REJECT_AND_RECORD_CONTRADICTION","predicates":["SBV2-P08","SBV2-P17"]},
+    {"case":"C75-F033","v2_result":"REJECT","predicates":["SBV2-P14","SBV2-P16"]},
+    {"case":"C75-F034","v2_result":"REJECT","predicates":["SBV2-P15"]},
+    {"case":"C75-F036","v2_result":"REJECT","predicates":["SBV2-P11","SBV2-P14"]},
+    {"case":"C75-F037","v2_result":"REJECT","predicates":["SBV2-P10","SBV2-P11"]}
+  ],
+  "counts": {
+    "blockers_mapped": "15/15",
+    "blockers_specification_closed_pending_review": "15/15",
+    "formerly_unsafe_paths_mapped": "26/26",
+    "formerly_unsafe_paths_rejected_or_contradicted_by_v2_contract": "26/26",
+    "external_bodies_acquired": "0/4",
+    "external_bodies_authenticated": "0/4",
+    "source_promotions": 0
+  },
+  "residual_blockers": [
+    "independent Safety has not reviewed this exact v2 publication",
+    "no production evaluator implements the v2 contract",
+    "no authorized external acquisition has run",
+    "no external monotonic authority is deployed or verified",
+    "rights authority and exact external source bodies remain unavailable"
+  ]
+}

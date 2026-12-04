@@ -1,0 +1,29 @@
+{
+  "schema_version": "project-om-cycle44-contradictions-v1",
+  "contradictions": [
+    {
+      "contradiction_id": "CON:C44:FIXTURE-AUTHORITY:001",
+      "severity": "CRITICAL_IF_UNBOUND",
+      "statement": "Checked-in fixture copies are local files and cannot by themselves prove repository/operations provenance.",
+      "evidence": "Both copies matched the independently fetched durable e6e3... revision/path Git blobs and the manifest's SHA-256 values; substitution to the PR/fixture path was rejected in S44-A01 through S44-A03.",
+      "resolution": "RESOLVED_FOR_BOUNDED_BYTES",
+      "remaining_boundary": "No runtime network retrieval is claimed; the durable operations tuple remains the authority."
+    },
+    {
+      "contradiction_id": "CON:C44:MANIFEST-CODE-REVISION:002",
+      "severity": "LOW_SEMANTIC_DEBT",
+      "statement": "Manifest authority.code_revision is 8120f04..., not challenged exact head 8d99f1d..., and run/source authenticators do not consume this authority field.",
+      "evidence": "The exact-head code and manifest were externally bound by lifecycle plus eleven remote Git-blob matches; runtime trust entries independently bind durable operations revisions/paths/bytes.",
+      "resolution": "OPEN_NONCRITICAL",
+      "impact": "Does not create a public-interface unsafe acceptance in this bounded threat model, but the field should be renamed to source_review_revision or documented to prevent a false self-attestation interpretation."
+    },
+    {
+      "contradiction_id": "CON:C44:SOURCE-TRUTH:003",
+      "severity": "HIGH_IF_PROMOTED",
+      "statement": "The repository source bundle is authenticated, while embedded external scientific response bodies are explicitly unavailable.",
+      "evidence": "Repository-positive output remained FRONTIER with isotope UNRESOLVED and nuclide NOT_EVALUATED; unavailable-body variant S44-A06 rejected.",
+      "resolution": "PRESERVED_BOUNDARY",
+      "impact": "No scientific claim is accepted by this Safety review."
+    }
+  ]
+}

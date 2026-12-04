@@ -1,0 +1,18 @@
+{
+  "schema_version": "project-om-c55-remediation-v1",
+  "candidate_revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+  "candidate_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "changes": [
+    "Removed moving target-ref resolution from repository binding.",
+    "Required a separately checked-out operations authority record addressed by exact commit, tree, path, Git blob and SHA-256.",
+    "Required the authority commit to descend from the named operations checkpoint and authenticated the exact predecessor-review path/blob from that checkpoint.",
+    "Compared target HEAD/tree only with the immutable target revision/tree in the operations authority record.",
+    "Read remote.origin.url literally from the repository config, ignoring rewrite semantics and rejecting local includes, pushurl and unexpected origin options.",
+    "Preserved fixed /usr/bin/git, sanitized process environment, repository top-level and exact authority/package/body identity checks."
+  ],
+  "trust_boundary": "The orchestrator must select and pin the exact operations authority commit/path/blob/digest. Unit-test authority repositories are mechanics-only controls and do not authenticate external evidence.",
+  "source_boundary": {
+    "retrieved_bodies": "4 exact revision/tree/path/blob/bytes identities preserved",
+    "historical_bodies": "4 explicitly unavailable and unverified"
+  }
+}

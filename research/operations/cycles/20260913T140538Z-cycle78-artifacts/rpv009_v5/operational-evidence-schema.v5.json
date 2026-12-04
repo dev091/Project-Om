@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:project-om:rpv009:operational-packet:v5",
+  "title": "Project Om RPV-009 v5 synthetic packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_record_ids",
+    "mode",
+    "production_acceptance",
+    "records",
+    "schema_version",
+    "signed_message_record_id",
+    "target"
+  ],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv009-operational-packet.v5"},
+    "mode": {"const": "SYNTHETIC_TEST_ONLY"},
+    "production_acceptance": {"const": false},
+    "signed_message_record_id": {"const": "signed-operation"},
+    "manifest_record_ids": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"}
+    },
+    "records": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": {"$ref": "#/$defs/record"}
+    },
+    "target": {"$ref": "#/$defs/target"}
+  },
+  "$defs": {
+    "hex40": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "hex64": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decimal": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blob", "bytes", "mode", "path", "repository", "revision", "tree"],
+      "properties": {
+        "blob": {"$ref": "#/$defs/hex40"},
+        "bytes": {"$ref": "#/$defs/decimal"},
+        "mode": {"const": "100644"},
+        "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$"},
+        "repository": {"const": "dev091/Project-Om"},
+        "revision": {"$ref": "#/$defs/hex40"},
+        "tree": {"$ref": "#/$defs/hex40"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes_b64u", "bytes_len", "bytes_sha256", "id", "kind"],
+      "properties": {
+        "bytes_b64u": {"type": "string", "pattern": "^[A-Za-z0-9_-]*$"},
+        "bytes_len": {"$ref": "#/$defs/decimal"},
+        "bytes_sha256": {"$ref": "#/$defs/hex64"},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"},
+        "kind": {"enum": ["AUTHORITY_ROOT", "CREDENTIAL", "OPERATION_START", "RUNTIME_OBSERVATION", "OPERATION_RESULT", "REPLAY_TRANSITION", "PROOF", "REVALIDATION", "REVIEW_START", "REVIEW_RESULT", "REVIEW_PUBLICATION", "SUPERSESSION_STATE", "SIGNED_OPERATION"]}
+      }
+    }
+  }
+}

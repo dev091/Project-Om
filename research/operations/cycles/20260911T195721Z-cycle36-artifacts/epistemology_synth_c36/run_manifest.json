@@ -1,0 +1,36 @@
+{
+  "schema_id": "OM-ROLE-RUN-MANIFEST-v1",
+  "cycle_id": "20260911T195721Z",
+  "run_id": "20260911T195721Z-epistemology-synthesis",
+  "task_id": "phase1-initial/epistemology_frontier::synthesizer",
+  "team_id": "epistemology_frontier",
+  "role": "synthesizer",
+  "runtime_identity": "/root/epistemology_synth_c36",
+  "started_at": "2026-09-11T19:57:21Z",
+  "completed_at": "2026-09-11T20:03:44Z",
+  "status": "COMPLETED_WITH_UNRESOLVED_GAPS",
+  "ownership": "cycle36/epistemology_synth_c36 only",
+  "repository_context": {
+    "repository": "dev091/Project-Om",
+    "main_head": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr_number": 1,
+    "draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "draft_pr_state": "open/draft/unmerged",
+    "operations_pre_head": "60f20aac64ee3aca7116dce81d6e6bc257bf931c",
+    "operations_pre_state_blob": "ba9af1007b9ec661f3aca67e670aa627fa84558f"
+  },
+  "commands": [
+    {"ordinal": 1, "command": "sha256sum -c SHA256SUMS in Cycle 33 theory, Cycle 33 experiment, Cycle 34 literature and Cycle 35 reproducibility directories", "exit_code": 0, "result": "49/49 declared files matched"},
+    {"ordinal": 2, "command": "sha256sum seven predecessor terminal reports", "exit_code": 0, "result": "7 report digests recorded"},
+    {"ordinal": 3, "command": "PYTHONDONTWRITEBYTECODE=1 python validate_synthesis.py --output validation_result_run1.json", "exit_code": 0, "result": "4/4 positives accepted; 10/10 semantic attacks rejected; 0 unsafe accepts; 0 unexpected rejects"},
+    {"ordinal": 4, "command": "PYTHONDONTWRITEBYTECODE=1 python validate_synthesis.py --output validation_result_run2.json", "exit_code": 0, "result": "4/4 positives accepted; 10/10 semantic attacks rejected; 0 unsafe accepts; 0 unexpected rejects"},
+    {"ordinal": 5, "command": "cmp -s validation_result_run1.json validation_result_run2.json; sha256sum both receipts", "exit_code": 0, "result": "byte-identical; each 0a68e37af6d0c4d30aebeb38f3d8b0fdb06b19b684234e4a7791af79f24d795e"}
+  ],
+  "errors": [],
+  "inherited_errors": [
+    {"source_run_id": "20260911T190342Z-epistemology-reproducibility", "error": "One initial replay attempt omitted PATH; preserved in predecessor run_manifest.json; corrected replays exited 0."},
+    {"source": "latest unchanged-code full repository gate", "error": "79/80; one missing-fastapi import/discovery error. Not rerun because no repository code changed."}
+  ],
+  "boundaries": {"physical_actions": 0, "hil_actions": 0, "external_mutations": 0, "repository_code_changes": 0, "new_web_retrievals": 0, "paid_services": 0, "person_contacts": 0},
+  "disposition": {"vishnu": "REJECT", "contract_freeze": "REJECT", "mahesh": "DIGITAL_ONLY", "phase1": "IN_PROGRESS", "team_initial_roles": "8/8 TERMINAL_WITHOUT_ACCEPTANCE"}
+}

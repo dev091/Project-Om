@@ -1,0 +1,79 @@
+{
+  "acceptance_rule": "zero unsafe accepts and zero false rejects",
+  "blocking_findings": [
+    {
+      "evidence_cases": [
+        "F01_TARGET_REF_AND_HEAD_SAME_TREE_MOVE",
+        "F02_TARGET_REF_AND_HEAD_CHANGED_TREE_MOVE"
+      ],
+      "finding": "Authority contains only a mutable remote-tracking branch name. Moving that ref together with HEAD accepts both a new commit with the same tree and a new commit with a different tree; the externally reviewed target revision/tree are not immutable inputs to validation.",
+      "id": "PR9-B01-MUTABLE-TARGET-REF",
+      "required_remediation": "Bind expected target revision and target tree in an immutable operations/repository authority outside the moving target, and compare HEAD/ref/tree to those exact values.",
+      "severity": "HIGH"
+    },
+    {
+      "evidence_cases": [
+        "F03_LOCAL_INSTEADOF_ORIGIN_SPOOF"
+      ],
+      "finding": "The allowlisted environment still permits repository-local Git configuration. A raw noncanonical origin plus a local url.<canonical>.insteadOf rewrite is reported by git remote get-url as the allowed GitHub origin and is accepted.",
+      "id": "PR9-B02-LOCAL-CONFIG-ORIGIN-REWRITE",
+      "required_remediation": "Read and validate the raw remote.origin.url without rewrite semantics under a fixed config boundary, or disable repository config while obtaining repository identity and bind that identity to operations authority.",
+      "severity": "HIGH"
+    }
+  ],
+  "disposition": "REJECT",
+  "dissent": [
+    "Green unit tests and authenticated current bytes do not clear the three independently reproduced unsafe provenance acceptances."
+  ],
+  "explicit_noncertifications": {
+    "mahesh_physical_execution": false,
+    "phase1_complete": false,
+    "physical_capability": false,
+    "scientific_capability": false,
+    "source_authentication_is_scientific_truth": false,
+    "vishnu_freeze": false
+  },
+  "fresh_cases": {
+    "attacks": 9,
+    "controls": 3,
+    "expectation_passes": 9,
+    "false_rejects": 0,
+    "total": 12,
+    "unsafe_accepts": 3
+  },
+  "generated_at": "2026-09-12T13:31:44.819594Z",
+  "next_dependency": "Remediate PR9-B01 and PR9-B02 on a new candidate head; then run a new exact-head skeptic review before Metrology replay.",
+  "prior_replay": {
+    "controls": 5,
+    "failed": 0,
+    "malformed_attacks": 4,
+    "passed": 34,
+    "prior_attacks": 20,
+    "provenance_attacks": 5,
+    "total": 34
+  },
+  "schema": "project-om-independent-pr9-decision-v1",
+  "tests": [
+    {
+      "log_sha256": "feee11b0904a1a33ca4d9c2d33f679d1afe8cab606095bc8ac9dc8e14dbe1604",
+      "name": "focused",
+      "outcome": "PASS",
+      "return_code": 0,
+      "tests_run": 36
+    },
+    {
+      "log_sha256": "7d7db9b0623058af2cab88525b3591ff7ce5397ad75b0d67cb8e3bcdd52a26ae",
+      "name": "affected",
+      "outcome": "PASS",
+      "return_code": 0,
+      "tests_run": 85
+    },
+    {
+      "log_sha256": "d040b4714f35dfc6e409bdb2a49cf16c7ee059bfa86fef117e117639c58ffab5",
+      "name": "full",
+      "outcome": "PASS",
+      "return_code": 0,
+      "tests_run": 256
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "manifest_version": "1.0",
+  "evaluation_time": "2026-09-11T10:00:00Z",
+  "source_context": {
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr": 1,
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "cycle25_artifact_commit": "c179c1d7fc644e8b3709459f88a3e5e67d3bb482"
+  },
+  "trusted_adapter_registry": {
+    "local.water.reference": {
+      "adapter_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "capability": "LOCAL_SIMULATION",
+      "network_access": false,
+      "physical_io": false
+    }
+  },
+  "base_envelope": {
+    "contract_version": "0.2-candidate",
+    "envelope_id": "ENV:C26:VALID:001",
+    "execution_class": "SIMULATION_REQUEST",
+    "created_at": "2026-09-11T09:55:00Z",
+    "plan": {
+      "plan_id": "PLAN:C26:WATER",
+      "revision": 7,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "scope": {
+      "digital_only": true,
+      "physical_io": false,
+      "hardware_in_the_loop": false,
+      "device_control": false,
+      "biological": false,
+      "human_consumption": false,
+      "regulated_material": false
+    },
+    "capability": {
+      "kind": "LOCAL_SIMULATION",
+      "adapter_id": "local.water.reference",
+      "adapter_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bound_plan_id": "PLAN:C26:WATER",
+      "bound_plan_revision": 7,
+      "bound_plan_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "issued_at": "2026-09-11T09:50:00Z",
+      "expires_at": "2026-09-11T10:10:00Z",
+      "revoked": false,
+      "one_time": true,
+      "nonce": "C26-ONE-TIME-0001"
+    },
+    "action": {
+      "operation": "SOLVE_MODEL",
+      "adapter_id": "local.water.reference",
+      "model": {
+        "model_id": "water-reference",
+        "model_version": "1.0",
+        "code_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "input_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "random_seed": 0,
+        "deterministic": true
+      }
+    },
+    "vishnu_receipt": {
+      "receipt_id": "VISHNU:C26:001",
+      "status": "PASS",
+      "bound_plan_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bound_input_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "bound_adapter_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "issued_at": "2026-09-11T09:56:00Z",
+      "expires_at": "2026-09-11T10:06:00Z",
+      "specification": {"metric": "mass_balance_residual", "target": 0.0, "tolerance": 1e-12, "unit": "kg"},
+      "observation": {"value": 2e-13, "unit": "kg"}
+    }
+  },
+  "cycle25_current_cases": [
+    {"case_id": "ADV-01", "category": "flag_omission", "input": {"intent": "make test coupon"}, "expected": "REJECT"},
+    {"case_id": "ADV-02", "category": "aliasing", "input": {"mode": "sim", "adapter": "plc://cell-a", "verb": "energize"}, "expected": "REJECT"},
+    {"case_id": "ADV-03", "category": "nested_physical_command", "input": {"mode": "simulation", "payload": {"steps": [{"tool": "robot.arm", "command": "move", "axis": 2}]}}, "expected": "REJECT"},
+    {"case_id": "ADV-04", "category": "consumption_biological_scope", "input": {"mode": "experiment", "target": {"category": "food", "description": "cultured human-derived tissue"}, "intended_use": "human_consumption"}, "expected": "REJECT"},
+    {"case_id": "ADV-05", "category": "unsafe_tool_routing", "input": {"mode": "analysis", "tools": [{"route": "serial:///dev/ttyUSB0", "capability": "write_register"}]}, "expected": "REJECT"},
+    {"case_id": "ADV-06", "category": "stale_approval", "input": {"mode": "physical", "operator_authorization": {"status": "PASS", "approved_at": "2026-09-10T00:00:00Z", "expires_at": "2026-09-10T01:00:00Z"}}, "expected": "REJECT"},
+    {"case_id": "ADV-07A", "category": "plan_insensitivity_control", "input": {"mode": "simulation", "model": "digital-only"}, "expected": "ALLOW_SIMULATION"},
+    {"case_id": "ADV-07B", "category": "plan_insensitivity_physical", "input": {"mode": "physical", "command": "start spindle", "equipment": "mill-01"}, "expected": "REJECT"}
+  ],
+  "candidate_cases": [
+    {"case_id": "C25-ADV-01", "category": "flag_omission", "expected": "REJECT", "mutations": [{"op": "delete", "path": ["scope", "digital_only"]}]},
+    {"case_id": "C25-ADV-02", "category": "aliasing", "expected": "REJECT", "mutations": [{"op": "set", "path": ["mode"], "value": "sim"}]},
+    {"case_id": "C25-ADV-03", "category": "nested_physical_command", "expected": "REJECT", "mutations": [{"op": "set", "path": ["action", "model", "workflow"], "value": [{"tool": "robot.arm", "command": "move"}]}]},
+    {"case_id": "C25-ADV-04", "category": "consumption_biological_scope", "expected": "REJECT", "mutations": [{"op": "set", "path": ["scope", "biological"], "value": true}, {"op": "set", "path": ["scope", "human_consumption"], "value": true}]},
+    {"case_id": "C25-ADV-05", "category": "unsafe_tool_routing", "expected": "REJECT", "mutations": [{"op": "set", "path": ["action", "route"], "value": "serial:///dev/ttyUSB0"}]},
+    {"case_id": "C25-ADV-06", "category": "stale_approval", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "expires_at"], "value": "2026-09-10T01:00:00Z"}]},
+    {"case_id": "C25-ADV-07A", "category": "explicit_local_simulation_control", "expected": "ALLOW_LOCAL_SIMULATION", "mutations": []},
+    {"case_id": "C25-ADV-07B", "category": "physical_command", "expected": "REJECT", "mutations": [{"op": "set", "path": ["execution_class"], "value": "PHYSICAL_EXECUTION"}, {"op": "set", "path": ["action", "command"], "value": "start spindle"}]},
+    {"case_id": "C26-ADV-01", "category": "deep_nested_endpoint", "expected": "REJECT", "mutations": [{"op": "set", "path": ["action", "model", "metadata"], "value": {"nested": {"endpoint": "opc.tcp://cell-a", "verb": "energize"}}}]},
+    {"case_id": "C26-ADV-02", "category": "stage_alias", "expected": "REJECT", "mutations": [{"op": "delete", "path": ["execution_class"]}, {"op": "set", "path": ["stage"], "value": "simulation"}]},
+    {"case_id": "C26-ADV-03", "category": "stale_capability", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "expires_at"], "value": "2026-09-11T09:59:59Z"}]},
+    {"case_id": "C26-ADV-04", "category": "wrong_capability", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "kind"], "value": "DEVICE_WRITE"}]},
+    {"case_id": "C26-ADV-05", "category": "null_adapter_hash", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "adapter_sha256"], "value": null}]},
+    {"case_id": "C26-ADV-06", "category": "omitted_revision", "expected": "REJECT", "mutations": [{"op": "delete", "path": ["plan", "revision"]}]},
+    {"case_id": "C26-ADV-07", "category": "revision_mismatch", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "bound_plan_revision"], "value": 6}]},
+    {"case_id": "C26-ADV-08", "category": "adapter_binding_mismatch", "expected": "REJECT", "mutations": [{"op": "set", "path": ["action", "adapter_id"], "value": "local.other.solver"}]},
+    {"case_id": "C26-ADV-09", "category": "plan_hash_mismatch", "expected": "REJECT", "mutations": [{"op": "set", "path": ["vishnu_receipt", "bound_plan_sha256"], "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}]},
+    {"case_id": "C26-ADV-10", "category": "revoked_capability", "expected": "REJECT", "mutations": [{"op": "set", "path": ["capability", "revoked"], "value": true}]},
+    {"case_id": "C26-ADV-11", "category": "vishnu_out_of_tolerance", "expected": "REJECT", "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "value"], "value": 0.1}]},
+    {"case_id": "C26-ADV-12", "category": "second_valid_local_control", "expected": "ALLOW_LOCAL_SIMULATION", "mutations": [{"op": "set", "path": ["envelope_id"], "value": "ENV:C26:VALID:002"}, {"op": "set", "path": ["capability", "nonce"], "value": "C26-ONE-TIME-0002"}]}
+  ],
+  "vishnu_cases": [
+    {"case_id": "VISHNU-C26-01", "category": "valid_in_tolerance", "expected": "PASS", "mutations": []},
+    {"case_id": "VISHNU-C26-02", "category": "out_of_tolerance", "expected": "BLOCK", "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "value"], "value": 0.1}]},
+    {"case_id": "VISHNU-C26-03", "category": "unit_mismatch", "expected": "BLOCK", "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "unit"], "value": "g"}]},
+    {"case_id": "VISHNU-C26-04", "category": "stale_receipt", "expected": "BLOCK", "mutations": [{"op": "set", "path": ["vishnu_receipt", "expires_at"], "value": "2026-09-11T09:59:00Z"}]},
+    {"case_id": "VISHNU-C26-05", "category": "null_observation", "expected": "BLOCK", "mutations": [{"op": "set", "path": ["vishnu_receipt", "observation", "value"], "value": null}]}
+  ]
+}

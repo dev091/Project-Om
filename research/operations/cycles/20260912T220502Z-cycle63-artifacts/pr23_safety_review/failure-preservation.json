@@ -1,0 +1,26 @@
+{
+  "schema_version": "project-om.cycle63-pr23-safety-failure-preservation.v1",
+  "runtime_id": "20260912T220502Z-pr23-safety-review",
+  "failures": [
+    {
+      "operation": "initial replay harness checkout",
+      "classification": "diagnosed local harness fixture failure",
+      "cause": "the initial work path was a symlinked repository root, intentionally rejected by the new B02/B03 guard; a mutation case also left src/brahma/evidence_adapter.py as a symlink",
+      "preserved_at": "work",
+      "tracked_status": "T src/brahma/evidence_adapter.py",
+      "retry_count": 1,
+      "recovery": "created independent non-symlink exact-work checkout at the same frozen head; all subsequent replay and tests used it",
+      "accepted_as_product_evidence": false
+    },
+    {
+      "operation": "B01 exact two-layer aggregation control",
+      "classification": "substantive candidate blocker",
+      "cause": "live connector authenticates PR 23 but the local authority receipt embeds pull_request 22",
+      "preserved_at": "b01-aggregation-results.json",
+      "retry_count": 0,
+      "recovery": "none attempted in read-only independent review",
+      "accepted_as_product_evidence": true
+    }
+  ],
+  "looping": false
+}

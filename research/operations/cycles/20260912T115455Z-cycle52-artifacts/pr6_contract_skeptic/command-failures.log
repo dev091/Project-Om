@@ -1,0 +1,23 @@
+Preserved setup/command-selection failures; neither is counted as a code/test failure.
+
+Attempt 1 commands:
+  /usr/bin/time -p python3 ...
+Result:
+  exit_code: 127
+  /bin/bash: line 1: /usr/bin/time: No such file or directory
+Diagnosis:
+  Host lacks /usr/bin/time. Commands were retried once without that optional timing wrapper.
+
+Full-suite attempt 2 command:
+  python3 -m unittest discover -v
+Result:
+  exit_code: 5
+  Ran 0 tests in 0.000s
+  NO TESTS RAN
+Diagnosis:
+  This repository's tests directory is not discovered from the repository root with that invocation.
+Correction:
+  python3 -m unittest discover -s tests -v
+  exit_code: 0
+  Ran 225 tests in 4.808s
+  OK

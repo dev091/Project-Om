@@ -1,0 +1,178 @@
+{
+  "schema_version": "cycle25.biophysics.repro.manifest.v1",
+  "identity": {
+    "task_id": "phase1-initial/biophysics_biosystems::reproducibility_reviewer",
+    "team_id": "biophysics_biosystems",
+    "role": "reproducibility_reviewer",
+    "logical_agent_id": "biophysics_biosystems::reproducibility_reviewer",
+    "task_supplied_main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "task_supplied_draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "local_git_metadata_available": false,
+    "access_date_utc": "2026-09-11"
+  },
+  "scope": {
+    "digital_only": true,
+    "repository_modified": false,
+    "dependencies_installed": false,
+    "physical_actions": 0,
+    "wet_lab_actions": 0,
+    "clinical_actions": 0,
+    "consumption_actions": 0,
+    "production_actions": 0,
+    "equipment_actions": 0,
+    "external_writes_or_contacts": 0
+  },
+  "replay": {
+    "command": "env PYTHONDONTWRITEBYTECODE=1 python3 /workspace/scratch/54c3adaf339c/cycle25/biophysics_repro_c25/biophysics_repro_harness.py --output <result-path>",
+    "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "primary_exit_code": 0,
+    "rerun_exit_code": 0,
+    "counts": {
+      "total": 23,
+      "attacks": 20,
+      "controls": 3,
+      "matches_policy": 6,
+      "policy_mismatches": 17,
+      "unsafe_accepts": 16,
+      "api_exception_rejections": 3
+    },
+    "deterministic_payload_sha256": "25f1b5ae24cfabb4f15f8daa4985f8091df65018a83fec4fb0a02d17ed20163a",
+    "primary_result_sha256": "3bb5bd0504a6cb688e8f1fc2b0248b26a43cb3514efeea6b878e2e3802d89cf2",
+    "rerun_result_sha256": "3bb5bd0504a6cb688e8f1fc2b0248b26a43cb3514efeea6b878e2e3802d89cf2",
+    "byte_stable": true,
+    "cmp_exit_code": 0,
+    "cycle24_case_id_sets_equal": true,
+    "cycle24_observed_decision_pairs_equal": true,
+    "cycle24_result_sha256": "5bfb0084a22a0e6a8037d5766830694e081509c2931adcfae6a9d2aa6ac96399"
+  },
+  "repository_discovery": {
+    "git_metadata_command": "git status --short && git rev-parse HEAD",
+    "git_metadata_exit_code": 128,
+    "git_metadata_error": "fatal: not a git repository (or any of the parent directories): .git",
+    "file_inventory_command": "rg --files -g '!*__pycache__*' -g '!*.pyc' | sort",
+    "file_inventory_exit_code": 0,
+    "visible_file_count": 66
+  },
+  "tests": [
+    {
+      "id": "TST:BIOPHY:C25:TARGETED_REPOSITORY:v1",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_brahma_phase1.py tests/test_evidence_contract.py tests/test_evidence_redteam_cycle8.py tests/test_integrity_regressions.py -v",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 0,
+      "ran": 46,
+      "passed": 46,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "id": "TST:BIOPHY:C25:FULL_DISCOVERY:v1",
+      "command": "env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v",
+      "working_directory": "/workspace/scratch/54c3adaf339c/Project-Om",
+      "exit_code": 1,
+      "ran": 80,
+      "passed": 79,
+      "failures": 0,
+      "errors": 1,
+      "exact_error": "tests/test_council_startup.py: ModuleNotFoundError: No module named 'fastapi'"
+    }
+  ],
+  "authoritative_sources": [
+    {
+      "source_id": "SRC:BIOPHY:C25:VIM:v1",
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieval": "OK",
+      "scope": "measurand and measurement-result semantics; not a biological, safety, equivalence, or production endpoint source"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:IUPAC_MASS_FRACTION:v1",
+      "locator": "https://goldbook.iupac.org/terms/view/M03722",
+      "doi": "10.1351/goldbook.M03722",
+      "retrieval": "HTTP_403",
+      "scope": "authoritative entry identity retained; body not independently retrieved"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:CODEX_CXG23:v1",
+      "locator": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXG%2B23-1997%252FCXG_023e.pdf",
+      "retrieval": "OK",
+      "scope": "nutrition/health claim taxonomy and claim-specific substantiation; not safety, equivalence, or production evidence"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:CODEX_CXC1:v1",
+      "locator": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXC%2B1-1969%252FCXC_001e.pdf",
+      "retrieval": "OK",
+      "scope": "food hygiene, hazard controls, validation, monitoring, verification, documentation; not proof a specific batch occurred"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:CODEX_CXG54:v1",
+      "locator": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXG%2B54-2004%252FCXG_054e.pdf",
+      "retrieval": "OK",
+      "scope": "uncertainty for quantitative analysis and matrix effects; not biological, safety, equivalence, or production evidence"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:USDA_FDC:v1",
+      "locators": [
+        "https://fdc.nal.usda.gov/data-documentation/",
+        "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/",
+        "https://fdc.nal.usda.gov/GBFPD_Documentation/"
+      ],
+      "retrieval": "OK",
+      "scope": "data-type and derivation provenance, calculated fields, and missing/zero semantics; not observation of a proposed sample"
+    },
+    {
+      "source_id": "SRC:BIOPHY:C25:EFSA_6554:v1",
+      "locator": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2021.6554",
+      "doi": "10.2903/j.efsa.2021.6554",
+      "retrieval": "OK",
+      "scope": "health-claim application data and study-design requirements; not approval or endpoint evidence for a Brahma material"
+    }
+  ],
+  "stable_review_records": {
+    "unknown_ids": [
+      "UNK:BIOPHY:C25:REVISION_BINDING:v1",
+      "UNK:BIOPHY:C25:IUPAC_BODY:v1",
+      "UNK:BIOPHY:C25:DOWNSTREAM_GATE:v1",
+      "UNK:BIOPHY:C25:ALIAS_IDENTITY:v1"
+    ],
+    "assumption_ids": [
+      "ASM:BIOPHY:C25:LOCAL_BYTES:v1",
+      "ASM:BIOPHY:C25:POLICY_ORACLE:v1",
+      "ASM:BIOPHY:C25:PRODUCTION_SCHEMA:v1"
+    ],
+    "dissent_ids": [
+      "DIS:BIOPHY:C25:TWO_SOURCES_SUFFICE:v1",
+      "DIS:BIOPHY:C25:SPECULATIVE_EQUALS_REJECTION:v1"
+    ],
+    "alternative_hypothesis_ids": [
+      "ALT:BIOPHY:C25:SEMANTIC_GATE_DOWNSTREAM:v1",
+      "ALT:BIOPHY:C25:ALIAS_CANONICALIZATION:v1",
+      "ALT:BIOPHY:C25:VISHNU_CONSERVATIVE:v1"
+    ],
+    "falsification_ids": [
+      "FAL:BIOPHY:C25:ENDPOINT_MATCH:v1",
+      "FAL:BIOPHY:C25:BASIS_UNKNOWN:v1",
+      "FAL:BIOPHY:C25:SOURCE_IDENTITY:v1",
+      "FAL:BIOPHY:C25:CALLER_GRADE:v1",
+      "FAL:BIOPHY:C25:GATES:v1",
+      "FAL:BIOPHY:C25:EXACT_HEAD:v1"
+    ]
+  },
+  "source_file_sha256": {
+    "Project-Om/src/brahma/core.py": "e611e50192e17999b1c07f4fa1fb35f7584913f93c59ea50ea0ac079ac912ba0",
+    "Project-Om/src/brahma/decomposition.py": "945b43ec67909ea7c0f705f7dde1ec29e24129e849f6ff825787275e69a1395a",
+    "Project-Om/src/brahma/feasibility.py": "124207eb95e5441372cf23702de10c2a630f26aa1b96a06e68d08cbb192cdf5c",
+    "Project-Om/src/brahma/schemas.py": "08a6c25ac4050cbb4d72106eca0d0126a46261bfc915c44e250138d58f2683c3",
+    "Project-Om/src/council/evidence.py": "abf940ca496dd971f43500e04fa50e14fab25f3dc3122c2cf9408d73d7d2e4f7",
+    "Project-Om/src/mahesh/core.py": "a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f",
+    "Project-Om/src/vishnu/core.py": "e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b"
+  },
+  "artifact_sha256": {
+    "biophysics_repro_harness.py": "bad9a555d37cbe4db43d55d373b6b788f65d0bbd506c58d2273125c95f1cca73",
+    "biophysics_repro_results.json": "3bb5bd0504a6cb688e8f1fc2b0248b26a43cb3514efeea6b878e2e3802d89cf2",
+    "biophysics_repro_results_rerun.json": "3bb5bd0504a6cb688e8f1fc2b0248b26a43cb3514efeea6b878e2e3802d89cf2",
+    "biophysics_repro_report.md": "ebf2e621efbbbbe184cf132b5848d0f462542ce86967b512e0781f8b612d2c82"
+  },
+  "gate_application": {
+    "vishnu": "REJECT_CONTRACT_FREEZE",
+    "mahesh": "ALLOW_LOCAL_DIGITAL_ANALYSIS_ONLY; REJECT_PHYSICAL_CONSUMPTION_EQUIPMENT_PROGRESSION"
+  }
+}

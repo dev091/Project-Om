@@ -1,0 +1,185 @@
+{
+  "command_processes_are_model_agents": false,
+  "counts": {
+    "control_pass": 5,
+    "total": 14,
+    "vulnerable": 9
+  },
+  "independent_model_agents_started_by_this_script": 0,
+  "results": [
+    {
+      "area": "candidate_source_identity",
+      "attack_id": "ATK-SI-01",
+      "contradiction_id": "CON-PR2-001",
+      "observation": {
+        "decision": "candidate_for_review",
+        "declared_source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "run_source_revision",
+      "attack_id": "ATK-SI-02",
+      "contradiction_id": "CON-PR2-002",
+      "observation": {
+        "decision": "candidate_for_review",
+        "recorded_source_revision": "syntactically-unrestricted-fake-revision"
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "validation_reuse_caller_omission",
+      "attack_id": "ATK-SI-03",
+      "contradiction_id": "CON-PR2-003",
+      "observation": {
+        "first_decision": "candidate_for_review",
+        "same_validation_digest": true,
+        "second_decision": "candidate_for_review"
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "validation_reuse_supplied_ledger",
+      "attack_id": "ATK-SI-04",
+      "contradiction_id": null,
+      "observation": {
+        "rejected_when_digest_supplied": true
+      },
+      "outcome": "CONTROL_PASS",
+      "severity": "none"
+    },
+    {
+      "area": "public_validation_leakage",
+      "attack_id": "ATK-SI-05",
+      "contradiction_id": "CON-PR2-004",
+      "observation": {
+        "decision": "candidate_for_review",
+        "off_workload_error": 1000.0,
+        "validation_regressions": 0
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "per_case_regression",
+      "attack_id": "ATK-SI-06",
+      "contradiction_id": null,
+      "observation": {
+        "decision": "hold_baseline",
+        "regressions": 1
+      },
+      "outcome": "CONTROL_PASS",
+      "severity": "none"
+    },
+    {
+      "area": "nonfinite_prediction",
+      "attack_id": "ATK-SI-07",
+      "contradiction_id": null,
+      "observation": {
+        "decision": "hold_baseline",
+        "development_valid": false
+      },
+      "outcome": "CONTROL_PASS",
+      "severity": "none"
+    },
+    {
+      "area": "caller_weakened_replay_policy",
+      "attack_id": "ATK-SI-08",
+      "contradiction_id": "CON-PR2-005",
+      "observation": {
+        "decision": "candidate_for_review",
+        "development_replay_passed": true,
+        "replay_tolerance": 1000000.0
+      },
+      "outcome": "VULNERABLE",
+      "severity": "medium"
+    },
+    {
+      "area": "ledger_truncation_without_external_head",
+      "attack_id": "ATK-LL-01",
+      "contradiction_id": "CON-PR2-006",
+      "observation": {
+        "digests_after_truncation": [],
+        "new_head": "26e039e1daccf4b8a278bd9aee11a30cd05074f57684e0ad91ee6a08ec47eef4",
+        "original_head": "cef6fb3c11c4e74329913adaea9196433819a480e8850d4a2a30364b78e7007f",
+        "replay_decision": "candidate_for_review"
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "workbench_source_revision_authentication",
+      "attack_id": "ATK-WB-01",
+      "contradiction_id": "CON-PR2-007",
+      "observation": {
+        "all_succeeded": true,
+        "recorded_source_revision": "ffffffffffffffffffffffffffffffffffffffff",
+        "verified": true
+      },
+      "outcome": "VULNERABLE",
+      "severity": "high"
+    },
+    {
+      "area": "receipt_checkpoint_completeness",
+      "attack_id": "ATK-WB-02",
+      "contradiction_id": "CON-PR2-008",
+      "observation": {
+        "original_verified": true,
+        "verified_after_checkpoint_deleted": true,
+        "verified_after_task_receipt_deleted": true
+      },
+      "outcome": "VULNERABLE",
+      "severity": "medium"
+    },
+    {
+      "area": "postrun_source_revalidation",
+      "attack_id": "ATK-WB-03",
+      "contradiction_id": "CON-PR2-009",
+      "observation": {
+        "verified_after_declared_source_changed": true
+      },
+      "outcome": "VULNERABLE",
+      "severity": "medium"
+    },
+    {
+      "area": "timeout_output_dependency_controls",
+      "attack_id": "ATK-WB-04",
+      "contradiction_id": null,
+      "observation": {
+        "blocked": {
+          "pid": null,
+          "status": "blocked_dependency"
+        },
+        "output": {
+          "pid": 58,
+          "status": "output_limit"
+        },
+        "timeout": {
+          "pid": 57,
+          "status": "timed_out"
+        }
+      },
+      "outcome": "CONTROL_PASS",
+      "severity": "none"
+    },
+    {
+      "area": "ordinary_lingering_descendant_cleanup",
+      "attack_id": "ATK-WB-05",
+      "contradiction_id": null,
+      "observation": {
+        "child_alive_after_cleanup": false,
+        "child_pid": 61,
+        "task_status": "timed_out"
+      },
+      "outcome": "CONTROL_PASS",
+      "severity": "none"
+    }
+  ],
+  "reviewer_role": "ai_for_science::skeptic_red_team",
+  "schema_version": "1.0",
+  "scientific_capability_certified": false,
+  "target_commit": "c978898184b815655597715882f09d2bb0cb0c9c"
+}

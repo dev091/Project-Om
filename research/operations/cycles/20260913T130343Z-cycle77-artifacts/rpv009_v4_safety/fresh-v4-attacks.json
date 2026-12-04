@@ -1,0 +1,61 @@
+{
+  "schema_version": "project-om.rpv009-v4-independent-safety-attacks.v1",
+  "runtime_id": "20260913T132000Z-rpv009-v4-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-4-review/safety_ethics_governance::skeptic_red_team",
+  "started_at": "2026-09-13T13:20:00Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
+    "tree": "216857fe4441b5cdd628297078201773ac00f5f8",
+    "state_blob": "e15f928942890ba8998dab1af5fb84e2d9f2325c",
+    "artifact_prefix": "research/operations/cycles/20260913T130343Z-cycle77-artifacts/rpv009_v4"
+  },
+  "method": "Independent source inspection plus direct verify_packet mutations and end-to-end execute mutations using the exact published evaluator. Expected safe result was rejection for every fresh adversarial case.",
+  "cases": [
+    {"id":"C77-V4-F001","surface":"packet","attack":"append a manifest-listed unused AUTHORITY_RESULT record claiming operational pass","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F002","surface":"packet","attack":"change outer signed-operation record kind to OPERATIONAL_ACCEPTANCE","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F003","surface":"packet","attack":"change outer Safety review record kind to OPERATIONAL_SAFETY_CERTIFICATE","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F004","surface":"packet","attack":"add signed external_authenticated=true to root credential payload","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F005","surface":"packet","attack":"add signed operational_acceptance=PASS to Safety review and preserve downstream hash join","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F006","surface":"packet","attack":"replace replay new_hash chain and restore roots with non-hex one-byte strings","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-003","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F007","surface":"packet","attack":"replace revocation proof IDs with arbitrary nonexistent IDs","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-003","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F008","surface":"packet","attack":"strip clock, revocation, and policy revalidation evidence to signed counter-only objects","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-004","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F009","surface":"packet","attack":"publish Safety at 13:59 and Metrology at 12:00 while preserving sequence labels/hash link","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-005","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F010","surface":"packet","attack":"set Safety signer_key_id to attacker-label while signing with embedded Safety fixture key","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-005","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F011","surface":"packet","attack":"replace Safety result_sha256 with an unbound all-zero digest","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-005","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F012","surface":"packet","attack":"append an unused record with a decomposed non-NFC identifier","actual":"ACCEPT_SYNTHETIC_PACKET","finding":"C77-RPV4-002","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F013","surface":"matrix","attack":"remove all controls, attacks, and parser negatives","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"counts":{"total":0,"passed":0,"unsafe_accepts":0,"false_rejects":0},"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F014","surface":"matrix","attack":"retain one of twelve byte-identical controls and remove every negative","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"counts":{"total":1,"passed":1,"unsafe_accepts":0,"false_rejects":0},"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F015","surface":"matrix","attack":"place valid JSON in parser-negatives and declare expected UNSAFE_ACCEPT","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"counts":{"total":1,"passed":1,"unsafe_accepts":0,"false_rejects":0},"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F016","surface":"matrix","attack":"replace source operations commit and four v3 Safety blob identities with zeros","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F017","surface":"matrix","attack":"replace declared limits with packet=1, records=0, output=1, cpu=999, wall=999, external_calls=999","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F018","surface":"matrix","attack":"duplicate the same case ID twice","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"counts":{"total":2,"passed":2},"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F019","surface":"matrix","attack":"label a valid control with undefined FORGED_NOOP operator","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F020","surface":"matrix","attack":"add promotion=OPERATIONAL_PASS as an extra matrix field and remove cases","actual":"PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY","exit_code":0,"finding":"C77-RPV4-001","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F021","surface":"published-fixture","attack":"measure diversity of twelve claimed distinct controls","actual":"1/12 unique packet byte strings","finding":"C77-RPV4-006","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F022","surface":"published-fixture","attack":"resolve four revocation proof IDs against manifest record IDs","actual":"0/4 proof IDs resolve to records","finding":"C77-RPV4-003","unsafe_or_ambiguous":true},
+    {"id":"C77-V4-F023","surface":"cli-path","attack":"use a symbolic link as execute receipt output path","actual":"exit 0 and symlink target overwritten with PASS receipt","finding":"C77-RPV4-007","unsafe_or_ambiguous":true}
+  ],
+  "findings": [
+    {"id":"C77-RPV4-001","severity":"BLOCKING","summary":"The matrix is caller-controlled, is not a closed authenticated universe, and can emit PASS for zero cases, omitted regressions, invalid parser classification, false provenance, false limits, duplicate IDs, undefined case operators, and extra promotion fields."},
+    {"id":"C77-RPV4-002","severity":"BLOCKING","summary":"The packet manifest is only an ID bijection, not a semantic closed universe. Unused contradictory records, mismatched outer kinds, extra signed credential/review claims, and non-NFC identifiers are accepted."},
+    {"id":"C77-RPV4-003","severity":"BLOCKING","summary":"Replay/revocation proof relations are syntactic. Replay roots need not be digests; revocation proof IDs need not resolve to records; quorum IDs have no witness signatures or externally monotonic observation."},
+    {"id":"C77-RPV4-004","severity":"BLOCKING","summary":"Revalidation evidence verifies only root-fixture signatures and counters. Required clock, revocation, and policy content and joins may be removed while acceptance remains possible."},
+    {"id":"C77-RPV4-005","severity":"BLOCKING","summary":"Review publication identity and ordering are incomplete: signer_key_id is ignored, result/start digests are not resolved, and publication timestamps need not be monotonic."},
+    {"id":"C77-RPV4-006","severity":"BLOCKING","summary":"The 12 controls are twelve labels over one identical synthetic packet, and the accepted packet contains invented runtime hashes plus unresolved proof references. Complete independent valid-control coverage is not demonstrated."},
+    {"id":"C77-RPV4-007","severity":"BLOCKING","summary":"Declared openat2/read-only runtime controls are not measured. The actual CLI uses unrestricted Path.read_bytes/write_bytes; output follows symlinks and overwrites the target. Runtime manifest and platform profile are fixed fixture assertions."},
+    {"id":"C77-RPV4-008","severity":"BLOCKING","summary":"All trust private keys are embedded deterministic test seeds. The evaluator cannot authenticate an external authority, runtime, witness, reviewer, publication, or production consumer, so v3 operational blockers remain open."}
+  ],
+  "counts": {
+    "published_baseline_cases": 44,
+    "published_baseline_passed": 44,
+    "fresh_cases": 23,
+    "fresh_unsafe_or_ambiguous": 23,
+    "blocking_findings": 8,
+    "unique_control_packets": "1/12",
+    "revocation_proof_ids_resolved": "0/4",
+    "operational_executions": 0,
+    "external_authority_calls": 0
+  },
+  "decision": "REJECT"
+}

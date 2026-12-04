@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260912T094346Z",
+  "run_id": "20260912T094346Z-pr3-integration-refresh",
+  "task_id": "phase1-integration-refresh-1/scientific_computing::computational_scientist",
+  "agent_id": "scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "status": "running",
+  "backend": "ChatGPT task-scoped collaboration agent",
+  "execution_reference": "/root/c50_pr3_integration",
+  "started_at": "2026-09-12T09:57:26.969Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr1_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2_revision": "5bdfbc6cf2468b3254c185ee16a8c5a3cd683c1d",
+    "pr3_start_revision": "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+    "pr1_review_evidence_commit": "db730a26755199f101a7cbab1a0254cf516d37d3",
+    "pr2_metrology_artifact_commit": "f5f6dcab65370aa655fc77a453642d540d52eb37"
+  },
+  "ownership": "Source/plan/test changes only on existing PR #3 integration branch; no PR #1/PR #2/main/operations writes and no merge, deployment, external contact, paid API, credential/billing/permission or physical action.",
+  "acceptance_criteria": [
+    "Authenticate current PR #1, PR #2 and PR #3 heads/trees, accepted independent review artifacts and unchanged main before editing.",
+    "Advance only the existing PR #3 integration branch by non-forced commits that combine exact PR #1 and PR #2 heads; update validation/phase1-integration-plan.md with exact source revisions and ancestry.",
+    "Resolve conflicts minimally without weakening either branch's tests, trust manifests, evidence boundaries, development-only status or historical failures.",
+    "Run PR #1 focused tests, PR #2 affected tests, water golden replay, full combined suite and startup checks on the exact candidate; inspect exact-head CI.",
+    "Keep Phase 1 IN_PROGRESS, Vishnu/freeze rejected and Mahesh DIGITAL_ONLY; green integration cannot certify scientific/institutional/production/physical capability.",
+    "Do not merge any PR or modify main, PR #1, PR #2, operations, deployment, permissions, credentials, billing, external contacts, paid APIs or physical systems."
+  ]
+}

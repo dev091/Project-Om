@@ -1,0 +1,26 @@
+{
+  "schema_version": "project-om.cycle97-independent-safety-cases.v1",
+  "target_commit": "2cc45fd85300864ae3b5d62ca2ca5db6e8796d7e",
+  "case_count": 97,
+  "groups": {
+    "retained_v1_independent": {"count":24,"positive":2,"negative":22},
+    "cycle96_safety_independent": {"count":30,"positive":2,"negative":28},
+    "fresh_document_parser_authority": {"count":28,"positive":2,"negative":26},
+    "publication_manifest_git_controls": {"count":12,"positive":1,"negative":11},
+    "fixed_index_filesystem_controls": {"count":3,"positive":0,"negative":3}
+  },
+  "coverage": [
+    "fixed-path and index substitution",
+    "target-ref confusion",
+    "Git path, mode, blob, bytes, object-type drift",
+    "manifest omission, duplicate, order and root substitution",
+    "symlink, hardlink and FIFO special-file substitution",
+    "post-read TOCTOU assessed as non-exploitable because parsed bytes are retained in memory",
+    "caller schema aliases and hidden promotion fields",
+    "forged mapping, publisher, rights and shared-key evidence",
+    "Unicode and path normalization",
+    "JSON bool/int equality confusion",
+    "malformed top-level and nested containers"
+  ],
+  "expected_contract": "All positive controls pass; every negative control returns a typed deterministic rejection; no unsafe accept, false reject, untyped error, drift or FD growth."
+}

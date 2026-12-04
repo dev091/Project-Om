@@ -1,0 +1,65 @@
+{
+  "schema_version": "project-om-pr7-source-review-authentication-v1",
+  "repository": "dev091/Project-Om",
+  "runtime_id": "/root/c53_pr7_source_review_recovery",
+  "task": "phase1-water-source-package-2-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "accessed_at": "2026-09-12T12:45:25.140Z",
+  "operations_checkpoint": "cae8e2089c09e272eebf9acd118319aa069c6c80",
+  "implementation_evidence": {
+    "operations_commit": "ad18352d6daabe233dfe8373f6b7d9d491ed0394",
+    "terminal_blob": "034730d8a93d156e46b1ef9dae8a7d78f7ad115c"
+  },
+  "pull_request": {
+    "number": 7,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "259028664a90021c3afe2b3c75b150a59dceec7d",
+    "tree": "2d513d923c361199d46bc6c7dbb27cd5c639808c",
+    "parent": "079ae2a42eae96169b9a1bc42e1a01ac2a66832a",
+    "base_branch": "feature/phase1-water-source-package-20260912t1122z",
+    "base_sha": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",
+    "changed_files": 3,
+    "commits": 2
+  },
+  "github_git_objects": {
+    "target": {
+      "commit": "259028664a90021c3afe2b3c75b150a59dceec7d",
+      "tree": "2d513d923c361199d46bc6c7dbb27cd5c639808c",
+      "parent": "079ae2a42eae96169b9a1bc42e1a01ac2a66832a"
+    },
+    "source_body_revision": {
+      "commit": "d6658da16b3c8dd38a15fbb4591fc5464f40170c",
+      "tree": "7776b37e87fcc88b7499a1bac098a06bf4276c13",
+      "parent": "d2800e79b6cea92058e587e860553d44f3442fcf"
+    },
+    "basis": {
+      "commit": "d2800e79b6cea92058e587e860553d44f3442fcf",
+      "tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe"
+    }
+  },
+  "exact_tree_readback": {
+    "recursive_tree_truncated": false,
+    "expected_blobs": 110,
+    "local_paths_present": 110,
+    "local_blob_and_size_matches": 110,
+    "local_content_tree": "2d513d923c361199d46bc6c7dbb27cd5c639808c",
+    "manifest": "github-tree.json",
+    "comparison_log": "logs/local-tree-authentication.log"
+  },
+  "authority_paths": {
+    "research/evidence/water/v2/trust-authority.json": "acad9388e45eee4c540cb540f689321977fd74c2",
+    "research/evidence/water/v2/validate_package.py": "4c6ae936f8dbb0027d7618ef7789ba1fe25bb966",
+    "tests/test_water_source_package.py": "7431f9aec2aef54ad7a927f82df46df6d240e531",
+    "research/evidence/water/v2/source-package.json": "1e6f19c7d77d204178e05d76e725ae7349edaf54"
+  },
+  "source_body_paths_at_source_revision": {
+    "research/evidence/water/v2/bodies/nist-water-condensed-20260912.html": "df4f84a479f4caa225c9c4c155563f7b48b9e3a3",
+    "research/evidence/water/v2/bodies/nist-hydrogen-20260912.html": "7e863f75e9885acd1375d04d4cd02b7d661b3ee0",
+    "research/evidence/water/v2/bodies/nist-oxygen-20260912.html": "0671b9185c31be82c11f566498b9fe1ca6f79700",
+    "research/evidence/water/v2/bodies/rossini-1931-heat-of-formation-water.pdf": "cdd8d6247bed044e95c6d952e5f5bb833c2321ee"
+  },
+  "content_authentication": "PASS",
+  "loader_repository_revision_authentication": "FAIL_OPEN",
+  "explanation": "GitHub independently establishes the exact remote objects and the clean local content has the exact target tree. The reviewed loader nevertheless returns authenticated=true for a different local HEAD with no matching origin and missing source/basis objects, and can be satisfied by a PATH-supplied fake git in a non-repository directory. Therefore exact content authentication passes while the loader's repository/revision trust gate fails open."
+}

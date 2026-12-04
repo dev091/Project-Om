@@ -1,0 +1,6 @@
+Initial bounded replay attempt, observed before the successful retry at 2026-09-12T08:16:40.770Z
+Command: PYTHONDONTWRITEBYTECODE=1 python cycle48/pr2_metrology/replay.py
+Exit: 1
+Failure: RuntimeError: exact target commit could not be reconstructed from authenticated metadata
+Cause: first reconstruction assumed identical author/committer timezone and a terminal commit-message newline. GitHub normalizes commit dates to UTC and its structured API does not expose original timezone fields.
+Disposition: preserved; replay code broadened only the bounded commit-object metadata reconstruction. No source or protected reference was modified.

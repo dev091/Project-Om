@@ -1,0 +1,37 @@
+{
+  "schema_version": "project-om.rpv009-v4-v3-safety-closure-map.v1",
+  "runtime_id": "20260913T130343Z-rpv009-protocol-v4",
+  "source_operations_commit": "20234023ee7f12e79d5c9b4836f42c7490ca3e97",
+  "source_v3_target": {
+    "commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
+    "tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
+    "state_blob": "8ed92894a58bc7caff8885f613aef925c988e940"
+  },
+  "source_v3_safety_blobs": {
+    "safety_review": "29c774744c38d5fba3e38bb494e9a3b50a6d4348",
+    "fresh_attacks": "2edc93fa93c9e8c9de1351bcfefae6f40a20cd2c",
+    "result": "97a6b5f836c68f6cd68cc03e4476cc3daa853f92",
+    "manifest": "7a93e32a4e3e91e7a32a0c18aa545b93eed6c0cb"
+  },
+  "blockers": [
+    {"id": "C76-RPV3-001", "fresh_paths": ["C76-V3-F001", "C76-V3-F002", "C76-V3-F003", "C76-V3-F004", "C76-V3-F005"], "v4_control": "RPV4-C001", "closure": "Frozen executable evaluator, exact self-hash, complete packet fixtures, defined operator vocabulary and explicit finite post-parse check."},
+    {"id": "C76-RPV3-002", "fresh_paths": ["C76-V3-F006", "C76-V3-F007"], "v4_control": "RPV4-C002", "closure": "Trust policy and posture are verifier-owned; packet policy/posture fields are closed-schema rejects."},
+    {"id": "C76-RPV3-003", "fresh_paths": ["C76-V3-F008", "C76-V3-F009"], "v4_control": "RPV4-C003", "closure": "Entire typed envelope includes ordered credential selection and issuer join under Ed25519 signature."},
+    {"id": "C76-RPV3-004", "fresh_paths": ["C76-V3-F010", "C76-V3-F011"], "v4_control": "RPV4-C004", "closure": "Messages exist only as unique records; manifest equals the sorted record-ID universe and bytes/length/hash are recomputed."},
+    {"id": "C76-RPV3-005", "fresh_paths": ["C76-V3-F012", "C76-V3-F013"], "v4_control": "RPV4-C005", "closure": "Closed runtime/profile objects are byte-hashed and matched to immutable verifier-owned expected objects."},
+    {"id": "C76-RPV3-006", "fresh_paths": ["C76-V3-F014"], "v4_control": "RPV4-C006", "closure": "Exactly two policy-pinned witnesses with pairwise-distinct IDs, keys, admin domains and prior pins."},
+    {"id": "C76-RPV3-007", "fresh_paths": ["C76-V3-F015", "C76-V3-F016"], "v4_control": "RPV4-C007", "closure": "Executable ordered replay CAS chain, nonrollback floor, exact restore roles, epoch and root joins."},
+    {"id": "C76-RPV3-008", "fresh_paths": ["C76-V3-F017"], "v4_control": "RPV4-C008", "closure": "V0/V1 order, pinned roots, equal chain/status/proof cardinality, exact serial order and GOOD status enforced."},
+    {"id": "C76-RPV3-009", "fresh_paths": ["C76-V3-F018", "C76-V3-F019", "C76-V3-F024"], "v4_control": "RPV4-C009", "closure": "Role-pinned review signatures, valid exact target, target path identity and Safety-before-Metrology hash/order."},
+    {"id": "C76-RPV3-010", "fresh_paths": ["C76-V3-F020", "C76-V3-F021"], "v4_control": "RPV4-C010", "closure": "Reason-specific signed fresh clock, revocation and policy evidence records with exact ordered links."},
+    {"id": "C76-RPV3-011", "fresh_paths": ["C76-V3-F022"], "v4_control": "RPV4-C011", "closure": "Outer, signed and review targets must equal the immutable verifier-allowed target object byte-for-byte."},
+    {"id": "C76-RPV3-012", "fresh_paths": ["C76-V3-F023"], "v4_control": "RPV4-C012", "closure": "Executable Gregorian parsing and canonical unsigned 64-bit bounds reject lexical overacceptance."}
+  ],
+  "counts": {
+    "blockers_mapped": "12/12",
+    "fresh_paths_mapped": "24/24",
+    "distinct_v4_controls": "12/12",
+    "v4_attack_regressions": "24/24"
+  },
+  "disposition": "MAPPED_AND_SYNTHETICALLY_EXECUTED_PENDING_INDEPENDENT_SAFETY_NOT_OPERATIONALLY_CLOSED"
+}

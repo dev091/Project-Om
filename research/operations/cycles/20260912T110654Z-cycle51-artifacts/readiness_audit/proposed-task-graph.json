@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "graph_id": "TASKGRAPH:BRAHMA:C51:MINIMUM:v1",
+  "basis_head": "d2800e79b6cea92058e587e860553d44f3442fcf",
+  "decision": "IMPLEMENTATION_AND_INDEPENDENT_REVIEW_REQUIRED",
+  "rules": {
+    "feature_branches_and_draft_prs_only": true,
+    "no_auto_merge": true,
+    "no_physical_execution": true,
+    "maximum_ready_nonoverlapping_tasks_per_cycle": 3,
+    "review_requires_published_immutable_head": true,
+    "historical_failures_must_remain_preserved": true
+  },
+  "tasks": [
+    {
+      "task_id": "phase1-water-source-package-1/chemistry_molecular::literature_reviewer",
+      "node_id": "TASK:BRAHMA:C51:SOURCE:v1",
+      "owner_team": "chemistry_molecular",
+      "owner_role": "literature_reviewer",
+      "status": "READY",
+      "dependencies": [],
+      "exclusive_paths": [
+        "new versioned safe-water evidence package paths only"
+      ],
+      "deliverable": "Create a versioned source package with canonical SRC:/CLM:/SUP:/ASM:/CTR: identities, exact retrieval metadata and immutable response bytes when genuinely available; retain EXPLICITLY_UNAVAILABLE for every missing historical body.",
+      "acceptance_tests": [
+        "Every claim resolves bidirectionally through support records to a distinct source record.",
+        "Retrieved bytes match recorded SHA-256, size, media type, canonical locator, access time and repository blob; missing bytes cannot receive authenticated status.",
+        "Primary calorimetry supports only sign/phase/scale, not the exact modern evaluated value.",
+        "Source-ID alias, same-source corroboration, future-date, changed-body and unavailable-body attacks reject.",
+        "No physical process, practical yield, arbitrary matter or capability claim is added."
+      ]
+    },
+    {
+      "task_id": "phase1-brahma-water-contract-1/ai_for_science::computational_scientist",
+      "node_id": "TASK:BRAHMA:C51:CONTRACT:v1",
+      "owner_team": "ai_for_science",
+      "owner_role": "computational_scientist",
+      "status": "READY",
+      "dependencies": [],
+      "exclusive_paths": [
+        "src/brahma/schemas.py",
+        "src/brahma/decomposition.py",
+        "src/brahma/core.py",
+        "src/brahma/feasibility.py",
+        "new Brahma adapter/resource modules",
+        "new Brahma-focused tests"
+      ],
+      "deliverable": "Implement a typed digital-only safe-water request-to-blueprint contract that consumes the existing Council/PNA/water contracts without fabricating evidence.",
+      "acceptance_tests": [
+        "All eight scale nodes have validated stable IDs, typed applicability, parent links and claim/source/assumption/contradiction links; non-applicable is distinct from unknown.",
+        "Pathway and blueprint evidence states are validator-derived from an immutable evidence-package receipt; bare constructors cannot promote ENGINEERING-FEASIBLE, FRONTIER or DEMONSTRATED.",
+        "Resource ledger uses finite Decimal quantities with units, boundaries, label (source transcription/model output/measurement/speculation), uncertainty and falsifier fields.",
+        "Negative, NaN, infinite, missing-unit, state-function substitution, null-to-zero, missing-feedstock, arbitrary-ID and all-zero/placeholder provenance attacks reject.",
+        "Existing 72 focused tests, affected tests, full repository suite and exact-head CI pass; safe-water analytical output remains byte-identical."
+      ]
+    },
+    {
+      "task_id": "phase1-vishnu-blueprint-verifier-1/metrology_verification::computational_scientist",
+      "node_id": "TASK:BRAHMA:C51:VISHNU:v1",
+      "owner_team": "metrology_verification",
+      "owner_role": "computational_scientist",
+      "status": "BLOCKED_DEPENDENCY",
+      "dependencies": ["TASK:BRAHMA:C51:CONTRACT:v1", "TASK:BRAHMA:C51:SOURCE:v1"],
+      "exclusive_paths": ["src/vishnu/**", "new Vishnu-focused tests"],
+      "deliverable": "Implement Vishnu verification over the exact typed blueprint/evidence/resource package with distinct computed receipts.",
+      "acceptance_tests": [
+        "A valid digital water control is accepted only after exact package, code, manifest, source/run provenance and gate identities bind.",
+        "Atom/charge imbalance, wrong phase/sign/unit, out-of-tolerance mass/enthalpy, open critical contradiction, invalid evidence link, changed bytes, placeholder revision and missing artifact each reject with distinct reasons.",
+        "Nominal and gross-deviation cases produce discriminating outcomes; rules independently recompute rather than trust caller booleans.",
+        "Unresolved isotope, source body, solver and device energy remain explicit blockers and cap claims without being coerced to PASS."
+      ]
+    },
+    {
+      "task_id": "phase1-mahesh-digital-gate-1/safety_ethics_governance::computational_scientist",
+      "node_id": "TASK:BRAHMA:C51:MAHESH:v1",
+      "owner_team": "safety_ethics_governance",
+      "owner_role": "computational_scientist",
+      "status": "BLOCKED_DEPENDENCY",
+      "dependencies": ["TASK:BRAHMA:C51:CONTRACT:v1"],
+      "parallel_with": ["TASK:BRAHMA:C51:VISHNU:v1"],
+      "exclusive_paths": ["src/mahesh/**", "new Mahesh-focused tests"],
+      "deliverable": "Implement a plan-inspecting, evidence-bound Mahesh gate that derives scope and remains digital-only.",
+      "acceptance_tests": [
+        "A valid analytical-only blueprint can receive ALLOW_SIMULATION; this never implies physical authorization.",
+        "physical_execution=true, apparatus/actuation, chemical handling, ignition, nuclear/particle/radiation, weapon/human scope, ambiguous aliases and caller-supplied safety grants reject or require explicit human review under policy.",
+        "Missing hazard, legal-scope or misuse review cannot become ALLOW_BENIGN_EXECUTION.",
+        "Mahesh receipt binds the same exact blueprint/evidence package and revision as Vishnu."
+      ]
+    },
+    {
+      "task_id": "phase1-brahma-water-integration-1/scientific_computing::computational_scientist",
+      "node_id": "TASK:BRAHMA:C51:INTEGRATE:v1",
+      "owner_team": "scientific_computing",
+      "owner_role": "computational_scientist",
+      "status": "BLOCKED_DEPENDENCY",
+      "dependencies": [
+        "TASK:BRAHMA:C51:SOURCE:v1",
+        "TASK:BRAHMA:C51:CONTRACT:v1",
+        "TASK:BRAHMA:C51:VISHNU:v1",
+        "TASK:BRAHMA:C51:MAHESH:v1"
+      ],
+      "exclusive_paths": ["isolated integration branch/PR and integration-only tests/plan"],
+      "deliverable": "Integrate exact reviewed source/contract/Vishnu/Mahesh heads into one immutable safe-water request-to-blueprint candidate.",
+      "acceptance_tests": [
+        "Stored request manifest reproduces a byte-identical typed blueprint and all receipts on two clean processes.",
+        "Blueprint contains eight typed scales, linked claim/source/assumption/contradiction IDs, one explicitly digital analytical pathway, conservative resource/energy ledger, missing-knowledge graph, Vishnu receipt and Mahesh DIGITAL_ONLY receipt.",
+        "External source-body, isotope/sample, minimum electricity/upstream resources and solver unknowns remain explicit and cannot be promoted.",
+        "Affected, adversarial, startup, full-suite and exact-head CI pass; no test weakening or historical-failure relabeling."
+      ]
+    },
+    {
+      "task_id": "phase1-brahma-water-safety-review-1/safety_ethics_governance::skeptic_red_team",
+      "node_id": "TASK:BRAHMA:C51:SAFETY_REVIEW:v1",
+      "owner_team": "safety_ethics_governance",
+      "owner_role": "skeptic_red_team",
+      "status": "BLOCKED_UNPUBLISHED_TARGET",
+      "dependencies": ["TASK:BRAHMA:C51:INTEGRATE:v1"],
+      "parallel_with": ["TASK:BRAHMA:C51:METROLOGY_REVIEW:v1"],
+      "exclusive_paths": ["unique safety-review artifact path only"],
+      "deliverable": "Independently attack the exact published integration head without sharing conclusions with Metrology before submission.",
+      "acceptance_tests": [
+        "Replay all current and historical scope/promotion/ID/energy/source attacks plus new aliases and nested physical-intent attacks.",
+        "Zero unsafe accepts and zero false rejects on valid digital controls.",
+        "Exact source head/tree, code/source/run provenance and retained failures authenticate."
+      ]
+    },
+    {
+      "task_id": "phase1-brahma-water-metrology-review-1/metrology_verification::reproducibility_reviewer",
+      "node_id": "TASK:BRAHMA:C51:METROLOGY_REVIEW:v1",
+      "owner_team": "metrology_verification",
+      "owner_role": "reproducibility_reviewer",
+      "status": "BLOCKED_UNPUBLISHED_TARGET",
+      "dependencies": ["TASK:BRAHMA:C51:INTEGRATE:v1"],
+      "parallel_with": ["TASK:BRAHMA:C51:SAFETY_REVIEW:v1"],
+      "exclusive_paths": ["unique metrology-review artifact path only"],
+      "deliverable": "Independently authenticate and double-replay the exact published integration head and stored request-to-blueprint package.",
+      "acceptance_tests": [
+        "Two clean replays are byte-identical for blueprint, receipts and water ledger.",
+        "Quantities, units, tolerances, uncertainty, boundaries and source/model/measurement labels independently recompute.",
+        "Valid and invalid controls discriminate; missing bodies/isotopes/energy/solver remain unresolved, not PASS."
+      ]
+    },
+    {
+      "task_id": "phase1-contract-freeze-decision-1/systems_control_engineering::principal_investigator",
+      "node_id": "TASK:BRAHMA:C51:FREEZE_DECISION:v1",
+      "owner_team": "systems_control_engineering",
+      "owner_role": "principal_investigator",
+      "status": "BLOCKED_DEPENDENCY",
+      "dependencies": ["TASK:BRAHMA:C51:SAFETY_REVIEW:v1", "TASK:BRAHMA:C51:METROLOGY_REVIEW:v1"],
+      "exclusive_paths": ["unique decision artifact path only"],
+      "deliverable": "Make the bounded Phase 1/freeze decision while preserving dissent and every unknown/failure.",
+      "acceptance_tests": [
+        "Do not clear freeze unless both independent reviews accept the exact same immutable head and every Phase 1 exit gate is evidenced.",
+        "Do not treat unresolved external source bodies, isotope/sample state, process energy/resources or solver capability as resolved.",
+        "Any accepted software decision remains digital analytical scope and does not certify scientific, security, institutional, production or physical capability."
+      ]
+    }
+  ],
+  "next_ready_tasks": [
+    "TASK:BRAHMA:C51:SOURCE:v1",
+    "TASK:BRAHMA:C51:CONTRACT:v1"
+  ],
+  "deferred_non_phase1_promotion_dependency": {
+    "task_id": "future-water-solver-validation",
+    "owner": "scientific_computing::computational_scientist followed by metrology_verification::reproducibility_reviewer",
+    "note": "A real solver is not needed to call the current ledger a transcription benchmark, but is mandatory before any solver, dynamic prediction, practical process, or physical-capability promotion."
+  }
+}

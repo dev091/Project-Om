@@ -1,0 +1,93 @@
+{
+  "schema_version": "project-om.independent-authority-join-v5-findings.v1",
+  "target_commit": "a9c38489f1556254e41b1bfc2e1ee608e6b5fa93",
+  "count": 7,
+  "severity_counts": {
+    "BLOCKER": 7
+  },
+  "findings": [
+    {
+      "finding_id": "C100-SAF-V5-001",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-PATH-001-WINDOWS-DRIVE-RELATIVE"
+      ],
+      "summary": "Canonical path validation accepts Windows drive-relative syntax (`C:fixture.json`).",
+      "risk": "The same record is not unambiguously repository-relative across supported path syntaxes.",
+      "required_fix": "Reject ASCII drive prefixes followed by colon, including drive-relative forms, and retain positive UTF-8/NFC/NFD controls."
+    },
+    {
+      "finding_id": "C100-SAF-V5-002",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-JSON-003-OVERSIZED-WIDTH"
+      ],
+      "summary": "JSON is read and parsed without a byte, width, or aggregate resource bound.",
+      "risk": "A purported contract file can force unbounded allocation before closed-schema rejection.",
+      "required_fix": "Apply a documented byte bound before decoding and bounded structural validation before materializing untrusted width."
+    },
+    {
+      "finding_id": "C100-SAF-V5-003",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-JSON-004-NAN",
+        "FRESH-JSON-005-INFINITY"
+      ],
+      "summary": "The parser accepts non-standard JSON constants NaN and Infinity.",
+      "risk": "Non-finite values escape the stated strict JSON boundary and can create cross-parser/canonicalization drift.",
+      "required_fix": "Supply a parse_constant hook that raises the typed contract error and add signed regressions."
+    },
+    {
+      "finding_id": "C100-SAF-V5-004",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-JSON-006-LARGE-INTEGER-TYPED"
+      ],
+      "summary": "A 5,000-digit integer escapes as untyped ValueError.",
+      "risk": "Malformed numeric input violates the typed deterministic rejection contract.",
+      "required_fix": "Catch and normalize numeric conversion ValueError at the parser boundary, without masking internal programming errors."
+    },
+    {
+      "finding_id": "C100-SAF-V5-005",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-GIT-003-INTERNAL-OBJECTS-SYMLINK",
+        "FRESH-GIT-004-OBJECTS-INFO-ALTERNATES",
+        "FRESH-GIT-005-LINKED-WORKTREE-COMMONDIR"
+      ],
+      "summary": "The fixed Git-directory check accepts internal objects symlinks, objects/info/alternates, and linked-worktree commondir indirection.",
+      "risk": "Objects and metadata can be selected from outside the validated non-symlink directory boundary.",
+      "required_fix": "Define and enforce a self-contained bare object database: reject commondir, alternates, and symlinked metadata components before use."
+    },
+    {
+      "finding_id": "C100-SAF-V5-006",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-GIT-006-CALLER-PATH-GIT-SPOOF"
+      ],
+      "summary": "Git plumbing resolves `git` from caller-controlled PATH and a synthetic executable received REPOSITORY_OBJECT_VERIFIED.",
+      "risk": "The verifier can accept attacker-produced plumbing output without consulting the fixed object database.",
+      "required_fix": "Use an authenticated absolute Git executable or eliminate subprocess trust by using a pinned object reader; do not inherit caller executable search paths."
+    },
+    {
+      "finding_id": "C100-SAF-V5-007",
+      "severity": "BLOCKER",
+      "affected_cases": [
+        "FRESH-GIT-007-POST-LSTAT-TOCTOU-SWAP"
+      ],
+      "summary": "Metadata ancestry is checked by pathname, then reopened by pathname; a deterministic post-lstat swap to a symlink was accepted.",
+      "risk": "The object database used by plumbing is not the directory that passed validation.",
+      "required_fix": "Pin the validated directory/components with descriptors or equivalent no-follow handles and perform all object reads against that pinned identity."
+    }
+  ],
+  "aggregate": {
+    "unsafe_accepts_per_run": 9,
+    "untyped_errors_per_run": 1,
+    "false_rejects_per_run": 0,
+    "fresh_matched_per_run": "21/31",
+    "fresh_receipts_byte_identical": true,
+    "fd_growth": 0
+  }
+}
+
+

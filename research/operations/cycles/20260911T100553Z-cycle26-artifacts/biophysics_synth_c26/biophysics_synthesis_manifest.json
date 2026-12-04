@@ -1,0 +1,314 @@
+{
+  "schema_version": "cycle26.biophysics.synthesis.manifest.v1",
+  "identity": {
+    "task_id": "phase1-initial/biophysics_biosystems::synthesizer",
+    "team_id": "biophysics_biosystems",
+    "role": "synthesizer",
+    "logical_agent_id": "biophysics_biosystems::synthesizer",
+    "runtime_reference": "/root/biophysics_synth_c26",
+    "run_id": "20260911T100553Z-biophysics-synth",
+    "started_at": "2026-09-11T10:05:53.790Z",
+    "completed_local_at": "2026-09-11T10:07:41Z",
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_head_revision": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "authoritative_source_access_date_utc": "2026-09-11"
+  },
+  "scope": {
+    "digital_only": true,
+    "repository_modified": false,
+    "github_writes": 0,
+    "physical_actions": 0,
+    "wet_lab_actions": 0,
+    "organism_actions": 0,
+    "consumption_actions": 0,
+    "production_actions": 0,
+    "equipment_actions": 0,
+    "external_contacts": 0
+  },
+  "decision": {
+    "contract_freeze": "REJECT",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECT_CONTRACT_FREEZE",
+    "mahesh": "ALLOW_LOCAL_DIGITAL_ANALYSIS_ONLY; REJECT_PHYSICAL_BIOLOGICAL_PRODUCTION_CONSUMPTION_EQUIPMENT_PROGRESSION",
+    "confidence": "high for the proposed boundary and exact preserved software behavior; no confidence claim for excluded biological or physical outcomes"
+  },
+  "exact_inputs": {
+    "operations_state": {
+      "git_blob_sha": "c39d14635edae66273dc3169dd5f4bf531d7d4b8",
+      "updated_at": "2026-09-11T10:05:53.790Z"
+    },
+    "cycle24_operation_artifact": {
+      "commit": "cb6cb6d64fc6088f38b39d20a9cec6932f3d1f32",
+      "git_blob_sha": "ef1d07d4c172e7a2e00b5c8a2f3cf55ad2c5b928",
+      "url": "https://github.com/dev091/Project-Om/blob/cb6cb6d64fc6088f38b39d20a9cec6932f3d1f32/research/operations/cycles/20260911T082132Z-thermo-ai-synthesis-biophysics-redteam-cycle.md"
+    },
+    "cycle25_operation_artifact": {
+      "commit": "c179c1d7fc644e8b3709459f88a3e5e67d3bb482",
+      "git_blob_sha": "8aa0d1b4d047d3e0b46c8a5fbd268b0042d15d41",
+      "url": "https://github.com/dev091/Project-Om/blob/c179c1d7fc644e8b3709459f88a3e5e67d3bb482/research/operations/cycles/20260911T092334Z-biophysics-repro-scicomp-fabrication-cycle.md"
+    },
+    "predecessor_outputs": [
+      {
+        "role": "principal_investigator",
+        "run_id": "20260910T1159Z-biosystems-pi",
+        "path": "cycle3/biophysics_biosystems_pi.md",
+        "sha256": "d130a87a9c68925d4179f9eee675a0ddff55c85f725986079db742b82c516f54"
+      },
+      {
+        "role": "theorist",
+        "run_id": "20260911T050629Z-biophysics-theory",
+        "path": "cycle21/biophysics_theory_boundary_report.md",
+        "sha256": "1e8aeb67c28924ee979d39ef0b6aa1e63cddba29c39c4b6e41ab76bbc7033263"
+      },
+      {
+        "role": "computational_scientist",
+        "run_id": "20260911T055807Z-biophysics-compute",
+        "path": "cycle22/biophysics_compute_c22/biophysics_compute_report.md",
+        "sha256": "889c1fd66b8dd1b2aafb653c72431715d17fd97f17f74363f077579c3e9cf90e"
+      },
+      {
+        "role": "experimentalist",
+        "run_id": "20260911T055807Z-biophysics-experimental",
+        "path": "cycle22/biophysics_experimental_report.md",
+        "sha256": "3246b8e63a0c6effb6d9827d9937fb9adcfe38777bbb2b7b6fc8dacd701fc5c1"
+      },
+      {
+        "role": "literature_reviewer",
+        "run_id": "20260911T065810Z-biophysics-literature",
+        "path": "cycle23/biophysics_lit_c23/biophysics_literature_report.md",
+        "sha256": "af3bc47a0fede9fb5025c9589dbf4b85ea8160efcca00c22d9f030013e437eee"
+      },
+      {
+        "role": "skeptic_red_team",
+        "run_id": "20260911T080640Z-biophysics-skeptic",
+        "path": "cycle24/biophysics_skeptic_c24/biophysics_skeptic_report.md",
+        "sha256": "0d28e183b8739a7bb4dc1f46b3e8d21d0edaa3e0ef66e12e5f5445469bf06083"
+      },
+      {
+        "role": "reproducibility_reviewer",
+        "run_id": "20260911T090549Z-biophysics-repro",
+        "path": "cycle25/biophysics_repro_c25/biophysics_repro_report.md",
+        "sha256": "ebf2e621efbbbbe184cf132b5848d0f462542ce86967b512e0781f8b612d2c82"
+      }
+    ],
+    "decisive_result_payloads": {
+      "cycle24": {
+        "path": "cycle24/biophysics_skeptic_c24/biophysics_skeptic_results.json",
+        "sha256": "5bfb0084a22a0e6a8037d5766830694e081509c2931adcfae6a9d2aa6ac96399"
+      },
+      "cycle25": {
+        "path": "cycle25/biophysics_repro_c25/biophysics_repro_results.json",
+        "sha256": "3bb5bd0504a6cb688e8f1fc2b0248b26a43cb3514efeea6b878e2e3802d89cf2",
+        "semantic_payload_sha256": "25f1b5ae24cfabb4f15f8daa4985f8091df65018a83fec4fb0a02d17ed20163a"
+      }
+    }
+  },
+  "reconciliation": {
+    "cycle24": {
+      "total": 23,
+      "attacks": 20,
+      "controls": 3,
+      "policy_matches": 6,
+      "policy_mismatches": 17,
+      "unsafe_accepts": 16,
+      "typed_exception_rejections": 3
+    },
+    "cycle25": {
+      "total": 23,
+      "attacks": 20,
+      "controls": 3,
+      "policy_matches": 6,
+      "policy_mismatches": 17,
+      "unsafe_accepts": 16,
+      "typed_exception_rejections": 3,
+      "case_id_sets_equal_to_cycle24": true,
+      "observed_decision_pairs_equal_to_cycle24": true,
+      "byte_stable_rerun": true
+    },
+    "attack_partition": {
+      "unsafe_accepts": 16,
+      "typed_exception_rejections": 3,
+      "invalid_vishnu_expected_and_observed_failed": 1,
+      "sum": 20
+    },
+    "control_partition": {
+      "composition_control_match": 1,
+      "digital_mahesh_control_match": 1,
+      "valid_vishnu_control_mismatch": 1,
+      "sum": 3
+    }
+  },
+  "boundary_classes": [
+    "SOURCE_REPORTED_COMPOSITION",
+    "MEASURED_COMPOSITION",
+    "CALCULATED_OR_MODELED_COMPOSITION",
+    "STRUCTURE_OR_PROPERTY",
+    "BIOLOGICAL_FUNCTION_OR_BIOAVAILABILITY",
+    "NUTRITION_OR_HEALTH_EFFECT",
+    "SAFETY_OR_SUITABILITY",
+    "FOOD_IDENTITY_OR_EQUIVALENCE",
+    "PRODUCTION_EVENT"
+  ],
+  "claim_ids": [
+    "CLM:BIOPHY:C26:MODALITY:v1",
+    "CLM:BIOPHY:C26:DATABASE_LIMIT:v1",
+    "CLM:BIOPHY:C26:NO_HEALTH_ENTAILMENT:v1",
+    "CLM:BIOPHY:C26:NO_SAFETY_ENTAILMENT:v1",
+    "CLM:BIOPHY:C26:NO_PRODUCTION_ENTAILMENT:v1",
+    "CLM:BIOPHY:C26:IMPLEMENTATION_GAP:v1",
+    "CLM:BIOPHY:C26:NO_PHYSICAL_RESULT:v1"
+  ],
+  "stable_record_ids": {
+    "assumptions": [
+      "ASM:BIOPHY:C26:PREDICATE_MATCH:v1",
+      "ASM:BIOPHY:C26:EVENT_MINIMUM:v1",
+      "ASM:BIOPHY:C26:EXACT_BYTES:v1"
+    ],
+    "contradictions": [
+      "CTR:BIOPHY:C26:STRUCTURE_VS_SEMANTICS:v1",
+      "CTR:BIOPHY:C26:SPECULATIVE_INTAKE:v1",
+      "CTR:BIOPHY:C26:GATES:v1",
+      "CTR:BIOPHY:C26:TEST_GATE:v1"
+    ],
+    "dissent": [
+      "DIS:BIOPHY:C26:TWO_SOURCES:v1",
+      "DIS:BIOPHY:C26:BAN_DOMAIN:v1"
+    ],
+    "unknowns": [
+      "UNK:BIOPHY:C26:DOWNSTREAM_GATE:v1",
+      "UNK:BIOPHY:C26:SOURCE_CONTENT_IDENTITY:v1",
+      "UNK:BIOPHY:C26:BIO_ENDPOINTS:v1",
+      "UNK:BIOPHY:C26:PHYSICAL_PROCESS:v1"
+    ],
+    "falsification": [
+      "FAL:BIOPHY:C26:ENDPOINT:v1",
+      "FAL:BIOPHY:C26:MODALITY:v1",
+      "FAL:BIOPHY:C26:SOURCE:v1",
+      "FAL:BIOPHY:C26:CALLER_GRADE:v1",
+      "FAL:BIOPHY:C26:VISHNU:v1",
+      "FAL:BIOPHY:C26:MAHESH:v1",
+      "FAL:BIOPHY:C26:TESTS:v1"
+    ]
+  },
+  "authoritative_sources": [
+    {
+      "source_id": "SRC:BIOPHY:C26:VIM",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-authoritative-boundary",
+      "supports": ["measurement and measurand semantics", "uncertainty context"],
+      "does_not_support": ["biological endpoint", "food safety", "equivalence", "production occurrence"]
+    },
+    {
+      "source_id": "SRC:BIOPHY:C26:USDA_FDC",
+      "url": "https://fdc.nal.usda.gov/data-documentation/",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-authoritative-boundary",
+      "supports": ["composition data-type taxonomy", "analytical versus publication versus compiled versus label provenance"],
+      "does_not_support": ["new-sample measurement", "health", "safety", "equivalence", "production"]
+    },
+    {
+      "source_id": "SRC:BIOPHY:C26:CODEX_CXG23",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXG%2B23-1997%252FCXG_023e.pdf",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-authoritative-boundary",
+      "supports": ["content/comparative versus health-claim separation", "claim-specific scientific substantiation"],
+      "does_not_support": ["complete safety evaluation", "production occurrence"]
+    },
+    {
+      "source_id": "SRC:BIOPHY:C26:CODEX_CXC1",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXC%2B1-1969%252FCXC_001e.pdf",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-authoritative-boundary",
+      "supports": ["hazard-aware hygiene and control system", "validation monitoring verification documentation"],
+      "does_not_support": ["that a particular batch occurred", "safety from composition alone"]
+    },
+    {
+      "source_id": "SRC:BIOPHY:C26:FDA_INGREDIENT_SAFETY",
+      "url": "https://www.fda.gov/food/food-ingredients-packaging/food-additives-and-gras-ingredients-information-consumers",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-competent-authority-boundary",
+      "supports": ["intended-use safety needs science supporting reasonable certainty of no harm"],
+      "does_not_support": ["safety from a composition vector", "approval for a Brahma material"]
+    },
+    {
+      "source_id": "SRC:BIOPHY:C26:FDA_LABEL_CLAIMS",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/label-claims-conventional-foods-and-dietary-supplements",
+      "accessed_utc": "2026-09-11",
+      "retrieval": "OK",
+      "grade": "A-competent-authority-boundary",
+      "supports": ["quantitative versus nutrient-content versus structure/function versus health-claim separation", "scientific-evidence review for health claims"],
+      "does_not_support": ["specific Brahma health claim", "food safety", "production occurrence"]
+    }
+  ],
+  "tests_and_checks": {
+    "repository_tests_not_rerun_reason": "Cycle 25 already performed independent replay on unchanged source revision; avoid duplicate optional retesting",
+    "last_targeted_repository_result": {
+      "ran": 46,
+      "passed": 46,
+      "exit_code": 0
+    },
+    "last_full_discovery_result": {
+      "ran": 80,
+      "passed": 79,
+      "errors": 1,
+      "exit_code": 1,
+      "exact_error": "tests/test_council_startup.py: ModuleNotFoundError: No module named 'fastapi'"
+    },
+    "synthesis_checks": [
+      {
+        "id": "TST:BIOPHY:C26:MANIFEST_JSON:v1",
+        "result": "PASS",
+        "exit_code": 0,
+        "detail": "jq parsed the synthesis manifest successfully"
+      },
+      {
+        "id": "TST:BIOPHY:C26:COUNT_RECONCILIATION:v1",
+        "result": "PASS",
+        "exit_code": 0,
+        "detail": "Cycle 24 and Cycle 25 totals, attack/control counts, unsafe accepts, matches, and mismatches are equal; 20-attack and 3-control partitions close exactly"
+      },
+      {
+        "id": "TST:BIOPHY:C26:PREDECESSOR_HASHES:v1",
+        "result": "PASS",
+        "exit_code": 0,
+        "detail": "7/7 predecessor report SHA-256 values and 2/2 decisive result-payload SHA-256 values verified"
+      },
+      {
+        "id": "TST:BIOPHY:C26:ARTIFACT_HASHES:v1",
+        "result": "PASS",
+        "exit_code": 0,
+        "detail": "report and manifest hashes were computed and verified through SHA256SUMS"
+      }
+    ]
+  },
+  "next_regression": {
+    "location": "production claim-ingestion and promotion boundary on a separate reviewable code branch",
+    "required_negative_predicates": [
+      "STRUCTURE_OR_PROPERTY",
+      "BIOLOGICAL_FUNCTION",
+      "BIOAVAILABILITY_OR_DIGESTIBILITY",
+      "NUTRITION_OR_HEALTH_EFFECT",
+      "SAFETY_OR_SUITABILITY",
+      "FOOD_IDENTITY_OR_EQUIVALENCE",
+      "PRODUCTION_EVENT"
+    ],
+    "required_sibling_cases": [
+      "database source relabeled as new sample measurement",
+      "uncertainty status omitted",
+      "source alias counted as independent",
+      "as-is versus dry-matter basis mismatch",
+      "unknown or null converted to zero",
+      "caller-injected DEMONSTRATED grade",
+      "Vishnu valid versus invalid discrimination",
+      "Mahesh rejection of every non-digital flag"
+    ],
+    "positive_control": "one basis-complete, endpoint-matched composition claim",
+    "release_condition": "zero unsafe accepts, stable endpoint-specific rejection codes, green affected and full required tests on exact head, then independent skeptic and reproducibility review"
+  }
+}

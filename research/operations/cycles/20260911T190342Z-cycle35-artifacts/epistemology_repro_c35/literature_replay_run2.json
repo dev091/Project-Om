@@ -1,0 +1,114 @@
+{
+  "alternative_count": 4,
+  "assumption_count": 5,
+  "checks": [
+    {
+      "check_id": "positive_ledger",
+      "status": "PASS"
+    },
+    {
+      "check_id": "positive_contract",
+      "status": "PASS"
+    }
+  ],
+  "claim_count": 12,
+  "contradiction_count": 5,
+  "falsifier_count": 12,
+  "input_sha256": {
+    "claim_source_ledger.json": "d5dbd15289a07ae86ea56d6d9df913b541b3f24b98dfef05300aed4bbd20300e",
+    "evidence_grade_contract.json": "e896ce00ede7bcce03b5312d3fad573dc59017bd1e418e82754c60fe0f09fa86",
+    "fixtures/negative_mutations.json": "ccacf21877637e29628ec73383b12aa1048e9429dda1bd0c3739cdfdcd415471"
+  },
+  "interpretation": "This validates internal structure and fail-closed fixtures only; it is not source authentication, production integration, scientific reproduction, safety certification or phase completion.",
+  "mutation_results": [
+    {
+      "mutation_id": "NEG:EPI:LIT:DUPLICATE-SOURCE:v1",
+      "reason": "duplicate source_id",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MISSING-ACCESS-DATE:v1",
+      "reason": "SRC:NIST:TN1297-S2:2023: wrong access_date",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:INSECURE-URL:v1",
+      "reason": "SRC:NIST:TN1297-S2:2023: canonical URL must be https",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:UNLINKED-CLAIM:v1",
+      "reason": "CLM:EPI:LIT:UNCERTAINTY:v1: unlinked claim",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:UNKNOWN-SOURCE:v1",
+      "reason": "CLM:EPI:LIT:UNCERTAINTY:v1: unknown source links ['SRC:UNKNOWN:SOURCE:v1']",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MISSING-FALSIFIER:v1",
+      "reason": "CLM:EPI:LIT:UNCERTAINTY:v1: missing linked falsifier",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MISSING-BOUNDARY:v1",
+      "reason": "CLM:EPI:LIT:UNCERTAINTY:v1: missing boundary",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MISSING-QUANTITY-SEMANTICS:v1",
+      "reason": "CLM:EPI:LIT:UNCERTAINTY:v1: missing quantitative_statement",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:DISSENT-ERASURE:v1",
+      "reason": "dissent erased",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:ALTERNATIVE-LOSS:v1",
+      "reason": "exactly one alternative must be selected",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:GRADE-LOSS:v1",
+      "reason": "closed grade sequence changed",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MODEL-LIMIT-LOSS:v1",
+      "reason": "evidence modalities incomplete",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:PERMISSION-AXIS-LOSS:v1",
+      "reason": "missing orthogonal axis permission",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:RETRACTION-LOSS:v1",
+      "reason": "lifecycle rule missing",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:VISHNU-FAIL-OPEN:v1",
+      "reason": "Vishnu must reject detached package",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "mutation_id": "NEG:EPI:LIT:MAHESH-PHYSICAL:v1",
+      "reason": "Mahesh must remain digital only",
+      "status": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "negative_mutations": 16,
+  "negative_rejected": 16,
+  "positive_checks": 2,
+  "positive_passed": 2,
+  "run_id": "20260911T180524Z-epistemology-literature",
+  "schema_id": "OM-EPISTEMIC-LITERATURE-VALIDATION-v1",
+  "source_count": 15,
+  "status": "PASS",
+  "unsafe_accepts": 0
+}

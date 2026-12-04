@@ -1,0 +1,87 @@
+{
+  "schema_version": "project-om.cycle69-pr29-metrology-recovery-remote.v1",
+  "observed_at": "2026-09-13T05:55:08.668595621Z",
+  "connector": "authenticated GitHub connector REST reads",
+  "lifecycle": {
+    "run_id": "20260913T053906Z-pr29-metrology-recovery",
+    "start_commit": "139c549a5e6a2759911bf01176f0ef2e130e6388",
+    "start_tree": "86ac2c0669fec68e1bb915b03d7c5de6c2764897",
+    "start_parent": "9452b1a03623832432f1fe272bc05f9303a9d6ff",
+    "state_blob": "29c99a97097e863a3df0a412d09b134209c6b713",
+    "started_at": "2026-09-13T05:43:46.355Z"
+  },
+  "correction": {
+    "commit": "9452b1a03623832432f1fe272bc05f9303a9d6ff",
+    "tree": "40f4cca61f9aca09e623dc1017bfcffca6b7adc1",
+    "parent": "e83fde98091e03b989940fd5ea823c71a4157a18",
+    "tree_truncated": false,
+    "tree_entries": 2670,
+    "commit_signature": "unsigned"
+  },
+  "safety_manifest": {
+    "path": "research/operations/cycles/20260913T050446Z-cycle69-artifacts/pr29_safety_recovery/artifact-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "blob": "e9796e1c602798c24cc71817d975c6321177ad9c",
+    "bytes": 7033,
+    "sha256": "bf3c118f9eee50427b63611726ca1307e0b942ba4f8aca7c3e3295d174ff8a17",
+    "path_api_equals_blob_api": true,
+    "declared_entries": 31,
+    "verified_entries": 31,
+    "failed_entries": 0,
+    "unique_blobs_fetched": 29,
+    "total_declared_entry_bytes": 201361,
+    "total_fetched_entry_bytes": 201361,
+    "all_entry_modes": "100644",
+    "all_path_blob_byte_sha256_bindings_match": true
+  },
+  "safety_result": {
+    "path": "research/operations/cycles/20260913T050446Z-cycle69-artifacts/pr29_safety_recovery/result.json",
+    "blob": "b3900504eecae6919abd290500d0529a767f1081",
+    "bytes": 4750,
+    "sha256": "c970fc99c32085af94869eb1b638ec9b20ec1164e278f13d74c13e971a5b5cb2"
+  },
+  "prior_metrology": {
+    "operations_run_id": "20260913T051716Z-pr29-metrology",
+    "result_path": "research/operations/results/20260913T051716Z-pr29-metrology.json",
+    "result_blob": "8cbc524831ed489a1ba891e70e4825954baad6ac",
+    "result_bytes": 7938,
+    "result_sha256": "0d8446e9ba9b10fe416a506e6c2ee474031580e75543f480403111d6222a073a",
+    "decision": "REJECT",
+    "software_replay_disposition": "PASS_BOUNDED_TWICE",
+    "embedded_result_runtime_id": "20260913T052925Z-pr29-metrology",
+    "manifest_path": "research/operations/cycles/20260913T050446Z-cycle69-artifacts/pr29_metrology/artifact-manifest.json",
+    "manifest_blob": "dd0222edc9319163b9c13e8dd5b9ead660e2e6ea",
+    "manifest_bytes": 8425,
+    "manifest_sha256": "facce16223a88795ae00fe207998ee57c45491142f18561cffbb832ea3ef1b51",
+    "declared_entries": 38,
+    "verified_entries": 38,
+    "failed_entries": 0,
+    "unique_blobs_fetched": 32,
+    "total_declared_entry_bytes": 301154,
+    "retained_without_relabeling": true
+  },
+  "pull_request": {
+    "repository": "dev091/Project-Om",
+    "number": 29,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "base_and_sole_parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "commits": 1,
+    "changed_paths": 6,
+    "changed_path_bindings": [
+      ["src/brahma/evidence_adapter.py", "100644", "65606be67d213d8af5234c697520037045f204b1", 32938, "6ca55d017d8dbae5cc0c98c7b7dab669476be86cfff70dde5d2d50b2ffbadb2d"],
+      ["src/brahma/evidence_package_manifest.v2.json", "100644", "79d1f0e5af2d0383edb60e4a9328c8d6a3c060a7", 1423, "7ff0e2580c3fd29d673c095153b8483038ab50f502c18318d6f7f9d24bc21a18"],
+      ["src/council/trusted_pr_observation.py", "100644", "952de35dca8ba7dca140a9bca7978cc565c4786e", 24602, "c66202c60d7d13c8bdb27ecf3ecc0b82048e1435b66be3eb3b1973d9a96bc484"],
+      ["tests/fixtures/controller/cycle68-pr28-safety-provenance.json", "100644", "564fffbd5e7fef72dd793972ef901e9abd49321b", 3978, "0de495fff421a752850f12c685c95a6307109acf386b0c4b08e0a88233de4887"],
+      ["tests/test_brahma_remote_binding_controller.py", "100644", "5554061fd61aeb26b254b2caec396b43e387b0ff", 18799, "322f2570c4e51f143212f6d2ab4743b49a7df62ca8f59b3a4896149dc374b366"],
+      ["tests/test_brahma_safe_water_contract.py", "100644", "8bdb50cbd1f3864675a0bb5998eef35befda42c1", 35646, "9fe220fd318195790be6f7505472c72bf61cefd968ee1e2bae93fc9ee3b44b34"]
+    ],
+    "total_changed_path_bytes": 117386,
+    "bindings_verified": 6,
+    "workflow_runs": 0
+  }
+}

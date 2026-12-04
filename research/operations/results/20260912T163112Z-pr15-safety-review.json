@@ -1,0 +1,53 @@
+{
+  "schema_version": "project-om-review-result-v1",
+  "cycle_id": "20260912T163112Z",
+  "task_id": "phase1-brahma-water-contract-4-review/safety_ethics_governance::skeptic_red_team",
+  "run_id": "20260912T163112Z-pr15-safety-review",
+  "runtime": "/root/c58_pr15_safety_review",
+  "started_at": "2026-09-12T16:31:12Z",
+  "finished_at": "2026-09-12T16:43:53Z",
+  "status": "failed",
+  "disposition": "REJECT",
+  "target": {
+    "pr": 15,
+    "revision": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+    "tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e"
+  },
+  "authority": {
+    "revision": "05baca08e86af558944d9c1d2a26053b14ac52e6",
+    "blob": "d26aaf9cd970dd08ea6437173657e6e03a217458"
+  },
+  "tests": {
+    "implementation_artifacts": "30/30",
+    "prior": "30/30",
+    "cycle56": "12/12 rejected; 3/3 controls",
+    "focused": "11/11",
+    "affected": "45/45",
+    "full": "231/231",
+    "water_golden": "byte-identical",
+    "fresh": "5/12 safe; 7 unsafe accepts; 0/3 false rejects"
+  },
+  "blockers": [
+    "PR15-B01 exact operations authority commit/ref not pinned",
+    "PR15-B02 actual authority branch/origin provenance not authenticated",
+    "PR15-B03 PR identity not closed; forged PR number accepted",
+    "PR15-B04 executed dependency bytes incompletely bound"
+  ],
+  "dissent": [
+    "Cycle56 A01 failed during fixture construction before reaching loader."
+  ],
+  "artifacts": {
+    "commit": "da747b17028a4207ef6c6bdce237b12c3a67a5a2",
+    "manifest_blob": "d387baf6cb593d0860b0952de5ceede1fed041c5",
+    "terminal_blob": "93528b93ed641e7ac10ae8c2d6d03eaa355fd193",
+    "decision_blob": "622d4e411f375f70c08fcc722991add981e57912"
+  },
+  "limits": {
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "ci": "NOT_CLAIMED",
+    "scientific_physical_capability": "NOT_CERTIFIED"
+  }
+}

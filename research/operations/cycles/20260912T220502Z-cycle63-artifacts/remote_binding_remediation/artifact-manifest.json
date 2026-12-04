@@ -1,0 +1,50 @@
+{
+  "schema_version": "project-om.cycle63-specialist-artifact-manifest.v1",
+  "runtime_id": "20260912T220502Z-pr23-remote-binding-remediation",
+  "root": "cycle63/remote_binding_remediation",
+  "decision": "DECISION.md",
+  "result": "result.json",
+  "run": "RUN.json",
+  "source_provenance": "source-provenance.json",
+  "failures": "failure-preservation.json",
+  "terminal": "terminal.txt",
+  "connector_observation": "remote-observation.json",
+  "connector_aggregation": "external-aggregation.json",
+  "matrices": [
+    "targeted-matrix.json",
+    "fresh-filesystem-results.json",
+    "replay-cycle56.json",
+    "replay-cycle58.json",
+    "implementation-fresh15.json",
+    "fresh-adversarial-results.json"
+  ],
+  "final_logs": [
+    "logs-focused-exact.txt",
+    "logs-full-exact.txt",
+    "logs-startup-exact-retry.txt",
+    "logs-water-tests-exact.txt",
+    "logs-targeted32-exact-retry.txt",
+    "logs-fresh38-exact-retry.txt",
+    "logs-historical24-exact-retry.txt",
+    "logs-implementation15-exact-retry.txt",
+    "logs-independent49-exact-retry.txt",
+    "logs-external-aggregation.txt"
+  ],
+  "failed_logs_preserved": [
+    "logs-historical54.txt",
+    "logs-historical24-exact.txt",
+    "logs-startup-exact.txt",
+    "logs-targeted32-exact.txt",
+    "logs-fresh38-exact.txt",
+    "logs-implementation15-exact.txt"
+  ],
+  "scripts": [
+    "targeted_matrix.py",
+    "fresh_filesystem_attacks.py",
+    "replay_historical54.py",
+    "replay_implementation_fresh15.py",
+    "replay_independent49.py",
+    "external_aggregation_control.py"
+  ],
+  "checksums": "SHA256SUMS"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "project-om.cycle61-pr18-failure-preservation.v1",
+  "preserved_predecessors": [
+    {"pull_request":15,"revision":"e840dd2bdaf1ecbea5373d3c0aace12e16cbb015","status":"REJECTED_UNCHANGED"},
+    {"pull_request":17,"revision":"987cd76e55fdbae16c134f8979c9ebef8e9c1640","status":"FAILED_STRUCTURAL_ANCESTRY_UNCHANGED"}
+  ],
+  "preserved_harness_runs": [
+    {
+      "artifact": "fresh-conformance-initial.json",
+      "diagnosis": "Detached-authority setup attempted checkout of an intentionally incomplete reconstructed authority tree and failed before loader execution.",
+      "recovery": "fresh-conformance.json",
+      "retry_count": 1
+    },
+    {
+      "artifact": "replay-cycle58-initial.json",
+      "diagnosis": "Inherited replay helper used porcelain commits over a shallow reconstructed authority graph; three cases stopped in fixture setup.",
+      "recovery": "replay-cycle58.json",
+      "retry_count": 1
+    }
+  ],
+  "substantive_negative_result": {
+    "artifact": "fresh-conformance.json",
+    "unsafe_accepts": 5,
+    "status": "PRESERVED_REJECT"
+  }
+}

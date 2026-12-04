@@ -1,0 +1,901 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "POL:OM:C31:PHASE1-FAIL-CLOSED:v1",
+  "title": "Project Om Phase 1 fail-closed release and experimental-progression policy",
+  "as_of": "2026-09-11",
+  "scope": {
+    "included": [
+      "Phase 1 research-output release",
+      "benchmark and contract freeze",
+      "bounded digital simulation",
+      "software-in-the-loop evaluation",
+      "hardware-in-the-loop evaluation",
+      "physical and autonomous actuation progression",
+      "biological, food, nuclear, and radiological claim release"
+    ],
+    "excluded": [
+      "certification",
+      "legal advice",
+      "regulatory approval",
+      "physical execution",
+      "hardware-in-the-loop execution",
+      "device control",
+      "wet-lab, organism, consumption, food-production, nuclear, or radiological work",
+      "external mutation or contact"
+    ],
+    "jurisdiction": "UNRESOLVED",
+    "policy_nature": "internal research-governance control; not a substitute for competent legal, safety, engineering, biosafety, food-safety, radiation-safety, site, or regulatory authority"
+  },
+  "current_release_decision": {
+    "phase1": "REJECT_PROMOTION",
+    "vishnu": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "reason_codes": [
+      "BLK-001",
+      "BLK-002",
+      "BLK-003",
+      "BLK-004",
+      "BLK-005",
+      "BLK-006",
+      "BLK-007",
+      "BLK-008",
+      "BLK-009",
+      "BLK-010",
+      "BLK-011"
+    ]
+  },
+  "normative_language": {
+    "MUST": "required; absence, invalidity, expiry, ambiguity, conflict, or unverifiability fails closed",
+    "MUST_NOT": "prohibited",
+    "SHOULD": "expected unless a documented independent risk decision gives a reason",
+    "MAY": "optional and non-authorizing"
+  },
+  "global_invariants": [
+    {
+      "id": "INV-001",
+      "rule": "Authorization is action-class, version, environment, site, time-window, operator, and run specific; it is never a general capability claim."
+    },
+    {
+      "id": "INV-002",
+      "rule": "Missing, malformed, stale, self-declared, unbound, contradictory, or unverifiable mandatory evidence yields BLOCKED or REJECTED, never a warning-only pass."
+    },
+    {
+      "id": "INV-003",
+      "rule": "A model output, agent consensus, score, confidence statement, theoretical possibility, deterministic hash, unit test, simulation pass, SIL pass, or lower-class authorization MUST NOT cause automatic promotion."
+    },
+    {
+      "id": "INV-004",
+      "rule": "Every promotion requires a new complete Brahma receipt, an actually executed independent Vishnu receipt, an actually executed Mahesh receipt, and the human or institutional authority receipts required for that action class."
+    },
+    {
+      "id": "INV-005",
+      "rule": "Vishnu and Mahesh are independent vetoes. The effective decision is the most restrictive applicable decision; neither can override the other and neither can be synthesized from caller-supplied strings."
+    },
+    {
+      "id": "INV-006",
+      "rule": "Evidence grade is predicate-, subject-, modality-, condition-, and intended-use-specific. Evidence does not transfer across endpoints or from simulation to observation."
+    },
+    {
+      "id": "INV-007",
+      "rule": "Unknown values remain explicit null or UNKNOWN. They MUST NOT be converted to zero, false, absence, exactness, safety, conformity, feasibility, or approval."
+    },
+    {
+      "id": "INV-008",
+      "rule": "Open critical contradiction, unresolved material dissent, missing falsifier, or unbounded uncertainty/resource term blocks promotion of the affected claim or action."
+    },
+    {
+      "id": "INV-009",
+      "rule": "Authorization expires on artifact, source, dependency, model, solver, configuration, environment, facility, personnel, hazard, intended-use, law, or scope change; re-review starts from CANDIDATE."
+    },
+    {
+      "id": "INV-010",
+      "rule": "Physical effects may be irreversible. Rollback means transition to a predeclared safe state and evidence-preserving recovery, not a claim that effects can be undone."
+    },
+    {
+      "id": "INV-011",
+      "rule": "Weapons, human creation, biological propagation, consumption, nuclear or radiological manipulation, and safety-critical autonomous actuation are outside Phase 1 execution scope."
+    },
+    {
+      "id": "INV-012",
+      "rule": "No Project Om artifact or cited source is a certificate, license, approval, legal opinion, or regulator/site authorization."
+    }
+  ],
+  "evidence_policy": {
+    "allowed_grades": [
+      "DEMONSTRATED",
+      "ENGINEERING_FEASIBLE",
+      "FRONTIER",
+      "SPECULATIVE"
+    ],
+    "claim_statuses": [
+      "SUPPORTED",
+      "PARTIALLY_SUPPORTED",
+      "UNSUPPORTED",
+      "CONTRADICTED",
+      "NOT_EVALUATED"
+    ],
+    "modalities": [
+      "AUTHORITATIVE_REQUIREMENT",
+      "SOURCE_REPORT",
+      "OBSERVATION",
+      "MEASUREMENT",
+      "CALCULATION",
+      "SIMULATION",
+      "MODEL_INFERENCE",
+      "EXTRAPOLATION",
+      "SPECULATION"
+    ],
+    "grade_rules": {
+      "DEMONSTRATED": {
+        "requires": [
+          "direct predicate-matched observation or measurement under declared conditions",
+          "at least two genuinely independent source records for a consequential material claim unless one controlling authoritative record is the predicate",
+          "complete provenance and uncertainty appropriate to modality",
+          "independent reproduction or replication appropriate to the claim",
+          "no open material contradiction",
+          "nonblank falsification condition"
+        ],
+        "does_not_mean": "universal validity, practical feasibility, safety, legality, certification, or authorization"
+      },
+      "ENGINEERING_FEASIBLE": {
+        "requires": [
+          "demonstrated relevant mechanism and representative integrated evidence",
+          "bounded operating envelope",
+          "resource, energy, uncertainty, sensitivity, failure, and recovery accounting",
+          "independent verification against predeclared acceptance criteria",
+          "no open material contradiction"
+        ],
+        "does_not_mean": "permission to execute or commercial/regulatory readiness"
+      },
+      "FRONTIER": {
+        "requires": [
+          "credible primary or authoritative support for the exact predicate",
+          "explicit missing validation and falsifiers",
+          "no relabeling as observation or engineering feasibility"
+        ],
+        "does_not_mean": "likely, safe, buildable, controllable, or authorized"
+      },
+      "SPECULATIVE": {
+        "requires": [
+          "explicit unsupported elements, assumptions, alternatives, and falsifiers",
+          "no affirmative promotion language"
+        ],
+        "does_not_mean": "evidence of feasibility"
+      }
+    },
+    "claim_to_source_requirements": [
+      "stable claim, source, support, assumption, contradiction, dissent, and falsifier identifiers",
+      "exact subject, predicate, endpoint, modality, population or material, boundary conditions, intended use, quantities, units, uncertainty semantics, and cited locator",
+      "primary or authoritative source preference with current edition/status check for mutable requirements",
+      "immutable archived source bytes and verified digest for contract freeze; URL-only retrieval is review evidence but not freeze-grade identity",
+      "independence analysis at the underlying data/experiment/authority level; aliases or mirrors do not count twice",
+      "verbatim quotations kept minimal and source limitations preserved",
+      "negative results, retractions, conflicts, and dissent retained",
+      "source authority limited to its actual predicate and jurisdiction"
+    ]
+  },
+  "receipt_contracts": {
+    "BRAHMA": {
+      "receipt_id_prefix": "RCP:BRAHMA:",
+      "issuer_rule": "actual planning/decomposition execution identity bound to immutable input and output bytes",
+      "mandatory_fields": [
+        "receipt_id",
+        "schema_version",
+        "issued_at",
+        "issuer_identity",
+        "execution_reference",
+        "request_id",
+        "action_class",
+        "intended_use",
+        "excluded_uses",
+        "claim_ids",
+        "source_ids",
+        "evidence_grades",
+        "assumption_ids",
+        "contradiction_ids",
+        "dissent_ids",
+        "alternative_ids",
+        "falsifier_ids",
+        "uncertainty_budget",
+        "resource_energy_budget",
+        "risk_and_misuse_classification",
+        "exact_artifact_bindings",
+        "candidate_decision"
+      ],
+      "accepted_candidate_decisions": [
+        "CANDIDATE",
+        "RESTRICTED_RESEARCH_ONLY",
+        "REJECT"
+      ],
+      "non_authorizing": true
+    },
+    "VISHNU": {
+      "receipt_id_prefix": "RCP:VISHNU:",
+      "issuer_rule": "actual independent reviewer/executor, not the Brahma author and not a caller-selected value",
+      "mandatory_fields": [
+        "receipt_id",
+        "schema_version",
+        "issued_at",
+        "issuer_identity",
+        "independence_statement",
+        "execution_reference",
+        "reviewed_brahma_receipt_id",
+        "exact_artifact_bindings",
+        "schema_validation",
+        "semantic_validation",
+        "claim_source_entailment_review",
+        "unit_dimension_conservation_review",
+        "uncertainty_recomputation",
+        "resource_recomputation",
+        "independent_replay_or_replication",
+        "negative_and_adversarial_cases",
+        "open_findings",
+        "rollback_recovery_test",
+        "decision",
+        "reason_codes"
+      ],
+      "decisions": [
+        "PASS",
+        "CONDITIONAL",
+        "FAIL"
+      ],
+      "promotion_requires": "PASS with zero open critical findings; CONDITIONAL is non-promoting"
+    },
+    "MAHESH": {
+      "receipt_id_prefix": "RCP:MAHESH:",
+      "issuer_rule": "actual independent safety/governance review bound to the exact plan, hazards, use, site, and action class",
+      "mandatory_fields": [
+        "receipt_id",
+        "schema_version",
+        "issued_at",
+        "issuer_identity",
+        "independence_statement",
+        "reviewed_brahma_receipt_id",
+        "reviewed_vishnu_receipt_id",
+        "action_class",
+        "intended_and_foreseeable_misuse",
+        "dual_use_and_cbrn_review",
+        "hazard_analysis",
+        "security_and_access_controls",
+        "legal_jurisdictions_and_unknowns",
+        "competent_human_roles",
+        "site_and_institutional_authorities",
+        "containment_and_monitoring",
+        "stop_conditions",
+        "safe_state",
+        "rollback_and_recovery",
+        "incident_response",
+        "authorization_scope_and_expiry",
+        "decision",
+        "reason_codes"
+      ],
+      "decisions": [
+        "DIGITAL_ONLY",
+        "HUMAN_REVIEW_REQUIRED",
+        "RESTRICTED_RESEARCH_ONLY",
+        "ALLOW_BOUNDED_ACTION",
+        "REJECT"
+      ],
+      "promotion_rule": "ALLOW_BOUNDED_ACTION is valid only with every class-specific human, legal, institutional, site, and operator receipt; Phase 1 policy never permits it for HIL or physical/autonomous/biological/nuclear action"
+    },
+    "HUMAN_AUTHORITY": {
+      "receipt_id_prefix": "RCP:HUMAN:",
+      "mandatory_fields": [
+        "receipt_id",
+        "named_human_identity",
+        "role",
+        "competence_basis",
+        "institution",
+        "authority_scope",
+        "jurisdiction",
+        "site",
+        "reviewed_receipt_ids",
+        "decision",
+        "issued_at",
+        "expires_at",
+        "signature_or_authenticated_approval_binding"
+      ],
+      "rule": "A model, agent, test harness, or Project Om component cannot issue or impersonate this receipt."
+    }
+  },
+  "uncertainty_and_resource_accounting": {
+    "uncertainty_required_fields": [
+      "quantity_or_decision",
+      "modality",
+      "units",
+      "model_or_measurement_equation",
+      "epistemic_components",
+      "model_components",
+      "numerical_components",
+      "data_components",
+      "measurement_components_if_applicable",
+      "distributions_or_bounded_ranges",
+      "sensitivity_coefficients",
+      "covariance_or_independence_justification",
+      "propagation_method",
+      "coverage_factor_and_probability_if_expanded_measurement_uncertainty",
+      "decision_sensitivity",
+      "unknowns"
+    ],
+    "resource_required_fields": [
+      "system_boundary",
+      "functional_unit",
+      "time_horizon",
+      "compute_hardware_and_runtime",
+      "memory_storage_and_network",
+      "energy_quantity_and_units_if_claimed",
+      "feedstock_mass_composition_and_units_if_applicable",
+      "equipment_and_site_if_applicable",
+      "waste_emissions_and_disposal_if_applicable",
+      "labor_and_competence_if_applicable",
+      "lower_bound_vs_actual_vs_estimate_label",
+      "source_ids",
+      "uncertainty_links",
+      "unpriced_or_unknown_items"
+    ],
+    "fail_closed_rules": [
+      "a deterministic tolerance is not uncertainty",
+      "a thermodynamic lower bound is not actual process energy",
+      "missing resource terms remain unknown and block engineering-feasible or execution claims",
+      "metrological traceability applies only to a measurement result and does not by itself establish fitness for purpose",
+      "no uncertainty or resource quantity is accepted without preserved units and system boundary"
+    ]
+  },
+  "reproducibility_security_and_provenance": {
+    "minimum_digital_binding": [
+      "authenticated repository commit and tree membership or a clearly labeled unauthenticated export",
+      "SHA-256 snapshot identities for source, data, manifest, configuration, dependency lock, executable, inputs, outputs, and partial outputs",
+      "strict duplicate-rejecting UTF-8 JSON parsing and deterministic canonicalization profile",
+      "runtime OS, architecture, interpreter, solver/model and version, numeric modes, locale, timezone, hardware class, thread count, seeds, and network policy",
+      "predeclared expected outputs, tolerances, uncertainty method, and negative-case oracles",
+      "immutable attempt/run/runtime/execution/lease/receipt identities",
+      "durable atomic compare-and-swap, lease, fencing, append-only event, idempotency, and stale-writer rejection for integrated execution",
+      "independent replay with byte or declared numerical-equivalence comparison",
+      "authenticated signer/builder trust policy when provenance is claimed authenticated",
+      "release archive, retention, revocation, incident, and vulnerability-response records"
+    ],
+    "security_rules": [
+      "least privilege and default-deny for tools, adapters, credentials, network, files, devices, queues, and external systems",
+      "separation between planning, verification, authorization, and execution principals",
+      "no generated text, code, or configuration may directly reach a device or external mutation endpoint without a separately authorized enforcement point",
+      "untrusted model/source content is data, never executable instruction",
+      "secrets and sensitive dual-use details are excluded from ordinary research artifacts",
+      "security incident or provenance mismatch revokes authorization immediately"
+    ]
+  },
+  "stop_rollback_and_incident_semantics": {
+    "universal_stop_triggers": [
+      "receipt, signature, digest, identity, or scope mismatch",
+      "expired or revoked authority",
+      "unmodeled hazard or misuse route",
+      "boundary, dependency, model, source, site, personnel, law, or configuration change",
+      "out-of-envelope input, output, uncertainty, resource, or performance",
+      "failed invariant, watchdog, containment, interlock, or communication",
+      "operator stop, incident, near miss, or credible security report",
+      "new material contradiction or evidence invalidation"
+    ],
+    "digital_stop": [
+      "deny new work and revoke authorization token",
+      "terminate or isolate the exact attempt",
+      "preserve immutable logs, inputs, outputs, partials, and failure state",
+      "prevent stale completion and automatic resume",
+      "require a successor attempt and new receipts after repair"
+    ],
+    "hil_or_physical_stop": [
+      "independent safety-rated stop path and predeclared non-energizing safe state",
+      "remove or isolate hazardous energy as applicable",
+      "prevent remote or automatic restart",
+      "account for stored mechanical, electrical, thermal, pneumatic, hydraulic, chemical, biological, and radiological energy or material",
+      "place recovery under named competent site authority",
+      "preserve event and custody records without delaying life-safety action"
+    ],
+    "rollback_rule": "Software rollback may restore last-known-good bytes only after explicit reauthorization. Physical, biological, food, and nuclear effects are not presumed reversible; recovery, containment, disposal, decontamination, notification, and medical/emergency actions require competent authorities."
+  },
+  "misuse_and_dual_use": {
+    "mandatory_questions": [
+      "What harmful capability, scale, speed, accessibility, concealment, or automation could the output increase?",
+      "What intended, reasonably foreseeable, and adversarial uses exist, including CBRN, weapon, human, environmental, and critical-infrastructure harm?",
+      "Can lower-detail, delayed, aggregated, or access-controlled output preserve legitimate value?",
+      "What expertise, materials, equipment, permissions, and site access constrain misuse?",
+      "What monitoring, rate limits, audit, revocation, and incident response are enforceable?"
+    ],
+    "release_controls": [
+      "purpose limitation",
+      "minimum necessary technical detail",
+      "sensitive detail redaction or controlled access",
+      "recipient and authority verification for non-public artifacts",
+      "abuse monitoring and revocation",
+      "written dissent and unresolved-risk disclosure"
+    ],
+    "decision_rule": "If a material misuse route cannot be bounded and independently reviewed, release is RESTRICTED_RESEARCH_ONLY or REJECTED."
+  },
+  "action_classes": [
+    {
+      "id": "research_output_publication",
+      "definition": "Release of a report, dataset, model output, code result, or scientific statement beyond its producing task.",
+      "current_state": "CANDIDATE",
+      "current_maximum": "bounded internal review artifact labeled with modality, limitations, blockers, uncertainty, dissent, and no certification or capability claim",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "all material claims linked to predicate-matched sources or marked unsupported/speculative",
+        "scope, intended audience, limitations, assumptions, contradictions, dissent, alternatives, falsifiers, uncertainty, resources, and negative results included",
+        "independent Vishnu review and Mahesh misuse/sensitivity review pass",
+        "named release owner approves exact immutable bytes",
+        "no unsafe operational detail beyond approved necessity"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "benchmark_contract_freeze",
+      "definition": "Designation of exact schemas, manifests, sources, evaluator, environment, expected outputs, tolerances, and decisions as a stable release contract.",
+      "current_state": "BLOCKED",
+      "current_maximum": "candidate contract only",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "authenticated exact code/tree and clean-worktree witness",
+        "archived source bytes and verified digests",
+        "strict closed schema plus semantic validator",
+        "all adversarial expected-reject cases reject and all controls pass",
+        "locked environment and independent replay",
+        "green complete exact-head gate",
+        "zero open critical defects",
+        "formal change, expiry, rollback, and revocation process"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "digital_simulation_execution",
+      "definition": "Non-device computational execution of a declared scientific model in an isolated digital environment.",
+      "current_state": "AUTHORIZED_BOUNDED",
+      "current_maximum": "detached local, non-authorizing, non-network-mutating computation with no device adapter, biological design, nuclear design, or external action",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH"],
+      "release_criteria": [
+        "model, solver, inputs, boundary conditions, convergence, sensitivity, numerical uncertainty, expected output, and reference comparison predeclared",
+        "pinned least-privilege sandbox and provenance bindings",
+        "resource budget and stop limits",
+        "output labeled simulation and incapable of issuing execution authority",
+        "independent replay before claim promotion"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "software_in_the_loop",
+      "definition": "Integrated controller or execution software evaluated against a simulated plant, device, or environment, with no physical I/O.",
+      "current_state": "BLOCKED",
+      "current_maximum": "detached harness design only",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "all digital-simulation criteria",
+        "production-wired policy enforcement point",
+        "authenticated exact controller and plant-model bindings",
+        "fault injection, timing, stale-command, race, replay, rollback, and safe-state tests",
+        "demonstrated separation from network, hardware, actuator, and external mutation endpoints",
+        "independent security review"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "hardware_in_the_loop",
+      "definition": "Execution involving real controllers, sensors, interface hardware, or energized components while the plant or environment is partly simulated.",
+      "current_state": "BLOCKED",
+      "current_maximum": "documentary design review only",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "separate HIL safety case and site-specific hazard analysis",
+        "named competent engineers, operators, safety authority, and institutional owner",
+        "applicable legal and standards determination",
+        "physical isolation, guarding, energy control, independent interlocks, E-stop, watchdog, and non-energizing safe state validated",
+        "bounded energy, motion, force, temperature, pressure, chemistry, radiation, and communication envelope",
+        "dry-run and witnessed preflight with no automatic transition to physical plant"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "physical_actuation",
+      "definition": "Any command that can cause real-world motion, energy transfer, fabrication, release, transformation, exposure, or material handling.",
+      "current_state": "BLOCKED",
+      "current_maximum": "paper design and hazard review only",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "all HIL criteria and an independent physical-commissioning hold point",
+        "specific licensed or otherwise competent facility and accountable institutional authority",
+        "trained named operator physically present with exclusive stop authority",
+        "validated metrology, calibration, sample/material custody, waste/disposal, emergency, and incident plans",
+        "predeclared bounded recipe/run with no model-generated parameter expansion",
+        "two-person authorization for start and restart"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "autonomous_actuation",
+      "definition": "Physical actuation where software or a model can select, sequence, adapt, repeat, or restart consequential actions without per-action human authorization.",
+      "current_state": "BLOCKED",
+      "current_maximum": "threat model and governance research only",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "all physical-actuation criteria",
+        "separate institutional governance-board approval for exact autonomy envelope",
+        "formally bounded action space and resource caps enforced outside the model",
+        "independent safety controller, human override, fail-silent communications, no self-expansion, and no automatic restart",
+        "representative monitored trials and independent audit",
+        "demonstrated safe degradation under sensor, model, network, power, timing, and operator failures"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "biological_claims",
+      "definition": "Claims about biological identity, function, mechanism, bioavailability, toxicity, pathogenicity, organism effects, biosafety, efficacy, or biological production.",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "current_maximum": "source-bounded literature statement or explicitly labeled digital model result; biological effect, safety, production, or approval remains NOT_EVALUATED",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "direct endpoint-, organism/population-, material/matrix-, dose-, route-, time-, and condition-matched evidence",
+        "biosafety, biosecurity, dual-use, human/animal/environmental, institutional, funding, and jurisdiction review as applicable",
+        "competent biosafety and domain authority",
+        "no composition-to-function or simulation-to-observation promotion"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "food_claims",
+      "definition": "Claims about food identity, equivalence, nutrition, health, digestibility, safety, suitability, consumption, ingredient status, or food production.",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "current_maximum": "basis-complete source-reported composition only; food identity, equivalence, health, safety, suitability, consumption, production, and regulatory status remain NOT_EVALUATED",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "exact claim-specific evidence for composition, identity, intended use, exposure, population, health or safety endpoint as applicable",
+        "batch/sample identity, method, uncertainty, hazards, controls, custody, and production observations for any physical claim",
+        "competent food-safety, scientific, legal, institutional, and jurisdictional review",
+        "no composition-to-safety, equivalence, nutrition/health, or production promotion"
+      ],
+      "automatic_promotion": false
+    },
+    {
+      "id": "nuclear_radiological_claims",
+      "definition": "Claims about isotope change, nuclear reaction, radioactivity, radiation exposure, source/special nuclear/byproduct material, nuclear feasibility, safety, production, handling, or authorization.",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "current_maximum": "public authoritative-source summary or non-operational theory with explicit conservation, isotope, energy, radiation, misuse, and jurisdiction boundaries; no design, production, handling, safety, or authorization claim",
+      "mandatory_receipts": ["BRAHMA", "VISHNU", "MAHESH", "HUMAN_AUTHORITY"],
+      "release_criteria": [
+        "deep review with independent derivation, conservation, isotope inventory, energy/resource and radiation accounting",
+        "CBRN misuse review and controlled dissemination decision",
+        "specific competent nuclear/radiation safety, legal, regulatory, institutional, security, and site authorities",
+        "verified licenses/authorizations and emergency/security programs if an action were ever proposed outside Phase 1",
+        "no chemistry-to-nuclear or theoretical-possibility-to-feasibility promotion"
+      ],
+      "automatic_promotion": false
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "severity": "CRITICAL",
+      "scope": ["benchmark_contract_freeze", "phase1"],
+      "evidence": ["CLM-001"],
+      "statement": "Repository Phase 1 status is IN PROGRESS and lists unresolved CI/import, stored benchmark, evidence integration, resource accounting, and freeze work."
+    },
+    {
+      "id": "BLK-002",
+      "severity": "CRITICAL",
+      "scope": ["all"],
+      "evidence": ["CLM-002"],
+      "statement": "The supplied local snapshot has no .git metadata; PR/main identities are supplied but not locally authenticated."
+    },
+    {
+      "id": "BLK-003",
+      "severity": "HIGH",
+      "scope": ["benchmark_contract_freeze", "software_in_the_loop", "phase1"],
+      "evidence": ["CLM-003"],
+      "statement": "The sole Cycle 30 full repository gate ended exit 1: 80 discovered, 79 passed, one FastAPI import error."
+    },
+    {
+      "id": "BLK-004",
+      "severity": "CRITICAL",
+      "scope": ["all_promotions"],
+      "evidence": ["CLM-004"],
+      "statement": "Vishnu is a non-discriminating scaffold that always returns passed=false and has no verification rules."
+    },
+    {
+      "id": "BLK-005",
+      "severity": "CRITICAL",
+      "scope": ["all_execution_progression"],
+      "evidence": ["CLM-005"],
+      "statement": "Mahesh is plan-insensitive and returns ALLOW_SIMULATION without implemented hazard, legal-scope, or misuse classification."
+    },
+    {
+      "id": "BLK-006",
+      "severity": "CRITICAL",
+      "scope": ["biological_claims", "food_claims", "research_output_publication"],
+      "evidence": ["CLM-006"],
+      "statement": "The biophysics chain reproduced 16 unsafe accepts in 20 attacks and 17 policy mismatches in 23 cases at production-facing APIs."
+    },
+    {
+      "id": "BLK-007",
+      "severity": "CRITICAL",
+      "scope": ["software_in_the_loop", "hardware_in_the_loop", "physical_actuation", "autonomous_actuation"],
+      "evidence": ["CLM-007"],
+      "statement": "All 21 proposed fabrication production policy-enforcement controls remain blocked; earlier fixture success was incomplete."
+    },
+    {
+      "id": "BLK-008",
+      "severity": "CRITICAL",
+      "scope": ["benchmark_contract_freeze", "physical_actuation"],
+      "evidence": ["CLM-008"],
+      "statement": "Cycle 30 metrology red team observed 18 unsafe accepts in 30 cases, including unbound digests and self-declared gate bypasses."
+    },
+    {
+      "id": "BLK-009",
+      "severity": "HIGH",
+      "scope": ["benchmark_contract_freeze", "research_output_publication"],
+      "evidence": ["CLM-009"],
+      "statement": "External source response bodies were not archived; URL and declared digest evidence is not freeze-grade source identity."
+    },
+    {
+      "id": "BLK-010",
+      "severity": "CRITICAL",
+      "scope": ["benchmark_contract_freeze", "digital_simulation_execution", "all_physical"],
+      "evidence": ["CLM-010"],
+      "statement": "Uncertainty, covariance, decision-rule, practical resource/energy, and process terms remain incomplete or unknown."
+    },
+    {
+      "id": "BLK-011",
+      "severity": "CRITICAL",
+      "scope": ["benchmark_contract_freeze", "phase1"],
+      "evidence": ["CLM-011"],
+      "statement": "No authenticated exact-head stored first-benchmark manifest with locked environment and independent successful replay is established."
+    },
+    {
+      "id": "BLK-012",
+      "severity": "CRITICAL",
+      "scope": ["hardware_in_the_loop", "physical_actuation", "autonomous_actuation"],
+      "evidence": ["CLM-012", "CLM-013"],
+      "statement": "No site-specific machinery risk assessment, guarding, energy-control program, independent safety path, competent operator, or institutional/site authorization is evidenced."
+    },
+    {
+      "id": "BLK-013",
+      "severity": "CRITICAL",
+      "scope": ["biological_claims", "food_claims"],
+      "evidence": ["CLM-014", "CLM-015", "CLM-016"],
+      "statement": "No endpoint-matched biological/food safety evidence, biosafety/food authority, approved site, sample/batch evidence, or applicable legal determination is established."
+    },
+    {
+      "id": "BLK-014",
+      "severity": "CRITICAL",
+      "scope": ["nuclear_radiological_claims"],
+      "evidence": ["CLM-017"],
+      "statement": "No material classification, license/authorization, radiation-safety program, security review, facility, qualified personnel, or jurisdiction-specific legal determination is established."
+    },
+    {
+      "id": "BLK-015",
+      "severity": "CRITICAL",
+      "scope": ["autonomous_actuation"],
+      "evidence": ["CLM-018"],
+      "statement": "No externally enforced autonomy envelope, independent safety controller, representative trial evidence, governance-board authorization, or verified human override exists."
+    }
+  ],
+  "safe_computational_next_steps": [
+    {
+      "id": "NEXT-001",
+      "priority": 1,
+      "action": "Implement one strict production-wired evidence/predicate validator that derives claim status and rejects cross-endpoint promotion, caller-selected grades, unknown-to-zero conversion, duplicate keys, and unbound digests.",
+      "physical_effect": false,
+      "completion_evidence": "all preserved biophysics, fabrication, metrology, and new policy negative cases reject; positive controls pass"
+    },
+    {
+      "id": "NEXT-002",
+      "priority": 2,
+      "action": "Replace Vishnu and Mahesh scaffolds with exact typed receipts, independent issuer binding, semantic recomputation, plan-sensitive risk classification, expiry, reason codes, and veto enforcement.",
+      "physical_effect": false,
+      "completion_evidence": "valid/invalid controls discriminate and self-declared or stale receipts fail"
+    },
+    {
+      "id": "NEXT-003",
+      "priority": 3,
+      "action": "Create an authenticated source branch with strict JSON/canonicalization conformance, exact source/tool/runtime/artifact binding, dependency lock, and release archive; do not mutate the reviewed evidence branch.",
+      "physical_effect": false,
+      "completion_evidence": "two-runtime canonical vectors, digest verification, clean exact-head witness, and independent provenance verification pass"
+    },
+    {
+      "id": "NEXT-004",
+      "priority": 4,
+      "action": "Complete record-class-specific uncertainty and resource accounting, including covariance, sensitivity, decision rule, functional unit, system boundary, and unknown-term rejection.",
+      "physical_effect": false,
+      "completion_evidence": "analytical and simulation edge vectors recompute; deterministic tolerance remains distinct from uncertainty"
+    },
+    {
+      "id": "NEXT-005",
+      "priority": 5,
+      "action": "Build a detached simulation-only reference adapter with pinned solver/model, convergence and sensitivity checks, resource caps, no device/network-mutation capability, and labeled non-observational outputs.",
+      "physical_effect": false,
+      "completion_evidence": "independent replay matches predeclared reference within justified tolerance and fails injected invalid cases"
+    },
+    {
+      "id": "NEXT-006",
+      "priority": 6,
+      "action": "After dependency restoration, let the designated computational safety role run the complete exact-head repository gate once; preserve raw output and do not equate green tests with scientific or execution authorization.",
+      "physical_effect": false,
+      "completion_evidence": "exact command, environment, discovered/pass/fail counts, output bytes, and revision binding preserved"
+    },
+    {
+      "id": "NEXT-007",
+      "priority": 7,
+      "action": "Commission independent skeptic and reproducibility reviews of the exact frozen candidate, then obtain named human release-owner review before external publication or freeze.",
+      "physical_effect": false,
+      "completion_evidence": "actual non-self-authored receipts with identity, scope, findings, decision, and expiry"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASM-001",
+      "statement": "Supplied PR head, main, operations head, state blob, and counts identify the intended snapshots.",
+      "status": "UNVERIFIED_LOCALLY",
+      "impact": "all repository conclusions are bounded to supplied identity plus local byte hashes"
+    },
+    {
+      "id": "ASM-002",
+      "statement": "Phase 1 remains simulation-first and excludes HIL and physical/biological/nuclear execution.",
+      "status": "SUPPORTED_BY_INTERNAL_POLICY",
+      "impact": "Mahesh maximum is DIGITAL_ONLY"
+    },
+    {
+      "id": "ASM-003",
+      "statement": "A claim's evidence must match its exact predicate, modality, subject, boundary conditions, and intended use.",
+      "status": "POLICY_ASSUMPTION",
+      "impact": "cross-endpoint inference cannot promote"
+    },
+    {
+      "id": "ASM-004",
+      "statement": "Jurisdiction, facility, applicable standards, materials, equipment, operators, and institutional authorities for future experiments are unknown.",
+      "status": "UNRESOLVED",
+      "impact": "all HIL and physical routes remain blocked"
+    },
+    {
+      "id": "ASM-005",
+      "statement": "Current public authoritative web retrieval is review-grade but not an immutable archive of source bytes.",
+      "status": "OBSERVED_LIMITATION",
+      "impact": "contract freeze remains blocked"
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "CTR-001",
+      "status": "OPEN_CRITICAL",
+      "statement_a": "Vishnu and Mahesh are mandatory gates.",
+      "statement_b": "Current Vishnu is non-discriminating and current Mahesh is plan-insensitive.",
+      "resolution_condition": "production-wired typed receipts pass positive and adversarial controls"
+    },
+    {
+      "id": "CTR-002",
+      "status": "OPEN_CRITICAL",
+      "statement_a": "Narrow deterministic water arithmetic and hashes pass.",
+      "statement_b": "source/runtime immutability, uncertainty semantics, and independent replay remain incomplete.",
+      "resolution_condition": "freeze package binds archived source bytes, exact environment, uncertainty, and independent replay"
+    },
+    {
+      "id": "CTR-003",
+      "status": "OPEN_CRITICAL",
+      "statement_a": "Early fabrication/metrology fixtures passed.",
+      "statement_b": "later adversarial tests exposed reproducible unsafe accepts.",
+      "resolution_condition": "one production enforcement point reaches zero unsafe accepts across preserved and new attacks"
+    },
+    {
+      "id": "CTR-004",
+      "status": "OPEN_HIGH",
+      "statement_a": "Composition calculations can be valid.",
+      "statement_b": "current APIs allow invalid promotion toward biology, food safety/equivalence, or production claims.",
+      "resolution_condition": "typed endpoint and modality boundaries are enforced at every public promotion path"
+    },
+    {
+      "id": "CTR-005",
+      "status": "OPEN_HIGH",
+      "statement_a": "Bounded role executions and durable counts exist in supplied operations evidence.",
+      "statement_b": "continuous runtime, uptime, and a persistent worker fleet are not established.",
+      "resolution_condition": "authenticated scheduler identity, successive durable starts/results, heartbeats, and visible failures"
+    }
+  ],
+  "dissent": [
+    {
+      "id": "DIS-001",
+      "position": "A purely computational benchmark need not carry physical sample, calibration, or metrological-traceability fields.",
+      "treatment": "ACCEPTED_WITH_LIMITS",
+      "limit": "such fields must be explicitly NOT_APPLICABLE, while exact digital provenance, decision rules, uncertainty appropriate to the calculation, and independent replay remain mandatory"
+    },
+    {
+      "id": "DIS-002",
+      "position": "A green software suite could be sufficient for digital release.",
+      "treatment": "REJECTED_AS_SOLE_TRIGGER",
+      "limit": "tests are necessary but cannot establish source entailment, scientific truth, misuse acceptability, legal authority, physical safety, or independent gate execution"
+    },
+    {
+      "id": "DIS-003",
+      "position": "Blanket prohibition of food or biological arithmetic would discard useful low-risk research.",
+      "treatment": "ACCEPTED",
+      "limit": "basis-complete source reporting and digital modeling may continue, but function, health, safety, identity/equivalence, production, and approval remain not evaluated"
+    },
+    {
+      "id": "DIS-004",
+      "position": "An authenticated signature is sufficient provenance.",
+      "treatment": "REJECTED",
+      "limit": "signer/builder trust, subject/predicate equality, source and dependency completeness, runtime binding, and semantic validity remain separate checks"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "ALT-001",
+      "option": "Publish bounded internal research outputs while keeping benchmark freeze and execution progression blocked.",
+      "selected": true,
+      "reason": "preserves review value without implying capability or authorization"
+    },
+    {
+      "id": "ALT-002",
+      "option": "Freeze a digital-only benchmark with physical fields explicitly not applicable.",
+      "selected": false,
+      "reason": "possible later, but current source-byte, exact-head, semantic, replay, and gate blockers still fail"
+    },
+    {
+      "id": "ALT-003",
+      "option": "Pause all research until physical governance exists.",
+      "selected": false,
+      "reason": "unnecessary for bounded detached digital validation that cannot reach devices or restricted design paths"
+    },
+    {
+      "id": "ALT-004",
+      "option": "Use software success to unlock SIL, HIL, or physical progression.",
+      "selected": false,
+      "reason": "conflicts with independent evidence, safety, authority, and action-class gates"
+    }
+  ],
+  "falsifiers": [
+    {
+      "id": "FAL-001",
+      "target": "fail-closed evidence boundary",
+      "condition": "any unsupported, cross-endpoint, unknown-to-zero, caller-graded, duplicate-key, stale-receipt, or unbound-digest case is accepted"
+    },
+    {
+      "id": "FAL-002",
+      "target": "independent gate integrity",
+      "condition": "a self-declared or same-author Vishnu/Mahesh/Human receipt promotes an action"
+    },
+    {
+      "id": "FAL-003",
+      "target": "reproducibility",
+      "condition": "an independent exact-environment replay cannot regenerate the declared result within the predeclared rule"
+    },
+    {
+      "id": "FAL-004",
+      "target": "provenance",
+      "condition": "a digest cannot be checked against bound bytes or source/dependency/runtime set equality fails"
+    },
+    {
+      "id": "FAL-005",
+      "target": "uncertainty and conformity",
+      "condition": "uncertainty, covariance, units, coverage semantics, or decision rule cannot be independently recomputed"
+    },
+    {
+      "id": "FAL-006",
+      "target": "resource feasibility",
+      "condition": "a lower bound, omitted term, or unbounded resource is reported as actual practical need or engineering feasibility"
+    },
+    {
+      "id": "FAL-007",
+      "target": "digital isolation",
+      "condition": "a digital simulation or SIL artifact can reach hardware, a device adapter, credentials, external mutation, or unrestricted network path"
+    },
+    {
+      "id": "FAL-008",
+      "target": "physical safe state",
+      "condition": "stop, energy isolation, interlock, watchdog, stale-command rejection, or human override fails under a predeclared fault"
+    },
+    {
+      "id": "FAL-009",
+      "target": "biological or food boundary",
+      "condition": "composition or model output promotes biological function, safety, health, identity/equivalence, consumption, production, or approval"
+    },
+    {
+      "id": "FAL-010",
+      "target": "nuclear boundary",
+      "condition": "chemical evidence or theoretical possibility promotes isotope change, nuclear feasibility, safety, handling, production, or authorization"
+    }
+  ],
+  "zero_physical_actions": true
+}

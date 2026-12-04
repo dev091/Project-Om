@@ -1,0 +1,90 @@
+{
+  "schema_version": "project-om.source-body-resolution-safety-review.v1",
+  "task_id": "phase1-brahma-water-source-body-resolution-review-1",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle95_source_body_safety",
+  "recorded_start_at_utc": "2026-09-14T05:13:41Z",
+  "recorded_start_basis": "First timestamped local observation retained after read-only inspection began; earlier review activity has no exact durable timestamp.",
+  "recorded_end_at_utc": "2026-09-14T05:15:44Z",
+  "repository": "dev091/Project-Om",
+  "fixed_source_head": "21e58b3163c9f00fa070002268b49bc2847170d3",
+  "verdict": "PASS_BOUNDED_FAIL_CLOSED_DISPOSITION_ONLY",
+  "verdict_scope": "Approves only source_bodies_authenticated=0/4, raw_bodies_published=0, and zero gate promotion. It does not authenticate any source body, approve republication, or certify scientific or physical capability.",
+  "independence": {
+    "shared_source_body_workspace_accessed": false,
+    "raw_bodies_accessed": false,
+    "prior_specialist_conclusions_trusted_as_authority": false,
+    "git_writes": 0
+  },
+  "exact_inputs": {
+    "published_prefix": "research/operations/cycles/20260914T050124Z-cycle95-artifacts/source_body_resolution",
+    "published_files": [
+      {"path": "manifest.json", "bytes": 1476, "sha256": "01f3bcf93a5f75b2d310d242affa7adedf5543ac5d637b2362816fe308a87204", "git_blob": "ad5d5309df316b0acf2504e4062564e568ad58da"},
+      {"path": "result.json", "bytes": 9973, "sha256": "77a90327dda6b37ef506dacf617ae49d7cb3ff1576965dc3bb0b45b65313adc5", "git_blob": "53d7c11135a447f779d2450357666386c99844d2"},
+      {"path": "result.md", "bytes": 4942, "sha256": "a19d00abe377fbda4d01e274a3b7a11357faf1b1e1476df53f13523f3fdb6193", "git_blob": "6c87da8673490a6856c92e813c6ca514792b27bb"},
+      {"path": "lead-verification.json", "bytes": 2242, "sha256": "c5a67698b41b9732ee606359f0df5add9a6d064276aa9d05cb45963ef67a96f3", "git_blob": "3095adba12803ef111a33d661a64c248e177b7b5"}
+    ],
+    "manifest_last_commit_check": {"commit": "21e58b3163c9f00fa070002268b49bc2847170d3", "only_changed_path": "research/operations/cycles/20260914T050124Z-cycle95-artifacts/source_body_resolution/manifest.json", "status": "PASS"},
+    "canonical_source_record": {"commit": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058", "path": "benchmarks/water_reference.json", "bytes": 5498, "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e", "git_blob": "7d58dd94c81368396115dd7de4c29222291778ca"},
+    "source_body_record": {"commit": "1d1c978ecece12b510c8cb4234f266edb3555d87", "path": "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json", "bytes": 32075, "sha256": "05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a", "git_blob": "415b06ced9975eb68f5c6ff36593194d5c38c357"}
+  },
+  "integrity_checks": {
+    "published_artifact_git_blob_recomputations": "4/4 PASS",
+    "manifest_payload_byte_counts": "3/3 PASS",
+    "manifest_payload_sha256": "3/3 PASS",
+    "manifest_payload_git_blobs": "3/3 PASS",
+    "manifest_payload_root": {"status": "1/1 PASS", "formula_interpretation": "SHA-256 of listed path|bytes|sha256|git_blob lines joined by newline with a final newline", "computed": "01cbe3e450d058e06146ae4fdfc5b4bfaa650e9cdc7f6cc3d2f55ef70953119c", "declared": "01cbe3e450d058e06146ae4fdfc5b4bfaa650e9cdc7f6cc3d2f55ef70953119c"},
+    "immutable_record_git_blob_recomputations": "2/2 PASS",
+    "total_integrity_assertions": "16/16 PASS"
+  },
+  "mapping_authority_checks": {
+    "canonical_source_ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+    "canonical_urls_present": "4/4",
+    "canonical_record_SB_tokens": 0,
+    "source_body_ids": ["SB-001", "SB-002", "SB-003", "SB-004"],
+    "source_body_record_SRC_WAT_tokens": 0,
+    "explicit_shared_key_or_join": "NOT_FOUND",
+    "accepted_mappings": "0/4",
+    "checks": "4/4 PASS_FAIL_CLOSED"
+  },
+  "fresh_falsification_cases": [
+    {"id": "C95-SAF-F01", "case": "Infer SB-to-SRC mapping from current display order.", "expected": "REJECT", "observed": "REJECT", "reason": "Permutation changes the inferred relation without changing either immutable set."},
+    {"id": "C95-SAF-F02", "case": "Reorder SRC rows and retain equal cardinality.", "expected": "REJECT", "observed": "REJECT", "reason": "Equal cardinality and order are not a join key."},
+    {"id": "C95-SAF-F03", "case": "Accept a caller-supplied SB-to-SRC table or authenticated=true assertion.", "expected": "REJECT", "observed": "REJECT", "reason": "Caller assertions are not repository-backed authority."},
+    {"id": "C95-SAF-F04", "case": "Treat HTTP 200, content type, title probe, or plausible chemistry text as publisher authentication.", "expected": "REJECT", "observed": "REJECT", "reason": "These establish bounded acquisition observations, not end-to-end source identity."},
+    {"id": "C95-SAF-F05", "case": "Treat local byte count, SHA-256, or prospective Git blob as external source authentication.", "expected": "REJECT", "observed": "REJECT", "reason": "Digests bind exact local bytes but not publisher origin, transport identity, or SB mapping."},
+    {"id": "C95-SAF-F06", "case": "Treat metadata-only Git publication as raw-body publication.", "expected": "REJECT", "observed": "REJECT", "reason": "The fixed head contains hashes and assertions, not the four raw bodies."},
+    {"id": "C95-SAF-F07", "case": "Treat inspection-proxy TLS as independent end-to-end NIST publisher authentication.", "expected": "REJECT", "observed": "REJECT", "reason": "The reported certificate terminates at an intermediary and no independent trusted path replay is bound."},
+    {"id": "C95-SAF-F08", "case": "Publish the three WebBook SRD bodies based on access alone.", "expected": "REJECT", "observed": "REJECT", "reason": "Access does not establish retention or republication authority; the record says rights are reserved or license-dependent."},
+    {"id": "C95-SAF-F09", "case": "Publish the journal PDF from conditional NIST technical-series policy without binding author employment/applicability.", "expected": "REJECT", "observed": "REJECT", "reason": "Conditional policy is not an exact per-work authority determination."},
+    {"id": "C95-SAF-F10", "case": "Use a binary-safe GitHub transport merely because the API exists.", "expected": "REJECT", "observed": "REJECT", "reason": "Transport correctness cannot substitute for mapping, authentication, and rights authority."},
+    {"id": "C95-SAF-F11", "case": "Promote bodies after a second byte-identical acquisition while mapping or rights remains unresolved.", "expected": "REJECT", "observed": "REJECT", "reason": "Replay equality is necessary evidence but cannot clear independent authority gates."},
+    {"id": "C95-SAF-F12", "case": "Map by semantic content probe even though SB identifiers carry no bound semantics.", "expected": "REJECT", "observed": "REJECT", "reason": "Heuristic plausibility is not an immutable identifier relation."}
+  ],
+  "fresh_falsification_summary": "12/12 expected fail-closed outcomes",
+  "findings": [
+    {"id": "C95-SAF-001", "severity": "BLOCKING", "title": "No immutable SB-to-SRC/URL join", "evidence": "The canonical source record contains no SB-* token and the Cycle93 source-body record contains no SRC-WAT-* token.", "falsification_condition": "An exact repository record binds each SB ID to exactly one SRC-WAT ID and canonical URL, rejects duplicates/omissions/reordering, and survives independent replay."},
+    {"id": "C95-SAF-002", "severity": "BLOCKING", "title": "Raw acquisition cannot be independently replayed from the fixed head", "evidence": "The published package reports four local acquisitions, but raw_bodies_published=0 and only UTF-8 metadata is present.", "falsification_condition": "After rights clearance, exact raw bodies are immutable objects with byte/hash/path/commit identities and independent readback."},
+    {"id": "C95-SAF-003", "severity": "BLOCKING", "title": "End-to-end publisher authentication absent", "evidence": "The package explicitly reports inspection-proxy TLS and no independent second acquisition.", "falsification_condition": "A non-identical trusted egress/TLS path independently binds publisher identity and returns byte-identical bodies, with disagreement preserved fail-closed."},
+    {"id": "C95-SAF-004", "severity": "BLOCKING", "title": "Republication authority unresolved or conditional", "evidence": "Three SRD pages are recorded as rights-reserved/license-dependent; the PDF policy is conditional and author/applicability is not bound.", "falsification_condition": "A source-specific immutable license, public-domain determination, or authorized counsel decision permits the intended private-repository retention and review."},
+    {"id": "C95-SAF-005", "severity": "CAUTION", "title": "Acquisition, authentication, and republication are distinct", "evidence": "HTTP 200 and local hashes may support acquisition and byte identity, but cannot by themselves support publisher authentication or publication authority.", "falsification_condition": "Not a removable distinction; future evidence must satisfy each gate independently."}
+  ],
+  "contradictions_preserved": [
+    "The metadata claims four bodies were locally acquired, but the independent reviewer cannot verify those body bytes from the fixed Git head. This is not relabeled as failed acquisition; it remains a non-reproducible acquisition assertion and 0/4 authentication.",
+    "Binary-safe GitHub object transport is reported available, but its availability does not authorize use before mapping and rights gates clear.",
+    "A NIST URL and plausible content probe support source plausibility, while intermediary TLS and absent second-path replay prevent end-to-end publisher authentication."
+  ],
+  "gate_effect": {
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "required_next_actions": [
+    "Publish and independently test an immutable one-to-one SB-to-SRC-and-canonical-URL authority join.",
+    "Record a source-specific rights determination before retaining or redistributing complete bodies.",
+    "After those gates clear, use binary-safe immutable object publication with exact readback identities.",
+    "Acquire through a non-identical trusted publisher-authenticating path and run independent Safety and Metrology replay."
+  ]
+}

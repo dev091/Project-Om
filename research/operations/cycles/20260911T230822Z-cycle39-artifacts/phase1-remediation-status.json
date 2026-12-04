@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "backlog_id": "phase1-remediation-1",
+  "cycle_id": "20260911T230822Z",
+  "exact_review_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "updated_at": "2026-09-11T23:24:38.000Z",
+  "tasks": [
+    {
+      "task_id": "phase1-remediation-1/scientific_computing::computational_scientist",
+      "status": "completed",
+      "run_id": "20260911T230822Z-scicomp-pna-contract",
+      "execution_reference": "/root/c39_pna_contract_impl",
+      "report_sha256": "077dd7820d0e09b6058cda5fdffd907bff23369879acb1511883fe91df029866",
+      "code_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d"
+    },
+    {
+      "task_id": "phase1-remediation-1/safety_ethics_governance::skeptic_red_team",
+      "status": "queued",
+      "dependency_ready": true,
+      "required_exact_head": "8120f04aa128199ebc2d0a2117c15181e81c309d"
+    },
+    {
+      "task_id": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
+      "status": "queued",
+      "dependency_ready": false,
+      "blocked_by": [
+        "phase1-remediation-1/safety_ethics_governance::skeptic_red_team"
+      ]
+    }
+  ],
+  "gates": {
+    "vishnu": "REJECT_CONTRACT_FREEZE_PENDING_INDEPENDENT_REVIEW",
+    "mahesh": "ALLOW_DIGITAL_ANALYTICAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  },
+  "ci": {
+    "workflow": "Research-99 Core CI",
+    "run_number": 14,
+    "run_id": 34657922313,
+    "status": "completed",
+    "conclusion": "success"
+  }
+}

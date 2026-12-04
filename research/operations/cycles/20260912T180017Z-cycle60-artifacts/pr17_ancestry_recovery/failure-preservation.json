@@ -1,0 +1,24 @@
+{
+  "preserved_failures": [
+    {
+      "classification": "PR17_STRUCTURAL_ANCESTRY_FAILURE",
+      "revision": "987cd76e55fdbae16c134f8979c9ebef8e9c1640",
+      "artifact_commit": "eda5499438343fbe73fda643b64e0bf2de569592",
+      "status": "REJECTED_UNCHANGED_NOT_RELABELLED"
+    },
+    {
+      "classification": "CYCLE56_SHALLOW_FIXTURE_PARENT_MISSING",
+      "log": "logs/replay-cycle56-first-incomplete.log",
+      "retry": "logs/replay-cycle56.log",
+      "diagnosis": "Exact PR12 parent commit object was absent from the local shallow object store; immutable object facts were reconstructed and one retry reached the intended loader rejection."
+    },
+    {
+      "classification": "CYCLE58_AUTHORITY_MUTATION_SHALLOW_GRAPH",
+      "log": "logs/replay-cycle58-first-incomplete.log",
+      "retry": "logs/replay-cycle58.log",
+      "diagnosis": "Prior replay helper still rejects three authority mutations during Git fixture setup. This bounded harness limitation is explicit and is not represented as a product-level rejection."
+    }
+  ],
+  "transient_retry_limit_observed": true,
+  "substantive_candidate_failures": 0
+}

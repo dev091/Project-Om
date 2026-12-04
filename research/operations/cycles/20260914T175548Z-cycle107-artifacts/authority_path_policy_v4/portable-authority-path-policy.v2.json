@@ -1,0 +1,138 @@
+{
+  "schema_version": "project-om.portable-authority-path-policy.v2",
+  "policy_id": "project-om.portable-authority-path.v2",
+  "epoch": 2,
+  "status": "PROPOSED_REVIEWED_NOT_IMPLEMENTED",
+  "applies_to": "repository/operations authority-selection path fields only",
+  "source_operations_head": "616920792834b02cb206bc900135c634441c605a",
+  "source_failed_evidence_head": "6bcfbe4ca36724d98a14e8c6ec750435d2339b94",
+  "source_manifest_blob": "86e57ddb5a33974f1e39c434cc6d3666af4904ec",
+  "source_manifest_sha256": "1a1308072a8c70c602022acdb5ac3a9a160db994361349ea23894098ebd8616f",
+  "predecessor_matrix_blobs": [
+    "daf968ff8d725c94827ee531412b91887c48fb6b",
+    "0aa5601ac7642006c45158361e37cf0c063d237e"
+  ],
+  "rules": {
+    "encoding": "non-empty Unicode-scalar JSON string encoded and compared as exact UTF-8 bytes",
+    "shape": "repository-relative slash-separated path; no leading/trailing slash, empty/dot/dot-dot component, backslash or NUL",
+    "colon": "reject colon in every component",
+    "windows": "reject reserved characters, trailing dot/space and device basenames case-insensitively",
+    "controls": "reject C0, DEL, all C1 including U+0085, U+2028/U+2029 and every pinned Bidi_Control code point including U+202E",
+    "confusables": "reject pinned separator-confusable set",
+    "length": {
+      "component_utf8_bytes_max": 128,
+      "total_utf8_bytes_max": 240,
+      "activation_condition": "full current authority-record inventory plus independent native-platform review"
+    },
+    "authority": "bind exact immutable Git commit/tree/blob/path bytes; checkout state, caller normalization, caller version and caller authenticated flags are non-authoritative"
+  },
+  "typed_errors": [
+    "AUTH_PATH_TYPE",
+    "AUTH_PATH_NOT_RELATIVE",
+    "AUTH_PATH_COMPONENT",
+    "AUTH_PATH_LENGTH",
+    "AUTH_PATH_WINDOWS_RESERVED_CHAR",
+    "AUTH_PATH_COLON_RESERVED",
+    "AUTH_PATH_WINDOWS_DEVICE",
+    "AUTH_PATH_TRAILING_DOT_SPACE",
+    "AUTH_PATH_CONTROL",
+    "AUTH_PATH_BIDI_CONTROL",
+    "AUTH_PATH_SEPARATOR_CONFUSABLE",
+    "AUTH_PATH_INVALID_SCALAR"
+  ],
+  "supersession_mappings": [
+    {
+      "mapping_id": "MPM-001",
+      "old_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "old_case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-006-NONDRIVE-COLON",
+      "old_expectation": "PASS",
+      "new_case_id": "matrix-policy-v2::PATH-REJECT-001-NONDRIVE-COLON",
+      "new_expectation": "REJECT",
+      "typed_error": "AUTH_PATH_COLON_RESERVED",
+      "input_sha256": "3029115a6447cdcd0d1f74a08b52788be213bfa240941e316add1f039b51345a"
+    },
+    {
+      "mapping_id": "MPM-002",
+      "old_matrix_blob": "daf968ff8d725c94827ee531412b91887c48fb6b",
+      "old_case_id": "cycle99_fresh_v4_retained::FRESH-CTRL-007-DIGIT-COLON",
+      "old_expectation": "PASS",
+      "new_case_id": "matrix-policy-v2::PATH-REJECT-002-DIGIT-COLON",
+      "new_expectation": "REJECT",
+      "typed_error": "AUTH_PATH_COLON_RESERVED",
+      "input_sha256": "7366d012877045e57ec48ba8ea019ae52e980312a26eb3f4ed5e710625998f86"
+    },
+    {
+      "mapping_id": "MPM-003",
+      "old_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e",
+      "old_case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-003-C1-NEL",
+      "old_expectation": "PASS",
+      "new_case_id": "matrix-policy-v2::PATH-REJECT-003-C1-NEL",
+      "new_expectation": "REJECT",
+      "typed_error": "AUTH_PATH_CONTROL",
+      "input_sha256": "9c8dd59cd34a2584a8e73c648c5aa73254cef25bc9e370f4f9f1864a499868b2"
+    },
+    {
+      "mapping_id": "MPM-004",
+      "old_matrix_blob": "0aa5601ac7642006c45158361e37cf0c063d237e",
+      "old_case_id": "cycle100_fresh_v5_retained::FRESH-PATH-CTRL-004-BIDI-RLO",
+      "old_expectation": "PASS",
+      "new_case_id": "matrix-policy-v2::PATH-REJECT-004-BIDI-RLO",
+      "new_expectation": "REJECT",
+      "typed_error": "AUTH_PATH_BIDI_CONTROL",
+      "input_sha256": "748b84511f9ff57f08841d9afe1efd39b2566157969c81b70c7a74bb12cad936"
+    }
+  ],
+  "historical_integrity": {
+    "rule": "historical blobs, case IDs, expectations, receipts and verdicts remain byte-identical",
+    "legacy_expected_trace": "482/486 with exactly four declared mismatches",
+    "authorized_policy_deltas": 4,
+    "forbidden_claim": "the historical 486-case matrix passed"
+  },
+  "selection": {
+    "identity_tuple": [
+      "candidate_commit",
+      "declared_policy_id",
+      "declared_policy_epoch",
+      "policy_blob",
+      "decision_commit",
+      "decision_blob"
+    ],
+    "minimum_epoch": 2,
+    "failure_rule": "missing, boolean, string, duplicate, lower, unknown-higher, unpinned, mutable-ref, caller-selected, broken-chain or ambiguous version fails closed",
+    "archival_rule": "v1 may be replayed only as historical evidence and cannot authenticate or promote a new candidate"
+  },
+  "future_acceptance": {
+    "cases_per_run": 500,
+    "runs": 2,
+    "executions": 1000,
+    "legacy_replay": "486 unchanged cases with exact 482/486 trace and only four declared policy deltas",
+    "replacement_regressions": "4/4 typed rejects",
+    "resolver_tests": "10 cases: 2 valid plus 8 fail-closed selection/downgrade/identity cases",
+    "limits": {
+      "timeout_seconds": 30,
+      "stdout_bytes": 262144,
+      "stderr_bytes": 65536
+    },
+    "required_zeroes": [
+      "new_legacy_drift",
+      "replacement_unexpected_accepts",
+      "resolver_unsafe_accepts",
+      "untyped_errors",
+      "fd_delta"
+    ],
+    "receipt_rule": "canonical timestamp-free receipts byte-identical across both runs"
+  },
+  "holdout": "the four disclosed contradictions are regressions, never independent validation; freeze exact candidate before an independent Safety reviewer creates/runs undisclosed cases",
+  "uncertainty": [
+    "native Windows and macOS execution not performed",
+    "length bounds require complete current-record inventory before activation",
+    "Unicode property data version must be pinned during implementation"
+  ],
+  "gate_disposition": {
+    "candidate_created": false,
+    "policy_implemented": false,
+    "safety_candidate_acceptance": false,
+    "metrology_acceptance": false,
+    "phase1": "IN_PROGRESS"
+  }
+}

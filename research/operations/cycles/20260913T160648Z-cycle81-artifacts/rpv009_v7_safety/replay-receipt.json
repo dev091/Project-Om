@@ -1,0 +1,89 @@
+{
+  "schema_version": "project-om.rpv009-v7-independent-safety-replay.v1",
+  "runtime_id": "20260913T162121Z-rpv009-v7-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-7-review/safety_ethics_governance::skeptic_red_team",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "89a08b3080effce22d529c44d7cb5d240890637a",
+    "current_state_blob": "7d2f300ed30251dd7d8851ec4cd9341c558c8802",
+    "artifact_prefix": "research/operations/cycles/20260913T160648Z-cycle81-artifacts/rpv009_v7"
+  },
+  "authentication": {
+    "commit": "PASS",
+    "path_blob_identities": "9/9 PASS",
+    "manifest_payload_identities": "8/8 PASS",
+    "current_state_blob_fetch": "PASS"
+  },
+  "candidate_failed_attempt": {
+    "blob": "232566c24f44921aeefb77e8c1b2a09adfa8bbfc",
+    "sha256": "87a95532cb00da7fa440f6882dcb0a226ee6f685554d0a0cc2f0dee472e9b634",
+    "result": "82/84 FAIL",
+    "failed_case_ids": ["C79-F014", "C79-F015"],
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "disposition": "PRESERVED_NOT_RELABELED"
+  },
+  "independent_replays": [
+    {
+      "name": "independent-replay-1.json",
+      "total": 84,
+      "passed": 84,
+      "attacks": 59,
+      "controls": 12,
+      "parser_negatives": 8,
+      "io_negatives": 5,
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "sha256": "fe6f44b0542ac1e182044ed436c77384f26e5c7d9642b4711e344d57ff2d0e0d"
+    },
+    {
+      "name": "independent-replay-2.json",
+      "total": 84,
+      "passed": 84,
+      "attacks": 59,
+      "controls": 12,
+      "parser_negatives": 8,
+      "io_negatives": 5,
+      "unsafe_accepts": 0,
+      "false_rejects": 0,
+      "sha256": "fe6f44b0542ac1e182044ed436c77384f26e5c7d9642b4711e344d57ff2d0e0d"
+    }
+  ],
+  "replays_byte_identical": true,
+  "retained_coverage": {
+    "cycle80_blocker_families": "8/8",
+    "cycle80_regressions": "19/19",
+    "retained_attacks": "40/40"
+  },
+  "fresh_review": {
+    "attacks": 44,
+    "rejected": 35,
+    "unsafe_accepts": 9,
+    "controls": 4,
+    "controls_accepted": 4,
+    "false_rejects": 0,
+    "fresh_checks_sha256": "3dc2edea0c9c939a9800f429a83b8eb6a50fc4ba7f1aac5ada3cfcc09e3a2ad2"
+  },
+  "reviewer_validation_history": [
+    {
+      "result": "FAILED",
+      "cause": "validator.py line 324 used reserved keyword as a keyword argument",
+      "reproduction": "python3 -m py_compile validator.py",
+      "exit_code": 1,
+      "remediation": "one-line dictionary-update correction; failure retained here"
+    },
+    {
+      "result": "PASS",
+      "command": "python3 -m py_compile validator.py && python3 validator.py",
+      "exit_code": 0
+    }
+  ],
+  "operations": {
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "external_messages": 0
+  },
+  "decision": "REJECT"
+}

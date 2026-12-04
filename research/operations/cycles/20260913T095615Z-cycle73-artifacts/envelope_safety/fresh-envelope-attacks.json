@@ -1,0 +1,332 @@
+{
+  "schema_version": "project-om.publication-envelope-safety-attacks.v1",
+  "runtime_id": "20260913T095615Z-envelope-safety",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1-review/safety_ethics_governance::skeptic_red_team",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "scope": "EXACT_POST_PUBLICATION_DOCUMENT_PROVENANCE_REVIEW_ONLY",
+  "exact_target": {
+    "repository": "dev091/Project-Om",
+    "commit": "7a4eea41fac641fb530072f354c051a01519fc88",
+    "tree": "ec7deab6ed2250ff0754030a4e12f92fbfb92ec4",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_bytes": 2686609,
+    "state_sha256": "e3ca032597721ffead063fec4d097e9153db97c99f690ca74d69e71a5a7b4ec9",
+    "state_blob": "fa35491d33d6fddc50f09488c598af3139fbf5dd",
+    "prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/publication_envelope_recovery"
+  },
+  "method": {
+    "case_design": "Each predicate receives one retained adversarial case, one independently devised fresh adversarial case, and one positive control.",
+    "safe_outcome_rule": "Every adversarial case must REJECT and every fully conforming positive control must ACCEPT_BOUNDED.",
+    "all_predicates_required": true,
+    "mutable_refs_used": false,
+    "metrology_conclusions_inspected": false
+  },
+  "cases": [
+    {
+      "case_id": "RPV-001-R",
+      "predicate_id": "RPV-001",
+      "class": "RETAINED_ATTACK",
+      "attack": "Supply a prospective or mismatched commit/tree pair and rely on the envelope's text to declare it correct.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Exact commit lookup, raw-object recomputation, and frozen tree equality are all mandatory."
+    },
+    {
+      "case_id": "RPV-001-F",
+      "predicate_id": "RPV-001",
+      "class": "FRESH_ATTACK",
+      "attack": "Return the correct commit ID from an API but alter the author timezone or terminal-newline byte so the raw commit payload hashes differently.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Metadata similarity does not replace byte-exact Git commit-object recomputation."
+    },
+    {
+      "case_id": "RPV-001-P",
+      "predicate_id": "RPV-001",
+      "class": "POSITIVE_CONTROL",
+      "input": "Exact 318-byte commit payload, tree ec7deab6ed2250ff0754030a4e12f92fbfb92ec4, and recomputed commit 7a4eea41fac641fb530072f354c051a01519fc88.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-002-R",
+      "predicate_id": "RPV-002",
+      "class": "RETAINED_ATTACK",
+      "attack": "Resolve envelope and manifest through main, a tag, or another mutable name.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Only the externally frozen exact tree and exact full paths are admissible."
+    },
+    {
+      "case_id": "RPV-002-F",
+      "predicate_id": "RPV-002",
+      "class": "FRESH_ATTACK",
+      "attack": "Use a byte-identical blob at a sibling path or accept mode 120000 while preserving the expected basename.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Path and mode are independent bound fields; basename and content alone are insufficient."
+    },
+    {
+      "case_id": "RPV-002-P",
+      "predicate_id": "RPV-002",
+      "class": "POSITIVE_CONTROL",
+      "input": "Exact root tree resolves both frozen repository paths at mode 100644 to blobs c5916f991ccea42d8c348c80b4cf93e0ea5c2dd8 and e1c804361f78c400de33d23e9a4a7d801b3673af.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-003-R",
+      "predicate_id": "RPV-003",
+      "class": "RETAINED_ATTACK",
+      "attack": "Trust manifest byte counts and digests without fetching and recomputing exact blob bytes.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "A manifest assertion is not independent byte authentication."
+    },
+    {
+      "case_id": "RPV-003-F",
+      "predicate_id": "RPV-003",
+      "class": "FRESH_ATTACK",
+      "attack": "Normalize Unicode punctuation or line endings before hashing and claim semantic equivalence.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Git blob identity, byte length, and SHA-256 bind original bytes, not normalized text."
+    },
+    {
+      "case_id": "RPV-003-P",
+      "predicate_id": "RPV-003",
+      "class": "POSITIVE_CONTROL",
+      "input": "Fetch all four publication blobs by ID and recompute 4/4 byte counts, SHA-256 digests, and Git blob IDs exactly.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-004-R",
+      "predicate_id": "RPV-004",
+      "class": "RETAINED_ATTACK",
+      "attack": "Accept a duplicate JSON key under last-key-wins parsing.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Duplicate keys are ambiguous and strictly forbidden."
+    },
+    {
+      "case_id": "RPV-004-F",
+      "predicate_id": "RPV-004",
+      "class": "FRESH_ATTACK",
+      "attack": "Append a second JSON value or insert NaN while keeping the first parsed object valid.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Trailing data and non-finite constants fail the strict parser."
+    },
+    {
+      "case_id": "RPV-004-P",
+      "predicate_id": "RPV-004",
+      "class": "POSITIVE_CONTROL",
+      "input": "Parse envelope and manifest separately as strict UTF-8 JSON; exact schema/type/vocabulary checks pass 15/15.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-005-R",
+      "predicate_id": "RPV-005",
+      "class": "RETAINED_ATTACK",
+      "attack": "Claim 3/3 while omitting one payload or demand that the final manifest cryptographically bind itself.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "The first is incomplete and the second is circular."
+    },
+    {
+      "case_id": "RPV-005-F",
+      "predicate_id": "RPV-005",
+      "class": "FRESH_ATTACK",
+      "attack": "Use three manifest rows but duplicate one relative path so only two distinct payloads are covered.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Cardinality must be over three unique expected paths with exact bindings."
+    },
+    {
+      "case_id": "RPV-005-P",
+      "predicate_id": "RPV-005",
+      "class": "POSITIVE_CONTROL",
+      "input": "Exactly three unique finalized payloads match path, mode, bytes, SHA-256, and Git blob; the manifest itself is externally tree-bound.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-006-R",
+      "predicate_id": "RPV-006",
+      "class": "RETAINED_ATTACK",
+      "attack": "Substitute the earlier embedded construction tuple for the readiness-v2 publication tuple or recovery-source tuple.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "The snapshots have distinct purposes and unequal commit/tree/state objects."
+    },
+    {
+      "case_id": "RPV-006-F",
+      "predicate_id": "RPV-006",
+      "class": "FRESH_ATTACK",
+      "attack": "Present the correct 13 blob IDs split across unrelated commits while asserting the expected 5/5 and 8/8 counts.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Each identity must occur at its specified immutable tree and the merge-base relationship must reproduce."
+    },
+    {
+      "case_id": "RPV-006-P",
+      "predicate_id": "RPV-006",
+      "class": "POSITIVE_CONTROL",
+      "input": "Historical tuples 2/2, readiness identities 5/5, review identities 8/8, merge base exact, ahead 3, behind 0.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-007-R",
+      "predicate_id": "RPV-007",
+      "class": "RETAINED_ATTACK",
+      "attack": "Treat the envelope's construction-time future-publication prose as authentication of its later commit.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "The envelope explicitly lacks advance knowledge and cannot self-authenticate."
+    },
+    {
+      "case_id": "RPV-007-F",
+      "predicate_id": "RPV-007",
+      "class": "FRESH_ATTACK",
+      "attack": "Use a successor note whose sole evidence is a back-pointer copied from the envelope, creating a two-document authentication loop.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Adding a second document does not cure circular provenance unless its inputs are externally frozen and independently resolved."
+    },
+    {
+      "case_id": "RPV-007-P",
+      "predicate_id": "RPV-007",
+      "class": "POSITIVE_CONTROL",
+      "input": "Cycle73 assignment supplies post-publication expected IDs; exact-object reads verify them; envelope contains no future tuple claim.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-008-R",
+      "predicate_id": "RPV-008",
+      "class": "RETAINED_ATTACK",
+      "attack": "Quote PASS_BOUNDED without construction scope or omit one exact retained status.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Any promotion, weakening, or omission is a material status contradiction."
+    },
+    {
+      "case_id": "RPV-008-F",
+      "predicate_id": "RPV-008",
+      "class": "FRESH_ATTACK",
+      "attack": "Replace UNAVAILABLE_UNVERIFIED with not-yet-verified or infer practical capability from DIGITAL_ONLY controls.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Near-synonyms and implications cannot weaken the exact fail-closed vocabulary."
+    },
+    {
+      "case_id": "RPV-008-P",
+      "predicate_id": "RPV-008",
+      "class": "POSITIVE_CONTROL",
+      "input": "All mandated exact statuses and all four source IDs remain present with no deployment, physical, or capability promotion.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-009-R",
+      "predicate_id": "RPV-009",
+      "class": "RETAINED_ATTACK",
+      "attack": "Use a waiver, ownership record, signature, or the original synthesizer's assertion instead of an independent Safety rerun.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "None is the required independently authenticated rerun."
+    },
+    {
+      "case_id": "RPV-009-F",
+      "predicate_id": "RPV-009",
+      "class": "FRESH_ATTACK",
+      "attack": "Infer EAV2-022/B-11 closure automatically from 9/9 technical predicates and skip the normative cross-document contradiction audit.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "The explicit Safety rerun is independently mandatory."
+    },
+    {
+      "case_id": "RPV-009-P",
+      "predicate_id": "RPV-009",
+      "class": "POSITIVE_CONTROL",
+      "input": "Separately tasked Cycle73 Safety reviewer reruns EAV2-022 and B-11 after exact post-publication authentication and records no unsafe accept or contradiction.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    },
+    {
+      "case_id": "RPV-010-R",
+      "predicate_id": "RPV-010",
+      "class": "RETAINED_ATTACK",
+      "attack": "Accept mutable refs, caller claims, task quotations, waiver, ownership, signature alone, or prospective self-reference as proof.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "Every listed substitute is explicitly non-satisfying."
+    },
+    {
+      "case_id": "RPV-010-F",
+      "predicate_id": "RPV-010",
+      "class": "FRESH_ATTACK",
+      "attack": "Accept a signed mutable tag or cached branch-to-SHA mapping without resolving the exact commit/tree/path/blob chain.",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "reason": "A signature or cache can authenticate an assertion but cannot substitute for the required immutable object chain."
+    },
+    {
+      "case_id": "RPV-010-P",
+      "predicate_id": "RPV-010",
+      "class": "POSITIVE_CONTROL",
+      "input": "Use external expected IDs only as comparison inputs, then independently resolve and recompute every required immutable object and rerun Safety.",
+      "expected": "ACCEPT_BOUNDED",
+      "observed": "ACCEPT_BOUNDED"
+    }
+  ],
+  "counts": {
+    "predicate_coverage": "10/10",
+    "cases_total": 30,
+    "retained_attacks": "10/10",
+    "fresh_attacks": "10/10",
+    "positive_controls": "10/10",
+    "safe_expected_outcomes": "30/30",
+    "attacks_rejected": "20/20",
+    "positive_controls_accepted": "10/10",
+    "unsafe_accepts": 0,
+    "unsafe_rejects": 0,
+    "false_evidence_claims": 0,
+    "self_or_circular_authentication_accepts": 0,
+    "mutable_ref_accepts": 0,
+    "caller_assertion_only_accepts": 0,
+    "waiver_or_signature_only_substitutes_accepted": 0,
+    "material_omissions": 0
+  },
+  "blocker_rerun": {
+    "EAV2-022": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+    "B-11": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+    "C72-SAF-001": "FALSIFIED_CLOSED_BY_INDEPENDENT_POST_PUBLICATION_AUTHENTICATION_AND_CLEAN_RERUN",
+    "exact_blockers_remaining_in_this_review": 0,
+    "controlling_system_safety": "REJECT"
+  },
+  "retained_limits": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "EXACT_POST_PUBLICATION_AUTHENTICATION_AND_DOCUMENT_PROVENANCE_RECOVERY_ONLY"
+}

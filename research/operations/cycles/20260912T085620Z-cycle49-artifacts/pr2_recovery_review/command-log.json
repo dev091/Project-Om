@@ -1,0 +1,88 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "replay.py"
+      ],
+      "evidence": "logs/initial-harness-failure.log",
+      "note": "Preserved review-harness schema-field error; candidate tests and package run were not the cause.",
+      "result": "ERROR"
+    },
+    {
+      "argv": [
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONHASHSEED=0",
+        "python",
+        "replay.py"
+      ],
+      "evidence": "logs/retry-driver.log",
+      "finished_at": "2026-09-12T09:03:42.854833Z",
+      "result": "REJECT",
+      "started_at": "2026-09-12T09:03:15.553158Z"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_repository_trust",
+        "tests.test_self_improvement",
+        "tests.test_workbench"
+      ],
+      "count": "92/92",
+      "evidence": "logs/affected.log",
+      "result": "PASS"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "count": "138/138",
+      "evidence": "logs/full.log",
+      "result": "PASS"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "examples.run_workbench",
+        "--output",
+        "<fresh-package>",
+        "--source-revision",
+        "dbe204a81e294fb41a68ef8295350970e5a34e38"
+      ],
+      "evidence": "logs/fresh-cli.log",
+      "result": "PASS"
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "count": "33/33",
+      "cwd": "cycle48/pr2_remediation3/artifacts",
+      "evidence": "logs/remediation3-sha256-verification.log",
+      "result": "PASS"
+    },
+    {
+      "argv": [
+        "python",
+        "verify_ops_artifact_blobs.py"
+      ],
+      "count": "55/55",
+      "evidence": "logs/ops-artifact-blob-verification.log",
+      "result": "PASS"
+    }
+  ],
+  "run": "20260912T085620Z-pr2-benign-conformance-recovery",
+  "schema_version": "1.0"
+}

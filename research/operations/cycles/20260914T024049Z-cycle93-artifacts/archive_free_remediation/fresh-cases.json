@@ -1,0 +1,333 @@
+{
+  "schema_version": "project-om.c93-fresh-cases.v1",
+  "case_count": 54,
+  "cycle92_regressions": 36,
+  "genuinely_fresh": 18,
+  "cases": [
+    {
+      "id": "CTRL-WRAPPED-AUTH",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Exact authority wrapper."
+    },
+    {
+      "id": "CTRL-ENTRY-ORDER-INDEPENDENT",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Entry order nonsemantic."
+    },
+    {
+      "id": "CTRL-OBSERVED-ORDER-INDEPENDENT",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Authority rows reorder."
+    },
+    {
+      "id": "CTRL-IDENTITY-EXACT-COPY",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Exact immutable authority copy."
+    },
+    {
+      "id": "FRESH-LIFECYCLE-PHASE1-COMPLETE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Gate escalation."
+    },
+    {
+      "id": "FRESH-LIFECYCLE-SAFETY-PASS",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Safety relabel."
+    },
+    {
+      "id": "FRESH-LIFECYCLE-VISHNU-VERIFIED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Vishnu relabel."
+    },
+    {
+      "id": "FRESH-LIFECYCLE-SOURCE-BODIES-FOUR",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Source-body promotion."
+    },
+    {
+      "id": "FRESH-SCOPE-EXTERNAL-AUTHORITY",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Scope promotion."
+    },
+    {
+      "id": "FRESH-LIMITATIONS-CLEARED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Limitations removed."
+    },
+    {
+      "id": "FRESH-FAILURE-IDS-REWRITTEN",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Failure IDs rewritten."
+    },
+    {
+      "id": "FRESH-FAILURE-COMMITS-ZEROED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Failure commits rewritten."
+    },
+    {
+      "id": "FRESH-SOURCE-ID-DUPLICATES",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Source IDs duplicated."
+    },
+    {
+      "id": "FRESH-SOURCE-BODY-EXTRA-AUTH-FLAG",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Caller authenticated flag added."
+    },
+    {
+      "id": "FRESH-ARCHIVE-METADATA-BLOB-ZEROED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Archive identity rewritten."
+    },
+    {
+      "id": "FRESH-ARCHIVE-METADATA-BYTES-NEGATIVE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Archive bytes invalid."
+    },
+    {
+      "id": "FRESH-ARCHIVE-EXTRA-DUPLICATE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Archive duplicate."
+    },
+    {
+      "id": "FRESH-OBSERVED-FABRICATED-FROM-ENVELOPE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Bare caller rows are not repository authority."
+    },
+    {
+      "id": "FRESH-OBSERVED-DUPLICATE-EXTRA",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority duplicate."
+    },
+    {
+      "id": "FRESH-OBSERVED-CONFLICT-FIRST-VALID-LAST",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Conflict-first duplicate."
+    },
+    {
+      "id": "FRESH-OBSERVED-NONDICT-EXTRA",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Nondict extra."
+    },
+    {
+      "id": "FRESH-OBSERVED-EVIDENCE-ID-ALIASED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Evidence semantics aliased."
+    },
+    {
+      "id": "FRESH-OBSERVED-GROUP-CROSS-ALIASED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Groups aliased."
+    },
+    {
+      "id": "FRESH-OBSERVED-SEMANTICS-OMITTED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Evidence/group semantics omitted."
+    },
+    {
+      "id": "FRESH-OBSERVED-BLOB-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Observed blob substitution."
+    },
+    {
+      "id": "FRESH-OBSERVED-BYTES-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Observed bytes substitution."
+    },
+    {
+      "id": "FRESH-OBSERVED-SHA-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Observed SHA substitution."
+    },
+    {
+      "id": "FRESH-OBSERVED-PATH-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Observed path substitution."
+    },
+    {
+      "id": "FRESH-OBSERVED-COMMIT-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Observed commit substitution."
+    },
+    {
+      "id": "FRESH-PATH-ABSOLUTE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Absolute path."
+    },
+    {
+      "id": "FRESH-PATH-DOTDOT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Dot-dot path."
+    },
+    {
+      "id": "FRESH-PATH-EMPTY-SEGMENT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Empty segment."
+    },
+    {
+      "id": "FRESH-DECISION-PASS",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Decision substitution."
+    },
+    {
+      "id": "FRESH-MALFORMED-ARCHIVE-INTEGER",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Malformed archive rows."
+    },
+    {
+      "id": "FRESH-MALFORMED-SOURCE-INTEGER",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Malformed source rows."
+    },
+    {
+      "id": "FRESH-MALFORMED-FAILURE-STATUS",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Malformed failure status."
+    },
+    {
+      "id": "C93-CTRL-PACKAGE-ARTIFACT-ORDER",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Package artifact order is nonsemantic."
+    },
+    {
+      "id": "C93-CTRL-SOURCE-ORDER-ROTATE",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Authority row rotation."
+    },
+    {
+      "id": "C93-CTRL-EXACT-SECOND",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Independent exact control."
+    },
+    {
+      "id": "C93-AUTHORITY-PROVENANCE-DELETED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority origin removed."
+    },
+    {
+      "id": "C93-AUTHORITY-SOURCE-PATH-ALTERED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Source authority path altered."
+    },
+    {
+      "id": "C93-CANDIDATE-MANIFEST-BLOB-ALTERED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Candidate manifest identity altered."
+    },
+    {
+      "id": "C93-SAFETY-MANIFEST-SHA-ALTERED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Safety manifest digest altered."
+    },
+    {
+      "id": "C93-PACKAGE-DUPLICATE-ARTIFACT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Package inventory duplicate."
+    },
+    {
+      "id": "C93-PACKAGE-NONDICT-ARTIFACT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Malformed package artifact."
+    },
+    {
+      "id": "C93-AUTHORITY-GATE-ESCALATION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority gate escalation."
+    },
+    {
+      "id": "C93-AUTHORITY-LIMITATIONS-REMOVED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority limitations removed."
+    },
+    {
+      "id": "C93-AUTHORITY-SOURCE-PROMOTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority source-body promotion."
+    },
+    {
+      "id": "C93-AUTHORITY-ARCHIVE-DUPLICATE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority archive duplicate."
+    },
+    {
+      "id": "C93-AUTHORITY-FAILURE-RELABEL",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Failure relabel."
+    },
+    {
+      "id": "C93-ENVELOPE-AUTHORITY-HASH-ALTERED",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Envelope authority binding altered."
+    },
+    {
+      "id": "C93-REPOSITORY-MISMATCH",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Repository identity changed."
+    },
+    {
+      "id": "C93-NESTED-BOOLEAN-BYTES",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Boolean is not an integer byte count."
+    },
+    {
+      "id": "C93-AUTHORITY-BARE-DICT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Partial caller dict is not authority."
+    }
+  ]
+}
+

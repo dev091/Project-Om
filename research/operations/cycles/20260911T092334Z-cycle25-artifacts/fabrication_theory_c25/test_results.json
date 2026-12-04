@@ -1,0 +1,39 @@
+{
+  "discovery": {
+    "command": "python -m unittest discover -v",
+    "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "runs": 1,
+    "tests_run": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 5,
+    "reported_wall_time_seconds": 0.000003645,
+    "message": "NO TESTS RAN",
+    "interpretation": "Default unittest discovery did not recurse into the non-package tests directory. This is a discovery/configuration failure, not a passing suite."
+  },
+  "explicit_suite": {
+    "command": "python -m unittest -v tests/test_brahma_phase1.py tests/test_council_startup.py tests/test_evidence_contract.py tests/test_evidence_redteam_cycle8.py tests/test_integrity_regressions.py tests/test_operations.py tests/test_research_stack.py tests/test_water_reference.py",
+    "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "tests_run": 80,
+    "passed": 79,
+    "failures": 0,
+    "errors": 1,
+    "exit_code": 1,
+    "reported_wall_time_seconds": 0.224399329,
+    "error": {
+      "test": "test_council_startup (unittest.loader._FailedTest.test_council_startup)",
+      "exception": "ModuleNotFoundError: No module named 'fastapi'",
+      "phase": "import tests/test_council_startup.py"
+    },
+    "package_install_attempted": false
+  },
+  "schema_static_check": {
+    "json_parse": "PASS",
+    "json_schema_draft": "https://json-schema.org/draft/2020-12/schema",
+    "artifact_classes": 6,
+    "receipt_types": 13,
+    "jsonschema_available": false,
+    "exit_code": 0,
+    "limitation": "No metaschema/instance validation was run because jsonschema is not installed and package installation was prohibited."
+  }
+}

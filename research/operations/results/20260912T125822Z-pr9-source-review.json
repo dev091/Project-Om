@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260912T125822Z",
+  "task_id": "phase1-water-source-package-3-review/safety_ethics_governance::skeptic_red_team",
+  "run_id": "20260912T125822Z-pr9-source-review",
+  "agent_id": "safety_ethics_governance::skeptic_red_team",
+  "execution_reference": "/root/c54_pr9_source_review",
+  "status": "failed",
+  "started_at": "2026-09-12T13:23:52Z",
+  "finished_at": "2026-09-12T13:31:44.819594Z",
+  "target": {
+    "pr": 9,
+    "revision": "7793188bc49f7382dd6df85460940969430733b0",
+    "tree": "10426611482b8d05121f0d444a863e75536f3f9e"
+  },
+  "evidence": {
+    "artifact_commit": "dbd8319454b4f32fee75454a28af15a7a6828c76",
+    "artifact_terminal_blob": "3068510a61d9286bb47d9686aabecbdd5ac49be2",
+    "artifact_manifest_blob": "99c38b07e3cd5bb68bc106369fd2ffb3763b2fe6",
+    "terminal_sha256": "1bd137abd5e93d3824990cfc2450cb3d857f99a6daf75f9221f7eec49d81d827",
+    "checksum_manifest_sha256": "92c9bac2663fb1b304d434f15c20e8adc8025bfddbe702393275602ff68241e0"
+  },
+  "disposition": "REJECT",
+  "replay": {
+    "exact_changed_blobs": "3/3",
+    "implementation_checksums": "23/23",
+    "prior_matrix": "34/34",
+    "fresh_attacks": "6/9 rejected; 3 unsafe accepts",
+    "controls": "3/3 accepted; 0 false rejects",
+    "tests": {
+      "focused": "36/36 PASS",
+      "affected": "85/85 PASS",
+      "full": "256/256 PASS"
+    }
+  },
+  "blockers": [
+    {
+      "id": "PR9-B01-MUTABLE-TARGET-REF",
+      "cases": [
+        "F01",
+        "F02"
+      ],
+      "finding": "Moving the target ref with HEAD accepted new same-tree and different-tree commits."
+    },
+    {
+      "id": "PR9-B02-LOCAL-CONFIG-ORIGIN-REWRITE",
+      "cases": [
+        "F03"
+      ],
+      "finding": "Repository-local insteadOf rewrote a noncanonical raw origin into the canonical URL."
+    }
+  ],
+  "source_boundary": {
+    "retrieved_bodies": "4/4 authenticated",
+    "historical_bodies": "4/4 explicitly unavailable and unverified"
+  },
+  "next_dependency": "phase1-water-source-package-4/chemistry_molecular::computational_scientist",
+  "non_certifications": [
+    "Vishnu freeze",
+    "Mahesh physical execution",
+    "Phase 1 completion",
+    "scientific capability",
+    "physical capability"
+  ]
+}

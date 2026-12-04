@@ -1,0 +1,51 @@
+{
+  "schema_version": "project-om.rpv009-v13-safety-commands.v1",
+  "runtime_id": "20260914T002349Z-rpv009-v13-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-13-review/safety_ethics_governance::skeptic_red_team",
+  "commands": [
+    {
+      "sequence": 1,
+      "purpose": "compile inspected bounded review harness",
+      "command": "python -m py_compile review_harness.py",
+      "exit_code": 0
+    },
+    {
+      "sequence": 2,
+      "purpose": "authenticate 125 target files, replay v10-v13 evidence twice, and execute 47 fresh cases",
+      "command": "python review_harness.py",
+      "exit_code": 1,
+      "exit_semantics": "expected nonzero because independent decision is REJECT; fresh-review.json was produced",
+      "output_sha256": "7833f29dbaead868c417b40bfaf65ff08e88db025a5c08269e4b03d0a9fb9044"
+    },
+    {
+      "sequence": 3,
+      "purpose": "metadata-only regeneration after replacing a fixed future finish timestamp",
+      "command": "python review_harness.py",
+      "exit_code": 1,
+      "exit_semantics": "failed before review because candidate import from sequence 2 created an unmanifested top-level bytecode cache",
+      "stderr_sha256": "3815271e6ba133db4991d7ba50997ef2df8af0cc78662acefb560e68f3f4d9de"
+    },
+    {
+      "sequence": 4,
+      "purpose": "single metadata-regeneration retry with bytecode writing disabled",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python review_harness.py",
+      "exit_code": 1,
+      "exit_semantics": "failed before review because three nested caches from sequence 2 remained; no further review retry was performed",
+      "stderr_sha256": "3815271e6ba133db4991d7ba50997ef2df8af0cc78662acefb560e68f3f4d9de"
+    },
+    {
+      "sequence": 5,
+      "purpose": "restore exact 125-file mirror and mechanically correct finish timestamp in retained successful output",
+      "command": "move generated caches outside source-v13; jq -cS set finished_at on preliminary-review-output.json",
+      "exit_code": 0,
+      "final_review_sha256": "681c455b33bf2471eb471c4427536bae110cf5c224bf2f3b247383ab1a96e899"
+    }
+  ],
+  "retry_accounting": {
+    "acceptance_review_executions": 1,
+    "metadata_regeneration_failures": 2,
+    "review_expectations_changed": false,
+    "additional_review_retry_after_diagnosis": false,
+    "failures_preserved": true
+  }
+}

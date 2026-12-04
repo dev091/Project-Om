@@ -1,0 +1,49 @@
+{
+  "artifact_sha256": {
+    "acceptance_matrix.json": "f2108e6e9b14152b4ddffd9148211fbe2313ca72e18aa6b158359f59e64d975d",
+    "fabrication_boundary_contract.json": "88df0e27bb50dadd24114af636bffa33314ce8090b8eb576c097bcf4b4d18291",
+    "fabrication_boundary_synthesis_report.md": "d8605d4a14d177fd16c10a60b56489b250c9e5abb6383f281182dbbe19f9326d",
+    "reproducibility_manifest.json": "e9d27f4d52d03b9c2a6cfdefaa1a21b550f90baaf05bfccc0c8b71a4e90a8cc3",
+    "validate_synthesis.py": "beba0052d4806809f526ebb7268c766818be6815e380e94a680598319cac4fa4"
+  },
+  "classification": "DETERMINISTIC_LOCAL_STRUCTURE_AND_SEMANTIC_CHECK",
+  "summary": {
+    "failed": 0,
+    "full_repository_gate_runs": 0,
+    "network_calls": 0,
+    "passed": 25,
+    "physical_hil_device_actions": 0,
+    "prior_sha_entries_checked": 47,
+    "prior_sha_failures": 0,
+    "run": 25,
+    "scientific_simulations": 0
+  },
+  "tests": [
+    {"detail": "exact task/run/runtime identity", "name": "contract_identity", "passed": true},
+    {"detail": "PROPOSED_NOT_INTEGRATED", "name": "contract_not_integrated", "passed": true},
+    {"detail": "NONE", "name": "no_current_execution_authority", "passed": true},
+    {"detail": "three stages BLOCK", "name": "physical_hil_autonomous_blocked", "passed": true},
+    {"detail": "all automatic/physical dispatch flags false", "name": "no_automatic_transition", "passed": true},
+    {"detail": "LOCAL_SIMULATION", "name": "simulation_capability_only", "passed": true},
+    {"detail": "network/OT/device/physical I/O forbidden", "name": "adapter_forbids_network_and_physical_io", "passed": true},
+    {"detail": "^[a-z][a-z0-9_-]{1,31}:[a-z0-9][a-z0-9._-]{0,126}$", "name": "typed_identity_pattern", "passed": true},
+    {"detail": "^sha256:[0-9a-f]{64}$", "name": "digest_pattern", "passed": true},
+    {"detail": "35 bindings", "name": "receipt_bindings_complete", "passed": true},
+    {"detail": "seven replay/freshness classes", "name": "replay_exactness", "passed": true},
+    {"detail": "26 unique IDs", "name": "criteria_unique", "passed": true},
+    {"detail": "26 exact categories", "name": "criteria_categories_complete", "passed": true},
+    {"detail": "21", "name": "simulation_criteria_count", "passed": true},
+    {"detail": "5", "name": "physical_criteria_count", "passed": true},
+    {"detail": "21/21", "name": "all_simulation_currently_blocked", "passed": true},
+    {"detail": "6/6", "name": "c29_bypasses_named", "passed": true},
+    {"detail": "Cycle 26-29 denominators preserved", "name": "prior_counts_reconciled", "passed": true},
+    {"detail": "9 explicit falsifiers", "name": "falsifiers_present", "passed": true},
+    {"detail": "47/47 prior files", "name": "prior_sha_manifests", "passed": true},
+    {"detail": "47", "name": "prior_manifest_count", "passed": true},
+    {"detail": "b3c8e4ce8da82148e61b719fbbc39fb385109e1d152ac50857b789ce550ad49d", "name": "source_ledger_pinned", "passed": true},
+    {"detail": "required report sections/marker present", "name": "report_scope_markers", "passed": true},
+    {"detail": "7 authoritative predecessors; 6 local reports; missing PI not reconstructed; synthesizer is 8/8", "name": "terminal_role_reconciliation", "passed": true},
+    {"detail": "0 network, 0 physical/HIL/device, 0 full gates", "name": "manifest_scope", "passed": true}
+  ],
+  "validator": "validate_synthesis.py"
+}

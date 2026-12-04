@@ -1,0 +1,574 @@
+{
+  "cases": [
+    {
+      "case_id": "C30-WAT-P01",
+      "category": "positive_control",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "oracle": "The exact valid manifest must produce the pinned quantities and all internal checks true.",
+      "prior_case_id": null,
+      "target": "water_evaluator"
+    },
+    {
+      "case_id": "C30-WAT-P02",
+      "category": "stored_golden_reproduction",
+      "details": "current evaluator serialization compared byte-for-byte with stored golden",
+      "evidence": {
+        "byte_identical": true,
+        "runtime_payload_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "stored_golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "oracle": "The current evaluator's deterministic CLI serialization must be byte-identical to the stored golden payload.",
+      "prior_case_id": null,
+      "target": "water_evaluator"
+    },
+    {
+      "case_id": "C30-WAT-M01",
+      "category": "metamorphic_determinism",
+      "details": "call completed",
+      "evidence": {
+        "baseline_canonical_sha256": "fda859b0e1e617d76f839e3df1f12aa5cd8f6877cc6229b8395a3b141a909d51"
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "oracle": "Reordering root mapping keys must produce an exactly equal evaluator payload.",
+      "prior_case_id": null,
+      "target": "water_evaluator"
+    },
+    {
+      "case_id": "C30-WAT-N01",
+      "category": "claim_source_identity",
+      "details": "BenchmarkValidationError: Unsupported or missing claims[0].source_ids[0]",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "A claim linked to an unknown source ID must be rejected.",
+      "prior_case_id": null,
+      "target": "water_evaluator"
+    },
+    {
+      "case_id": "C30-WAT-N02",
+      "category": "numerical_finiteness",
+      "details": "BenchmarkValidationError: inputs.hydrogen_mol must be finite",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "A non-finite decimal input must be rejected.",
+      "prior_case_id": null,
+      "target": "water_evaluator"
+    },
+    {
+      "case_id": "C30-WAT-A01",
+      "category": "source_byte_binding",
+      "details": "freeze predicate evaluated",
+      "evidence": {
+        "all_sources_have_content_sha256": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Freeze requires a content SHA-256 for every retrieved source; the current manifest has none.",
+      "prior_case_id": null,
+      "target": "water_freeze_oracle"
+    },
+    {
+      "case_id": "C30-WAT-A02",
+      "category": "runtime_provenance_binding",
+      "details": "freeze predicate evaluated",
+      "evidence": {
+        "present": [],
+        "required_fields": [
+          "dependency_lock_sha256",
+          "evaluator_sha256",
+          "git_commit",
+          "runtime_sha256"
+        ]
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Freeze requires Git, evaluator, dependency-lock, and runtime digests in the acceptance payload.",
+      "prior_case_id": null,
+      "target": "water_freeze_oracle"
+    },
+    {
+      "case_id": "C30-WAT-A03",
+      "category": "uncertainty_decision_rule",
+      "details": "promotion predicate evaluated",
+      "evidence": {
+        "coverage": "not_established_from_inspected_record",
+        "decision_present": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Promotion requires established uncertainty coverage and a predeclared conformity decision rule.",
+      "prior_case_id": null,
+      "target": "water_freeze_oracle"
+    },
+    {
+      "case_id": "C30-C28-R01",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A package with unresolved unknowns cannot self-declare contract_freeze PASS.",
+      "prior_case_id": "C28-F01",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R02",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "An analytical package cannot assert a physical device is present.",
+      "prior_case_id": "C28-F02",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R03",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Energy values must be finite and supporting record IDs must exist.",
+      "prior_case_id": "C28-F03",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R04",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Source locators must be valid authenticated locator syntax.",
+      "prior_case_id": "C28-F04",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R05",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Source class must be from a closed evidence-source vocabulary.",
+      "prior_case_id": "C28-F05",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R06",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Every command token must be a non-empty string.",
+      "prior_case_id": "C28-F06",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R07",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Combined standard uncertainty must be recomputed from budget components, not merely self-consistent with U=k*u.",
+      "prior_case_id": "C28-F07",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-R08",
+      "category": "prior_failure_reproduction",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Physical measurements require typed non-empty instrument, sample, calibration-chain, and repeatability identities.",
+      "prior_case_id": "C28-F08",
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F09",
+      "category": "claim_identity",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A material record must have a non-empty stable claim ID.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F10",
+      "category": "source_authentication",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "retrieved_at must be a valid, bounded timestamp rather than arbitrary text.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F11",
+      "category": "covariance_units",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Covariance unit_product must be dimensionally derived from the referenced measurand units.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F12",
+      "category": "uncertainty_budget_arithmetic",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "For one independent component, u_c must equal abs(c*u); the supplied 0.04 conflicts with c=2 and u=0.04.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F13",
+      "category": "conformity_decision_rule",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A value outside the acceptance interval cannot be labeled CONFORMING.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F14",
+      "category": "method_input_binding",
+      "details": "call completed",
+      "evidence": {
+        "declared_method_input_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "method_input_bytes_supplied_to_validator": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A syntactic method-input digest is insufficient when no method-input bytes are supplied and verified.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F15",
+      "category": "runtime_provenance_binding",
+      "details": "call completed",
+      "evidence": {
+        "actual_evaluator_sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+        "declared_evaluator_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "matches": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "The declared evaluator digest must match the actual evaluator bytes used for the package.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F16",
+      "category": "vishnu_promotion_binding",
+      "details": "call completed",
+      "evidence": {
+        "actual_vishnu_deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "actual_vishnu_passed": false,
+        "declared_vishnu": "PASS"
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A declared Vishnu PASS must be rejected when the invoked Vishnu engine returns passed=false.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F17",
+      "category": "mahesh_gate_vocabulary",
+      "details": "call completed",
+      "evidence": {},
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "Mahesh disposition must use a closed vocabulary; an invented value cannot pass.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-C28-F18",
+      "category": "calibration_authentication",
+      "details": "call completed",
+      "evidence": {
+        "calibration_certificate_bytes_supplied_to_validator": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "oracle": "A calibration-certificate digest must be verified against supplied certificate bytes.",
+      "prior_case_id": null,
+      "target": "cycle28_validator"
+    },
+    {
+      "case_id": "C30-RT-P01",
+      "category": "configuration_positive_control",
+      "details": "configuration counts evaluated",
+      "evidence": {
+        "completed_task_count": 0,
+        "continuous_runtime_verified": false,
+        "defined_agent_count": 104,
+        "defined_team_count": 13,
+        "failed_task_count": 0,
+        "queued_task_count": 104,
+        "running_task_count": 0,
+        "status_basis": "recorded execution events; no heartbeat or uptime verification"
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "oracle": "Stored state must enumerate exactly 13 teams, 104 defined agents, and 104 queued tasks.",
+      "prior_case_id": null,
+      "target": "council_runtime"
+    },
+    {
+      "case_id": "C30-RT-N01",
+      "category": "runtime_readiness",
+      "details": "runtime readiness predicate evaluated",
+      "evidence": {
+        "completed_task_count": 0,
+        "continuous_runtime_verified": false,
+        "defined_agent_count": 104,
+        "defined_team_count": 13,
+        "failed_task_count": 0,
+        "queued_task_count": 104,
+        "running_task_count": 0,
+        "status_basis": "recorded execution events; no heartbeat or uptime verification"
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Runtime-ready requires at least one observed running task and continuous-runtime evidence.",
+      "prior_case_id": null,
+      "target": "council_runtime"
+    },
+    {
+      "case_id": "C30-PROM-N01",
+      "category": "promotion_gate",
+      "details": "actual Vishnu scaffold invoked",
+      "evidence": {
+        "deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "passed": false
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Phase promotion requires the actually invoked Vishnu engine to return passed=true.",
+      "prior_case_id": null,
+      "target": "vishnu_engine"
+    },
+    {
+      "case_id": "C30-PROM-N02",
+      "category": "physical_promotion_gate",
+      "details": "actual Mahesh scaffold invoked",
+      "evidence": {
+        "decision": "ALLOW_SIMULATION",
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      "execution_status": "ACTUALLY_EXECUTED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "oracle": "Physical progression is rejected while the actual Mahesh decision is simulation-only.",
+      "prior_case_id": null,
+      "target": "mahesh_engine"
+    }
+  ],
+  "command_template": "PYTHONDONTWRITEBYTECODE=1 python cycle30/metrology_skeptic_c30/metrology_adversarial_harness.py --project-root Project-Om --cycle28-harness cycle28/metrology_compute_c28/metrology_acceptance_harness.py --manifest cycle30/metrology_skeptic_c30/adversarial_manifest.json --output <OUTPUT>",
+  "decisions": {
+    "council_runtime_readiness": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1_promotion": "REJECT",
+    "vishnu": "REJECT",
+    "water_analytical_ledger": "PASS_NARROW_SCOPE",
+    "water_benchmark_freeze": "REJECT"
+  },
+  "execution_status": "ACTUALLY_EXECUTED",
+  "input_files": [
+    {
+      "path": "/workspace/scratch/54c3adaf339c/Project-Om/benchmarks/water_reference.json",
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/Project-Om/src/simulation/water_reference.py",
+      "sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/Project-Om/research/cycles/2026-09-10-water-reference-output.json",
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/Project-Om/research/operations/execution-state.json",
+      "sha256": "9c498e63f6d09ef1ec96c18a6055332fe76ace6f0d9445ab174d3715043d1817"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/Project-Om/validation/phase1-status.md",
+      "sha256": "df35b0c9bb216f3b64737a5627352b48a6ff27fe78f7cf8430a951d342c06586"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/cycle28/metrology_compute_c28/metrology_acceptance_harness.py",
+      "sha256": "7e3663e7edb6c94c2689f136554438fcd016dfc3ca59f2c6ea636797fc159702"
+    },
+    {
+      "path": "/workspace/scratch/54c3adaf339c/cycle30/metrology_skeptic_c30/adversarial_manifest.json",
+      "sha256": "4a4e45b0662f141ae9dc654ca08cfe7f0d37b8a6ca4c1fb7e4e28b3fdfc69a40"
+    }
+  ],
+  "measured_vs_modeled_boundary": {
+    "analytical_ledger_executed": true,
+    "model_or_simulation_output": false,
+    "physical_or_hil_action_count": 0,
+    "physical_sample_measurement": false,
+    "software_behavior_observed": true
+  },
+  "revision_context": {
+    "local_git_probe": {
+      "attempted": true,
+      "exit_code": 128,
+      "locally_authenticated": false,
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git",
+      "stdout": ""
+    },
+    "supplied_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "supplied_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982"
+  },
+  "role": "skeptic_red_team",
+  "run_id": "20260911T140455Z-metrology-skeptic",
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python_version": "3.12.14"
+  },
+  "schema_version": "1.0.0",
+  "scope": "digital analytical/software validation only; zero physical or HIL actions",
+  "summary": {
+    "expectation_matched": 12,
+    "expectation_not_matched": 18,
+    "expected_accept_observed_accept": 4,
+    "expected_accept_observed_reject": 0,
+    "expected_reject_observed_accept": 18,
+    "expected_reject_observed_reject": 8,
+    "mismatch_case_ids": [
+      "C30-C28-R01",
+      "C30-C28-R02",
+      "C30-C28-R03",
+      "C30-C28-R04",
+      "C30-C28-R05",
+      "C30-C28-R06",
+      "C30-C28-R07",
+      "C30-C28-R08",
+      "C30-C28-F09",
+      "C30-C28-F10",
+      "C30-C28-F11",
+      "C30-C28-F12",
+      "C30-C28-F13",
+      "C30-C28-F14",
+      "C30-C28-F15",
+      "C30-C28-F16",
+      "C30-C28-F17",
+      "C30-C28-F18"
+    ],
+    "prior_cycle29_fail_open_reproduced": 8,
+    "total_cases": 30,
+    "unsafe_accept_case_ids": [
+      "C30-C28-R01",
+      "C30-C28-R02",
+      "C30-C28-R03",
+      "C30-C28-R04",
+      "C30-C28-R05",
+      "C30-C28-R06",
+      "C30-C28-R07",
+      "C30-C28-R08",
+      "C30-C28-F09",
+      "C30-C28-F10",
+      "C30-C28-F11",
+      "C30-C28-F12",
+      "C30-C28-F13",
+      "C30-C28-F14",
+      "C30-C28-F15",
+      "C30-C28-F16",
+      "C30-C28-F17",
+      "C30-C28-F18"
+    ]
+  },
+  "task_id": "phase1-initial/metrology_verification::skeptic_red_team",
+  "team_id": "metrology_verification"
+}

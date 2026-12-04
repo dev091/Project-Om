@@ -1,0 +1,46 @@
+{
+  "schema_version": "project-om.cycle113-source-mapping-v3-result.v1",
+  "task": "P1-T01-C113-MAPPING-V3",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle113_mapping_v3",
+  "source": {
+    "rejected_pr40_head": "1125993aa5325835932ef1fd398b9b7355ebda88",
+    "rejection_evidence_head": "ff6f6fc1ddbf939240e2de52b78e382cd16ad388",
+    "finding": "C112-SAF-001",
+    "operations_checkpoint": "7878195a6ded57c044dcfe725821660d18562c3a"
+  },
+  "implementation": {
+    "strategy": "GLOBAL_PARSE_FLOAT_REJECTION_PLUS_CLOSED_SCHEMA_EXACT_INTEGER_VALIDATORS",
+    "float_policy": "All JSON float tokens fail with JSON_FLOAT_REJECTED because the mapping authority schema defines no float-valued field.",
+    "integer_policy": "Every integer-bearing gate, retained-failure and authority identity field requires exact built-in int type; bool is rejected before equality.",
+    "whole_dict_equality_boundary": "authority_path, gate_state and retained_failure are closed-schema and exact-typed before equality comparison.",
+    "source_sha256": "7ef2bc732894c826e47ff0ac27ed8b44f652ca39c0569cc24f8d2b341c01f511",
+    "test_sha256": "20652ace17d4373f912766ee4b7f3cba695d4b70ec0185e1b5fa5370c3cf7024",
+    "mapping_sha256": "34c420d007d01bc93a32c5302c21924e625a831e33f4e79b129c0a20a2785f1f"
+  },
+  "acceptance": {
+    "focused": "69/69 x2 PASS; retained 54/54 and new numeric 15/15",
+    "retained_cycle111_safety": "17/17 x2 PASS",
+    "frozen_cycle112_safety": "217/217 x2 PASS (434 executions)",
+    "repository_gate": "58/58 x2 PASS; retained 57/57",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "classification_drift": 0
+  },
+  "decision": {
+    "explicit_shared_key_mappings": "4/4 candidate only",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "cycle95": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+    "pr39": "REJECTED_UNBOUND_DOCUMENT_IDENTITY_AND_UNTYPED_INPUT_ERRORS",
+    "pr40": "REJECTED_NUMERIC_TYPE_EQUIVALENCE"
+  },
+  "verdict": "PASS_BOUNDED_MAPPING_ONLY_V3_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY"
+}

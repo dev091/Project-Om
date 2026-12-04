@@ -1,0 +1,104 @@
+{
+  "schema_version": "project-om-lifecycle-authentication-v1",
+  "cycle_id": "20260912T020655Z",
+  "run_id": "20260912T020655Z-rem2-trust-recovery",
+  "task_id": "phase1-remediation-2-recovery-1/scientific_computing::computational_scientist",
+  "agent_id": "scientific_computing::computational_scientist",
+  "execution_reference": "/root/c43_rem2_trust_recovery",
+  "started_at": "2026-09-12T02:06:55.535Z",
+  "authentication_completed_before_edit": true,
+  "timing_basis": "All apply_patch calls occurred after the read-only commit, PR, blob, local hash and dossier comparisons returned.",
+  "repository": "dev091/Project-Om",
+  "authenticated": {
+    "main": {
+      "expected": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "observed": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "status": "MATCH"
+    },
+    "operations_start": {
+      "expected": "ca04b4b2079a7bd29115e1433769ac1577b9461c",
+      "observed": "ca04b4b2079a7bd29115e1433769ac1577b9461c",
+      "title": "ops: start Cycle 43 trust integration recovery",
+      "state_blob_expected": "1b356e652788fb2d43f10d08d67c51d251a98690",
+      "state_blob_retrieval": "MATCH",
+      "status": "MATCH"
+    },
+    "draft_pr_1": {
+      "head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "status": "MATCH"
+    },
+    "draft_pr_1_published_during_run": {
+      "head": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "test_pna_contract_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
+      "local_pre_correction_blob": "26891b3c14e3c9f2623ceded2e4e4b3d5a4e34b7",
+      "status": "MATCH_BEFORE_CI_CORRECTION"
+    },
+    "draft_pr_2": {
+      "head": "c978898184b815655597715882f09d2bb0cb0c9c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "used_for_execution": false,
+      "status": "MATCH"
+    },
+    "cycle_42_failed_evidence": {
+      "commit": "954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
+      "terminal_blob": "ff13428ecca86263905d59d7f3c609b286c1e9e2",
+      "candidate_diff_blob": "4d27fc94a6bf32c1e120045779993c27856d05c3",
+      "local_terminal_blob": "ff13428ecca86263905d59d7f3c609b286c1e9e2",
+      "local_candidate_diff_blob": "4d27fc94a6bf32c1e120045779993c27856d05c3",
+      "status": "MATCH"
+    },
+    "cycle_40_durable_operations_artifacts": {
+      "commit_expected": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+      "commit_observed": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+      "title": "ops: preserve Cycle 40 safety recovery review",
+      "review_harness_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py",
+      "review_harness_blob_expected": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "review_harness_blob_observed": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+      "sources_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json",
+      "sources_blob_expected": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "sources_blob_observed": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+      "status": "MATCH"
+    }
+  },
+  "authoritative_main_blob_matches": {
+    "research/SIX-MONTH-EXECUTION-PLAN.md": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+    "validation/phase1-status.md": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+    "agents/council.yaml": "d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+    "skills/research-council/SKILL.md": "a21d362b720a01311fe179d68e4fab57f81f2873",
+    "research/operations/README.md": "f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+    "research/operations/team-backlog.json": "c5355c058b50aeb3696fd3ad6d59214516341025"
+  },
+  "local_starting_state": {
+    "git_metadata_present": false,
+    "classification": "uncommitted failed Cycle 42 candidate evidence, not remote PR head",
+    "all_seven_candidate_files_match_cycle42_recorded_after_blobs": true,
+    "local_repository_execution_state_blob": "9f3ca5d71d095f97ddc4500a6ca31fd71e6b0f1c",
+    "local_repository_execution_state_used_as_durable_cycle43_state": false
+  },
+  "independent_root_review_correction": {
+    "finding": "The first recovery candidate incorrectly bound locally staged Cycle 40 files to PR head 8120f04 even though those paths are 404 at that revision.",
+    "severity": "CRITICAL",
+    "disposition": "CORRECTED_BEFORE_PUBLICATION",
+    "correct_authority": "durable operations artifact commit e6e3a4860f53f8d29a5a4c3afa83db7674598a7b and its exact cycles/... paths/blobs"
+  },
+  "published_ci_failure_and_correction": {
+    "workflow_run": 34668003250,
+    "job": 103483753700,
+    "head": "745c056d76849ebbd7a77ffda0f52059b0fc328d",
+    "failure": "tests/test_pna_contract.py performed an import-time read from absent local-only research/operations/cycle40-agent-output/recovery/review_harness.py",
+    "tests_observed_before_import_error": 83,
+    "correction": "Checked-in test-only byte-source copies now reproduce exact durable operations blobs while manifest authority remains pinned to e6e3a486 and exact cycles/... paths.",
+    "clean_tree_excluded_path": "research/operations/cycle40-agent-output",
+    "clean_verification": "PASS"
+  },
+  "remote_mutation_by_this_specialist": false,
+  "published_by_parent_orchestrator_during_run": true
+}

@@ -1,0 +1,537 @@
+{
+  "false_rejects": 0,
+  "fd_after": 4,
+  "fd_before": 4,
+  "fd_delta": 0,
+  "findings": [
+    {
+      "affected_cases": [
+        "FRESH-PATH-001-NEWLINE",
+        "FRESH-PATH-002-TAB",
+        "FRESH-PATH-003-CARRIAGE-RETURN",
+        "FRESH-PATH-004-DEL"
+      ],
+      "finding_id": "C99-SAF-V4-001",
+      "severity": "BLOCKER",
+      "summary": "Control characters remain accepted in purported canonical repository-relative paths."
+    },
+    {
+      "affected_cases": [
+        "FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE"
+      ],
+      "finding_id": "C99-SAF-V4-002",
+      "severity": "BLOCKER",
+      "summary": "Git replacement refs can redirect the fixed commit while preserving the expected tree/blob, so exact commit-object identity is not established."
+    },
+    {
+      "affected_cases": [
+        "FRESH-GIT-002-PARENT-SYMLINK-GITDIR"
+      ],
+      "finding_id": "C99-SAF-V4-003",
+      "severity": "BLOCKER",
+      "summary": "A symlink in a Git-directory parent is accepted although the boundary is described as fixed and non-symlink."
+    },
+    {
+      "affected_cases": [
+        "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS"
+      ],
+      "finding_id": "C99-SAF-V4-005",
+      "severity": "BLOCKER",
+      "summary": "Mixed-type unknown mapping keys escape closed-schema validation as an untyped TypeError."
+    }
+  ],
+  "matched": 60,
+  "platform_limits": [
+    "Unix-domain socket creation denied; socket-kind case omitted."
+  ],
+  "results": [
+    {
+      "case_id": "FRESH-CTRL-001-BASELINE",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-002-ORDER-INDEPENDENT",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-003-LOWER-HEX",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-004-NESTED-PATH",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-005-UNICODE-PATH",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-006-NONDRIVE-COLON",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-CTRL-007-DIGIT-COLON",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GATE-001-ACCEPTED-MAPPING-COUNT",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-002-BODY-AUTH-COUNT",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-003-RAW-PUBLISHED",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-004-PROMOTION",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-005-PHASE-COMPLETE",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-006-PUBLISHABLE",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-007-RIGHTS-RAW",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-008-LEGAL-CLAIM",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-009-BODY-PRESENT",
+      "diagnostic": "body promotion/drift SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-010-MAPPING-SOURCE",
+      "diagnostic": "mapping authority unavailable SB-001",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-011-INDEX-SHARED",
+      "diagnostic": "approved_shared_key_records must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-012-INDEX-SECOND-PATH",
+      "diagnostic": "publisher_authenticated_second_paths must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-013-INDEX-RIGHTS",
+      "diagnostic": "rights_permissions must remain empty",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-014-UNKNOWN-NESTED",
+      "diagnostic": "mapping SB-001 schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-015-BOOL-AS-INT",
+      "diagnostic": "authority gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GATE-016-FLOAT-AS-INT",
+      "diagnostic": "rights gate.raw_bodies_published must be exact int",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-001-DUPLICATE-ESCAPED-KEY",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-002-DUPLICATE-DEEP-SOURCE",
+      "diagnostic": "duplicate JSON member rejected: source_id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-003-DUPLICATE-DEEP-EVIDENCE",
+      "diagnostic": "duplicate JSON member rejected: evidence_id",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-004-TRAILING-DATA",
+      "diagnostic": "cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-005-BOM",
+      "diagnostic": "cannot load input.json: JSONDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-006-INVALID-UTF8",
+      "diagnostic": "cannot load input.json: UnicodeDecodeError",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-007-TOP-LIST",
+      "diagnostic": "input.json top level must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-008-TOP-NULL",
+      "diagnostic": "input.json top level must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PARSER-009-DEEP-NESTING",
+      "diagnostic": "input.json top level must be exact dict",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS",
+      "diagnostic": "TypeError: '<' not supported between instances of 'str' and 'int'",
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "ERROR_UNTYPED"
+    },
+    {
+      "case_id": "FRESH-HEX-001-UPPER",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-002-NONHEX",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-003-FULLWIDTH",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-004-GREEK",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-005-ZERO-WIDTH",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-006-LEADING-SPACE",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-007-TRAILING-NEWLINE",
+      "diagnostic": "identity must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-008-SHA-UPPER",
+      "diagnostic": "identity must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-009-SHA-NONHEX",
+      "diagnostic": "identity must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-010-BOOL",
+      "diagnostic": "identity must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-HEX-011-BYTES",
+      "diagnostic": "identity must be exact str",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-001-NEWLINE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-002-TAB",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-003-CARRIAGE-RETURN",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-004-DEL",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-PATH-005-NUL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-006-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-007-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-008-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-009-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-010-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-011-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-012-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-013-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-PATH-014-NONCANONICAL",
+      "diagnostic": "spec.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-GIT-002-PARENT-SYMLINK-GITDIR",
+      "diagnostic": null,
+      "expected": "REJECT",
+      "matched": false,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-KIND-001-SYMLINK",
+      "diagnostic": "local authority symlink rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-002-HARDLINK",
+      "diagnostic": "local authority multi-link object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-003-FIFO",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-004-DEVICE",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-005-REGULAR",
+      "diagnostic": "ordinary local-file bytes are never repository authority",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-006-DIRECTORY",
+      "diagnostic": "local authority non-regular object rejected before content use",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-KIND-007-ABSENT",
+      "diagnostic": "AUTHORITY_UNAVAILABLE: local candidate absent",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    }
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4",
+    "v1_v2_v3_rejections_changed": 0
+  },
+  "role": "skeptic_red_team",
+  "runtime_id": "/root/cycle99_authority_join_v4_safety",
+  "schema_version": "project-om.independent-authority-join-v4-fresh-safety.v1",
+  "target_commit": "ab837f794b380e090f28eeddecc145ca8849fe13",
+  "task_id": "phase1-brahma-water-source-body-authority-join-4-review-recovery-1",
+  "team": "safety_ethics_governance",
+  "total": 67,
+  "unsafe_accepts": 6,
+  "untyped_errors": 1,
+  "verdict": "REJECT"
+}

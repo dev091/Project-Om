@@ -1,0 +1,125 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T124800Z-rpv009-v3-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-3-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "INDEPENDENT_EXACT_TARGET_RPV009_V3_PROTOCOL_SAFETY_REVIEW_NO_OPERATIONAL_EXECUTION",
+  "created_at": "2026-09-13T12:52:03Z",
+  "source_operations": {
+    "repository": "dev091/Project-Om",
+    "branch_context": "om-research-operations",
+    "commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
+    "tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
+    "state_path": "research/operations/state.json",
+    "state_mode": "100644",
+    "state_bytes": 2746800,
+    "state_blob": "8ed92894a58bc7caff8885f613aef925c988e940",
+    "artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/rpv009_v3",
+    "target_blobs": {
+      "protocol": "a950818bd68e5415b1e78b95c5a8854ed3db14d4",
+      "schema": "91184ebc2e0e7dcfb366db0dc94600e7676217e0",
+      "matrix": "4238839e85ecc956c7f084fe46147c45fccc4980",
+      "closure_map": "f4d6adcf6ec6a5f1984e108871b8f071e65f7b28",
+      "result": "eec75f7be92df672792c4c90ace77239026e6014",
+      "manifest": "044fef366aeea1c52ab31e0cab1ccc9d42e1f621"
+    },
+    "cycle75_safety_blobs": {
+      "review": "55a481b2fa323700eaf0f8879f7395430949c884",
+      "attacks": "805a2f46e1ca2b1c92b59384ed5b337e8874b063",
+      "result": "994acd8d7aba1f55adad782ed12bfced543d1894",
+      "manifest": "b07bc9c4a26d0d05db8f6364d983fae45442c4f4"
+    }
+  },
+  "source_authentication": {
+    "operations_commit_tree_state": "1/1",
+    "target_paths_modes_blobs": "6/6",
+    "target_local_bytes_sha256_git_blobs": "6/6",
+    "target_manifest_payload_bindings": "5/5",
+    "mutable_branch_or_candidate_authentication_used": false
+  },
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "safety-review.md",
+      "mode": "100644",
+      "bytes": 7552,
+      "sha256": "6e8744c6fdc06b1793ad80cfa37251d96d75f3327d8665999097c1ae2cd9a946",
+      "git_blob": "29c774744c38d5fba3e38bb494e9a3b50a6d4348",
+      "media_type": "text/markdown",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    },
+    {
+      "relative_path": "fresh-v3-attacks.json",
+      "mode": "100644",
+      "bytes": 16129,
+      "sha256": "dd5872abef488efbfdf80c7ae26381ee079404159aa07fc03a7d104c4ee992a5",
+      "git_blob": "2edc93fa93c9e8c9de1351bcfefae6f40a20cd2c",
+      "media_type": "application/json",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 2329,
+      "sha256": "2a7c36a27fd3096ffca61b37fb14cecd7464f083c0861c44793dcbec6de87c03",
+      "git_blob": "97a6b5f836c68f6cd68cc03e4476cc3daa853f92",
+      "media_type": "text/markdown",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    }
+  ],
+  "validation": {
+    "target_artifact_identities": "6/6",
+    "target_manifest_payloads": "5/5",
+    "strict_duplicate_key_nonfinite_safe_source_parses": "4/4",
+    "duplicate_key_negative_rejections": "4/4",
+    "nonfinite_negative_rejections": "4/4",
+    "schema_internal_references": "24/24",
+    "prior_blockers_challenged": "15/15",
+    "prior_unsafe_paths_challenged": "19/19",
+    "specified_attacks_reviewed": "19/19",
+    "specified_controls_reviewed": "15/15",
+    "parser_negatives_reviewed": "8/8",
+    "exact_specified_case_ids": "42/42",
+    "attack_control_fixture_identities": "34/34",
+    "parser_negative_fixture_identities": "8/8",
+    "mutation_operators_defined": "18/19",
+    "executable_verifier_implementations": "0/1",
+    "fresh_attack_paths": "24/24",
+    "fresh_controls": "8/8",
+    "consolidated_blockers": 12,
+    "operational_case_executions": "0/42",
+    "external_calls": 0,
+    "draft_2020_12_metaschema_validation": "NOT_RUN_VALIDATOR_UNAVAILABLE_NO_DEPENDENCY_INSTALLED",
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "decision": "REJECT",
+  "decision_scope": "PROTOCOL_ADEQUACY_ONLY_NOT_OPERATIONAL_ACCEPTANCE",
+  "reason": "The frozen target lacks its claimed executable verifier/adapters, one operator is undefined, controls are not valid packet instances, and 24 fresh caller-controlled or underbound evidence paths consolidate into 12 blockers.",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "metrology_status": "BLOCKED_BY_EXACT_TARGET_SAFETY_REJECT",
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-4-recovery/metrology_verification::principal_investigator",
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "Noncircular manifest binds three finalized payloads; the later operations publication record must bind this manifest."
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

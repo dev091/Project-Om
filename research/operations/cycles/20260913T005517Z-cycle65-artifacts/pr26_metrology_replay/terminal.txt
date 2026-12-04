@@ -1,0 +1,17 @@
+2026-09-13T01:27:43Z START runtime 20260913T005517Z-pr26-metrology-replay
+PASS authenticated pre-review PR26: open/draft/unmerged; head/tree/parent exact; 1 commit, 8 paths
+FAILED_PRESERVED fresh no-local clone: partial local object database missing older ancestor
+PASS one diagnosed recovery: two isolated byte-copied exact-head directories with canonical origin
+FAILED_PRESERVED first harness launch: missing checkout PYTHONPATH
+PASS one diagnosed recovery: explicit exact-checkout PYTHONPATH; inputs unchanged
+PASS remote bindings 8/8 paths/blobs/modes/bytes; operations anchor 1/1; implementation artifacts 30/30
+PASS each replay: Cycle63 36/36 rejected; Cycle64 36/36 rejected; native control 1/1 accepted
+PASS each replay: restart 1/1 rejected; atomic race 1 accepted + 7 replay-rejected
+PASS each replay: journal deletion, unprovisioned root, revocation-marker deletion and ancestor symlink rejected
+FAIL PR26-M01 each replay: coordinated journal+seal rollback unsafe accepted
+FAIL PR26-M02 each replay: separately provisioned root switch unsafe accepted
+PASS each checkout: focused 7/7; affected 24/24; full 244/244; startup 3/3; water 30/30
+PASS water 4/4 byte-identical; 7424 bytes each; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+PASS exact diff scan: zero high-confidence private key/credential patterns; cryptography dependency absent
+2026-09-13T01:46:36Z PASS post-review PR26 reauthentication: no drift; zero workflow runs observed
+2026-09-13T01:46:36Z DECISION REJECT_BOUNDED_REPRODUCIBILITY_STATE_ROLLBACK

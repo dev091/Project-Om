@@ -1,0 +1,9 @@
+GitHub API: GET PR #16, Git commit b18d6092..., authority commit a330a5ff..., authority blob 60591a21..., predecessor commit/result 72f10081.../2c8e2c06...
+python replay_implementation_18.py
+python replay_cycle56_fresh.py
+python replay_cycle58_19.py
+python replay_cycle60_fresh.py
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -q tests.test_water_source_package
+PYTHONDONTWRITEBYTECODE=1 python -m unittest -q tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p 'test_*.py' -q
+cmp <(PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference) research/cycles/2026-09-10-water-reference-output.json

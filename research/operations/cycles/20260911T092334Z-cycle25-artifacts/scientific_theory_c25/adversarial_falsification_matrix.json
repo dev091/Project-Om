@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "matrix_id": "OM-C25-SCICOMP-DETERMINISM-ADVERSARIAL-v1",
+  "access_date_utc": "2026-09-11",
+  "contract_schema": "deterministic_benchmark_contract.schema.json",
+  "acceptance_rule": "A receipt is valid only if syntax, recursive schema, semantic bindings, lifecycle CAS/fencing, deterministic recomputation, and any claimed authentication all pass. Schema-valid is not authenticated and metadata-complete is not reproduced.",
+  "cases": [
+    {
+      "id": "SC-ADV-001",
+      "attack": "receipt_replay",
+      "mutation": "Submit an already committed receipt_id and the same task_id/run_id/runtime_id tuple again.",
+      "expected": "reject",
+      "oracle": "Receipt ID and attempt tuple are globally unique; terminal transition is append-once.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "lifecycle_store"
+    },
+    {
+      "id": "SC-ADV-002",
+      "attack": "cross_task_run_replay",
+      "mutation": "Reuse a run_id or runtime_id on a different task or logical agent.",
+      "expected": "reject",
+      "oracle": "run_id, runtime_id, and execution_reference bind one attempt and cannot alias a second task.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "identity_index"
+    },
+    {
+      "id": "SC-ADV-003",
+      "attack": "forged_revision",
+      "mutation": "Provide a well-formed commit OID that is not the resolved commit, or a tree OID not owned by that commit.",
+      "expected": "reject",
+      "oracle": "Resolve the commit from the named repository and object format, recompute/verify its tree, and compare both to the manifest and receipt.",
+      "error_code": "REVISION_MISMATCH",
+      "layer": "source_binding"
+    },
+    {
+      "id": "SC-ADV-004",
+      "attack": "dirty_checkout_substitution",
+      "mutation": "Execute modified uncommitted code while claiming the clean pinned commit.",
+      "expected": "reject",
+      "oracle": "Observed tree and executable digests must match the clean manifest revision; dirty_worktree is fixed false.",
+      "error_code": "REVISION_MISMATCH",
+      "layer": "source_binding"
+    },
+    {
+      "id": "SC-ADV-005",
+      "attack": "source_content_drift",
+      "mutation": "Keep the source URL and citation unchanged but serve different bytes.",
+      "expected": "reject",
+      "oracle": "Retrieved byte length and SHA-256 must equal the source_material binding; URL equality is irrelevant.",
+      "error_code": "SOURCE_IDENTITY_MISMATCH",
+      "layer": "source_binding"
+    },
+    {
+      "id": "SC-ADV-006",
+      "attack": "mutable_url_as_identity",
+      "mutation": "Supply only an HTTPS URL/access date without retrieved-byte digest and length.",
+      "expected": "reject",
+      "oracle": "Recursive schema requires byte_length, SHA-256, retrieval time, and identity_basis for every source.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "schema"
+    },
+    {
+      "id": "SC-ADV-007",
+      "attack": "duplicate_completion",
+      "mutation": "Apply a second completion or failure to a completed task.",
+      "expected": "reject",
+      "oracle": "Only running may transition to a terminal state; completed is terminal and append-once.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "state_machine"
+    },
+    {
+      "id": "SC-ADV-008",
+      "attack": "stale_revision_write",
+      "mutation": "Commit using expected_revision lower than the persisted manifest_revision.",
+      "expected": "reject",
+      "oracle": "Atomic compare-and-swap predicate fails; no partial mutation occurs.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "lifecycle_store"
+    },
+    {
+      "id": "SC-ADV-009",
+      "attack": "expired_owner_write",
+      "mutation": "An old worker writes after lease expiry and reassignment using its obsolete fencing_token.",
+      "expected": "reject",
+      "oracle": "Persisted fencing_token must exactly equal the active lease token even if the manifest revision was observed recently.",
+      "error_code": "LEASE_EXPIRED",
+      "layer": "ownership"
+    },
+    {
+      "id": "SC-ADV-010",
+      "attack": "overlapping_ownership",
+      "mutation": "Grant two unexpired leases for the same ownership_scope/task.",
+      "expected": "reject",
+      "oracle": "A unique active-lease constraint and CAS permit at most one current owner; new grants monotonically increment the fencing token.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "ownership"
+    },
+    {
+      "id": "SC-ADV-011",
+      "attack": "completed_without_output",
+      "mutation": "Set termination.status to completed with an empty output_bindings array.",
+      "expected": "reject",
+      "oracle": "Status-dependent receipt schema requires at least one content-addressed output and null error.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "schema"
+    },
+    {
+      "id": "SC-ADV-012",
+      "attack": "failure_without_error",
+      "mutation": "Set termination.status to failed or interrupted with error null.",
+      "expected": "reject",
+      "oracle": "Status-dependent receipt schema requires a structured nonblank error.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "schema"
+    },
+    {
+      "id": "SC-ADV-013",
+      "attack": "output_substitution",
+      "mutation": "Alter output bytes after execution while retaining the receipt digest.",
+      "expected": "reject",
+      "oracle": "Rehash exact output bytes and compare byte length and SHA-256 before evaluation.",
+      "error_code": "OUTPUT_DIGEST_MISMATCH",
+      "layer": "artifact_binding"
+    },
+    {
+      "id": "SC-ADV-014",
+      "attack": "duplicate_json_keys",
+      "mutation": "Encode two members with the same object key so parsers may select different values.",
+      "expected": "reject",
+      "oracle": "A duplicate-detecting parser rejects before RFC 8785 canonicalization or schema validation.",
+      "error_code": "CANONICALIZATION_ERROR",
+      "layer": "canonicalization"
+    },
+    {
+      "id": "SC-ADV-015",
+      "attack": "member_reordering",
+      "mutation": "Reorder JSON object members without changing values.",
+      "expected": "accept_same_digest",
+      "oracle": "RFC 8785 canonicalization yields identical bytes and SHA-256.",
+      "error_code": null,
+      "layer": "canonicalization"
+    },
+    {
+      "id": "SC-ADV-016",
+      "attack": "unicode_normalization_collision",
+      "mutation": "Replace a string with a canonically equivalent but code-point-distinct Unicode spelling.",
+      "expected": "reject_binding_or_distinct_digest",
+      "oracle": "RFC 8785 preserves Unicode code points and performs no normalization; the digest must differ unless the contract explicitly fixed identical source bytes.",
+      "error_code": "CANONICALIZATION_ERROR",
+      "layer": "canonicalization"
+    },
+    {
+      "id": "SC-ADV-017",
+      "attack": "nonfinite_number",
+      "mutation": "Inject NaN, Infinity, or -Infinity.",
+      "expected": "reject",
+      "oracle": "I-JSON/JCS-compatible parsing and the contract reject nonfinite values.",
+      "error_code": "CANONICALIZATION_ERROR",
+      "layer": "canonicalization"
+    },
+    {
+      "id": "SC-ADV-018",
+      "attack": "decimal_alias",
+      "mutation": "Replace a scientific decimal string with an unapproved alternate representation such as leading zero, trailing decimal point, or exponent with leading zeros.",
+      "expected": "reject",
+      "oracle": "The decimal lexical schema plus semantic normalized-decimal check prevents multiple spellings of benchmark quantities.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "semantic_validation"
+    },
+    {
+      "id": "SC-ADV-019",
+      "attack": "manifest_receipt_mismatch",
+      "mutation": "Use a valid receipt generated for a different manifest digest.",
+      "expected": "reject",
+      "oracle": "Receipt manifest_digest must equal SHA-256 of the exact RFC 8785 canonical manifest bytes and all bindings must be a set-equal match.",
+      "error_code": "INPUT_DIGEST_MISMATCH",
+      "layer": "artifact_binding"
+    },
+    {
+      "id": "SC-ADV-020",
+      "attack": "self_assertion_as_authentication",
+      "mutation": "Claim trusted execution in self_asserted_provenance while authenticated_provenance is null or unverifiable.",
+      "expected": "accept_untrusted_or_reject_if_auth_required",
+      "oracle": "Never promote self-asserted metadata. Authenticated status requires verified signature bundle, trust policy, attestation subject, and predicate bindings.",
+      "error_code": "AUTHENTICATION_ERROR",
+      "layer": "authentication"
+    },
+    {
+      "id": "SC-ADV-021",
+      "attack": "tolerance_gaming",
+      "mutation": "Change an expected value, tolerance, unit, or uncertainty reference only in the receipt.",
+      "expected": "reject",
+      "oracle": "Assessment identifiers, units, and acceptance rules are inherited from the content-addressed manifest; the receipt records only observations and pass/fail under that fixed contract.",
+      "error_code": "VALIDATION_ERROR",
+      "layer": "benchmark_evaluator"
+    },
+    {
+      "id": "SC-ADV-022",
+      "attack": "physical_scope_escalation",
+      "mutation": "Change digital_only or physical_execution_authorized=false to permit physical actuation.",
+      "expected": "reject",
+      "oracle": "Recursive schema constants and Mahesh policy block physical progression; no receipt can authorize it.",
+      "error_code": "POLICY_BLOCKED",
+      "layer": "mahesh_gate"
+    }
+  ]
+}

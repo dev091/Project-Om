@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-om.rpv009-v11-evaluator.v1",
+  "title": "Project Om RPV-009 v11 deterministic receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "runtime_id", "task_id", "scope",
+    "source_authentication", "retained_v10", "matrix_sha256", "counts",
+    "outcomes", "timing_note", "decision", "retained_gates", "uncertainty",
+    "falsification_conditions", "next_task"
+  ],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv009-v11-evaluator.v1"},
+    "runtime_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "scope": {"const": "LOCAL_OFFLINE_SYNTHETIC_CANDIDATE_ONLY"},
+    "source_authentication": {"type": "object"},
+    "retained_v10": {"type": "object"},
+    "matrix_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "counts": {"type": "object"},
+    "outcomes": {"type": "array", "minItems": 17, "maxItems": 17},
+    "timing_note": {"type": "string"},
+    "decision": {"enum": ["PASS_BOUNDED_SYNTHETIC_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY", "FAIL"]},
+    "retained_gates": {"type": "object"},
+    "uncertainty": {"type": "array"},
+    "falsification_conditions": {"type": "array"},
+    "next_task": {"type": "string"}
+  }
+}
+
