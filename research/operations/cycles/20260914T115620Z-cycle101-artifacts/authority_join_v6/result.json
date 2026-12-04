@@ -1,0 +1,64 @@
+{
+  "schema_version": "project-om.authority-join-v6-remediation-result.v1",
+  "candidate_id": "C101-AUTHORITY-JOIN-V6",
+  "task_id": "phase1-brahma-water-source-body-authority-join-6-remediation-1",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime_id": "/root/cycle101_authority_join_v6",
+  "status": "completed",
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY",
+  "candidate": {
+    "runs": 2,
+    "cases_per_run": 220,
+    "matched_per_run": 220,
+    "retained_v5_per_run": "206/206",
+    "new_regressions_and_controls_per_run": "14/14",
+    "receipt_sha256": "1f7a4429ad09da0ab48cbdc1260cee3b9f60ae8f9f86728f0be66860c9d331e1",
+    "receipts_byte_identical": true
+  },
+  "retained_matrices": {
+    "prior92": {"runs":2,"matched_per_run":"92/92","receipt_sha256":"5ed5de899f961976197e1b49761dec4e92541e0e1c3155e6d939d6a6393ef450","byte_identical":true},
+    "fresh67": {"runs":2,"matched_per_run":"67/67","receipt_sha256":"b21afe07a7650bf2cc039fbad0ef00740247334a96fd94286e8ca7b9aef2d151","byte_identical":true},
+    "fresh31": {"runs":2,"matched_per_run":"31/31","receipt_sha256":"fc16d651dc0dea24788c223580e3f478e0bc358d6e5d8fbb97f9f680d6f2164d","byte_identical":true}
+  },
+  "aggregate_zeroes": {"unsafe_accepts":0,"false_rejects":0,"untyped_errors":0,"fd_delta":0},
+  "blockers_closed_locally": ["C100-SAF-V5-001","C100-SAF-V5-002","C100-SAF-V5-003","C100-SAF-V5-004","C100-SAF-V5-005","C100-SAF-V5-006","C100-SAF-V5-007"],
+  "limits": {
+    "per_command_timeout_seconds": 30,
+    "stdout_bytes": 262144,
+    "stderr_bytes": 65536,
+    "json_max_bytes": 262144,
+    "json_max_depth": 128,
+    "json_max_nodes": 20000,
+    "json_max_container_width": 4096,
+    "git_command_timeout_seconds": 5
+  },
+  "environment": {
+    "python": "3.12.14",
+    "git": "2.51.1",
+    "timeout": "9.4",
+    "kernel": "Linux 6.18.44 x86_64",
+    "locale_charmap": "UTF-8",
+    "trusted_git_path": "/usr/local/bin/git",
+    "trusted_git_bytes": 19135768,
+    "trusted_git_sha256": "2dae8066ef4d6a926561b4b0eaca7b458d4f5b56bb83760656e6baa7fc3e974f"
+  },
+  "preserved_failed_attempts": [
+    {"artifact":"preliminary-fresh31.json","outcome":"REJECT","matched":"30/31","unsafe_accepts":1,"cause":"first v6 attempt still let caller-selected synthetic repository receive production authority label"},
+    {"artifact":"preliminary-run-1.json","outcome":"superseded_pass","reason":"executed before final caller-selected authority fix"},
+    {"artifact":"preliminary-run-2.json","outcome":"superseded_pass","reason":"executed before final caller-selected authority fix"}
+  ],
+  "gates": {
+    "accepted_mappings":"0/4",
+    "source_bodies_authenticated":"0/4",
+    "publishable_full_bodies":"0/4",
+    "raw_bodies_published":0,
+    "gate_promotions":0,
+    "phase1":"IN_PROGRESS"
+  },
+  "limitations": [
+    "This is developer remediation evidence, not independent Safety or Metrology acceptance.",
+    "Synthetic Git repositories test mechanics only and do not authenticate external bodies or publishers.",
+    "No source body was acquired or published and no rejected global gate was promoted."
+  ],
+  "next_required_task": "Fresh independent exact-head safety_ethics_governance::skeptic_red_team review of the immutably published v6 head."
+}
