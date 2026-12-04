@@ -1,0 +1,75 @@
+# Phase 1 repository-backed runtime-closed integration-mode contract (draft)
+
+This fresh main-based candidate repairs the Cycle 197 contract-verification gap. It
+does not create an integration head, modify PR #122, or accept either topology.
+The decision remains `REJECT_PENDING_INDEPENDENT_REVIEW` and the authority remains
+`NON_AUTHENTICATING`.
+
+## Repository-backed boundary
+
+The dedicated verifier treats contract fields as claims, not authority. It resolves
+each declared Git commit from the repository object database, checks its ordered
+parents and root tree, reconstructs the complete recursive blob manifest, and requires
+byte-for-byte equality with the pinned canonical manifest. It recomputes each manifest's
+Git blob identity, byte count and SHA-256 digest.
+
+The exact candidate commit is supplied by the pull-request event. The verifier requires
+that it directly parent exact main, contains only the eleven declared additive paths,
+and contains the byte-pinned verifier and workflow. Its deterministic receipt binds the candidate, all six subjects, verifier, workflow,
+executable, every loaded shared object, every loaded pure-Python source with canonical
+loader identity, the exact CPython 3.12.14 source archive, and trusted pre/post source
+comparisons. Caller-controlled `GITHUB_*` values are explicitly excluded from the
+authoritative receipt and classified as non-authoritative environment metadata. The workflow executes two hash seeds and uploads the receipt plus an exact
+input archive; these artifacts remain non-authoritative review evidence.
+
+## Closed-schema attacks retained as regressions
+
+- Nonexistent all-zero commit/tree records fail because every identifier must resolve
+  to a repository object and reproduce exact parents/tree/manifest.
+- A replaced or trivial always-pass verifier fails the candidate-tree and worktree blob
+  binding. Duplicate JSON keys, unknown top-level keys and unsafe paths also fail closed.
+- Repository manifests cannot be truncated: equality is against `git ls-tree -r -l` for
+  the exact commit, not against caller-supplied counts alone.
+
+## Assumptions and limits
+
+Git identities establish repository byte provenance, not publisher authentication or
+scientific correctness. GitHub-hosted execution, `/proc/self/maps`, filesystem bytes and the PSF source archive
+are bounded runtime evidence, not a hardware, kernel, runner-image or GitHub-service
+attestation. Native run identity must be validated externally from GitHub's run record. Independent
+Safety and Metrology must challenge the exact frozen head and artifact before any carrier
+decision. Green CI does not grant Vishnu, extend Mahesh beyond `DIGITAL_ONLY`, complete
+Phase 1, or authorize physical execution.
+
+PR #123's shallow-checkout failure, PR #124's self-consistent false-record/unbound-
+verifier rejection, and PR #125's redundant unauthenticated private fetch failure remain
+negative evidence; none is rewritten or relabelled.
+
+## Cycle 199 recovery boundary
+
+The rejected PR #126 remains immutable negative evidence. This successor adds forged
+repository/run/workflow/all-zero-SHA environment regressions and uses receipt schema v2.
+Changing those environment variables cannot change an authoritative receipt. Unknown or
+no-file code-bearing modules, non-canonical loaders, source drift, missing shared objects,
+and CPython archive mismatches fail closed. This is still `NON_AUTHENTICATING` and
+`REJECT_PENDING_INDEPENDENT_REVIEW`.
+
+The first Cycle 199 head in PR #127 is retained as failed execution evidence: its
+runtime closure rejected CPython's `_collections_abc` compatibility alias before
+emitting a receipt. This one diagnosed retry permits an alias only when it has a named
+canonical module owner and exact canonical source path, spec and `SourceFileLoader`
+identity; no generic alias exemption is allowed.
+
+
+## Cycle 200 archive-backed renamed-frozen recovery
+
+PR #128 remains rejected because its generic source-alias rule could not represent
+CPython 3.12.14's intentional renamed frozen registry entry. This candidate permits
+exactly one closed tuple: registry key `_collections_abc`, object name
+`collections.abc`, `FrozenImporter` spec/origin, and a distinct
+`collections.abc` owner with an exact `SourceFileLoader` path. Installed and PSF
+archive bytes for both `_collections_abc.py` and `collections/abc.py` are pinned,
+and the complete recursively normalized frozen code graph must equal compilation of
+the exact archive source. Any extra entry, field mutation, missing owner, custom or
+in-memory loader, or undeclared alias fails closed. Authority remains
+`NON_AUTHENTICATING`; decision remains `REJECT_PENDING_INDEPENDENT_REVIEW`.
