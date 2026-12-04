@@ -1,0 +1,102 @@
+{
+  "candidate_id": "C99-AUTHORITY-JOIN-V4",
+  "false_rejects": 0,
+  "fd_after": 4,
+  "fd_before": 4,
+  "fd_delta": 0,
+  "gate_promotions": 0,
+  "matched": 12,
+  "results": [
+    {
+      "case_id": "V4-REG-C97-SAF-V3-001-DUPLICATE-TOPLEVEL",
+      "diagnostic": "duplicate JSON member rejected: owner",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-002-DUPLICATE-NESTED-GATE",
+      "diagnostic": "duplicate JSON member rejected: raw_bodies_published",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-003-MUTABLE-40CHAR-REF",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-004-WINDOWS-DRIVE-FORWARD-SLASH",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V4-REG-C97-SAF-V3-005-PATH-NUL",
+      "diagnostic": "Git record specification.path must be canonical repository-relative",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-CTRL-001-LOWERCASE",
+      "diagnostic": null,
+      "expected": "PASS",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-001-COMMIT-UPPER",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-002-BLOB-UPPER",
+      "diagnostic": "Git record specification.git_blob must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-003-SHA-UPPER",
+      "diagnostic": "Git record specification.sha256 must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-004-COMMIT-NONHEX",
+      "diagnostic": "Git record specification.commit must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-005-BLOB-NONHEX",
+      "diagnostic": "Git record specification.git_blob must be exactly 40 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "DEV-HEX-NEG-006-SHA-NONHEX",
+      "diagnostic": "Git record specification.sha256 must be exactly 64 lowercase hexadecimal characters",
+      "expected": "REJECT",
+      "matched": true,
+      "observed": "REJECT"
+    }
+  ],
+  "review_independence": "NOT_INDEPENDENT_DEVELOPER_REGRESSION_ONLY",
+  "schema_version": "project-om.local-developer-safety-regression.v1",
+  "source_attacks": "Exact Cycle97 constructions for duplicate members, mutable ref, Windows-drive path and NUL path; plus lowercase-hex controls.",
+  "total": 12,
+  "unsafe_accepts": 0,
+  "untyped_errors": 0,
+  "verdict": "PASS_LOCAL_DEVELOPER_REGRESSION_ONLY"
+}
