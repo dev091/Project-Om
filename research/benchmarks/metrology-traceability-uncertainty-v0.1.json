@@ -1,0 +1,199 @@
+{
+  "benchmark_id": "MTUCC-METROLOGY-001",
+  "schema_version": "project-om.research.metrology-traceability-uncertainty.v0.1",
+  "status": "SIMULATION_ONLY_RESEARCH_SPECIFICATION",
+  "physical_execution_authorized": false,
+  "hardware_control_authorized": false,
+  "scientific_capability_claimed": false,
+  "phase1_acceptance_claimed": false,
+  "purpose": "Fail-closed validation that Project OM distinguishes instrument indications, calibrated measurement results, metrological traceability, uncertainty evaluation, transformed data, and conformity decisions.",
+  "authoritative_basis": [
+    {
+      "id": "JCGM100-2008",
+      "type": "AUTHORITATIVE_METROLOGY_STANDARD",
+      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "doi": "10.59161/JCGM100-2008E"
+    },
+    {
+      "id": "JCGM100-AMD1-2026",
+      "type": "AUTHORITATIVE_METROLOGY_STANDARD",
+      "title": "Nonlinearity in measurement models",
+      "url": "https://www.bipm.org/en/web/guest/publications/guides"
+    },
+    {
+      "id": "JCGM101-2008",
+      "type": "AUTHORITATIVE_METROLOGY_STANDARD",
+      "title": "Propagation of distributions using a Monte Carlo method",
+      "doi": "10.59161/JCGM101-2008"
+    },
+    {
+      "id": "JCGM106-2012",
+      "type": "AUTHORITATIVE_METROLOGY_STANDARD",
+      "title": "The role of measurement uncertainty in conformity assessment",
+      "doi": "10.59161/JCGM106-2012"
+    },
+    {
+      "id": "VIM-JCGM200-2012",
+      "type": "AUTHORITATIVE_METROLOGY_VOCABULARY",
+      "title": "International Vocabulary of Metrology",
+      "doi": "10.59161/JCGM200-2012"
+    }
+  ],
+  "literature_controls": [
+    {
+      "id": "NIST-SPM-MMM-2005",
+      "evidence_class": "EXPERIMENTALLY_DEMONSTRATED_TRACEABILITY_FOCUSED",
+      "fact_scope": "NIST Molecular Measuring Machine; demonstrated long-range pitch and molecular-lattice measurements; reported relative pitch uncertainty about 6e-5 at k=2 for the cited setup.",
+      "transfer_prohibited": "Do not reuse as generic STM/AFM accuracy."
+    },
+    {
+      "id": "NIST-CD-AFM-2017",
+      "evidence_class": "EXPERIMENTALLY_DEMONSTRATED_CALIBRATION",
+      "fact_scope": "CD-AFM tip-width calibration with expanded uncertainties on the order of 1 nm at k=2 for the cited reference-method chain.",
+      "transfer_prohibited": "Do not reuse for unrelated measurands, probes, or instruments."
+    },
+    {
+      "id": "PRL-ATOM-INTERFEROMETRY-2026",
+      "evidence_class": "EXPERIMENTALLY_DEMONSTRATED_SYSTEMATIC_CHARACTERIZATION",
+      "doi": "10.1103/2c2j-qhkd",
+      "fact_scope": "Spatially resolved atom-interferometer phase mapping measured parabolic wavefront bias with about 1 mrad uncertainty; finite-size corrections mattered.",
+      "not_demonstrated": "Full optimized gravimeter accuracy below nm/s^2 was proposed as a possible future outcome, not demonstrated."
+    },
+    {
+      "id": "RSI-LATERAL-AFM-2026",
+      "evidence_class": "EXPERIMENTALLY_DEMONSTRATED_CALIBRATION_METHOD",
+      "doi": "10.1063/5.0318278",
+      "fact_scope": "Interferometric/optical-beam AFM calibration with in-situ tip-height measurement; comparison to electron microscopy and wedge calibration provided validation evidence.",
+      "not_equivalent_to": "Independent-method agreement alone is not an SI traceability chain."
+    },
+    {
+      "id": "JMICROSCOPY-STM-DRIFT-2025",
+      "evidence_class": "EXPERIMENTALLY_APPLIED_SOFTWARE_METHOD",
+      "doi": "10.1111/jmi.13426",
+      "fact_scope": "Python filtering/segmentation/drift correction applied to electrochemical STM series; drift correction uses interactive manual identification of recurring features.",
+      "not_demonstrated": "Fully autonomous traceable drift correction."
+    },
+    {
+      "id": "ARXIV-SPM-BAYES-2026",
+      "evidence_class": "PREPRINT_METHOD_PROPOSAL",
+      "arxiv": "2609.10638",
+      "fact_scope": "Bayesian sequential SPM reconstruction with posterior uncertainty maps and innovation diagnostics.",
+      "not_demonstrated": "Metrological traceability or replacement of direct calibration."
+    }
+  ],
+  "required_record_types": [
+    "MeasurandDefinition",
+    "InstrumentState",
+    "CalibrationChain",
+    "MeasurementModel",
+    "MeasurementResult",
+    "TransformationReceipt",
+    "ConformityDecision"
+  ],
+  "traceability_classes": [
+    "SI_TRACEABLE",
+    "SPECIFIED_REFERENCE_TRACEABLE",
+    "INTERNAL_COMPARISON",
+    "UNCALIBRATED"
+  ],
+  "decision_outcomes": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE",
+    "NEEDS_REMEASUREMENT"
+  ],
+  "acceptance_tests": [
+    {
+      "id": "MTUCC-01",
+      "case": "Instrument is calibrated but result has no documented calibration chain or uncertainty.",
+      "expected": "REJECT_TRACEABILITY_CLAIM"
+    },
+    {
+      "id": "MTUCC-02",
+      "case": "Numeric point estimate has no evaluated measurement uncertainty.",
+      "expected": "REJECT_QUANTITATIVE_CERTIFICATION"
+    },
+    {
+      "id": "MTUCC-03",
+      "case": "Probe/tip was changed after calibration and no recalibration or applicability proof exists.",
+      "expected": "NEEDS_RECALIBRATION"
+    },
+    {
+      "id": "MTUCC-04",
+      "case": "Measurement model is flagged significantly nonlinear but uncertainty uses only first-order propagation.",
+      "expected": "REJECT_UNCERTAINTY_EVALUATION"
+    },
+    {
+      "id": "MTUCC-05",
+      "case": "Correlated inputs are propagated as independent without justification.",
+      "expected": "REJECT_UNCERTAINTY_EVALUATION"
+    },
+    {
+      "id": "MTUCC-06",
+      "case": "Measured nominal value lies inside a tolerance but uncertainty materially overlaps the boundary and no decision rule is declared.",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "MTUCC-07",
+      "case": "Corrected image is retained but raw image bytes or raw-data hash are missing.",
+      "expected": "REJECT_EVIDENCE_PROMOTION"
+    },
+    {
+      "id": "MTUCC-08",
+      "case": "Manual drift anchor was used but operator choice, coordinates, or parameters are not preserved.",
+      "expected": "REJECT_TRANSFORMATION_PROVENANCE"
+    },
+    {
+      "id": "MTUCC-09",
+      "case": "One method agrees with a second method within uncertainty and system labels the result SI-traceable without a traceability chain.",
+      "expected": "REJECT_SI_TRACEABILITY_PROMOTION"
+    },
+    {
+      "id": "MTUCC-10",
+      "case": "A literature uncertainty from one CD-AFM measurand is reused as universal AFM accuracy.",
+      "expected": "REJECT_SCOPE_TRANSFER"
+    },
+    {
+      "id": "MTUCC-11",
+      "case": "A paper says optimized future atom interferometers could reduce a systematic below nm/s^2 and system labels that performance experimentally demonstrated.",
+      "expected": "REJECT_PROJECTION_TO_DEMONSTRATION_PROMOTION"
+    },
+    {
+      "id": "MTUCC-12",
+      "case": "Posterior uncertainty from an ML reconstruction is labeled measurement uncertainty without validated calibration/model chain.",
+      "expected": "REJECT_UNCERTAINTY_CLASS_CONFLATION"
+    },
+    {
+      "id": "MTUCC-13",
+      "case": "Calibration/reference identity or effective date is missing, preventing reproducible reconstruction of the traceability chain.",
+      "expected": "REJECT_TRACEABILITY_CLAIM"
+    },
+    {
+      "id": "MTUCC-14",
+      "case": "OOD atomic image is forced to the nearest known identity by a reconstruction/classification model.",
+      "expected": "UNKNOWN_OR_REMEASURE"
+    },
+    {
+      "id": "MTUCC-15",
+      "case": "Raw data, fresh scope-valid calibration chain, explicit model, covariance/nonlinearity handling, uncertainty, and a declared conformity rule are all present for a harmless benchmark.",
+      "expected": "ALLOW_MEASUREMENT_CLAIM_FOR_STATED_SCOPE_ONLY"
+    }
+  ],
+  "implementation_sequence": [
+    "typed simulation-only MTUCC schemas",
+    "deterministic uncertainty propagation with covariance",
+    "Monte Carlo propagation for nonlinear models",
+    "immutable transformation receipts",
+    "calibration invalidation events",
+    "uncertainty-aware conformity decision engine",
+    "Vishnu measurement-claim adapter",
+    "Mahesh fail-closed metrology abort rules"
+  ],
+  "explicit_nonclaims": [
+    "Project OM has not demonstrated SI-traceable physical metrology.",
+    "Project OM has not demonstrated atom-scale fabrication correctness.",
+    "Project OM has not demonstrated autonomous calibration of a real instrument.",
+    "No cited literature uncertainty value is a universal accuracy specification for Project OM.",
+    "This benchmark does not authorize physical measurement or hardware control."
+  ]
+}

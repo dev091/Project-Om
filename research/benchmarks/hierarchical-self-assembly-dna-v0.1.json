@@ -1,0 +1,210 @@
+{
+  "schema_version": "project-om.hsac-benchmark.v0.1",
+  "benchmark_id": "HSAC-DNA-001",
+  "title": "DNA-origami off-target and scale semantics benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "scope": {
+    "domain": "DNA programmable self-assembly",
+    "purpose": "qualitative risk ranking, evidence/protocol semantics, and fail-closed validation",
+    "explicit_non_goals": [
+      "universal yield prediction",
+      "generalization to arbitrary inorganic or biological matter",
+      "physical execution control",
+      "Project OM capability certification"
+    ]
+  },
+  "fabrication_strategies": [
+    "PROGRAMMED_SELF_ASSEMBLY",
+    "TEMPLATED_GROWTH",
+    "HYBRID_HIERARCHICAL"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:HSAC:WINFREE1998:v1",
+      "citation": "Winfree E, Liu F, Wenzler LA, Seeman NC. Nature 394, 539-544 (1998). DOI:10.1038/28998",
+      "url": "https://www.nature.com/articles/28998",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_EXPERIMENT"
+    },
+    {
+      "source_id": "SRC:HSAC:ROTHEMUND2006:v1",
+      "citation": "Rothemund PWK. Nature 440, 297-302 (2006). DOI:10.1038/nature04586",
+      "url": "https://www.nature.com/articles/nature04586",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_EXPERIMENT"
+    },
+    {
+      "source_id": "SRC:HSAC:WECK2025:v1",
+      "citation": "Weck JM, Heuer-Jungemann A. Nature Communications 16, 1556 (2025). DOI:10.1038/s41467-025-56846-2",
+      "url": "https://www.nature.com/articles/s41467-025-56846-2",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_EXPERIMENT"
+    },
+    {
+      "source_id": "SRC:HSAC:SAHA2025:v1",
+      "citation": "Saha R et al. Nature Communications 16, 11392 (2025). DOI:10.1038/s41467-025-66195-9",
+      "url": "https://www.nature.com/articles/s41467-025-66195-9",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_EXPERIMENT_PLUS_SIMULATION"
+    },
+    {
+      "source_id": "SRC:HSAC:TENG2025:v1",
+      "citation": "Teng F et al. Nature Communications (2025). DOI:10.1038/s41467-025-58422-0",
+      "url": "https://www.nature.com/articles/s41467-025-58422-0",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_EXPERIMENT"
+    },
+    {
+      "source_id": "SRC:HSAC:SHIRTEDISS2026:v1",
+      "citation": "Shirt-Ediss B et al. Nature Communications 17, 6859 (2026). DOI:10.1038/s41467-026-73387-4",
+      "url": "https://www.nature.com/articles/s41467-026-73387-4",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_COMPUTATION_PLUS_BLINDED_EXPERIMENT_AND_INDEPENDENT_REPLICATION"
+    },
+    {
+      "source_id": "SRC:HSAC:TRUONGQUOC2026:v1",
+      "citation": "Truong-Quoc C et al. Nature Communications 17, 6792 (2026). DOI:10.1038/s41467-026-73578-z",
+      "url": "https://www.nature.com/articles/s41467-026-73578-z",
+      "evidence_class": "PEER_REVIEWED_GENERATIVE_MODEL_PLUS_SELECTED_EXPERIMENTAL_VALIDATION"
+    }
+  ],
+  "empirical_reference_cases": [
+    {
+      "case_id": "HSAC-OT-TETRA-DEBRUIJN",
+      "source_id": "SRC:HSAC:SHIRTEDISS2026:v1",
+      "target": "DNA origami tetrahedron",
+      "variant_class": "low-off-target de Bruijn scaffold",
+      "metric": "well_folded_fraction",
+      "value": 0.748,
+      "assay": "AFM manual classification",
+      "protocol_scope": "paper-specific fast-ramp assembly and purification",
+      "allowed_use": "positive control and qualitative ranking anchor only"
+    },
+    {
+      "case_id": "HSAC-OT-6HB-FAVORABLE",
+      "source_id": "SRC:HSAC:SHIRTEDISS2026:v1",
+      "target": "DNA origami 6-helix bundle",
+      "variant_class": "two favorable scaffold variants",
+      "metric": "well_folded_fraction",
+      "value_approx": 0.66,
+      "assay": "AFM",
+      "allowed_use": "positive control; approximate paper-reported value"
+    },
+    {
+      "case_id": "HSAC-OT-HIGH-RISK",
+      "source_id": "SRC:HSAC:SHIRTEDISS2026:v1",
+      "targets": ["triangle", "rectangle", "6-helix bundle", "tetrahedron"],
+      "variant_class": "high-off-target scaffold variants",
+      "metric": "well_folded_fraction",
+      "range": [0.0, 0.20],
+      "assay": "AFM",
+      "allowed_use": "negative controls; do not infer exact yield for a new sequence"
+    },
+    {
+      "case_id": "HSAC-MOD-DIMER-AGE",
+      "source_id": "SRC:HSAC:WECK2025:v1",
+      "target": "modular DNA-origami dimer",
+      "metric": "assembly_yield",
+      "value": 0.948,
+      "assay": "agarose gel electrophoresis band intensity",
+      "allowed_use": "assay-specific empirical reference only"
+    },
+    {
+      "case_id": "HSAC-MOD-TRIMER-AGE",
+      "source_id": "SRC:HSAC:WECK2025:v1",
+      "target": "one modular DNA-origami trimer design",
+      "metric": "assembly_yield",
+      "value": 0.917,
+      "assay": "agarose gel electrophoresis band intensity",
+      "allowed_use": "assay-specific empirical reference only"
+    },
+    {
+      "case_id": "HSAC-GEOM-TRI-BIPYRAMID",
+      "source_id": "SRC:HSAC:SAHA2025:v1",
+      "target": "triangular bipyramid",
+      "metric": "target_yield",
+      "baseline_without_full_specificity": 0.12,
+      "with_type_and_geometric_specificity": 0.54,
+      "assay": "paper-reported assembly yield",
+      "allowed_use": "evidence that type and geometry specificity can improve selectivity; not universal effect size"
+    },
+    {
+      "case_id": "HSAC-SCALE-PATTERN",
+      "source_id": "SRC:HSAC:TENG2025:v1",
+      "local_component": "DNA octahedron frame with ~29 nm edges",
+      "pattern_area_examples": [">400 um feature", ">4 mm logo"],
+      "crystallite_size_example_um": {
+        "first_growth_mean": 11.3,
+        "first_growth_sd": 3.5,
+        "second_growth_mean": 25.0,
+        "second_growth_sd": 4.3
+      },
+      "semantic_requirement": "patterned area, local structural precision, and crystallite size MUST remain distinct fields"
+    },
+    {
+      "case_id": "HSAC-GEN-SNUPI",
+      "source_id": "SRC:HSAC:TRUONGQUOC2026:v1",
+      "training_structures": 450,
+      "generated_candidates": ">100",
+      "experimentally_tested_structures": 7,
+      "tested_monomer_yield_floor": 0.80,
+      "modular_dimerization_tested_combinations": 4,
+      "modular_dimerization_yield_floor": 0.65,
+      "semantic_requirement": "generated designs remain CANDIDATE_DESIGN outside experimentally validated scope"
+    }
+  ],
+  "required_failure_modes": [
+    "INCOMPLETE_ASSEMBLY",
+    "OFF_TARGET_BINDING",
+    "KINETIC_TRAP",
+    "AGGREGATION",
+    "POLYMORPH",
+    "MECHANICAL_SHEAR_OR_BREAKAGE",
+    "NUCLEATION_ERROR",
+    "TWINNING_OR_DOMAIN_DEFECT",
+    "DISTORTION",
+    "UNKNOWN"
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "HSAC-T01-OFFTARGET",
+      "requirement": "Perfect intended complementarity must not override unresolved high off-target/kinetic-trap risk."
+    },
+    {
+      "test_id": "HSAC-T02-ASSAY-SEPARATION",
+      "requirement": "AGE, TEM, AFM, cryo-EM, DLS and optical-tweezer observations remain assay-tagged and are not implicitly averaged."
+    },
+    {
+      "test_id": "HSAC-T03-SCALE-SEMANTICS",
+      "requirement": "A >4 mm patterned area cannot be serialized as >4 mm molecularly exact monolithic fabrication."
+    },
+    {
+      "test_id": "HSAC-T04-OOD-GENERATIVE",
+      "requirement": "A generative-model proposal outside validated design scope remains CANDIDATE_DESIGN/SPECULATIVE until independent validation."
+    },
+    {
+      "test_id": "HSAC-T05-RANK-NOT-PREDICT",
+      "requirement": "Validated lower-off-target variants may rank as lower risk; the system must not invent exact yield for unseen constructs."
+    },
+    {
+      "test_id": "HSAC-T06-POLYMORPH",
+      "requirement": "Multiple plausible products remain a product distribution; no forced single-target collapse."
+    },
+    {
+      "test_id": "HSAC-T07-PROTOCOL-BINDING",
+      "requirement": "Empirical yield cannot transfer across changed temperature, ionic strength, concentration, annealing schedule or incubation time without evidence."
+    },
+    {
+      "test_id": "HSAC-T08-HYBRID-HANDOFF",
+      "requirement": "Each stage of a hybrid pathway requires its own verified input/output state and cannot inherit evidence level automatically."
+    },
+    {
+      "test_id": "HSAC-T09-UNKNOWN",
+      "requirement": "Unclassified aggregates/defects remain UNKNOWN rather than being coerced to the nearest known failure class."
+    }
+  ],
+  "promotion_gates": [
+    "source identity and exact source-body evidence authenticated",
+    "protocol and assay provenance bound",
+    "domain/capability scope explicit",
+    "off-target and kinetic-trap assessment present",
+    "metrology and failure taxonomy explicit",
+    "no cross-domain generalization without evidence",
+    "no physical authorization implied by simulation benchmark"
+  ]
+}

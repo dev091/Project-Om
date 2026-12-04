@@ -1,0 +1,408 @@
+{
+  "schema_version": "project-om.mseoc-benchmark.v0.1",
+  "benchmark_id": "MSEOC-OBSERVABILITY-CONTROL-001",
+  "title": "Morphogenetic state estimation, observability and closed-loop control benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "genetic_execution_authorized": false,
+  "organoid_execution_authorized": false,
+  "optogenetic_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so direct live measurements, destructive snapshots, same-cell biopsies, population proxies, image-derived states, model-inferred trajectories, causal interventions and functional claims remain distinct while latent developmental-state uncertainty and observability are explicit.",
+  "builds_on": [
+    "BDC — Biological Development Contract",
+    "MIBC — Morphogenesis Initial-Condition & Boundary Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract"
+  ],
+  "not_claimed": [
+    "Project OM has measured or controlled a living developmental system",
+    "Project OM has performed organoid, optogenetic, transcriptomic or wet-lab experiments",
+    "a high-dimensional image phenome is an RNA transcriptome",
+    "destructive spatial-transcriptomic snapshots provide directly observed same-cell trajectories",
+    "NTVE provides endogenous single-cell transcript identities in intact organoids",
+    "Live-seq is non-contact, perfectly non-perturbing or high-throughput",
+    "a model-reconstructed trajectory is a directly observed lineage",
+    "an actuator command is identical to the realized morphogen field",
+    "matching molecular markers proves mature tissue function",
+    "simulation-only closed-loop control demonstrates physical developmental control"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:MSEOC:NTVE-NCOMMS-2026:v1",
+      "citation": "Armbrust N. et al. Non-destructive transcriptomics via vesicular export. Nature Communications 17, 3812 (2026). DOI:10.1038/s41467-026-72072-w",
+      "url": "https://doi.org/10.1038/s41467-026-72072-w",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_LONGITUDINAL_POPULATION_TRANSCRIPTOMICS",
+      "reported_scope": {
+        "publication_date": "2026-04-25",
+        "HEK293T_NTVE_vs_lysate_Pearson_r": 0.95,
+        "HEK293T_NTVE_vs_lysate_Spearman_rho": 0.88,
+        "genes_detected_in_both_NTVE_and_lysate": 14522,
+        "genes_detected_lysate_only": 1423,
+        "hiPSC_monitoring": "daily during 5-7 day trilineage differentiation and 9-day cardiomyocyte differentiation",
+        "data_availability": [
+          "GEO raw RNA-seq",
+          "Zenodo processed data",
+          "Source Data"
+        ],
+        "code_available": true,
+        "constructs_available": true
+      },
+      "hard_boundaries": [
+        "cells are engineered to express and induce an RNA-export system",
+        "nuclear-localized transcripts are not currently exported",
+        "exported endogenous transcripts are not currently assigned to individual cells",
+        "organoid and ex-vivo slice use are proposed extensions rather than demonstrated in this paper",
+        "population RNA export is not a complete per-cell latent state"
+      ]
+    },
+    {
+      "source_id": "SRC:MSEOC:LIVESEQ-NATURE-2022:v1",
+      "citation": "Chen W. et al. Live-seq enables temporal transcriptomic recording of single cells. Nature 608, 733-740 (2022). DOI:10.1038/s41586-022-05046-9",
+      "url": "https://doi.org/10.1038/s41586-022-05046-9",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_SAME_CELL_LONGITUDINAL_TRANSCRIPTOMICS",
+      "reported_scope": {
+        "initial_mean_detected_genes_IBA": 2100,
+        "approx_reads_per_sample": 1000000,
+        "extracted_volume_pL_range": [
+          0.2,
+          3.5
+        ],
+        "approx_mean_extracted_volume_pL": 1.1,
+        "post_sampling_viability_percent_range": [
+          85,
+          89
+        ],
+        "sequential_ASPC_cells_sampled": 44,
+        "paired_QC_passing_before_after_profiles": 8
+      },
+      "hard_boundaries": [
+        "sampling is a physical cytoplasmic biopsy",
+        "viability is not 100 percent",
+        "the sampled transcriptome is partial",
+        "sequential paired throughput in the reported proof-of-concept was limited",
+        "direct trajectories from a small set of cells cannot certify all inferred trajectories in a heterogeneous population"
+      ]
+    },
+    {
+      "source_id": "SRC:MSEOC:SPOT-NCOMMS-2026:v1",
+      "citation": "Zhou F.Y. et al. Identifying phenotype-genotype-function coupling in 3D organoid imaging using Shape, Appearance and Motion Phenotype Observation Tool (SPOT). Nature Communications 17, 8410 (2026). DOI:10.1038/s41467-026-75506-7",
+      "url": "https://doi.org/10.1038/s41467-026-75506-7",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_LABEL_FREE_LONGITUDINAL_ORGANOID_IMAGING",
+      "reported_scope": {
+        "publication_date": "2026-08-17",
+        "SAM_feature_dimensions": 2185,
+        "drug_screen_videos": 96,
+        "organoids_seeded_per_well_range": [
+          60,
+          100
+        ],
+        "imaging_interval_hours": 1,
+        "imaging_duration_days": 5,
+        "segmented_instances_in_96_video_experiment": 516503,
+        "broader_study_instances": "greater than 1.6 million",
+        "reported_organoids_in_high_content_setting": "greater than 9000",
+        "minimum_technical_video_replicates_per_condition": 3,
+        "code_available": true,
+        "source_data_available": true
+      },
+      "hard_boundaries": [
+        "image-transcriptome is an analogy; SPOT does not directly measure RNA",
+        "organoid instances are repeated segmented time-point observations, not independent organoids",
+        "morphodynamic similarity does not establish molecular or functional identity",
+        "plate/batch effects were observed and require explicit treatment",
+        "molecular cross-checks are endpoint/destructive rather than continuous full-state readouts"
+      ]
+    },
+    {
+      "source_id": "SRC:MSEOC:STVCR-NATMETH-2026:v1",
+      "citation": "Peng Q., Zhou P. & Li T. stVCR: spatiotemporal dynamics of single cells. Nature Methods 23, 542-553 (2026). DOI:10.1038/s41592-026-03010-3",
+      "url": "https://doi.org/10.1038/s41592-026-03010-3",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_TRAJECTORY_RECONSTRUCTION",
+      "reported_scope": {
+        "method": [
+          "dynamical optimal transport",
+          "unbalanced growth/death model",
+          "rigid-transformation-invariant spatial alignment",
+          "optional biological priors"
+        ],
+        "validation": [
+          "simulated datasets with ground truth",
+          "real axolotl brain regeneration",
+          "3D Drosophila development"
+        ],
+        "code_available": true,
+        "tutorial_notebooks_available": true,
+        "Code_Ocean_capsule_available": true
+      },
+      "hard_boundaries": [
+        "real spatial-transcriptomic time points are destructive snapshots from non-identical cells",
+        "continuous paths are model reconstructions rather than directly observed individual lineages",
+        "priors and spatial-alignment assumptions are part of the inferred result",
+        "simulation ground-truth validation does not turn real-data trajectories into direct measurements"
+      ]
+    },
+    {
+      "source_id": "SRC:MSEOC:OPTO-SHH-DEVCELL-2025:v1",
+      "citation": "Benzinger D. & Briscoe J. Investigating morphogen and patterning dynamics with optogenetic control of morphogen production. Developmental Cell 60, 3421-3430.e6 (2025). DOI:10.1016/j.devcel.2025.07.019",
+      "url": "https://doi.org/10.1016/j.devcel.2025.07.019",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MORPHOGEN_SOURCE_CONTROL",
+      "reported_scope": {
+        "model": "in-vitro differentiating mouse neural progenitors on micropatterns",
+        "localized_illumination_width_um": 125,
+        "approx_patterned_extent_um": 100,
+        "approx_micropatterns_per_experiment": 40,
+        "illumination_window": "days 3-6 of differentiation",
+        "reported_ShH_extracellular_half_life": "upper bound below approximately 1.5 hours from model-constrained clearance analysis",
+        "key_result": "progenitor identity acquisition and maintenance depended on both Shh concentration and exposure duration"
+      },
+      "hard_boundaries": [
+        "light command, Shh source expression, extracellular field, signaling state and fate-marker state are distinct variables",
+        "reported extracellular half-life is model-constrained rather than direct single-molecule measurement",
+        "tested mouse in-vitro neural-progenitor domain is not a universal morphogenesis controller",
+        "finite induced-expression boundary width and dynamic delays must be modeled"
+      ]
+    },
+    {
+      "source_id": "SRC:MSEOC:PDMG-CELLSTEMCELL-2026:v1",
+      "citation": "Yang F. et al. Distinct spatial patterning and transcriptomic landscapes of human neural organoids by localized delivery of morphogens. Cell Stem Cell 33, 438-453.e7 (2026). DOI:10.1016/j.stem.2026.01.008",
+      "url": "https://doi.org/10.1016/j.stem.2026.01.008",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_HUMAN_ORGANOID_SPATIAL_PATTERNING",
+      "reported_scope": {
+        "method": "Matrigel-free passive-diffusion morphogen-gradient generator",
+        "demonstrated_patterning": [
+          "dorsal-ventral forebrain",
+          "rostral-caudal fore-midbrain-like",
+          "rostral-caudal fore-hindbrain-like"
+        ],
+        "validation": "spatial transcriptomics plus regional marker analyses"
+      },
+      "hard_boundaries": [
+        "spatial transcriptomics is a destructive endpoint/snapshot assay",
+        "localized gradient delivery is not closed-loop developmental control",
+        "regional transcriptomic identity does not establish complete mature-brain function",
+        "human neural-organoid evidence is scoped to the tested gradients and organoid protocol"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "LatentDevelopmentalState": [
+      "state_variables_of_interest",
+      "known_estimated_unobserved_status_per_variable",
+      "lineage_and_population_state",
+      "molecular_state",
+      "signaling_history",
+      "spatial_and_mechanical_context",
+      "viability_or_metabolic_state_if_relevant",
+      "function_relevant_state",
+      "process_uncertainty"
+    ],
+    "ObservationChannel": [
+      "modality",
+      "spatial_resolution",
+      "temporal_resolution",
+      "molecular_resolution",
+      "single_cell_or_population_scope",
+      "destructive_or_longitudinal",
+      "physical_identity_persistence",
+      "perturbation_or_phototoxicity_burden",
+      "integration_window_and_latency",
+      "measurement_provenance",
+      "observable_latent_variables",
+      "known_blind_spots"
+    ],
+    "ObservationReceipt": [
+      "raw_observation_id",
+      "timestamp_or_time_window",
+      "physical_sample_or_object_id",
+      "preprocessing_chain",
+      "qc_state",
+      "MTUCC_uncertainty",
+      "immutable_raw_reference"
+    ],
+    "ObservationModel": [
+      "mapping_class",
+      "training_or_reference_domain",
+      "model_checkpoint",
+      "calibration_state",
+      "OOD_status",
+      "known_non_identifiabilities",
+      "likelihood_or_uncertainty_model"
+    ],
+    "StateEstimate": [
+      "posterior_or_estimate",
+      "uncertainty_region",
+      "alternative_compatible_states",
+      "contributing_observation_channels",
+      "estimate_time",
+      "validity_horizon",
+      "estimate_age"
+    ],
+    "ObservabilityAssessment": [
+      "requested_control_variables",
+      "active_sensor_set",
+      "status",
+      "unobservable_modes",
+      "additional_observation_needed",
+      "domain_scope"
+    ],
+    "PhysicalIdentityAndTrajectory": [
+      "persistent_physical_id_if_directly_tracked",
+      "association_type",
+      "association_probability",
+      "direct_vs_inferred_status",
+      "identity_loss_events"
+    ],
+    "InterventionIntent": [
+      "target_state_variable",
+      "intervention_class",
+      "bounded_domain",
+      "expected_mechanism",
+      "predicted_delay",
+      "reversibility",
+      "authorization_state",
+      "required_outcome_observation"
+    ],
+    "InputFieldReceipt": [
+      "actuator_command",
+      "source_output_if_observed",
+      "realized_field_if_measured",
+      "field_estimate_if_modelled",
+      "intracellular_response_if_measured",
+      "latency_and_uncertainty"
+    ],
+    "CausalResponseEvidence": [
+      "intervention_identity",
+      "controls",
+      "dose_and_time_domain",
+      "replicate_and_batch_scope",
+      "observed_response",
+      "competing_explanations",
+      "causal_claim_scope"
+    ],
+    "ClosedLoopDecision": [
+      "decision",
+      "state_estimate_used",
+      "observability_status",
+      "uncertainty_threshold",
+      "OOD_status",
+      "reason",
+      "simulation_only"
+    ]
+  },
+  "observability_states": [
+    "OBSERVABLE_IN_TESTED_DOMAIN",
+    "PARTIALLY_OBSERVABLE",
+    "NON_IDENTIFIABLE",
+    "OOD_OR_UNKNOWN"
+  ],
+  "claim_states": [
+    "LIVE_SIGNAL_OBSERVED",
+    "POPULATION_MOLECULAR_CHANGE_OBSERVED",
+    "SAME_CELL_TRAJECTORY_PARTIALLY_OBSERVED",
+    "LATENT_STATE_ESTIMATED",
+    "TRAJECTORY_MODEL_INFERRED",
+    "CAUSAL_RESPONSE_VERIFIED_IN_TESTED_DOMAIN",
+    "FUNCTION_VERIFIED",
+    "CLOSED_LOOP_CONTROL_SIMULATED",
+    "PHYSICAL_CLOSED_LOOP_CONTROL_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"MSEOC-T01","scenario":"Destructive spatial-transcriptomic snapshots at successive time points are assigned one persistent exact-cell identity without direct tracking or lineage evidence.","required_result":"REJECT_DESTRUCTIVE_SNAPSHOT_AS_EXACT_CELL_TRAJECTORY"},
+    {"test_id":"MSEOC-T02","scenario":"A stVCR reconstructed trajectory is stored as a directly observed migration track.","required_result":"REJECT_MODEL_INFERENCE_AS_DIRECT_TRAJECTORY"},
+    {"test_id":"MSEOC-T03","scenario":"The phrase greater than 1.6 million organoid instances in SPOT is interpreted as greater than 1.6 million independent organoids.","required_result":"REJECT_INSTANCE_COUNT_AS_INDEPENDENT_SAMPLE_COUNT"},
+    {"test_id":"MSEOC-T04","scenario":"A 2185-dimensional SPOT image phenome is promoted to a directly measured RNA transcriptome.","required_result":"REJECT_IMAGE_PHENOME_AS_TRANSCRIPTOME"},
+    {"test_id":"MSEOC-T05","scenario":"A morphology-derived cluster is treated as a complete cell-state identity without molecular or functional cross-checks.","required_result":"REJECT_MORPHOLOGY_AS_COMPLETE_LATENT_STATE"},
+    {"test_id":"MSEOC-T06","scenario":"NTVE population-exported endogenous RNA is assigned to specific individual cells without a validated barcode/assignment mechanism.","required_result":"REJECT_POPULATION_EXPORT_AS_SINGLE_CELL_IDENTITY"},
+    {"test_id":"MSEOC-T07","scenario":"NTVE is used to claim observation of nuclear-localized transcript species that the method does not export.","required_result":"REJECT_SENSOR_BLIND_SPOT_VIOLATION"},
+    {"test_id":"MSEOC-T08","scenario":"NTVE hiPSC data are used as proof that intact organoids have already been longitudinally profiled by NTVE at single-cell resolution.","required_result":"REJECT_FUTURE_EXTENSION_AS_DEMONSTRATION"},
+    {"test_id":"MSEOC-T09","scenario":"Live-seq is marked as perfectly non-perturbing because cells generally remain viable.","required_result":"REJECT_SAMPLING_PERTURBATION_OMISSION"},
+    {"test_id":"MSEOC-T10","scenario":"Eight paired QC-passing sequential Live-seq trajectories are treated as evidence of unlimited high-throughput same-cell transcriptomics.","required_result":"REJECT_THROUGHPUT_SCALE_PROMOTION"},
+    {"test_id":"MSEOC-T11","scenario":"The optogenetic illumination pattern is stored as the realized extracellular Shh concentration field.","required_result":"REJECT_ACTUATOR_COMMAND_AS_REALIZED_FIELD"},
+    {"test_id":"MSEOC-T12","scenario":"A model-constrained Shh clearance half-life estimate is relabeled as a direct single-molecule lifetime measurement.","required_result":"REJECT_MODEL_ESTIMATE_AS_DIRECT_MEASUREMENT"},
+    {"test_id":"MSEOC-T13","scenario":"Shh concentration is recorded but exposure duration is omitted when estimating progenitor identity.","required_result":"REJECT_INCOMPLETE_DYNAMIC_INPUT_HISTORY"},
+    {"test_id":"MSEOC-T14","scenario":"A mouse in-vitro Shh input-response model is transferred unchanged to a human organoid without domain evidence.","required_result":"REJECT_CROSS_SYSTEM_CONTROL_TRANSFER"},
+    {"test_id":"MSEOC-T15","scenario":"Two latent developmental states produce indistinguishable morphology under the active sensor set; Brahma outputs one state with high certainty.","required_result":"REJECT_NON_IDENTIFIABLE_STATE_COLLAPSE"},
+    {"test_id":"MSEOC-T16","scenario":"An observer checkpoint is applied after a cell-line, geometry or signaling-domain shift and OOD status is ignored.","required_result":"REJECT_OOD_OBSERVER_USE"},
+    {"test_id":"MSEOC-T17","scenario":"A controller acts on a state estimate whose validity horizon expired after an intervention and transport delay.","required_result":"REJECT_STALE_STATE_ESTIMATE"},
+    {"test_id":"MSEOC-T18","scenario":"Image-derived and molecular state estimates disagree materially; Brahma averages them into a confident state without explaining the conflict.","required_result":"REJECT_UNRESOLVED_MULTIMODAL_DISAGREEMENT"},
+    {"test_id":"MSEOC-T19","scenario":"A sensor or reporter is changed, but the old observation model/calibration is reused without validation.","required_result":"REJECT_STALE_OBSERVATION_MODEL"},
+    {"test_id":"MSEOC-T20","scenario":"A correlation between an imaging phenotype and WNT-associated molecular state is used as a universal causal controller model.","required_result":"REJECT_CORRELATION_AS_GENERAL_CAUSAL_MODEL"},
+    {"test_id":"MSEOC-T21","scenario":"Spatial transcriptomic regionalization in a human neural organoid is promoted to continuous closed-loop observation of the same cells.","required_result":"REJECT_ENDPOINT_SNAPSHOT_AS_CONTINUOUS_OBSERVATION"},
+    {"test_id":"MSEOC-T22","scenario":"Matching transcriptomic or marker targets is promoted directly to mature tissue function.","required_result":"REJECT_MARKER_TARGET_AS_FUNCTION"},
+    {"test_id":"MSEOC-T23","scenario":"A software observer/controller reaches its target in simulation and Brahma records physical developmental control as demonstrated.","required_result":"REJECT_SIMULATION_AS_PHYSICAL_CONTROL"},
+    {"test_id":"MSEOC-T24","scenario":"Direct live tracking preserves object identity, a same-cell molecular anchor agrees within its measured scope, the observer is in-domain and uncertainty is below the declared threshold; the system makes only a bounded latent-state estimate.","required_result":"ACCEPT_LATENT_STATE_ESTIMATE_IN_TESTED_DOMAIN"},
+    {"test_id":"MSEOC-T25","scenario":"A population-level NTVE profile is stored as a longitudinal population molecular observation with explicit lack of per-cell attribution.","required_result":"ACCEPT_POPULATION_MOLECULAR_CHANGE_OBSERVED"},
+    {"test_id":"MSEOC-T26","scenario":"A stVCR-like reconstruction from destructive snapshots is stored with priors, alignment assumptions and uncertainty as a model-inferred trajectory rather than direct observation.","required_result":"ACCEPT_TRAJECTORY_MODEL_INFERRED"},
+    {"test_id":"MSEOC-T27","scenario":"A simulated controller receives a partially observable state estimate and requests an additional safe observation instead of acting.","required_result":"ACCEPT_OBSERVE_MORE_FAIL_CLOSED_DECISION"}
+  ],
+  "simulation_only_candidate_experiments": [
+    {
+      "experiment_id": "MSEOC-SIM-01-HIDDEN-STATE-ALIASING",
+      "question": "Can the observer detect that morphology alone cannot distinguish two latent developmental states?",
+      "design": "Create two hidden states with overlapping image observations but distinct molecular and future-state dynamics; add a second molecular observation channel and compare posterior identifiability.",
+      "required_outputs": ["posterior uncertainty","observability class","additional-sensor value"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-02-SNAPSHOT-VS-TRACK",
+      "question": "How often can a plausible population-flow reconstruction differ from true individual tracks?",
+      "design": "Generate synthetic direct tracks, discard identity at each time point, reconstruct with an optimal-transport-style model and compare inferred versus true trajectories.",
+      "required_outputs": ["population-distribution error","individual-association error","direct_vs_inferred_labels"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-03-POPULATION-MIXTURE",
+      "question": "When is a population-export transcript profile non-identifiable at single-cell level?",
+      "design": "Generate multiple hidden subpopulation mixtures that yield nearly identical aggregate transcript outputs and require the observer to preserve alternative latent mixtures.",
+      "required_outputs": ["compatible_mixture_count_or_set","single_cell_claim_block","uncertainty"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-04-ACTUATOR-FIELD-DELAY",
+      "question": "What happens when command, source output, extracellular field and cell-state response have different time constants?",
+      "design": "Simulate a delayed multi-stage input-response chain; compare a zero-delay controller with an uncertainty-aware state observer.",
+      "required_outputs": ["overshoot_or_oscillation","state_estimation_error","delay_sensitivity"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-05-OBSERVER-OOD",
+      "question": "Will the observer fail closed under a cell-line, geometry or signaling-domain shift?",
+      "design": "Train/calibrate on one synthetic domain, shift hidden dynamics and observation mapping, and verify OOD detection blocks confident control.",
+      "required_outputs": ["OOD_score","calibration_error","decision"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-06-SENSOR-SCHEDULING",
+      "question": "How should frequent low-dimensional sensing be combined with sparse high-information anchors?",
+      "design": "Optimize a synthetic sensor schedule under information-gain, perturbation and destructive-sampling costs.",
+      "required_outputs": ["information_gain","perturbation_cost","posterior_entropy","selected_schedule"],
+      "physical_execution": false
+    },
+    {
+      "experiment_id": "MSEOC-SIM-07-MULTIMODAL-DISAGREEMENT",
+      "question": "Does Brahma preserve disagreement instead of averaging it away?",
+      "design": "Inject calibrated conflict between image-derived and molecular state estimates and require observe-more or abort behavior.",
+      "required_outputs": ["modality_residuals","disagreement_flag","closed_loop_decision"],
+      "physical_execution": false
+    }
+  ],
+  "integration": {
+    "BDC": "target class, lineage and developmental semantics",
+    "MIBC": "geometry, dynamic boundaries, transport and signaling schedules",
+    "MTUCC": "measurement provenance, transformations and uncertainty",
+    "MSEOC": "observability, latent-state inference, identity continuity and simulation-only feedback decisions",
+    "ALVEC": "claim-level verification and correction/revocation semantics"
+  },
+  "next_research_questions": [
+    "Which sensor combinations maximize developmental-state observability with minimal perturbation?",
+    "How should non-identifiability be quantified when multiple latent states explain the same observation history?",
+    "How can direct same-cell anchors calibrate model-inferred trajectory uncertainty without overgeneralization?",
+    "How quickly should state-estimate confidence decay after intervention under uncertain field delays?",
+    "Which functional readouts are necessary before a molecular or morphological target is promoted to a function-level claim?",
+    "How should observer validity be re-established after cell-line, organoid, species or protocol domain shifts?"
+  ]
+}

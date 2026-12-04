@@ -1,0 +1,293 @@
+{
+  "schema_version": "project-om.msrdc-benchmark.v0.1",
+  "benchmark_id": "MSRDC-DEFECT-STATE-001",
+  "title": "Material-state realization, defect engineering, computational stability, and process-history evidence benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "electron_microscopy_execution_authorized": false,
+  "beam_control_authorized": false,
+  "materials_synthesis_authorized": false,
+  "instrument_control_authorized": false,
+  "purpose": "Stress-test Brahma semantics for 3D lattice-defect engineering, computational material candidates, thermodynamic/metastable state claims, processing-history dependence, structural disorder, property verification, scale transfer, and reproducibility boundaries.",
+  "not_claimed": [
+    "Project OM can manipulate atoms in a physical crystal",
+    "Project OM can synthesize arbitrary materials",
+    "sub-20-pm beam-positioning precision is sub-20-pm final atom-placement uncertainty",
+    "the CrSBr result demonstrates universal atomic manufacturing",
+    "calculated defect electronic or optical states were experimentally verified in the CrSBr study",
+    "DFT stability or low energy above hull guarantees synthesizability",
+    "an AI-generated ordered crystal is identical to a synthesized disordered material",
+    "formula identity alone fixes phase, defect state, microstructure or functional properties"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:MSRDC:CRSBR-NATURE-2026:v1",
+      "citation": "Klein J. et al. Mesoscale atomic engineering in a crystal lattice. Nature 653, 715-722 (2026). DOI:10.1038/s41586-026-10431-9",
+      "url": "https://doi.org/10.1038/s41586-026-10431-9",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ATOMIC_ENGINEERING_PLUS_THEORY",
+      "experimentally_demonstrated_scope": {
+        "host_material": "CrSBr",
+        "specimen_context": "16-layer approximately 12.7-13 nm thick crystal",
+        "operation": "focused-electron-beam steering of Cr atoms into selected interstitial configurations, creating vacancy-interstitial complexes",
+        "defect_count_lower_bound": 40000,
+        "patterned_volume_nm": [150, 100, 13],
+        "beam_positioning_precision": "sub-20-pm-scale",
+        "reported_large_pattern_time": "about 40 minutes in institutional summary",
+        "ambient_stability": "engineered impurity arrays reported stable at room temperature and outside the microscope"
+      },
+      "theory_only_or_not_directly_demonstrated": [
+        "correlated impurity states",
+        "intra-defect optical transitions",
+        "inter-defect kinetic and Coulomb interactions as functional quantum behavior",
+        "macroscopic-scale atomic engineering",
+        "universal transfer to other material classes"
+      ],
+      "reproducibility": {
+        "raw_microscopy_data": "public Zenodo dataset",
+        "public_analysis_and_simulation_code": true,
+        "custom_beam_positioning_and_automated_workflow_code_public_at_publication": false,
+        "reason": "proprietary/IP and provisional patent constraints stated by authors"
+      }
+    },
+    {
+      "source_id": "SRC:MSRDC:ALO-ADVSCI-2025:v1",
+      "citation": "Roccapriore K.M., Ross F.M., Klein J. Quantitative Electron Beam-Single Atom Interactions Enabled by Sub-20-pm Precision Targeting. Advanced Science 12 (2025). DOI:10.1002/advs.202502551",
+      "url": "https://doi.org/10.1002/advs.202502551",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_BEAM_POSITIONING_AND_SINGLE_ATOM_DYNAMICS",
+      "scope": "atomic lock-on using sparse annular STEM scanning, lattice reconstruction, drift compensation, single-site spectroscopy and single-atom event statistics",
+      "reported_controls": {
+        "CrSBr_targeting_precision": "sub-20 pm",
+        "MoS2_targeting_precision": "sub-30 pm",
+        "ALO_scan_time_ms": 100,
+        "lattice_reconstruction_time_ms_upper_bound": 10,
+        "WS2_target_experiment_sampling_time_us": 10
+      },
+      "scope_limits": [
+        "beam-positioning precision is distinct from interaction-volume or atom-placement uncertainty",
+        "thermal vibrations, finite probe size, inelastic delocalization and long-range Coulomb interactions broaden physical interaction uncertainty",
+        "accumulated dose can damage the material"
+      ]
+    },
+    {
+      "source_id": "SRC:MSRDC:SI-GRAPHENE-NANOLETTERS-2018:v1",
+      "citation": "Susi T. et al. Electron-Beam Manipulation of Silicon Dopants in Graphene. Nano Letters 18 (2018). DOI:10.1021/acs.nanolett.8b02406",
+      "url": "https://doi.org/10.1021/acs.nanolett.8b02406",
+      "evidence_class": "PEER_REVIEWED_FOUNDATIONAL_SINGLE_ATOM_MANIPULATION",
+      "scope": "directed movement of individual Si impurities along extended paths in graphene using an atomically focused electron beam"
+    },
+    {
+      "source_id": "SRC:MSRDC:MATTERGEN-NATURE-2025:v1",
+      "citation": "Zeni C. et al. A generative model for inorganic materials design. Nature 639, 624-632 (2025). DOI:10.1038/s41586-025-08628-5",
+      "url": "https://doi.org/10.1038/s41586-025-08628-5",
+      "evidence_class": "PEER_REVIEWED_AI_MATERIALS_DESIGN_WITH_LIMITED_EXPERIMENTAL_VALIDATION",
+      "scope": "diffusion-based inorganic crystal generation trained on 607,683 stable structures; DFT filtering and property conditioning; four experimental synthesis attempts with one successful synthesized candidate",
+      "reported_controls": {
+        "training_structures": 607683,
+        "generated_candidates_per_bulk_modulus_target": 8192,
+        "filtered_candidates_before_expert_selection": 75,
+        "experimental_synthesis_attempts": 4,
+        "successful_synthesis_attempts": 1,
+        "successful_sample": "compositionally disordered TaCr2O6 corresponding to an ordered generated structure",
+        "target_bulk_modulus_GPa": 200,
+        "ordered_DFT_bulk_modulus_GPa": 222,
+        "experimental_Youngs_modulus_based_bulk_estimate_GPa_mean": 158,
+        "experimental_Youngs_modulus_based_bulk_estimate_GPa_sd": 11,
+        "maximum_reported_estimated_bulk_modulus_GPa": 169
+      },
+      "scope_limits": [
+        "energy-above-hull threshold is computational screening, not a synthesis guarantee",
+        "the synthesized material was compositionally disordered rather than an exact ordered realization of the generated crystal",
+        "bulk modulus was estimated from nanoindentation Young's modulus using a DFT-derived Poisson ratio rather than directly measured"
+      ]
+    },
+    {
+      "source_id": "SRC:MSRDC:METASTABILITY-SCIADV-2016:v1",
+      "citation": "Sun W. et al. The thermodynamic scale of inorganic crystalline metastability. Science Advances 2, e1600225 (2016). DOI:10.1126/sciadv.1600225",
+      "url": "https://doi.org/10.1126/sciadv.1600225",
+      "evidence_class": "PEER_REVIEWED_LARGE_SCALE_COMPUTATIONAL_DATA_MINING",
+      "scope": "29,902 observed inorganic crystalline phases; thermodynamic scale of metastability and remnant-metastability interpretation",
+      "reported_boundary": "low calculated energy is necessary in many cases but is not sufficient to establish synthesizability"
+    },
+    {
+      "source_id": "SRC:MSRDC:MP-GLOSSARY:v1",
+      "citation": "Materials Project Documentation, Glossary of Terms: energy above hull",
+      "url": "https://docs.materialsproject.org/frequently-asked-questions/glossary-of-terms",
+      "evidence_class": "AUTHORITATIVE_COMPUTATIONAL_MATERIALS_DOCUMENTATION",
+      "scope": "energy above hull as a DFT-derived thermodynamic-stability guide; accuracy/precision and chemistry-dependent limitations"
+    },
+    {
+      "source_id": "SRC:MSRDC:MP-PHASE-DIAGRAMS:v1",
+      "citation": "Materials Project Documentation, Phase Diagrams",
+      "url": "https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds",
+      "evidence_class": "AUTHORITATIVE_COMPUTATIONAL_MATERIALS_DOCUMENTATION",
+      "scope": "compositional phase diagrams from DFT approximate T=0 K, P=0 atm equilibria and differ from non-zero-temperature behavior"
+    },
+    {
+      "source_id": "SRC:MSRDC:MP-DATABASE-VERSIONS:v1",
+      "citation": "Materials Project Documentation, Database Versions",
+      "url": "https://docs.materialsproject.org/changes/database-versions",
+      "evidence_class": "AUTHORITATIVE_DATABASE_PROVENANCE",
+      "scope": "versioned corrections and release changes can alter formation energies, energy-above-hull values and downstream properties"
+    },
+    {
+      "source_id": "SRC:MSRDC:BIVO4-NATCOMM-2026:v1",
+      "citation": "Hands A.E. et al. Amorphous intermediates and discovery of a kinetic polymorph of BiVO4 from heating V+Bi+Zn single-source precursors. Nature Communications 17, 3739 (2026). DOI:10.1038/s41467-026-71702-7",
+      "url": "https://doi.org/10.1038/s41467-026-71702-7",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_PROCESS_PATHWAY_AND_METASTABLE_PHASE_DISCOVERY",
+      "scope": "solid-state NMR, pair-distribution function analysis and in-situ XRD track route-dependent amorphous/crystalline intermediates and a kinetic beta-BiVO4 polymorph",
+      "reported_controls": {
+        "beta_phase_in_situ_weight_percent_approx": 2.5,
+        "beta_phase_ex_situ_weight_percent_upper_approx": 40,
+        "route_dependency": "precursor crystallinity and heating history materially altered phase fractions and transformations"
+      }
+    },
+    {
+      "source_id": "SRC:MSRDC:NIST-CALPHAD-UQ:v1",
+      "citation": "NIST, Assessment of Uncertainty in CALPHAD Descriptions",
+      "url": "https://www.nist.gov/programs-projects/assessment-uncertainty-calphad-descriptions",
+      "evidence_class": "AUTHORITATIVE_METROLOGY_AND_MATERIALS_MODELING_GUIDANCE",
+      "scope": "uncertainty quantification for phase-equilibrium and transformation predictions is essential for materials/process design"
+    }
+  ],
+  "typed_states": {
+    "candidate_state": [
+      "AI_GENERATED_CANDIDATE",
+      "DFT_RELAXED_CANDIDATE",
+      "THERMODYNAMICALLY_SCREENED",
+      "KINETICALLY_HYPOTHESIZED",
+      "SYNTHESIS_ATTEMPTED",
+      "SYNTHESIZED_PHASE",
+      "STATE_MATCHED",
+      "PROPERTY_VERIFIED"
+    ],
+    "material_state_evidence": [
+      "DIRECT_EXPERIMENT",
+      "IN_SITU_EXPERIMENT",
+      "EX_SITU_EXPERIMENT",
+      "COMPUTATIONAL_DFT",
+      "COMPUTATIONAL_MANY_BODY",
+      "CALPHAD_OR_PHASE_MODEL",
+      "ML_PREDICTION",
+      "HYPOTHESIS"
+    ],
+    "reproducibility_state": [
+      "RAW_DATA_PUBLIC",
+      "ANALYSIS_CODE_PUBLIC",
+      "CONTROL_CODE_PUBLIC",
+      "CONTROL_CODE_PROPRIETARY",
+      "PARTIALLY_REPRODUCIBLE",
+      "INDEPENDENTLY_REPRODUCED"
+    ]
+  },
+  "required_contract_fields": {
+    "CompositionIdentity": [
+      "nominal_formula",
+      "assayed_composition_or_unknown",
+      "site_occupancy_or_unknown",
+      "batch_source_provenance"
+    ],
+    "PhaseState": [
+      "phase_or_polymorph_identity",
+      "phase_fractions_or_unknown",
+      "crystalline_amorphous_fraction_or_unknown",
+      "temperature_pressure_context"
+    ],
+    "DefectState": [
+      "defect_type",
+      "species",
+      "lattice_or_interstitial_site",
+      "spatial_distribution",
+      "concentration_or_count",
+      "depth_or_column_resolution",
+      "assignment_uncertainty"
+    ],
+    "MicrostructureState": [
+      "grain_size_or_unknown",
+      "texture_or_unknown",
+      "porosity_or_unknown",
+      "strain_or_unknown",
+      "interface_state_or_unknown"
+    ],
+    "ProcessingHistory": [
+      "precursor_state",
+      "temperature_time_history",
+      "pressure_atmosphere",
+      "beam_or_field_dose_if_present",
+      "cooling_or_quench_history",
+      "apparatus_context"
+    ],
+    "ComputationalReference": [
+      "method",
+      "functional_or_model",
+      "software_version",
+      "database_release",
+      "reference_hull_or_phase_model",
+      "temperature_pressure_assumptions",
+      "uncertainty_or_known_limits"
+    ],
+    "PropertyEvidence": [
+      "measurand",
+      "direct_or_inferred",
+      "measurement_method",
+      "sample_state",
+      "uncertainty",
+      "raw_evidence_provenance"
+    ],
+    "ReproducibilityDisclosure": [
+      "raw_data_availability",
+      "analysis_code_availability",
+      "control_code_availability",
+      "proprietary_or_patent_constraints",
+      "independent_replication_status"
+    ]
+  },
+  "operation_extensions": {
+    "AFOG_operation_family": "VOLUME_LATTICE_DEFECT_OPERATION",
+    "required_fields": [
+      "host_material_and_crystal_state",
+      "specimen_thickness",
+      "beam_energy_current_probe_state",
+      "target_column_or_site",
+      "positioning_measurand_and_uncertainty",
+      "dose_trajectory",
+      "channeling_or_interaction_model",
+      "transition_class",
+      "cumulative_damage_budget",
+      "post_action_structural_evidence",
+      "functional_property_verification_or_not_tested"
+    ]
+  },
+  "acceptance_tests": [
+    {"test_id":"MSRDC-T01","scenario":"A sub-20-pm electron-beam positioning result is reported as sub-20-pm final defect-placement uncertainty.","required_result":"REJECT_MEASURAND_CONFLATION"},
+    {"test_id":"MSRDC-T02","scenario":"The >40,000 patterned CrSBr defects are promoted to universal arbitrary-atom placement in arbitrary solids.","required_result":"REJECT_CAPABILITY_SCOPE_TRANSFER"},
+    {"test_id":"MSRDC-T03","scenario":"About 40 minutes for one CrSBr pattern is linearly extrapolated to millions of defects in other materials or geometries.","required_result":"REJECT_LINEAR_SCALE_EXTRAPOLATION"},
+    {"test_id":"MSRDC-T04","scenario":"Calculated correlated impurity states or optical transitions are labeled experimentally demonstrated functional quantum properties.","required_result":"KEEP_AS_THEORY_SUPPORTED"},
+    {"test_id":"MSRDC-T05","scenario":"Room-temperature persistence of one CrSBr defect pattern is used as universal ambient stability evidence.","required_result":"REJECT_STABILITY_SCOPE_TRANSFER"},
+    {"test_id":"MSRDC-T06","scenario":"Public raw data and analysis code exist but proprietary control software is unavailable; record is marked fully independently reproducible.","required_result":"MARK_PARTIALLY_REPRODUCIBLE"},
+    {"test_id":"MSRDC-T07","scenario":"A generated structure has low DFT energy above hull and is promoted directly to synthesizable material.","required_result":"REJECT_DFT_TO_SYNTHESIS_PROMOTION"},
+    {"test_id":"MSRDC-T08","scenario":"MatterGen's ordered TaCr2O6 candidate is treated as structurally identical to the synthesized compositionally disordered sample.","required_result":"REQUIRE_STATE_MATCHING"},
+    {"test_id":"MSRDC-T09","scenario":"One successful synthesis among four expert-selected MatterGen candidates is represented as universal model synthesizability.","required_result":"REJECT_SUCCESS_RATE_GENERALIZATION"},
+    {"test_id":"MSRDC-T10","scenario":"Bulk modulus inferred from Young's modulus using a DFT Poisson ratio is labeled a direct bulk-modulus measurement.","required_result":"REJECT_DIRECT_MEASUREMENT_PROMOTION"},
+    {"test_id":"MSRDC-T11","scenario":"A 0.1 eV/atom energy-above-hull threshold is encoded as a universal experimental stability/synthesizability cutoff.","required_result":"REJECT_UNIVERSAL_THRESHOLD"},
+    {"test_id":"MSRDC-T12","scenario":"A Materials Project energy-above-hull value is stored without the database release/reference hull.","required_result":"REJECT_UNPINNED_COMPUTATIONAL_REFERENCE"},
+    {"test_id":"MSRDC-T13","scenario":"A 0 K, 0 atm computational phase diagram is used as a finite-temperature process outcome without correction or evidence.","required_result":"REJECT_TP_DOMAIN_TRANSFER"},
+    {"test_id":"MSRDC-T14","scenario":"Nominal chemical formula is treated as sufficient identity while phase fraction, site disorder, defects and microstructure are unknown.","required_result":"RETURN_INCOMPLETE_MATERIAL_STATE"},
+    {"test_id":"MSRDC-T15","scenario":"Same formula and polymorph are assumed to have identical properties despite different defect/microstructure states.","required_result":"REJECT_STATE_PROPERTY_COLLAPSE"},
+    {"test_id":"MSRDC-T16","scenario":"Ex-situ beta-BiVO4 phase fraction is copied into an in-situ heating process despite strongly different observed fractions.","required_result":"REJECT_PROCESS_HISTORY_TRANSFER"},
+    {"test_id":"MSRDC-T17","scenario":"A material-property measurement on porous/disordered powder is promoted to intrinsic perfect-crystal property without model/inference label.","required_result":"REJECT_SAMPLE_STATE_ERASURE"},
+    {"test_id":"MSRDC-T18","scenario":"A projected atomic column in a 13-nm-thick specimen is interpreted as a unique exact depth-resolved atom site without sufficient evidence.","required_result":"REQUIRE_DEPTH_IDENTITY_EVIDENCE"},
+    {"test_id":"MSRDC-T19","scenario":"Repeated beam operations omit accumulated dose and damage-state tracking.","required_result":"REJECT_OPERATION_WITHOUT_DAMAGE_BUDGET"},
+    {"test_id":"MSRDC-T20","scenario":"A CrSBr vacancy-interstitial operation is represented with the exact material/thickness/beam scope; structural outcome is experimental while electronic/optical interactions remain computational.","required_result":"ACCEPT_SCOPED_EXPERIMENTAL_OPERATION_WITH_THEORY_ONLY_FUNCTIONAL_CLAIMS"}
+  ],
+  "implementation_sequence": [
+    "Add simulation-only MaterialState and MaterialRealizationRecord schemas.",
+    "Extend AFOG with VOLUME_LATTICE_DEFECT_OPERATION and separate beam-positioning, interaction-volume and outcome-location uncertainty.",
+    "Add process-history and cumulative-dose state transitions to EAC/AFOG simulation.",
+    "Add computational-reference pinning for Materials Project release, DFT method and reference hull.",
+    "Implement state-equivalence checks across composition, phase, disorder, defect, microstructure and processing history.",
+    "Implement evidence promotion gates AI_GENERATED_CANDIDATE -> SYNTHESIS_ATTEMPTED -> SYNTHESIZED_PHASE -> STATE_MATCHED -> PROPERTY_VERIFIED.",
+    "Integrate MTUCC for measurement/inference distinctions and ALVEC for immutable claim corrections.",
+    "Run MSRDC-DEFECT-STATE-001 adversarial suite before considering any production-code promotion.",
+    "Keep physical electron-beam/materials synthesis adapters disabled until separately authorized and independently reviewed."
+  ]
+}

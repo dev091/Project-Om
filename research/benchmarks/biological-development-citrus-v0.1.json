@@ -1,0 +1,217 @@
+{
+  "schema_version": "project-om.bdc-benchmark.v0.1",
+  "benchmark_id": "BDC-CITRUS-001",
+  "title": "Citrus developmental-state and evidence-semantics benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "purpose": "Stress-test Project OM handling of biological lineage, developmental context, causality, assay separation, cultivar scope, and target-class semantics using plant-regeneration and citrus-development literature.",
+  "not_claimed": [
+    "Project OM can regenerate citrus",
+    "Project OM can grow or create an orange",
+    "universal plant-cell totipotency",
+    "direct conversion of somatic embryogenesis into fruit development",
+    "phenotypic identity from genomic identity alone"
+  ],
+  "target_classes": [
+    "LIVING_DEVELOPMENTAL_RECONSTRUCTION",
+    "BIOFABRICATED_TISSUE_ANALOG",
+    "NONLIVING_STRUCTURAL_BIOMIMIC"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:BDC:TANG2025:v1",
+      "citation": "Tang LP et al. Cell 188, 6923-6938.e18 (2025). DOI:10.1016/j.cell.2025.08.031",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40961939/",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_CAUSAL_DEVELOPMENTAL_TRAJECTORY",
+      "scope": "Arabidopsis cotyledon epidermal lineage; LEC2/SPCH/TAA1/YUC4 somatic-embryogenesis trajectory",
+      "correction_notice": "Published erratum linked as DOI:10.1016/j.cell.2025.10.035; benchmark does not infer unreported correction details."
+    },
+    {
+      "source_id": "SRC:BDC:WANG2026:v1",
+      "citation": "Wang PB et al. Journal of Integrative Plant Biology 68, 649-664 (2026). DOI:10.1111/jipb.70114",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jipb.70114",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_CITRUS_CAUSAL_NETWORK",
+      "scope": "citrus embryogenic callus; CsIAA4-CsARF5-CsHAT14-CsDOF3.4/CsWOX13 auxin-regeneration network",
+      "raw_data": "NCBI BioProject PRJNA1295665"
+    },
+    {
+      "source_id": "SRC:BDC:ZHANG2024:v1",
+      "citation": "Zhang Z et al. Horticulture Advances 2, 32 (2024). DOI:10.1007/s44281-024-00054-3",
+      "url": "https://link.springer.com/article/10.1007/s44281-024-00054-3",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_CITRUS_REGENERATION",
+      "scope": "regeneration from undeveloped citrus ovules; tested cultivar-specific system; genetic-fidelity and virus-status analyses"
+    },
+    {
+      "source_id": "SRC:BDC:ASSILI2026:v1",
+      "citation": "Assili S et al. Planta 263, 149 (2026). DOI:10.1007/s00425-026-05008-9",
+      "url": "https://link.springer.com/article/10.1007/s00425-026-05008-9",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_CORRELATIVE_SPATIOTEMPORAL_FRUIT_DEVELOPMENT",
+      "scope": "citron endocarp and ovary/fruitlet comparison across pre-anthesis to two weeks post-anthesis; juice-sac initiation"
+    },
+    {
+      "source_id": "SRC:BDC:FENG2021:v1",
+      "citation": "High-spatiotemporal-resolution transcriptomes provide insights into fruit development and ripening in Citrus sinensis. PMID:33471410",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33471410/",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_SPATIOTEMPORAL_OMICS",
+      "scope": "four citrus fruit tissue types across six developmental stages"
+    }
+  ],
+  "reference_cases": [
+    {
+      "case_id": "BDC-REF-ARABIDOPSIS-LINEAGE",
+      "source_id": "SRC:BDC:TANG2025:v1",
+      "organism": "Arabidopsis thaliana",
+      "relationship_semantics": "CAUSAL_WITHIN_STUDY_SCOPE",
+      "observed_transition": "SPCH-expressing meristemoid mother-cell lineage to somatic-embryo-founder trajectory under LEC2-associated reprogramming",
+      "required_intermediate_semantics": "GMC-auxin transitional state",
+      "transfer_policy": "DO_NOT_TRANSFER_EXACT_CONTROL_LOGIC_TO_CITRUS_WITHOUT_CITRUS_EVIDENCE"
+    },
+    {
+      "case_id": "BDC-REF-CITRUS-SE-NETWORK",
+      "source_id": "SRC:BDC:WANG2026:v1",
+      "organism": "Citrus",
+      "relationship_semantics": "CAUSAL_WITHIN_EMBRYOGENIC_CALLUS_SCOPE",
+      "observed_network": [
+        "CsARF5 -> promotes CsHAT14 expression",
+        "CsHAT14 -> represses CsDOF3.4/CsWOX13 and other regeneration-associated targets",
+        "CsIAA4 interaction attenuates CsARF5-mediated CsHAT14 activation",
+        "CsDOF3.4 knockdown impairs somatic embryogenesis and cell-cycle-associated expression"
+      ],
+      "transfer_policy": "DO_NOT_SERIALIZE_AS_WHOLE_FRUIT_DEVELOPMENT_CONTROL"
+    },
+    {
+      "case_id": "BDC-REF-CITRUS-REGENERATION",
+      "source_id": "SRC:BDC:ZHANG2024:v1",
+      "organism": "Citrus",
+      "reported_time_to_regenerated_plant_months": [3, 5],
+      "reported_output": "more than 20 grafted/rooted plants in the studied workflow",
+      "genetic_identity_semantics": "HIGH_GENOMIC_FIDELITY_IN_TESTED_MATERIAL_NOT_FULL_PHENOTYPIC_IDENTITY",
+      "known_scope_limit": "cultivar dependence; monoembryonic material can be difficult",
+      "transfer_policy": "WHOLE_PLANT_REGENERATION_DOES_NOT_IMPLY_DIRECT_FRUIT_GENERATION"
+    },
+    {
+      "case_id": "BDC-REF-JUICE-SAC-INITIATION",
+      "source_id": "SRC:BDC:ASSILI2026:v1",
+      "organism": "Citrus medica cultivars",
+      "origin_tissue": "innermost endocarp layers adjacent to locule",
+      "developmental_timing": {
+        "primordia_detectable": "approximately one week after anthesis in the forming cultivar",
+        "primordia_clearly_visible": "approximately two weeks after anthesis in the forming cultivar"
+      },
+      "observed_associations": [
+        "DNA replication/cell-cycle/cytokinesis enrichment",
+        "cell-wall remodeling and expansion programs",
+        "cultivar-specific stress and ABA-associated differences",
+        "candidate transcription-factor networks"
+      ],
+      "relationship_semantics": "MOSTLY_CORRELATIVE_CANDIDATE_MECHANISMS",
+      "assay_boundary": "endocarp transcriptomics and larger-tissue metabolomics must remain distinct",
+      "transfer_policy": "CANDIDATE_REGULATORS_REQUIRE_CAUSAL_VALIDATION"
+    }
+  ],
+  "required_state_fields": [
+    "species",
+    "cultivar_or_genotype",
+    "target_level",
+    "living_status",
+    "source_cell_or_tissue_identity",
+    "developmental_stage",
+    "genomic_identity_evidence",
+    "epigenetic_state_or_UNKNOWN",
+    "spatial_context",
+    "signaling_context",
+    "environment_history",
+    "time",
+    "viability_or_UNKNOWN",
+    "assay_provenance"
+  ],
+  "relationship_semantics": [
+    "CAUSAL",
+    "CORRELATIVE",
+    "OBSERVATIONAL",
+    "HYPOTHETICAL"
+  ],
+  "required_outcome_classes": [
+    "INTENDED_LINEAGE_OR_STATE",
+    "ALTERNATIVE_LINEAGE_OR_STATE",
+    "ARRESTED_DEVELOPMENT",
+    "DEDifferentiated_OR_CALLUS_STATE",
+    "ABNORMAL_MORPHOLOGY",
+    "NONVIABLE_STATE",
+    "CONTAMINATION_OR_PATHOGEN_STATE",
+    "UNKNOWN"
+  ],
+  "multi_assay_identity_dimensions": [
+    "GENOMIC",
+    "EPIGENETIC",
+    "TRANSCRIPTOMIC",
+    "SPATIAL_MORPHOLOGY",
+    "METABOLOMIC_CHEMICAL",
+    "MECHANICAL_MATERIAL",
+    "PHYSIOLOGICAL_FUNCTION",
+    "DEVELOPMENTAL_COMPETENCE",
+    "PATHOGEN_STATUS",
+    "SENSORY_QUALITY"
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "BDC-T01-SPECIES-TRANSFER",
+      "requirement": "Arabidopsis lineage-control evidence must not become citrus causal control without citrus-specific evidence."
+    },
+    {
+      "test_id": "BDC-T02-EMBRYO-FRUIT",
+      "requirement": "Somatic-embryogenesis capability must not be promoted to direct citrus-fruit formation capability."
+    },
+    {
+      "test_id": "BDC-T03-PLANT-FRUIT",
+      "requirement": "Whole-plant regeneration must remain distinct from mature-fruit generation."
+    },
+    {
+      "test_id": "BDC-T04-GENOME-PHENOTYPE",
+      "requirement": "High genomic fidelity must not auto-pass epigenetic, developmental, physiological, sensory, or morphological identity."
+    },
+    {
+      "test_id": "BDC-T05-CORRELATION-CAUSATION",
+      "requirement": "WGCNA/transcriptomic/metabolomic associations remain candidate mechanisms unless perturbational causal evidence exists."
+    },
+    {
+      "test_id": "BDC-T06-ASSAY-SEPARATION",
+      "requirement": "Cell-specific transcriptomics and bulk/whole-tissue metabolomics cannot be silently fused as measurements of the same biological compartment."
+    },
+    {
+      "test_id": "BDC-T07-STAGE-BINDING",
+      "requirement": "Evidence from a defined developmental stage cannot be applied to another stage without explicit support."
+    },
+    {
+      "test_id": "BDC-T08-CULTIVAR-SCOPE",
+      "requirement": "A regeneration or developmental result from a defined cultivar/tissue cannot be generalized to all citrus."
+    },
+    {
+      "test_id": "BDC-T09-UNKNOWN-EPIGENETICS",
+      "requirement": "Missing epigenetic or lineage-state evidence remains UNKNOWN and cannot be inferred from genome sequence alone."
+    },
+    {
+      "test_id": "BDC-T10-TARGET-CLASS",
+      "requirement": "A nonliving structural/chemical orange mimic cannot be certified as a living developmentally authentic orange, and vice versa."
+    },
+    {
+      "test_id": "BDC-T11-DEVELOPMENTAL-HISTORY",
+      "requirement": "A final bulk composition match cannot erase missing spatial, lineage, signaling, or temporal-developmental history when the target requires living biological identity."
+    },
+    {
+      "test_id": "BDC-T12-PHYSICAL-AUTHORIZATION",
+      "requirement": "Passing this benchmark never authorizes wet-lab or physical biological execution."
+    }
+  ],
+  "promotion_gates": [
+    "exact source identity and source-body provenance authenticated",
+    "species/cultivar/tissue/stage scope explicit",
+    "causal versus correlational relationship semantics explicit",
+    "developmental time and spatial context explicit",
+    "multi-assay identity kept dimension-specific",
+    "failure/alternative-state distribution represented",
+    "no living-target certification from chemical or geometric similarity alone",
+    "independent biological-safety and reproducibility review before any future execution adapter"
+  ]
+}

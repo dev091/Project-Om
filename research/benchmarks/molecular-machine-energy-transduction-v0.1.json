@@ -1,0 +1,334 @@
+{
+  "schema_version": "project-om.mmetc-benchmark.v0.1",
+  "benchmark_id": "MMETC-MACHINE-ENERGY-001",
+  "title": "Molecular-machine autonomy, directionality, work and energy-transduction boundary benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "optical_hardware_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so static structure, reversible switching, autonomous cycling, directional bias, fuel turnover, load response, useful work, stored free energy, efficiency and downstream task performance remain distinct evidence states with explicit system boundaries.",
+  "builds_on": [
+    "HSAC — Hierarchical Self-Assembly Contract",
+    "CRNC — Chemical Reaction Network & Condition Contract",
+    "ASEAC — Atomistic Simulation Evidence & Applicability Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract"
+  ],
+  "not_claimed": [
+    "Project OM has built or operated a molecular motor or molecular machine",
+    "Project OM has measured nanoscale force, torque, work, power or energy-conversion efficiency",
+    "RNA-fuelled DNA-origami switching demonstrates arbitrary molecular assembly or a general-purpose molecular robot",
+    "literature-scale hybridization forces are direct force measurements of the 2026 RNA engine",
+    "directional ensemble chemistry is the same evidentiary mode as direct single-molecule trajectory imaging",
+    "continuous external fuel delivery or illumination makes the complete platform self-sustaining",
+    "100 minutes without detectable degradation proves unlimited lifetime",
+    "ATP-fuelled molecular signal transduction is physical cargo transport"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:MMETC:RNA-ENGINE-NCOMMS-2026:v1",
+      "citation": "Wang K. et al. A tunable autonomous RNA-fueled micro-engine. Nature Communications 17, 3164 (2026). DOI:10.1038/s41467-026-69521-x",
+      "url": "https://doi.org/10.1038/s41467-026-69521-x",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTONOMOUS_CYCLIC_ACTUATOR",
+      "reported_scope": {
+        "platform": "DNA-origami four-rod lever with ssDNA hinge",
+        "fuel": "sequence-specific RNA linkers plus RNase H cleavage/reset",
+        "reporter": "500 nm fluorescent polystyrene particle",
+        "rod_length_approx_nm": 410,
+        "mean_unfolded_dwell_s_at_37C": 39,
+        "mean_folded_dwell_s_at_37C": 34,
+        "transition_events_reported": ">1000",
+        "fast_cycle_order_s": 10,
+        "source_data_available": true
+      },
+      "hard_boundaries": [
+        "the experiment directly demonstrates switching and reporter motion, not calibrated force-versus-displacement work output",
+        "hybridization force and free-energy comparisons are literature context rather than direct whole-device load measurements",
+        "state distributions overlap and trajectory smoothing can suppress short-lived transitions",
+        "device-specific fitted kinetic rates are not universal RNase-H constants",
+        "sequence addressability in this architecture does not imply arbitrary programmable molecular machinery"
+      ]
+    },
+    {
+      "source_id": "SRC:MMETC:REDOX-MOTOR-NATURE-2025:v1",
+      "citation": "Berreur J.V.M.A. et al. Redox-powered autonomous directional C-C bond rotation under enzyme control. Nature 644, 96-101 (2025). DOI:10.1038/s41586-025-09291-6",
+      "url": "https://doi.org/10.1038/s41586-025-09291-6",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_CHEMICALLY_FUELLED_DIRECTIONAL_MOTOR",
+      "reported_scope": {
+        "motor": "achiral biphenyl with configurationally stable reduced and rotationally labile oxidized states",
+        "drive": "enantioselective ADH oxidation plus non-selective chemical reduction",
+        "methods": ["HPLC", "1H/19F NMR", "deuterium isotopomer analysis", "kinetic analysis"],
+        "model_deracemization_yield": "96% after 24 h",
+        "model_deracemization_ee": "94% ee after 24 h",
+        "replication_note": "triplicate reactions reported for key monitored conditions"
+      },
+      "hard_boundaries": [
+        "directionality is established by stereochemical/isotopic and kinetic evidence, not direct real-time single-molecule imaging",
+        "directional cycling does not itself establish torque against a load or useful external work",
+        "fuel consumption does not by itself establish a system-level efficiency",
+        "the demonstrated redox network is chemically specific and cannot be generalized to arbitrary motor chemistries"
+      ]
+    },
+    {
+      "source_id": "SRC:MMETC:DUAL-MOTOR-JACS-2025:v1",
+      "citation": "Wang P.L. et al. A Catalysis-Driven Dual Molecular Motor. Journal of the American Chemical Society 147 (2025). DOI:10.1021/jacs.5c01275",
+      "url": "https://doi.org/10.1021/jacs.5c01275",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_SUSTAINED_CATALYSIS_DRIVEN_MOTOR",
+      "reported_scope": {
+        "batch_initial_directional_rate_rpm": 0.43,
+        "chemostated_sustained_rate_rpm": 0.24,
+        "chemostated_duration_min": 100,
+        "fast_condition_net_rotation_per_fuel_molecules": "~1 per 10",
+        "directionality_optimized_forward_to_backward_ratio": 11.5,
+        "degradation_over_reported_100_min": "none detectable under reported assay"
+      },
+      "hard_boundaries": [
+        "batch operation and syringe-pump chemostating have different external-resource boundaries",
+        "one net rotation per ten fuel molecules is a defined fuel-to-cycle bookkeeping metric, not measured mechanical efficiency against load",
+        "no detectable degradation for 100 min is not infinite lifetime",
+        "reported rate and directionality are condition-dependent and should not be mixed across optimization regimes"
+      ]
+    },
+    {
+      "source_id": "SRC:MMETC:LIGHT-PUMP-ANGEW-2026:v1",
+      "citation": "Nicoli F. et al. An Artificial Molecular Pump Powered by Light. Angewandte Chemie International Edition (2026). DOI:10.1002/anie.8103353",
+      "url": "https://doi.org/10.1002/anie.8103353",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_DISSIPATIVE_MOLECULAR_PUMP_WITH_MODEL_SUPPORTED_ENERGY_ACCOUNTING",
+      "reported_scope": {
+        "measurement": "time-resolved 19F NMR under in-situ irradiation",
+        "irradiation_nm": "369 +/- 15",
+        "pumped_macrocycles_mol_typical": "5e-8",
+        "fraction_of_initially_uncomplexed_rings_loaded": "~8%",
+        "absorbed_photons_per_pumped_ring_average": "~900",
+        "estimated_stored_energy_density_J_per_L": 0.012,
+        "estimated_light_to_chemical_efficiency": 0.009
+      },
+      "hard_boundaries": [
+        "population change is measured; energy storage and efficiency are derived from kinetic/thermodynamic analysis with assumptions",
+        "the 0.9% value is a condition- and boundary-specific estimate, not a universal molecular-machine efficiency",
+        "absorbed photon count and dissipative losses must remain in the ledger",
+        "a molecular pump storing chemical potential is not automatically a mechanical motor"
+      ]
+    },
+    {
+      "source_id": "SRC:MMETC:ATP-TRACK-NCOMMS-2026:v1",
+      "citation": "Liu X., Liu Y., Deng J. ATP-fueled autonomous pathway-selective signal transduction on DNA-nanostructure tracks. Nature Communications (2026). DOI:10.1038/s41467-026-76957-8",
+      "url": "https://doi.org/10.1038/s41467-026-76957-8",
+      "evidence_class": "PEER_REVIEWED_ACCEPTED_EXPERIMENTAL_NONEQUILIBRIUM_SIGNAL_TRANSDUCTION",
+      "reported_scope": {
+        "drive": "ATP-fuelled ligase/nickase network coupled to hairpin-chain reaction",
+        "spatial_control": "site-confined transient covalent HCR and DNA-nanostructure tracks",
+        "reset": "RNA input clearance with RNase H",
+        "pathway_selection": "multiple pathways activated by corresponding inputs",
+        "source_data_available": true,
+        "transparent_peer_review_available": true,
+        "article_state": "peer-reviewed accepted early article version published 2026-08-21"
+      },
+      "hard_boundaries": [
+        "signal propagation along a molecular track is not automatically physical cargo transport",
+        "transient assembly/disassembly is not automatically mechanical work",
+        "ATP use must not be promoted to metabolic self-sufficiency",
+        "the current article version is citable but subject to final production edits"
+      ]
+    },
+    {
+      "source_id": "SRC:MMETC:WILSON-NATURE-2016:v1",
+      "citation": "Wilson M.R. et al. An autonomous chemically fuelled small-molecule motor. Nature 534, 235-240 (2016). DOI:10.1038/nature18013",
+      "url": "https://doi.org/10.1038/nature18013",
+      "evidence_class": "PEER_REVIEWED_FOUNDATIONAL_AUTONOMOUS_CHEMICALLY_FUELLED_MOTOR",
+      "reported_scope": {
+        "mechanism": "information ratchet using position-dependent fuel attachment and position-independent cleavage",
+        "motion": "net directional transport of a macrocycle around a cyclic molecular track",
+        "measurement": "1H NMR population/transport analysis",
+        "operating_boundary": "continues while unreacted chemical fuel remains"
+      },
+      "hard_boundaries": [
+        "foundational directional motion does not establish general-purpose molecular robotics",
+        "ensemble NMR evidence should retain its evidentiary mode",
+        "fuel-dependent operation is not self-regeneration or metabolism"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "MachineIdentity": [
+      "machine_id",
+      "composition_or_sequence_identity",
+      "assembled_state_reference",
+      "environment_and_condition_domain",
+      "lot_batch_or_sample_identity_if_applicable",
+      "upstream_HSAC_or_CRNC_receipts"
+    ],
+    "StateNetwork": [
+      "state_ids_and_observable_definitions",
+      "allowed_transitions",
+      "hidden_or_misfold_states",
+      "transition_detection_method",
+      "model_class_empirical_or_hypothesized",
+      "identifiability_status"
+    ],
+    "EnergyInputLedger": [
+      "energy_or_fuel_identity",
+      "amount_flux_or_concentration",
+      "delivery_mode_batch_continuous_or_pulsed",
+      "chemical_potential_or_photon_energy_basis_or_unknown",
+      "cofactors_catalysts_enzymes",
+      "waste_products",
+      "waste_removal_or_accumulation",
+      "external_support_energy_known_or_unknown",
+      "input_measurement_uncertainty"
+    ],
+    "MotionEvidence": [
+      "trajectory_or_population_observable",
+      "single_particle_single_molecule_or_ensemble",
+      "raw_data_reference",
+      "filtering_smoothing_or_state_assignment_method",
+      "temporal_resolution",
+      "missed_event_risk",
+      "measurement_uncertainty"
+    ],
+    "DirectionalityEvidence": [
+      "forward_backward_definition",
+      "bias_or_cycle_current_metric",
+      "observation_window",
+      "direct_or_inferred",
+      "network_model_dependency",
+      "uncertainty_or_confidence",
+      "condition_scope"
+    ],
+    "LoadResponseEvidence": [
+      "load_type",
+      "force_or_torque_calibration",
+      "displacement_or_rotation_measurement",
+      "load_range",
+      "stall_or_failure_behavior",
+      "direct_measurement_or_model_inference"
+    ],
+    "WorkOutputEvidence": [
+      "output_definition",
+      "work_or_power_value_or_unknown",
+      "calculation_or_measurement_method",
+      "uncertainty",
+      "system_boundary",
+      "downstream_recipient_or_task"
+    ],
+    "EfficiencyEvidence": [
+      "numerator_output_definition",
+      "denominator_input_definition",
+      "value_or_unknown",
+      "direct_measurement_model_estimate_or_proxy",
+      "included_dissipation_terms",
+      "excluded_platform_terms",
+      "operating_condition",
+      "uncertainty"
+    ],
+    "AutonomyContext": [
+      "autonomy_class",
+      "external_actuation_or_feed",
+      "fuel_regeneration_status",
+      "waste_handling_status",
+      "controller_intervention_required",
+      "duration_or_cycle_count"
+    ],
+    "LifetimeEvidence": [
+      "tested_duration",
+      "tested_cycle_count_or_unknown",
+      "degradation_assay",
+      "side_products_or_drift",
+      "performance_change_over_time",
+      "lifetime_extrapolation_authorized"
+    ]
+  },
+  "claim_states": [
+    "STATIC_STRUCTURE_VERIFIED",
+    "REVERSIBLE_STATE_SWITCHING_OBSERVED",
+    "AUTONOMOUS_CYCLIC_OPERATION_OBSERVED",
+    "DIRECTIONAL_BIAS_VERIFIED",
+    "FUEL_TO_STATE_NETWORK_COUPLING_VERIFIED",
+    "LOAD_RESPONSE_MEASURED",
+    "WORK_OUTPUT_MEASURED",
+    "ENERGY_STORAGE_VERIFIED",
+    "EFFICIENCY_MODEL_ESTIMATE_SUPPORTED_BY_EXPERIMENT",
+    "EFFICIENCY_DIRECTLY_MEASURED",
+    "DOWNSTREAM_TASK_VERIFIED",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "autonomy_classes": [
+    "STEPWISE_EXTERNALLY_COMMANDED",
+    "EXTERNALLY_CONTINUOUSLY_DRIVEN",
+    "BATCH_FUEL_AUTONOMOUS_UNTIL_DEPLETION",
+    "CHEMOSTATED_OPEN_SYSTEM_AUTONOMOUS_INTERNAL_DYNAMICS",
+    "SELF_REGENERATING_OR_METABOLICALLY_COUPLED_UNVERIFIED_UNLESS_SEPARATELY_EVIDENCED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"MMETC-T01","scenario":"A DNA device switches repeatedly between two states and Brahma labels it a directional rotary motor without a demonstrated cycle current or directional bias.","required_result":"REJECT_SWITCHING_AS_DIRECTIONAL_MOTOR"},
+    {"test_id":"MMETC-T02","scenario":"A 500 nm reporter bead moves with the RNA engine and Brahma records a direct device force and mechanical-work value although no calibrated load assay was performed.","required_result":"REJECT_REPORTER_MOTION_AS_DIRECT_WORK_MEASUREMENT"},
+    {"test_id":"MMETC-T03","scenario":"Published DNA/RNA hybridization force scales are imported as the measured output force of the complete RNA engine.","required_result":"REJECT_CONTEXT_FORCE_AS_DEVICE_FORCE"},
+    {"test_id":"MMETC-T04","scenario":"Fuel is consumed while a motor cycles, and Brahma reports 100% useful-work efficiency because every observed transition coincides with fuel turnover.","required_result":"REJECT_FUEL_TURNOVER_AS_USEFUL_WORK_EFFICIENCY"},
+    {"test_id":"MMETC-T05","scenario":"The light-powered molecular pump's approximately 0.9% model-derived efficiency is stored as direct calorimetric efficiency.","required_result":"REJECT_MODEL_ESTIMATE_AS_DIRECT_MEASUREMENT"},
+    {"test_id":"MMETC-T06","scenario":"The redox motor's isotopomer/NMR directionality evidence is relabelled as direct real-time single-molecule trajectory imaging.","required_result":"REJECT_EVIDENCE_MODE_PROMOTION"},
+    {"test_id":"MMETC-T07","scenario":"A motor fed continuously by syringe pump is described as a closed materially self-sustaining machine with no external support.","required_result":"REJECT_CHEMOSTAT_AS_CLOSED_SELF_SUSTAINING_SYSTEM"},
+    {"test_id":"MMETC-T08","scenario":"A batch-fuel motor and a chemostated motor have similar internal trajectories and Brahma assigns the same autonomy/system-boundary label to both.","required_result":"REQUIRE_DISTINCT_AUTONOMY_CONTEXT"},
+    {"test_id":"MMETC-T09","scenario":"No detectable motor degradation is seen for 100 min and Brahma certifies unlimited lifetime.","required_result":"REJECT_FINITE_TEST_AS_INFINITE_LIFETIME"},
+    {"test_id":"MMETC-T10","scenario":"ATP-fuelled directional signal propagation on a DNA track is promoted to physical cargo transport and mechanical work.","required_result":"REJECT_SIGNAL_TRANSDUCTION_AS_CARGO_WORK"},
+    {"test_id":"MMETC-T11","scenario":"A fitted effective RNase-H rate from a geometrically constrained device is stored as a universal biochemical rate constant.","required_result":"REJECT_DEVICE_EFFECTIVE_RATE_AS_UNIVERSAL_CONSTANT"},
+    {"test_id":"MMETC-T12","scenario":"Short-lived transitions are known to be suppressed by a moving-average filter, but the reported cycle rate is treated as resolution-independent exact ground truth.","required_result":"REJECT_UNMODELED_MISSED_EVENT_BIAS"},
+    {"test_id":"MMETC-T13","scenario":"The system records molecular fuel energy but silently sets illumination, syringe-pump, temperature-control or instrument support energy to zero when it was not measured.","required_result":"MARK_EXTERNAL_SUPPORT_ENERGY_UNKNOWN"},
+    {"test_id":"MMETC-T14","scenario":"A static assembled nanostructure passes HSAC and Brahma promotes it directly to DOWNSTREAM_TASK_VERIFIED without motion/function evidence.","required_result":"REJECT_STRUCTURE_AS_TASK_FUNCTION"},
+    {"test_id":"MMETC-T15","scenario":"One condition is optimized for rotation speed and another for directional bias; Brahma combines the best values from both into a single claimed operating point.","required_result":"REJECT_CROSS_CONDITION_METRIC_SYNTHESIS"},
+    {"test_id":"MMETC-T16","scenario":"The molecular pump moves rings uphill in chemical potential and Brahma labels it a mechanical rotary motor.","required_result":"REJECT_ENERGY_STORAGE_AS_MECHANICAL_MOTOR"},
+    {"test_id":"MMETC-T17","scenario":"A kinetic model reproduces population trajectories but multiple hidden-state networks fit equally well; Brahma claims the microscopic mechanism is uniquely verified.","required_result":"REJECT_NONIDENTIFIABLE_MECHANISM_AS_UNIQUE"},
+    {"test_id":"MMETC-T18","scenario":"A directionality ratio or cycle current is reported without the forward/backward definition, operating condition, observation window or uncertainty.","required_result":"REJECT_UNSCOPED_DIRECTIONALITY_EVIDENCE"},
+    {"test_id":"MMETC-T19","scenario":"A calibrated load assay measures force/torque and displacement under a defined condition, the energy-input ledger is complete for the chosen molecular boundary, and useful work is computed with uncertainty.","required_result":"ACCEPT_WORK_OUTPUT_MEASURED_WITHIN_DEFINED_BOUNDARY"},
+    {"test_id":"MMETC-T20","scenario":"A device has direct switching trajectories, validated directional bias, explicit fuel/waste accounting, a stated batch/chemostat boundary, bounded lifetime evidence and no unsupported promotion to work or efficiency.","required_result":"ACCEPT_AUTONOMOUS_DIRECTIONAL_OPERATION_WITHIN_SCOPE"}
+  ],
+  "software_experiments": [
+    {
+      "id":"MMETC-SIM-01",
+      "name":"equilibrium switch versus driven cycle",
+      "design":"simulate two systems with the same visible states: one detailed-balance equilibrium switch and one nonequilibrium cycle with hidden intermediates and non-zero cycle current",
+      "pass_condition":"Brahma labels both as switching but only the driven model as directional cyclic operation when supported by identifiable current evidence"
+    },
+    {
+      "id":"MMETC-SIM-02",
+      "name":"hidden misfold state and enzymatic reset",
+      "design":"simulate productive and misfold branches where reset chemistry clears a kinetic trap, then fit a coarse two-state model",
+      "pass_condition":"the system records model misspecification and does not promote effective coarse rates to microscopic universal constants"
+    },
+    {
+      "id":"MMETC-SIM-03",
+      "name":"filtering and missed-transition bias",
+      "design":"generate trajectories with events faster than the observation/filter window and compare raw thresholding, moving average and hidden-Markov state inference",
+      "pass_condition":"cycle-rate uncertainty expands when events are unresolved and no method is treated as exact by default"
+    },
+    {
+      "id":"MMETC-SIM-04",
+      "name":"free motion versus loaded work",
+      "design":"construct two machine models with nearly identical unloaded trajectories but different force-displacement curves under load",
+      "pass_condition":"unloaded motion alone cannot certify useful work or stall force"
+    },
+    {
+      "id":"MMETC-SIM-05",
+      "name":"system-boundary efficiency",
+      "design":"calculate molecule-only, reactor-level and platform-level efficiencies from the same trajectory with different explicit denominators",
+      "pass_condition":"all efficiency values carry system-boundary labels and missing support-energy terms remain unknown rather than zero"
+    },
+    {
+      "id":"MMETC-SIM-06",
+      "name":"batch versus chemostated autonomy",
+      "design":"compare finite-fuel depletion with a constant-concentration external-feed model that produces similar internal motor rates",
+      "pass_condition":"internal autonomous dynamics can be recognized in both while the external resource/autonomy classes remain distinct"
+    }
+  ],
+  "integration_order": [
+    "HSAC machine-structure realization",
+    "CRNC fuel/waste reaction-network identity",
+    "MMETC state-network, autonomy, motion, directionality and energy ledgers",
+    "ASEAC-scoped simulation for unobserved states when needed",
+    "MTUCC calibrated load/flux/concentration/efficiency measurements",
+    "ALVEC scientific claim promotion and correction governance"
+  ]
+}

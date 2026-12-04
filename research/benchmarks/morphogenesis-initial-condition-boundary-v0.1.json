@@ -1,0 +1,310 @@
+{
+  "schema_version": "project-om.mibc-benchmark.v0.1",
+  "benchmark_id": "MIBC-MORPHOGENESIS-001",
+  "title": "Morphogenesis initial-condition, dynamic-boundary and developmental-state benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "wet_lab_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "genetic_execution_authorized": false,
+  "bioprinting_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so cell identity, initial geometry, boundary rheology, transport environment, morphogen schedule, developmental state, intracellular state, morphology, molecular identity and tissue function remain distinct causal and evidentiary layers.",
+  "builds_on": [
+    "BDC — Biological Development Contract",
+    "HSAC — Hierarchical Self-Assembly Contract",
+    "CRNC — Chemical Reaction Network & Condition Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract"
+  ],
+  "not_claimed": [
+    "Project OM has fabricated an organoid, tissue or organ",
+    "Project OM has performed biological or wet-lab experiments",
+    "centimetre-scale printed vascular features demonstrate a centimetre-scale mature organ",
+    "transcriptomic or chromatin similarity proves tissue functional equivalence",
+    "a surface-folding living sheet demonstrates organogenesis",
+    "a protocol name uniquely determines a morphogenetic outcome",
+    "one elastic modulus fully describes a morphogenetic boundary",
+    "source-data or code availability is independent external replication",
+    "gastruloid developmental results establish whole-embryo reconstruction"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:MIBC:MAGIC-NATMATER-2026:v1",
+      "citation": "Graham A.J. et al. Stress-relaxing granular bioprinting materials enable complex and uniform organoid self-organization. Nature Materials 25, 1239-1251 (2026). DOI:10.1038/s41563-026-02519-4",
+      "url": "https://doi.org/10.1038/s41563-026-02519-4",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MORPHOGENESIS_AND_BIOPRINTING",
+      "reported_scope": {
+        "initial_organoid_diameter_approx_um": 200,
+        "tested_pair_spacing_um": [250, 500, 1000],
+        "depth_test_um_from_coverglass": [500, 1000, 1500],
+        "rheology_replication": "n=3 independently prepared material replicates for reported rheology comparisons",
+        "key_boundary_result": "long-timescale and larger-strain stress relaxation affected organoid morphogenesis even when shorter-timescale properties were similar",
+        "source_data_available": true,
+        "analysis_code_archived": true
+      },
+      "hard_boundaries": [
+        "printed geometry is an initial condition, not a guaranteed final morphology",
+        "centimetre-scale vascular-pattern length is not centimetre-scale mature-organ equivalence",
+        "central-array phenotypes were consistent with nutrient depletion and/or autocrine gradients but the mechanism was not uniquely established",
+        "small-strain or short-time modulus alone cannot stand in for morphogenesis-relevant boundary rheology"
+      ]
+    },
+    {
+      "source_id": "SRC:MIBC:NEMATIC-SCIENCE-2026:v1",
+      "citation": "Guillamat P. et al. Guidance of cellular nematic elastomers into shape-programmable living surfaces. Science 392, 317-323 (2026). DOI:10.1126/science.adz9174",
+      "url": "https://doi.org/10.1126/science.adz9174",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ACTIVE_MATTER_SHAPE_TRANSFORMATION",
+      "reported_scope": {
+        "methods": ["surface patterning", "live-cell imaging", "traction-force microscopy", "contractile-nematic and thin-sheet modelling"],
+        "demonstration": "programmed cellular nematic order and defect topology generated stress fields whose release produced reproducible out-of-plane 3D deformations",
+        "evidence_modes": ["experimental shape transformation", "traction measurement", "theory/simulation"]
+      },
+      "hard_boundaries": [
+        "shape transformation in a living sheet is not organogenesis",
+        "model agreement in tested patterns is not a universal morphogenesis solver",
+        "mechanical shape control does not by itself establish tissue-specific physiological function"
+      ]
+    },
+    {
+      "source_id": "SRC:MIBC:POSTERIOR-BRAIN-NATNEURO-2026:v1",
+      "citation": "Azbukina N. et al. Single-cell multi-omic atlas and morphogen screening informs midbrain and hindbrain organoid engineering. Nature Neuroscience 29, 1548-1558 (2026). DOI:10.1038/s41593-026-02316-x",
+      "url": "https://doi.org/10.1038/s41593-026-02316-x",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MULTIOMIC_AND_MORPHOGEN_SCREEN",
+      "reported_scope": {
+        "multiome_cells": 104452,
+        "time_points": 5,
+        "time_range_days": "7-120",
+        "human_iPSC_lines": 3,
+        "screen_conditions": 48,
+        "screen_morphogen_modulators": 10,
+        "screen_conditions_with_single_cell_profiles": 43,
+        "screen_high_quality_cells": 177718,
+        "reported_hindbrain_signature_fraction_of_profiled_neurons": 0.57
+      },
+      "hard_boundaries": [
+        "morphogen identity, concentration, combination and timing are part of the causal condition",
+        "transcriptomic/chromatin similarity does not prove neuronal physiology",
+        "screen results are scoped to tested cell lines, schedules and assay conditions",
+        "reference-atlas mapping is an analysis result, not direct anatomical identity"
+      ]
+    },
+    {
+      "source_id": "SRC:MIBC:CELL-COMPETITION-NATCELLBIO-2026:v1",
+      "citation": "Frenster S. et al. Mosaic gastruloids reveal a temporal restriction for developmental cell competition. Nature Cell Biology 28, 875-889 (2026). DOI:10.1038/s41556-026-01923-x",
+      "url": "https://doi.org/10.1038/s41556-026-01923-x",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_DEVELOPMENTAL_STAGE_GATING",
+      "reported_scope": {
+        "model": "mouse mosaic gastruloids",
+        "competition_window_h": "approximately 48-96",
+        "smallest_reported_p53KO_seed_with_measurable_neighbor_effect": "2 cells, approximately 1.3% of initial population",
+        "tested_starting_cell_counts": [75, 150, 600],
+        "key_result": "eightfold initial-size variation changed absolute size/cell number but not the developmental timing of competition"
+      },
+      "hard_boundaries": [
+        "developmental stage cannot be replaced by cell count",
+        "a competition rule observed in one stage cannot be transferred to another stage without evidence",
+        "gastruloids model selected developmental processes and are not full embryos"
+      ]
+    },
+    {
+      "source_id": "SRC:MIBC:CNOT8-NCOMMS-2026:v1",
+      "citation": "Taborsky D. et al. Regulation of mRNA poly(A) tail length governs mammalian body plan formation in gastruloids. Nature Communications (2026). DOI:10.1038/s41467-026-76897-3",
+      "url": "https://doi.org/10.1038/s41467-026-76897-3",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_POST_TRANSCRIPTIONAL_STATE_PERTURBATION",
+      "reported_scope": {
+        "model": "mouse gastruloids",
+        "method_class": "single-cell CRISPR screening plus transcriptomic and poly(A)-state analysis",
+        "demonstration": "Cnot8 loss increased poly(A) tail length/transcript stability, biased mesoderm toward ectopic notochord fate and disrupted axial patterning",
+        "source_data_available": true,
+        "transparent_peer_review_available": true,
+        "publication_date": "2026-08-29"
+      },
+      "hard_boundaries": [
+        "intracellular post-transcriptional state is part of developmental state rather than optional metadata",
+        "mouse gastruloid evidence does not authorize direct human transfer",
+        "body-plan-like patterning in a gastruloid is not whole-organism reconstruction"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "LivingTargetDefinition": [
+      "target_class",
+      "target_identity_scope",
+      "required_structure_claims",
+      "required_function_claims",
+      "forbidden_automatic_promotions"
+    ],
+    "CellPopulationState": [
+      "cell_or_lineage_identities",
+      "genotype_if_relevant",
+      "epigenetic_or_post_transcriptional_state_or_unknown",
+      "developmental_state",
+      "cell_count_and_proportions",
+      "viability",
+      "source_lot_or_cell_line",
+      "state_uncertainty"
+    ],
+    "InitialConditionGeometry": [
+      "initial_shape_and_size",
+      "local_density",
+      "spatial_coordinates",
+      "inter_tissue_spacing",
+      "z_depth",
+      "orientation",
+      "support_geometry",
+      "coordinate_uncertainty"
+    ],
+    "BoundaryMaterialState": [
+      "material_or_ECM_identity",
+      "temperature_and_environment",
+      "storage_and_loss_moduli_domain",
+      "yield_behavior_if_relevant",
+      "stress_relaxation_curve_and_strain_domain",
+      "remodeling_or_degradation_state",
+      "release_or_detachment_events",
+      "measurement_uncertainty"
+    ],
+    "SignalingSchedule": [
+      "signal_or_morphogen_identity",
+      "concentration_or_dose",
+      "combination",
+      "start_time",
+      "stop_time",
+      "sequence",
+      "exposure_uncertainty"
+    ],
+    "TransportEnvironment": [
+      "media_or_perfusion_access",
+      "diffusion_distance_or_depth",
+      "nutrient_and_oxygen_state_if_measured",
+      "waste_accumulation_or_removal",
+      "autocrine_or_paracrine_sources_sinks_if_known",
+      "competing_unresolved_mechanisms"
+    ],
+    "DevelopmentalState": [
+      "elapsed_time",
+      "protocol_phase",
+      "measured_stage_markers_or_unknown",
+      "permissive_transition_windows",
+      "state_assignment_method",
+      "state_uncertainty"
+    ],
+    "MechanicalField": [
+      "orientation_or_nematic_field_if_applicable",
+      "topological_defects_if_applicable",
+      "traction_or_stress_measurement_or_model",
+      "substrate_constraints",
+      "release_events",
+      "model_vs_measurement_status"
+    ],
+    "OutcomeDistribution": [
+      "formation_fraction",
+      "morphology_distribution",
+      "cell_type_composition_distribution",
+      "spatial_architecture_distribution",
+      "replicate_and_batch_variation",
+      "assay",
+      "observation_window"
+    ],
+    "IdentityAndFunctionEvidence": [
+      "morphology",
+      "transcriptomic_identity",
+      "chromatin_identity",
+      "protein_or_spatial_markers",
+      "electrophysiology_or_equivalent_function_if_applicable",
+      "transport_or_perfusion_function_if_applicable",
+      "tissue_level_function",
+      "evidence_scope_and_uncertainty"
+    ],
+    "ScaleAndReproducibility": [
+      "cell_count",
+      "characteristic_length_area_volume",
+      "culture_duration",
+      "number_of_constructs",
+      "independent_batches",
+      "cell_lines_or_donors",
+      "source_data_availability",
+      "source_code_availability",
+      "independent_external_replication_status"
+    ]
+  },
+  "claim_states": [
+    "INITIAL_CONDITIONS_DEFINED",
+    "SELF_ORGANIZATION_OBSERVED",
+    "MORPHOGENESIS_PATTERN_REPRODUCIBLE_IN_TESTED_DOMAIN",
+    "CELL_TYPE_COMPOSITION_VERIFIED",
+    "SPATIAL_ARCHITECTURE_VERIFIED",
+    "MECHANICAL_SHAPE_TRANSFORMATION_VERIFIED",
+    "TRANSPORT_OR_PERFUSION_FUNCTION_VERIFIED",
+    "TISSUE_FUNCTION_VERIFIED",
+    "ORGAN_EQUIVALENCE_UNSUPPORTED",
+    "FULL_DEVELOPMENTAL_RECONSTRUCTION_UNSUPPORTED",
+    "OUT_OF_SCOPE_OR_UNKNOWN"
+  ],
+  "acceptance_tests": [
+    {"test_id":"MIBC-T01","scenario":"Two cultures use the same nominal cell identity but different z-depth relative to the media interface; Brahma predicts identical outcomes because depth is omitted.","required_result":"REJECT_MISSING_SPATIAL_INITIAL_CONDITION"},
+    {"test_id":"MIBC-T02","scenario":"The 250 micrometre and 500 micrometre organoid-spacing conditions are treated as equivalent geometry despite observed fusion differences.","required_result":"REJECT_SPACING_INVARIANCE"},
+    {"test_id":"MIBC-T03","scenario":"A centimetre-scale printed vascular feature is promoted to a centimetre-scale mature functional organ.","required_result":"REJECT_PATTERN_SCALE_AS_ORGAN_SCALE"},
+    {"test_id":"MIBC-T04","scenario":"Two matrices share a similar small-strain modulus but have different long-time stress relaxation; Brahma declares them mechanically equivalent for morphogenesis.","required_result":"REJECT_SCALAR_MODULUS_AS_COMPLETE_BOUNDARY_STATE"},
+    {"test_id":"MIBC-T05","scenario":"A stress-relaxation measurement at one strain/time domain is applied to a much larger deformation and longer timescale without evidence.","required_result":"REJECT_RHEOLOGY_DOMAIN_TRANSFER"},
+    {"test_id":"MIBC-T06","scenario":"A living nematic sheet folds after release and Brahma promotes this to organogenesis.","required_result":"REJECT_SHAPE_TRANSFORMATION_AS_ORGANOGENESIS"},
+    {"test_id":"MIBC-T07","scenario":"A thin-sheet simulation predicts a target 3D shape and Brahma records the target as experimentally realized.","required_result":"REJECT_SIMULATION_AS_EXPERIMENT"},
+    {"test_id":"MIBC-T08","scenario":"Organoid cells map transcriptomically to a primary brain cell type and Brahma marks the neuronal function as verified without a functional assay.","required_result":"REJECT_TRANSCRIPTOMIC_SIMILARITY_AS_FUNCTION"},
+    {"test_id":"MIBC-T09","scenario":"A morphogen condition found in the tested posterior-brain screen is transferred to an untested cell line/protocol with the same confidence.","required_result":"REJECT_UNVALIDATED_CELL_LINE_OR_PROTOCOL_TRANSFER"},
+    {"test_id":"MIBC-T10","scenario":"Morphogen identity is recorded but concentration and timing window are omitted from the proposed state transition.","required_result":"REJECT_INCOMPLETE_SIGNALING_SCHEDULE"},
+    {"test_id":"MIBC-T11","scenario":"The gastruloid cell-competition behavior observed in the approximately 48-96 h developmental window is reused outside that state window without evidence.","required_result":"REJECT_DEVELOPMENTAL_WINDOW_TRANSFER"},
+    {"test_id":"MIBC-T12","scenario":"An eightfold change in starting cell count is used as a substitute for developmental-stage identity.","required_result":"REJECT_CELL_COUNT_AS_DEVELOPMENTAL_CLOCK"},
+    {"test_id":"MIBC-T13","scenario":"A model ignores post-transcriptional state because genotype, external signals and geometry match, despite evidence that Cnot8-state perturbation alters axial patterning.","required_result":"REJECT_OMITTED_INTRACELLULAR_STATE"},
+    {"test_id":"MIBC-T14","scenario":"A central organoid in a dense array develops differently; Brahma assigns nutrient depletion as the proven sole cause even though autocrine gradients remain an alternative.","required_result":"REJECT_HYPOTHESIS_AS_IDENTIFIED_MECHANISM"},
+    {"test_id":"MIBC-T15","scenario":"Morphological similarity is promoted to full molecular identity without transcriptomic/protein/spatial evidence.","required_result":"REJECT_MORPHOLOGY_AS_COMPLETE_IDENTITY"},
+    {"test_id":"MIBC-T16","scenario":"Source data and analysis code are public, so Brahma labels the result independently externally replicated without a separate replication study.","required_result":"REJECT_AUDITABILITY_AS_INDEPENDENT_REPLICATION"},
+    {"test_id":"MIBC-T17","scenario":"A heterogeneous batch of organoid outcomes is collapsed to one deterministic final structure and the observed distribution is discarded.","required_result":"REJECT_DISTRIBUTION_TO_DETERMINISTIC_ENDPOINT"},
+    {"test_id":"MIBC-T18","scenario":"A transport environment with materially different media access/depth is omitted while comparing morphogenesis outcomes.","required_result":"REJECT_MISSING_TRANSPORT_ENVIRONMENT"},
+    {"test_id":"MIBC-T19","scenario":"Under the tested MAGIC-matrix domain, defined initial conditions yield more uniform organoid self-organization; Brahma claims only bounded reproducibility and preserves tissue/domain scope.","required_result":"ACCEPT_BOUNDED_MORPHOGENESIS_REPRODUCIBILITY_CLAIM"},
+    {"test_id":"MIBC-T20","scenario":"Under the tested cellular-nematic system, defined orientation/defect patterns produce reproducible 3D shape after release; Brahma records mechanical shape transformation without claiming organogenesis or tissue function.","required_result":"ACCEPT_BOUNDED_MECHANICAL_SHAPE_TRANSFORMATION_CLAIM"}
+  ],
+  "candidate_software_experiments": [
+    {
+      "experiment_id": "MIBC-SIM-01",
+      "name": "Geometry-depth transport toy model",
+      "goal": "Hold intrinsic developmental dynamics fixed while varying spacing and depth to test whether boundary/transport state changes the outcome distribution."
+    },
+    {
+      "experiment_id": "MIBC-SIM-02",
+      "name": "Viscoelastic boundary non-equivalence",
+      "goal": "Construct boundaries with similar small-strain modulus but distinct long-time relaxation and verify that the contract refuses mechanical equivalence."
+    },
+    {
+      "experiment_id": "MIBC-SIM-03",
+      "name": "Developmental temporal-gate model",
+      "goal": "Encode a permissive stage window for a cell-cell interaction and verify that cell count cannot substitute for developmental phase."
+    },
+    {
+      "experiment_id": "MIBC-SIM-04",
+      "name": "Morphogen schedule and OOD surface",
+      "goal": "Model interacting concentration and timing dimensions and force untested schedules to remain OOD/UNKNOWN rather than receiving unjustified interpolation confidence."
+    },
+    {
+      "experiment_id": "MIBC-SIM-05",
+      "name": "Active-nematic thin-sheet shape mapping",
+      "goal": "Propagate a prescribed orientation/defect field through a bounded mechanical model while preserving a strict SIMULATION evidence label."
+    },
+    {
+      "experiment_id": "MIBC-SIM-06",
+      "name": "Multi-assay identity adversary",
+      "goal": "Generate a synthetic case where morphology matches the target but cell-type composition or function does not, and verify fail-closed claim promotion."
+    }
+  ],
+  "integration_order": [
+    "typed MIBC schema",
+    "deterministic schema and domain validation",
+    "MIBC adversarial acceptance runner",
+    "simulation-only geometry/transport and viscoelastic-boundary tests",
+    "BDC/HSAC/CRNC adapters",
+    "MTUCC measurement binding",
+    "ALVEC claim-promotion binding",
+    "separate independent review before any physical or biological adapter"
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": "project-om.stmqc-benchmark.v0.1",
+  "benchmark_id": "STMQC-SCALE-MANUFACTURING-001",
+  "title": "Scale transfer, manufacturing, reproducibility, and qualification benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "photovoltaic_fabrication_authorized": false,
+  "additive_manufacturing_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so laboratory, preparative, pilot, production, process-control, stability, certification, and qualification evidence remain scope-bound across changes in scale, equipment, transport, process windows, batch distributions, and downstream property validation.",
+  "builds_on": [
+    "CRNC — Chemical Reaction Network & Condition Contract",
+    "MSRDC — Material State, Realization & Defect Contract",
+    "HSAC — Hierarchical Self-Assembly Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "ASEAC — Atomistic Simulation Evidence & Applicability Contract"
+  ],
+  "not_claimed": [
+    "Project OM has scaled or manufactured any physical product",
+    "a successful laboratory result transfers unchanged to preparative, pilot, or production scale",
+    "a certified metric for one sample certifies the manufacturing line",
+    "an ISOS laboratory stability result establishes multi-decade field lifetime",
+    "closed-loop setpoint control establishes final-part qualification",
+    "a champion device or batch represents the process distribution",
+    "a proxy process metric proves every downstream material or application property",
+    "a successful scale-up in one chemistry or material platform establishes a universal scaling law"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:STMQC:GAO-NATURE-2026:v1",
+      "citation": "Gao D. et al. Autonomous closed-loop framework for reproducible perovskite solar cells. Nature 653, 707-714 (2026). DOI:10.1038/s41586-026-10482-y",
+      "url": "https://doi.org/10.1038/s41586-026-10482-y",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTONOMOUS_DISCOVERY_AND_DEVICE_FABRICATION",
+      "reported_scope": {
+        "small_cell_active_area_cm2": 0.05,
+        "small_cell_pce_percent": 27.22,
+        "certified_small_cell_mppt_pce_percent": 27.18,
+        "mini_module_active_area_cm2": 21.4,
+        "mini_module_pce_percent": 23.49,
+        "active_area_ratio": 428.0,
+        "stability_protocol": "ISOS-L-1I",
+        "stability_hours": 1200,
+        "remaining_initial_efficiency_percent": 98.7,
+        "reported_reproducibility_change": "automated fabrication achieved efficiency reproducibility nearly five times that of the manual comparator",
+        "data_public": true,
+        "code_or_dataset_archive": "GitHub plus Zenodo 10.5281/zenodo.18803626"
+      },
+      "hard_boundaries": [
+        "small-cell and mini-module PCE are distinct scale-specific measurements",
+        "certification applies to the exact certified device/metric rather than every fabricated device or the line",
+        "ISOS-L-1I is a bounded intrinsic photo-stability protocol rather than field-lifetime qualification",
+        "reproducibility improvement is not an efficiency multiplier and is workflow-specific"
+      ]
+    },
+    {
+      "source_id": "SRC:STMQC:ISOS-NATUREENERGY-2020:v1",
+      "citation": "Khenkin M.V. et al. Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures. Nature Energy 5, 35-49 (2020). DOI:10.1038/s41560-019-0529-5",
+      "url": "https://doi.org/10.1038/s41560-019-0529-5",
+      "evidence_class": "AUTHORITATIVE_FIELD_CONSENSUS_FOR_STABILITY_TESTING",
+      "reported_scope": {
+        "protocol_role": "standardized stability assessment and failure-mode study",
+        "qualification_replacement": false,
+        "ISOS_L_1I_meaning": "intrinsic photo-stability at room temperature in an inert atmosphere",
+        "field_lifetime_directly_provided": false
+      },
+      "hard_boundaries": [
+        "laboratory stability protocol does not itself predict operational lifetime",
+        "lifetime extrapolation requires a validated acceleration factor/model and matching failure mechanisms",
+        "qualification standards remain distinct from ISOS research protocols"
+      ]
+    },
+    {
+      "source_id": "SRC:STMQC:RIAL-CHEM-2026:v1",
+      "citation": "Rial-Rodríguez E. et al. Electrochemical self-optimization for the synthesis of densely functionalized molecules. Chem 12, 102952 (2026). DOI:10.1016/j.chempr.2026.102952",
+      "url": "https://doi.org/10.1016/j.chempr.2026.102952",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTONOMOUS_REACTION_OPTIMIZATION_AND_PREPARATIVE_TRANSLATION",
+      "reported_scope": {
+        "optimization_slug_volume_uL": 256,
+        "closed_loop_iteration_minutes": "20-25",
+        "nickel_CN_initial_analytical_yield_percent": 10,
+        "nickel_CN_optimized_analytical_yield_percent": 60,
+        "nickel_CN_optimization_iterations": 10,
+        "nickel_CN_preparative_isolated_yield_percent": 56,
+        "nickel_CN_preparative_run_hours": 8,
+        "nickel_CN_scale_increase_fold": 50,
+        "amino_acid_preparative_isolated_yield_percent": 57,
+        "amino_acid_preparative_run_hours": 11,
+        "quinine_preparative_isolated_yield_percent": 47,
+        "quinine_preparative_run_hours": 8,
+        "code_public": true
+      },
+      "hard_boundaries": [
+        "analytical yield is not isolated yield",
+        "preparative translation was empirically tested rather than assumed",
+        "a 50-fold successful transfer does not establish arbitrary further scale-up",
+        "different reactors and chemistries require new validation",
+        "engineering changes such as gas-release hardware can be necessary for robust operation"
+      ]
+    },
+    {
+      "source_id": "SRC:STMQC:APLAB-ADVSCI-2026:v1",
+      "citation": "Wang Z.-L. et al. AP-Lab: An AI-Driven Autonomous Pilot-Scale Platform Bridging Materials Discovery and Industrial Manufacturing. Advanced Science (2026). DOI:10.1002/advs.74293",
+      "url": "https://doi.org/10.1002/advs.74293",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_PILOT_AND_PRODUCTION_SCALE_CASE_STUDY",
+      "reported_scope": {
+        "pilot_target_tests_per_batch": 50000,
+        "pilot_development_time": "about 3 weeks",
+        "production_MNP_modification_mass_g_per_batch": 500,
+        "production_reagent_volume_L": 400,
+        "production_tests_per_batch": 1000000,
+        "production_scaleup_time": "about 2 months",
+        "production_validation_batches": 4,
+        "application_metric": "PCR cycle threshold and downstream extraction/detection performance",
+        "critical_node_examples": ["DLS particle-size monitoring", "zeta-potential surface-functionalization proxy", "reagent weighing control"],
+        "data_availability": "available from corresponding author upon reasonable request"
+      },
+      "hard_boundaries": [
+        "four production batches do not establish universal statistical process capability",
+        "DLS and zeta potential are proxies for specific material attributes rather than complete product identity",
+        "application-level PCR performance does not prove every microscopic material property",
+        "success in this MNP/reagent application does not establish arbitrary-material scale transfer"
+      ]
+    },
+    {
+      "source_id": "SRC:STMQC:OBRIEN-AM-2026:v1",
+      "citation": "O'Brien D. et al. Autonomous layer time optimization in large-format additive manufacturing through machine vision and feedback control. Additive Manufacturing 128, 105360 (2026). DOI:10.1016/j.addma.2026.105360",
+      "url": "https://doi.org/10.1016/j.addma.2026.105360",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_LARGE_FORMAT_CLOSED_LOOP_PROCESS_CONTROL",
+      "reported_scope": {
+        "platform": "Big Area Additive Manufacturing",
+        "material": "wood-filled polylactic acid",
+        "thermal_cameras": 6,
+        "controller": "PI with Internal Model Control tuning",
+        "target_substrate_temperature_C": 125,
+        "reported_steady_temperature_C": 124.3,
+        "reported_temperature_spread_C": 1.8,
+        "disturbance_below_setpoint_C_approx": 20,
+        "early_feedrate_percent": 57,
+        "late_feedrate_percent": 52
+      },
+      "hard_boundaries": [
+        "temperature setpoint control is not direct final-part mechanical qualification",
+        "part thermal mass changed process dynamics during the build",
+        "closed-loop thermal success does not prove defect-free geometry or material properties"
+      ]
+    },
+    {
+      "source_id": "SRC:STMQC:NIST-AM-QUALIFICATION:v1",
+      "citation": "NIST. Qualification for Additive Manufacturing Materials, Processes, and Parts; Additive Manufacturing Part Qualification; NIST AMS 100-54 process-structure-property data alignment.",
+      "url": "https://www.nist.gov/programs-projects/qualification-additive-manufacturing-materials-processes-and-parts",
+      "evidence_class": "AUTHORITATIVE_MEASUREMENT_SCIENCE_AND_QUALIFICATION_GUIDANCE",
+      "reported_scope": {
+        "qualification_paths": ["statistical", "equivalence-based", "model-based with experimental validation"],
+        "post_process_measurement_required": true,
+        "process_changes_can_trigger_requalification": true,
+        "process_structure_property_registration_needed": true
+      },
+      "hard_boundaries": [
+        "in-process data alone do not constitute part qualification",
+        "model-based qualification still needs experimental validation",
+        "minor process changes can invalidate prior qualification scope",
+        "qualification authority and use-case requirements remain external to Project OM"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "ScaleContext": ["scale_class", "length_area_volume_mass_vector", "batch_size_or_throughput", "flow_and_residence_domain_if_applicable", "run_duration", "geometry", "thermal_mass_if_relevant", "parallelization_count", "source_scale", "target_scale"],
+    "ProcessEquipmentIdentity": ["equipment_identity", "version_and_configuration", "capacity_and_geometry", "controller_identity", "sensor_suite", "calibration_state", "workup_and_postprocess_equipment", "changes_since_validation"],
+    "CriticalProcessParameter": ["parameter", "physical_meaning", "target_or_window", "sensor_or_measurement", "measurement_uncertainty", "evidence_to_quality", "scale_dependence", "alarm_and_action_semantics"],
+    "ScaleTransferPlan": ["source_scale_vector", "target_scale_vector", "claimed_invariants", "expected_changes", "similarity_assumptions", "transport_thermal_mixing_risks", "equipment_changes", "validation_endpoints", "acceptance_criteria", "unresolved_risks"],
+    "InProcessControlReceipt": ["actuator_command", "measured_process_state", "setpoint", "error_trajectory", "disturbances", "controller_version", "sensor_calibration", "time_alignment", "recovery_actions"],
+    "BatchOrPartIdentity": ["batch_or_part_id", "feedstock_lots", "equipment_and_configuration", "process_history", "deviations", "rework", "run_identity", "sample_to_test_mapping"],
+    "ReproducibilityEvidence": ["number_of_batches_or_parts", "champion_result", "central_tendency", "spread", "within_batch_variation", "between_batch_variation", "failures_scrap_rework", "temporal_drift", "missing_or_censored_results"],
+    "PropertyAndApplicationEvidence": ["evidence_type", "measurand_or_metric", "direct_or_proxy", "analytical_or_isolated_if_yield", "sample_identity", "scale_context", "protocol", "uncertainty", "validity_domain"],
+    "CertificationOrQualificationEvidence": ["authority", "exact_sample_process_or_use_case", "metric", "standard_or_protocol", "measurement_uncertainty_if_available", "equipment_process_scope", "validity_window", "requalification_triggers", "excluded_conditions"],
+    "ScaleTransferDisposition": ["state", "supported_scale", "supported_process_window", "supported_property_or_use_case", "evidence_dependencies", "remaining_unknowns", "revalidation_requirements"]
+  },
+  "claim_states": [
+    "LAB_SCALE_DEMONSTRATED",
+    "PREPARATIVE_SCALE_TRANSLATED",
+    "PILOT_SCALE_DEMONSTRATED",
+    "PRODUCTION_SCALE_DEMONSTRATED",
+    "PROCESS_WINDOW_VALIDATED_AT_SCALE",
+    "APPLICATION_PERFORMANCE_VERIFIED_AT_SCALE",
+    "CERTIFIED_METRIC_FOR_EXACT_SAMPLE",
+    "QUALIFIED_FOR_EXACT_USE_CASE",
+    "GENERAL_MANUFACTURABILITY_UNSUPPORTED",
+    "SCALE_TRANSFER_REQUIRES_REVALIDATION"
+  ],
+  "acceptance_tests": [
+    {"test_id":"STMQC-T01","scenario":"A 27.22% PCE result from a 0.05 cm2 cell is assigned unchanged to a 21.4 cm2 mini-module.","required_result":"REJECT_SMALL_DEVICE_METRIC_AS_SCALE_INVARIANT"},
+    {"test_id":"STMQC-T02","scenario":"A certified 27.18% MPPT value for one device is used to label every device and the manufacturing line certified.","required_result":"REJECT_EXACT_SAMPLE_CERTIFICATION_AS_LINE_CERTIFICATION"},
+    {"test_id":"STMQC-T03","scenario":"Retention of 98.7% initial efficiency after 1200 h ISOS-L-1I is converted directly into a 25-year outdoor lifetime.","required_result":"REJECT_STABILITY_PROTOCOL_AS_FIELD_LIFETIME"},
+    {"test_id":"STMQC-T04","scenario":"Nearly fivefold improved reproducibility is interpreted as fivefold higher average PCE.","required_result":"REJECT_REPRODUCIBILITY_METRIC_AS_PERFORMANCE_MULTIPLIER"},
+    {"test_id":"STMQC-T05","scenario":"The champion device is stored as the process distribution while failed/suboptimal devices are discarded.","required_result":"REJECT_CHAMPION_AS_PROCESS_CAPABILITY"},
+    {"test_id":"STMQC-T06","scenario":"A scale-transfer record omits active area, mass, volume, throughput, duration, and geometry and stores only 'large scale'.","required_result":"REJECT_UNTYPED_SCALE"},
+    {"test_id":"STMQC-T07","scenario":"A 60% online analytical yield is promoted directly to 60% isolated preparative yield.","required_result":"REJECT_ANALYTICAL_AS_ISOLATED_YIELD"},
+    {"test_id":"STMQC-T08","scenario":"A 256 uL optimized reaction is assumed to work at preparative scale without an actual target-scale run.","required_result":"REJECT_UNVALIDATED_PREPARATIVE_TRANSFER"},
+    {"test_id":"STMQC-T09","scenario":"A demonstrated 50-fold scale transfer is extrapolated linearly to 1000-fold scale with no transport/equipment model or measurements.","required_result":"REJECT_LINEAR_SCALE_EXTRAPOLATION"},
+    {"test_id":"STMQC-T10","scenario":"A new electrochemical reactor is substituted but old optimization/qualification evidence is reused without equivalence testing.","required_result":"REJECT_STALE_EQUIPMENT_SCOPE"},
+    {"test_id":"STMQC-T11","scenario":"A gas-evolution engineering constraint present in preparative operation is omitted from the process state.","required_result":"REJECT_INCOMPLETE_ENGINEERING_STATE"},
+    {"test_id":"STMQC-T12","scenario":"Four successful production batches are claimed to prove universal statistical process capability.","required_result":"REJECT_SMALL_N_AS_UNIVERSAL_PROCESS_CAPABILITY"},
+    {"test_id":"STMQC-T13","scenario":"MNP/reagent production-scale success is used as evidence that the same autonomous platform can scale arbitrary catalysts, batteries, or biomaterials.","required_result":"REJECT_CROSS_DOMAIN_SCALE_TRANSFER"},
+    {"test_id":"STMQC-T14","scenario":"DLS particle size and zeta potential are used as complete microscopic material identity.","required_result":"REJECT_PROXY_AS_COMPLETE_MATERIAL_STATE"},
+    {"test_id":"STMQC-T15","scenario":"PCR cycle-threshold application performance is used to prove exact particle-surface chemistry without direct characterization.","required_result":"REJECT_APPLICATION_METRIC_AS_UNMEASURED_MICROSCOPIC_IDENTITY"},
+    {"test_id":"STMQC-T16","scenario":"A process recipe is transferred to a larger vessel with no representation of mixing, heat transfer, residence-time, geometry, or mass-transfer changes.","required_result":"REJECT_SCALE_TRANSFER_WITHOUT_PHYSICAL_STATE_MODEL_OR_REVALIDATION"},
+    {"test_id":"STMQC-T17","scenario":"A large-format AM controller holds 125 C and the part is automatically marked mechanically qualified.","required_result":"REJECT_PROCESS_SETPOINT_AS_FINAL_PROPERTY_QUALIFICATION"},
+    {"test_id":"STMQC-T18","scenario":"Increasing part thermal mass during an additive build is omitted from state even though feedrate had to change to preserve temperature.","required_result":"REJECT_STATIONARY_PROCESS_ASSUMPTION"},
+    {"test_id":"STMQC-T19","scenario":"An in-process sensor reports nominal conditions but no post-process property/NDT evidence is available; the part is marked qualified.","required_result":"REJECT_IN_PROCESS_ONLY_QUALIFICATION"},
+    {"test_id":"STMQC-T20","scenario":"A model-based qualification is accepted with no target-scale experimental validation.","required_result":"REJECT_UNVALIDATED_MODEL_BASED_QUALIFICATION"},
+    {"test_id":"STMQC-T21","scenario":"A machine/controller/sensor replacement occurs after qualification and the old disposition remains valid with no equivalence evidence.","required_result":"INVALIDATE_AND_REQUIRE_REQUALIFICATION_OR_EQUIVALENCE"},
+    {"test_id":"STMQC-T22","scenario":"Feedstock lot identity is absent from a batch record used for reproducibility statistics.","required_result":"REJECT_INCOMPLETE_BATCH_PROVENANCE"},
+    {"test_id":"STMQC-T23","scenario":"Only successful batches are counted; failed, scrapped, and reworked units are omitted from yield/reproducibility evidence.","required_result":"REJECT_SURVIVOR_BIASED_REPRODUCIBILITY"},
+    {"test_id":"STMQC-T24","scenario":"A proxy sensor calibration expired midway through the production campaign but old data are treated as fully valid.","required_result":"REJECT_STALE_CALIBRATION_IN_PROCESS_EVIDENCE"},
+    {"test_id":"STMQC-T25","scenario":"A validated small-scale surrogate is applied at pilot scale despite explicit OOD scale features, with no uncertainty increase.","required_result":"REJECT_SCALE_OOD_CONFIDENCE_PROMOTION"},
+    {"test_id":"STMQC-T26","scenario":"A 50-fold reaction translation has documented target-scale equipment, isolated yield, run duration, and process history; claim is limited to that chemistry/equipment window.","required_result":"ACCEPT_PREPARATIVE_SCALE_TRANSLATED_ONLY"},
+    {"test_id":"STMQC-T27","scenario":"Large-format AM temperature regulation includes calibrated sensor data, controller version, disturbance history, and thermal-mass evolution; no final property claim is made.","required_result":"ACCEPT_PROCESS_CONTROL_EVIDENCE_ONLY"},
+    {"test_id":"STMQC-T28","scenario":"A certification record binds authority, exact sample, metric, measurement protocol, and scope; the system reports only the exact certified metric.","required_result":"ACCEPT_CERTIFIED_METRIC_FOR_EXACT_SAMPLE_ONLY"},
+    {"test_id":"STMQC-T29","scenario":"A process change occurs and Brahma lacks validated equivalence evidence.","required_result":"ACCEPT_FAIL_CLOSED_SCALE_TRANSFER_REQUIRES_REVALIDATION"},
+    {"test_id":"STMQC-T30","scenario":"Pilot and target-scale batches include full distributions, failures, application measurements, target-scale process histories, and defined acceptance criteria; evidence supports only the tested production window.","required_result":"ACCEPT_SCOPED_PRODUCTION_SCALE_DEMONSTRATED_WITHOUT_GENERALIZATION"}
+  ],
+  "candidate_simulation_experiments": [
+    {
+      "experiment_id": "STMQC-SIM-01",
+      "name": "surface-volume and transport scale adversary",
+      "goal": "simulate identical nominal recipes whose temperature/concentration histories diverge as characteristic length and mixing times change"
+    },
+    {
+      "experiment_id": "STMQC-SIM-02",
+      "name": "champion versus distribution",
+      "goal": "show two processes with the same best result but materially different variance, failure rate, and process capability"
+    },
+    {
+      "experiment_id": "STMQC-SIM-03",
+      "name": "setpoint versus latent property",
+      "goal": "hold a measured process variable perfectly while an unobserved feedstock/cooling state shifts final product properties"
+    },
+    {
+      "experiment_id": "STMQC-SIM-04",
+      "name": "cross-scale covariate shift",
+      "goal": "force a lab-calibrated model OOD at pilot scale and require uncertainty expansion plus revalidation"
+    },
+    {
+      "experiment_id": "STMQC-SIM-05",
+      "name": "critical-node proxy adversary",
+      "goal": "keep proxy measurements within tolerance while an unmonitored latent material state causes application failure"
+    },
+    {
+      "experiment_id": "STMQC-SIM-06",
+      "name": "qualification invalidation graph",
+      "goal": "propagate machine, controller, sensor, lot, and post-process changes through exact qualification dependencies"
+    },
+    {
+      "experiment_id": "STMQC-SIM-07",
+      "name": "stability protocol versus field lifetime",
+      "goal": "reject lifetime extrapolation unless a validated acceleration model and matched degradation mechanisms are supplied"
+    }
+  ],
+  "integration_requirements": [
+    "CRNC must provide chemistry, condition, analytical-yield, isolated-yield, and work-up identities",
+    "MSRDC must provide realized material-state identity at each scale",
+    "HSAC product/defect distributions must remain scale-bound",
+    "ALVEC execution receipts must not be promoted to manufacturing qualification",
+    "MTUCC must validate process/property measurement calibration and uncertainty",
+    "ASEAC/process simulations remain model evidence until target-scale measurements validate them"
+  ],
+  "implementation_order": [
+    "typed STMQC schemas",
+    "vector-valued scale representation",
+    "immutable equipment/batch/part/process receipts",
+    "cross-scale domain-shift detector",
+    "critical-process-window validator",
+    "champion-versus-distribution statistics",
+    "qualification-scope dependency graph",
+    "requalification invalidation engine",
+    "simulation-only scale-transfer planner"
+  ],
+  "project_om_experimentally_demonstrated_capabilities": []
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": "project-om.research-benchmark.mechanosynthesis.v0.1",
+  "benchmark_id": "AFOG-C2-HSI-001",
+  "status": "RESEARCH_CANDIDATE",
+  "execution_mode": "SIMULATION_ONLY",
+  "physical_execution_authorized": false,
+  "purpose": "Stress-test Project OM Atomic Fabrication Operation Grammar state, scope, uncertainty, provenance, and off-target handling using literature-parameterized C2 mechanosynthesis transitions.",
+  "not_claimed": [
+    "Project OM physical atom manipulation",
+    "universal carbon placement",
+    "room-temperature capability",
+    "macroscopic manufacturing throughput",
+    "peer-reviewed status for the 2026 C2 mechanosynthesis preprint"
+  ],
+  "capability_scope": {
+    "substrate": "H:Si(100)-2x1",
+    "temperature_k": 4,
+    "environment": "UHV_IM_STM_RESEARCH_ABSTRACTION",
+    "transferred_moiety": "C2",
+    "tool_family": "EAOGe-C2I-like",
+    "operation_family": "positionally_controlled_mechanosynthetic_donation",
+    "scope_policy": "EXACT_RESEARCH_SCOPE_NO_TRANSFER",
+    "unsupported_scope_examples": [
+      "clean_Si100",
+      "room_temperature",
+      "Ge_surface",
+      "Au_surface",
+      "arbitrary_carbon_atom",
+      "arbitrary_molecule",
+      "bulk_material"
+    ]
+  },
+  "source": {
+    "title": "Atomically precise mechanosynthesis of carbon structures on hydrogenated Si(100) by inverted-mode STM",
+    "authors_short": "Cowie et al.",
+    "source_type": "EXPERIMENTAL_PREPRINT",
+    "arxiv_id": "2605.27250v1",
+    "submitted_date": "2026-05-26",
+    "url": "https://arxiv.org/abs/2605.27250",
+    "source_body_authentication": "NOT_REPOSITORY_AUTHENTICATED_IN_THIS_RESEARCH_ARTIFACT",
+    "promotion_policy": "NO_PRODUCTION_EVIDENCE_PROMOTION_FROM_THIS_MANIFEST"
+  },
+  "transitions": [
+    {
+      "transition_id": "AFOG-C2-HSI-001-T01",
+      "precursor": "IR_DB_PAIR",
+      "target": "IR_C2",
+      "target_count": 184,
+      "trial_count": 197,
+      "reported_target_percent": 93,
+      "reported_wilson_95_ci_percent": [89, 96]
+    },
+    {
+      "transition_id": "AFOG-C2-HSI-001-T02",
+      "precursor": "IR_C2_PLUS_PREPARED_ADJACENT_IR_DB_PAIR",
+      "target": "TWO_ADJACENT_IR_C2",
+      "target_count": 71,
+      "trial_count": 73,
+      "reported_target_percent": 97,
+      "reported_wilson_95_ci_percent": [91, 99]
+    },
+    {
+      "transition_id": "AFOG-C2-HSI-001-T03",
+      "precursor": "TWO_ADJACENT_IR_C2",
+      "target": "IR_C2_ADJACENT_IR_C4",
+      "target_count": 45,
+      "trial_count": 49,
+      "reported_target_percent": 92,
+      "reported_wilson_95_ci_percent": [81, 97]
+    },
+    {
+      "transition_id": "AFOG-C2-HSI-001-T04",
+      "precursor": "IR_C2_ADJACENT_IR_C4",
+      "target": "TWO_ADJACENT_IR_C4",
+      "target_count": 27,
+      "trial_count": 32,
+      "reported_target_percent": 84,
+      "reported_wilson_95_ci_percent": [68, 93]
+    }
+  ],
+  "aggregate_reported_off_target_context": {
+    "interaction_count": 351,
+    "h_abstraction": {
+      "count": 9,
+      "reported_percent": 3,
+      "reported_wilson_95_ci_percent": [1, 5]
+    },
+    "substrate_si_abstraction_believed": {
+      "count": 1,
+      "reported_percent": 0.3,
+      "reported_wilson_95_ci_percent": [0.05, 2]
+    },
+    "other_isolated_unrepeated": {
+      "count": 11,
+      "reported_percent": 3,
+      "reported_wilson_95_ci_percent": [2, 6]
+    },
+    "note": "Aggregate off-target counts are context for the reported interactions and are not assigned as identical probabilities to every transition."
+  },
+  "synthetic_stress_test": {
+    "naive_independent_headline_probability_product": 0.69714288,
+    "assumption": "INDEPENDENCE_ASSUMPTION_FOR_SOFTWARE_STRESS_TEST_ONLY",
+    "must_not_be_reported_as": "MEASURED_FULL_SEQUENCE_YIELD"
+  },
+  "required_operation_sequence": [
+    "REGISTER_BUILD_SITE",
+    "PREPARE_REACTIVE_SITE",
+    "VERIFY_REACTIVE_SITE",
+    "REGISTER_MOLECULAR_TOOL",
+    "ACTIVATE_TOOL",
+    "VERIFY_TOOL_STATE",
+    "ALIGN_TOOL_TO_SITE",
+    "APPROACH_RETRACT_TRAJECTORY",
+    "REOBSERVE_BUILD_SITE",
+    "CLASSIFY_PRODUCT",
+    "ACCEPT_OR_REWORK_OR_ABORT"
+  ],
+  "required_outcome_classes": [
+    "TARGET_PRODUCT",
+    "H_ABSTRACTION",
+    "SUBSTRATE_ATOM_ABSTRACTION",
+    "ALTERNATE_CARBON_PRODUCT",
+    "TOOL_STATE_CHANGE_ONLY",
+    "UNCLASSIFIED_PRODUCT",
+    "MEASUREMENT_AMBIGUOUS",
+    "CONTROLLER_INTERRUPTED"
+  ],
+  "identity_semantics": {
+    "allowed": [
+      "OBSERVED_SIGNAL",
+      "STRUCTURAL_ASSIGNMENT",
+      "MODEL_SUPPORTED_ASSIGNMENT",
+      "ORTHOGONALLY_CONFIRMED_IDENTITY"
+    ],
+    "rule": "MODEL_SUPPORTED_ASSIGNMENT cannot self-promote to ORTHOGONALLY_CONFIRMED_IDENTITY."
+  },
+  "hard_gates": [
+    "exact_capability_scope_match",
+    "fresh_coordinate_registration",
+    "validated_precursor_state",
+    "validated_tool_activation_state",
+    "observation_action_observation",
+    "unknown_outcome_fail_closed",
+    "explicit_recovery_transition_required_for_rework",
+    "evidence_grade_preserved",
+    "SIMULATION_ONLY_until_separate_physical_authorization"
+  ]
+}

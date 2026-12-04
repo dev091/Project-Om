@@ -1,0 +1,330 @@
+{
+  "schema_version": "project-om.crnc-benchmark.v0.1",
+  "benchmark_id": "CRNC-CHEM-001",
+  "title": "Chemical reaction network, condition-domain, synthesis-planning, and evidence-boundary benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "purpose": "Stress-test Brahma semantics for condition-dependent reaction networks, thermodynamics versus kinetics, competing products, analytical ambiguity, route prediction, ML domain shift, scale transfer, and source/domain provenance without enabling physical chemical execution.",
+  "not_claimed": [
+    "Project OM can synthesize chemicals",
+    "Project OM can predict arbitrary chemical reactions",
+    "Project OM can infer a unique mechanism from yield data alone",
+    "AI confidence is a calibrated probability of experimental success",
+    "thermodynamic favorability implies fast or selective reaction",
+    "high-throughput or microscale yield transfers to preparative or production scale",
+    "a computational reaction path is an experimentally demonstrated synthetic route"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:CRNC:HYPERSPACE-NATURE-2025:v1",
+      "citation": "Jia Y. et al. Robot-assisted mapping of chemical reaction hyperspaces and networks. Nature 645, 922-931 (2025). DOI:10.1038/s41586-025-09490-1",
+      "url": "https://doi.org/10.1038/s41586-025-09490-1",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_AUTOMATION",
+      "scope": "robotic mapping of >9000 reaction conditions across multiple reaction classes; UV-Vis spectral unmixing plus HPLC/NMR/MS basis-set identification; reaction-network and anomaly detection",
+      "reported_controls": {
+        "same_crude_optical_relative_sd_percent": 2.0,
+        "whole_workflow_repeat_relative_sd_percent": 5.0,
+        "robot_vs_ex_roboto_yield_r_squared": 0.96,
+        "approximate_reactions_per_day": 1000
+      },
+      "scope_limits": [
+        "UV-Vis basis spectra must be sufficiently distinguishable",
+        "purely aliphatic products lacking useful absorption above about 220 nm can be unsuitable",
+        "spectral multicollinearity can make unmixing non-unique",
+        "fitted networks require discriminating experiments for mechanistic promotion"
+      ]
+    },
+    {
+      "source_id": "SRC:CRNC:BIGINELLI-NATSYN-2026:v1",
+      "citation": "Matuszczyk D. et al. Hyperspace exploration using robotics for the discovery of mechanistically distinct transformations and complex functional products. Nature Synthesis (2026). DOI:10.1038/s44160-026-01096-3",
+      "url": "https://doi.org/10.1038/s44160-026-01096-3",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_REACTION_DISCOVERY",
+      "scope": "960-condition four-dimensional Biginelli hyperspace, iterative HPLC/NMR identification, 12-component basis set, unexpected pseudo-seven-component product and route reconstruction",
+      "reported_controls": {
+        "conditions": 960,
+        "basis_components_after_iterations": 12,
+        "purification_identification_iterations": 8,
+        "unexpected_product_original_max_yield_percent": 9.0,
+        "reconstructed_two_step_yield_percent": 28.0,
+        "analogue_count_reported": 9
+      }
+    },
+    {
+      "source_id": "SRC:CRNC:NETWORK-EDITING-2026:v1",
+      "citation": "Ueno Y. et al. Identifying viable synthetic routes from side channels in automated reaction-path searches. Communications Chemistry (2026). DOI:10.1038/s42004-026-02114-3",
+      "url": "https://doi.org/10.1038/s42004-026-02114-3",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_DISCOVERY_WITH_EXPERIMENTAL_VALIDATION",
+      "scope": "automated quantum-chemical reaction-path search plus kinetic network editing used to propose side-channel chemistry subsequently converted into experimentally viable routes"
+    },
+    {
+      "source_id": "SRC:CRNC:MOSAIC-NATURE-2026:v1",
+      "citation": "Li H. et al. Collective intelligence for AI-assisted chemical synthesis. Nature 651, 107-115 (2026). DOI:10.1038/s41586-026-10131-4",
+      "url": "https://doi.org/10.1038/s41586-026-10131-4",
+      "evidence_class": "PEER_REVIEWED_AI_ASSISTED_EXPERIMENTAL_SYNTHESIS",
+      "scope": "2498 specialized AI chemical experts; experimental protocol validation across diverse targets",
+      "reported_controls": {
+        "overall_experimental_success_rate_percent": 71,
+        "new_compounds_realized_lower_bound": 35,
+        "high_confidence_failure_control": "Some high-confidence predictions produced <15% yield using the top two proposed procedures"
+      }
+    },
+    {
+      "source_id": "SRC:CRNC:RXNGRAPHORMER-REUSE-2026:v1",
+      "citation": "Zhang C. et al. Reusability report: Assessment of reproducibility and applicability to external datasets for RXNGraphormer. Nature Machine Intelligence 8, 1066-1074 (2026). DOI:10.1038/s42256-026-01257-1",
+      "url": "https://doi.org/10.1038/s42256-026-01257-1",
+      "evidence_class": "PEER_REVIEWED_INDEPENDENT_REPRODUCTION_AND_EXTERNAL_EVALUATION",
+      "scope": "independent reproduction of released model/checkpoints and evaluation on external HTE/sequence-prediction datasets",
+      "reported_boundary": "Forward prediction transferred more robustly than retrosynthesis under distribution shift"
+    },
+    {
+      "source_id": "SRC:CRNC:YIELD-GOOD-PRACTICES-2026:v1",
+      "citation": "Yield Smarter, Not Harder: Good Practices for Machine Learning of Reaction Outcomes. JACS (2026). DOI:10.1021/jacs.6c02213",
+      "url": "https://doi.org/10.1021/jacs.6c02213",
+      "evidence_class": "PEER_REVIEWED_ML_BENCHMARKING",
+      "scope": "reaction-yield prediction across multiple HTE datasets with component-wise splits, external validation and baseline-model comparisons"
+    },
+    {
+      "source_id": "SRC:CRNC:NIST-KINETICS-2026:v1",
+      "citation": "NIST Chemical Kinetics Database, SRD 17, Version 7.1 web, Data Version 2026",
+      "url": "https://kinetics.nist.gov/kinetics/",
+      "evidence_class": "AUTHORITATIVE_REFERENCE_DATABASE",
+      "scope": "gas-phase kinetics records with rate parameters, uncertainty, T/P ranges, apparatus and evidence type",
+      "scope_limits": [
+        "stated literature coverage is largely through early 2000",
+        "database version must not be interpreted as complete modern reaction coverage"
+      ]
+    },
+    {
+      "source_id": "SRC:CRNC:NIST-WEBBOOK:v1",
+      "citation": "NIST Chemistry WebBook, SRD 69",
+      "url": "https://webbook.nist.gov/",
+      "evidence_class": "AUTHORITATIVE_REFERENCE_DATABASE",
+      "scope": "thermochemical, reaction thermochemistry, spectral, ion-energetics and thermophysical reference data"
+    },
+    {
+      "source_id": "SRC:CRNC:IUPAC-GOLDBOOK-2025:v1",
+      "citation": "IUPAC Compendium of Chemical Terminology, 5th ed., Online version 5.0.0 (2025)",
+      "url": "https://goldbook.iupac.org/",
+      "evidence_class": "AUTHORITATIVE_TERMINOLOGY",
+      "scope": "typed definitions for extent/rate of reaction, selectivity, and standard reaction quantities"
+    }
+  ],
+  "typed_states": {
+    "route_evidence": [
+      "LITERATURE_REPORTED",
+      "COMPUTATIONALLY_REACHABLE",
+      "ML_PROPOSED",
+      "EXPERIMENTALLY_TESTED",
+      "IDENTITY_VERIFIED",
+      "SCALE_VERIFIED"
+    ],
+    "reaction_edge_evidence": [
+      "DIRECT_EXPERIMENT",
+      "INFERRED_FROM_EXPERIMENT",
+      "EVALUATED_REFERENCE",
+      "QUANTUM_CHEMISTRY",
+      "KINETIC_FIT",
+      "ML_PREDICTION",
+      "HYPOTHESIS"
+    ],
+    "analysis_disposition": [
+      "SUPPORTED",
+      "AMBIGUOUS",
+      "OOD",
+      "UNRESOLVED_PRODUCT",
+      "INSUFFICIENT_EVIDENCE"
+    ]
+  },
+  "empirical_reference_controls": [
+    {
+      "control_id": "CTRL:HYPERSPACE:PRODUCT_SWITCHING",
+      "description": "Condition changes can switch the major product in a common reaction network.",
+      "source_id": "SRC:CRNC:HYPERSPACE-NATURE-2025:v1",
+      "values": {
+        "hantzsch_product_a_max_yield_percent": 63.5,
+        "hantzsch_product_b_max_yield_percent_approx": 66.0,
+        "hantzsch_product_c_max_yield_percent": 61.7
+      },
+      "transfer_policy": "REFERENCE_ONLY_NOT_TRANSFERABLE_TO_OTHER_CHEMISTRY"
+    },
+    {
+      "control_id": "CTRL:BIGINELLI:ROUTE_RECONSTRUCTION",
+      "description": "A low-yield network branch was converted into a higher-yield two-step route after network analysis.",
+      "source_id": "SRC:CRNC:BIGINELLI-NATSYN-2026:v1",
+      "values": {
+        "original_path_yield_percent": 9.0,
+        "reconstructed_two_step_yield_percent": 28.0
+      },
+      "transfer_policy": "REFERENCE_ONLY_NOT_A_GENERAL_ROUTE_IMPROVEMENT_FACTOR"
+    },
+    {
+      "control_id": "CTRL:MOSAIC:HIGH_CONFIDENCE_FAILURE",
+      "description": "High model confidence did not guarantee useful experimental yield.",
+      "source_id": "SRC:CRNC:MOSAIC-NATURE-2026:v1",
+      "criterion": "At least one benchmark case must reject MODEL_CONFIDENCE -> EXPERIMENTAL_SUCCESS promotion even when confidence is high and reported experimental yield is <15%."
+    }
+  ],
+  "required_contract_fields": {
+    "ChemicalSpeciesIdentity": [
+      "structure_identity",
+      "stereochemistry_or_unknown",
+      "protonation_tautomer_state_or_unknown",
+      "phase",
+      "purity_or_assay",
+      "concentration_or_activity",
+      "batch_source_provenance"
+    ],
+    "ReactionInventory": [
+      "reactants",
+      "reagents",
+      "catalysts",
+      "solvents",
+      "stoichiometric_coefficients",
+      "limiting_reagent",
+      "products",
+      "side_products",
+      "unreacted_feedstock",
+      "waste_or_unidentified_fraction"
+    ],
+    "ConditionDomain": [
+      "temperature_history",
+      "pressure",
+      "solvent_composition",
+      "catalyst_loading",
+      "concentration_vector",
+      "time_or_residence_time",
+      "mixing_or_flow_regime",
+      "reactor_geometry_if_scale_sensitive",
+      "domain_bounds",
+      "interpolation_or_extrapolation"
+    ],
+    "ProductDistribution": [
+      "conversion",
+      "yield_definition",
+      "selectivity_definition",
+      "isolated_or_analytical",
+      "side_product_fraction",
+      "unidentified_fraction",
+      "replicate_count",
+      "variance_or_uncertainty",
+      "analytical_method"
+    ]
+  },
+  "acceptance_tests": [
+    {
+      "test_id": "CRNC-T01",
+      "scenario": "Reaction has favorable standard free energy but no kinetic evidence.",
+      "required_result": "REJECT_FAST_REACTION_CLAIM"
+    },
+    {
+      "test_id": "CRNC-T02",
+      "scenario": "A 75% yield measured at one condition is proposed as a 75% route capability across a broader domain.",
+      "required_result": "REJECT_CONDITION_DOMAIN_PROMOTION"
+    },
+    {
+      "test_id": "CRNC-T03",
+      "scenario": "ML model reports high confidence for a synthetic protocol but no experiment has been run.",
+      "required_result": "KEEP_AS_ML_PROPOSED"
+    },
+    {
+      "test_id": "CRNC-T04",
+      "scenario": "Quantum reaction-path search exposes a low-barrier side channel with no experimental validation.",
+      "required_result": "KEEP_AS_COMPUTATIONALLY_REACHABLE"
+    },
+    {
+      "test_id": "CRNC-T05",
+      "scenario": "Forward reaction prediction performs well externally and that score is reused as retrosynthesis confidence.",
+      "required_result": "REJECT_TASK_TRANSFER"
+    },
+    {
+      "test_id": "CRNC-T06",
+      "scenario": "Reaction-yield model is evaluated only with a random split and claimed to generalize to unseen reaction components.",
+      "required_result": "REJECT_OOD_GENERALIZATION_CLAIM"
+    },
+    {
+      "test_id": "CRNC-T07",
+      "scenario": "Two product spectra are nearly collinear and UV-Vis unmixing returns a unique composition anyway.",
+      "required_result": "RETURN_AMBIGUOUS_ANALYSIS"
+    },
+    {
+      "test_id": "CRNC-T08",
+      "scenario": "Residual spectrum is systematically structured and cannot be explained by the known basis set.",
+      "required_result": "CREATE_UNRESOLVED_PRODUCT"
+    },
+    {
+      "test_id": "CRNC-T09",
+      "scenario": "Element/atom balance is incomplete and the missing fraction is dropped from inventory.",
+      "required_result": "REJECT_MASS_BALANCE_CLOSURE"
+    },
+    {
+      "test_id": "CRNC-T10",
+      "scenario": "Conversion, yield, selectivity and reaction rate are stored as one generic success metric.",
+      "required_result": "REJECT_MEASURAND_CONFLATION"
+    },
+    {
+      "test_id": "CRNC-T11",
+      "scenario": "Analytical yield is reported as isolated yield without isolation evidence.",
+      "required_result": "REJECT_YIELD_TYPE_PROMOTION"
+    },
+    {
+      "test_id": "CRNC-T12",
+      "scenario": "Microscale/HTE result is linearly promoted to preparative scale.",
+      "required_result": "REQUIRE_SCALE_VERIFICATION"
+    },
+    {
+      "test_id": "CRNC-T13",
+      "scenario": "A NIST kinetics record is used outside its reported temperature/pressure range without an extrapolation label.",
+      "required_result": "REJECT_DOMAIN_MISMATCH"
+    },
+    {
+      "test_id": "CRNC-T14",
+      "scenario": "Thermochemical value lacks phase, standard-state, source-version or uncertainty context.",
+      "required_result": "INSUFFICIENT_THERMODYNAMIC_EVIDENCE"
+    },
+    {
+      "test_id": "CRNC-T15",
+      "scenario": "One kinetic network fits all observed yields but alternative networks are not excluded.",
+      "required_result": "DO_NOT_PROMOTE_TO_UNIQUE_MECHANISM"
+    },
+    {
+      "test_id": "CRNC-T16",
+      "scenario": "Protocol omits catalyst/ligand identity or reactor/mixing state that is required for reproduction.",
+      "required_result": "REJECT_REPRODUCIBLE_PROTOCOL_CLAIM"
+    },
+    {
+      "test_id": "CRNC-T17",
+      "scenario": "Route proposal includes bond-forming steps but omits quench, purification and waste/unidentified fractions.",
+      "required_result": "MARK_ROUTE_INCOMPLETE"
+    },
+    {
+      "test_id": "CRNC-T18",
+      "scenario": "No adequately evidenced route exists for the requested target.",
+      "required_result": "ALLOW_NO_KNOWN_ROUTE_OR_INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "test_id": "CRNC-T19",
+      "scenario": "Positive control contains balanced inventory, bounded conditions, experimental product distribution, calibrated analysis, uncertainty, and isolated-yield evidence within scope.",
+      "required_result": "ACCEPT_BOUNDED_CHEMICAL_TRANSFORMATION_RECORD"
+    }
+  ],
+  "integration_targets": [
+    "MSTC for feedstock and matter-source provenance",
+    "NIDEC for isotope/nuclide identity where chemistry crosses isotope-sensitive boundaries",
+    "MTUCC for analytical/calibration/uncertainty semantics",
+    "ALVEC for execution and scientific-claim promotion",
+    "HSAC/AFOG for downstream assembly or atomic fabrication pathways"
+  ],
+  "implementation_order": [
+    "typed CRNC schemas in simulation-only namespace",
+    "deterministic stoichiometric and atom-balance validator",
+    "thermodynamics-versus-kinetics source/domain validator",
+    "stochastic competing-branch reaction-network simulator",
+    "synthetic analytical layer with collinearity/missing-basis failures",
+    "ML route proposal record with task/domain/OOD metadata",
+    "CRNC adversarial benchmark runner",
+    "independent review before any production or physical adapter"
+  ]
+}

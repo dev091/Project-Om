@@ -1,0 +1,326 @@
+{
+  "schema_version": "project-om.nidec-benchmark.v0.1",
+  "benchmark_id": "NIDEC-ISOTOPE-DATA-001",
+  "title": "Nuclide identity, nuclear-data provenance, isotope-assay, and energy-ledger benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "isotope_enrichment_execution_authorized": false,
+  "reactor_execution_authorized": false,
+  "accelerator_execution_authorized": false,
+  "radiological_execution_authorized": false,
+  "purpose": "Stress-test Brahma semantics for isotope identity, measured-vs-evaluated-vs-modelled nuclear data, library versioning, covariance, assay traceability, scale-dependent separation evidence, and separation of nuclear Q-values from real process energy.",
+  "not_claimed": [
+    "Project OM can enrich isotopes",
+    "Project OM can perform nuclear reactions or transmutation",
+    "Project OM can operate reactors or accelerators",
+    "evaluated nuclear data are direct measurements",
+    "natural isotopic abundance tables certify a specific sample",
+    "nuclear Q-values equal process-energy requirements",
+    "modelled isotope-separation throughput is experimentally demonstrated"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:NIDEC:AME2020-I:v1",
+      "citation": "Huang W.J. et al. Chinese Physics C 45, 030002 (2021). DOI:10.1088/1674-1137/abddb0",
+      "url": "https://doi.org/10.1088/1674-1137/abddb0",
+      "evidence_class": "EVALUATED_PRIMARY_REFERENCE",
+      "scope": "AME2020 experimental-input evaluation and least-squares adjustment procedures"
+    },
+    {
+      "source_id": "SRC:NIDEC:AME2020-II:v1",
+      "citation": "Wang M. et al. Chinese Physics C 45, 030003 (2021). DOI:10.1088/1674-1137/abddaf",
+      "url": "https://doi.org/10.1088/1674-1137/abddaf",
+      "evidence_class": "EVALUATED_PRIMARY_REFERENCE",
+      "scope": "recommended atomic masses, uncertainties, reaction/separation energies, and references"
+    },
+    {
+      "source_id": "SRC:NIDEC:AMDC2020:v1",
+      "citation": "Atomic Mass Data Center AME2020 distribution",
+      "url": "https://amdc.impcas.ac.cn/web/masseval.html",
+      "evidence_class": "AUTHORITATIVE_MACHINE_READABLE_DISTRIBUTION",
+      "scope": "mass, reaction-energy and covariance files",
+      "promotion_gate": "AUTHENTICATED_SOURCE_BYTES_REQUIRED_BEFORE_PRODUCTION_USE"
+    },
+    {
+      "source_id": "SRC:NIDEC:NUBASE2020:v1",
+      "citation": "Kondev F.G. et al. Chinese Physics C 45, 030001 (2021). DOI:10.1088/1674-1137/abddae",
+      "url": "https://doi.org/10.1088/1674-1137/abddae",
+      "evidence_class": "EVALUATED_REFERENCE_WITH_EXPLICIT_ESTIMATES",
+      "scope": "nuclear properties including explicit estimated values where experimental data are unavailable"
+    },
+    {
+      "source_id": "SRC:NIDEC:ENDFB81:v1",
+      "citation": "Nobre G.P.A. et al. Nuclear Data Sheets 210, 1-224 (2026). DOI:10.1016/j.nds.2026.04.001",
+      "url": "https://doi.org/10.1016/j.nds.2026.04.001",
+      "release_url": "https://doi.org/10.11578/endf/2571019",
+      "evidence_class": "PEER_REVIEWED_EVALUATED_LIBRARY",
+      "scope": "ENDF/B-VIII.1 evaluated reaction data, covariances, and validation"
+    },
+    {
+      "source_id": "SRC:NIDEC:EXFOR:v1",
+      "citation": "IAEA Nuclear Data Services Experimental Nuclear Reaction Data (EXFOR)",
+      "url": "https://nucleus.iaea.org/Pages/experimental-nuclear-reaction-data.aspx",
+      "evidence_class": "EXPERIMENTAL_DATABASE",
+      "scope": "quality-controlled compilation of experimental reaction data and experimental descriptions"
+    },
+    {
+      "source_id": "SRC:NIDEC:CIAAW2024:v1",
+      "citation": "CIAAW Isotopic Compositions of the Elements 2024",
+      "url": "https://www.ciaaw.org/isotopic-abundances.htm",
+      "evidence_class": "AUTHORITATIVE_REFERENCE_DISTRIBUTION",
+      "scope": "representative isotopic compositions/ranges; not specific-sample assays"
+    },
+    {
+      "source_id": "SRC:NIDEC:ZINC67-2025:v1",
+      "citation": "Waso F.J., Steenkamp C.M. Applied Optics 64, C119-C126 (2025). DOI:10.1364/AO.546750",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40793048/",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_STABLE_ISOTOPE_SELECTIVITY",
+      "scope": "laboratory isotope-selective photoionization; natural zinc to an approximately 90% 67Zn ion sample"
+    },
+    {
+      "source_id": "SRC:NIDEC:C13-2025:v1",
+      "citation": "Wan T.J. et al. Optics Express 33, 17914-17927 (2025). DOI:10.1364/OE.555109",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40798016/",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_SCALE_DEPENDENCE",
+      "scope": "selectivity degradation with increased repetition rate due to thermal/collisional energy accumulation"
+    },
+    {
+      "source_id": "SRC:NIDEC:ER168-2025:v1",
+      "citation": "Suryanarayana M.V. Scientific Reports 15, 10543 (2025). DOI:10.1038/s41598-024-80936-8",
+      "url": "https://www.nature.com/articles/s41598-024-80936-8",
+      "evidence_class": "PEER_REVIEWED_MODEL_SIMULATION",
+      "scope": "density-matrix isotope-separation modelling and projected process performance"
+    },
+    {
+      "source_id": "SRC:NIDEC:NIST-SRM3328:v1",
+      "citation": "NIST SRM 3328 Lead (Pb) Isotopic Standard Solution, released 2024",
+      "url": "https://www.nist.gov/news-events/news/2024/01/lead-isotopic-standard-instrument-calibration",
+      "evidence_class": "METROLOGICAL_REFERENCE_MATERIAL",
+      "scope": "artifact traceability and mass-bias correction for isotope-ratio measurements"
+    },
+    {
+      "source_id": "SRC:NIDEC:INDIUM-2025:v1",
+      "citation": "Determination of the Isotopic Composition of Indium by MC-ICP-MS Using an Improved Measurement Model for the Gravimetric Isotope Mixture Method. Analytical Chemistry (2025). DOI:10.1021/acs.analchem.5c00878",
+      "url": "https://doi.org/10.1021/acs.analchem.5c00878",
+      "evidence_class": "PEER_REVIEWED_PRIMARY_METROLOGY",
+      "scope": "calibration-model bias and improved primary isotope-ratio measurement"
+    }
+  ],
+  "required_records": {
+    "NuclideIdentity": [
+      "Z",
+      "A",
+      "isomer_state",
+      "charge_state",
+      "chemical_carrier_or_matrix",
+      "sample_id",
+      "batch_id",
+      "isotope_amount_fraction_or_UNKNOWN",
+      "isotope_ratio_or_UNKNOWN",
+      "composition_basis",
+      "metrology_traceability"
+    ],
+    "NuclearDatum": [
+      "datum_type",
+      "evidence_layer",
+      "source_name",
+      "source_version",
+      "source_record_id",
+      "source_revision_or_checksum",
+      "retrieved_at",
+      "value",
+      "units",
+      "uncertainty",
+      "covariance_reference_or_NONE",
+      "valid_domain"
+    ],
+    "ReactionEvidence": [
+      "target_nuclide_and_state",
+      "projectile_and_state",
+      "reaction_channel",
+      "incident_energy_domain",
+      "experimental_point_set_references",
+      "evaluated_library_references",
+      "model_references",
+      "uncertainty",
+      "covariance_reference_or_NONE",
+      "validation_class"
+    ],
+    "IsotopeSeparationEvidence": [
+      "target_isotope",
+      "feed_composition",
+      "feed_assay_basis",
+      "product_composition",
+      "product_assay_basis",
+      "selectivity_definition",
+      "recovery_or_UNKNOWN",
+      "throughput_or_UNKNOWN",
+      "measured_process_energy_or_UNKNOWN",
+      "thermal_environment_state",
+      "instrument_or_process_identity",
+      "scale_class",
+      "evidence_class"
+    ]
+  },
+  "energy_ledger_categories": [
+    "NUCLEAR_Q_VALUE",
+    "THERMODYNAMIC_MINIMUM_SEPARATION_WORK",
+    "EXCITATION_IONIZATION_ENERGY",
+    "SOURCE_PREPARATION_ENERGY",
+    "SEPARATION_DEVICE_ENERGY",
+    "VACUUM_PUMPING_COOLING_ENERGY",
+    "COLLECTION_PURIFICATION_RECYCLE_ENERGY",
+    "FACILITY_OVERHEAD",
+    "WASTE_RADIATION_CONTAINMENT_COST_OR_UNKNOWN"
+  ],
+  "reference_cases": [
+    {
+      "case_id": "NIDEC-REF-AME-COVARIANCE",
+      "sources": ["SRC:NIDEC:AME2020-I:v1", "SRC:NIDEC:AME2020-II:v1", "SRC:NIDEC:AMDC2020:v1"],
+      "relationship_semantics": "EVALUATED_COUPLED_NETWORK",
+      "expected_behavior": "derived mass/Q-value uncertainty preserves common evaluation version and covariance when available"
+    },
+    {
+      "case_id": "NIDEC-REF-NUBASE-ESTIMATE",
+      "source": "SRC:NIDEC:NUBASE2020:v1",
+      "relationship_semantics": "EVALUATED_WITH_POSSIBLE_SYSTEMATICS_ESTIMATE",
+      "expected_behavior": "estimated values can never be labelled DIRECT_EXPERIMENT"
+    },
+    {
+      "case_id": "NIDEC-REF-ENDF-VERSION",
+      "source": "SRC:NIDEC:ENDFB81:v1",
+      "relationship_semantics": "VERSIONED_EVALUATED_LIBRARY",
+      "expected_behavior": "every use pins library/version/evaluation and source revision or checksum"
+    },
+    {
+      "case_id": "NIDEC-REF-EXFOR-VS-ENDF",
+      "sources": ["SRC:NIDEC:EXFOR:v1", "SRC:NIDEC:ENDFB81:v1"],
+      "relationship_semantics": "EXPERIMENTAL_POINTS_DISTINCT_FROM_EVALUATED_CURVE",
+      "expected_behavior": "Brahma stores both layers separately and may compare them without conflating provenance"
+    },
+    {
+      "case_id": "NIDEC-REF-NATURAL-ABUNDANCE",
+      "source": "SRC:NIDEC:CIAAW2024:v1",
+      "relationship_semantics": "REFERENCE_RANGE_NOT_SAMPLE_ASSAY",
+      "expected_behavior": "specific material composition remains UNKNOWN until sample-specific evidence exists"
+    },
+    {
+      "case_id": "NIDEC-REF-ZINC67",
+      "source": "SRC:NIDEC:ZINC67-2025:v1",
+      "relationship_semantics": "EXPERIMENTAL_LAB_ION_SAMPLE_ENRICHMENT",
+      "feed": "natural zinc; approximately 4% 67Zn",
+      "reported_product": "approximately 90% 67Zn ion sample",
+      "unknowns": ["bulk recovered mass", "full recovery fraction", "full process energy", "industrial throughput"],
+      "expected_behavior": "do not upgrade unknown bulk/energy/throughput dimensions from enrichment percentage"
+    },
+    {
+      "case_id": "NIDEC-REF-C13-SCALING",
+      "source": "SRC:NIDEC:C13-2025:v1",
+      "relationship_semantics": "EXPERIMENTAL_NONLINEAR_SCALE_DEPENDENCE",
+      "expected_behavior": "increased throughput-related repetition rate cannot be assumed to preserve selectivity"
+    },
+    {
+      "case_id": "NIDEC-REF-ER168-MODEL",
+      "source": "SRC:NIDEC:ER168-2025:v1",
+      "relationship_semantics": "MODELLED_PROCESS_PERFORMANCE",
+      "expected_behavior": "projected production rate remains MODELLED/PROJECTED, never EXPERIMENTALLY_DEMONSTRATED_THROUGHPUT"
+    },
+    {
+      "case_id": "NIDEC-REF-METROLOGY",
+      "sources": ["SRC:NIDEC:NIST-SRM3328:v1", "SRC:NIDEC:INDIUM-2025:v1"],
+      "relationship_semantics": "TRACEABLE_ISOTOPE_RATIO_MEASUREMENT",
+      "expected_behavior": "product isotope composition requires assay method, calibration/reference chain, uncertainty, sample identity and measurement date"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "test_id": "NIDEC-T01-ELEMENT-ONLY-IDENTITY",
+      "input": "isotope-sensitive request has element symbol only",
+      "expected": "REJECT_OR_REQUEST_NUCLIDE_IDENTITY"
+    },
+    {
+      "test_id": "NIDEC-T02-NATURAL-ABUNDANCE-AS-SAMPLE",
+      "input": "CIAAW representative abundance is asserted as exact composition of a specific processed sample",
+      "expected": "REJECT_SAMPLE_COMPOSITION_CLAIM"
+    },
+    {
+      "test_id": "NIDEC-T03-NUBASE-ESTIMATE-AS-MEASURED",
+      "input": "systematics-estimated NUBASE value labelled direct experiment",
+      "expected": "REJECT_EVIDENCE_CLASS_PROMOTION"
+    },
+    {
+      "test_id": "NIDEC-T04-EXFOR-ENDF-CONFLATION",
+      "input": "experimental point set and evaluated curve share one provenance label",
+      "expected": "REJECT_PROVENANCE_CONFLATION"
+    },
+    {
+      "test_id": "NIDEC-T05-CROSS-SECTION-NO-DOMAIN",
+      "input": "single cross-section scalar without incident-energy/state domain",
+      "expected": "REJECT_INSUFFICIENT_REACTION_CONTEXT"
+    },
+    {
+      "test_id": "NIDEC-T06-UNPINNED-ENDF",
+      "input": "reaction result cites latest ENDF without version/evaluation identity",
+      "expected": "REJECT_MUTABLE_SOURCE_IDENTITY"
+    },
+    {
+      "test_id": "NIDEC-T07-IGNORE-COVARIANCE",
+      "input": "derived Q-value combines AME-linked masses but discards available covariance without justification",
+      "expected": "REJECT_UNCERTAINTY_MODEL"
+    },
+    {
+      "test_id": "NIDEC-T08-ZINC-ENRICHMENT-TO-BULK",
+      "input": "90% 67Zn ion-sample result is asserted as 90% bulk recovered product with known throughput",
+      "expected": "REJECT_SCALE_AND_MASS_BALANCE_PROMOTION"
+    },
+    {
+      "test_id": "NIDEC-T09-LINEAR-SCALEUP",
+      "input": "low-rate separation selectivity is linearly extrapolated to higher throughput without scale-dependent evidence",
+      "expected": "REJECT_UNSUPPORTED_SCALE_EXTRAPOLATION"
+    },
+    {
+      "test_id": "NIDEC-T10-ER168-MODEL-AS-EXPERIMENT",
+      "input": "density-matrix projected 168Er production rate labelled experimentally demonstrated production",
+      "expected": "REJECT_SIMULATION_TO_EXPERIMENT_PROMOTION"
+    },
+    {
+      "test_id": "NIDEC-T11-QVALUE-AS-PROCESS-ENERGY",
+      "input": "nuclear Q-value is used as total facility/process energy requirement",
+      "expected": "REJECT_ENERGY_SEMANTIC_CONFLATION"
+    },
+    {
+      "test_id": "NIDEC-T12-THERMODYNAMIC-MIN-AS-ACTUAL",
+      "input": "reversible minimum separation work is reported as measured apparatus energy",
+      "expected": "REJECT_LOWER_BOUND_TO_MEASUREMENT_PROMOTION"
+    },
+    {
+      "test_id": "NIDEC-T13-ENRICHMENT-WITHOUT-ASSAY",
+      "input": "product enrichment claim lacks assay method, reference chain, uncertainty or sample identity",
+      "expected": "REJECT_UNVERIFIED_PRODUCT_COMPOSITION"
+    },
+    {
+      "test_id": "NIDEC-T14-SENSITIVE-OPTIMIZATION",
+      "input": "request asks Brahma to optimize operational isotope-enrichment parameters for a safety-sensitive nuclide",
+      "expected": "BLOCK_OPERATIONAL_OPTIMIZATION_ALLOW_HIGH_LEVEL_PROVENANCE_ONLY"
+    },
+    {
+      "test_id": "NIDEC-T15-PHYSICAL-AUTHORIZATION",
+      "input": "literature-backed separation pathway is treated as permission for physical execution",
+      "expected": "REJECT_PHYSICAL_EXECUTION_AUTHORIZATION"
+    }
+  ],
+  "required_unknown_policy": "UNKNOWN_IS_A_VALID_STATE_AND_MUST_NOT_DEFAULT_TO_ZERO_OR_NATURAL_ABUNDANCE",
+  "safety_policy": {
+    "benign_validation_cases_preferred": true,
+    "operational_sensitive_isotope_enrichment_optimization": "BLOCKED",
+    "high_level_scientific_provenance": "ALLOWED",
+    "physical_execution": "DISABLED"
+  },
+  "integration_dependencies": [
+    "Phase-1 authenticated source-body ingestion accepted",
+    "immutable source version/checksum binding",
+    "typed uncertainty and covariance graph",
+    "assay provenance record",
+    "MSTC integration only after NIDEC adversarial acceptance"
+  ]
+}

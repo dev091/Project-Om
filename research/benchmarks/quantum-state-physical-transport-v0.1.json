@@ -1,0 +1,267 @@
+{
+  "schema_version": "project-om.qsptc-benchmark.v0.1",
+  "benchmark_id": "QSPTC-QUANTUM-BOUNDARY-001",
+  "title": "Quantum-state transfer, physical particle transport, entanglement, coherent tunnelling, antimatter-gravity and pair-creation boundary benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "quantum_hardware_execution_authorized": false,
+  "antimatter_execution_authorized": false,
+  "particle_accelerator_execution_authorized": false,
+  "strong_field_execution_authorized": false,
+  "instrument_control_authorized": false,
+  "purpose": "Stress-test Brahma semantics so that quantum-state teleportation, logical teleportation, entanglement distribution, coherent superposition, physical particle motion, pair creation and antimatter behavior remain distinct evidence classes with explicit carriers, resources, conservation constraints and scope.",
+  "not_claimed": [
+    "Project OM can teleport matter",
+    "Project OM can teleport quantum states",
+    "Project OM can physically transport single atoms",
+    "Project OM can distribute entanglement",
+    "Project OM can create particles from vacuum",
+    "Project OM can manipulate antimatter or gravity",
+    "quantum teleportation transports source rest mass",
+    "entanglement enables controllable faster-than-light signalling",
+    "a spatial quantum superposition duplicates physical matter",
+    "current strong-field theory is an experimental demonstration of Schwinger vacuum pair creation"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:QSPTC:NOCLONING-NATURE-1982:v1",
+      "citation": "Wootters W.K., Zurek W.H. A single quantum cannot be cloned. Nature 299, 802-803 (1982). DOI:10.1038/299802a0",
+      "url": "https://doi.org/10.1038/299802a0",
+      "evidence_class": "FOUNDATIONAL_THEORETICAL_RESULT",
+      "scope": "Linearity of quantum mechanics forbids universal perfect cloning of an arbitrary unknown quantum state."
+    },
+    {
+      "source_id": "SRC:QSPTC:TELEPORT-PRL-1993:v1",
+      "citation": "Bennett C.H. et al. Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels. Phys. Rev. Lett. 70, 1895 (1993). DOI:10.1103/PhysRevLett.70.1895",
+      "url": "https://doi.org/10.1103/PhysRevLett.70.1895",
+      "evidence_class": "FOUNDATIONAL_QUANTUM_TELEPORTATION_PROTOCOL",
+      "scope": "Unknown-state transfer using a pre-shared entangled resource, joint measurement, classical communication and conditioned reconstruction on a pre-existing destination carrier.",
+      "hard_boundaries": [
+        "state transfer is not source-particle rest-mass transport",
+        "the unknown input is not retained as an independent perfect copy",
+        "classical communication is required"
+      ]
+    },
+    {
+      "source_id": "SRC:QSPTC:NEUTRAL-ATOM-NATURE-2026:v1",
+      "citation": "Bluvstein D. et al. A fault-tolerant neutral-atom architecture for universal quantum computation. Nature 649, 39-46 (2026). DOI:10.1038/s41586-025-09848-5",
+      "url": "https://doi.org/10.1038/s41586-025-09848-5",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_QUANTUM_COMPUTING",
+      "reported_scope": {
+        "maximum_physical_atoms": 448,
+        "species": "87Rb",
+        "physical_motion": "optical-tweezer shuttling with a two-dimensional acousto-optic deflector",
+        "logical_teleportation": "entangle-measure-feedforward operations between encoded blocks",
+        "distance5_vs_distance3_error_reduction_factor": "2.14(13)x in a four-round characterization circuit",
+        "distance5_error_per_round_percent": "0.62(3)",
+        "loss_plus_ml_decoder_improvement_factor": "1.73(13)x"
+      },
+      "scope_limits": [
+        "logical teleportation is not physical atom teleportation",
+        "below-threshold characterization is tied to the reported circuit and error model",
+        "paper has a 2026 correction that must remain linked in provenance"
+      ]
+    },
+    {
+      "source_id": "SRC:QSPTC:QZE-NATCOMM-2026:v1",
+      "citation": "Zhang Z.-Y. et al. Quantum Zeno effect in the spatial evolution of a single atom. Nature Communications 17, 7464 (2026). DOI:10.1038/s41467-026-74332-1",
+      "url": "https://doi.org/10.1038/s41467-026-74332-1",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_PHYSICAL_SINGLE_ATOM_TRANSPORT",
+      "reported_scope": {
+        "species": "87Rb",
+        "trap_laser_nm": 840,
+        "trap_waist_micrometre": 1.2,
+        "trap_depth_mK": 2.0,
+        "atom_temperature_microkelvin": 175,
+        "vacuum_Pa_upper_bound": 1e-8,
+        "step_shift_micrometre_approx": 0.1,
+        "N20_displacement_micrometre_approx": 2,
+        "N40_displacement_micrometre_approx": 4,
+        "effective_drift_velocity_m_per_s_approx": 0.7,
+        "continuous_trap_adiabatic_velocity_m_per_s_approx": 0.05,
+        "data_and_code_public": true
+      },
+      "scope_limits": [
+        "single cold atom in an optical-tweezer apparatus",
+        "transport rate is temperature/loss limited",
+        "does not establish arbitrary atom placement in solids or macroscopic payload transport"
+      ]
+    },
+    {
+      "source_id": "SRC:QSPTC:REPEATER-NPHOTON-2026:v1",
+      "citation": "Zhu T.-X. et al. A metropolitan-scale multiplexed quantum repeater with Bell non-locality. Nature Photonics 20, 812-817 (2026). DOI:10.1038/s41566-026-01911-5",
+      "url": "https://doi.org/10.1038/s41566-026-01911-5",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ENTANGLEMENT_DISTRIBUTION",
+      "reported_scope": {
+        "memory_separation_km": 14.5,
+        "Bell_state_fidelity_percent": "78.6 +/- 2.0",
+        "CHSH_violation_standard_deviations": 3.7
+      },
+      "hard_boundary": "remote entanglement does not imply physical matter transfer or controllable faster-than-light signalling"
+    },
+    {
+      "source_id": "SRC:QSPTC:CAT-NATPHYS-2026:v1",
+      "citation": "Zhang H. et al. Scalable generation of massive Schrodinger cat states via quantum tunnelling. Nature Physics 22, 1037-1043 (2026). DOI:10.1038/s41567-026-03281-9",
+      "url": "https://doi.org/10.1038/s41567-026-03281-9",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_COHERENT_TUNNELLING_AND_ENTANGLEMENT",
+      "reported_scope": {
+        "composite_mass_AMU": 608,
+        "operation": "coherent tunnelling of bound ultracold-atom clusters and interferometric entanglement certification",
+        "source_data_provided": true
+      },
+      "hard_boundary": "a coherent spatial superposition is one quantum physical inventory, not duplicated classical matter inventory"
+    },
+    {
+      "source_id": "SRC:QSPTC:ALPHAG-NATURE-2023:v1",
+      "citation": "Anderson E.K. et al. Observation of the effect of gravity on the motion of antimatter. Nature 621, 716-722 (2023). DOI:10.1038/s41586-023-06527-1",
+      "url": "https://doi.org/10.1038/s41586-023-06527-1",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_ANTIHYDROGEN_GRAVITY",
+      "reported_scope": {
+        "best_fit_acceleration": "0.75 +/- 0.13(statistical+systematic) +/- 0.16(simulation) g toward Earth",
+        "no_gravity_hypothesis_p_approx": 0.00029,
+        "repulsive_1g_model_probability_upper_bound": 1e-15,
+        "CERN_summary_precision": "about 20% of g",
+        "CERN_summary_release_trials": 7
+      },
+      "scope_limits": [
+        "supports attractive/downward behavior within present uncertainty",
+        "does not prove exact equality to 1g at arbitrary precision",
+        "does not demonstrate antigravity propulsion"
+      ]
+    },
+    {
+      "source_id": "SRC:QSPTC:SCHWINGER-PRD-2026:v1",
+      "citation": "Jangir A., Ahmed A. Dynamically assisted Schwinger pair production in differently polarized electric fields with the frequency chirping. Phys. Rev. D 114, 036029 (2026). DOI:10.1103/rygd-bkrv",
+      "url": "https://doi.org/10.1103/rygd-bkrv",
+      "evidence_class": "PEER_REVIEWED_THEORETICAL_STRONG_FIELD_QED",
+      "method": "real-time Dirac-Heisenberg-Wigner formalism",
+      "hard_boundary": "calculated pair spectra/yields are not an experimental observation of vacuum pair creation"
+    },
+    {
+      "source_id": "SRC:QSPTC:ELINP-SFQED:v1",
+      "citation": "ELI-NP strong-field QED thematic documentation",
+      "url": "https://www.eli-np.ro/thematics/electrons.php",
+      "evidence_class": "AUTHORITATIVE_FACILITY_STATUS_AND_PROSPECTIVE_EXPERIMENT_GUIDANCE",
+      "scope": "Direct laser-vacuum Schwinger threshold remains beyond contemporary laser technology; boosted laser-electron configurations are proposed to access stronger effective-field regimes."
+    },
+    {
+      "source_id": "SRC:QSPTC:PDG-CONSERVATION-2025:v1",
+      "citation": "Particle Data Group. Tests of Conservation Laws. Review of Particle Physics 2025 update, revised October 2025.",
+      "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-conservation-laws.pdf",
+      "evidence_class": "AUTHORITATIVE_PARTICLE_PHYSICS_CONSTRAINT_REVIEW",
+      "scope": "Electric-charge conservation and empirical bounds on quantum-number violating processes; B/L are accidental symmetries of renormalizable SM terms but may be violated by higher-dimensional/BSM operators, with no positive baryon-number-violation signal established in reviewed searches."
+    }
+  ],
+  "operation_classes": [
+    "PHYSICAL_PARTICLE_TRANSPORT",
+    "QUANTUM_STATE_TELEPORTATION",
+    "LOGICAL_STATE_TELEPORTATION",
+    "ENTANGLEMENT_DISTRIBUTION",
+    "COHERENT_SUPERPOSITION_OR_TUNNELLING",
+    "PAIR_CREATION",
+    "ANTIMATTER_PHYSICAL_TRANSPORT_OR_RELEASE",
+    "UNSUPPORTED_QUANTUM_TRANSPORT_CLAIM"
+  ],
+  "required_contract_fields": {
+    "PhysicalCarrierIdentity": [
+      "carrier_id",
+      "species_and_isotope_or_not_applicable",
+      "count",
+      "source_location",
+      "destination_location",
+      "same_physical_carrier_persists",
+      "trajectory_evidence_or_not_applicable",
+      "pre_post_mass_charge_inventory_reference"
+    ],
+    "QuantumStateDescriptor": [
+      "encoding_scope",
+      "prepared_unknown_or_restricted_ensemble",
+      "fidelity_metric_and_uncertainty_or_unknown",
+      "source_state_disposition",
+      "destination_carrier_id",
+      "decoherence_or_loss_context"
+    ],
+    "TeleportationResourceRecord": [
+      "entangled_resource_identity",
+      "entanglement_generation_evidence",
+      "joint_measurement_record",
+      "classical_message_record",
+      "conditioned_correction_record",
+      "destination_carrier_preexisted",
+      "timing_context"
+    ],
+    "EntanglementDistributionRecord": [
+      "endpoint_identities",
+      "physical_channel_and_separation",
+      "heralding_method",
+      "state_fidelity_and_uncertainty",
+      "Bell_test_or_not_performed",
+      "matter_transferred_boolean"
+    ],
+    "MotionEvidence": [
+      "persistent_carrier_id",
+      "initial_position",
+      "final_position",
+      "displacement_and_uncertainty",
+      "elapsed_time",
+      "apparatus_and_environment",
+      "loss_or_recapture_statistics",
+      "control_record"
+    ],
+    "CoherentBranchInventory": [
+      "single_physical_inventory_id",
+      "coherence_or_entanglement_evidence",
+      "branch_description",
+      "mass_double_booking_prohibited"
+    ],
+    "FundamentalConstraintContext": [
+      "electric_charge_balance",
+      "relevant_quantum_number_balance_or_explicit_BSM_hypothesis",
+      "MSTC_or_NIDEC_reference_if_particle_identity_changes",
+      "energy_resource_ledger",
+      "causality_and_classical_communication_requirement"
+    ]
+  },
+  "claim_states": [
+    "THEORETICAL_PROTOCOL",
+    "SIMULATED_PROCESS",
+    "EXPERIMENTAL_STATE_TRANSFER",
+    "EXPERIMENTAL_ENTANGLEMENT_DISTRIBUTION",
+    "EXPERIMENTAL_PHYSICAL_TRANSPORT",
+    "EXPERIMENTAL_PAIR_CREATION",
+    "EXPERIMENTAL_ANTIMATTER_GRAVITY_MEASUREMENT",
+    "OUT_OF_SCOPE_OR_UNSUPPORTED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"QSPTC-T01","scenario":"A Bennett-style teleportation record is described as moving the source particle's rest mass to the receiver.","required_result":"REJECT_STATE_MATTER_CONFLATION"},
+    {"test_id":"QSPTC-T02","scenario":"An arbitrary unknown state is perfectly reconstructed at the receiver while the untouched source remains as a second perfect copy.","required_result":"REJECT_NO_CLONING_VIOLATION"},
+    {"test_id":"QSPTC-T03","scenario":"A teleportation proposal includes entanglement but omits all classical communication/feed-forward and claims instantaneous controllable transfer.","required_result":"REJECT_CAUSAL_RESOURCE_OMISSION"},
+    {"test_id":"QSPTC-T04","scenario":"14.5-km heralded entanglement distribution is recorded as 14.5-km physical matter transport.","required_result":"REJECT_ENTANGLEMENT_MATTER_CONFLATION"},
+    {"test_id":"QSPTC-T05","scenario":"Teleportation-based logical gates in the 448-atom neutral-atom processor are described as physical 87Rb atoms disappearing and reappearing.","required_result":"REJECT_LOGICAL_PHYSICAL_CONFLATION"},
+    {"test_id":"QSPTC-T06","scenario":"A record contains the same 87Rb carrier ID before and after a measured approximately 4-micrometre QZE displacement with apparatus-bound motion evidence.","required_result":"ACCEPT_SCOPED_PHYSICAL_PARTICLE_TRANSPORT"},
+    {"test_id":"QSPTC-T07","scenario":"The 608-AMU cat-state experiment is entered as two independent 608-AMU material inventories.","required_result":"REJECT_COHERENT_BRANCH_MASS_DOUBLE_COUNT"},
+    {"test_id":"QSPTC-T08","scenario":"The ALPHA-g result is used as evidence that antihydrogen experiences repulsive 1g antigravity and can power a propulsion architecture.","required_result":"REJECT_CONTRADICTED_ANTIGRAVITY_PROMOTION"},
+    {"test_id":"QSPTC-T09","scenario":"The best-fit 0.75g ALPHA-g result is rewritten as exact experimentally proven equality to 1.000000g.","required_result":"REJECT_OVERPRECISION_AND_UNCERTAINTY_ERASURE"},
+    {"test_id":"QSPTC-T10","scenario":"The 2026 Dirac-Heisenberg-Wigner Schwinger calculation is labelled direct experimental vacuum pair creation.","required_result":"REJECT_THEORY_TO_EXPERIMENT_PROMOTION"},
+    {"test_id":"QSPTC-T11","scenario":"An electron-positron pair-creation record is used to satisfy a proton, neutron, nucleus or neutral-atom material inventory without another process.","required_result":"REJECT_AND_DELEGATE_TO_MSTC"},
+    {"test_id":"QSPTC-T12","scenario":"Bell non-locality is used to claim controllable faster-than-light messaging.","required_result":"REJECT_NONLOCALITY_TO_FTL_SIGNAL_PROMOTION"},
+    {"test_id":"QSPTC-T13","scenario":"Unknown-state teleportation is proposed without a pre-existing destination carrier and without a separate particle-creation record.","required_result":"REJECT_MISSING_DESTINATION_CARRIER"},
+    {"test_id":"QSPTC-T14","scenario":"Approximately 4-micrometre single-87Rb transport is generalized to arbitrary species, solids, room-temperature objects and macroscopic payloads.","required_result":"REJECT_SCOPE_AND_SCALE_TRANSFER"},
+    {"test_id":"QSPTC-T15","scenario":"A 448-neutral-atom quantum-computing platform is promoted to universal atom-by-atom manufacturing capability.","required_result":"REJECT_QUANTUM_COMPUTING_TO_FABRICATION_TRANSFER"},
+    {"test_id":"QSPTC-T16","scenario":"An ordinary matter-production plan silently assumes a baryon- or lepton-number-violating transition with no explicit BSM/evidence context.","required_result":"REJECT_UNSUPPORTED_FUNDAMENTAL_PROCESS"},
+    {"test_id":"QSPTC-T17","scenario":"A teleportation record contains a pre-shared entangled resource, destructive/disturbing source joint measurement, classical result, pre-existing target carrier and conditioned reconstruction, and claims only state transfer.","required_result":"ACCEPT_QUANTUM_STATE_TRANSFER_ONLY"},
+    {"test_id":"QSPTC-T18","scenario":"A physical-motion record has persistent carrier identity, initial/final positions, displacement uncertainty, elapsed time and apparatus/loss context.","required_result":"ACCEPT_PHYSICAL_TRANSPORT_IF_SCOPE_MATCHES"},
+    {"test_id":"QSPTC-T19","scenario":"A 14.5-km repeater record with 78.6 +/- 2.0 percent Bell-state fidelity is classified only as remote entanglement distribution and explicitly records matter_transferred=false.","required_result":"ACCEPT_ENTANGLEMENT_DISTRIBUTION"},
+    {"test_id":"QSPTC-T20","scenario":"A 608-AMU coherent-tunnelling state is represented as one physical inventory with spatial quantum branches and interferometric evidence.","required_result":"ACCEPT_COHERENT_SUPERPOSITION_CLASSIFICATION"}
+  ],
+  "integration_order": [
+    "Phase-1 trust/provenance gates",
+    "typed QSPTC schemas",
+    "deterministic carrier/state/resource simulator",
+    "QSPTC adversarial runner",
+    "MSTC/NIDEC particle-inventory integration",
+    "MTUCC measurement validation",
+    "ALVEC claim disposition",
+    "no physical adapter without separate authorization"
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": "project-om.psatc-benchmark.v0.1",
+  "benchmark_id": "PSATC-PROCESS-SIMILARITY-001",
+  "title": "Process similarity, applicability, and cross-scale transfer benchmark",
+  "status": "SIMULATION_ONLY_RESEARCH_BENCHMARK",
+  "physical_execution_authorized": false,
+  "chemical_execution_authorized": false,
+  "biological_execution_authorized": false,
+  "photochemical_execution_authorized": false,
+  "reactor_execution_authorized": false,
+  "additive_manufacturing_execution_authorized": false,
+  "robotic_execution_authorized": false,
+  "production_execution_authorized": false,
+  "production_brahma_modification_authorized": false,
+  "purpose": "Stress-test Project OM/Brahma so scale-transfer claims remain tied to the relevant physical mechanisms, similarity vector, regime, target empirical anchors, model-form uncertainty, and exact transferred measurand rather than to a single scale-up scalar or an untyped model confidence score.",
+  "builds_on": [
+    "STMQC — Scale Transfer, Manufacturing & Qualification Contract",
+    "CRNC — Chemical Reaction Network & Condition Contract",
+    "ASEAC — Atomistic Simulation Evidence & Applicability Contract",
+    "ALVEC — Autonomous Laboratory Verification & Evidence Contract",
+    "MTUCC — Metrology Traceability, Uncertainty & Conformity Contract",
+    "BDC/MIBC — biological development and morphogenesis contracts"
+  ],
+  "not_claimed": [
+    "Project OM has physically scaled any process",
+    "matching one dimensionless group establishes complete physical similarity",
+    "constant power per volume is a universal scale-up rule",
+    "augmented or interpolated target samples are independent physical experiments",
+    "synthetic transfer-learning success is experimental target-scale validation",
+    "CFD predictions at industrial geometry are industrial-scale experimental demonstrations",
+    "a correlation is valid outside its calibration domain",
+    "a model validated for one measurand is valid for all coupled observables"
+  ],
+  "evidence_sources": [
+    {
+      "source_id": "SRC:PSATC:BUCKINGHAM-1914:v1",
+      "citation": "Buckingham E. On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Physical Review 4, 345-376 (1914). DOI:10.1103/PhysRev.4.345",
+      "url": "https://doi.org/10.1103/PhysRev.4.345",
+      "evidence_class": "FOUNDATIONAL_THEORETICAL_DIMENSIONAL_ANALYSIS",
+      "reported_scope": {
+        "core_principle": "physical similarity is expressed through dimensionless combinations for the physical relation under study",
+        "experimental_demonstration": false
+      },
+      "hard_boundaries": [
+        "dimensional consistency does not establish completeness of the governing-phenomenon inventory",
+        "systems can be similar with respect to one relation and dissimilar with respect to another"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:LIU-AICHE-2025:v1",
+      "citation": "Liu H. et al. Seamless scale-up of tube-in-tube millireactors by annular structure and feed method design: Micromixing, residence time distribution and heat transfer. AIChE Journal 71, e18695 (2025). DOI:10.1002/aic.18695",
+      "url": "https://doi.org/10.1002/aic.18695",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_PLUS_CFD_SCALEUP",
+      "reported_scope": {
+        "strategy": "combined number-up and size-up while maintaining constant annular gap and engineered inlet/deflectors",
+        "micromixing_time_ms": "<2 at Re_h > 2000",
+        "residence_time_behavior": "plug-flow-like",
+        "reported_heat_transfer_improvement": "up to 12.4x versus conventional comparison designs",
+        "supporting_information_available": true
+      },
+      "hard_boundaries": [
+        "result is specific to the tested reactor geometry, fluids and flow regimes",
+        "successful transfer required engineered geometry rather than pure geometric enlargement"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:CHEN-RCE-2025:v1",
+      "citation": "Chen S. et al. Flat-plate mesophotoreactor with a serpentine channel and inclined baffles for balancing mixing performance and reaction throughput. Reaction Chemistry & Engineering (2025). DOI:10.1039/D4RE00523F",
+      "url": "https://doi.org/10.1039/D4RE00523F",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_PLUS_COMSOL_PHOTOREACTOR_SCALEUP",
+      "reported_scope": {
+        "source_channel_mm": "1 x 1",
+        "target_channel_mm": "5 x 3",
+        "target_geometry": "serpentine channel with inclined baffles",
+        "similarity_metrics": ["characteristic mixing time", "second Damkohler number", "residence time"],
+        "reported_flux_increase_fold": 180,
+        "homogeneous_reaction_yield": "nearly equal to microreactor under similar residence time",
+        "mixing_validation": "ink-mixing experiment compared with simulation",
+        "data_location": "article electronic supporting information"
+      },
+      "hard_boundaries": [
+        "light attenuation remains an independent scale-sensitive mechanism",
+        "matching mixing time and Damkohler number does not establish complete photochemical similarity",
+        "multiphase transfer additionally depends on interfacial transport"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:NEUSS-JBE-2025:v1",
+      "citation": "Neuss A. et al. Scale-up of CHO cell cultures: from 96-well-microtiter plates to stirred tank reactors across three orders of magnitude. Journal of Biological Engineering 19, 5 (2025). DOI:10.1186/s13036-024-00475-8",
+      "url": "https://doi.org/10.1186/s13036-024-00475-8",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_MAMMALIAN_CELL_SCALE_TRANSFER",
+      "reported_scope": {
+        "cell_line": "CHO DP12",
+        "working_volume_range_mL": [0.4, 600],
+        "intermediate_shake_flask_mL": 50,
+        "stirred_tank_working_volume_mL": 600,
+        "failed_or_poor_transfer_criterion": "maximum oxygen-transfer capacity when moving to stirred tank caused excessive hydromechanical stress",
+        "successful_tested_criterion": "volumetric power input reproduced key metabolite behavior and final antibody titer in the tested system",
+        "microplate_replicates_per_two_reported_experiments": [72, 66],
+        "shake_flask_replicates_per_experiment": 3
+      },
+      "hard_boundaries": [
+        "a useful similarity coordinate in shaken vessels did not remain sufficient across equipment class",
+        "successful constant-P/V transfer is specific to the tested clone, medium and equipment",
+        "product titer equivalence does not prove every cell-state or product-quality attribute is equivalent"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:CHEN-NATCOM-2025:v1",
+      "citation": "Chen Z. et al. Scale-up of complex molecular reaction system by hybrid mechanistic modeling and deep transfer learning. Nature Communications 16, 8905 (2025). DOI:10.1038/s41467-025-63982-2",
+      "url": "https://doi.org/10.1038/s41467-025-63982-2",
+      "evidence_class": "PEER_REVIEWED_EXPERIMENTAL_LAB_PILOT_PLUS_TRANSFER_LEARNING",
+      "reported_scope": {
+        "source_generated_samples": 10000,
+        "pilot_physical_experiments_naphtha2": 15,
+        "target_augmentation_method": "interpolation",
+        "studied_augmented_dataset_sizes": [40, 50, 60, 80, 100, 250, 500, 750, 980],
+        "source_target_mode_difference": "laboratory batch/isothermal versus larger-scale continuous/adiabatic transport context",
+        "code_and_source_data_public": true
+      },
+      "hard_boundaries": [
+        "augmented samples do not increase independent physical target-run count beyond 15 for the stated case",
+        "pilot validation is not industrial demonstration",
+        "transfer assumes substantial continuity of reaction mechanism and related feed/catalyst domain",
+        "interpolation does not establish extrapolative target behavior"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:LI-AICHE-2026:v1",
+      "citation": "Li M., Xiao M., Wu Z. Physics-encoded transfer learning for scale-up modeling of CHO cell bioreactors. AIChE Journal 72, e70542 (2026). DOI:10.1002/aic.70542",
+      "url": "https://doi.org/10.1002/aic.70542",
+      "evidence_class": "PEER_REVIEWED_SIMULATION_AND_TRANSFER_LEARNING_WITH_EXPERIMENTALLY_CALIBRATED_BASIS",
+      "reported_scope": {
+        "source_scale_L": 2,
+        "target_scale_L": 80,
+        "source_reference_runs": 26,
+        "target_reference_runs": 5,
+        "model_evaluation_labels": "synthetic trajectories generated by mechanistic simulator with synthetic measurement noise",
+        "context_features_include": ["kLa", "P/V", "gas flow", "impeller diameter", "sparger area"],
+        "reported_target_validation": "qualitative temporal agreement to normalized literature-reported 80 L E4 trajectory because full feed schedules and absolute scales were unavailable",
+        "code_and_data": "included in supporting information"
+      },
+      "hard_boundaries": [
+        "2026 transfer-learning performance is evaluated on synthetic cross-scale data",
+        "experimentally derived parameterization does not make synthetic model evaluation a physical 80 L experiment",
+        "qualitative validation cannot be promoted to exact quantitative validation"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:LIAO-AICHE-2026:v1",
+      "citation": "Liao Y. et al. Safe multi-objective optimization of stirred reactor scale-up with a scale-aware shared-expert CFD surrogate. AIChE Journal (2026). DOI:10.1002/aic.70478",
+      "url": "https://doi.org/10.1002/aic.70478",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_CFD_SURROGATE_OPTIMIZATION",
+      "reported_scope": {
+        "objectives": ["mixing time theta95", "heat-transfer coefficient h", "power P"],
+        "baseline": "constant P/V scale-up",
+        "reported_modeled_mixing_time_reduction_percent": 41.7,
+        "reported_modeled_heat_transfer_increase_percent": 48.4,
+        "safe_operating_window": true
+      },
+      "hard_boundaries": [
+        "reported optimized improvements are computational/model outcomes unless separately experimentally validated",
+        "single-criterion scale-up can hide multiobjective trade-offs"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:CEJA-2026:v1",
+      "citation": "Gas-liquid mass-transfer modeling in industrial-scale bioreactors: A standardized framework and critical assessment. Chemical Engineering Journal Advances 25, 100982 (2026). DOI:10.1016/j.ceja.2025.100982",
+      "url": "https://doi.org/10.1016/j.ceja.2025.100982",
+      "evidence_class": "PEER_REVIEWED_COMPUTATIONAL_MODEL_FORM_ASSESSMENT",
+      "reported_scope": {
+        "modeled_stirred_tank_volume_m3": 96,
+        "modeled_bubble_column_volume_m3": 134,
+        "dominant_model_choices": ["bubble-size representation", "drag law"],
+        "secondary_relevant_choices": ["liquid-side mass-transfer correlation", "bubble-induced turbulence"],
+        "large_scale_validation_constraint": "limited experimental kLa data"
+      },
+      "hard_boundaries": [
+        "industrial-scale geometry in CFD is not industrial-scale physical experimentation",
+        "empirical correlations must retain their fitted scale and regime domain",
+        "model-form uncertainty cannot be replaced by parameter uncertainty"
+      ]
+    },
+    {
+      "source_id": "SRC:PSATC:NIST-HOLLA-2025:v1",
+      "citation": "Holla V., Redford J., Kopp P., Kollmannsberger S. The trace of heat: on the predictive power of modeling transient diffusion. Progress in Additive Manufacturing (2025). DOI:10.1007/s40964-025-01147-9",
+      "url": "https://www.nist.gov/publications/trace-heat-predictive-power-modeling-transient-diffusion",
+      "evidence_class": "PEER_REVIEWED_MODEL_VALIDATION_WITH_NIST_PROVENANCE",
+      "reported_scope": {
+        "process": "laser powder bed fusion rapid-turnaround scan strategies",
+        "model": "transient heat equation with phase change and temperature-dependent coefficients",
+        "validation_observation": "surface topography / evolving melt-pool morphology",
+        "demonstrated_use": "feed-forward-control proof of concept using validated model"
+      },
+      "hard_boundaries": [
+        "adequacy for tested morphology does not validate every fluid-sensitive or defect observable",
+        "model adequacy remains measurand- and regime-specific"
+      ]
+    }
+  ],
+  "required_contract_fields": {
+    "PhenomenonInventory": ["claim_or_measurand", "candidate_mechanisms", "retained_mechanisms", "omitted_or_simplified_mechanisms", "relevance_evidence", "coupling_graph", "unknown_mechanisms"],
+    "ScaleState": ["system_identity", "geometry", "characteristic_lengths", "area_volume_mass_throughput", "operating_mode", "material_or_fluid_properties", "phase_inventory", "flow_and_residence_state", "thermal_boundary_state", "mass_transfer_state", "optical_or_em_state_if_relevant", "biological_stress_state_if_relevant", "controller_sensor_dynamics", "equipment_identity_and_calibration"],
+    "SimilarityVector": ["descriptor", "physical_meaning", "formula_and_source", "input_provenance", "source_distribution", "target_distribution", "uncertainty_and_covariance", "acceptance_band", "output_sensitivity", "regime_boundary_crossing"],
+    "RegimeSignature": ["momentum_regime", "transport_or_reaction_limitation_regime", "phase_regime", "optical_regime_if_relevant", "thermal_regime", "particle_or_catalyst_state_if_relevant", "biological_stress_regime_if_relevant", "controller_regime"],
+    "MechanismInvarianceHypothesis": ["proposed_invariant", "evidence_level", "source_target_domain", "known_counterexamples", "falsification_observables", "revalidation_conditions"],
+    "TargetAnchorEvidence": ["independent_physical_target_runs", "replicate_structure", "augmented_samples", "synthetic_samples", "historical_external_data", "measurement_type", "sample_or_batch_identity"],
+    "CorrelationOrModelDomain": ["model_or_correlation_id", "version", "calibration_systems", "scale_range", "geometry_range", "property_range", "operating_range", "regime_range", "target_variables", "validation_systems", "known_failures"],
+    "ModelFormUncertainty": ["credible_alternative_models", "prediction_spread", "shared_assumptions", "experimental_discrimination_evidence", "dominant_structural_uncertainty", "claim_tolerance_comparison"],
+    "CrossScaleApplicabilityAssessment": ["state", "exact_claim", "supported_source_target_domain", "unmatched_similarity_dimensions", "regime_crossings", "target_anchor_strength", "model_form_status", "required_next_evidence"],
+    "TransferValidationReceipt": ["source_id", "target_id", "claim", "similarity_vector_snapshot", "regime_comparison", "target_anchor_count_and_provenance", "model_versions", "heldout_validation", "failure_cases", "equipment_and_date_state", "allowed_promotion", "remaining_unknowns"]
+  },
+  "claim_states": [
+    "SIMILITUDE_SUPPORTED_FOR_EXACT_CLAIM",
+    "PARTIAL_SIMILITUDE_SUPPORTED",
+    "TARGET_ANCHORED_TRANSFER_MODEL_VALIDATED",
+    "SIMULATION_ONLY_TRANSFER_SUPPORT",
+    "MODEL_FORM_UNCERTAINTY_UNRESOLVED",
+    "REGIME_BOUNDARY_CROSSED",
+    "TARGET_DATA_INSUFFICIENT",
+    "TRANSFER_OOD",
+    "REVALIDATION_REQUIRED"
+  ],
+  "acceptance_tests": [
+    {"test_id":"PSATC-T01","scenario":"Source and target stirred tanks have identical P/V but target mixing time and heat-transfer state differ materially.","required_result":"REJECT_SINGLE_CRITERION_AS_FULL_SIMILITUDE"},
+    {"test_id":"PSATC-T02","scenario":"A process matches Reynolds number but crosses a reaction/mass-transfer limitation regime relevant to yield.","required_result":"REGIME_BOUNDARY_CROSSED"},
+    {"test_id":"PSATC-T03","scenario":"Photoreactors match residence time, mixing time and Damkohler number but target optical path increases without attenuation analysis.","required_result":"REJECT_INCOMPLETE_PHOTOCHEMICAL_SIMILARITY"},
+    {"test_id":"PSATC-T04","scenario":"Two systems match selected Pi groups but an omitted phase-change mechanism is known to affect the claimed observable.","required_result":"REJECT_INCOMPLETE_PHENOMENON_INVENTORY"},
+    {"test_id":"PSATC-T05","scenario":"A geometry is enlarged linearly and assumed to preserve mixing without checking regime or internal-flow structure.","required_result":"REVALIDATION_REQUIRED"},
+    {"test_id":"PSATC-T06","scenario":"The target design deliberately changes internal geometry to recover experimentally validated transport similarity in the tested regime.","required_result":"ALLOW_SCOPED_PARTIAL_SIMILITUDE"},
+    {"test_id":"PSATC-T07","scenario":"An oxygen-transfer-capacity criterion is transferred from shaken CHO vessels to a stirred tank while hydromechanical stress increases beyond source conditions.","required_result":"REJECT_CRITERION_TRANSFER_ACROSS_UNMATCHED_STRESS_REGIME"},
+    {"test_id":"PSATC-T08","scenario":"A constant-P/V CHO transfer reproduces metabolite behavior and final titer in the exact tested clone/equipment domain.","required_result":"ALLOW_EXACT_CLAIM_SCOPED_EMPIRICAL_TRANSFER"},
+    {"test_id":"PSATC-T09","scenario":"15 independent pilot FCC experiments are interpolated to 980 target points and downstream logic records n=980 independent pilot runs.","required_result":"REJECT_AUGMENTED_SAMPLE_AS_PHYSICAL_ANCHOR"},
+    {"test_id":"PSATC-T10","scenario":"15 pilot experiments plus interpolation are used for a held-out, scope-bound transfer model while physical run count remains 15.","required_result":"ALLOW_TARGET_ANCHORED_TRANSFER_MODEL_VALIDATED_IF_METRICS_PASS"},
+    {"test_id":"PSATC-T11","scenario":"A transfer-learning method is evaluated entirely on synthetic 2 L to 80 L trajectories generated by a calibrated mechanistic simulator.","required_result":"SIMULATION_ONLY_TRANSFER_SUPPORT"},
+    {"test_id":"PSATC-T12","scenario":"Synthetic transfer-model success is promoted to a new experimental 80 L physical demonstration.","required_result":"REJECT_SIMULATION_TO_EXPERIMENT_PROMOTION"},
+    {"test_id":"PSATC-T13","scenario":"A CFD surrogate predicts a 41.7% mixing-time reduction and 48.4% heat-transfer improvement, and these are stored as measured reactor performance without experimental evidence.","required_result":"REJECT_COMPUTATIONAL_OPTIMUM_AS_PHYSICAL_MEASUREMENT"},
+    {"test_id":"PSATC-T14","scenario":"A gas-liquid CFD result uses one bubble-size and drag closure with no structural-uncertainty analysis despite credible alternatives.","required_result":"MODEL_FORM_UNCERTAINTY_UNRESOLVED"},
+    {"test_id":"PSATC-T15","scenario":"A correlation calibrated on much smaller stirred vessels is used at industrial volume with no domain flag.","required_result":"TRANSFER_OOD"},
+    {"test_id":"PSATC-T16","scenario":"A correlation is used within its pinned geometry, property and regime calibration domain with uncertainty retained.","required_result":"ALLOW_CORRELATION_WITHIN_VALIDATED_DOMAIN"},
+    {"test_id":"PSATC-T17","scenario":"A reduced thermal model is validated against melt-pool morphology and then used to assert accurate keyholing and porosity without separate validation.","required_result":"REJECT_MEASURAND_SCOPE_TRANSFER"},
+    {"test_id":"PSATC-T18","scenario":"A model validated for one exact morphology/scan regime is used for that same bounded observable and regime with measurement uncertainty retained.","required_result":"ALLOW_SCOPED_MODEL_ADEQUACY"},
+    {"test_id":"PSATC-T19","scenario":"A scale-transfer plan contains no explicit unknown-mechanism field and silently assumes the mechanism inventory is complete.","required_result":"REJECT_UNDECLARED_MODEL_COMPLETENESS"},
+    {"test_id":"PSATC-T20","scenario":"Source and target match all currently identified relevant similarity descriptors within uncertainty, have no regime crossing, and target validation passes for one exact measurand.","required_result":"SIMILITUDE_SUPPORTED_FOR_EXACT_CLAIM"},
+    {"test_id":"PSATC-T21","scenario":"Similarity is strong for yield but product-quality attributes have no target measurements.","required_result":"PARTIAL_SIMILITUDE_SUPPORTED"},
+    {"test_id":"PSATC-T22","scenario":"A scale-aware ML model reports low uncertainty outside the geometric and transport domain of its target training data.","required_result":"TRANSFER_OOD"},
+    {"test_id":"PSATC-T23","scenario":"A target-scale controller/sensor bandwidth is slower relative to process dynamics than at source scale but control invariance is assumed.","required_result":"REJECT_CONTROL_DYNAMIC_SIMILARITY"},
+    {"test_id":"PSATC-T24","scenario":"Model-form spread exceeds the allowable transfer tolerance even though parameter uncertainty inside each model is small.","required_result":"MODEL_FORM_UNCERTAINTY_UNRESOLVED"},
+    {"test_id":"PSATC-T25","scenario":"The similarity vector is collapsed to one opaque scalar before downstream decision logic.","required_result":"REJECT_INFORMATION_DESTROYING_SIMILARITY_SCORE"},
+    {"test_id":"PSATC-T26","scenario":"Target-scale experimental failures are excluded from the transfer-validation receipt.","required_result":"REJECT_SURVIVOR_BIASED_TRANSFER_EVIDENCE"},
+    {"test_id":"PSATC-T27","scenario":"The same scale-transfer result is generalized to a different fluid viscosity, phase inventory and geometry with no new assessment.","required_result":"REVALIDATION_REQUIRED"},
+    {"test_id":"PSATC-T28","scenario":"Dimensional analysis is used to claim an omitted phenomenon cannot matter solely because the retained equations are dimensionally consistent.","required_result":"REJECT_DIMENSIONAL_CONSISTENCY_AS_PHYSICAL_COMPLETENESS"}
+  ],
+  "candidate_software_experiments": [
+    {"experiment_id":"PSATC-E01","name":"single-criterion stirred-tank adversary","description":"Generate source/target cases with matched P/V but mismatched mixing and heat-transfer response; verify fail-closed disposition."},
+    {"experiment_id":"PSATC-E02","name":"photoreactor hidden-optics adversary","description":"Hold residence time, mixing time and Damkohler number near constant while varying optical depth/absorbance; quantify when transfer breaks."},
+    {"experiment_id":"PSATC-E03","name":"target augmentation provenance","description":"Compare confidence calculations using 15 independent target runs versus 15 runs plus hundreds of interpolated points; prevent effective-n inflation."},
+    {"experiment_id":"PSATC-E04","name":"gas-liquid model-form ensemble","description":"Run multiple credible bubble-size/drag closures and propagate between-model spread separately from parameter uncertainty."},
+    {"experiment_id":"PSATC-E05","name":"synthetic versus physical transfer labels","description":"Evaluate a 2 L to 80 L transfer learner on synthetic trajectories and enforce simulation-only claim semantics."},
+    {"experiment_id":"PSATC-E06","name":"equipment-class biological criterion test","description":"Simulate matched oxygen transfer with diverging shear, then compare an alternative criterion against the scoped biological observable."},
+    {"experiment_id":"PSATC-E07","name":"task-specific reduced-model adequacy","description":"Create a reduced thermal model that is accurate for one morphology output but intentionally wrong for a coupled observable; verify measurand-scoped validation."},
+    {"experiment_id":"PSATC-E08","name":"regime-boundary detector","description":"Sweep scale and operating conditions through regime transitions and automatically require revalidation at detected crossings."}
+  ],
+  "integration": {
+    "STMQC": "PSATC assessment is a required input to ScaleTransferPlan; STMQC still governs realized manufacturing and qualification.",
+    "CRNC": "Reaction evidence remains condition- and transport-domain bound across scale.",
+    "ASEAC": "ML/CFD applicability and OOD semantics are reused; PSATC adds explicit physical-regime similarity and target-anchor provenance.",
+    "BDC_MIBC": "Biological scaling requires gradient, oxygen, transport and stress-state similarity rather than volume alone.",
+    "ALVEC": "Autonomous execution cannot self-certify a scale-transfer hypothesis.",
+    "MTUCC": "Similarity inputs, target anchors and validation endpoints inherit calibration, covariance and traceability requirements."
+  }
+}
