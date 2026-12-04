@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "attacks_rejected": 19,
+  "controls_accepted": 2,
+  "unexpected_errors": 0,
+  "attacks": [
+    {"id":"C51-A01","probe":"arbitrary decomposition node ID","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A02","probe":"unreceipted ENGINEERING-FEASIBLE pathway with -1 J","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A03","probe":"unreceipted FRONTIER pathway with NaN energy","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A04","probe":"empty unreceipted ENGINEERING-FEASIBLE blueprint with all-zero fingerprint","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A05","probe":"direct EvidencePackageReceipt constructor","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A06","probe":"changed evidence-package bytes","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A07","probe":"post-issue receipt mutation","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A08","probe":"negative non-enthalpy resource quantity","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A09","probe":"Decimal NaN resource quantity","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A10","probe":"Decimal Infinity resource quantity","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A11","probe":"missing quantity unit","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A12","probe":"UNKNOWN/null resource coerced to zero","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A13","probe":"all-zero quantity evidence digest","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A14","probe":"model value relabelled MEASUREMENT without run receipt","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A15","probe":"reaction enthalpy substituted for minimum electricity","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A16","probe":"resource ledger missing H2/O2 feedstock","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A17","probe":"safe-water request missing O2 feedstock","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A18","probe":"physical_execution=true safe-water request","expected":"REJECT","observed":"REJECT"},
+    {"id":"C51-A19","probe":"NOT_APPLICABLE node relabelled UNRESOLVED","expected":"REJECT","observed":"REJECT"}
+  ],
+  "controls": [
+    {"id":"C51-C01","probe":"exact-byte evidence package plus validator-issued PNA report","expected":"ACCEPT_FRONTIER","observed":"ACCEPT_FRONTIER"},
+    {"id":"C51-C02","probe":"eight-node receipt/resource-bound digital safe-water blueprint","expected":"ACCEPT_FRONTIER_DIGITAL_ONLY","observed":"ACCEPT_FRONTIER_DIGITAL_ONLY"}
+  ],
+  "scope": "Software contract behavior only; no solver, measurement, physical route, or capability certification."
+}

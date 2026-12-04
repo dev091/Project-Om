@@ -1,0 +1,135 @@
+{
+  "schema_version": "project-om.cycle97-independent-safety-review.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-2-review",
+  "team_role": "safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/cycle97_authority_join_v2_safety",
+  "started_at_utc": "2026-09-14T07:08:44Z",
+  "ended_at_utc": "2026-09-14T07:22:03Z",
+  "source_lifecycle_operations_commit": "13a48fabd3f69ba8010b7d920dc22bd5949752b9",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "2cc45fd85300864ae3b5d62ca2ca5db6e8796d7e",
+    "tree": "1c0803f30b30330e160d7f031030018380e569b2",
+    "parent_payload_commit": "b6d1ec32526bd97e50cc08fcd256b959f3b6b49e",
+    "manifest_blob": "d0b32f29a492217f618181dd0f15a1c093e45c7d",
+    "manifest_bytes": 3635,
+    "manifest_sha256": "94d961fe247379a142c88532824f926eb3c32ab1acb6c33b7397278d4c23a009",
+    "payload_root": "62f1941614fefc287e5373cb4a198228f3e9a716968302708029f68e01c2890e"
+  },
+  "target_authentication": {
+    "connector_commit_tree_parent": "3/3 PASS",
+    "manifest_blob_bytes_sha256": "3/3 PASS",
+    "payload_path_mode_blob_bytes_sha256": "65/65 PASS",
+    "payload_object_type": "13/13 PASS",
+    "payload_root_match": true,
+    "repository_source_records": "12/12 PASS",
+    "shared_sb_src_key_found": false,
+    "mapping_authority_found": "0/4"
+  },
+  "supplied_exact_replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 cycle96_authority_join_v2/validate_authority_join_v2.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "receipt_bytes": 16938,
+    "receipt_sha256": "8ad3480c2ac58b989178334f552cbb49252a95d0bff3458aaea7202bb5bdeb8c",
+    "byte_identical": true,
+    "cases_per_run": "66/66 matched",
+    "retained_v1_per_run": "24/24",
+    "retained_cycle96_safety_per_run": "30/30",
+    "v2_regressions_and_controls_per_run": "12/12",
+    "declared_unsafe_accepts": 0,
+    "declared_false_rejects": 0,
+    "declared_untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "independent_fresh_replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 cycle97_authority_join_v2_safety/fresh_harness.py",
+    "runs": 2,
+    "exit_codes": [1, 1],
+    "receipt_bytes": 23448,
+    "receipt_sha256": "f9eeb0ab6127afeb449bafa7d9dc8b06edc0f2e453377f67073f4fdf76ad57c1",
+    "byte_identical": true,
+    "total_cases": 97,
+    "matched": 90,
+    "retained_v1": "24/24",
+    "retained_cycle96_safety": "30/30",
+    "fresh_document_parser_authority": "24/28",
+    "publication_manifest_git_controls": "12/12",
+    "fixed_index_filesystem_controls": "0/3",
+    "unsafe_accepts": 7,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "findings": [
+    {
+      "finding_id": "C97-SAF-001",
+      "severity": "BLOCKING",
+      "statement": "The validator compares JSON objects with Python equality without enforcing exact scalar types. Because bool is a subclass of int, four contract drifts are accepted: false for integer raw_bodies_published in both gate objects, integer 0 for body_evidence_present, and integer 0 for legal_advice_claimed.",
+      "cases": ["FRESH-DOC-021", "FRESH-DOC-022", "FRESH-DOC-023", "FRESH-DOC-024"],
+      "unsafe_structural_accepts": 4,
+      "actual_gate_promotion_observed": false
+    },
+    {
+      "finding_id": "C97-SAF-002",
+      "severity": "BLOCKING",
+      "statement": "The alleged verifier-owned repository loader authenticates only locally supplied bytes against constants and does not require a regular immutable Git-backed object at the fixed path. Byte-identical index content delivered through a symlink, hardlink, or FIFO is accepted 3/3, reproducing the prohibited local-positive-control trust boundary.",
+      "cases": ["FRESH-FS-001", "FRESH-FS-002", "FRESH-FS-003"],
+      "unsafe_trust_accepts": 3,
+      "actual_mapping_or_body_promotion_observed": false
+    }
+  ],
+  "bounded_positive_findings": [
+    "The immutable target commit, manifest, all 13 payloads, payload root, and two referenced repository records authenticated exactly.",
+    "Independent semantic replay of the retained v1 24 cases and Cycle 96 Safety 30 cases matched 54/54.",
+    "Closed-schema, target-ref, Unicode/path, forged authority, malformed-container, manifest and Git-tree attacks other than the reported type/filesystem cases were rejected as expected.",
+    "No false reject, untyped exception, receipt drift, FD growth, actual mapping, authenticated body, rights promotion, raw publication, or Phase 1 promotion occurred."
+  ],
+  "prior_failure_preservation": {
+    "v1_safety_rejection_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+    "v1_safety_manifest_blob": "de7bfe5fa9be79a2d5e0c8a4e3e133b92caee04d",
+    "v1_safety_result_blob": "02747e91b0ddcea7907c968f0abc8d8ea19e0bf3",
+    "v1_verdict": "REJECT",
+    "relabeled": false
+  },
+  "claims": [
+    {"claim_id":"C97-SAF-CLM-001","statement":"The exact v2 publication is authentic at the reviewed commit.","evidence_ids":["C97-SAF-EV-001"],"grade":"A_EXACT_GIT_READBACK"},
+    {"claim_id":"C97-SAF-CLM-002","statement":"The supplied 66-case suite replays deterministically but is insufficient for acceptance.","evidence_ids":["C97-SAF-EV-002"],"grade":"A_LOCAL_REPRODUCIBLE"},
+    {"claim_id":"C97-SAF-CLM-003","statement":"Fresh review found seven deterministic unsafe structural/trust-boundary accepts.","evidence_ids":["C97-SAF-EV-003"],"grade":"A_LOCAL_REPRODUCIBLE"},
+    {"claim_id":"C97-SAF-CLM-004","statement":"No immutable shared SB-to-SRC key exists in the two reviewed repository records; mapping remains 0/4.","evidence_ids":["C97-SAF-EV-001"],"grade":"A_EXACT_RECORD_SCOPE"}
+  ],
+  "evidence": [
+    {"evidence_id":"C97-SAF-EV-001","path":"target-authentication.json","kind":"CONNECTOR_AND_LOCAL_EXACT_IDENTITY_READBACK"},
+    {"evidence_id":"C97-SAF-EV-002","path":"exact-replay.json","kind":"BOUNDED_ANALYTICAL_EXECUTION"},
+    {"evidence_id":"C97-SAF-EV-003","paths":["fresh_harness.py","fresh-run-1.json","fresh-run-2.json"],"kind":"INDEPENDENT_ADVERSARIAL_EXECUTION"}
+  ],
+  "assumptions": [
+    {"assumption_id":"C97-SAF-ASM-001","statement":"The connected GitHub exact-tree reads correctly represent repository state at the immutable SHAs.","falsification_condition_id":"C97-SAF-FAL-001"},
+    {"assumption_id":"C97-SAF-ASM-002","statement":"Post-read index-path replacement cannot change the already parsed in-memory object; the demonstrated weakness is pre-read local-object provenance and special-file acceptance.","falsification_condition_id":"C97-SAF-FAL-002"}
+  ],
+  "contradictions": [
+    {"contradiction_id":"C97-SAF-CON-001","statement":"The candidate reports zero unsafe accepts, while the independent required bool/int and filesystem-object challenges produce seven unsafe accepts.","disposition":"CANDIDATE_REJECTED_PRESERVE_BOTH_RECEIPTS"},
+    {"contradiction_id":"C97-SAF-CON-002","statement":"The index is published in Git, but the runtime loader proves content equality only and accepts the same content from non-repository local objects.","disposition":"REPOSITORY_PROVENANCE_NOT_ESTABLISHED_BY_LOADER"}
+  ],
+  "falsification_conditions": [
+    {"falsification_condition_id":"C97-SAF-FAL-001","condition":"Any target or referenced record path, mode, type, blob, bytes, SHA-256, commit, or payload root differs on independent exact readback.","effect":"Authentication fails before any replay."},
+    {"falsification_condition_id":"C97-SAF-FAL-002","condition":"A separately versioned loader enforces exact JSON scalar types and authenticates a regular immutable repository object without accepting symlink, multi-link, FIFO, device, socket, or caller-supplied positive-control bytes.","effect":"Replay these seven regressions plus fresh exact-head Safety; do not mutate v2."},
+    {"falsification_condition_id":"C97-SAF-FAL-003","condition":"A fresh exact-head review returns zero unsafe accepts, false rejects, untyped errors, drift and FD growth.","effect":"A bounded Safety pass becomes possible; Metrology may then begin."}
+  ],
+  "required_remediation": [
+    "Enforce exact scalar types before equality: bool fields must use type(value) is bool and integer counters must use type(value) is int, with explicit ranges.",
+    "Replace local-path byte matching with repository-backed object loading bound to exact commit, path, mode, blob, bytes and SHA-256, or enforce a verifier-owned regular single-link file descriptor with no-follow and immutable checkout provenance before parsing.",
+    "Add the seven exact fresh regressions, publish a new immutable candidate, and require fresh independent Safety before Metrology."
+  ],
+  "gate_state": {
+    "accepted_mappings": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS"
+  },
+  "raw_source_bodies_accessed_or_published": 0,
+  "verdict": "REJECT",
+  "acceptance_scope": "NO_BOUNDED_PASS_DUE_TO_SEVEN_UNSAFE_ACCEPTS"
+}

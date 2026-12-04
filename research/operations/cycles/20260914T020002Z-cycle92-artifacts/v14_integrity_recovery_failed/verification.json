@@ -1,0 +1,22 @@
+{
+  "schema_version": "project-om.tree-plan-verification.v1",
+  "command": "python3 verify_tree_plan.py",
+  "runs": 2,
+  "exit_codes": [0, 0],
+  "outputs_byte_identical": true,
+  "strict_json_files_checked": 3,
+  "strict_json_files_passed": 3,
+  "old_tree_identity_matches": 14,
+  "old_tree_identity_total": 16,
+  "old_tree_mismatches": [
+    {"path":"source-safety.tar.gz","fields":["sha","bytes"]},
+    {"path":"source-v13.tar.gz","fields":["sha","bytes"]}
+  ],
+  "proposed_structural_matches": 16,
+  "proposed_structural_total": 16,
+  "manifest_binding": "1/1",
+  "git_objects_confirmed": 14,
+  "git_objects_required": 16,
+  "publication_permitted": false,
+  "decision": "FAIL_CLOSED_MISSING_REQUIRED_GIT_OBJECTS"
+}

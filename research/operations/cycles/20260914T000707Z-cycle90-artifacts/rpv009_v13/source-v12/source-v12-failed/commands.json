@@ -1,0 +1,14 @@
+{
+  "schema_version": "project-om.rpv009-v12-command-log.v1",
+  "runtime_id": "20260913T225000Z-rpv009-v12",
+  "commands": [
+    {"sequence": 1, "command": "python3 evaluator.py --emit-matrix matrix.json", "exit_code": 1, "classification": "AUTHORING_PATCH_PREFIX_ERROR", "acceptance_tests": 0},
+    {"sequence": 2, "command": "python3 -m py_compile evaluator.py", "exit_code": 0},
+    {"sequence": 3, "command": "python3 evaluator.py --emit-matrix matrix.json", "exit_code": 0},
+    {"sequence": 4, "command": "python3 evaluator.py --matrix matrix.json --output replay.json", "exit_code": 1, "result": "22/23; C88-CLEANUP-CDLL failed"},
+    {"sequence": 5, "command": "python3 evaluator.py --matrix matrix.json --output debug.json", "exit_code": 1, "classification": "DIAGNOSTIC_REPEAT_PROCESS_FAILURE", "result": "byte-identical failed receipt"}
+  ],
+  "network_calls": 0,
+  "subprocess_calls_from_evaluator": 0,
+  "decision": "FAILED_PRESERVED"
+}

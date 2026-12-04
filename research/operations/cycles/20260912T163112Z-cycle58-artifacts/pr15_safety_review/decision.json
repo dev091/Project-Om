@@ -1,0 +1,39 @@
+{
+  "schema_version": "project-om.cycle58-pr15-safety-decision.v1",
+  "decision": "REJECT",
+  "acceptance_gate": "FAILED",
+  "unsafe_accepts": 7,
+  "false_rejects": 0,
+  "blockers": [
+    {
+      "id": "PR15-B01",
+      "finding": "The loader does not pin operations_authority_commit to 05baca08e86af558944d9c1d2a26053b14ac52e6. Exact authority bytes were accepted from unrelated local commits and after authority HEAD drift."
+    },
+    {
+      "id": "PR15-B02",
+      "finding": "authority_branch is trusted as payload prose; the actual authority repository branch was master and was accepted. The configured origin string alone did not prove repository-backed authority."
+    },
+    {
+      "id": "PR15-B03",
+      "finding": "The loader checks only that pull_request is a positive integer, so a self-issued authority changing PR 15 to PR 999 was accepted."
+    },
+    {
+      "id": "PR15-B04",
+      "finding": "Executed dependency bytes are incompletely closed. Dirty src/brahma/schemas.py, src/brahma/__init__.py, and src/brahma/legacy_guards.py each remained accepted because they are absent from the authority trusted_path_blobs and manifest code_blobs."
+    }
+  ],
+  "preserved_successes": [
+    "Prior semantic, physical-prose, epistemic-promotion, receipt, duplicate-pathway, fingerprint, and mutable-list attacks rejected.",
+    "All 3 canonical controls accepted.",
+    "Focused 11/11, affected 45/45, and full 231/231 passed.",
+    "Water output was byte-identical to the checked reference."
+  ],
+  "gates": {
+    "metrology_review": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_or_physical_capability": "NOT_CERTIFIED"
+  },
+  "next_remediation": "Pin and authenticate the exact operations authority commit/ref independently of caller-controlled local Git config; require PR 15 exactly; bind and verify every imported/executed contract dependency byte; reproduce all fresh attacks before a new independent review."
+}

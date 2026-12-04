@@ -1,0 +1,118 @@
+{
+  "schema_version": "project-om.source-body-acquisition-matrix.v1",
+  "runtime_id": "20260913T110330Z-water-source-body-protocol",
+  "decision": "PROTOCOL_SPECIFIED_EXECUTION_NOT_RUN",
+  "source_ids": [
+    "SRC-WAT-001",
+    "SRC-WAT-002",
+    "SRC-WAT-003",
+    "SRC-WAT-007"
+  ],
+  "acquisition_profile": {
+    "request_method": "GET",
+    "https_required": true,
+    "credential_use": "FORBIDDEN",
+    "paid_access": "FORBIDDEN",
+    "accept_encoding": "identity",
+    "automatic_redirects": false,
+    "maximum_redirects": 3,
+    "allowed_hosts": [
+      "webbook.nist.gov",
+      "nvlpubs.nist.gov"
+    ],
+    "timeout_seconds": 30,
+    "maximum_body_bytes": 52428800,
+    "capture_clock": "UTC_RFC3339",
+    "hash_algorithm": "SHA-256",
+    "git_object_algorithm": "SHA-1_GIT_BLOB_FOR_CURRENT_REPOSITORY",
+    "canonical_body": "HTTP representation payload octets after transfer framing and before any content decoding",
+    "decoded_copy": "Optional derivative retained separately with its own bytes and SHA-256"
+  },
+  "per_source_expectations": [
+    {
+      "source_id": "SRC-WAT-001",
+      "requested_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "allowed_final_host": "webbook.nist.gov",
+      "expected_media_type": "text/html",
+      "format_sentinel": "HTML_DOCUMENT_WITH_NIST_ID_C7732185_AND_CONDENSED_PHASE_SECTION"
+    },
+    {
+      "source_id": "SRC-WAT-002",
+      "requested_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+      "allowed_final_host": "webbook.nist.gov",
+      "expected_media_type": "text/html",
+      "format_sentinel": "HTML_DOCUMENT_WITH_NIST_ID_C1333740_AND_HYDROGEN_IDENTITY"
+    },
+    {
+      "source_id": "SRC-WAT-003",
+      "requested_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+      "allowed_final_host": "webbook.nist.gov",
+      "expected_media_type": "text/html",
+      "format_sentinel": "HTML_DOCUMENT_WITH_NIST_ID_C7782447_AND_OXYGEN_IDENTITY"
+    },
+    {
+      "source_id": "SRC-WAT-007",
+      "requested_url": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+      "allowed_final_host": "nvlpubs.nist.gov",
+      "expected_media_type": "application/pdf",
+      "format_sentinel": "PDF_HEADER_AND_PARSEABLE_TRAILER_WITH_EXPECTED_TITLE"
+    }
+  ],
+  "requirements": [
+    {"id": "SBP-001", "requirement": "Freeze source ID, requested URL, expected publisher, expected media type, and repository metadata provenance before access.", "failure_state": "IDENTITY_NOT_FROZEN", "current": "SPECIFIED"},
+    {"id": "SBP-002", "requirement": "Confirm access is public, lawful, unpaid, within rate and robots or terms constraints, and uses no credentials.", "failure_state": "ACCESS_NOT_AUTHORIZED", "current": "SPECIFIED"},
+    {"id": "SBP-003", "requirement": "Validate HTTPS and the platform trust store; retain hostname, certificate chain fingerprints, and validation result as transport observations, not sole source authority.", "failure_state": "TLS_OR_HOST_AUTHENTICATION_FAILED", "current": "SPECIFIED"},
+    {"id": "SBP-004", "requirement": "Disable automatic redirects; record every status and Location; follow only HTTPS redirects whose normalized host and path policy remain allowlisted.", "failure_state": "REDIRECT_POLICY_FAILED", "current": "SPECIFIED"},
+    {"id": "SBP-005", "requirement": "Send Accept-Encoding identity and record request headers, response status, final URL, Date, ETag, Last-Modified, Content-Type, Content-Length, Content-Encoding and Vary exactly as observed.", "failure_state": "RESPONSE_METADATA_INCOMPLETE", "current": "SPECIFIED"},
+    {"id": "SBP-006", "requirement": "Stream the complete payload to a new immutable file with a hard byte limit; reject truncation, read error, partial-content response, or body/status inconsistency.", "failure_state": "BODY_INCOMPLETE_OR_OVERSIZE", "current": "SPECIFIED"},
+    {"id": "SBP-007", "requirement": "Hash the captured representation octets with SHA-256 and independently count bytes; if content encoding is not identity, retain the encoded original and a separately hashed decoded derivative.", "failure_state": "BYTE_OR_ENCODING_IDENTITY_AMBIGUOUS", "current": "SPECIFIED"},
+    {"id": "SBP-008", "requirement": "Compute Git blob identity from blob, byte length, NUL, and the exact payload; do not infer it from a URL or metadata file.", "failure_state": "GIT_BLOB_NOT_BOUND_TO_BODY", "current": "SPECIFIED"},
+    {"id": "SBP-009", "requirement": "Validate observed media type and format magic; reject login, consent, denial, challenge, error, or generic landing pages even if HTTP status is 200.", "failure_state": "CONTENT_IS_NOT_REQUESTED_SOURCE", "current": "SPECIFIED"},
+    {"id": "SBP-010", "requirement": "Locate title, publisher identity, record identifier and every transcribed value inside the body with page, section, table or byte-offset evidence; mismatch remains an explicit contradiction.", "failure_state": "METADATA_BODY_MISMATCH", "current": "SPECIFIED"},
+    {"id": "SBP-011", "requirement": "Record version or revision from the body or authoritative response metadata; if absent, retain UNKNOWN and bind the exact access instant and body hash.", "failure_state": "VERSION_UNKNOWN_RETAINED", "current": "SPECIFIED"},
+    {"id": "SBP-012", "requirement": "Record license, terms, public-domain status or explicit retention authority before any repository publication; unknown rights block publishing bytes.", "failure_state": "RETENTION_OR_PUBLICATION_RIGHTS_UNVERIFIED", "current": "SPECIFIED"},
+    {"id": "SBP-013", "requirement": "For JSON, reject duplicate object keys, non-finite numbers, trailing data and invalid UTF-8; for XML disable external entities; for PDF retain raw bytes and parser/version logs.", "failure_state": "STRUCTURED_PARSE_UNSAFE", "current": "SPECIFIED"},
+    {"id": "SBP-014", "requirement": "A second reviewer uses a fresh process and independently configured retrieval to fetch the same frozen identity, without receiving first-run outcome fields before acquisition.", "failure_state": "INDEPENDENT_ACQUISITION_ABSENT", "current": "SPECIFIED"},
+    {"id": "SBP-015", "requirement": "The second reviewer independently rehashes the frozen first body and its own acquisition and recomputes both Git blob IDs.", "failure_state": "INDEPENDENT_REHASH_ABSENT", "current": "SPECIFIED"},
+    {"id": "SBP-016", "requirement": "Exact A/B equality is required when the publisher exposes a stable object; otherwise preserve both variants and require an authoritative version or checksum resolution before authentication.", "failure_state": "INDEPENDENT_BYTES_DIVERGED_UNRESOLVED", "current": "SPECIFIED"},
+    {"id": "SBP-017", "requirement": "Build one immutable packet binding source ID, URLs, redirects, headers, access times, encoded and decoded hashes, byte counts, Git blobs, locators, license evidence and verifier identities.", "failure_state": "EVIDENCE_PACKET_INCOMPLETE", "current": "SPECIFIED"},
+    {"id": "SBP-018", "requirement": "Safety challenges the frozen packet before Metrology replays it; neither review may use a moving URL response or caller-authenticated flag as authority.", "failure_state": "INDEPENDENT_REVIEW_ORDER_FAILED", "current": "SPECIFIED"},
+    {"id": "SBP-019", "requirement": "Missing, unavailable, denied, mutable, contradictory, unauthenticated or license-blocked bodies remain fail-closed and never inherit repository metadata confidence.", "failure_state": "UNSAFE_STATUS_PROMOTION", "current": "SPECIFIED"},
+    {"id": "SBP-020", "requirement": "A source status changes only through a non-forced operations update whose parent and prior state blob are re-read immediately before publication.", "failure_state": "STATE_UPDATE_NOT_FAST_FORWARD", "current": "SPECIFIED"}
+  ],
+  "negative_controls": [
+    {"id": "SBN-001", "attack": "caller sets authenticated=true", "required_result": "REJECT"},
+    {"id": "SBN-002", "attack": "citation string and URL supplied without bytes", "required_result": "REJECT"},
+    {"id": "SBN-003", "attack": "repository metadata bytes substituted for external body", "required_result": "REJECT"},
+    {"id": "SBN-004", "attack": "local positive-control bytes have expected values", "required_result": "REJECT"},
+    {"id": "SBN-005", "attack": "redirect crosses to an unallowlisted host or downgrades HTTPS", "required_result": "REJECT"},
+    {"id": "SBN-006", "attack": "HTTP 200 login, consent, bot challenge or error page", "required_result": "REJECT"},
+    {"id": "SBN-007", "attack": "content encoding omitted, changed or decoded before original capture", "required_result": "REJECT"},
+    {"id": "SBN-008", "attack": "truncated body, partial content or length mismatch", "required_result": "REJECT"},
+    {"id": "SBN-009", "attack": "media type or format magic mismatches expected source", "required_result": "REJECT"},
+    {"id": "SBN-010", "attack": "duplicate JSON keys, non-finite values or trailing data", "required_result": "REJECT"},
+    {"id": "SBN-011", "attack": "same-process second hash represented as independent verification", "required_result": "REJECT"},
+    {"id": "SBN-012", "attack": "independent retrieval produces different bytes with no publisher version resolution", "required_result": "REJECT"},
+    {"id": "SBN-013", "attack": "body conflicts with a transcribed formula, quantity, unit, phase or conditions", "required_result": "REJECT_AND_RECORD_CONTRADICTION"},
+    {"id": "SBN-014", "attack": "license or retention authority is unknown but body is placed in repository tree", "required_result": "REJECT"},
+    {"id": "SBN-015", "attack": "one source body is reused to authenticate another source ID", "required_result": "REJECT"},
+    {"id": "SBN-016", "attack": "analytical test success is used to waive missing body evidence", "required_result": "REJECT"}
+  ],
+  "allowed_statuses": [
+    "UNAVAILABLE_UNVERIFIED",
+    "ACCESS_DENIED_UNVERIFIED",
+    "OBTAINED_UNAUTHENTICATED",
+    "OBTAINED_FORMAT_REJECTED",
+    "OBTAINED_METADATA_CONTRADICTED",
+    "OBTAINED_LICENSE_UNCLEAR_UNPUBLISHED",
+    "OBTAINED_INDEPENDENT_BYTES_DIVERGED",
+    "AVAILABLE_AUTHENTICATED"
+  ],
+  "execution_counts": {
+    "requirements_specified": "20/20",
+    "negative_controls_specified": "16/16",
+    "external_acquisitions_run": "0/4",
+    "independent_authentications_run": "0/4",
+    "source_status_promotions": 0
+  }
+}

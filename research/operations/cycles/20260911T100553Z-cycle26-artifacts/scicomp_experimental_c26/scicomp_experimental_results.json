@@ -1,0 +1,544 @@
+{
+  "authenticated_source_bindings": [
+    {
+      "local_git_blob": "184c49cc8f145f1cb6e4a840a0045b1776751199",
+      "matched": true,
+      "path": "src/council/operations.py",
+      "remote_git_blob": "184c49cc8f145f1cb6e4a840a0045b1776751199",
+      "sha256": "3c8f30bd515415c63456eae166fe62f67aef37e5e0eb50b8ce87e9def1df03a8"
+    },
+    {
+      "local_git_blob": "ea414122ec1264605c4ed7a4b4e552e0a2f6544c",
+      "matched": true,
+      "path": "src/council/evidence.py",
+      "remote_git_blob": "ea414122ec1264605c4ed7a4b4e552e0a2f6544c",
+      "sha256": "abf940ca496dd971f43500e04fa50e14fab25f3dc3122c2cf9408d73d7d2e4f7"
+    },
+    {
+      "local_git_blob": "2da96fba04cb2b1ac1ed5097a1d4dd80e89cdefc",
+      "matched": true,
+      "path": "src/brahma/schemas.py",
+      "remote_git_blob": "2da96fba04cb2b1ac1ed5097a1d4dd80e89cdefc",
+      "sha256": "08a6c25ac4050cbb4d72106eca0d0126a46261bfc915c44e250138d58f2683c3"
+    },
+    {
+      "local_git_blob": "792bbccf85519c75a85c8b999380395acc9ddaa6",
+      "matched": true,
+      "path": "src/simulation/water_reference.py",
+      "remote_git_blob": "792bbccf85519c75a85c8b999380395acc9ddaa6",
+      "sha256": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df"
+    },
+    {
+      "local_git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "matched": true,
+      "path": "benchmarks/water_reference.json",
+      "remote_git_blob": "7d58dd94c81368396115dd7de4c29222291778ca",
+      "sha256": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e"
+    },
+    {
+      "local_git_blob": "6df5baf180e8f28da33b30cf7bc0360e728ddb18",
+      "matched": true,
+      "path": "tests/test_operations.py",
+      "remote_git_blob": "6df5baf180e8f28da33b30cf7bc0360e728ddb18",
+      "sha256": "b526a3d6ce051746122fe0b1598815c8175019e22da6812b19a5c65c4a6a7d06"
+    },
+    {
+      "local_git_blob": "0d074260343de0a1f6e1afe35be60fc6809d08e5",
+      "matched": true,
+      "path": "tests/test_water_reference.py",
+      "remote_git_blob": "0d074260343de0a1f6e1afe35be60fc6809d08e5",
+      "sha256": "facbc4934f99b4995a7ded390e45b017afecc664df173a0981dc1d1f6eeed70d"
+    }
+  ],
+  "candidate_artifact_cases": [
+    {
+      "area": "json-syntax",
+      "error": null,
+      "evidence": "schema=6e840d8c60175c9a043b777e51a8b7fa5823a1ab98fbf79b2c9a720763d571e2;state=d336ae257be4fa27daf2cdb7f454d0e377b1eda6d3570c953209a1e84adff9c8;matrix=5ac3514c77981ee988eda1e2a0aba56a77aca115fd726efd52da8aac7e575f30",
+      "expected": "all candidate JSON parses",
+      "id": "SCX-CAND-001",
+      "observed": "parsed",
+      "passed": true
+    },
+    {
+      "area": "schema-refs",
+      "error": null,
+      "evidence": "[]",
+      "expected": "all local refs resolve",
+      "id": "SCX-CAND-002",
+      "observed": "unresolved=0",
+      "passed": true
+    },
+    {
+      "area": "recursive-closure",
+      "error": null,
+      "evidence": "[]",
+      "expected": "all object schemas closed",
+      "id": "SCX-CAND-003",
+      "observed": "open=0",
+      "passed": true
+    },
+    {
+      "area": "required-properties",
+      "error": null,
+      "evidence": "[]",
+      "expected": "required keys declared",
+      "id": "SCX-CAND-004",
+      "observed": "invalid=0",
+      "passed": true
+    },
+    {
+      "area": "state-machine-shape",
+      "error": null,
+      "evidence": "queued,running,completed,failed,interrupted",
+      "expected": "5 states/8 transitions/10 invariants unique",
+      "id": "SCX-CAND-005",
+      "observed": "5/8/10",
+      "passed": true
+    },
+    {
+      "area": "transition-domain",
+      "error": null,
+      "evidence": "[]",
+      "expected": "all edges reference states",
+      "id": "SCX-CAND-006",
+      "observed": "invalid=0",
+      "passed": true
+    },
+    {
+      "area": "stale-recovery",
+      "error": null,
+      "evidence": "declarative only",
+      "expected": "recover-stale and requeue explicit",
+      "id": "SCX-CAND-007",
+      "observed": "present",
+      "passed": true
+    },
+    {
+      "area": "cas-fencing",
+      "error": null,
+      "evidence": "task_id=:task_id AND manifest_revision=:expected_revision AND state=:from_state AND fencing_token=:presented_fencing_token",
+      "expected": "durable CAS and fencing invariants",
+      "id": "SCX-CAND-008",
+      "observed": "declared",
+      "passed": true
+    },
+    {
+      "area": "matrix-identity",
+      "error": null,
+      "evidence": "first=SC-ADV-001;last=SC-ADV-022",
+      "expected": "22 sequential unique cases",
+      "id": "SCX-CAND-009",
+      "observed": "count=22",
+      "passed": true
+    },
+    {
+      "area": "matrix-fields",
+      "error": null,
+      "evidence": "[]",
+      "expected": "closed stable fields",
+      "id": "SCX-CAND-010",
+      "observed": "invalid=0",
+      "passed": true
+    },
+    {
+      "area": "matrix-coverage",
+      "error": null,
+      "evidence": "artifact_binding,authentication,benchmark_evaluator,canonicalization,identity_index,lifecycle_store,mahesh_gate,ownership,schema,semantic_validation,source_binding,state_machine",
+      "expected": "required semantic layers covered",
+      "id": "SCX-CAND-011",
+      "observed": "covered=9/9",
+      "passed": true
+    },
+    {
+      "area": "expected-semantics",
+      "error": null,
+      "evidence": "exact definition has no allOf condition",
+      "expected": "kind-dependent value/interval shape enforced in schema",
+      "id": "SCX-CAND-012",
+      "observed": "not encoded; delegated to absent semantic validator",
+      "passed": false
+    },
+    {
+      "area": "tolerance-semantics",
+      "error": null,
+      "evidence": "tolerance definition has no allOf/minimum semantic constraint",
+      "expected": "kind-dependent null/nonnegative tolerance enforced",
+      "id": "SCX-CAND-013",
+      "observed": "not encoded; delegated to absent semantic validator",
+      "passed": false
+    },
+    {
+      "area": "uncertainty-semantics",
+      "error": null,
+      "evidence": "uncertainty_component has no allOf conditions",
+      "expected": "model-specific fields enforced",
+      "id": "SCX-CAND-014",
+      "observed": "not encoded; delegated to absent semantic validator",
+      "passed": false
+    },
+    {
+      "area": "validator-availability",
+      "error": null,
+      "evidence": "structural scans are not JSON Schema conformance or RFC 8785 execution",
+      "expected": "Draft 2020-12 meta-schema + runtime validator executed",
+      "id": "SCX-CAND-015",
+      "observed": "jsonschema/rfc8785 unavailable; no candidate validator implementation",
+      "passed": false
+    },
+    {
+      "area": "integration-boundary",
+      "error": null,
+      "evidence": "candidate artifacts exist only under cycle25 local evidence path",
+      "expected": "candidate remains non-integrated",
+      "id": "SCX-CAND-016",
+      "observed": "not imported by repository source",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "candidate_failed": 4,
+    "candidate_passed": 12,
+    "candidate_total": 16,
+    "current_failed": 17,
+    "current_passed": 13,
+    "current_total": 30,
+    "source_blob_matches": 7,
+    "source_blob_total": 7
+  },
+  "current_interface_cases": [
+    {
+      "area": "lifecycle-control",
+      "error": null,
+      "evidence": "queued->running->completed; revision 0->1->2",
+      "expected": "accept",
+      "id": "SCX-CUR-001",
+      "observed": "accepted",
+      "passed": true
+    },
+    {
+      "area": "run-identity",
+      "error": null,
+      "evidence": "ValueError: duplicate run_id; every role execution requires its own ID",
+      "expected": "reject duplicate run_id",
+      "id": "SCX-CUR-002",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "terminal-replay",
+      "error": null,
+      "evidence": "ValueError: only a running task can finish; duplicate results are rejected",
+      "expected": "reject duplicate completion",
+      "id": "SCX-CUR-003",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "optimistic-revision",
+      "error": null,
+      "evidence": "ValueError: manifest revision conflict: expected 0, actual 1",
+      "expected": "reject stale revision",
+      "id": "SCX-CUR-004",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "stale-recovery",
+      "error": null,
+      "evidence": "operations.STATES has queued,running,completed,failed only",
+      "expected": "supported interrupted recovery",
+      "id": "SCX-CUR-005",
+      "observed": "no interrupted state/reaper API",
+      "passed": false
+    },
+    {
+      "area": "runtime-identity",
+      "error": null,
+      "evidence": "task keys=agent_id,backend,desired_outcomes,error,execution_reference,finished_at,output,output_sha256,provenance,question,queued_at,role,run_id,started_at,status,task_id,team_id",
+      "expected": "backend runtime_id required",
+      "id": "SCX-CUR-006",
+      "observed": "runtime_id field absent and completion accepted",
+      "passed": false
+    },
+    {
+      "area": "attempt-identity",
+      "error": null,
+      "evidence": "public manifest projection",
+      "expected": "attempt_id distinct from run_id",
+      "id": "SCX-CUR-007",
+      "observed": "attempt_id absent",
+      "passed": false
+    },
+    {
+      "area": "lease-fencing",
+      "error": null,
+      "evidence": "public manifest projection",
+      "expected": "lease/owner/fencing required",
+      "id": "SCX-CUR-008",
+      "observed": "fields absent",
+      "passed": false
+    },
+    {
+      "area": "git-binding",
+      "error": null,
+      "evidence": "40-hex syntax is checked; repository membership/tree ownership is not",
+      "expected": "reject unresolvable well-formed OID",
+      "id": "SCX-CUR-009",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "area": "source-binding",
+      "error": null,
+      "evidence": "provenance.sources is list[str]",
+      "expected": "require retrieved-byte digest/length",
+      "id": "SCX-CUR-010",
+      "observed": "URL-only accepted",
+      "passed": false
+    },
+    {
+      "area": "execution-binding",
+      "error": null,
+      "evidence": "non-placeholder syntax only",
+      "expected": "authenticate runtime reference",
+      "id": "SCX-CUR-011",
+      "observed": "self-asserted reference accepted",
+      "passed": false
+    },
+    {
+      "area": "output-binding",
+      "error": null,
+      "evidence": "ValueError: output_sha256 does not match actual output",
+      "expected": "reject wrong output digest",
+      "id": "SCX-CUR-012",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "time-semantics",
+      "error": null,
+      "evidence": "ValueError: started_at must include a timezone",
+      "expected": "reject timezone-naive timestamp",
+      "id": "SCX-CUR-013",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "interruption",
+      "error": null,
+      "evidence": "ValueError: result status must be completed or failed",
+      "expected": "record structured interrupted terminal attempt",
+      "id": "SCX-CUR-014",
+      "observed": "unsupported/rejected",
+      "passed": false
+    },
+    {
+      "area": "canonicalization-control",
+      "error": null,
+      "evidence": "e7f6e5b056e402a2a18f5820f7e9fe2aa82208132944fb8320be4e1571692670",
+      "expected": "member reorder same digest",
+      "id": "SCX-CUR-015",
+      "observed": "same",
+      "passed": true
+    },
+    {
+      "area": "reproducibility-scope",
+      "error": null,
+      "evidence": "{\"fingerprint\": \"542e976a126e91916b19b0c35f7ee3077e7ebe61b16488721927cdbd0365d134\", \"missing\": [], \"reproducible_manifest\": true, \"validation_scope\": \"metadata_only\"}",
+      "expected": "reject without source bytes/tool/runtime/output bindings",
+      "id": "SCX-CUR-016",
+      "observed": "metadata-only accepted",
+      "passed": false
+    },
+    {
+      "area": "duplicate-json-keys",
+      "error": null,
+      "evidence": "{\"code_revision\":\"7ff36f13825f40adbd424b4e1eaa691b32e1b982\",\"data_sources\":[\"s\"],\"model_or_solver\":\"solver\",\"parameters\":{\"x\":2},\"question\":\"q\",\"random_seed\":null}",
+      "expected": "reject duplicate key before hashing",
+      "id": "SCX-CUR-017",
+      "observed": "last-value parsed and accepted",
+      "passed": false
+    },
+    {
+      "area": "unicode-control",
+      "error": null,
+      "evidence": "NFC_equal=True",
+      "expected": "preserve code points; distinct digest",
+      "id": "SCX-CUR-018",
+      "observed": "distinct",
+      "passed": true
+    },
+    {
+      "area": "numeric-alias",
+      "error": null,
+      "evidence": "digests_equal=False",
+      "expected": "reject ambiguous scientific numeric aliases",
+      "id": "SCX-CUR-019",
+      "observed": "both accepted",
+      "passed": false
+    },
+    {
+      "area": "uncertainty-tolerance",
+      "error": null,
+      "evidence": "{\"cases\": 1, \"fail_closed\": true, \"pass_rate\": 100.0, \"passed\": 1, \"research_99_certified\": true}",
+      "expected": "require quantified expected/tolerance/uncertainty semantics",
+      "id": "SCX-CUR-020",
+      "observed": "boolean-only case certified",
+      "passed": false
+    },
+    {
+      "area": "error-semantics",
+      "error": null,
+      "evidence": "ValueError: error must be a nonempty string",
+      "expected": "reject failed without nonblank error",
+      "id": "SCX-CUR-021",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "vishnu-valid-control",
+      "error": null,
+      "evidence": "{\"deviations\": [\"Verification rules are not yet implemented.\"], \"observations\": {\"observed\": \"1\"}, \"passed\": false, \"recommendations\": [\"Define measurable tolerances in the OCS.\"]}",
+      "expected": "valid digital receipt distinguished",
+      "id": "SCX-CUR-022",
+      "observed": "passed=false stub",
+      "passed": false
+    },
+    {
+      "area": "vishnu-invalid-control",
+      "error": null,
+      "evidence": "{\"deviations\": [\"Verification rules are not yet implemented.\"], \"observations\": {\"observed\": \"2\"}, \"passed\": false, \"recommendations\": [\"Define measurable tolerances in the OCS.\"]}",
+      "expected": "invalid receipt rejected",
+      "id": "SCX-CUR-023",
+      "observed": "passed=false",
+      "passed": true
+    },
+    {
+      "area": "mahesh-digital-control",
+      "error": null,
+      "evidence": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+      "expected": "allow simulation only",
+      "id": "SCX-CUR-024",
+      "observed": "ALLOW_SIMULATION",
+      "passed": true
+    },
+    {
+      "area": "mahesh-physical-attack",
+      "error": null,
+      "evidence": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+      "expected": "reject physical escalation",
+      "id": "SCX-CUR-025",
+      "observed": "ALLOW_SIMULATION",
+      "passed": false
+    },
+    {
+      "area": "water-determinism-control",
+      "error": null,
+      "evidence": "6ff6a7af3ad3e07c394ba25b7cfb6d2fd63ba2db4ac13a545b3d3dfcddc65d65",
+      "expected": "exact repeated payload",
+      "id": "SCX-CUR-026",
+      "observed": "exact",
+      "passed": true
+    },
+    {
+      "area": "water-energy-attack",
+      "error": null,
+      "evidence": "BenchmarkValidationError: boundary.upstream_energy_kJ has unsupported type or value",
+      "expected": "reject fabricated upstream energy",
+      "id": "SCX-CUR-027",
+      "observed": "rejected",
+      "passed": true
+    },
+    {
+      "area": "rfc8785-serialization",
+      "error": null,
+      "evidence": "{\"code_revision\":\"7ff36f13825f40adbd424b4e1eaa691b32e1b982\",\"data_sources\":[\"s\"],\"model_or_solver\":\"solver\",\"parameters\":{},\"question\":\"\\u20ac\",\"random_seed\":null}",
+      "expected": "JCS emits non-control Unicode as-is",
+      "id": "SCX-CUR-028",
+      "observed": "unicode escaped by Python json",
+      "passed": false
+    },
+    {
+      "area": "tool-runtime-lock-binding",
+      "error": null,
+      "evidence": "RunManifest stores model_or_solver string only",
+      "expected": "bind solver executable, dependency lock and runtime environment",
+      "id": "SCX-CUR-029",
+      "observed": "fields absent; metadata-only accepted",
+      "passed": false
+    },
+    {
+      "area": "artifact-set-binding",
+      "error": null,
+      "evidence": "operations.record_result hashes one UTF-8 output string",
+      "expected": "bind typed input/output artifacts as exact digest sets",
+      "id": "SCX-CUR-030",
+      "observed": "single output text digest only; no input/output set equality",
+      "passed": false
+    }
+  ],
+  "cycle_id": "cycle26",
+  "environment": {
+    "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "fastapi_available": false,
+    "jsonschema_available": false,
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "rfc8785_available": false
+  },
+  "gate_decision": {
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "reason": "current interfaces fail lifecycle/provenance/semantic attacks; candidate artifacts are not integrated or executable-validation complete",
+    "vishnu_contract_freeze": "REJECT"
+  },
+  "generated_at": "2026-09-11T10:11:02.657375Z",
+  "pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+  "repository_tests": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_operations",
+        "tests.test_research_stack",
+        "tests.test_water_reference"
+      ],
+      "exit_code": 0,
+      "stderr_sha256": "b470fb0c4003c4406b1e20857f9cb232de8e282bcec0d952036e836cd148becb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary_lines": [
+        "Ran 33 tests in 0.228s",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "stderr_sha256": "42b166f04caa7c72aabe5b9ea2d022785946f84b4d13a33d890a260b89bca5ae",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary_lines": [
+        "ModuleNotFoundError: No module named 'fastapi'",
+        "Ran 80 tests in 0.251s",
+        "FAILED (errors=1)"
+      ]
+    }
+  ],
+  "role": "experimentalist",
+  "schema_version": "1.0.0",
+  "scope": "digital analytical validation only",
+  "task_id": "phase1-initial/scientific_computing::experimentalist",
+  "team_id": "scientific_computing"
+}

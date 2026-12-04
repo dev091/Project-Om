@@ -1,0 +1,938 @@
+{
+  "acceptance_summary": {
+    "affected_tests": "92/92",
+    "benign_mutations": "19/25",
+    "cycle47_variants_double_replay": "12/12",
+    "exact_head_ci": "138/138",
+    "exact_target_commit_and_tree_reproduced": true,
+    "false_accepts": 6,
+    "false_rejects": 0,
+    "fresh_package_artifacts": "11/11",
+    "fresh_positive_semantic_links": "14/14",
+    "full_tests": "138/138",
+    "preserved_filter_failure_git_blobs": "21/21",
+    "prior_controls_double_replay": "28/28",
+    "remediation_artifact_git_blobs": "34/34"
+  },
+  "artifact_commits": {
+    "old_rejection": "613515bfffa12ed4cd37b253c47a0212d9ae6225",
+    "preserved_filter_failure": "20072241c4572061377092f0f22b47edde5c1217",
+    "remediation3": "d1f6f05c06359f5051168589cf1f494b4f4c305e"
+  },
+  "associated_ci": {
+    "conclusion": "success",
+    "generated_merge": "2b0867328adf0298912d259ba6358f769b0a0cec",
+    "job_id": 103526942000,
+    "run_id": 34683742212,
+    "tests": "138/138"
+  },
+  "benign_conformance_mutations": {
+    "cases": [
+      {
+        "case": "VALID-COMPLETE",
+        "detail": "unaltered complete package",
+        "expected": "accept",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "VALID-FAILED-COMPLETE",
+        "detail": "failed run retained 7 direct artifacts",
+        "expected": "accept",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-a.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-a.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-b.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-b.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-c.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-c.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-checkpoint.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/evaluation.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-development-learning-ledger.jsonl",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/ledger-entry.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/ledger-head.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "NAIVE-HASH-SIZE-REWRITE",
+        "detail": "artifact bytes changed without receipt/manifest rebinding",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "COHERENT-REBIND-RUN-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-CANDIDATE-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-WORKLOAD-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-AUTHORITY-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-LEDGER-BYTES",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-LEDGER-HEAD",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "FINAL-OVERWRITE",
+        "detail": "FileExistsError=True;sentinel=immutable",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-TRAVERSAL",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-ABSOLUTE",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-DUPLICATE",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-COLLISION",
+        "detail": "pre-execution rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      }
+    ],
+    "false_rejects": 0,
+    "passed": 19,
+    "total": 25,
+    "unsafe_accepts": 6
+  },
+  "boundaries": {
+    "development_only": true,
+    "institutional_certification": false,
+    "model_certification": false,
+    "physical_execution": false,
+    "production_promotion": false,
+    "scientific_certification": false,
+    "security_certification": false
+  },
+  "disposition": "REJECT",
+  "exact_reconstruction": {
+    "blob_count": 87,
+    "changed_blob_matches": 9,
+    "commit": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+    "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+    "timezone": "-0400",
+    "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+  },
+  "finished_at": "2026-09-12T09:03:42.854833Z",
+  "github_authentication": {
+    "accessed_at": "2026-09-12T09:01:47.246639719Z",
+    "authenticated": true,
+    "ci": {
+      "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "conclusion": "success",
+      "core_test_step": "success",
+      "generated_merge": "2b0867328adf0298912d259ba6358f769b0a0cec",
+      "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "job_completed_at": "2026-09-12T08:37:40Z",
+      "job_id": 103526942000,
+      "name": "Research-99 Core CI",
+      "reported_tests": "138/138",
+      "run_id": 34683742212,
+      "run_started_at": "2026-09-12T08:37:19Z",
+      "status": "completed"
+    },
+    "connector": "connected GitHub read API",
+    "preserved_filter_failure_commit": {
+      "added_only": true,
+      "authored_at": "2026-09-12T08:53:14Z",
+      "changed_paths": 21,
+      "message": "ops: preserve Cycle 48 failed review partial outputs",
+      "parent": "67b6f08765794001201898aff5fa55ad441d5544",
+      "sha": "20072241c4572061377092f0f22b47edde5c1217",
+      "tree": "41815a6533fd209377e98770a971c67f70157bf8"
+    },
+    "pull_request": {
+      "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "draft": true,
+      "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "merged": false,
+      "number": 2,
+      "state": "open"
+    },
+    "remediation_artifact_commit": {
+      "added_only": true,
+      "authored_at": "2026-09-12T08:42:01Z",
+      "changed_paths": 33,
+      "message": "ops: persist Cycle 48 PR2 remediation-3 artifacts",
+      "parent": "97f5e9df774b8b387e4b3aeda17304718fd1da9d",
+      "sha": "d1f6f05c06359f5051168589cf1f494b4f4c305e",
+      "tree": "d9fd2c08fa5ce3c0f2de7dcba1cfdfac4f66ae6f"
+    },
+    "repository": "dev091/Project-Om",
+    "target_commit": {
+      "authored_at": "2026-09-12T08:37:10Z",
+      "message": "Make workbench evidence packages atomic and complete",
+      "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+      "sha": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+    }
+  },
+  "old_contradictions": {
+    "CON-WB-C48-001": {
+      "complete": false,
+      "declared": [
+        "checkpoint.json",
+        "compile.json",
+        "compile.log",
+        "improvement-tests.json",
+        "improvement-tests.log",
+        "numerical-example.json",
+        "numerical-example.log"
+      ],
+      "failure_reason_retained": true,
+      "missing": [
+        "compile.json",
+        "compile.log",
+        "improvement-tests.json",
+        "numerical-example.json"
+      ],
+      "present": [
+        "checkpoint.json",
+        "improvement-tests.log",
+        "numerical-example.log"
+      ]
+    },
+    "CON-WB-C48-002": {
+      "evaluation_present": false,
+      "ledger_present": false,
+      "printed_ledger_head": "b73a454b324e1e86b11dc7f9af8b2796d1b5e16e82411a0b1cff2f64c8162e41"
+    },
+    "authenticated_blob_matches": 14,
+    "authenticated_blob_total": 14,
+    "blob_checks": [
+      {
+        "expected_blob": "12c48a642f2c527533f17655032013f8f1906df5",
+        "match": true,
+        "observed_blob": "12c48a642f2c527533f17655032013f8f1906df5",
+        "path": "failed-cli/checkpoint.json"
+      },
+      {
+        "expected_blob": "70b1596f32f86207486ab4d71c4073413acc5356",
+        "match": true,
+        "observed_blob": "70b1596f32f86207486ab4d71c4073413acc5356",
+        "path": "failed-cli/improvement-tests.log"
+      },
+      {
+        "expected_blob": "c56292fe2ef02bbfd39bb9c21ab430d0ab91e98f",
+        "match": true,
+        "observed_blob": "c56292fe2ef02bbfd39bb9c21ab430d0ab91e98f",
+        "path": "failed-cli/numerical-example.log"
+      },
+      {
+        "expected_blob": "32587f57fac69635d8d3ee7b6d0ad3974149c948",
+        "match": true,
+        "observed_blob": "32587f57fac69635d8d3ee7b6d0ad3974149c948",
+        "path": "failed-cli/report.json"
+      },
+      {
+        "expected_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "match": true,
+        "observed_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "path": "run-manifest.json"
+      },
+      {
+        "expected_blob": "be55fe707d001a83aa8f0d2e71c5714125f16124",
+        "match": true,
+        "observed_blob": "be55fe707d001a83aa8f0d2e71c5714125f16124",
+        "path": "successful-cli/checkpoint.json"
+      },
+      {
+        "expected_blob": "b75c2826dfd8d6e96dab0197f69e969f792c2894",
+        "match": true,
+        "observed_blob": "b75c2826dfd8d6e96dab0197f69e969f792c2894",
+        "path": "successful-cli/compile.json"
+      },
+      {
+        "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "match": true,
+        "observed_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "successful-cli/compile.log"
+      },
+      {
+        "expected_blob": "50ca065a9497972b9adc370f808825baab5d2837",
+        "match": true,
+        "observed_blob": "50ca065a9497972b9adc370f808825baab5d2837",
+        "path": "successful-cli/improvement-tests.json"
+      },
+      {
+        "expected_blob": "fc99bebda83b3cf8c7aeaa035884927c67d658de",
+        "match": true,
+        "observed_blob": "fc99bebda83b3cf8c7aeaa035884927c67d658de",
+        "path": "successful-cli/improvement-tests.log"
+      },
+      {
+        "expected_blob": "541b5fd80cb2ed01fc61c16a50e2f4331b7bd305",
+        "match": true,
+        "observed_blob": "541b5fd80cb2ed01fc61c16a50e2f4331b7bd305",
+        "path": "successful-cli/numerical-example.json"
+      },
+      {
+        "expected_blob": "a3ce79d9f736e849923ec6d34a0ca74cb7cafff9",
+        "match": true,
+        "observed_blob": "a3ce79d9f736e849923ec6d34a0ca74cb7cafff9",
+        "path": "successful-cli/numerical-example.log"
+      },
+      {
+        "expected_blob": "7b7971c13e6b1c909d3333492e81ef52323ccfd6",
+        "match": true,
+        "observed_blob": "7b7971c13e6b1c909d3333492e81ef52323ccfd6",
+        "path": "successful-cli/report.json"
+      },
+      {
+        "expected_blob": "0e321175b5da194782c797328eb2ac1c1fbdeefc",
+        "match": true,
+        "observed_blob": "0e321175b5da194782c797328eb2ac1c1fbdeefc",
+        "path": "terminal-report.md"
+      }
+    ]
+  },
+  "operations_artifact_authentication": {
+    "all_match": true,
+    "preserved_filter_failure": {
+      "passed": 21,
+      "rows": [
+        {
+          "expected_git_blob": "6fa6bd5370baf265ca1f320d2b2c4ee2682c0abe",
+          "match": true,
+          "observed_git_blob": "6fa6bd5370baf265ca1f320d2b2c4ee2682c0abe",
+          "path": "conformance-pass1.json"
+        },
+        {
+          "expected_git_blob": "b667351c3f402dee1f85f532dab92cb85ad0abd3",
+          "match": true,
+          "observed_git_blob": "b667351c3f402dee1f85f532dab92cb85ad0abd3",
+          "path": "conformance-pass2.json"
+        },
+        {
+          "expected_git_blob": "1d6191eaf10ef4861cd54db32d9a5ec8db759c83",
+          "match": true,
+          "observed_git_blob": "1d6191eaf10ef4861cd54db32d9a5ec8db759c83",
+          "path": "_work/fresh-package/checkpoint.json"
+        },
+        {
+          "expected_git_blob": "710e1822241881dde46e32132396fb5fa10c54be",
+          "match": true,
+          "observed_git_blob": "710e1822241881dde46e32132396fb5fa10c54be",
+          "path": "_work/fresh-package/compile.json"
+        },
+        {
+          "expected_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "match": true,
+          "observed_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "_work/fresh-package/compile.log"
+        },
+        {
+          "expected_git_blob": "71b15c30b9816fde198b95648c2fef7432ea7b12",
+          "match": true,
+          "observed_git_blob": "71b15c30b9816fde198b95648c2fef7432ea7b12",
+          "path": "_work/fresh-package/development-learning-ledger.jsonl"
+        },
+        {
+          "expected_git_blob": "879f4227329a24536b8b269cc560b71818d0ce2d",
+          "match": true,
+          "observed_git_blob": "879f4227329a24536b8b269cc560b71818d0ce2d",
+          "path": "_work/fresh-package/improvement-tests.json"
+        },
+        {
+          "expected_git_blob": "27d2b4cf29b2777cf1b69acb8a0209742039fc75",
+          "match": true,
+          "observed_git_blob": "27d2b4cf29b2777cf1b69acb8a0209742039fc75",
+          "path": "_work/fresh-package/improvement-tests.log"
+        },
+        {
+          "expected_git_blob": "8b16ba34418f1fb6e33061a84e7ed906b6a764fc",
+          "match": true,
+          "observed_git_blob": "8b16ba34418f1fb6e33061a84e7ed906b6a764fc",
+          "path": "_work/fresh-package/numerical-example.json"
+        },
+        {
+          "expected_git_blob": "945dcc70deb6e0a4db4e43943c2200b547a22a43",
+          "match": true,
+          "observed_git_blob": "945dcc70deb6e0a4db4e43943c2200b547a22a43",
+          "path": "_work/fresh-package/numerical-example.log"
+        },
+        {
+          "expected_git_blob": "2413094d3cb0279307a6392cff75b2912d6eb778",
+          "match": true,
+          "observed_git_blob": "2413094d3cb0279307a6392cff75b2912d6eb778",
+          "path": "_work/fresh-package/numerical/evaluation.json"
+        },
+        {
+          "expected_git_blob": "71b15c30b9816fde198b95648c2fef7432ea7b12",
+          "match": true,
+          "observed_git_blob": "71b15c30b9816fde198b95648c2fef7432ea7b12",
+          "path": "_work/fresh-package/numerical/ledger-entry.json"
+        },
+        {
+          "expected_git_blob": "f68668c75ab215de3f1a2ad83a3acc2a1c7dad26",
+          "match": true,
+          "observed_git_blob": "f68668c75ab215de3f1a2ad83a3acc2a1c7dad26",
+          "path": "_work/fresh-package/numerical/ledger-head.json"
+        },
+        {
+          "expected_git_blob": "150af2d0d1f0e3df6ad360dc8de3727710334a58",
+          "match": true,
+          "observed_git_blob": "150af2d0d1f0e3df6ad360dc8de3727710334a58",
+          "path": "_work/fresh-package/report.json"
+        },
+        {
+          "expected_git_blob": "9b4c8dbb641cfeca92a3fa65dd935797bbf6ad9b",
+          "match": true,
+          "observed_git_blob": "9b4c8dbb641cfeca92a3fa65dd935797bbf6ad9b",
+          "path": "logs/affected.log"
+        },
+        {
+          "expected_git_blob": "810eabd360c50a493a8eda63706e2d28791b4a7b",
+          "match": true,
+          "observed_git_blob": "810eabd360c50a493a8eda63706e2d28791b4a7b",
+          "path": "logs/conformance-pass1.log"
+        },
+        {
+          "expected_git_blob": "084f956631fa5eca5c8f417192ec6dbf55030ea8",
+          "match": true,
+          "observed_git_blob": "084f956631fa5eca5c8f417192ec6dbf55030ea8",
+          "path": "logs/conformance-pass2.log"
+        },
+        {
+          "expected_git_blob": "42acc48deaacb327ffa64df0f450c398fe788762",
+          "match": true,
+          "observed_git_blob": "42acc48deaacb327ffa64df0f450c398fe788762",
+          "path": "logs/fresh-cli.log"
+        },
+        {
+          "expected_git_blob": "dac7f203b192e4af8c1d3291424ddd2e0f8cf60e",
+          "match": true,
+          "observed_git_blob": "dac7f203b192e4af8c1d3291424ddd2e0f8cf60e",
+          "path": "logs/full.log"
+        },
+        {
+          "expected_git_blob": "e7e91ebc84908cc8fb47c7aa95b19915873755d9",
+          "match": true,
+          "observed_git_blob": "e7e91ebc84908cc8fb47c7aa95b19915873755d9",
+          "path": "partial-failure-manifest.json"
+        },
+        {
+          "expected_git_blob": "4a7514caede27e3f26851bae227caa8eb344157f",
+          "match": true,
+          "observed_git_blob": "4a7514caede27e3f26851bae227caa8eb344157f",
+          "path": "replay.py"
+        }
+      ],
+      "total": 21
+    },
+    "remediation3": {
+      "passed": 34,
+      "rows": [
+        {
+          "expected_git_blob": "465938e26f91087fc4e47e6f73b7e36928fb1fd6",
+          "match": true,
+          "observed_git_blob": "465938e26f91087fc4e47e6f73b7e36928fb1fd6",
+          "path": "SHA256SUMS"
+        },
+        {
+          "expected_git_blob": "6fbb19ecb6fa54108736c538ad2a596831c63025",
+          "match": true,
+          "observed_git_blob": "6fbb19ecb6fa54108736c538ad2a596831c63025",
+          "path": "affected-tests-local-commit-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "ca421f78d30c95508d1e22bd432a28f07c5e6fe9",
+          "match": true,
+          "observed_git_blob": "ca421f78d30c95508d1e22bd432a28f07c5e6fe9",
+          "path": "affected-tests-local-commit.log"
+        },
+        {
+          "expected_git_blob": "c62243d2cd71f19bd2a9043a58c7b303fa202932",
+          "match": true,
+          "observed_git_blob": "c62243d2cd71f19bd2a9043a58c7b303fa202932",
+          "path": "con-wb-c48-001-reproduction-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "1dd0a9bdef4382d877157e9a5186316bcb856864",
+          "match": true,
+          "observed_git_blob": "1dd0a9bdef4382d877157e9a5186316bcb856864",
+          "path": "con-wb-c48-001-reproduction.log"
+        },
+        {
+          "expected_git_blob": "68ffa93a7dfd38a5f8ca43c4dd4471fb97ead076",
+          "match": true,
+          "observed_git_blob": "68ffa93a7dfd38a5f8ca43c4dd4471fb97ead076",
+          "path": "con-wb-c48-002-reproduction-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "420a952f2a032801e79691012b20e699b087e28b",
+          "match": true,
+          "observed_git_blob": "420a952f2a032801e79691012b20e699b087e28b",
+          "path": "con-wb-c48-002-reproduction.log"
+        },
+        {
+          "expected_git_blob": "7296a5467853097efa80fe01aad6ab1eed56b254",
+          "match": true,
+          "observed_git_blob": "7296a5467853097efa80fe01aad6ab1eed56b254",
+          "path": "first-failed-cli-evidence-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "743058c9ae1528c243ba53fff46b071b1425aa30",
+          "match": true,
+          "observed_git_blob": "743058c9ae1528c243ba53fff46b071b1425aa30",
+          "path": "first-failed-cli-evidence.log"
+        },
+        {
+          "expected_git_blob": "d5afb16f4a8908e95f37a36be8ee5442115dd5b3",
+          "match": true,
+          "observed_git_blob": "d5afb16f4a8908e95f37a36be8ee5442115dd5b3",
+          "path": "first-failing-test-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "2168f08403a3a08720ef88f0ad516dc0f56232d7",
+          "match": true,
+          "observed_git_blob": "2168f08403a3a08720ef88f0ad516dc0f56232d7",
+          "path": "first-failing-test.log"
+        },
+        {
+          "expected_git_blob": "3e1d6c312da9e6d4038472652e082282de9bb564",
+          "match": true,
+          "observed_git_blob": "3e1d6c312da9e6d4038472652e082282de9bb564",
+          "path": "full-tests-local-commit-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "5e87f3629d2808805c30396c405f19e0178dccd4",
+          "match": true,
+          "observed_git_blob": "5e87f3629d2808805c30396c405f19e0178dccd4",
+          "path": "full-tests-local-commit.log"
+        },
+        {
+          "expected_git_blob": "615428b6948b28c2bda572d4be9272e66ecbbf37",
+          "match": true,
+          "observed_git_blob": "615428b6948b28c2bda572d4be9272e66ecbbf37",
+          "path": "preauthority-targeted-tests-pass2-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "942c6a87872059b4c4368c2a517d9a39ec112ee5",
+          "match": true,
+          "observed_git_blob": "942c6a87872059b4c4368c2a517d9a39ec112ee5",
+          "path": "preauthority-targeted-tests-pass2.log"
+        },
+        {
+          "expected_git_blob": "933a57cb3f72f4754ce805db3817c873f7fb46a9",
+          "match": true,
+          "observed_git_blob": "933a57cb3f72f4754ce805db3817c873f7fb46a9",
+          "path": "preauthority-targeted-tests.log"
+        },
+        {
+          "expected_git_blob": "029bfaabf500a612975ff4d4ee734021e03a08e7",
+          "match": true,
+          "observed_git_blob": "029bfaabf500a612975ff4d4ee734021e03a08e7",
+          "path": "published-blobs.txt"
+        },
+        {
+          "expected_git_blob": "6d8ac6867d0189fdb9271616cfd6f70740c3057e",
+          "match": true,
+          "observed_git_blob": "6d8ac6867d0189fdb9271616cfd6f70740c3057e",
+          "path": "recovered-cli-command.log"
+        },
+        {
+          "expected_git_blob": "7570456192f3a46856a9c196c9e2ad5c25fa36c7",
+          "match": true,
+          "observed_git_blob": "7570456192f3a46856a9c196c9e2ad5c25fa36c7",
+          "path": "recovered-cli-finished-at.txt"
+        },
+        {
+          "expected_git_blob": "2ef720caf476797139ee4163c8ed60c289486fa3",
+          "match": true,
+          "observed_git_blob": "2ef720caf476797139ee4163c8ed60c289486fa3",
+          "path": "recovered-cli/checkpoint.json"
+        },
+        {
+          "expected_git_blob": "791e080eda4fe3b42cfa9fcc00555019ee5d78a2",
+          "match": true,
+          "observed_git_blob": "791e080eda4fe3b42cfa9fcc00555019ee5d78a2",
+          "path": "recovered-cli/compile.json"
+        },
+        {
+          "expected_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "match": true,
+          "observed_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "path": "recovered-cli/compile.log"
+        },
+        {
+          "expected_git_blob": "d273b4623fed5d0491a73b6d8ec1b68fef74a270",
+          "match": true,
+          "observed_git_blob": "d273b4623fed5d0491a73b6d8ec1b68fef74a270",
+          "path": "recovered-cli/development-learning-ledger.jsonl"
+        },
+        {
+          "expected_git_blob": "5645e8bd1158636a4e385326f2837ff3666b33f2",
+          "match": true,
+          "observed_git_blob": "5645e8bd1158636a4e385326f2837ff3666b33f2",
+          "path": "recovered-cli/improvement-tests.json"
+        },
+        {
+          "expected_git_blob": "76e5124f931b6984748c3a065ba61669b8625e94",
+          "match": true,
+          "observed_git_blob": "76e5124f931b6984748c3a065ba61669b8625e94",
+          "path": "recovered-cli/improvement-tests.log"
+        },
+        {
+          "expected_git_blob": "0e0fe219220115ebba076e5c2b2a87387a2f2812",
+          "match": true,
+          "observed_git_blob": "0e0fe219220115ebba076e5c2b2a87387a2f2812",
+          "path": "recovered-cli/numerical-example.json"
+        },
+        {
+          "expected_git_blob": "c31a9ed6022fd6b1461efb7c1017f71bd5f33c1b",
+          "match": true,
+          "observed_git_blob": "c31a9ed6022fd6b1461efb7c1017f71bd5f33c1b",
+          "path": "recovered-cli/numerical-example.log"
+        },
+        {
+          "expected_git_blob": "f0a7e31476984b3c71394c3bbc6ffeb0b166a180",
+          "match": true,
+          "observed_git_blob": "f0a7e31476984b3c71394c3bbc6ffeb0b166a180",
+          "path": "recovered-cli/numerical/evaluation.json"
+        },
+        {
+          "expected_git_blob": "d273b4623fed5d0491a73b6d8ec1b68fef74a270",
+          "match": true,
+          "observed_git_blob": "d273b4623fed5d0491a73b6d8ec1b68fef74a270",
+          "path": "recovered-cli/numerical/ledger-entry.json"
+        },
+        {
+          "expected_git_blob": "c7faf303afe7440311d086ae920efb469bae7b82",
+          "match": true,
+          "observed_git_blob": "c7faf303afe7440311d086ae920efb469bae7b82",
+          "path": "recovered-cli/numerical/ledger-head.json"
+        },
+        {
+          "expected_git_blob": "b909ecd10b5445d56eb1e0238f68dc9cfed79064",
+          "match": true,
+          "observed_git_blob": "b909ecd10b5445d56eb1e0238f68dc9cfed79064",
+          "path": "recovered-cli/report.json"
+        },
+        {
+          "expected_git_blob": "5ae55317c76985d81f9e0b57ff9c966c1d25006c",
+          "match": true,
+          "observed_git_blob": "5ae55317c76985d81f9e0b57ff9c966c1d25006c",
+          "path": "remote-publication.txt"
+        },
+        {
+          "expected_git_blob": "30e3805c83be71d614fa564a66af5f7a3ef36811",
+          "match": true,
+          "observed_git_blob": "30e3805c83be71d614fa564a66af5f7a3ef36811",
+          "path": "source-head-before-edit.txt"
+        },
+        {
+          "expected_git_blob": "65ca8c01153b3bf65221250c0ec48a09758916de",
+          "match": true,
+          "observed_git_blob": "65ca8c01153b3bf65221250c0ec48a09758916de",
+          "path": "terminal-report.md"
+        }
+      ],
+      "total": 34
+    }
+  },
+  "positive_continuity": {
+    "all_match": true,
+    "artifact_count": 11,
+    "comparisons": {
+      "authority_id": true,
+      "authority_source_revision": true,
+      "baseline_identity": true,
+      "candidate_identity": true,
+      "development_digest": true,
+      "evaluation_report_hash": true,
+      "ledger_bytes_equal_entry_bytes": true,
+      "manifest_blob": true,
+      "report_evaluation_run_id": true,
+      "report_head_run_id": true,
+      "row_hash_equals_head": true,
+      "row_payload_equals_evaluation": true,
+      "source_revision": true,
+      "validation_digest": true
+    },
+    "decision": "development_candidate_only",
+    "passed": 14,
+    "prediction_calls": 168,
+    "production_promotion_performed": false,
+    "relative_error_reduction": 0.9844323662347033,
+    "scientific_capability_certified": false,
+    "total": 14,
+    "validation_regressions": 0,
+    "validation_wins": 30
+  },
+  "prior_controls": {
+    "double_pass": true,
+    "passes": [
+      {
+        "finished_at": "2026-09-12T09:03:25.204288Z",
+        "log": "logs/conformance-pass1.log",
+        "returncode": 0,
+        "started_at": "2026-09-12T09:03:15.740394Z",
+        "summary": {
+          "authority_files_passed": 13,
+          "authority_files_total": 13,
+          "bounded_decision": "CONFORMANT_WITH_BOUNDED_DISSENT",
+          "failed_variants": [],
+          "implementation_artifacts_remote_blob_passed": 14,
+          "implementation_artifacts_total": 14,
+          "published_controls_passed": 14,
+          "published_controls_total": 14,
+          "variants_passed": 6,
+          "variants_total": 6
+        }
+      },
+      {
+        "finished_at": "2026-09-12T09:03:34.447673Z",
+        "log": "logs/conformance-pass2.log",
+        "returncode": 0,
+        "started_at": "2026-09-12T09:03:25.206884Z",
+        "summary": {
+          "authority_files_passed": 13,
+          "authority_files_total": 13,
+          "bounded_decision": "CONFORMANT_WITH_BOUNDED_DISSENT",
+          "failed_variants": [],
+          "implementation_artifacts_remote_blob_passed": 14,
+          "implementation_artifacts_total": 14,
+          "published_controls_passed": 14,
+          "published_controls_total": 14,
+          "variants_passed": 6,
+          "variants_total": 6
+        }
+      }
+    ]
+  },
+  "review_harness_failure": {
+    "candidate_failure": false,
+    "code": "REVIEW_HARNESS_SCHEMA_FIELD",
+    "diagnosis": "The first harness attempt read a superseded nested counter name; one correction and one retry were used.",
+    "log": "logs/initial-harness-failure.log",
+    "preserved": true
+  },
+  "schema_version": "1.0",
+  "started_at": "2026-09-12T09:03:15.553158Z",
+  "target": {
+    "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+    "repository": "dev091/Project-Om",
+    "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+  },
+  "task_id": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team",
+  "tests": {
+    "affected": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_repository_trust",
+        "tests.test_self_improvement",
+        "tests.test_workbench"
+      ],
+      "finished_at": "2026-09-12T09:03:38.120093Z",
+      "log": "logs/affected.log",
+      "output_bytes": 12571,
+      "output_sha256": "11bad85971a4dabfb1227a5e3c47ff688508317e0260df9262d789d68c53693f",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:34.447692Z"
+    },
+    "fresh_cli": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "examples.run_workbench",
+        "--output",
+        "/workspace/scratch/54c3adaf339c/cycle49/pr2_recovery_review/_work/fresh-package",
+        "--source-revision",
+        "dbe204a81e294fb41a68ef8295350970e5a34e38"
+      ],
+      "finished_at": "2026-09-12T09:03:42.643343Z",
+      "log": "logs/fresh-cli.log",
+      "output_bytes": 551,
+      "output_sha256": "f285a02614f952a516869f73e1b889f48d194da35d3a7a814a384f83ebcc0b85",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:42.371985Z"
+    },
+    "full": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "finished_at": "2026-09-12T09:03:42.371788Z",
+      "log": "logs/full.log",
+      "output_bytes": 18961,
+      "output_sha256": "48702350627d5122776909945d8443168057576fd8ffee96804fad039b74aa08",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:38.120211Z"
+    }
+  }
+}

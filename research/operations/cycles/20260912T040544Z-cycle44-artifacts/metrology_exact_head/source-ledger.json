@@ -1,0 +1,35 @@
+{
+  "schema_version": "project-om-cycle44-metrology-source-ledger-v1",
+  "accessed_date": "2026-09-12",
+  "sources": [
+    {"source_id": "SRC:C44:M:PR1", "url": "https://github.com/dev091/Project-Om/pull/1", "type": "primary_pull_request_state", "evidence_grade": "A", "supports": "Open/draft/unmerged state, exact head and base."},
+    {"source_id": "SRC:C44:M:HEAD", "url": "https://github.com/dev091/Project-Om/commit/8d99f1dbeea805234e55cead1e66442d73bac401", "type": "primary_repository_commit", "evidence_grade": "A", "supports": "Exact reviewed code identity and critical remote blobs."},
+    {"source_id": "SRC:C44:M:CI", "url": "https://github.com/dev091/Project-Om/actions/runs/34668760208", "type": "primary_ci_execution_log", "evidence_grade": "A", "supports": "PR merge-ref compile and 98-test software gate."},
+    {"source_id": "SRC:C44:M:START", "url": "https://github.com/dev091/Project-Om/blob/a1c3ba55c16a6f6a41ead8763e6b73766463edc0/research/operations/cycles/20260912T040544Z-cycle44-metrology-start.json", "type": "primary_lifecycle_record", "evidence_grade": "A", "supports": "Actual task/run/runtime/ownership start binding."},
+    {"source_id": "SRC:C44:M:SAFETY", "url": "https://github.com/dev091/Project-Om/blob/f568af8560bf4ef0763bf0e09830043efab900ba/research/operations/cycles/20260912T040544Z-cycle44-artifacts/safety_exact_head/terminal-report.md", "type": "primary_independent_review_artifact", "evidence_grade": "A", "supports": "Safety challenge inputs, outcomes, limits, dissent and falsifiers."},
+    {"source_id": "SRC:C44:M:IMPLEMENTATION", "url": "https://github.com/dev091/Project-Om/blob/a1be54b99c6eeaa6c7f5a498bf452847a381bf24/research/operations/cycles/20260912T020655Z-cycle43-artifacts/trust_recovery/terminal-report.md", "type": "primary_implementation_artifact", "evidence_grade": "A", "supports": "Recovery implementation, preserved failed candidates, tests and scientific boundary."},
+    {"source_id": "SRC:C44:M:C40:HARNESS", "url": "https://github.com/dev091/Project-Om/blob/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b/research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py", "type": "primary_repository_artifact", "evidence_grade": "A", "supports": "Immutable stored attack/control program bytes."},
+    {"source_id": "SRC:C44:M:C40:SOURCES", "url": "https://github.com/dev091/Project-Om/blob/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b/research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json", "type": "primary_repository_artifact", "evidence_grade": "A", "supports": "Immutable repository evidence-bundle bytes only."}
+  ],
+  "assumptions": [
+    "Git commit/path/blob identities are authoritative for repository bytes within this software review.",
+    "Public constructors and validators are the challenged interface; arbitrary hostile monkeypatch/reflection after interpreter compromise is outside this boundary.",
+    "The checked-in fixture copies are replay byte sources only; durable operations tuples remain authority.",
+    "A repository provenance PASS is not a scientific truth claim."
+  ],
+  "unknowns": [
+    "External CIAAW/NIST/W3C response-body bytes and hashes are unavailable in the inherited package.",
+    "Sample-specific isotope composition is UNRESOLVED and nuclide balance is NOT_EVALUATED.",
+    "Minimum electricity, upstream energy, device efficiency, kinetics, yield and purity are unknown.",
+    "No physical execution or measurement exists."
+  ],
+  "dissent": "The PNA software trust recovery is reproducible, but the manifest's stale code_revision label and unavailable external source bodies make broader contract/scientific freeze inappropriate.",
+  "falsification_conditions": [
+    "Any invalid stored or Safety variant is accepted, or any valid bounded control is rejected.",
+    "Any replay differs byte-for-byte without an explained runtime/input change.",
+    "Any exact-head, Safety, implementation or durable input Git blob differs.",
+    "An unavailable external body or local synthetic control earns scientific provenance PASS.",
+    "Water output changes from the stored golden or gains physical/device/energy claims.",
+    "PR head moves or CI/test evidence is for a substituted target."
+  ]
+}

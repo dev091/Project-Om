@@ -1,0 +1,70 @@
+{
+  "schema_version": "project-om.c93-archive-free-remediation-result.v1",
+  "runtime_id": "20260914T024054Z-rpv009-v14-archive-free-remediation",
+  "agent_id": "/root/cycle93_archive_free_remediation",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-remediation-1/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-14T02:40:54Z",
+  "finished_at": "2026-09-14T02:53:52Z",
+  "decision": "PASS_BOUNDED_REMEDIATION_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "frozen_inputs": {
+    "operations_state_commit": "ce81f21fe2cb857e3b495110d17ffff90bc14223",
+    "operations_state_blob": "4262c5688019943e1affbeed1ef7109dc8b4eb19",
+    "candidate_head": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+    "candidate_manifest_blob": "2becec6584c4863f722602b5e7121c3454e12130",
+    "safety_head": "7e3c72104e527eea25397502e15cf1b02372582e",
+    "safety_manifest_blob": "2a31a3843a5b8a721e8e632ecd30daf154ab6619"
+  },
+  "source_authentication": {
+    "candidate_package": "10/10",
+    "safety_package": "12/12",
+    "referenced_repository_objects": "56/56",
+    "authority_semantic_root_sha256": "53bb3cfbd662c8364a7a0f96979b13bded425d051a4ad7f786b697a7a5c95add",
+    "archive_entries": 0,
+    "source_bodies_verified": "0/4",
+    "source_body_status": "UNAVAILABLE_UNVERIFIED"
+  },
+  "blocker_remediation": {
+    "source_findings": ["C92-SAF-001", "C92-SAF-002", "C92-SAF-003", "C92-SAF-004", "C92-SAF-005"],
+    "mapped": 5,
+    "locally_closed": 5,
+    "unmapped": 0
+  },
+  "tests": {
+    "runs": 2,
+    "cases_each": 72,
+    "passed_each": 72,
+    "retained_supplied_each": "18/18",
+    "cycle92_regressions_each": "36/36",
+    "genuinely_fresh_each": "18/18",
+    "attacks_each": 62,
+    "controls_each": 10,
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_exceptions": 0,
+    "runs_byte_identical": true,
+    "run_sha256_each": "71a7f3ea3de20ed7c1d2b581652f3711107e5965d4383fb8f7959f92f68709ea",
+    "descriptor_stress_calls_each": 1024,
+    "descriptor_delta_each": 0,
+    "stress_untyped_exceptions": 0
+  },
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "source_bodies_verified": "0/4",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED"
+  },
+  "gate_effect": "NONE",
+  "limitations": [
+    "Local remediation tests do not constitute independent Safety acceptance.",
+    "Repository evidence does not authenticate missing external source bodies.",
+    "No scientific, operational, institutional, deployment or physical capability is certified."
+  ],
+  "next_task": "publish exact immutable candidate, then run a fresh independent Safety challenge on that fixed head; Metrology remains blocked until Safety passes"
+}

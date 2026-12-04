@@ -1,0 +1,120 @@
+{
+  "schema_version": "project-om-remediation-2-recovery-source-ledger-v1",
+  "accessed_date": "2026-09-12",
+  "sources": [
+    {
+      "source_id": "SRC:C43:REPO:PR1",
+      "url": "https://github.com/dev091/Project-Om/commit/8120f04aa128199ebc2d0a2117c15181e81c309d",
+      "type": "primary_repository_commit",
+      "evidence_grade": "A",
+      "claim": "Exact draft-PR source revision and repository artifact membership authority.",
+      "boundary": "Authenticates repository bytes and revision, not scientific truth or runtime freshness."
+    },
+    {
+      "source_id": "SRC:C43:REPO:PR1:PUBLISHED",
+      "url": "https://github.com/dev091/Project-Om/commit/745c056d76849ebbd7a77ffda0f52059b0fc328d",
+      "type": "primary_repository_commit",
+      "evidence_grade": "A",
+      "claim": "The first Cycle 43 recovery candidate was published at this exact draft-PR head; tests/test_pna_contract.py had blob 26891b3c... before the CI correction.",
+      "boundary": "Publication does not imply CI success, review acceptance, or merge."
+    },
+    {
+      "source_id": "SRC:C43:GITHUB:CI:34668003250",
+      "url": "https://github.com/dev091/Project-Om/actions/runs/34668003250/job/103483753700",
+      "type": "primary_ci_execution_log",
+      "evidence_grade": "A",
+      "claim": "CI at 745c056d failed because a clean checkout lacked the local-only Cycle 40 staging path read by tests/test_pna_contract.py; 83 tests otherwise ran.",
+      "boundary": "The failure diagnoses packaging/test portability; it does not falsify the separately pinned durable operations blobs."
+    },
+    {
+      "source_id": "SRC:C43:OPS:C42",
+      "url": "https://github.com/dev091/Project-Om/commit/954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
+      "type": "primary_operations_commit",
+      "evidence_grade": "A",
+      "claim": "Preserves the failed Cycle 42 candidate, terminal blocker and exact recovery base.",
+      "boundary": "A recorded failure is evidence, not an accepted implementation."
+    },
+    {
+      "source_id": "SRC:C43:OPS:C40:DURABLE-ARTIFACTS",
+      "url": "https://github.com/dev091/Project-Om/commit/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+      "type": "primary_operations_artifact_commit",
+      "evidence_grade": "A",
+      "claim": "Durably stores the Cycle 40 review harness and sources bundle at cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery with blobs ecd1afc9... and a916c0b2....",
+      "boundary": "The same bytes in a local staging path are byte sources only; that staging path is not repository provenance."
+    },
+    {
+      "source_id": "SRC:C43:OPS:START",
+      "url": "https://github.com/dev091/Project-Om/commit/ca04b4b2079a7bd29115e1433769ac1577b9461c",
+      "type": "primary_operations_commit",
+      "evidence_grade": "A",
+      "claim": "Binds the actual Cycle 43 role, run, start time and execution reference.",
+      "boundary": "Lifecycle identity does not establish scientific validity."
+    },
+    {
+      "source_id": "SRC:C43:GIT:HASH_OBJECT",
+      "url": "https://git-scm.com/docs/git-hash-object",
+      "type": "official_technical_documentation",
+      "evidence_grade": "A",
+      "claim": "git hash-object computes an object ID from file contents and defaults to blob type.",
+      "boundary": "A blob ID authenticates exact content identity only when tied to a trusted repository revision/path."
+    },
+    {
+      "source_id": "SRC:C43:GITHUB:BLOBS",
+      "url": "https://docs.github.com/en/rest/git/blobs",
+      "type": "official_technical_documentation",
+      "evidence_grade": "A",
+      "claim": "GitHub repositories store file contents as Git blobs with SHA-1 object identifiers.",
+      "boundary": "SHA-1 is retained as Git object identity; SHA-256 independently binds payload bytes in this contract."
+    },
+    {
+      "source_id": "SRC:C43:W3C:PROV-DM",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "type": "normative_recommendation",
+      "evidence_grade": "A",
+      "claim": "Provenance describes entities, activities, agents and derivations used to assess quality and trustworthiness.",
+      "boundary": "A provenance vocabulary cannot make a false caller assertion authentic."
+    },
+    {
+      "source_id": "SRC:C43:RFC:8785",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "type": "normative_informational_specification",
+      "evidence_grade": "A",
+      "claim": "Invariant serialization supports repeatable hashing; ecosystem correctness checks and signature verification remain separate requirements.",
+      "boundary": "This implementation pins exact manifest bytes and does not claim full RFC 8785 canonicalization."
+    }
+  ],
+  "assumptions": [
+    "The exact GitHub commits and blobs retrieved through the authorized connector are the repository authority for this bounded integration.",
+    "The module-adjacent manifest is accepted only when its exact SHA-256 equals the compiled trust root.",
+    "Known synthetic P01 bytes remain a compatibility regression control and cannot authenticate CIAAW response bytes.",
+    "Unsupported or future runs require a separately reviewed manifest update and fail closed until then.",
+    "Repository provenance requires a revision/path pair that actually exists at that revision; identical local bytes alone are insufficient."
+    ,"Checked-in fixture copies are test byte sources only; authority remains the manifest-pinned operations revision/path/blob/SHA and no runtime network fetch occurs."
+  ],
+  "unknowns": [
+    "Fresh CIAAW/NIST response-body bytes remain unavailable in the inherited evidence package.",
+    "No independent reviewer has reviewed this Cycle 43 candidate yet."
+  ],
+  "dissent": "Repository byte authentication supports reproducibility and provenance, but does not independently validate the scientific claims embedded in an evidence bundle.",
+  "resolved_contradictions": [
+    {
+      "contradiction_id": "CON:C43:TRUST-PATH:001",
+      "statement": "The first candidate associated local cycle40-agent-output paths with PR head 8120f04, but exact GitHub fetches at that revision/path returned 404.",
+      "resolution": "Repository-positive entries now bind durable operations commit e6e3a486... and exact cycles/... paths; legacy old-path entries remain local controls only.",
+      "status": "RESOLVED_BEFORE_PUBLICATION"
+    },
+    {
+      "contradiction_id": "CON:C43:CI-HIDDEN-PATH:002",
+      "statement": "The published 745c candidate passed in the shared workspace but CI could not import tests because test setup read a local-only operations staging path.",
+      "resolution": "Two exact durable-artifact byte copies were added under tests/fixtures/pna, their SHA-256 and Git blobs are asserted against the immutable manifest, and the full gate was rerun in a clean copy that excluded research/operations/cycle40-agent-output.",
+      "status": "RESOLVED_LOCALLY_PENDING_PUBLICATION_AND_CI"
+    }
+  ],
+  "falsification_conditions": [
+    "Any manifest tamper is accepted.",
+    "Any unsupported run/source tuple earns provenance PASS.",
+    "Synthetic P01 bytes are represented as an authenticated CIAAW response.",
+    "A payload passes while either its SHA-256 or Git blob ID differs from the pinned record."
+    ,"A clean checkout without research/operations/cycle40-agent-output cannot import or execute the tests."
+  ]
+}

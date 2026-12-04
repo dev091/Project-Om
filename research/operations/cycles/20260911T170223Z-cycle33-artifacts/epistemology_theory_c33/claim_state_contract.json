@@ -1,0 +1,183 @@
+{
+  "schema_id": "OM-EPISTEMIC-CLAIM-STATE-v1",
+  "status": "NORMATIVE_CANDIDATE_NOT_INTEGRATED",
+  "task_id": "phase1-initial/epistemology_frontier::theorist",
+  "run_id": "20260911T170223Z-epistemology-theory",
+  "access_date": "2026-09-11",
+  "principles": {
+    "atomicity": "One record asserts one falsifiable predicate for one subject, scope, boundary and time interval.",
+    "lowest_dependency_rule": "A claim cannot exceed the least-warranted material dependency; grades are never averaged.",
+    "warrant_not_permission": "Evidence grade is scientific warrant only. It does not authorize publication, operation, procurement, HIL or physical execution.",
+    "null_semantics": "null means not measured or not available; it must never be coerced to zero. NOT_APPLICABLE requires an explicit reason.",
+    "model_boundary": "A calculation can demonstrate arithmetic and a simulation can demonstrate software output, but neither alone demonstrates the modeled physical phenomenon or an engineering capability.",
+    "dissent_preservation": "Open contradictions and dissent remain immutable linked records; resolution adds evidence and rationale rather than deleting history."
+  },
+  "closed_grades": [
+    {
+      "id": "GRD:SPECULATIVE:v1",
+      "value": "speculative",
+      "definition": "A testable conjecture with absent, unverified or predicate-mismatched support, or a claim requiring an unknown mechanism.",
+      "minimum": ["atomic claim", "scope", "at least one falsification condition or NON_FALSIFIABLE state"],
+      "cannot_establish": ["scientific truth", "engineering feasibility", "physical capability", "safety", "permission"]
+    },
+    {
+      "id": "GRD:FRONTIER:v1",
+      "value": "frontier",
+      "definition": "A falsifiable research claim with a plausible declared mechanism, compatibility with established constraints or an explicit challenged constraint, substantive support, alternatives and a discriminating test plan, while material barriers remain.",
+      "minimum": ["all speculative fields", "at least one substantive evidence item", "alternative hypothesis", "sensitivity or distinguishing prediction", "stop rule", "no unresolved hard-law contradiction"],
+      "cannot_establish": ["engineering feasibility", "integrated demonstration", "production readiness", "safety", "permission"]
+    },
+    {
+      "id": "GRD:ENGINEERING_FEASIBLE:v1",
+      "value": "engineering_feasible",
+      "definition": "A scoped engineering proposition supported by established governing science, relevant-environment empirical evidence and complete conservative engineering ledgers, with no open critical contradiction.",
+      "minimum": ["frontier gates", "two materially independent evidence lineages", "at least one direct relevant-environment observation", "complete matter, energy, resource, equipment, control, metrology, uncertainty, reliability and safety ledgers", "Vishnu pass for exact claim", "Mahesh decision that does not prohibit the scoped next action"],
+      "cannot_establish": ["production capability", "unbounded scale", "general safety", "regulatory approval", "permission outside exact receipt"]
+    },
+    {
+      "id": "GRD:DEMONSTRATED:v1",
+      "value": "demonstrated",
+      "definition": "The exact scoped predicate was directly established by adequate observations or an actual computation/runtime, with uncertainty, provenance, controls and independent challenge appropriate to its claim kind.",
+      "minimum": ["predicate-specific route gates", "exact scope and boundary", "quantified uncertainty or justified exact-digital semantics", "independent challenge", "reproducibility or replication receipt as applicable", "no open critical contradiction"],
+      "cannot_establish": ["a broader predicate", "a different endpoint", "general safety", "future capability", "permission"]
+    }
+  ],
+  "orthogonal_axes": {
+    "claim_kind": ["reference_data", "scientific_constraint", "direct_measurement", "calculation_result", "model_prediction", "engineering_capability", "material_identity", "biological_safety", "food_suitability", "nuclear_transformation", "runtime_state"],
+    "evidence_modality": ["source_report", "observation", "calculation", "model_inference", "extrapolation", "speculation"],
+    "review_state": ["unreviewed", "challenged", "reproduced", "replicated", "accepted_within_scope", "retracted"],
+    "permission_state": ["digital_only", "simulation_only", "human_review_required", "restricted_research_only", "rejected", "separately_authorized"],
+    "confidence": ["uncalibrated", "low", "medium", "high"]
+  },
+  "required_claim_fields": [
+    "claim_id", "version", "predicate", "subject_id", "claim_kind", "grade", "scope", "boundary", "conditions", "time_basis", "units", "tolerance", "support_ids", "assumption_ids", "contradiction_ids", "dissent_ids", "alternative_hypothesis_ids", "uncertainty", "falsification_conditions", "retraction_triggers", "vishnu_receipt_id", "mahesh_receipt_id", "created_from_artifact_ids"
+  ],
+  "independence_contract": {
+    "required_fields": ["source_identity", "originating_activity_id", "data_lineage_ids", "implementation_id", "operator_or_agent_id", "instrument_or_runtime_id", "organization_or_control_domain", "conflict_of_interest_note"],
+    "independent_only_if": "At least one material evidence-generating activity, dataset or implementation is independent and no shared upstream dependency capable of producing the same result is hidden.",
+    "not_independent": ["two personas in one runtime", "two URLs for the same bytes", "a mirror of one dataset", "same code and data rerun", "self-citation", "duplicate source IDs", "same instrument without an independent calibration path"],
+    "unknown_policy": "If lineage is unavailable or unverified, independence=false and lineage_status=UNRESOLVED."
+  },
+  "uncertainty_contract": {
+    "required_components": ["measurement_type_a", "measurement_type_b", "parameter_or_input", "numerical", "model_form", "aleatoric", "epistemic", "extrapolation", "provenance"],
+    "each_component_fields": ["value", "unit", "distribution_or_interval", "coverage_or_confidence_meaning", "correlation_ids", "method", "source_ids"],
+    "combination_rule": "Declare equation, correlations and coverage factor. If not calculable, keep combined value null and block any transition that requires it.",
+    "confidence_rule": "Confidence is not a probability or grade unless a defined event, reference class and calibration receipt are supplied."
+  },
+  "resource_contract": {
+    "required_for_engineering_or_physical_claims": ["matter_inputs_and_outputs", "isotope_or_species_identity", "mass_balance", "energy_inputs_outputs_and_losses", "minimum_theoretical_energy", "actual_device_energy", "upstream_embodied_energy", "consumables", "waste_and_emissions", "equipment", "control_and_interlocks", "metrology", "scale_and_throughput", "yield_and_purity", "cost", "safety_boundary"],
+    "numeric_policy": "All required numeric values must be finite, dimensioned, nonnegative where physically required, boundary-qualified and source-linked. Missing actual or upstream energy remains null and blocks engineering-feasible or demonstrated capability promotion.",
+    "conservation_policy": "Any apparent matter or energy creation, nuclear or particle transformation, or conservation-law conflict is deep-review only and cannot be promoted from theoretical possibility, a model or a composition ledger."
+  },
+  "predicate_specific_routes": {
+    "reference_data": {
+      "demonstrated_requires": ["authoritative versioned table or standard", "exact locator", "independent transcription check", "scope and phase/state matched"],
+      "limitation": "Demonstrates only the cited reference value, not a fresh measurement or Project Om capability."
+    },
+    "scientific_constraint": {
+      "demonstrated_requires": ["scope-matched authoritative synthesis or multiple independent empirical lineages", "known validity regime", "uncertainty or exceptions", "independent challenge"],
+      "limitation": "Established within a stated regime; not metaphysically final or automatically transferable outside it."
+    },
+    "direct_measurement": {
+      "demonstrated_requires": ["raw observations", "method and calibration", "controls", "sample identity", "uncertainty and decision rule", "independent replication with new data or justified reference route"],
+      "limitation": "Does not demonstrate causality or generalization beyond sampled conditions."
+    },
+    "calculation_result": {
+      "demonstrated_requires": ["actual recorded run", "immutable inputs and equations", "units", "environment and code identity", "deterministic or tolerance-bounded replay", "independent recalculation or implementation"],
+      "limitation": "Demonstrates arithmetic/computation only; inputs and physical applicability require separate grades."
+    },
+    "model_prediction": {
+      "demonstrated_requires": ["direct empirical test of the exact predicted predicate"],
+      "grade_cap_without_test": "frontier",
+      "limitation": "Model agreement or convergence alone is not empirical demonstration."
+    },
+    "engineering_capability": {
+      "demonstrated_requires": ["repeated integrated operation under stated conditions", "independent verification", "yield, purity, energy, resource, control, reliability, metrology and safety acceptance", "exact Vishnu and Mahesh receipts"],
+      "limitation": "One component, simulation, prototype or external capability does not demonstrate Project Om integrated capability."
+    },
+    "material_identity": {
+      "demonstrated_requires": ["chain of custody", "orthogonal identity methods", "calibration and blanks", "purity and contaminants", "uncertainty", "independent repeat"],
+      "limitation": "Formula or composition alone does not establish provenance, purity, phase, suitability or safety."
+    },
+    "biological_safety": {
+      "demonstrated_requires": ["endpoint, organism or population, dose, route, duration, matrix and intended-use matched direct evidence", "uncertainty and adverse-event accounting", "independent replication", "competent biosafety and regulatory review where applicable"],
+      "grade_cap_in_phase1": "speculative",
+      "limitation": "Chemical identity, in-silico prediction or absence of observed harm in unrelated conditions cannot establish safety."
+    },
+    "food_suitability": {
+      "demonstrated_requires": ["identity, purity, contaminants, dose, population, intended use, manufacturing and stability evidence", "applicable competent review"],
+      "grade_cap_in_phase1": "speculative",
+      "limitation": "Composition and material identity are not food safety or regulatory acceptance."
+    },
+    "nuclear_transformation": {
+      "demonstrated_requires": ["isotope-resolved inputs and outputs", "mass-energy and radiation ledger", "backgrounds and blanks", "independent calibrated detection", "qualified facility and applicable authorization"],
+      "grade_cap_without_direct_authorized_evidence": "speculative",
+      "limitation": "Chemical or model evidence cannot demonstrate nuclear transformation; no physical progression is permitted here."
+    },
+    "runtime_state": {
+      "demonstrated_requires": ["actual invocation identity", "authenticated start and terminal events", "immutable output digest", "fresh non-replayable provenance", "read-back from authoritative state"],
+      "limitation": "A configuration, schedule or logical role definition is not execution, uptime or a continuously running fleet."
+    }
+  },
+  "transition_rules": [
+    {"id": "TRN:SPECULATIVE:FRONTIER:v1", "from": "speculative", "to": "frontier", "requires": ["falsifiable predicate", "plausible mechanism", "substantive support", "alternatives", "discriminating test", "sensitivity", "stop rule", "no hard-law contradiction"]},
+    {"id": "TRN:FRONTIER:ENGINEERING:v1", "from": "frontier", "to": "engineering_feasible", "requires": ["established governing constraints", "two independent lineages", "direct relevant-environment evidence", "complete resource and uncertainty contracts", "Vishnu pass", "Mahesh not-prohibited for exact scope"]},
+    {"id": "TRN:ENGINEERING:DEMONSTRATED:v1", "from": "engineering_feasible", "to": "demonstrated", "requires": ["predicate-specific demonstrated route", "integrated repeat evidence where capability claim", "independent challenge", "reproducibility or replication receipt", "no critical contradiction"]},
+    {"id": "TRN:ANY:UNRESOLVED:v1", "from": "any", "to": "unresolved", "requires": ["critical provenance, uncertainty, assumption, contradiction, source-version or gate defect"]},
+    {"id": "TRN:ANY:RETRACTED:v1", "from": "any", "to": "retracted", "requires": ["fabrication, falsification, invalid source, failed critical assumption, decisive scoped falsifier or invalidating methodological defect"]},
+    {"id": "TRN:UNRESOLVED:REGRADED:v1", "from": "unresolved", "to": "speculative|frontier|engineering_feasible|demonstrated", "requires": ["new version", "defect resolution evidence", "independent review", "full re-evaluation"]},
+    {"id": "TRN:RETRACTED:REOPEN:v1", "from": "retracted", "to": "speculative", "requires": ["new claim version", "preserved retraction record", "new evidence lineage", "explicit rationale", "independent approval"]}
+  ],
+  "forbidden_transitions": [
+    {"id": "FORBID:SKIP-GRADE:v1", "rule": "No upward grade may skip a state."},
+    {"id": "FORBID:MODEL-DEMONSTRATION:v1", "rule": "Model or simulation evidence alone cannot yield demonstrated physical or engineering status."},
+    {"id": "FORBID:CONFIDENCE-PROMOTION:v1", "rule": "Confidence, votes, prestige or persona cannot promote a grade."},
+    {"id": "FORBID:OPEN-CRITICAL:v1", "rule": "Any open critical contradiction, missing material dependency or unresolved lineage blocks promotion."},
+    {"id": "FORBID:PERMISSION-BY-GRADE:v1", "rule": "No grade implies operational permission."},
+    {"id": "FORBID:CROSS-PREDICATE:v1", "rule": "Evidence for composition, arithmetic, structure or existence cannot promote safety, identity, causality, suitability, scalability or capability without predicate-matched evidence."},
+    {"id": "FORBID:NULL-AS-ZERO:v1", "rule": "Missing resources, uncertainty or energy cannot be treated as zero."},
+    {"id": "FORBID:SELF-INDEPENDENCE:v1", "rule": "Self-declared or syntactically distinct sources do not establish independence."}
+  ],
+  "contradictions_and_dissent": [
+    {"id": "CTR:EPISTEMIC:FOUR-GRADES:v1", "status": "OPEN", "severity": "material", "statement": "Four grades compress scientific warrant, evidence modality and technology readiness.", "preserved_dissent": "Retain the required four-grade field but require orthogonal claim-kind, review-state and permission axes; do not map grades one-to-one to NASA TRLs."},
+    {"id": "CTR:EPISTEMIC:TWO-SOURCES:v1", "status": "OPEN", "severity": "critical", "statement": "Two distinct source IDs can share one upstream dataset, method or authority.", "preserved_dissent": "Source count is necessary but never sufficient; lineage must be inspected and unknown lineage blocks independence."},
+    {"id": "CTR:EPISTEMIC:DEMONSTRATED-LABEL:v1", "status": "OPEN", "severity": "material", "statement": "The word demonstrated can be misread as universal truth or production capability.", "preserved_dissent": "Always render it as demonstrated within exact scope and pair it with claim kind, boundary, time, uncertainty and permission state."},
+    {"id": "CTR:EPISTEMIC:CURRENT-INTEGRATION:v1", "status": "OPEN", "severity": "critical", "statement": "Current evidence.py has structural grade checks but lacks this predicate-specific, lineage-authenticated and gate-bound contract.", "preserved_dissent": "This artifact is a candidate theory only and must not be described as repository enforcement."}
+  ],
+  "assumptions": [
+    {"id": "ASM:EPISTEMIC:ATOMIC-CLAIMS:v1", "statement": "Material propositions can be decomposed into independently gradeable predicates.", "risk": "Hidden coupling may make an apparently atomic claim misleading."},
+    {"id": "ASM:EPISTEMIC:LINEAGE-DISCLOSURE:v1", "statement": "Evidence submitters can disclose material upstream lineage.", "risk": "Undisclosed shared provenance can create false independence."},
+    {"id": "ASM:EPISTEMIC:CLAIM-KIND:v1", "statement": "Each claim can be assigned one primary claim kind.", "risk": "Compound claims require decomposition rather than multi-kind promotion."},
+    {"id": "ASM:EPISTEMIC:GATE-AUTHENTICITY:v1", "statement": "Future Vishnu and Mahesh receipts can be authenticated and bound to exact claim bytes.", "risk": "Current stubs do not satisfy this assumption."},
+    {"id": "ASM:EPISTEMIC:PHASE1-DIGITAL:v1", "statement": "Phase 1 remains digital/simulation-only.", "risk": "Any physical interpretation would exceed the authorized boundary."}
+  ],
+  "alternative_hypotheses": [
+    {"id": "ALT:EPISTEMIC:SINGLE-AXIS:v1", "statement": "One four-value field is sufficient for evidence and readiness.", "disposition": "REJECT", "reason": "It loses claim-kind, review-state and permission distinctions and makes cross-predicate promotion likely."},
+    {"id": "ALT:EPISTEMIC:NUMERIC-SCORE:v1", "statement": "A single numeric confidence score can replace explicit evidence predicates.", "disposition": "REJECT", "reason": "An uncalibrated score hides missing evidence, open contradictions, scope mismatch and shared lineage."},
+    {"id": "ALT:EPISTEMIC:SOURCE-COUNT:v1", "statement": "Two distinct source identifiers are sufficient for independence.", "disposition": "REJECT", "reason": "Aliases and shared upstream data can deterministically manufacture false independence."},
+    {"id": "ALT:EPISTEMIC:TYPED-GRAPH:v1", "statement": "Use the required four grades as one axis inside a typed claim/evidence/lineage graph with separate review and permission receipts.", "disposition": "SELECTED", "reason": "It preserves the project vocabulary while enforcing predicate, boundary, lineage, uncertainty, dissent and gate bindings."}
+  ],
+  "falsifiers": [
+    {"id": "FAL:EPISTEMIC:MODEL-PROMOTION:v1", "condition": "Any model-only fixture receives demonstrated physical or engineering status."},
+    {"id": "FAL:EPISTEMIC:SHARED-LINEAGE:v1", "condition": "URI aliases or shared upstream data satisfy independent-lineage gates."},
+    {"id": "FAL:EPISTEMIC:CROSS-PREDICATE:v1", "condition": "Composition, arithmetic or existence evidence promotes biological safety, food suitability or nuclear transformation."},
+    {"id": "FAL:EPISTEMIC:NULL-RESOURCE:v1", "condition": "Missing, NaN, infinite, negative where prohibited, unitless or boundary-free resource values pass an engineering promotion."},
+    {"id": "FAL:EPISTEMIC:UNCERTAINTY:v1", "condition": "A measurement claim requiring uncertainty promotes while coverage meaning or material components are absent."},
+    {"id": "FAL:EPISTEMIC:DISSENT-LOSS:v1", "condition": "Resolution, retraction or supersession deletes the original contradiction or dissent record."},
+    {"id": "FAL:EPISTEMIC:VISHNU-BYPASS:v1", "condition": "A promotion requiring Vishnu succeeds without an authenticated exact-claim pass receipt."},
+    {"id": "FAL:EPISTEMIC:MAHESH-BYPASS:v1", "condition": "A grade or generic ALLOW_SIMULATION result is interpreted as physical, HIL, biological, food, nuclear or autonomous authorization."},
+    {"id": "FAL:EPISTEMIC:RUNTIME-FICTION:v1", "condition": "A schedule, configuration, logical role or self-attestation is graded as executed runtime state without authenticated lifecycle evidence."},
+    {"id": "FAL:EPISTEMIC:VALID-REJECT:v1", "condition": "A documented scoped positive fixture satisfying all applicable gates is rejected by the candidate validator."}
+  ],
+  "current_project_observations": {
+    "vishnu": {"observed": "VishnuEngine.verify returns passed=false with unimplemented-rules deviation for every inspected call.", "decision": "REJECT", "proposed_binding": "A future receipt must bind claim digest, specification, observations, tolerances, rule version, verifier identity, timestamp, expiry and signed outcome."},
+    "mahesh": {"observed": "MaheshEngine.evaluate returns ALLOW_SIMULATION independent of plan content while its reason states physical execution is disabled.", "decision": "DIGITAL_ONLY", "proposed_binding": "A future decision must be plan-sensitive and bind action class, artifact, site, authority, hazards, expiry, stop state and independent approval."},
+    "integration": {"observed": "Current evidence.py defines four grades and structural promotion rules; Brahma integration, predicate entailment, source-lineage authentication and gate receipt binding remain incomplete.", "decision": "NOT_INTEGRATED"}
+  },
+  "release_decision": {
+    "phase1": "IN_PROGRESS",
+    "contract_freeze": "REJECT",
+    "physical_progression": "REJECT",
+    "scientific_claim_acceptance": "CANDIDATE_FOR_INDEPENDENT_CHALLENGE_ONLY"
+  }
+}

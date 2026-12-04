@@ -1,0 +1,39 @@
+{
+  "blockers": [
+    {
+      "evidence": "Gate escalation, scope promotion, limitation removal, and failure-history rewrites are accepted because the inventory root binds entries only.",
+      "id": "C92-SAF-001",
+      "severity": "BLOCKING",
+      "title": "Unbound lifecycle and scope metadata"
+    },
+    {
+      "evidence": "A fabricated observed list copied from envelope entries passes without a repository loader, frozen-tree lookup, or authenticated authority record.",
+      "id": "C92-SAF-002",
+      "severity": "BLOCKING",
+      "title": "Caller-supplied observed rows are treated as repository authority"
+    },
+    {
+      "evidence": "Duplicate keys, conflict-first/valid-last order, non-dict extras, and omitted evidence/group semantics are accepted by dict comprehensions.",
+      "id": "C92-SAF-003",
+      "severity": "BLOCKING",
+      "title": "Observed inventory silently collapses or ignores extras"
+    },
+    {
+      "evidence": "Duplicate source IDs, caller authenticated flags, archive identity/byte rewrites, and duplicate archive metadata are accepted.",
+      "id": "C92-SAF-004",
+      "severity": "BLOCKING",
+      "title": "Source-body and excluded-archive identity metadata are not closed"
+    },
+    {
+      "evidence": "Fresh malformed cases produced 3 untyped exceptions rather than typed fail-closed results.",
+      "id": "C92-SAF-005",
+      "severity": "BLOCKING",
+      "title": "Malformed nested metadata raises untyped exceptions"
+    }
+  ],
+  "blocking_count": 5,
+  "decision": "REJECT",
+  "fresh_unsafe_accepts": 20,
+  "fresh_untyped_exceptions": 3,
+  "schema_version": "project-om.c92-safety-findings.v1"
+}

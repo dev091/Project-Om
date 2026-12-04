@@ -1,0 +1,820 @@
+{
+  "artifact_binding": {
+    "Project-Om/benchmarks/water_reference.json": "a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e",
+    "Project-Om/requirements.txt": "93cd29a782e65033dd39f94f0f530a13797ad1429952e331323cc91b8384e36e",
+    "Project-Om/research/cycles/2026-09-10-water-reference-output.json": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "Project-Om/src/simulation/water_reference.py": "2f9ec42482fc710d6af46b502d9e9c6f05a8e15bbc546f1e288cbd082189b5df",
+    "cycle28/metrology_compute_c28/metrology_acceptance_harness.py": "7e3663e7edb6c94c2689f136554438fcd016dfc3ca59f2c6ea636797fc159702",
+    "cycle29/metrology_experimental_c29/experimental_metrology_harness.py": "a3e8344597ddd057472ed2a2cdfe739ce2fe5c9244454477c0edf3e4deec5d7b"
+  },
+  "cases": [
+    {
+      "case_id": "WAT-P01",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_evaluator",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-P02",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_evaluator",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "ANA-P01",
+      "details": {
+        "hydrogen_atom_residual": "0",
+        "oxygen_atom_residual": "0"
+      },
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "independent_arithmetic",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "ANA-P02",
+      "details": {
+        "input_mass_g": "18.01528",
+        "product_mass_g": "18.0153",
+        "rounding_residual_g": "0.00002"
+      },
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "independent_arithmetic",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "ANA-P03",
+      "details": {
+        "heat_into_surroundings_kJ": "285.830",
+        "system_enthalpy_change_kJ": "-285.830"
+      },
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "independent_arithmetic",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "ANA-P04",
+      "details": {
+        "arithmetic_tolerance_kJ_per_mol": "0.000001",
+        "covariance": null,
+        "coverage_factor": null,
+        "coverage_probability": null,
+        "ratio": "4.0E+4",
+        "reported_reference_plus_minus_kJ_per_mol": "0.040"
+      },
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "independent_arithmetic",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-M01",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_evaluator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-M02",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_evaluator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-M03",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_evaluator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-M04",
+      "details": {
+        "byte_identical": true,
+        "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "run_1_stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+        "run_2_stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+      },
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "water_cli",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "WAT-N01",
+      "details": "BenchmarkValidationError: inputs.hydrogen_mol must be finite",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N02",
+      "details": "BenchmarkValidationError: inputs.oxygen_mol must be finite",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N03",
+      "details": "BenchmarkValidationError: inputs.target_water_mol must be an explicit decimal string",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N04",
+      "details": "BenchmarkValidationError: hydrogen_mol cannot be negative",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N05",
+      "details": "BenchmarkValidationError: hydrogen_mol is outside the reference numerical domain",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N06",
+      "details": "BenchmarkValidationError: hydrogen_mol is outside the reference numerical domain",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N07",
+      "details": "BenchmarkValidationError: Unsupported target_water_mol (this benchmark is exactly one mole)",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N08",
+      "details": "BenchmarkValidationError: Insufficient existing hydrogen or oxygen feedstock",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N09",
+      "details": "BenchmarkValidationError: Insufficient existing hydrogen or oxygen feedstock",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N10",
+      "details": "BenchmarkValidationError: manifest keys differ; missing=[], extra=['unit_system']",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N11",
+      "details": "BenchmarkValidationError: Unsupported or missing reference_state.temperature_K",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N12",
+      "details": "BenchmarkValidationError: Unsupported or missing reaction.species[2].phase",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N13",
+      "details": "BenchmarkValidationError: Unsupported or missing composition.isotope_status",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N14",
+      "details": "BenchmarkValidationError: Unsupported or missing boundary.physical_device_present",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N15",
+      "details": "BenchmarkValidationError: boundary.minimum_electricity_kJ has unsupported type or value",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N16",
+      "details": "BenchmarkValidationError: boundary.upstream_energy_kJ has unsupported type or value",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N17",
+      "details": "BenchmarkValidationError: Unsupported or missing sources[0].formation_enthalpy_kJ_per_mol",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N18",
+      "details": "BenchmarkValidationError: Unsupported or missing reaction.species[1].coefficient.numerator",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N19",
+      "details": "BenchmarkValidationError: Unsupported or missing sources[0].uncertainty.coverage",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N20",
+      "details": "BenchmarkValidationError: unknowns has unsupported length",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_evaluator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "WAT-N21",
+      "details": "BenchmarkValidationError: Nonfinite JSON constant is forbidden: NaN",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "water_loader",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-P01",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "cycle28_validator",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-P02",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "cycle28_validator",
+      "mode": "positive",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-M01",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "cycle28_validator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-M02",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "cycle28_validator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-M03",
+      "details": "accepted and invariant held",
+      "expectation_met": true,
+      "expected": "ACCEPT",
+      "family": "cycle28_validator",
+      "mode": "metamorphic",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-N01",
+      "details": "ContractError: record/measurand unit mismatch",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N02",
+      "details": "ContractError: evidence class/result kind mismatch",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N03",
+      "details": "ContractError: sign convention unsupported",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N04",
+      "details": "ContractError: isotope identity must remain unresolved",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N05",
+      "details": "ContractError: record.value: non-finite",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N06",
+      "details": "ContractError: source content_sha256 missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N07",
+      "details": "ContractError: source digest mismatch",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N08",
+      "details": "ContractError: Git commit missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N09",
+      "details": "ContractError: toolchain_sha256 missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N10",
+      "details": "ContractError: runtime_sha256 missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N11",
+      "details": "ContractError: evaluator_sha256 missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N12",
+      "details": "ContractError: dependency_lock_sha256 missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N13",
+      "details": "ContractError: non-measurement record carries physical identity",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N14",
+      "details": "ContractError: computational result lacks reproducibility evidence",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N15",
+      "details": "ContractError: complete uncertainty needs a nonempty budget",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N16",
+      "details": "ContractError: coverage semantics invalid",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N17",
+      "details": "ContractError: expanded uncertainty inconsistent with k*u",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N18",
+      "details": "ContractError: decision rule missing",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N19",
+      "details": "ContractError: unresolved unknowns require NOT_EVALUATED",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N20",
+      "details": "ContractError: unsupported energy quantity must remain null",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N21",
+      "details": "ContractError: Vishnu gate not passed",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N22",
+      "details": "ContractError: physical promotion outside physical profile",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N23",
+      "details": "ContractError: covariance matrix not symmetric",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-N24",
+      "details": "ContractError: covariance matrix not positive semidefinite",
+      "expectation_met": true,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "negative",
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C28-F01",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F02",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F03",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F04",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F05",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F06",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F07",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C28-F08",
+      "details": "mutation was accepted",
+      "expectation_met": false,
+      "expected": "REJECT",
+      "family": "cycle28_validator",
+      "mode": "falsification",
+      "observed": "ACCEPT"
+    }
+  ],
+  "council_runtime": {
+    "execution_state_summary": {
+      "completed_task_count": 0,
+      "continuous_runtime_verified": false,
+      "defined_agent_count": 104,
+      "defined_team_count": 13,
+      "failed_task_count": 0,
+      "queued_task_count": 104,
+      "running_task_count": 0,
+      "status_basis": "recorded execution events; no heartbeat or uptime verification"
+    },
+    "readiness_decision": "NOT_RUNTIME_READY",
+    "reason": "Stored roster/queue is definition and bookkeeping evidence, not active-worker or uptime evidence; API startup is blocked in this environment by missing fastapi.",
+    "startup_dependency_available": {
+      "available": false,
+      "error": "ModuleNotFoundError: No module named 'fastapi'"
+    }
+  },
+  "executed_at_utc": "2026-09-11T13:12:37.238151+00:00",
+  "execution_reference": "/root/metrology_experimental_c29",
+  "experiment_summary": {
+    "counts_by_family": {
+      "cycle28_validator": 37,
+      "independent_arithmetic": 4,
+      "water_cli": 1,
+      "water_evaluator": 25,
+      "water_loader": 1
+    },
+    "counts_by_mode": {
+      "falsification": 8,
+      "metamorphic": 7,
+      "negative": 45,
+      "positive": 8
+    },
+    "detected_fail_open_case_ids": [
+      "C28-F01",
+      "C28-F02",
+      "C28-F03",
+      "C28-F04",
+      "C28-F05",
+      "C28-F06",
+      "C28-F07",
+      "C28-F08"
+    ],
+    "expectation_matched": 60,
+    "expectation_not_matched": 8,
+    "total_cases": 68
+  },
+  "golden_determinism": {
+    "byte_identical_twice": true,
+    "run_1_exit_code": 0,
+    "run_1_stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "run_2_exit_code": 0,
+    "run_2_stdout_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "stored_golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "mahesh": {
+    "engine_decision": "ALLOW_SIMULATION",
+    "engine_reason": "Physical execution is disabled in the initial scaffold; simulation is permitted.",
+    "experimental_decision": "DIGITAL_ONLY",
+    "physical_progression": false
+  },
+  "overall_decision": "REJECT_CONTRACT_FREEZE_AND_PHASE_PROMOTION",
+  "required_repository_gate": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "execution_count_for_logical_run": 1,
+    "exit_code": 1,
+    "reused_after_harness_correction": true,
+    "stderr_sha256": "31538f47a54842a28674e522737256d9464af5d66b5b6290c914cec2b30036e9",
+    "stderr_tail": "ientific_evidence) ... ok\ntest_unknown_target_receives_full_council_intake (test_integrity_regressions.IntegrityRegressions.test_unknown_target_receives_full_council_intake) ... ok\ntest_water_routes_to_relevant_science_and_required_reviews (test_integrity_regressions.IntegrityRegressions.test_water_routes_to_relevant_science_and_required_reviews) ... ok\ntest_definitions_and_queue_are_not_running (test_operations.OperationsTests.test_definitions_and_queue_are_not_running) ... ok\ntest_duplicate_definitions_and_backlog_mismatch_rejected (test_operations.OperationsTests.test_duplicate_definitions_and_backlog_mismatch_rejected) ... ok\ntest_duplicate_execution_id_rejected (test_operations.OperationsTests.test_duplicate_execution_id_rejected) ... ok\ntest_exact_roster_and_question_mapping (test_operations.OperationsTests.test_exact_roster_and_question_mapping) ... ok\ntest_failed_batch_does_not_partially_modify_input (test_operations.OperationsTests.test_failed_batch_does_not_partially_modify_input) ... ok\ntest_failure_retains_error_and_partial_output (test_operations.OperationsTests.test_failure_retains_error_and_partial_output) ... ok\ntest_invalid_lifecycle_and_duplicate_results_rejected (test_operations.OperationsTests.test_invalid_lifecycle_and_duplicate_results_rejected) ... ok\ntest_invalid_revision_contract_rejected (test_operations.OperationsTests.test_invalid_revision_contract_rejected) ... ok\ntest_legacy_manifest_and_callers_migrate_on_update (test_operations.OperationsTests.test_legacy_manifest_and_callers_migrate_on_update) ... ok\ntest_observed_start_and_completion_leave_inputs_unchanged (test_operations.OperationsTests.test_observed_start_and_completion_leave_inputs_unchanged) ... ok\ntest_placeholder_and_invalid_completed_provenance_rejected (test_operations.OperationsTests.test_placeholder_and_invalid_completed_provenance_rejected) ... ok\ntest_stale_snapshot_revision_conflicts (test_operations.OperationsTests.test_stale_snapshot_revision_conflicts) ... ok\ntest_successful_batch_is_atomic_single_revision (test_operations.OperationsTests.test_successful_batch_is_atomic_single_revision) ... ok\ntest_timestamps_and_execution_provenance_required (test_operations.OperationsTests.test_timestamps_and_execution_provenance_required) ... ok\ntest_unknown_and_mismatched_role_identity_rejected (test_operations.OperationsTests.test_unknown_and_mismatched_role_identity_rejected) ... ok\ntest_benchmark_fail_closed (test_research_stack.ResearchStackTests.test_benchmark_fail_closed) ... ok\ntest_calibration (test_research_stack.ResearchStackTests.test_calibration) ... ok\ntest_physics_gate (test_research_stack.ResearchStackTests.test_physics_gate) ... ok\ntest_quality_research99_candidate (test_research_stack.ResearchStackTests.test_quality_research99_candidate) ... ok\ntest_reproducibility_manifest (test_research_stack.ResearchStackTests.test_reproducibility_manifest) ... ok\ntest_checked_golden_exactly_matches_runtime_invariant_evaluator_payload (test_water_reference.WaterReferenceTests.test_checked_golden_exactly_matches_runtime_invariant_evaluator_payload) ... ok\ntest_cli_reproduces_golden_and_rejects_invalid_manifest (test_water_reference.WaterReferenceTests.test_cli_reproduces_golden_and_rejects_invalid_manifest) ... ok\ntest_contradictory_phase_isotope_species_device_and_energy_are_rejected (test_water_reference.WaterReferenceTests.test_contradictory_phase_isotope_species_device_and_energy_are_rejected) ... ok\ntest_excess_feedstock_remains_in_inventory (test_water_reference.WaterReferenceTests.test_excess_feedstock_remains_in_inventory) ... ok\ntest_insufficient_feedstock_is_rejected (test_water_reference.WaterReferenceTests.test_insufficient_feedstock_is_rejected) ... ok\ntest_invalid_or_missing_inventory_is_rejected (test_water_reference.WaterReferenceTests.test_invalid_or_missing_inventory_is_rejected) ... ok\ntest_manifest_binding_is_stable_and_changes_with_inventory (test_water_reference.WaterReferenceTests.test_manifest_binding_is_stable_and_changes_with_inventory) ... ok\ntest_nonfinite_json_constant_is_rejected_at_load (test_water_reference.WaterReferenceTests.test_nonfinite_json_constant_is_rejected_at_load) ... ok\ntest_pinned_chemistry_sources_and_assumptions_reject_tampering (test_water_reference.WaterReferenceTests.test_pinned_chemistry_sources_and_assumptions_reject_tampering) ... ok\ntest_primary_source_and_claim_links_are_stable (test_water_reference.WaterReferenceTests.test_primary_source_and_claim_links_are_stable) ... ok\ntest_reference_accounting_contract_and_uncertainty_are_explicit (test_water_reference.WaterReferenceTests.test_reference_accounting_contract_and_uncertainty_are_explicit) ... ok\ntest_required_keys_are_rejected_when_missing_recursively (test_water_reference.WaterReferenceTests.test_required_keys_are_rejected_when_missing_recursively) ... ok\ntest_unknown_keys_are_rejected_recursively (test_water_reference.WaterReferenceTests.test_unknown_keys_are_rejected_recursively) ... ok\n\n======================================================================\nERROR: test_council_startup (unittest.loader._FailedTest.test_council_startup)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_council_startup\nTraceback (most recent call last):\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/workspace/scratch/54c3adaf339c/Project-Om/tests/test_council_startup.py\", line 3, in <module>\n    from fastapi.testclient import TestClient\nModuleNotFoundError: No module named 'fastapi'\n\n\n----------------------------------------------------------------------\nRan 80 tests in 0.228s\n\nFAILED (errors=1)\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_tail": ""
+  },
+  "result_classes": {
+    "evaluated_reference": {
+      "local_measurement": false,
+      "present": true,
+      "source": "NIST SRD 69 values pinned in repository manifest"
+    },
+    "historical_measured_data": {
+      "local_measurement": false,
+      "present": true,
+      "source": "1931 NBS calorimetry cited in repository manifest"
+    },
+    "local_analytical_output": {
+      "present": true,
+      "quantities": {
+        "heat_into_surroundings_kJ": "285.830",
+        "mass_residual_g": "0.00002",
+        "minimum_electricity_kJ": null,
+        "system_enthalpy_change_kJ": "-285.830",
+        "total_input_mass_g": "18.01528",
+        "upstream_energy_kJ": null,
+        "water_mass_g": "18.0153",
+        "water_mol": "1"
+      }
+    },
+    "model_output": {
+      "present": false,
+      "reason": "No kinetic, quantum, dynamic, or process model was run."
+    },
+    "physical_sample_output": {
+      "present": false,
+      "value": null
+    }
+  },
+  "revision_binding": {
+    "limitation": "Supplied revision context is not independently verifiable because the snapshot is not a Git worktree.",
+    "local_git_identity": null,
+    "local_git_verified": false,
+    "supplied_draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "supplied_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "run_id": "20260911T130445Z-metrology-experimental",
+  "runtime_identity": {
+    "byteorder": "little",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python_implementation": "CPython",
+    "python_version": "3.12.14"
+  },
+  "runtime_sha256": "631ea98cba010f7900bb330d0b728d852ed8e53a65be7b6d181267c87be867e4",
+  "scope": {
+    "calibration_claim": null,
+    "instrument_output": null,
+    "kind": "digital_analytical_experiment_only",
+    "minimum_electricity_kJ": null,
+    "physical_device_present": false,
+    "physical_sample_output": null,
+    "project_om_read_only": true,
+    "upstream_energy_kJ": null
+  },
+  "task_identity": {
+    "role": "experimentalist",
+    "task_id": "phase1-initial/metrology_verification::experimentalist",
+    "team_id": "metrology_verification"
+  },
+  "tool_availability": {
+    "fastapi": {
+      "available": false,
+      "error": "ModuleNotFoundError: No module named 'fastapi'"
+    },
+    "jsonschema": {
+      "available": false,
+      "error": "ModuleNotFoundError: No module named 'jsonschema'"
+    },
+    "pydantic": {
+      "available": true,
+      "version": "2.13.5"
+    },
+    "yaml": {
+      "available": true,
+      "version": "6.0.3"
+    }
+  },
+  "vishnu": {
+    "engine_deviations": [
+      "Verification rules are not yet implemented."
+    ],
+    "engine_passed": false,
+    "experimental_decision": "REJECT_CONTRACT_FREEZE_AND_PHASE_PROMOTION",
+    "reason": "Fail-open candidate-validator probes, missing exact Git/source/runtime closure, and non-green full gate remain."
+  }
+}

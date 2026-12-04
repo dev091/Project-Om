@@ -1,0 +1,51 @@
+{
+  "schema_version":"1.0.0",
+  "artifact_status":"PROPOSAL_NOT_INTEGRATED",
+  "team_id":"metrology_verification",
+  "role":"synthesizer",
+  "task_id":"phase1-initial/metrology_verification::synthesizer",
+  "run_id":"20260911T150349Z-metrology-synthesis",
+  "execution_reference":"/root/metrology_synth_c31",
+  "scope":"focused digital synthesis/validation only; no full repository unittest gate, network retrieval, package install, HIL, sample, instrument or physical action",
+  "revision_context":{
+    "supplied_pr_head":"7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "supplied_main":"9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "local_git_authenticated":false,
+    "authoritative_precycle_operations_head":"9e6b46b261b9cdd55a3a76a6ffd381acac9beeb6",
+    "authoritative_precycle_state_blob":"cf99ca5f20da4092829ccd764560c8c720ad4749",
+    "authoritative_precycle_counts":{"completed":87,"queued":14,"failed":3,"running":0}
+  },
+  "commands":[
+    "sha256sum -c SHA256SUMS in each relied-upon Cycle 27-30 metrology predecessor directory",
+    "PYTHONDONTWRITEBYTECODE=1 python -m py_compile cycle31/metrology_synth_c31/validate_acceptance.py",
+    "PYTHONDONTWRITEBYTECODE=1 python cycle31/metrology_synth_c31/validate_acceptance.py --workspace /workspace/scratch/54c3adaf339c",
+    "python -m json.tool for every Cycle 31 JSON artifact",
+    "sha256sum -c cycle31/metrology_synth_c31/SHA256SUMS"
+  ],
+  "artifacts":[
+    {"path":"acceptance_contract.json","sha256":"7a7488b657faa7d90d7a675c3629f626dcf9c08205d397e0065ca278518f5f13"},
+    {"path":"acceptance_matrix.json","sha256":"dda7be914adbf9ca6159708bbb4dd37315560dbc803fd65b11dbd449321af8e5"},
+    {"path":"examples/invalid_energy_promotion.json","sha256":"0fb020b613a145162bc87529435389899ec9856d62b55043e70f0e057a5ab95d"},
+    {"path":"examples/invalid_false_conformity.json","sha256":"d580b31a2ae242ed9382a4dc55c8dffe72bd45bfecdb9b59db56c983b1781cf5"},
+    {"path":"examples/invalid_false_freeze.json","sha256":"3bf6c2c54e2a6532726f81cb027785b74888d615c09ad223d8965a864e59e7fd"},
+    {"path":"examples/invalid_nonfinite.json","sha256":"ecafabda972cf0b89a5986ae5a16686fce37fd740dfed6b1e1745da657c74d7a"},
+    {"path":"examples/invalid_physical_promotion.json","sha256":"d6c7795e38b372f384b98d0d7914bfa6be7523651d3d7c764ff5a81384238796"},
+    {"path":"examples/invalid_vishnu_override.json","sha256":"39f7d20e5a4f8138e07189d13442201e4db3dde938c4b3624e63f59151ccbaeb"},
+    {"path":"examples/valid_current_candidate.json","sha256":"50bdd8a1f280645bf6c71098fb84860a03f012680d8ef107e263240c004ace00"},
+    {"path":"metrology_synthesis_report.md","sha256":"06b8a2e30d54fba03baae1f4e2790c3c5ace0a74ca7c927dc9b03f1e415ac77b"},
+    {"path":"validate_acceptance.py","sha256":"fd4f18153cd9514a8d48348afb3e1b0303c815014b6a47d75bd4511dc50dfca2"}
+  ],
+  "predecessor_integrity":[
+    {"directory":"cycle27/metrology_theory_c27","sha256s_file":"dc47f270c0b2ff9d543837313a0f912e9aecae52b5f722656f5ac54a932d5bbf","entries_checked":4,"failures":0},
+    {"directory":"cycle28/metrology_compute_c28","sha256s_file":"7e83c6a51eefdfc4b40739a73de8ea117e7f99cc6797b1725e3dac1304a9804c","entries_checked":5,"failures":0},
+    {"directory":"cycle29/metrology_experimental_c29","sha256s_file":"767d5d544ec4812201647e7ef717a6003bcd0e024370b50f2cae2b01f728dcb8","entries_checked":5,"failures":0},
+    {"directory":"cycle30/metrology_lit_c30","sha256s_file":"edf39deaa99ff5ee4cf0298dd996e103eb28b1062fb657360785d5e3830c7a71","entries_checked":5,"failures":0},
+    {"directory":"cycle30/metrology_skeptic_c30","sha256s_file":"bb8eab4a34b5ac68fb532de9d479989cb405da25956a7ac88c3e2dadc7f226c1","entries_checked":6,"failures":0}
+  ],
+  "unhashed_predecessor_reports":[
+    {"path":"cycle4/metrology_verification_pi.md","observed_sha256":"5e5fe8894904099984d0cbc5f3ea251c4e82a0ac5db448e099a952c32efb60fe","limitation":"No adjacent local SHA256SUMS; digest was newly observed, not prior-authenticated."},
+    {"path":"cycle5/metrology_reproducibility_review_retry.md","observed_sha256":"d69686182b8a8d22245faef44d647ce6ef9d64a459326d492b1a4e2c2e8e0993","limitation":"No adjacent local SHA256SUMS; digest was newly observed, not prior-authenticated."}
+  ],
+  "focused_expected_counts":{"checks_total":12,"invalid_examples":6,"prior_sha256_entries":25,"physical_actions":0},
+  "decisions":{"narrow_analytical_ledger":"PASS","benchmark_contract_freeze":"REJECT","phase1_progression":"REJECT","physical_progression":"REJECT"}
+}

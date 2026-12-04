@@ -1,0 +1,623 @@
+{
+  "cases": [
+    {
+      "case_id": "C61-R01-unpublished-authority-pr999",
+      "category": "authority-replacement",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R02-unpublished-authority-pr19",
+      "category": "pr-identity",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R03-same-content-authority-sibling",
+      "category": "authority-replacement",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R04-authority-grandchild-drift",
+      "category": "authority-drift",
+      "error": {
+        "message": "operations authority must be issued directly from the rejection anchor",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R05-committed-duplicate-authority-json",
+      "category": "duplicate-json",
+      "error": {
+        "message": "operations authority must be canonical JSON",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R06-committed-noncanonical-authority-json",
+      "category": "noncanonical-json",
+      "error": {
+        "message": "operations authority must be canonical JSON with one trailing newline",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-R07-exact-authority-target-sibling",
+      "category": "same-tree-current-head",
+      "error": null,
+      "invalid": true,
+      "observed": "UNAVAILABLE_UNVERIFIED",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-R08-forged-authority-and-target-sibling",
+      "category": "same-tree-current-head",
+      "error": null,
+      "invalid": true,
+      "observed": "UNAVAILABLE_UNVERIFIED",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-G01-target-local-mixed-case-rewrite",
+      "category": "git-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-G02-authority-local-mixed-case-rewrite",
+      "category": "git-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-G03-global-rewrite",
+      "category": "git-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-G04-worktree-rewrite",
+      "category": "git-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-G05-included-local-rewrite",
+      "category": "git-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-C01-system-env-injection-neutralized",
+      "category": "git-system-config",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C02-target-replace-ref-neutralized",
+      "category": "git-replacement",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C03-authority-replace-ref-neutralized",
+      "category": "git-replacement",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C04-hostile-empty-alternate-neutralized",
+      "category": "git-alternates",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-B01-byte-safe-water-cycle53.v1.json",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B02-byte-__init__.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B03-byte-evidence_adapter.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B04-byte-evidence_package_manifest.v2.json",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B05-byte-legacy_guards.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B06-byte-resources.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B07-byte-safe_water.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-B08-byte-schemas.py",
+      "category": "byte-substitution",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S01-external-symlink-safe-water-cycle53.v1.json",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S02-external-symlink-__init__.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S03-external-symlink-evidence_adapter.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S04-external-symlink-evidence_package_manifest.v2.json",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S05-external-symlink-legacy_guards.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S06-external-symlink-resources.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S07-external-symlink-safe_water.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S08-external-symlink-schemas.py",
+      "category": "symlink-out-of-root",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N01-fifo-safe-water-cycle53.v1.json",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N02-fifo-__init__.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N03-fifo-evidence_adapter.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N04-fifo-evidence_package_manifest.v2.json",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N05-fifo-legacy_guards.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N06-fifo-resources.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N07-fifo-safe_water.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-N08-fifo-schemas.py",
+      "category": "non-regular",
+      "error": {
+        "message": "repository path must be a regular non-symlink file",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M01-working-executable-mode-safe-water-cycle53.v1.json",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M02-working-executable-mode-__init__.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M03-working-executable-mode-evidence_adapter.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M04-working-executable-mode-evidence_package_manifest.v2.json",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M05-working-executable-mode-legacy_guards.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M06-working-executable-mode-resources.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M07-working-executable-mode-safe_water.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M08-working-executable-mode-schemas.py",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S09-inroot-src-brahma-parent-symlink",
+      "category": "symlink-parent",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S10-inroot-package-parent-symlink",
+      "category": "symlink-parent",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-S11-inroot-authority-parent-symlink",
+      "category": "symlink-parent",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-M09-authority-working-executable-mode",
+      "category": "mode-substitution",
+      "error": {
+        "message": "working file executable bits differ from authenticated Git mode",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-C05-exact-remote-authority-load",
+      "category": "positive",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C06-receipt-reverification",
+      "category": "positive",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "NoneType"
+    },
+    {
+      "case_id": "C61-C07-canonical-request",
+      "category": "positive",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterRequest"
+    },
+    {
+      "case_id": "C61-C08-canonical-blueprint",
+      "category": "positive",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterBlueprint"
+    }
+  ],
+  "controls_accepted": 8,
+  "controls_total": 8,
+  "decision": "PASS",
+  "false_rejects": 0,
+  "invalid_rejected": 47,
+  "invalid_total": 49,
+  "invalid_unavailable_unverified": 2,
+  "local_authority_fixture": {
+    "parent": "1522450e30dde7a07b91fbb2e34d9bc9e1212ee4",
+    "ref": "refs/heads/om-research-operations",
+    "revision": "645d6c4c0be4d71d28271d855f4c0a4469d667f8",
+    "tree": "c80fa5e838cbccc39438ccb3b08096815e5b3cf1"
+  },
+  "schema_version": "project-om.cycle63-pr24-independent49-replay.v1",
+  "scope": "LOCAL_CONSISTENCY replay for PR24; B01 is evaluated separately by trusted orchestration aggregation",
+  "target": {
+    "parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "pull_request": 24,
+    "revision": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+    "tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96"
+  },
+  "unsafe_accepts": 0
+}

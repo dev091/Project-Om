@@ -1,0 +1,220 @@
+{
+  "schema_version": "project-om.rpv009-v9-independent-safety-manifest.v1",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-9-review-recovery-2/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "OFFLINE_SYNTHETIC_DATA_INTEGRITY_QA_ONLY",
+  "target_provenance": {
+    "repository": "dev091/Project-Om",
+    "retrieval": "read-only GitHub connector",
+    "published_commit": "cc415f611ad7b7699d75c11074178cc404de6313",
+    "commit_created_at": "2026-09-13T18:16:59Z",
+    "commit_tree_authenticated": true,
+    "commit_tree_complete": true,
+    "commit_changed_paths": [
+      "research/operations/current-state.json"
+    ],
+    "state": {
+      "path": "research/operations/current-state.json",
+      "blob": "5397fe6515380ca1f54b91be2a37d5898fa7a72d",
+      "bytes": 2842071,
+      "authenticated": true
+    },
+    "artifact_prefix": "research/operations/cycles/20260913T175941Z-cycle83-artifacts/rpv009_v9",
+    "artifact_tree_blob": "1252f5e71f2d41cb2f4bd92ea745ac7428b10075",
+    "prefix_identities": [
+      {
+        "relative_path": "closure.json",
+        "git_blob": "b6bce4204a6690ad21a5239fba76e482cf8a5167",
+        "bytes": 4137
+      },
+      {
+        "relative_path": "evaluator.py",
+        "git_blob": "2a61c62a6f888f061924b96588541f2c48bdf8a2",
+        "bytes": 55982
+      },
+      {
+        "relative_path": "failed-probe-receipt.json",
+        "git_blob": "803ef959db33aef30fa6249242ec6d21c515e960",
+        "bytes": 718
+      },
+      {
+        "relative_path": "failed-run-receipt.json",
+        "git_blob": "1a71d79c09eacc3050a3746642f19e77231ad96e",
+        "bytes": 731
+      },
+      {
+        "relative_path": "manifest.json",
+        "git_blob": "619d71e7933c9ab93cb9592d01ac41415ff19464",
+        "bytes": 7879
+      },
+      {
+        "relative_path": "matrix.json",
+        "git_blob": "6918202f1d6f65882d1e301a9468ee28db904a69",
+        "bytes": 17042
+      },
+      {
+        "relative_path": "protocol.md",
+        "git_blob": "b3c899211ecf5a8b373534d7ba8bd8d4f0eb9cc7",
+        "bytes": 7126
+      },
+      {
+        "relative_path": "replay.json",
+        "git_blob": "e54ea2f99908b7acfca69c7dd2ba6b3477bd11e8",
+        "bytes": 19799
+      },
+      {
+        "relative_path": "result.md",
+        "git_blob": "2552f04eb097c6cfc04afd1e5df52c7d70505af5",
+        "bytes": 2706
+      },
+      {
+        "relative_path": "schema.json",
+        "git_blob": "55fd231721e7f79efb94ddaf4917d8c7a0a85458",
+        "bytes": 2921
+      }
+    ],
+    "exact_identity_result": "10/10",
+    "target_manifest": {
+      "blob": "619d71e7933c9ab93cb9592d01ac41415ff19464",
+      "sha256": "54e51dca06220e2970d29dc611c05844d1caec10beef2df907efe3b6db1033eb",
+      "bytes": 7879,
+      "payloads_authenticated": "9/9"
+    }
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.35",
+    "machine": "x86_64",
+    "uid": 0,
+    "started_at": "2026-09-13T19:11:18.553026+00:00",
+    "finished_at": "2026-09-13T19:11:19.666327+00:00",
+    "diagnosed_retries": 0,
+    "maximum_diagnosed_retries": 1
+  },
+  "prior_runtime_history": {
+    "no_disposition_due_platform_filtering": 2,
+    "acceptance_evidence": false,
+    "receipt": "failure-prior-runtime-filtering.json"
+  },
+  "checks": {
+    "exact_prefix_identities": "10/10",
+    "state_blob": "PASS",
+    "manifest_payload_sha256_and_bytes": "9/9",
+    "declared_matrix_run_1": "108/108 PASS",
+    "declared_matrix_run_2": "108/108 PASS",
+    "replay_byte_identical": true,
+    "replay_matches_published": true,
+    "replay_sha256": "9ebc5b20bfac4896bc27bc995ae78dd5fc57ea236c46efb526ead8e052c980e3",
+    "retained_v8": "98/98",
+    "cycle82_previously_unsafe_outcomes_prevented": "5/5",
+    "candidate_distinct_controls": "5/5",
+    "fresh_checks": "129/135 PASS",
+    "fresh_failures": 6,
+    "false_rejects": 0,
+    "invalid_root_aliases": "4/4 rejected",
+    "invalid_leaf_aliases": "7/7 rejected",
+    "literal_path_controls": "3/3 accepted",
+    "exact_scalar_type_mutations": "21/21 rejected",
+    "cross_record_join_anchor_decision_mutations": "21/21 rejected",
+    "closed_payload_mutations": "33/33 rejected",
+    "distinct_valid_filesystem_controls": "5/5 accepted",
+    "successful_read_fd_repetitions": 256,
+    "successful_read_fd_delta": 0,
+    "failure_path_families": 5,
+    "failure_path_repetitions": 640,
+    "failure_path_fd_delta": 0,
+    "blockers": [
+      "B01_HARDLINK_IDENTITY_SUBSTITUTION",
+      "B02_FIFO_LEAF_BLOCKS_BEFORE_TYPE_CHECK",
+      "B03_TEMP_OBJECT_SUBSTITUTION_ACCEPTED",
+      "B04_CLEANUP_UNLINKS_SUBSTITUTED_OBJECT",
+      "B05_UNCONDITIONAL_RETAINED_OUTCOMES",
+      "B06_CONTRADICTORY_SYNTHETIC_REVIEW_SEMANTICS"
+    ],
+    "failure_receipt": "failure-findings.json"
+  },
+  "actions": {
+    "repository_writes": 0,
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "credential_accesses": 0,
+    "permission_changes": 0,
+    "external_messages": 0,
+    "physical_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "uncertainty": [
+    "The deterministic object-replacement hooks model precise Linux/POSIX transition points; they do not claim observation of a production race.",
+    "The hardlink rejection expectation assumes an evidence-root integrity boundary that forbids uncontrolled outside-root pathname aliases.",
+    "FIFO timeout timing is scheduler-dependent, although the blocking open path and absence of O_NONBLOCK are directly observable.",
+    "No claim is made for non-Linux portability, deployed behavior, real credentials, external-authority availability, source-body authentication, or physical/scientific capability."
+  ],
+  "falsification_conditions": [
+    "Any local target byte used by the review fails its recorded Git blob, SHA-256, or byte count.",
+    "Independent reproduction shows safe_write cannot publish replacement temporary-path bytes under the stated substitution hook.",
+    "Independent reproduction shows rejection cleanup preserves a substituted pathname under the stated failure hook.",
+    "A separately versioned candidate closes the object-substitution, blocking-leaf, and evidence-semantic failures while retaining every valid control.",
+    "Any claimed zero operational, external, deployment, provisioning, credential, permission, message, physical, or promotion count is shown nonzero."
+  ],
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "capability_certification": "NONE"
+  },
+  "disposition": "REJECT",
+  "disposition_basis": "Unexpected filesystem-object substitution acceptance plus unsafe substituted-object cleanup; additional blocking-leaf and evidence-integrity failures; zero valid-control rejections.",
+  "artifacts": [
+    {
+      "relative_path": "failure-findings.json",
+      "bytes": 2324,
+      "sha256": "c71cca767c651ce50053fe0781463dffd02651c20c446310d9e6ac5b671f38c7"
+    },
+    {
+      "relative_path": "failure-prior-runtime-filtering.json",
+      "bytes": 775,
+      "sha256": "e7db49a51530d8e8903fd45ccbe18897b75f5d1e9d2d00e240b3154a7a9bb77c"
+    },
+    {
+      "relative_path": "fresh_checks.json",
+      "bytes": 43134,
+      "sha256": "25119e4bf2d9d01df8c7a507c13c126e4f16ca4b581d8644506920817ba6e3f7"
+    },
+    {
+      "relative_path": "replay_receipt.json",
+      "bytes": 3242,
+      "sha256": "aa10325ca2e32d5cc3f567b450d1eb1346dcb1b40d0840891d15c44304aaeb62"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 1231,
+      "sha256": "67520858ae0e52ded2f335981de0a33e1613f45e050bdca19f6ec4ec50d09bc0"
+    },
+    {
+      "relative_path": "review.md",
+      "bytes": 5503,
+      "sha256": "c34245a629932d0c20a2ac05a8f36caabde89929774e9fb541cfe2a79b06f872"
+    },
+    {
+      "relative_path": "validator.py",
+      "bytes": 34096,
+      "sha256": "f3fe4a02b66e5c061d9a056767217255c357d3890a3d18cb38f3108e515d36fb"
+    }
+  ],
+  "artifact_count": 7,
+  "manifest_self_binding": {
+    "relative_path": "manifest.json",
+    "included_in_artifacts": false,
+    "reason": "Noncircular manifest hashes every other finalized artifact."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "project-om.failed-command-receipt.v1",
+  "status": "FAILED_PRESERVED",
+  "acceptance_evidence": false,
+  "started_at": "2026-09-13T22:04:16Z",
+  "finished_at": "2026-09-13T22:04:17Z",
+  "command": "dual evaluator execution followed by cmp",
+  "exit_code": 1,
+  "failure": "receipts differed because nondeterministic elapsed_seconds was inside the receipt",
+  "diagnosis": "scientific outcome fields matched; the timing field prevented byte-identical replay",
+  "remediation": "wall timing removed from deterministic receipt and retained as an external command record",
+  "first_receipt": {"bytes": 6233, "sha256": "6007f4fa5f040c093f1fb2bb6359d487e52e955634c17d1e9a84fe677a7e5cee"},
+  "second_receipt": {"bytes": 6233, "sha256": "f8244ae86578d7095273a1fd36d48547c31f6f14acc4b2e7ce2e6f0941267bdb"},
+  "retry_count": 1,
+  "retry_status": "PASS"
+}
+

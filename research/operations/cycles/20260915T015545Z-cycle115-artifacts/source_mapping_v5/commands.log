@@ -1,0 +1,14 @@
+P1-T01-C115-MAPPING-V5 runtime=/root/cycle115_mapping_v5
+source operations=3ccd1e9622faa881864bb3242a08001ef5738315 rejected PR43=f54852a122b43c4d3f50c3d2bb303761a9e69899 safety=178336db8915eca57b53f0407dcef2554e2a7864 finding=C114-SAF-001
+python3 -m unittest tests.test_source_body_shared_key_mapping -v -> initial EXIT 1; test fixture expected Git blob corrected; failure preserved here
+python3 -m unittest tests.test_source_body_shared_key_mapping -v -> EXIT 0; 19 methods; 104 logical cases; repeated twice
+python3 .../prehash_boundary_probe.py -> EXIT 0; 18/18 typed rejects; wrong types reaching SHA-1/SHA-256 0/18
+python3 .../retained17_replay.py -> initial invocation EXIT 1 due omitted required root argument; corrected invocation 17/17 x2 PASS
+python3 .../frozen217_replay.py -> 217/217 x2 PASS
+python3 .../frozen295_replay.py -> 295/295 x2 PASS; byte-identical receipt 595f588a...
+python3 .../frozen252_replay.py -> initial EXIT 1 because frozen manifest referenced changed root source/test; diagnosis preserved
+python3 .../frozen252_replay.py -> frozen exact v4 source/test snapshot override; 252/252 x2 PASS; wrong-type hashes 0; byte-identical receipt 7974581f...
+python3 -m compileall -q src tests .../source_mapping_v5 -> EXIT 0
+default python3 -m unittest discover -s tests -v -> EXIT 1 x2; 58 passing then missing fastapi; retained
+supported exact Python -m unittest discover -s tests -v -> EXIT 0; 60/60 x2
+cmp repeated receipts -> EXIT 0

@@ -1,0 +1,37 @@
+Runtime: 20260912T235544Z-pr25-metrology-replay
+Role: metrology_verification::reproducibility_reviewer
+Source operations commit: 3473b17d4088fa3b31cf0c275561f429c0d19448
+Target: PR #25 fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24
+Environment: Linux 6.18.35 x86_64; Python 3.12.14; uv 0.12.11; git 2.51.1; cryptography 46.0.0
+
+Authenticated connector observations
+- get PR #25 metadata: open/draft/unmerged, head exact, base exact, 1 commit, 7 files
+- fetch commit fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24: succeeded
+- list PR changed filenames: exact 7 paths
+- fetch 7 Git blobs by SHA: 7/7 retrieved with exact byte lengths
+- fetch operations commit 3473b17d4088fa3b31cf0c275561f429c0d19448: succeeded
+- fetch four archived implementation metadata files at operations commit: succeeded; local Git blobs 4/4 match
+- final get PR #25 metadata: unchanged
+
+Local provenance and archive checks
+- git rev-parse HEAD HEAD^{tree} HEAD^: exact head/tree/parent in both checkouts
+- git diff-tree --raw: 7/7 expected paths and 100644 modes
+- replay_harness.py: 7/7 current Git blobs and bytes matched in both runs
+- implementation artifact manifest: 38/38 byte lengths and SHA-256 values verified in both runs
+- pinned public key: 32 bytes and identical to archived controller-public.pem
+- private-key scan: 0 filenames, 0 PEM bodies
+
+Run 1 and run 2, separate directories and processes
+- replay_harness.py: PASS; exact control accepted; restart replay rejected; revoked observation rejected; atomic race 1 accepted/7 replay-rejected
+- python -m unittest -v tests.test_brahma_remote_binding_controller: 3/3 PASS; includes Cycle63 36/36 rejection matrix
+- python -m unittest -v tests.test_brahma_remote_binding_controller tests.test_brahma_safe_water_contract: 20/20 PASS
+- python -m unittest discover -s tests: FAILED-PRESERVED; 238 tests plus 1 import error, fastapi absent from bare interpreter
+- uv run --with-requirements requirements.txt python -m unittest discover -s tests: 240/240 PASS
+- uv run --with-requirements requirements.txt python -m unittest -v tests.test_council_startup: 3/3 PASS
+- python -m unittest -v tests.test_brahma_safe_water_contract: 17/17 PASS
+- python -m src.simulation.water_reference --manifest benchmarks/water_reference.json: exit 0
+- water outputs: 7,424 bytes each; byte-identical; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+- summarize_replays.py: all semantic classification hashes identical; PASS
+
+Decision: PASS_BOUNDED_EXACT_HEAD_REPRODUCIBILITY
+Limits: 4 source bodies UNAVAILABLE_UNVERIFIED. No CI, science, physical, Vishnu, Mahesh, freeze, or Phase 1 certification.

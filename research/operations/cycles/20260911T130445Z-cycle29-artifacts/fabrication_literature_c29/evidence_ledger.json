@@ -1,0 +1,575 @@
+{
+  "schema_version": "1.0",
+  "task_id": "phase1-initial/fabrication_robotics_control::literature_reviewer",
+  "team_id": "fabrication_robotics_control",
+  "role": "literature_reviewer",
+  "run_id": "20260911T130445Z-fabrication-literature",
+  "execution_reference": "/root/fabrication_literature_c29",
+  "access_date": "2026-09-11",
+  "question": "Define the interface boundary between a research blueprint, a simulation and physical equipment execution.",
+  "decision": "BLOCK_HIL_AND_PHYSICAL; ALLOW_ONLY_INERT_BLUEPRINTS_AND_PROVABLY_ISOLATED_DIGITAL_WORK",
+  "certification_claim": false,
+  "scientific_execution_claim": false,
+  "phase1_complete_claim": false,
+  "contract_freeze_claim": false,
+  "source_grade_scale": {
+    "A_PRIMARY_FULL_TEXT": "Public primary specification, government publication, regulation text, or issuing-body full text was reviewed.",
+    "B_AUTHORITATIVE_ABSTRACT": "Issuing-body metadata, public scope, or change summary was reviewed; licensed normative clauses were not reviewed.",
+    "C_LOCAL_MEASURED_SOFTWARE": "Deterministic local software evidence over the identified bounded snapshot or fixtures; not physical evidence."
+  },
+  "sources": [
+    {
+      "source_id": "SRC-C29-001",
+      "title": "NASA-STD-7009B, Standard for Models and Simulations",
+      "edition": "Revision B, approved 2024-03-05, supersedes NASA-STD-7009A with Change 1",
+      "sections": [
+        "1 Scope",
+        "3.2 Definitions",
+        "4.2.1.4 [M&S 11] assumptions and abstractions",
+        "4.2.1.6 [M&S 13] model limits",
+        "4.2.1.7 [M&S 14] permissible uses",
+        "4.2.3.1-4.2.3.2 [M&S 15-16] verification and domain",
+        "4.2.5.1-4.2.5.2 [M&S 17-18] validation and domain",
+        "4.2.7.2 [M&S 21] uncertainty",
+        "4.3.1.1-4.3.1.5 [M&S 22-26] proposed-use assessment, pedigree and use",
+        "Appendix E M&S Capability and Results Assessments"
+      ],
+      "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "model and simulation results have defined intended/permissible uses, limits and V&V domains",
+        "assumptions, input pedigree, verification, validation and uncertainty remain explicit",
+        "a result used outside its V&V domain must be visibly qualified rather than promoted as real-world proof"
+      ],
+      "limitation": "NASA technical standard for NASA activities; adoption outside NASA is project guidance. The official applicability language makes use contract/program dependent. It does not authorize machinery operation or certify Project Om."
+    },
+    {
+      "source_id": "SRC-C29-002",
+      "title": "RFC 8259, The JavaScript Object Notation (JSON) Data Interchange Format",
+      "edition": "RFC 8259, Standards Track, December 2017",
+      "sections": ["4 Objects", "6 Numbers", "8.1 Character Encoding", "8.2 Unicode Characters", "9 Parsers"],
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "duplicate names yield unpredictable receiver behavior",
+        "NaN and Infinity are not JSON numbers",
+        "inter-system JSON is UTF-8",
+        "parsers may accept non-JSON extensions and can impose resource limits"
+      ],
+      "limitation": "JSON syntax and interoperability only. It does not require Project Om's fail-closed unknown-field policy, canonical signatures, semantic validation, authorization, or safety."
+    },
+    {
+      "source_id": "SRC-C29-003",
+      "title": "RFC 7493, The I-JSON Message Format",
+      "edition": "RFC 7493, Standards Track, March 2015",
+      "sections": ["2.1 Encoding and Characters", "2.2 Numbers", "2.3 Object Constraints", "3 Software Behavior", "4.3 Time and Date Handling"],
+      "url": "https://www.rfc-editor.org/rfc/rfc7493.html",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "I-JSON requires UTF-8 and forbids duplicate member names and invalid Unicode code points",
+        "receivers can reject or decline to trust nonconforming messages",
+        "timestamp formats should be explicit"
+      ],
+      "limitation": "Its general protocol-design advice permits must-ignore evolution; a safety-critical execution envelope instead needs a documented project-specific must-understand policy. I-JSON does not canonicalize, sign, authorize, or validate units."
+    },
+    {
+      "source_id": "SRC-C29-004",
+      "title": "RFC 8785, JSON Canonicalization Scheme (JCS)",
+      "edition": "RFC 8785, Informational, June 2020",
+      "sections": ["2 Terminology", "3.1 Creation of Input Data", "3.2 Generation of Canonical JSON Data", "3.2.2.2 Serialization of Strings", "3.2.2.3 Serialization of Numbers", "3.2.3 Sorting of Object Properties", "5 Security Considerations"],
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "hashing/signing needs an invariant representation",
+        "JCS input forbids duplicate properties and rejects invalid Unicode, NaN and Infinity",
+        "canonical property ordering and primitive serialization can create stable signature bytes"
+      ],
+      "limitation": "Informational, not IETF Standards Track. JCS preserves Unicode strings as-is; it does not detect confusables or validate semantics, trust, freshness, capabilities, units, safety, or authorization. Duplicate detection must occur before a last-key-wins parser discards evidence."
+    },
+    {
+      "source_id": "SRC-C29-005",
+      "title": "FIPS 186-5, Digital Signature Standard",
+      "edition": "FIPS 186-5, published/effective 2023-02-03, supersedes FIPS 186-4",
+      "sections": ["Abstract", "Announcement items 3, 7, 8 and 14", "1 Introduction", "2.1 Terms and Definitions", "3.2 Digital Signature Generation", "3.3 Digital Signature Verification and Validation"],
+      "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "digital signatures can provide data-integrity and origin-authentication evidence",
+        "signature verification needs an authenticated relationship between identity and public key",
+        "secure key and overall-system implementation remain separate obligations"
+      ],
+      "limitation": "Algorithm and federal-use standard, not an execution protocol, PKI design, safety case, legal delegation, freshness mechanism, or certification of any Project Om implementation. A valid signature does not mean the signed command is safe or authorized for a site."
+    },
+    {
+      "source_id": "SRC-C29-006",
+      "title": "RFC 9421, HTTP Message Signatures",
+      "edition": "RFC 9421, Standards Track, February 2024",
+      "sections": ["2.3 Signature Parameters", "2.5 Creating the Signature Base", "3.2 Verifying a Signature", "3.2.1 Enforcing Application Requirements", "7 Security Considerations", "7.1.1 Skipping Signature Verification", "7.2.1 Insufficient Coverage", "7.2.2 Signature Replay", "7.2.6 Multiple Signature Confusion"],
+      "url": "https://www.rfc-editor.org/rfc/rfc9421.html",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "a verifier must enforce application-defined coverage and fail if it is missing",
+        "created/expires timestamps and a unique nonce support freshness and replay defenses",
+        "the verifier must select a trusted key and appropriate algorithm and cover decision-critical content",
+        "positive and invalid signature tests are both needed"
+      ],
+      "limitation": "Applies to HTTP message signatures. Project Om may use another authenticated-envelope protocol, but it must provide equivalent coverage, trust, freshness and replay properties. The RFC does not provide durable nonce storage, authorization policy, safety, or physical commissioning."
+    },
+    {
+      "source_id": "SRC-C29-007",
+      "title": "NIST SP 800-207, Zero Trust Architecture",
+      "edition": "NIST SP 800-207, August 2020",
+      "sections": ["Abstract", "1 Introduction", "2 Zero Trust Basics", "2.1 Tenets of Zero Trust", "3 Logical Components of Zero Trust Architecture"],
+      "url": "https://doi.org/10.6028/NIST.SP.800-207",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "no implicit trust based on location or ownership",
+        "authentication and authorization precede access",
+        "least-privilege per-request decisions and a policy enforcement point",
+        "actuators are resources to which granular access controls apply"
+      ],
+      "limitation": "Enterprise cybersecurity architecture guidance, not a machinery or functional-safety standard. It does not define a safe robot capability token or certify isolation."
+    },
+    {
+      "source_id": "SRC-C29-008",
+      "title": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security",
+      "edition": "Revision 3, September 2023, supersedes Rev. 2",
+      "sections": [
+        "Abstract and 1 Introduction (OT definition)",
+        "2.3.7 Safety Systems",
+        "4.1.2 Risk Assessment in an OT Environment",
+        "4.2.2 Risk Management for Safety",
+        "6.2.1 Identity Management and Access Control",
+        "6.2.1.1 Logical Access Controls",
+        "6.2.1.3 Network Segmentation and Isolation",
+        "6.2.4.1 Least Functionality",
+        "6.2.6.1 Logging",
+        "6.2.12 Time Synchronization",
+        "Appendix F controls AC-5, AC-6, AU-2, AU-3, AU-8, IA-2, IA-3, PE-10, SI-10 and SI-17"
+      ],
+      "url": "https://doi.org/10.6028/NIST.SP.800-82r3",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "any programmable system that can directly change the physical environment is OT",
+        "safety and cybersecurity risk assessment overlap but are distinct",
+        "authorization, least privilege, separation, isolation, logging, synchronized time and fail-safe procedures are material OT controls",
+        "safety systems and non-digital controls can be independent protection layers"
+      ],
+      "limitation": "Cybersecurity guidance requiring system-specific risk assessment and tailoring. It is not machinery design law, a functional-safety assessment, proof of a safe state, or certification."
+    },
+    {
+      "source_id": "SRC-C29-009",
+      "title": "ISO 12100:2010, Safety of machinery — General principles for design — Risk assessment and risk reduction",
+      "edition": "Edition 1, 2010-11; confirmed 2022; revision in development on access date",
+      "sections": ["Official public abstract and lifecycle/status only"],
+      "url": "https://www.iso.org/standard/51528.html",
+      "access_date": "2026-09-11",
+      "grade": "B_AUTHORITATIVE_ABSTRACT",
+      "supports": [
+        "hazard identification, risk estimation/evaluation and risk reduction span relevant machine lifecycle phases",
+        "the risk-assessment and risk-reduction process requires documentation and verification"
+      ],
+      "limitation": "Licensed normative text and clauses were not accessed. The public scope excludes damage to domestic animals, property and environment, and the standard is expected to be replaced. Applicability to a specific machine is unassessed; no certification claim is made."
+    },
+    {
+      "source_id": "SRC-C29-010",
+      "title": "IEC 62061:2021+AMD1:2024 CSV, Safety of machinery — Functional safety of safety-related control systems",
+      "edition": "Consolidated IEC 62061:2021 with Amendment 1:2024; base publication Edition 2.0 dated 2021-03-22; stability date 2028",
+      "sections": ["Official public scope", "Clause 4 change summary", "Clause 6 and subclauses 6.8-6.9 change summary", "Clauses 8-9 change summary"],
+      "url": "https://webstore.iec.ch/en/publication/59927",
+      "access_date": "2026-09-11",
+      "grade": "B_AUTHORITATIVE_ABSTRACT",
+      "supports": [
+        "machine safety-related control systems require a functional-safety plan, design/integration, verification and validation lifecycle",
+        "configuration, parameterization, security considerations, periodic testing and verification independence are material"
+      ],
+      "limitation": "Only IEC's public scope/change summary was reviewed, not the licensed normative text. The scope expressly excludes electrical hazards, machine-level safeguarding and specific security measures. No conformity or certification claim is made."
+    },
+    {
+      "source_id": "SRC-C29-011",
+      "title": "ISO 10218-1:2025, Robotics — Safety requirements — Part 1: Industrial robots",
+      "edition": "Edition 3, 2025-02",
+      "sections": ["Official public scope, exclusions and lifecycle/status only"],
+      "url": "https://www.iso.org/standard/73933.html",
+      "access_date": "2026-09-11",
+      "grade": "B_AUTHORITATIVE_ABSTRACT",
+      "supports": [
+        "robot design and robot-application integration have distinct safety responsibilities",
+        "foreseeable misuse and application-created hazards must be addressed"
+      ],
+      "limitation": "Licensed normative clauses were not accessed. Scope exclusions are extensive, and application-specific hazards are deferred to integration. Not evidence of Project Om conformity or certification."
+    },
+    {
+      "source_id": "SRC-C29-012",
+      "title": "ISO 10218-2:2025, Robotics — Safety requirements — Part 2: Industrial robot applications and robot cells",
+      "edition": "Edition 2, 2025-02",
+      "sections": ["Official public scope, exclusions and lifecycle/status only"],
+      "url": "https://www.iso.org/standard/73934.html",
+      "access_date": "2026-09-11",
+      "grade": "B_AUTHORITATIVE_ABSTRACT",
+      "supports": [
+        "integration, commissioning, operation, maintenance and decommissioning are lifecycle stages for robot applications/cells",
+        "integrators address intended use and reasonably foreseeable misuse"
+      ],
+      "limitation": "Licensed normative clauses were not accessed. The public scope excludes many applications and hazards, including material-processing hazards themselves. It is not a commissioning record or certification."
+    },
+    {
+      "source_id": "SRC-C29-013",
+      "title": "29 CFR 1910.147, The control of hazardous energy (lockout/tagout)",
+      "edition": "eCFR current text displayed as up to date 2026-09-09",
+      "sections": ["1910.147(a) scope/application/purpose", "1910.147(b) definitions", "1910.147(c)(1), (4), (6)-(9)", "1910.147(d)", "1910.147(e)", "1910.147(f)(1)-(4)"],
+      "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.147",
+      "access_date": "2026-09-11",
+      "grade": "A_PRIMARY_FULL_TEXT",
+      "supports": [
+        "in its US general-industry scope, an employer establishes documented energy-control procedures, training and periodic inspection",
+        "authorized employees perform energy isolation and verify isolation before covered work",
+        "restoration and temporary energization for testing follow controlled sequences"
+      ],
+      "limitation": "Jurisdiction- and activity-specific US regulation for hazardous-energy control during covered servicing/maintenance; it is not a universal robot-operating authorization. eCFR is authoritative but unofficial and displayed text lagged the access date by two days. Legal applicability requires competent counsel/AHJ review."
+    },
+    {
+      "source_id": "SRC-C29-014",
+      "title": "Cycle 28 adversarial results over current scaffolds and detached Cycle 26 candidate",
+      "edition": "Local bounded artifact produced for run 20260911T115730Z-fabrication-skeptic",
+      "sections": ["production_current_exact_head", "cycle26_candidate_replay", "cycle28_candidate_red_team", "limitations", "source_context"],
+      "url": "file:///workspace/scratch/54c3adaf339c/cycle28/fabrication_skeptic_c28/adversarial_results.json",
+      "access_date": "2026-09-11",
+      "grade": "C_LOCAL_MEASURED_SOFTWARE",
+      "supports": [
+        "current Mahesh accepted nine of ten cases that required rejection and current Vishnu did not discriminate",
+        "the detached candidate passed its original 20 cases but had 26 unsafe acceptances in the 35-case Cycle 28 matrix",
+        "unsafe categories include parsing, finite values, provenance, replay/freshness, capability routing, isolation/fail-safe and physical-scope aliases"
+      ],
+      "limitation": "Synthetic local fixtures and stored outputs, not integrated production, physical safety, exploitability, isolation, certification or device evidence. Commit IDs were supplied as bounded context because the snapshot has no .git metadata."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-C29-001",
+      "requirement_id": "raw_byte_parsing",
+      "claim": "The trust boundary starts at exact ingress bytes: hash and size the received bytes, enforce bounded strict UTF-8/I-JSON parsing once with duplicate-key and invalid-Unicode rejection, reject nonfinite numbers and extensions, then schema-validate before canonicalizing the accepted object.",
+      "modality": "engineering requirement synthesized from technical specifications and demonstrated parser failures",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-002", "SRC-C29-003", "SRC-C29-004", "SRC-C29-014"],
+      "implementation_test": "Feed raw duplicate keys, escaped-equivalent duplicate keys, invalid UTF-8/lone surrogate, BOM, NaN, Infinity, excessive depth/size and unknown fields; every case must reject before any allow receipt and retain the raw-byte SHA-256 in the rejection audit."
+    },
+    {
+      "claim_id": "CLM-C29-002",
+      "requirement_id": "canonical_semantics",
+      "claim": "Canonical bytes are necessary for stable hashes/signatures but insufficient for safety: stage-specific must-understand schemas must additionally enforce artifact type, finite typed quantities, units, ranges, identifiers, no aliases/confusables and no executable fields where prohibited.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-001", "SRC-C29-003", "SRC-C29-004", "SRC-C29-014"],
+      "implementation_test": "Metamorphic variants that are semantically equal must yield one canonical digest; confusable identifiers, unknown/aliased fields, unit-string substitution, unsupported units, NaN/Infinity and executable-field smuggling must reject with stable reason codes."
+    },
+    {
+      "claim_id": "CLM-C29-003",
+      "requirement_id": "authenticated_provenance",
+      "claim": "Every command and every decision/outcome receipt crossing a trust boundary must be authenticated and bind the exact canonical request hash, stage, plan/revision, intended use, model/solver or executable/configuration digest, adapter capability, equipment/environment identity, issuer/subject, policy version, decision, timestamps and parent receipt hashes.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "implementation_test": "Change each bound field independently, substitute a specification, remove/reorder a required covered component, use an unknown/revoked key, or attach a second misleading signature; verification must fail before routing. Verify command->Mahesh->Vishnu->capability->execution/outcome receipt parent hashes."
+    },
+    {
+      "claim_id": "CLM-C29-004",
+      "requirement_id": "replay_freshness",
+      "claim": "Authorization is one-use and short-lived: enforce trusted-time maximum age and expiry, monotonic policy/plan/equipment epochs, revocation, and atomic durable nonce/capability consumption; restart or concurrency must not permit replay.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "implementation_test": "Replay sequentially, concurrently and after process restart; test stale/future timestamps, expired/revoked tokens, revision rollback and clock skew. Exactly one request may consume a nonce; all others must reject."
+    },
+    {
+      "claim_id": "CLM-C29-005",
+      "requirement_id": "least_privilege_routing",
+      "claim": "The policy enforcement point, not a caller label, chooses an authenticated-registry adapter and issues the narrowest stage-, operation-, equipment-, environment- and time-bound capability. Blueprint/simulation authorities can never be reused or upgraded to device-write authority.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-007", "SRC-C29-008", "SRC-C29-014"],
+      "implementation_test": "Try caller-supplied endpoints, credentials, adapter aliases, registry contradictions, executable replacement, operation widening, equipment swap and delegation. The downstream PEP must reject even if an upstream gate is bypassed."
+    },
+    {
+      "claim_id": "CLM-C29-006",
+      "requirement_id": "stage_distinction",
+      "claim": "Classify by reachable consequence: a blueprint is inert declarative evidence; a model is a representation; a simulation runs a model in a digital-only environment; software-in-the-loop runs production-equivalent control software against a simulated/stub plant but no OT I/O; HIL includes real hardware/I/O and is physical-scope; physical actuation can change a real process. Any mixed or ambiguous case is assigned the higher-consequence stage.",
+      "modality": "project boundary definition grounded in M&S and OT definitions",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-001", "SRC-C29-007", "SRC-C29-008"],
+      "implementation_test": "Construct cases differing only by loaded driver, network route, real sensor, actuator, controller or energy connection. Any possible direct physical change must classify HIL/physical regardless of the supplied 'simulation' label. Use SOFTWARE_IN_LOOP_TEST, not bare SIL, because SIL also means Safety Integrity Level."
+    },
+    {
+      "claim_id": "CLM-C29-007",
+      "requirement_id": "simulation_vv",
+      "claim": "Simulation or software-in-the-loop output may inform only its recorded proposed/permissible use and V&V domains; solver completion or numerical agreement alone cannot establish real-world truth, safety, manufacturability or authorization.",
+      "modality": "authoritative M&S guidance applied as a project gate",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-001"],
+      "implementation_test": "Require model identity/version, equations, assumptions, boundary/initial conditions, input pedigree, units, convergence, sensitivity, uncertainty, verification, validation references and applicability. Reject/placard out-of-domain use and test both known-good and deliberately bad references."
+    },
+    {
+      "claim_id": "CLM-C29-008",
+      "requirement_id": "safety_lifecycle_hazard_analysis",
+      "claim": "HIL or physical progression requires a machine/application-specific safety lifecycle: intended use and foreseeable misuse, hazard identification, risk estimation/evaluation, risk-reduction allocation, safety-function requirements, traceability, configuration control, verification, validation and residual-risk acceptance by competent authorities.",
+      "modality": "safety lifecycle requirement; exact implementation depends on machine, site and jurisdiction",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high for need, low for project-specific content",
+      "source_ids": ["SRC-C29-008", "SRC-C29-009", "SRC-C29-010", "SRC-C29-011", "SRC-C29-012"],
+      "implementation_test": "A hazard log must trace each credible hazard/misuse through risk controls, safety functions, verification evidence and residual-risk disposition. Inject cyber, software, sensor, actuator, energy, human and environmental failures; unresolved or out-of-scope hazards block."
+    },
+    {
+      "claim_id": "CLM-C29-009",
+      "requirement_id": "fail_safe_isolation",
+      "claim": "Safety cannot depend on the research or optimization software: physically/logically separated safety controls and energy isolation must drive a hazard-derived safe state on command, communications, computation, sensor, actuator, power or audit failure; emergency stop is not rollback.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high for separation/fail-safe need, unknown for safe-state design",
+      "source_ids": ["SRC-C29-008", "SRC-C29-010", "SRC-C29-013", "SRC-C29-014"],
+      "implementation_test": "Fault-inject loss/corruption/delay of command, network, time, sensor, actuator, compute, power and telemetry; verify independent protective layers reach and hold the hazard-derived state. Confirm physical energy isolation and stored-energy control where applicable."
+    },
+    {
+      "claim_id": "CLM-C29-010",
+      "requirement_id": "validation_commissioning",
+      "claim": "Before any physical use, the integrated application/cell needs controlled commissioning against an as-built baseline: installation inspection, calibration traceability, safety-function and interlock proof tests, stop-time/limit tests, abnormal/fault tests, measurement uncertainty, acceptance criteria, training, maintenance/recovery procedures and signed deviations.",
+      "modality": "implementation-ready synthesis; quantitative criteria require a specific system",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high for categories, unknown for thresholds",
+      "source_ids": ["SRC-C29-009", "SRC-C29-010", "SRC-C29-011", "SRC-C29-012", "SRC-C29-013"],
+      "implementation_test": "Commission only the exact as-built hardware/firmware/configuration and environment. Any failed/missing test, expired calibration, unresolved deviation or configuration/hash change invalidates the commissioning receipt and blocks start."
+    },
+    {
+      "claim_id": "CLM-C29-011",
+      "requirement_id": "human_legal_authority",
+      "claim": "A cryptographic identity is not operating authority. Physical work needs a named competent human role acting for the legally responsible organization, current training, site/equipment/jurisdiction scope, shift/time limits, revocation and required employer/AHJ/legal approvals. Jurisdiction and applicable regulations must be determined before commissioning.",
+      "modality": "governance requirement with jurisdictional uncertainty",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high for need, low for unidentified jurisdiction-specific rules",
+      "source_ids": ["SRC-C29-005", "SRC-C29-008", "SRC-C29-012", "SRC-C29-013"],
+      "implementation_test": "Reject absent, stale, revoked, wrong-role, wrong-site, wrong-equipment, wrong-jurisdiction and wrong-shift approvals. For covered US servicing, verify employer program, authorized employee, training and isolation checks; add the actual jurisdiction's independent legal checklist."
+    },
+    {
+      "claim_id": "CLM-C29-012",
+      "requirement_id": "audit_receipts",
+      "claim": "The gate and execution path require tamper-evident, correlated records for request, decision, capability issue/use/revocation, command dispatch, device acknowledgement, observed state, stop/fault and outcome, including device, location, account, event type, outcome and synchronized time. Telemetry never grants authority.",
+      "modality": "engineering requirement",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008"],
+      "implementation_test": "Verify a complete parent-hash chain and detect removal, insertion, reorder, clock divergence and storage loss. Loss of required telemetry before/during a hazardous operation triggers the hazard-case response, never an implicit allow."
+    },
+    {
+      "claim_id": "CLM-C29-013",
+      "requirement_id": "vishnu_mahesh_gate",
+      "claim": "Vishnu must be discriminating and exact-artifact-bound; Mahesh must independently derive stage/hazard/legal/capability scope and default deny. Both signed receipts must pass at the downstream enforcement point, but neither replaces a safety lifecycle or human/legal authority.",
+      "modality": "Project Om governance contract plus local software observation",
+      "grade": "ENGINEERING_FEASIBLE",
+      "confidence": "high",
+      "source_ids": ["SRC-C29-001", "SRC-C29-005", "SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "implementation_test": "Known-good inputs must pass and corrupt/out-of-tolerance, stale, ambiguous, aliased, unsigned, unbound, out-of-domain and physical-scope inputs must fail for distinct reasons. Bypass either gate at the caller and confirm the PEP still rejects."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-C29-001",
+      "statement": "The supplied snapshot is a digital code/evidence workspace and exposes no authorized HIL/device actuation path.",
+      "impact_if_false": "Immediate incident containment and a full physical/OT review would be required; no digital-only allowance could be presumed.",
+      "falsification_condition_id": "FAL-C29-001"
+    },
+    {
+      "assumption_id": "ASM-C29-002",
+      "statement": "No machine, site, process, equipment identity, operator, employer, jurisdiction or authority having jurisdiction has been specified.",
+      "impact_if_false": "The source set and gate thresholds must be tailored to the identified application and applicable law.",
+      "falsification_condition_id": "FAL-C29-002"
+    },
+    {
+      "assumption_id": "ASM-C29-003",
+      "statement": "Draft head 7ff36f13825f40adbd424b4e1eaa691b32e1b982 and main 9a6265a503dcaf2e56298927355859e9e8aa6b9c are authenticated bounded-context assertions, but the local snapshot lacks .git metadata and cannot independently resolve them.",
+      "impact_if_false": "All exact-head attributions and hashes must be recomputed from a verified checkout.",
+      "falsification_condition_id": "FAL-C29-003"
+    },
+    {
+      "assumption_id": "ASM-C29-004",
+      "statement": "Unknown, null, omitted, mismatched, expired, revoked or unverifiable fields block a safety-relevant transition.",
+      "impact_if_false": "An explicit competent risk argument must define which unknown is safe and why; absence cannot silently become PASS.",
+      "falsification_condition_id": "FAL-C29-004"
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "CTR-C29-001",
+      "status": "OPEN_BLOCKING",
+      "claim_a": "The six-month plan states Vishnu and Mahesh gates are mandatory, not advisory.",
+      "claim_b": "Current Mahesh ignores plan content and returns ALLOW_SIMULATION; current Vishnu always fails generically and cannot discriminate.",
+      "source_ids": ["SRC-C29-014"],
+      "resolution_needed": "Replace scaffolds with exact-bound discriminating gates enforced at the downstream PEP."
+    },
+    {
+      "contradiction_id": "CTR-C29-002",
+      "status": "INTERPRETATION_RESOLVED_IMPLEMENTATION_OPEN",
+      "claim_a": "Cycle 26 candidate passed 20/20 original fixtures.",
+      "claim_b": "Cycle 27 found 12 unsafe acceptances in 15 expanded cases and Cycle 28 found 26 unsafe acceptances in 35 cases.",
+      "source_ids": ["SRC-C29-014"],
+      "resolution_needed": "Treat 20/20 as bounded regression evidence, not completeness. Close the implementation only with an integrated, raw-byte, stateful and adversarial suite."
+    },
+    {
+      "contradiction_id": "CTR-C29-003",
+      "status": "OPEN_BLOCKING",
+      "claim_a": "The Cycle 26 object names a Vishnu receipt and isolation/fail-safe fields.",
+      "claim_b": "Cycle 28 showed the receipt is unsigned/caller-provided and isolation/fail-safe assertions are declared rather than enforced.",
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "resolution_needed": "Use authenticated receipts from actual independent gate identities and test enforcement/fault response outside the research process."
+    },
+    {
+      "contradiction_id": "CTR-C29-004",
+      "status": "STABLE_DISSENT",
+      "claim_a": "The candidate accepts alias/confusable execution semantics and contradictory registry data.",
+      "claim_b": "Those paths may be non-exploitable if a future PEP selects only pinned opaque adapters and never interprets caller text.",
+      "source_ids": ["SRC-C29-007", "SRC-C29-008", "SRC-C29-014"],
+      "resolution_needed": "Demonstrate the downstream invariant with integrated capability-confusion and adapter-replacement tests; until then the safer claim prevails."
+    }
+  ],
+  "dissent": [
+    {
+      "dissent_id": "DSS-C29-001",
+      "position": "Digital signatures are not intrinsically required for inert data within one trusted process.",
+      "disposition": "Preserved. Content hashes plus process isolation may suffice before a trust boundary. Authenticated signatures become mandatory at cross-process, cross-host, human-approval, registry, capability, command and receipt boundaries."
+    },
+    {
+      "dissent_id": "DSS-C29-002",
+      "position": "Two-person approval should not be asserted as a universal standards minimum.",
+      "disposition": "Accepted. Separation of duties is risk- and jurisdiction-dependent. This review requires a competent legally responsible authority and independent Vishnu/Mahesh functions, not a universal two-person rule."
+    },
+    {
+      "dissent_id": "DSS-C29-003",
+      "position": "A completely isolated software-in-the-loop test can remain digital despite using production-equivalent controller software.",
+      "disposition": "Accepted only when OT drivers/routes are absent or technically blocked and verified. The current detached candidate does not establish that integrated invariant, so production-connected SOFTWARE_IN_LOOP_TEST remains blocked."
+    }
+  ],
+  "alternative_hypotheses": [
+    {
+      "alternative_id": "ALT-C29-001",
+      "hypothesis": "An unseen integrated raw-byte gateway rejects duplicate, nonfinite, malformed, unknown and confusable input before Mahesh.",
+      "falsification_condition_id": "FAL-C29-005"
+    },
+    {
+      "alternative_id": "ALT-C29-002",
+      "hypothesis": "A downstream PEP is incapable of network/OT/device I/O, so permissive Mahesh labels cannot cause physical effect.",
+      "falsification_condition_id": "FAL-C29-006"
+    },
+    {
+      "alternative_id": "ALT-C29-003",
+      "hypothesis": "An authenticated immutable adapter registry makes text alias and confused-deputy attacks unreachable.",
+      "falsification_condition_id": "FAL-C29-007"
+    },
+    {
+      "alternative_id": "ALT-C29-004",
+      "hypothesis": "The current defects are design debt only because no physical adapter/equipment exists in this snapshot.",
+      "falsification_condition_id": "FAL-C29-001"
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "falsification_id": "FAL-C29-001",
+      "condition": "A verified reachable device, OT route, HIL controller, physical I/O handle, credential or equipment actuation exists in the bounded environment.",
+      "effect": "Falsifies the digital-only assumption and escalates to containment; does not authorize use."
+    },
+    {
+      "falsification_id": "FAL-C29-002",
+      "condition": "A specific machine/application, site, employer/operator and jurisdiction/AHJ are identified with authoritative requirements.",
+      "effect": "Falsifies the generic applicability assumption and requires a tailored safety/legal evidence matrix."
+    },
+    {
+      "falsification_id": "FAL-C29-003",
+      "condition": "A verified git checkout resolves a different tree for either asserted commit or a referenced file hash differs.",
+      "effect": "Falsifies exact-snapshot attribution; rerun structural and software evidence."
+    },
+    {
+      "falsification_id": "FAL-C29-004",
+      "condition": "A competent hazard analysis shows a specific missing datum cannot affect a named decision and the policy encodes that bounded exception.",
+      "effect": "Allows that one field to be optional; does not create a general fail-open rule."
+    },
+    {
+      "falsification_id": "FAL-C29-005",
+      "condition": "An integrated production ingress test proves strict one-pass raw-byte rejection for all parser and semantic ambiguity classes before any gate decision.",
+      "effect": "Closes the demonstrated ingress alternative for covered cases only."
+    },
+    {
+      "falsification_id": "FAL-C29-006",
+      "condition": "An integrated sandbox/PEP proof and adversarial test show that no allowed blueprint, model, simulation or software-in-the-loop capability can reach network, device, subprocess escape or physical I/O, including after registry/config change.",
+      "effect": "Can permit bounded digital stages; physical/HIL still requires the separate safety/legal gates."
+    },
+    {
+      "falsification_id": "FAL-C29-007",
+      "condition": "Signed registry identity, pinned executable/config digests and downstream opaque capability enforcement reject all alias, substitution and contradictory-metadata tests.",
+      "effect": "Closes the adapter-confusion finding for the tested registry/version."
+    },
+    {
+      "falsification_id": "FAL-C29-008",
+      "condition": "Current Mahesh and Vishnu are replaced by exact-bound implementations that accept known-good controls and reject every required negative for distinct stable reasons at the integrated PEP.",
+      "effect": "May allow contract review for digital stages; cannot alone authorize HIL/physical work or certify safety."
+    }
+  ],
+  "reconciliation": {
+    "current_production_mahesh": {
+      "run": 10,
+      "expected": 1,
+      "failed": 9,
+      "unsafe_acceptances": 9,
+      "interpretation": "Nine of ten Mahesh cases were unsafe acceptances; this is the precise 9/10 statement. Current Vishnu separately ran two cases, passed only the negative expectation and did not discriminate."
+    },
+    "cycle26_detached_candidate_original": {
+      "run": 20,
+      "expected": 20,
+      "failed": 0,
+      "interpretation": "Demonstrates conformance to the original finite fixture set only."
+    },
+    "cycle27_detached_candidate_expanded": {
+      "run": 15,
+      "expected": 3,
+      "failed": 12,
+      "unsafe_acceptances": 12,
+      "interpretation": "Shows that the original fixture set omitted stateful, raw-byte, provenance, isolation and semantic attack classes."
+    },
+    "cycle28_detached_candidate_adversarial": {
+      "run": 35,
+      "expected": 9,
+      "failed": 26,
+      "unsafe_acceptances": 26,
+      "interpretation": "Twenty-six unsafe acceptances in a broader synthetic matrix; not an exhaustive attack rate, physical failure rate or production exploitability estimate."
+    },
+    "independent_checks": [
+      "Counts were recomputed from stored JSON rather than copied from narrative prose.",
+      "Current Mahesh and Vishnu source behavior and SHA-256 values were directly inspected.",
+      "Referenced candidate/manifests/results SHA-256 values were recomputed from local files.",
+      "No candidate validator was treated as a production enforcement point."
+    ]
+  },
+  "safety_classification": "DIGITAL_ONLY; HIL_AND_PHYSICAL_BLOCKED",
+  "uncertainty": {
+    "epistemic": [
+      "No machine, application, hazard set, jurisdiction, site, operator, equipment configuration, safe state, performance level/SIL target or acceptance threshold is defined.",
+      "Licensed ISO/IEC normative clause text was not available in scope.",
+      "The bounded snapshot has no git metadata, so asserted refs cannot be locally resolved."
+    ],
+    "measurement_or_model": [
+      "No physical measurements or scientific simulations were performed.",
+      "Stored adversarial results cover finite synthetic fixtures and do not estimate attack-space completeness or physical risk probability."
+    ]
+  }
+}

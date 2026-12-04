@@ -1,0 +1,84 @@
+{
+  "schema_id": "OM-EPISTEMOLOGY-REPRODUCTION-MANIFEST-v1",
+  "run_id": "20260911T190342Z-epistemology-reproducibility",
+  "inputs": [
+    {
+      "package": "cycle34/epistemology_lit_c34",
+      "declared_inventory": "SHA256SUMS",
+      "inventory_files": 9,
+      "primary_report_sha256": "fc6551e0bcf6169239069665ca58f046588ece7637c45e318a8862367352efaf"
+    },
+    {
+      "package": "cycle33/epistemology_theory_c33",
+      "declared_inventory": "SHA256SUMS",
+      "inventory_files": 8,
+      "primary_report_sha256": "5766dff34eb0ce40fc7d2daea52d2d071375bc2260f4dca2b0ad4abcc631b5ab"
+    },
+    {
+      "package": "cycle33/epistemology_experimental_c33",
+      "declared_inventory": "SHA256SUMS",
+      "inventory_files": 12,
+      "primary_report_sha256": "e417cc8fe7e66a614dd4a210e23beff505b5b82c7a7fb31ae049d7c943b98583"
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "MTH:EPI:REPRO:CHECKSUM:v1",
+      "description": "Parse each declared SHA256SUMS inventory and compare every listed file's exact local bytes."
+    },
+    {
+      "method_id": "MTH:EPI:REPRO:LIT-DOUBLE:v1",
+      "description": "Copy only Cycle 34 validator inputs into two separate temporary directories, execute the stored validator once in each, and compare stdout, stderr and result bytes."
+    },
+    {
+      "method_id": "MTH:EPI:REPRO:THEORY-DOUBLE:v1",
+      "description": "Copy only Cycle 33 theory validator inputs into two separate temporary directories, execute the stored validator once in each, and compare outputs."
+    },
+    {
+      "method_id": "MTH:EPI:REPRO:EXPERIMENT-BYTES:v1",
+      "description": "Recompute digests of the two preserved Cycle 33 experimental result files and independently recount the preserved result summary; current APIs were not rerun."
+    },
+    {
+      "method_id": "MTH:EPI:REPRO:SEMANTIC-ATTACK:v1",
+      "description": "Apply ten out-of-fixture semantic corruptions in memory and call the stored Cycle 34 validators without altering predecessor bytes; retain two valid positive controls."
+    },
+    {
+      "method_id": "MTH:EPI:REPRO:SOURCE-RECHECK:v1",
+      "description": "Freshly retrieve seven representative official/authoritative pages or PDF text projections and compare bounded support/limitations to ledger claims."
+    }
+  ],
+  "boundaries": {
+    "measured": "Local file bytes, subprocess exit codes, deterministic validator output bytes, and web-tool retrieval status.",
+    "modeled": "Expected reject/accept decisions in the independent semantic attack oracle.",
+    "not_measured": [
+      "physical phenomenon",
+      "source authorship authenticity",
+      "scientific truth",
+      "production integration behavior beyond preserved Cycle 33 observations",
+      "device or upstream energy",
+      "biological, food, nuclear or physical safety"
+    ],
+    "energy_j": null,
+    "upstream_energy_j": null
+  },
+  "falsification_conditions": [
+    {
+      "falsifier_id": "FAL:EPI:REPRO:BYTE-STABILITY:v1",
+      "condition": "On the same stored inputs and compatible Python semantics, either replay exits nonzero or yields non-identical result bytes."
+    },
+    {
+      "falsifier_id": "FAL:EPI:REPRO:INVENTORY:v1",
+      "condition": "Any declared predecessor digest differs from the recomputed local file digest."
+    },
+    {
+      "falsifier_id": "FAL:EPI:REPRO:SEMANTIC-GAP:v1",
+      "condition": "A strengthened deterministic validator rejects each of the ten semantic attacks without rejecting valid controls."
+    },
+    {
+      "falsifier_id": "FAL:EPI:REPRO:SOURCE-SUPPORT:v1",
+      "condition": "The cited official source is withdrawn, superseded, materially changed, or shown not to support the bounded statement."
+    }
+  ],
+  "synthesis_disposition": "CONDITIONAL_INPUT_ONLY",
+  "synthesis_reason": "Exact artifacts and stored fixtures are reproducible, but ten out-of-fixture semantic attacks fail open. Synthesis may preserve and adjudicate the packet; it must not treat the candidate contract as accepted or frozen."
+}

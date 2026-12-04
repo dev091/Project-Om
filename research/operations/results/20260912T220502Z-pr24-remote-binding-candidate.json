@@ -1,0 +1,40 @@
+{
+  "task_id": "phase1-brahma-water-remote-binding-1/ai_for_science::computational_scientist",
+  "runtime_id": "20260912T220502Z-pr23-remote-binding-remediation",
+  "status": "COMPLETED_CANDIDATE_REVIEW_REQUIRED",
+  "decision": "PUBLISH_BOUNDED_DRAFT_PR24_FOR_INDEPENDENT_SAFETY_REVIEW",
+  "candidate": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 24,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+    "tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96",
+    "parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "commits": 1,
+    "changed_paths": 5,
+    "additions": 322,
+    "deletions": 57,
+    "workflow_runs": 0
+  },
+  "tests": {
+    "focused": {"passed":20,"total":20,"log":"logs-focused-exact.txt"},
+    "full": {"passed":240,"total":240,"log":"logs-full-exact.txt"},
+    "startup": {"passed":3,"total":3,"log":"logs-startup-exact-retry.txt"},
+    "water_contract": {"passed":17,"total":17,"log":"logs-water-tests-exact.txt"},
+    "water_byte_equality": {"equal":true,"bytes":7424,"sha256":"9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"},
+    "cycle62_targeted": {"invalid_rejected":32,"invalid_total":32,"controls_accepted":3,"controls_total":3,"unsafe_accepts":0,"false_rejects":0},
+    "cycle63_fresh": {"invalid_rejected":38,"invalid_total":38,"controls_accepted":3,"controls_total":3,"unsafe_accepts":0,"false_rejects":0},
+    "historical_cycle56": {"invalid_rejected":12,"invalid_total":12,"controls_accepted":3,"controls_total":3,"unsafe_accepts":0,"false_rejects":0},
+    "historical_cycle58": {"invalid_rejected":12,"invalid_total":12,"controls_accepted":3,"controls_total":3,"unsafe_accepts":0,"false_rejects":0},
+    "implementation15": {"rejected":14,"unavailable_unverified":1,"total":15,"controls_accepted":6,"controls_total":6,"unsafe_accepts":0,"false_rejects":0},
+    "independent49": {"rejected":44,"unavailable_unverified":5,"total":49,"controls_accepted":8,"controls_total":8,"unsafe_accepts":0,"false_rejects":0},
+    "fresh_connector_aggregation": {"state":"REMOTE_AND_LOCAL_MATCH","pull_request":24,"observation_digest":"1816ecbd0f840b6308756766074fd363ec24c1d67c91813593fe3191019821d9"}
+  },
+  "local_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+  "b01_local_cases": {"R01":"UNAVAILABLE_UNVERIFIED","R02":"UNAVAILABLE_UNVERIFIED","R03":"UNAVAILABLE_UNVERIFIED","R08":"UNAVAILABLE_UNVERIFIED"},
+  "external_source_bodies": "4/4 UNAVAILABLE_UNVERIFIED",
+  "gates": {"phase1":"IN_PROGRESS","vishnu_freeze":"REJECTED","mahesh":"DIGITAL_ONLY"},
+  "next": "Independent Safety challenge of exact PR24 head; Metrology remains dependency-blocked until Safety passes."
+}

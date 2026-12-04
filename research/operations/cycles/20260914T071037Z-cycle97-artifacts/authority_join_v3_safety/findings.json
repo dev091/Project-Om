@@ -1,0 +1,9 @@
+{
+  "schema_version": "project-om.safety-findings.v1",
+  "findings": [
+    {"finding_id":"C97-SAF-V3-001","severity":"BLOCKER","affected_cases":["SAFE-PARSER-001-DUPLICATE-TOPLEVEL","SAFE-PARSER-002-DUPLICATE-NESTED-GATE"],"summary":"Duplicate JSON member names are accepted with last-wins semantics instead of typed rejection."},
+    {"finding_id":"C97-SAF-V3-002","severity":"BLOCKER","affected_cases":["SAFE-GIT-021-MUTABLE-40CHAR-REF"],"summary":"A mutable 40-character non-hex Git ref is accepted as an immutable commit identity."},
+    {"finding_id":"C97-SAF-V3-003","severity":"BLOCKER","affected_cases":["SAFE-GIT-022-WINDOWS-DRIVE-FORWARD-SLASH"],"summary":"A Windows-drive path with a forward slash is accepted as repository-relative."},
+    {"finding_id":"C97-SAF-V3-004","severity":"BLOCKER","affected_cases":["SAFE-GIT-008-PATH-NUL"],"summary":"A NUL path reaches subprocess handling and raises an untyped ValueError."}
+  ]
+}

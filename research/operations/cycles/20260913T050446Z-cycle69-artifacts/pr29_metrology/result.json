@@ -1,0 +1,130 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "cycle_id": "20260913T050446Z",
+  "task_id": "phase1-brahma-water-process-boundary-1-review-1/metrology_verification::reproducibility_reviewer",
+  "runtime_id": "20260913T052925Z-pr29-metrology",
+  "execution_reference": "/root/c69_pr29_metrology",
+  "started_at": "2026-09-13T05:29:25.248601558Z",
+  "finished_at": "2026-09-13T05:39:06.967710647Z",
+  "status": "completed",
+  "decision": "REJECT",
+  "software_replay_disposition": "PASS_BOUNDED_TWICE",
+  "rejection_reason": "The claimed Safety artifact-manifest path/blob is absent from the exact authenticated operations commit/tree, so the required Safety-manifest binding cannot be reauthenticated.",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 29,
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "commits": 1,
+    "changed_paths": 6,
+    "changed_bindings_verified_each_checkout": "6/6",
+    "workflow_runs": 0
+  },
+  "replays": [
+    {
+      "name": "run-a",
+      "started_at": "2026-09-13T05:30:34.585949Z",
+      "finished_at": "2026-09-13T05:32:27.417444Z",
+      "decision": "PASS_BOUNDED",
+      "retained": "32/32 invalid rejected; 3/3 controls accepted",
+      "fresh": "17/17 invalid rejected; 9/9 controls accepted",
+      "tests": {
+        "focused": "18/18 PASS",
+        "affected": "35/35 PASS",
+        "full_dependency_complete": "255/255 PASS",
+        "startup": "3/3 PASS",
+        "safe_water": "17/17 PASS",
+        "water_reference": "13/13 PASS"
+      },
+      "water": "2x7424 bytes; both reference-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "tracked_tree_clean_after": true
+    },
+    {
+      "name": "run-b",
+      "started_at": "2026-09-13T05:32:44.500924Z",
+      "finished_at": "2026-09-13T05:34:36.684053Z",
+      "decision": "PASS_BOUNDED",
+      "retained": "32/32 invalid rejected; 3/3 controls accepted",
+      "fresh": "17/17 invalid rejected; 9/9 controls accepted",
+      "tests": {
+        "focused": "18/18 PASS",
+        "affected": "35/35 PASS",
+        "full_dependency_complete": "255/255 PASS",
+        "startup": "3/3 PASS",
+        "safe_water": "17/17 PASS",
+        "water_reference": "13/13 PASS"
+      },
+      "water": "2x7424 bytes; both reference-identical; sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "tracked_tree_clean_after": true
+    }
+  ],
+  "process_scope_verification": {
+    "repeated_fork_children": "3/3 per replay rejected parent observation and package",
+    "nested_grandchild": "rejected child-issued observation and package in both replays",
+    "parent_to_child": "rejected parent observation and package in both replays",
+    "same_process_controls": "accepted exact observation/package reuse and child-local issuance in both replays",
+    "pid_and_epoch": "all PID/module-epoch tuple checks matched in issuing processes; explicit rotation cleared registries and invalidated old receipts",
+    "register_at_fork_absent": "PID fallback rejected inherited observation and package in both replays",
+    "module_restart": "invalidated pre-restart observation and package in both replays",
+    "missing_external_authority": "failed closed in both replays",
+    "receipt_package_source_bindings": "retained 32-case matrix rejected construction, copy, wrapper, substitution, authority-field mutation, replay, rollback, revocation, registry-loss, lifecycle, and fixed-path/state attacks in both replays"
+  },
+  "reproducibility": {
+    "retained_normalized_sha256": "09b4d932b90b9959e8bdfc36fa0d165e9f7f94fd9e2270f524adf68e1f5f69a1",
+    "fresh_normalized_sha256": "2dc7cdf6771824a553df4f20c827bc729781f37a2c9e63fe9cb481d97607f83a",
+    "all_six_suite_logs_equal_after_duration_normalization": true,
+    "raw_json_difference_explained_by": [
+      "timestamps",
+      "process identifiers",
+      "module-local object identities"
+    ],
+    "water_cross_run_byte_equal": true,
+    "water_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "evidence_authentication": {
+    "implementation_manifest": "7/7 entries locally and remotely authenticated; manifest path/blob exists in operations tree",
+    "safety_entries": "31/31 entries locally authenticated and remotely present/fetchable at declared blobs and bytes",
+    "safety_result": "result blob b3900504eecae6919abd290500d0529a767f1081 authenticated at 4750 bytes and sha256 c970fc99c32085af94869eb1b638ec9b20ec1164e278f13d74c13e971a5b5cb2",
+    "safety_manifest": "FAILED: artifact-manifest.json absent from untruncated f78c6b... operations tree; blob e9796e... and exact path reads returned 404"
+  },
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "preserved_negative_outcomes": {
+    "prior_safety_setup": "authenticated retained artifacts include initial full/startup failures caused by missing fastapi",
+    "this_review_default_environment": "both default-environment fastapi probes failed with exit 1 and identical 121-byte output sha256 7bd445ef0c90bd6afb7206aeea1935f70646d70b8dcdd1c03319cb0e6535cb37",
+    "resolution": "dependency-complete pre-existing project virtual environment used without source change"
+  },
+  "contradictions": [
+    "Software behavior is reproducible and bounded-pass in both clean checkouts, but required Safety-manifest provenance is not reproducible from the claimed operations commit.",
+    "All 31 Safety entry blobs exist in the published subtree, while the manifest that enumerates and hashes them is absent and its claimed blob is not retrievable.",
+    "Local tests pass, while the exact PR head has zero workflow runs; no CI success is inferred.",
+    "The in-process atomic test double accepts bounded positive controls, while no external monotonic authority is deployed or verified and the production path fails closed."
+  ],
+  "uncertainty": [
+    "Positive production authentication was not exercised and remains out of scope.",
+    "Literal operating-system PID reuse was not forced; epoch rotation, fork, fallback and module restart model the relevant lifecycle boundaries.",
+    "Runtime coverage is Linux/POSIX fork on Python 3.12; other interpreters and operating systems were not exercised.",
+    "Direct same-process mutation privilege remains inside the trusted computing boundary.",
+    "Four source bodies remain UNAVAILABLE_UNVERIFIED."
+  ],
+  "falsification_conditions": [
+    "A remotely published operations commit/tree binds the exact Safety manifest path to blob e9796e1c602798c24cc71817d975c6321177ad9c and the manifest re-verifies 31/31 entries.",
+    "Any replay child or nested child validates an observation or package issued only by its parent.",
+    "Any retained invalid identity, receipt, package, source, replay, construction, copy, substitution, wrapper, state or authority case is accepted.",
+    "An exact same-process receipt fails without semantic revocation or lifecycle reset.",
+    "The production loader accepts while the external monotonic authority is absent.",
+    "Any target head/tree/parent/path/blob/mode/byte binding changes, any suite count ceases to pass, or water output ceases to match the checked reference."
+  ],
+  "external_service_instantiated": false,
+  "limitations": [
+    "No source, PR, branch, main, operations ref, deployment, external service, credential, permission or physical system was modified.",
+    "No CI, production trust, scientific or physical capability, Vishnu, Mahesh, freeze or Phase 1 completion is claimed."
+  ],
+  "next": "Publish a new immutable operations commit that includes the exact Safety artifact-manifest path/blob, then rerun the manifest reauthentication gate; do not alter the frozen PR head."
+}

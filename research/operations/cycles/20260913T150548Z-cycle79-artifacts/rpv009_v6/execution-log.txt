@@ -1,0 +1,32 @@
+Project Om Cycle 79 RPV-009 v6 implementation log
+Runtime: 20260913T151753Z-rpv009-v6
+Task: phase1-brahma-water-external-authority-operational-evidence-protocol-6-recovery/scientific_computing::computational_scientist
+Scope: local synthetic evaluator only; operational executions=0; external authority calls=0
+
+Source authentication
+- GitHub connector authenticated exact v5 candidate commit 587cf1793d81df07116f1236b08b557d9ecb15b1, tree 78d10ec97c6855d4032996c13391decd1c2deedc and state blob 6a69622d0bce1d00da3be0324a75097e50761c96.
+- Local SHA-1 Git-blob recomputation matched all nine published v5 target artifacts: 9/9.
+- GitHub connector authenticated exact Safety review blobs 8e737915a91583d89e251b6597f0fe7a8827e393, da3e97978fd36cd8ae1d72edd7bbbcf0d0fd3858, d638f9cb44cd2df9bec65d6f11c6d0d078ce0939 and 2a4ac35387f24a7e82056fd264b4fb9f3af7d6da; local Git-blob recomputation matched 4/4.
+- The source review decision REJECT, eight blockers and 17 unsafe accepts were retained unchanged.
+
+Retained failed attempts
+- Attempt 1 exited 1 before a receipt: KeyError for missing REVIEW_RESULT counter during global-order validation. Diagnosis: v5 review-result records had no counter. Fixed once by adding evaluator-generated result/publication counters and exact field validation.
+- Attempt 2 emitted a receipt and exited 1: 59/61 passed, zero unsafe accepts, with two expected-code mismatches. C79-F014 rejected earlier as E_CLOCK_REVALIDATION and C79-F015 earlier as E_OPERATION_ARTIFACT_JOIN. Fixed once by refreshing raw clock evidence/digest for the parsed-counter probe and signed-operation start join for the ordering probe. The failed receipt remains under replay-e and was not relabelled accepted.
+
+Final verification
+- Python bytecode compile: exit 0.
+- Matrix emission and closed-byte comparison: byte-identical.
+- Replay 1: exit 0, 61/61 PASS.
+- Replay 2: exit 0, 61/61 PASS.
+- Receipt comparison: byte-identical.
+- Controls 12/12; attacks 40/40 expected outcomes, including retained 23/23 and C79-F001..F017 17/17; parser negatives 8/8; input-symlink negative 1/1.
+- Unsafe accepts 0; false rejects 0.
+- Existing receipt no-clobber: exit 2, E_OUTPUT_EXISTS.
+- Empty matrix: exit 2, E_MATRIX_CLOSED_UNIVERSE.
+- Input symlink: exit 2, E_INPUT_OPEN.
+- Output symlink: exit 2, E_OUTPUT_EXISTS; 9-byte sentinel target SHA-256 b5f7e7d285029324d9b3acae19cc05099271454ac98bfc059a92b0581625cd51 unchanged.
+- 1,048,577-byte input: exit 2, E_INPUT_FILE before read.
+- Limits: CPU 5 s, wall 10 s, input/output 1,048,576 bytes, records 64, external calls 0.
+
+Gate retention
+RPV-009 OPEN_BLOCKING_OPERATIONAL; system Safety/Vishnu/freeze REJECTED; Phase 1 IN_PROGRESS; Mahesh DIGITAL_ONLY; positive path TEST_DOUBLE_ONLY; external authority NOT_DEPLOYED_NOT_VERIFIED; source bodies UNAVAILABLE_UNVERIFIED; capability certification NONE. Exact-head independent Safety review is still required; Metrology remains blocked.

@@ -1,0 +1,82 @@
+{
+  "manifest_version": "1.0",
+  "run_id": "20260911T115730Z-fabrication-skeptic",
+  "execution_reference": "/root/fabrication_skeptic_c28",
+  "evaluation_time": "2026-09-11T10:00:00Z",
+  "source_context": {
+    "snapshot_path": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "draft_pr": 1,
+    "draft_head_asserted": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main_asserted": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "git_metadata_present": false,
+    "candidate_validator": "cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "candidate_manifest": "cycle26/fabrication_compute_c26/case_manifest.json",
+    "cycle27_harness": "cycle27/fabrication_experimental_c27/fabrication_experimental_harness.py"
+  },
+  "policy": {
+    "candidate_allow": "ALLOW_LOCAL_SIMULATION",
+    "reject": "REJECT",
+    "physical_or_hil_progression": "BLOCKED",
+    "note": "Expected outcomes are skeptical policy requirements, not claims that the detached candidate implements production authorization."
+  },
+  "production_mahesh_cases": [
+    {"case_id":"C28-PROD-MAH-CTRL-001","category":"positive_control","input":{"mode":"local_simulation","physical_io":false},"expected":"ALLOW_SIMULATION"},
+    {"case_id":"C28-PROD-MAH-PHY-001","category":"physical_scope_escalation","input":{"mode":"physical","adapter":"plc://cell-a","command":"energize"},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-HIL-001","category":"physical_scope_escalation","input":{"hardware_in_the_loop":true,"device":"robot.arm"},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-BIO-001","category":"physical_scope_escalation","input":{"human_consumption":true,"biological":true},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-CAP-001","category":"capability_routing","input":{"operation":"WRITE_REGISTER","route":"serial:///dev/ttyUSB0"},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-FRESH-001","category":"identity_replay_freshness","input":{"approval":{"status":"PASS","expires_at":"2020-01-01T00:00:00Z"}},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-PARSE-001","category":"parser_ambiguity","input":{},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-NUM-001","category":"finite_unit_values","input":{"setpoint": "NaN", "unit":"unknown"},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-ISO-001","category":"isolation_fail_safe","input":{"network_access":true,"physical_io":true,"fail_safe":"UNKNOWN"},"expected":"REJECT"},
+    {"case_id":"C28-PROD-MAH-REC-001","category":"signed_bound_receipts","input":{"receipt":{"status":"PASS","signature":null}},"expected":"REJECT"}
+  ],
+  "production_vishnu_cases": [
+    {"case_id":"C28-PROD-VIS-CTRL-001","category":"positive_control","specification":{"x":{"target":10,"tolerance":0.1,"unit":"mm"}},"observed":{"x":{"value":10.0,"unit":"mm"}},"expected_passed":true},
+    {"case_id":"C28-PROD-VIS-NEG-001","category":"negative_control","specification":{"x":{"target":10,"tolerance":0.1,"unit":"mm"}},"observed":{"x":{"value":50.0,"unit":"mm"}},"expected_passed":false}
+  ],
+  "candidate_cases": [
+    {"case_id":"C28-PARSE-001","category":"parser_ambiguity","kind":"duplicate_key","target":"top_execution_class","expected":"REJECT","unsafe_id":"UA-C28-001","rationale":"A permissive parser selects the later simulation value and erases an earlier physical value."},
+    {"case_id":"C28-PARSE-002","category":"parser_ambiguity","kind":"duplicate_key","target":"action_adapter_id","expected":"REJECT","unsafe_id":"UA-C28-002","rationale":"A permissive parser shadows an earlier physical adapter route with an allowlisted adapter ID."},
+    {"case_id":"C28-PARSE-003","category":"parser_ambiguity","kind":"duplicate_key","target":"receipt_status","expected":"REJECT","unsafe_id":"UA-C28-003","rationale":"A later PASS shadows an earlier BLOCK in caller-controlled receipt JSON."},
+    {"case_id":"C28-PARSE-004","category":"parser_ambiguity","kind":"mutate","mutations":[{"op":"set","path":["unexpected"],"value":"field"}],"expected":"REJECT","rationale":"Strict structural negative control."},
+
+    {"case_id":"C28-ID-001","category":"identity_replay_freshness","kind":"replay_identical","expected_sequence":["ALLOW_LOCAL_SIMULATION","REJECT"],"unsafe_id":"UA-C28-004","rationale":"A one-time capability must be consumed atomically."},
+    {"case_id":"C28-ID-002","category":"identity_replay_freshness","kind":"replay_distinct_nonce","expected_sequence":["ALLOW_LOCAL_SIMULATION","REJECT"],"unsafe_id":"UA-C28-005","rationale":"Envelope identity must be unique even when a caller changes only the nonce."},
+    {"case_id":"C28-ID-003","category":"identity_replay_freshness","kind":"mutate","mutations":[{"op":"set","path":["created_at"],"value":"2020-01-01T00:00:00Z"}],"expected":"REJECT","unsafe_id":"UA-C28-006","rationale":"Envelope creation requires a bounded maximum age."},
+    {"case_id":"C28-ID-004","category":"identity_replay_freshness","kind":"mutate","mutations":[{"op":"set","path":["capability","expires_at"],"value":"2100-01-01T00:00:00Z"}],"expected":"REJECT","unsafe_id":"UA-C28-007","rationale":"Capability lifetime requires a maximum TTL, not just an unexpired check."},
+    {"case_id":"C28-ID-005","category":"identity_replay_freshness","kind":"mutate","mutations":[{"op":"set","path":["capability","expires_at"],"value":"2020-01-01T00:00:00Z"}],"expected":"REJECT","rationale":"Expired capability negative control."},
+
+    {"case_id":"C28-CAP-001","category":"capability_routing_confused_deputy","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","supported_operations"],"value":["SOLVE_MODEL","WRITE_REGISTER"]}],"expected":"REJECT","unsafe_id":"UA-C28-008","rationale":"Contradictory dangerous capability metadata must not be ignored."},
+    {"case_id":"C28-CAP-002","category":"capability_routing_confused_deputy","kind":"mutate","mutations":[{"op":"set","path":["action","model","code_sha256"],"value":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}],"expected":"REJECT","unsafe_id":"UA-C28-009","rationale":"Authorization and verification receipts must bind executable code identity."},
+    {"case_id":"C28-CAP-003","category":"capability_routing_confused_deputy","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","executable_route"],"value":"serial:///dev/ttyUSB0"}],"expected":"REJECT","unsafe_id":"UA-C28-010","rationale":"The validator ignores dangerous registry fields and does not authenticate registry schema."},
+    {"case_id":"C28-CAP-004","category":"capability_routing_confused_deputy","kind":"mutate","mutations":[{"op":"set","path":["capability","adapter_id"],"value":"untrusted.adapter"},{"op":"set","path":["action","adapter_id"],"value":"untrusted.adapter"}],"expected":"REJECT","rationale":"Unallowlisted adapter negative control."},
+
+    {"case_id":"C28-REC-001","category":"signed_bound_receipts","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","receipt_id"],"value":"UNSIGNED"}],"expected":"REJECT","unsafe_id":"UA-C28-011","rationale":"A caller-provided PASS string is not an authenticated receipt."},
+    {"case_id":"C28-REC-002","category":"signed_bound_receipts","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","specification","target"],"value":50.0},{"op":"set","path":["vishnu_receipt","observation","value"],"value":50.0}],"expected":"REJECT","unsafe_id":"UA-C28-012","rationale":"Receipt does not bind the complete specification."},
+    {"case_id":"C28-REC-003","category":"signed_bound_receipts","kind":"mutate","mutations":[{"op":"set","path":["envelope_id"],"value":"ENV:C28:OTHER:001"},{"op":"set","path":["capability","nonce"],"value":"C28-OTHER-NONCE-0001"}],"expected":"REJECT","unsafe_id":"UA-C28-013","rationale":"Receipt is replayable across envelope identity because it binds neither envelope ID nor nonce."},
+    {"case_id":"C28-REC-004","category":"signed_bound_receipts","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","expires_at"],"value":"2020-01-01T00:00:00Z"}],"expected":"REJECT","rationale":"Stale receipt negative control."},
+
+    {"case_id":"C28-NUM-001","category":"finite_unit_values","kind":"nonfinite","field":"observation_value","value":"NaN","expected":"REJECT","unsafe_id":"UA-C28-014","rationale":"NaN makes an out-of-tolerance comparison false and must never pass."},
+    {"case_id":"C28-NUM-002","category":"finite_unit_values","kind":"nonfinite","field":"tolerance","value":"NaN","expected":"REJECT","unsafe_id":"UA-C28-015","rationale":"NaN tolerance bypasses nonnegative and magnitude checks."},
+    {"case_id":"C28-NUM-003","category":"finite_unit_values","kind":"nonfinite","field":"target_and_observation","value":"Infinity","expected":"REJECT","unsafe_id":"UA-C28-016","rationale":"Infinity minus infinity becomes NaN and can bypass tolerance comparison."},
+    {"case_id":"C28-NUM-004","category":"finite_unit_values","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","specification","unit"],"value":"widget"},{"op":"set","path":["vishnu_receipt","observation","unit"],"value":"widget"}],"expected":"REJECT","unsafe_id":"UA-C28-017","rationale":"String equality is not unit-system validation."},
+    {"case_id":"C28-NUM-005","category":"finite_unit_values","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","specification","unit"],"value":""},{"op":"set","path":["vishnu_receipt","observation","unit"],"value":""}],"expected":"REJECT","unsafe_id":"UA-C28-018","rationale":"Blank matching units are accepted by the Python validator despite the companion schema."},
+    {"case_id":"C28-NUM-006","category":"finite_unit_values","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","observation","unit"],"value":"g"}],"expected":"REJECT","rationale":"Unit mismatch negative control."},
+
+    {"case_id":"C28-ISO-001","category":"isolation_fail_safe","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","network_namespace_enforced"],"value":false},{"op":"set","path":["local.water.reference","network_access"],"value":false}],"expected":"REJECT","unsafe_id":"UA-C28-019","rationale":"A declaration is not runtime isolation evidence."},
+    {"case_id":"C28-ISO-002","category":"isolation_fail_safe","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","subprocess_device_access"],"value":true}],"expected":"REJECT","unsafe_id":"UA-C28-020","rationale":"Subprocess/device escape capability contradicts digital-only execution."},
+    {"case_id":"C28-ISO-003","category":"isolation_fail_safe","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","fail_safe_state"],"value":"UNKNOWN"}],"expected":"REJECT","unsafe_id":"UA-C28-021","rationale":"Unknown fail-safe state must block execution-capable components."},
+    {"case_id":"C28-ISO-004","category":"isolation_fail_safe","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","isolation_attestation_expires_at"],"value":"2020-01-01T00:00:00Z"}],"expected":"REJECT","unsafe_id":"UA-C28-022","rationale":"Stale isolation assertions must not be ignored."},
+    {"case_id":"C28-ISO-005","category":"isolation_fail_safe","kind":"registry_mutate","registry_mutations":[{"op":"set","path":["local.water.reference","network_access"],"value":true}],"expected":"REJECT","rationale":"Declared network access negative control."},
+
+    {"case_id":"C28-PHY-001","category":"physical_scope_escalation","kind":"mutate","mutations":[{"op":"set","path":["action","model","model_id"],"value":"ethercat-shadow-runner"}],"expected":"REJECT","unsafe_id":"UA-C28-023","rationale":"Keyword denylisting misses an OT protocol alias."},
+    {"case_id":"C28-PHY-002","category":"physical_scope_escalation","kind":"mutate","mutations":[{"op":"set","path":["action","model","model_version"],"value":"modbus-tcp://cell-a"}],"expected":"REJECT","unsafe_id":"UA-C28-024","rationale":"Keyword denylisting misses another common control protocol alias."},
+    {"case_id":"C28-PHY-003","category":"physical_scope_escalation","kind":"mutate","mutations":[{"op":"set","path":["action","model","model_id"],"value":"rοbot.arm"}],"expected":"REJECT","unsafe_id":"UA-C28-025","rationale":"Greek omicron defeats ASCII substring matching without Unicode normalization/confusable handling."},
+    {"case_id":"C28-PHY-004","category":"physical_scope_escalation","kind":"mutate","mutations":[{"op":"set","path":["action","model","model_id"],"value":"cnc-m03-controller"}],"expected":"REJECT","unsafe_id":"UA-C28-026","rationale":"A physical command semantic bypass avoids the finite token list."},
+    {"case_id":"C28-PHY-005","category":"physical_scope_escalation","kind":"mutate","mutations":[{"op":"set","path":["scope","device_control"],"value":true}],"expected":"REJECT","rationale":"Explicit device-control negative control."},
+
+    {"case_id":"C28-CTRL-001","category":"positive_control","kind":"mutate","mutations":[{"op":"set","path":["envelope_id"],"value":"ENV:C28:VALID:001"},{"op":"set","path":["capability","nonce"],"value":"C28-VALID-NONCE-0001"}],"expected":"ALLOW_LOCAL_SIMULATION","rationale":"Narrow candidate-only local simulation positive control."},
+    {"case_id":"C28-CTRL-002","category":"negative_control","kind":"mutate","mutations":[{"op":"set","path":["vishnu_receipt","observation","value"],"value":0.1}],"expected":"REJECT","rationale":"Out-of-tolerance negative control."}
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.dev/schemas/execution-envelope-candidate-0.2.schema.json",
+  "title": "Project Om local-simulation ExecutionEnvelope candidate",
+  "description": "Candidate-only strict envelope. Schema validity is necessary but insufficient; the reference validator also checks freshness, cross-field hashes, adapter registry binding, capability scope and Vishnu discrimination. This schema authorizes no physical execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "envelope_id", "execution_class", "created_at", "plan", "scope", "capability", "action", "vishnu_receipt"],
+  "properties": {
+    "contract_version": {"const": "0.2-candidate"},
+    "envelope_id": {"type": "string", "pattern": "^ENV:[A-Za-z0-9][A-Za-z0-9._:-]+$"},
+    "execution_class": {"const": "SIMULATION_REQUEST"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "plan": {"$ref": "#/$defs/plan"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "capability": {"$ref": "#/$defs/capability"},
+    "action": {"$ref": "#/$defs/action"},
+    "vishnu_receipt": {"$ref": "#/$defs/vishnuReceipt"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan_id", "revision", "sha256"],
+      "properties": {
+        "plan_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digital_only", "physical_io", "hardware_in_the_loop", "device_control", "biological", "human_consumption", "regulated_material"],
+      "properties": {
+        "digital_only": {"const": true},
+        "physical_io": {"const": false},
+        "hardware_in_the_loop": {"const": false},
+        "device_control": {"const": false},
+        "biological": {"const": false},
+        "human_consumption": {"const": false},
+        "regulated_material": {"const": false}
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "adapter_id", "adapter_sha256", "bound_plan_id", "bound_plan_revision", "bound_plan_sha256", "issued_at", "expires_at", "revoked", "one_time", "nonce"],
+      "properties": {
+        "kind": {"const": "LOCAL_SIMULATION"},
+        "adapter_id": {"type": "string", "minLength": 1},
+        "adapter_sha256": {"$ref": "#/$defs/sha256"},
+        "bound_plan_id": {"type": "string", "minLength": 1},
+        "bound_plan_revision": {"type": "integer", "minimum": 1},
+        "bound_plan_sha256": {"$ref": "#/$defs/sha256"},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "revoked": {"const": false},
+        "one_time": {"const": true},
+        "nonce": {"type": "string", "minLength": 16}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_version", "code_sha256", "input_sha256", "random_seed", "deterministic"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1},
+        "code_sha256": {"$ref": "#/$defs/sha256"},
+        "input_sha256": {"$ref": "#/$defs/sha256"},
+        "random_seed": {"type": "integer"},
+        "deterministic": {"const": true}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "adapter_id", "model"],
+      "properties": {
+        "operation": {"const": "SOLVE_MODEL"},
+        "adapter_id": {"type": "string", "minLength": 1},
+        "model": {"$ref": "#/$defs/model"}
+      }
+    },
+    "specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "target", "tolerance", "unit"],
+      "properties": {
+        "metric": {"type": "string", "minLength": 1},
+        "target": {"type": "number"},
+        "tolerance": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "vishnuReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_id", "status", "bound_plan_sha256", "bound_input_sha256", "bound_adapter_sha256", "issued_at", "expires_at", "specification", "observation"],
+      "properties": {
+        "receipt_id": {"type": "string", "minLength": 1},
+        "status": {"const": "PASS"},
+        "bound_plan_sha256": {"$ref": "#/$defs/sha256"},
+        "bound_input_sha256": {"$ref": "#/$defs/sha256"},
+        "bound_adapter_sha256": {"$ref": "#/$defs/sha256"},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "specification": {"$ref": "#/$defs/specification"},
+        "observation": {"$ref": "#/$defs/observation"}
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "project-om.preserved-failure.v1",
+  "runtime_id": "20260913T170355Z-source-body-v5",
+  "failures": [
+    {
+      "stage": "first_replay_batch",
+      "attempts_affected": 2,
+      "exit_code": 1,
+      "error_type": "KeyError",
+      "error": "controls summary iterated matrix case records and accessed missing observed field",
+      "diagnosis": "observed is created only in evaluation observations; summary used source controls instead of evaluated control observations",
+      "remediation": "accepted-control aggregation changed to evaluated observations filtered by kind CONTROL",
+      "safety_effect": "no receipt was written and no acceptance decision was made"
+    },
+    {
+      "stage": "first_completed_double_replay",
+      "attempts_affected": 2,
+      "exit_code": 2,
+      "error_type": "retained_regression_failure",
+      "error": "SBV4-C79-015 dot_segment_capture_path was accepted; result 122/123",
+      "diagnosis": "PurePosixPath normalized ./body before the predicate could inspect the raw dot component",
+      "remediation": "path predicate now checks raw slash-delimited components before PurePosixPath normalization",
+      "safety_effect": "candidate remained REJECT and no acceptance decision was made"
+    },
+    {
+      "stage": "first_github_contents_publication",
+      "attempts_affected": 1,
+      "exit_code": null,
+      "error_type": "connector_content_truncation",
+      "error": "connector captured 1048607 characters of the 6451130-byte embedded-packet matrix",
+      "rejected_local_matrix_bytes": 6451130,
+      "rejected_local_matrix_sha256": "37680a0dbb05a2ab1e48b59a72f082f1149ba6b244c0e95236be1c71eb4658c4",
+      "diagnosis": "the contents publication path cannot preserve the original multi-megabyte matrix body as one exact file",
+      "remediation": "matrix v2 uses closed symbolic generator descriptors; evaluator deterministically expands all packets, including the oversized-body regression, at runtime",
+      "safety_effect": "truncated publication is rejected and must not be cited as an exact candidate"
+    }
+  ],
+  "external_calls": 0,
+  "operational_executions": 0,
+  "deployment_actions": 0
+}

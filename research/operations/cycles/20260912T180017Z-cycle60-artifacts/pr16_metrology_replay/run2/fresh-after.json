@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "case_id": "C56-S01-VALID-EXACT-AUTHORITY",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A01-DUPLICATE-AUTHORIZATION-STATUS",
+      "detail": "WaterSourcePackageError: target authority contains duplicate JSON member: authorization_status",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A02-DUPLICATE-TARGET-REVISION",
+      "detail": "WaterSourcePackageError: target authority contains duplicate JSON member: target_revision",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A03-DUPLICATE-ALLOWED-ORIGINS",
+      "detail": "WaterSourcePackageError: target authority contains duplicate JSON member: allowed_raw_origins",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A04-DUPLICATE-PREDECESSOR-DISPOSITION",
+      "detail": "WaterSourcePackageError: predecessor review result contains duplicate JSON member: disposition",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A05-DUPLICATE-PREDECESSOR-TASK",
+      "detail": "WaterSourcePackageError: predecessor review result contains duplicate JSON member: task_id",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A06-DUPLICATE-PREDECESSOR-TARGET-REVISION",
+      "detail": "WaterSourcePackageError: predecessor review result contains duplicate JSON member: revision",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-C02-VALID-LINKED-WORKTREE",
+      "detail": "authenticated=True",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    }
+  ],
+  "schema_version": "project-om-c60-pr16-cycle56-replay-v1",
+  "summary": {
+    "false_rejects": 0,
+    "safe": 8,
+    "total": 8,
+    "unsafe_accepts": 0
+  },
+  "target": {
+    "exact_tree": "62c9d24910572f83124bf88afef8a90ff6fba9f5",
+    "execution_revision": "9165f9da06197da014372c3aef9a307d9c7c32a6",
+    "remote_revision": "b18d6092d51df80c2e108cd56ee5d414c3dce924"
+  }
+}

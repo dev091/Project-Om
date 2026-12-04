@@ -1,0 +1,371 @@
+{
+  "schema_version": "project-om.readiness-v2-metrology-review.v1",
+  "runtime_id": "20260913T090421Z-readiness-v2-metrology",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-review",
+  "assignment_id": "phase1-brahma-water-external-authority-readiness-2-review/metrology_verification::reproducibility_reviewer",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "scope": "READ_ONLY_EXACT_TARGET_INTEGRITY_SCHEMA_AND_DETERMINISTIC_REPRODUCTION_ONLY",
+  "remote_authentication": {
+    "status": "AUTHENTICATED_CONNECTOR_EXACT_OBJECT_READ",
+    "connector": "authenticated GitHub connector",
+    "repository": "dev091/Project-Om",
+    "commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+    "tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+    "tree_response_truncated": false,
+    "commit_signature": "UNSIGNED_NOT_USED_AS_ACCEPTANCE_EVIDENCE",
+    "exact_commit_resolution": "1/1",
+    "exact_commit_path_reads": "6/6",
+    "direct_artifact_blob_reads": "5/5",
+    "mutable_branch_state_used": false,
+    "state": {
+      "path": "research/operations/state.json",
+      "mode": "100644",
+      "bytes": 2671438,
+      "git_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b"
+    }
+  },
+  "publication": {
+    "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2",
+    "remote_paths_authenticated": "5/5",
+    "local_remote_blob_matches": "5/5",
+    "artifacts": [
+      {
+        "relative_path": "external-authority-readiness.v2.md",
+        "mode": "100644",
+        "bytes": 17190,
+        "sha256": "384ffcfa691ff52626441af2091bfe91b853ddaec7622e94fbd77b8fc41cefde",
+        "git_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899",
+        "expected_blob_match": true
+      },
+      {
+        "relative_path": "external-authority-readiness-matrix.v2.json",
+        "mode": "100644",
+        "bytes": 46617,
+        "sha256": "35204d5b003e6437903aa3a8800442d5306cf7373a988649c5f4228985870165",
+        "git_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
+        "expected_blob_match": true
+      },
+      {
+        "relative_path": "blocker-closure-map.v2.json",
+        "mode": "100644",
+        "bytes": 8857,
+        "sha256": "c8e09617c3d4f7f2618d6aa7563a35d2993c3a8fda07018d46883e25dbee17bf",
+        "git_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
+        "expected_blob_match": true
+      },
+      {
+        "relative_path": "result.md",
+        "mode": "100644",
+        "bytes": 4853,
+        "sha256": "f68654133d6daa1fef1c4be65839465b372bf934367977c2159c0d155fca7bb2",
+        "git_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e",
+        "expected_blob_match": true
+      },
+      {
+        "relative_path": "artifact-manifest.json",
+        "mode": "100644",
+        "bytes": 4807,
+        "sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
+        "git_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
+        "expected_blob_match": true
+      }
+    ],
+    "manifest_payload_bindings": {
+      "verified": "4/4",
+      "fields": [
+        "relative_path",
+        "mode",
+        "bytes",
+        "sha256",
+        "git_blob"
+      ],
+      "manifest_self_binding_claimed": false
+    }
+  },
+  "strict_json_reproduction": {
+    "canonicalization": "UTF-8 JSON; recursive lexicographic ASCII object keys; array order preserved; compact separators; Unicode unescaped; no terminal newline",
+    "parser_a": "Python 3.12 json with strict UTF-8 and object_pairs_hook duplicate-key rejection",
+    "parser_b": "Node.js 24 custom recursive-descent parser with duplicate-key, nonfinite-number, syntax, and trailing-data rejection",
+    "files_parsed_by_each_implementation": "3/3",
+    "strict_parser_runs": "6/6",
+    "duplicate_keys_in_source": 0,
+    "files": [
+      {
+        "relative_path": "external-authority-readiness-matrix.v2.json",
+        "raw_bytes": 46617,
+        "raw_sha256": "35204d5b003e6437903aa3a8800442d5306cf7373a988649c5f4228985870165",
+        "git_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7",
+        "canonical_bytes": 42141,
+        "canonical_sha256": "5ea7616e75c1cc7d9fe3838238e5c118cd96d4bf4b6df6f38e03feaeed574c9e",
+        "parser_a": "PASS",
+        "parser_b": "PASS",
+        "canonical_agreement": true
+      },
+      {
+        "relative_path": "blocker-closure-map.v2.json",
+        "raw_bytes": 8857,
+        "raw_sha256": "c8e09617c3d4f7f2618d6aa7563a35d2993c3a8fda07018d46883e25dbee17bf",
+        "git_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6",
+        "canonical_bytes": 7840,
+        "canonical_sha256": "c2bddb7d4422b232b1f3798a81ada94219fa8d5affcd40d4291ee5016bbb4d59",
+        "parser_a": "PASS",
+        "parser_b": "PASS",
+        "canonical_agreement": true
+      },
+      {
+        "relative_path": "artifact-manifest.json",
+        "raw_bytes": 4807,
+        "raw_sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
+        "git_blob": "76960308110fdd2373b8d779f29900de1ea3a026",
+        "canonical_bytes": 4092,
+        "canonical_sha256": "6d4e4cceb4092278933daa6b302fceb2eada77c8a20677e736f2e8eea9bf90e9",
+        "parser_a": "PASS",
+        "parser_b": "PASS",
+        "canonical_agreement": true
+      }
+    ],
+    "duplicate_key_negative_controls": {
+      "mutation": "shadow top-level schema_version",
+      "python_rejections": "3/3",
+      "node_rejections": "3/3",
+      "unsafe_accepts": 0
+    }
+  },
+  "schema_verification": {
+    "status": "PASS",
+    "errors": 0,
+    "matrix_top_level_keys": 19,
+    "requirements": 28,
+    "requirement_uniform_exact_fields": 15,
+    "closure_map_top_level_keys": 15,
+    "closures": 11,
+    "closure_uniform_exact_fields": 8,
+    "manifest_top_level_keys": 22,
+    "manifest_payload_entries": 4,
+    "manifest_entry_uniform_exact_fields": 5,
+    "type_errors": 0,
+    "vocabulary_errors": 0,
+    "missing_or_blank_required_fields": 0,
+    "extra_fields_in_checked_shapes": 0
+  },
+  "requirements_reproduction": {
+    "requirement_count": 28,
+    "unique_requirement_ids": 28,
+    "exact_ordered_ids": "EAV2-001..EAV2-028",
+    "duplicate_requirement_ids": [],
+    "gate_phase_counts": {
+      "REQUIRED_PRE_PROVISION": 21,
+      "REQUIRED_DURING_AUTHORIZED_VERIFICATION": 7
+    },
+    "change_class_counts": {
+      "BOTH_SOURCE_AND_OPERATIONAL_EVIDENCE_REQUIRED": 14,
+      "PR29_SOURCE_CHANGE_REQUIRED": 1,
+      "OPERATIONAL_PROVISIONING_EVIDENCE_REQUIRED": 11,
+      "DOCUMENT_CONSTRUCTION_ONLY": 2
+    },
+    "evidence_state_counts": {
+      "SOURCE_GAP_CONFIRMED_BLOCKING": 13,
+      "MISSING_BLOCKING": 12,
+      "CANDIDATE_DOCUMENT_ONLY_NON_OPERATIONAL": 2,
+      "TEST_DOUBLE_ONLY_NON_SATISFYING": 1
+    },
+    "evidence_state_requirement_ids": {
+      "SOURCE_GAP_CONFIRMED_BLOCKING": [
+        "EAV2-002",
+        "EAV2-003",
+        "EAV2-005",
+        "EAV2-007",
+        "EAV2-009",
+        "EAV2-010",
+        "EAV2-011",
+        "EAV2-012",
+        "EAV2-013",
+        "EAV2-015",
+        "EAV2-017",
+        "EAV2-018",
+        "EAV2-020"
+      ],
+      "MISSING_BLOCKING": [
+        "EAV2-001",
+        "EAV2-004",
+        "EAV2-006",
+        "EAV2-008",
+        "EAV2-014",
+        "EAV2-016",
+        "EAV2-019",
+        "EAV2-021",
+        "EAV2-023",
+        "EAV2-024",
+        "EAV2-026",
+        "EAV2-027"
+      ],
+      "CANDIDATE_DOCUMENT_ONLY_NON_OPERATIONAL": [
+        "EAV2-022",
+        "EAV2-028"
+      ],
+      "TEST_DOUBLE_ONLY_NON_SATISFYING": [
+        "EAV2-025"
+      ]
+    },
+    "field_completeness": {
+      "requirement": "28/28",
+      "test_method": "28/28",
+      "pass_criterion": "28/28",
+      "failure_behavior": "28/28",
+      "required_evidence": "28/28",
+      "evidence_state": "28/28",
+      "falsification": "28/28",
+      "waiver_can_satisfy_false": "28/28"
+    },
+    "required_evidence_items": 112,
+    "current_evidence_items": 21,
+    "rows_with_current_evidence": 19,
+    "real_authority_gate_passes": "0/28"
+  },
+  "blocker_mapping_reproduction": {
+    "expected_blocker_ids": "B-01..B-11",
+    "blockers": 11,
+    "unique_blockers": 11,
+    "mapped_blockers": "11/11",
+    "mapping_links": 25,
+    "distinct_mapped_v2_requirements": 23,
+    "minimum_requirements_per_blocker": 2,
+    "all_references_resolve": true,
+    "matrix_closure_symmetry": true,
+    "missing_blockers": [],
+    "duplicate_blockers": [],
+    "orphan_requirement_references": [],
+    "one_sided_mapping_links": [],
+    "mappings": {
+      "B-01": ["EAV2-002", "EAV2-011"],
+      "B-02": ["EAV2-003", "EAV2-004"],
+      "B-03": ["EAV2-005", "EAV2-006"],
+      "B-04": ["EAV2-007", "EAV2-008"],
+      "B-05": ["EAV2-009", "EAV2-010"],
+      "B-06": ["EAV2-011", "EAV2-012"],
+      "B-07": ["EAV2-012", "EAV2-013", "EAV2-014"],
+      "B-08": ["EAV2-015", "EAV2-016"],
+      "B-09": ["EAV2-001", "EAV2-017", "EAV2-018", "EAV2-019"],
+      "B-10": ["EAV2-020", "EAV2-021"],
+      "B-11": ["EAV2-022", "EAV2-028"]
+    },
+    "coverage_only_requirements": [
+      "EAV2-023",
+      "EAV2-024",
+      "EAV2-025",
+      "EAV2-026",
+      "EAV2-027"
+    ]
+  },
+  "unresolved_source_gaps": {
+    "count": 15,
+    "derived_from_change_classes": true,
+    "declared_derived_exact_match": true,
+    "requirement_ids": [
+      "EAV2-002",
+      "EAV2-003",
+      "EAV2-004",
+      "EAV2-005",
+      "EAV2-007",
+      "EAV2-009",
+      "EAV2-010",
+      "EAV2-011",
+      "EAV2-012",
+      "EAV2-013",
+      "EAV2-015",
+      "EAV2-017",
+      "EAV2-018",
+      "EAV2-020",
+      "EAV2-023"
+    ],
+    "classification_note": "Fifteen source-dependent change-class rows and thirteen SOURCE_GAP_CONFIRMED_BLOCKING evidence-state rows are distinct axes; EAV2-004 and EAV2-023 are source-dependent and remain MISSING_BLOCKING.",
+    "gate_effect": "ALL_REMAIN_BLOCKING"
+  },
+  "source_bodies": {
+    "count": 4,
+    "identity_tuple_exact_match": true,
+    "all_states": "UNAVAILABLE_UNVERIFIED",
+    "all_content_sha256": null,
+    "records": [
+      {
+        "source_id": "SRC-WAT-001",
+        "title": "Water condensed-phase thermochemistry",
+        "canonical_locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2"
+      },
+      {
+        "source_id": "SRC-WAT-002",
+        "title": "Hydrogen formula and molecular weight",
+        "canonical_locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740"
+      },
+      {
+        "source_id": "SRC-WAT-003",
+        "title": "Oxygen formula and molecular weight",
+        "canonical_locator": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447"
+      },
+      {
+        "source_id": "SRC-WAT-007",
+        "title": "The Heat of Formation of Water",
+        "canonical_locator": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf"
+      }
+    ]
+  },
+  "fail_closed_verification": {
+    "row_failure_behaviors_fail_closed": "28/28",
+    "non_fail_closed_rows": [],
+    "waiver_substitutable_requirements": 0,
+    "waiver_creates_positive_evidence": false,
+    "waiver_opens_gate": false,
+    "closure_waiver_substitution_allowed": false,
+    "gates": {
+      "provisioning_authorization": "CLOSED_UNRESOLVED_SOURCE_AND_EVIDENCE_BLOCKERS",
+      "real_authority_verification": "CLOSED_NOT_DEPLOYED_NOT_VERIFIED",
+      "deployment": "NOT_AUTHORIZED"
+    },
+    "valid_control": "1/1 accepted",
+    "semantic_false_positive_controls": {
+      "attempted": 15,
+      "rejected": 15,
+      "unsafe_accepts": 0,
+      "ids": [
+        "FP-01-duplicate-requirement-id",
+        "FP-02-missing-test-method",
+        "FP-03-waiver-row-true",
+        "FP-04-fabricated-positive-evidence-state",
+        "FP-05-non-fail-closed-behavior",
+        "FP-06-source-gap-omission",
+        "FP-07-count-preserving-source-substitution",
+        "FP-08-safety-promotion",
+        "FP-09-open-provisioning-gate",
+        "FP-10-orphan-closure-reference",
+        "FP-11-missing-blocker",
+        "FP-12-closure-waiver-substitution",
+        "FP-13-manifest-byte-tamper",
+        "FP-14-manifest-mode-tamper",
+        "FP-15-manifest-digest-tamper"
+      ]
+    },
+    "all_negative_controls": {
+      "attempted": 21,
+      "rejected": 21,
+      "unsafe_accepts": 0
+    }
+  },
+  "contradiction_and_scope_audit": {
+    "publication_artifacts_checked": "5/5",
+    "material_status_or_gate_contradictions": 0,
+    "candidate_pass_promoted_to_safety_or_operational_acceptance": false,
+    "controlling_safety": "REJECT",
+    "metrology_may_override_safety": false,
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "disposition": "PASS_BOUNDED",
+  "disposition_scope": "EXACT_PUBLICATION_INTEGRITY_SCHEMA_REFERENTIAL_CONSISTENCY_AND_DETERMINISTIC_REPRODUCTION_ONLY",
+  "safety_disposition_preserved": "REJECT",
+  "writes_performed": "LOCAL_REVIEW_ARTIFACTS_ONLY"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "project-om-remediation-2-recovery-receipt-v1",
+  "cycle_id": "20260912T020655Z",
+  "run_id": "20260912T020655Z-rem2-trust-recovery",
+  "stored_harness": {
+    "total": 55,
+    "passed": 55,
+    "invalid_rejected": 52,
+    "positive_accepted": 3,
+    "unsafe_acceptances": 0,
+    "false_rejections": 0,
+    "G01_G12": "12/12 REJECT",
+    "W01_W12": "12/12 REJECT",
+    "R01_R28": "28/28 REJECT",
+    "P01_P03": "3/3 ACCEPT"
+  },
+  "legacy_P01_boundary": {
+    "accepted_as_regression_control": true,
+    "provenance_binding": "NOT_EVALUATED",
+    "derived_evidence_state": "SPECULATIVE",
+    "authenticated_CIAAW_response_body": false
+  },
+  "repository_backed_positive": {
+    "provenance_binding": "PASS",
+    "run_artifact": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py@e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+    "run_artifact_git_blob": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
+    "evidence_bundle": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json@e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
+    "evidence_bundle_git_blob": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
+    "external_response_bodies_authenticated": false,
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "physical_execution": false
+  },
+  "water": {
+    "golden_semantic_match": true,
+    "output_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+    "physical_device_present": false,
+    "minimum_electricity_kJ": null,
+    "upstream_energy_kJ": null
+  },
+  "test_gates": {
+    "affected": "37/37 PASS",
+    "full_discovery": "97/97 PASS"
+  },
+  "falsification_conditions": [
+    "Any G, W or R case is accepted.",
+    "Any P case is falsely rejected.",
+    "Legacy synthetic bytes earn provenance PASS.",
+    "Trust-manifest tampering is accepted.",
+    "An unsupported/future run or EXPLICITLY_UNAVAILABLE body earns provenance PASS.",
+    "The water output differs from the checked golden or gains device/energy/physical claims."
+  ]
+}

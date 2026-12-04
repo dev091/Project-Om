@@ -1,0 +1,36 @@
+{
+  "schema_version": "project-om.rpv009-v12-safety-recovery1-commands.v1",
+  "runtime_id": "20260913T233104Z-rpv009-v12-safety-recovery-1",
+  "execution_reference": "/root/cycle89_rpv12_safety_recovery",
+  "started_at": "2026-09-13T23:31:04Z",
+  "finished_at": "2026-09-13T23:34:43Z",
+  "commands": [
+    {
+      "command": "sha256sum target/manifest.json; git hash-object target/manifest.json; cmp target receipts",
+      "scope": "read-only exact target authentication",
+      "exit_code": 0,
+      "result": "manifest sha256 8649728b71a13fe9fa839f860219f43cac2715bb552904cc8eb0a4cbf7f6a418; blob e0678da23ca47259608736f7f2106b53c8db8883; receipts identical"
+    },
+    {
+      "command": "python3 review_harness.py",
+      "scope": "first independent offline replay and fresh matrix",
+      "exit_code": 1,
+      "result": "expected nonzero for REJECT; 98/98 files verified; declared replay exact; fresh 21/26 with five blockers"
+    },
+    {
+      "command": "python3 review_harness.py",
+      "scope": "determinism replay of independent review",
+      "exit_code": 1,
+      "result": "expected nonzero for REJECT; fresh-review sha256 unchanged at dd5c57dce1bc5934dd25da5c05612e14222f12971613b8b12d55cfe3ff415fa5"
+    }
+  ],
+  "network_calls": 0,
+  "external_authority_calls": 0,
+  "operational_executions": 0,
+  "deployment_actions": 0,
+  "credential_accesses": 0,
+  "permission_changes": 0,
+  "external_messages": 0,
+  "paid_api_calls": 0,
+  "physical_actions": 0
+}

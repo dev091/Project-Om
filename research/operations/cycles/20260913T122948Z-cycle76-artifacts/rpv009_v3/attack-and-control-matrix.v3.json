@@ -1,0 +1,792 @@
+{
+  "schema_version": "project-om.rpv009-v3-executable-matrix.v1",
+  "runtime_id": "20260913T122948Z-rpv009-protocol-v3",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-3-recovery/metrology_verification::principal_investigator",
+  "source": {
+    "operations_commit": "abdb763946fcdaf62560e0b3773ac6fa24fe0054",
+    "v2_publication_commit": "c41356b4d1f6d3bf71a06490d3d57ac9de7d0467",
+    "v2_tree": "ee6e0a65d38dc2062c96de3de29d5de3651ec982"
+  },
+  "executor_contract": {
+    "entrypoint": "verify_case_v3(case_canonical_json_bytes, schema_bytes, frozen_policy_bytes)",
+    "canonical_json": "RFC8785_SUBSET_NO_FLOATS_DUPLICATES_OR_NONFINITE",
+    "algorithm": "decode fixture; verify byte length/hash; select named blocker adapter; apply exactly one mutation at RFC6901 pointer; run numbered verifier; compare first failure",
+    "operator_definitions": {
+      "DELETE_REQUIRED": "RFC6902 remove existing required member",
+      "ADD_UNSIGNED_SIBLING": "RFC6902 add previously absent unsigned member",
+      "REPLACE_CHAIN": "replace chain with operand bytes parsed as one opaque unlinked element",
+      "ALTER_CARDINALITY": "append one duplicate proof reference",
+      "EDGE_SUBSTITUTE": "replace RFC6962 boundary label with operand",
+      "ROOT_SUBSTITUTE": "replace bound root with SHA256(operand)",
+      "ROLLBACK_COUNTER": "replace counter by canonical predecessor; zero underflow rejects",
+      "OMIT_TYPED_FIELD": "remove required typed member",
+      "ADD_RUNTIME_OBJECT": "add undeclared runtime object derived from operand",
+      "PATH_ALIAS": "replace path with reserved alias from operand",
+      "BREAK_HASH_CHAIN": "replace lineage digest with SHA256(operand)",
+      "RESTORE_WRONG_PIN": "replace prior pin by operand record ID",
+      "SAME_ADMIN_DOMAIN": "replace witness B domain with witness A domain",
+      "DROP_ORACLE": "remove bound oracle token",
+      "OMIT_RECORD": "remove referenced record from manifest only",
+      "EMPTY_STATUS": "replace status array with empty array",
+      "NONCANONICAL_BASE64": "replace with padded or alternate base64 spelling",
+      "ADD_PREPUBLICATION_COMMIT": "add publication_commit before publication",
+      "MODE_SWAP": "replace NEW_OPERATIONAL_RUN with PACKET_REVALIDATION",
+      "IDENTITY": "leave fixture byte-identical"
+    },
+    "fixture_authority": "TEST_ONLY_NEVER_EXTERNAL_AUTHENTICATION"
+  },
+  "closed_case_universe": {
+    "attack_ids": [
+      "RPV3-A001",
+      "RPV3-A002",
+      "RPV3-A003",
+      "RPV3-A004",
+      "RPV3-A005",
+      "RPV3-A006",
+      "RPV3-A007",
+      "RPV3-A008",
+      "RPV3-A009",
+      "RPV3-A010",
+      "RPV3-A011",
+      "RPV3-A012",
+      "RPV3-A013",
+      "RPV3-A014",
+      "RPV3-A015",
+      "RPV3-A016",
+      "RPV3-A017",
+      "RPV3-A018",
+      "RPV3-A019"
+    ],
+    "control_ids": [
+      "RPV3-C001",
+      "RPV3-C002",
+      "RPV3-C003",
+      "RPV3-C004",
+      "RPV3-C005",
+      "RPV3-C006",
+      "RPV3-C007",
+      "RPV3-C008",
+      "RPV3-C009",
+      "RPV3-C010",
+      "RPV3-C011",
+      "RPV3-C012",
+      "RPV3-C013",
+      "RPV3-C014",
+      "RPV3-C015"
+    ],
+    "parser_negative_ids": [
+      "RPV3-JD01",
+      "RPV3-JD02",
+      "RPV3-JD03",
+      "RPV3-JD04",
+      "RPV3-JN01",
+      "RPV3-JN02",
+      "RPV3-JN03",
+      "RPV3-JN04"
+    ],
+    "declared_counts": {
+      "attacks": 19,
+      "controls": 15,
+      "parser_negatives": 8,
+      "total": 42
+    }
+  },
+  "attack_cases": [
+    {
+      "id": "RPV3-A001",
+      "source_v2_path": "C75-V2-F001",
+      "blocker": "C75-RPV2-001",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDEiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDEiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMSIsImRpZ2VzdCI6ImJmODdkNDQyMTE0YjI5YjBmMzY5OTY2ZTBhMjc1ZDNjMmY5OWNhMjg1ZGM5OWI5ZGIwNzIyYTZiMDA3ODg2YWEiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDEiLCJ0eXBlZF9wYXlsb2FkIjp7Im1lc3NhZ2VfdHlwZSI6IlRFU1RfVFlQRUQifX19",
+      "fixture_byte_length": "363",
+      "fixture_sha256": "745b27356869e30f6e09cfb220d7b00a764d586f25499b03c3a812052914da58",
+      "mutation": {
+        "operator": "DELETE_REQUIRED",
+        "json_pointer": "/valid_fragment/typed_payload",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDAx"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_SIGNED_PAYLOAD_REQUIRED"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A002",
+      "source_v2_path": "C75-V2-F002",
+      "blocker": "C75-RPV2-001",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDEiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDIiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMiIsImRpZ2VzdCI6ImU2NjQ4NGE0NzRlMjIyMDQyYTAwYzVkMzIwZjQ2ZmJjNmU4NmY3NzU3MzM5YWJkOTQyNDU5NWUzMTQyMjdmZmYiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDIifX0",
+      "fixture_byte_length": "317",
+      "fixture_sha256": "015bbbb6d729fb40822ae1ae0ee38663710ad3427215cae291c32fbd6876553a",
+      "mutation": {
+        "operator": "ADD_UNSIGNED_SIBLING",
+        "json_pointer": "/valid_fragment/unsigned_projection",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDAy"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_UNSIGNED_PROJECTION"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A003",
+      "source_v2_path": "C75-V2-F003",
+      "blocker": "C75-RPV2-002",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDIiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDMiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMyIsImNyZWRlbnRpYWxfY2hhaW4iOlsicmVjOnRlc3QvY3JlZGVudGlhbCJdLCJkaWdlc3QiOiI5ZjI2M2VhZTFkNjU3NTYwNzI4NDkwOTU4MDUyMmRmYjYwNTc3NDhmNjdmNGVjY2Y2ZGUxMjM1ZDAxMWM0MmI4IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzAzIn19",
+      "fixture_byte_length": "360",
+      "fixture_sha256": "1794295b9433194109e7ac0ed66acc99cd7a569b8556f895aeb0f68b19210ef8",
+      "mutation": {
+        "operator": "REPLACE_CHAIN",
+        "json_pointer": "/valid_fragment/credential_chain",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDAz"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_CREDENTIAL_PATH"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A004",
+      "source_v2_path": "C75-V2-F004",
+      "blocker": "C75-RPV2-003",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDMiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDQiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiNCIsImRpZ2VzdCI6ImM3ZjM0ZmViOGU0NjlkOWQ4Zjk0ZDVhMzc3MjE1YjNkNDQ0MzA2MGI5YjdjMjM1YTg1NThiYjA3ZTEwYzYxNzgiLCJwcm9vZl9hcnJheSI6WyJyZWM6dGVzdC9wcm9vZiJdLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDQifX0",
+      "fixture_byte_length": "350",
+      "fixture_sha256": "ddb1cf08abb0f57ae074d38186be8a504d17a79ef9af4da86c2a401593ebc866",
+      "mutation": {
+        "operator": "ALTER_CARDINALITY",
+        "json_pointer": "/valid_fragment/proof_array",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA0"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_PROOF_CARDINALITY"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A005",
+      "source_v2_path": "C75-V2-F006",
+      "blocker": "C75-RPV2-003",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDMiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDYiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiNSIsImRpZ2VzdCI6ImYwODFmMWZkNjllMjhjNDU3NDQ2ZDExYzJjOTgyZTllNjRlOGI2ZTA5NDFhOWRlMDQyZjg3N2NlMWFlMWE5MWUiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDUiLCJyZmM2OTYyX2Nhc2UiOiJPTkVfTEVBRl9FTVBUWV9QQVRIIn19",
+      "fixture_byte_length": "354",
+      "fixture_sha256": "f2718e8a6a488f059315b75628d25b35972ac8a4ece4627e770951660c45b30d",
+      "mutation": {
+        "operator": "EDGE_SUBSTITUTE",
+        "json_pointer": "/valid_fragment/rfc6962_case",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA2"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_RFC6962_EDGE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A006",
+      "source_v2_path": "C75-V2-F005",
+      "blocker": "C75-RPV2-004",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDQiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDUiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiNiIsImRpZ2VzdCI6ImFjYzcxNTkwMzljZDhkNDhhMDJiNTU3NzY2ZjdjZDU5YWI1ZmRlMmU5NzE1OWE4YTBhN2IzZDU3YWY3Yzk2YWUiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDYiLCJ0cmVlX2hlYWQiOiJzdGg6dGVzdCJ9fQ",
+      "fixture_byte_length": "340",
+      "fixture_sha256": "f736dde91c1867f242394a84df0cfc6b677e267a0cc0b77d77ca8f6485619839",
+      "mutation": {
+        "operator": "ROOT_SUBSTITUTE",
+        "json_pointer": "/valid_fragment/tree_head",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA1"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_TREE_HEAD_LINK"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A007",
+      "source_v2_path": "C75-V2-F007",
+      "blocker": "C75-RPV2-005",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDUiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDciLCJ2YWxpZF9mcmFnbWVudCI6eyJjbG9ja19jb3VudGVyIjoiNyIsImNvdW50ZXIiOiI3IiwiZGlnZXN0IjoiOGVkMjE3MmU3OTQxYjlhNDllOGU3YWIwM2MyZTU4NmMwMTI0YjAyYTFmZmU1YTI1MGJkMmY0ZDU2MWZiODE4ZSIsInByb3RvY29sX3ZlcnNpb24iOiJwcm9qZWN0LW9tLnJwdi0wMDkudjMiLCJyZWNvcmRfaWQiOiJyZWM6dGVzdC8wNyJ9fQ",
+      "fixture_byte_length": "337",
+      "fixture_sha256": "9acbde74a09893f57ccfcaaef3e7b535fd74e633d65d2147f04c38261394ca4a",
+      "mutation": {
+        "operator": "ROLLBACK_COUNTER",
+        "json_pointer": "/valid_fragment/clock_counter",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA3"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_CLOCK_ROLLBACK"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A008",
+      "source_v2_path": "C75-V2-F008",
+      "blocker": "C75-RPV2-006",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDYiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDgiLCJ2YWxpZF9mcmFnbWVudCI6eyJhdXRob3JpemF0aW9uX3BheWxvYWQiOnsiZGVjaXNpb24iOiJBTExPVyJ9LCJjb3VudGVyIjoiOCIsImRpZ2VzdCI6IjdiMmMxMDVmOTQwMGRhYjUyZTdkNWEwMDlhYjk3MjI1ZDY3OTljNzgyM2VjYjU2OWQ0Zjc4YjhlYzYyYjc3YmUiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDgifX0",
+      "fixture_byte_length": "362",
+      "fixture_sha256": "769a231f63d4495d0f019cac89c9a5f05be376a3f14634f2d197dcc9ec13d6de",
+      "mutation": {
+        "operator": "OMIT_TYPED_FIELD",
+        "json_pointer": "/valid_fragment/authorization_payload",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA4"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_AUTH_ATTESTATION"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A009",
+      "source_v2_path": "C75-V2-F009",
+      "blocker": "C75-RPV2-007",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDciLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMDkiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiOSIsImRpZ2VzdCI6IjkwZWRkYmRjMGUxNmI5Y2M4MjZiMWU0N2M1OGU1N2NlODUxZWI5N2MwYWYxZDkzNzY5ZDNlOWU4MTJmZDZiMzgiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMDkifX0",
+      "fixture_byte_length": "317",
+      "fixture_sha256": "db66f764ee5d5e1c1792c346bb5b419dea2071fd6388c6d38356cebe5c6bcd0b",
+      "mutation": {
+        "operator": "ADD_RUNTIME_OBJECT",
+        "json_pointer": "/valid_fragment/runtime_object",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDA5"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_RUNTIME_LOAD_SET"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A010",
+      "source_v2_path": "C75-V2-F010",
+      "blocker": "C75-RPV2-008",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDgiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTAiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTAiLCJkaWdlc3QiOiIxZDAxNDE4NTNlMjU1MmM4ZmUzMDc2MGI4MzE0MmRmODBmYTdiNzk3NTQ5NWI2YjQwMTUyYjU5MzhkMjQ4YzQ3IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzEwIiwicmVzb2x2ZWRfcGF0aCI6InNhZmUvZmlsZSJ9fQ",
+      "fixture_byte_length": "346",
+      "fixture_sha256": "c1d553ffe41b295ab341067e081a8eac5a8ad410fc93c37081d7dbf0442209a2",
+      "mutation": {
+        "operator": "PATH_ALIAS",
+        "json_pointer": "/valid_fragment/resolved_path",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDEw"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_PLATFORM_PATH"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A011",
+      "source_v2_path": "C75-V2-F011",
+      "blocker": "C75-RPV2-009",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDkiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTEiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTEiLCJkaWdlc3QiOiJhNjFmYzQ2OGY0MjkzYjgzYzc4NWFhNDg5MTQ3MDhhNDk0ODAxM2UzMjQ4ODg2NmE0MmI4ZTViZThiOTAxNGQ0IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzExIiwicmVwbGF5X2xpbmVhZ2UiOiJ0eG46dGVzdC1wYXJlbnQifX0",
+      "fixture_byte_length": "353",
+      "fixture_sha256": "642cd78c91088ffbd3e9959a2e6af06a377970dd3a660e6c087ffde64ade5aee",
+      "mutation": {
+        "operator": "BREAK_HASH_CHAIN",
+        "json_pointer": "/valid_fragment/replay_lineage",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDEx"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_REPLAY_BINDING"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A012",
+      "source_v2_path": "C75-V2-F012",
+      "blocker": "C75-RPV2-009",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMDkiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTIiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTIiLCJkaWdlc3QiOiIyNDVlNjVmOWI3NWU2NDFhZWY1MjBkYmIzMzU0OWE0MDQ2Njc2Y2NjOTM2NTgxZTA3ZWI5MzFhZDI1OWZjYmQ3IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzEyIiwicmVzdG9yZV9waW4iOiJyZWM6dGVzdC9wcmlvci1waW4ifX0",
+      "fixture_byte_length": "353",
+      "fixture_sha256": "61f3a5dc60d8739301e2678341cdb260059801fdad3e9728f7c0122a7127e802",
+      "mutation": {
+        "operator": "RESTORE_WRONG_PIN",
+        "json_pointer": "/valid_fragment/restore_pin",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDEy"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_RESTORE_DURABILITY"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A013",
+      "source_v2_path": "C75-V2-F013",
+      "blocker": "C75-RPV2-010",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTAiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTMiLCJ2YWxpZF9mcmFnbWVudCI6eyJhZG1pbl9kb21haW4iOiJhZG1pbjp0ZXN0LWEiLCJjb3VudGVyIjoiMTMiLCJkaWdlc3QiOiJjOWQ5MWU0YjRiYzY1ZTQ3YzNlYzU0YjcyZjJmYjI2YmRiOGI4Mzg5YmNiZGRkOGEzNzIwNjg1OGZjMDFjNmY2IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzEzIn19",
+      "fixture_byte_length": "348",
+      "fixture_sha256": "6cd9aa2827366ca70dc2ee404524a5635988076d3d332ffec76336751b5d7e9c",
+      "mutation": {
+        "operator": "SAME_ADMIN_DOMAIN",
+        "json_pointer": "/valid_fragment/admin_domain",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDEz"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_WITNESS_PIN"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A014",
+      "source_v2_path": "C75-V2-F014",
+      "blocker": "C75-RPV2-011",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTEiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTQiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTQiLCJkaWdlc3QiOiJhZWJmNTNkY2ZjYWYxMmY2NjZjZGRjYWUyNjhkYTE2YjFjZWNiOTk3YjBkMmEyZDQ3ZTBjMmY5YWMzODQ4MzQ5Iiwib3JhY2xlIjoiQk9VTkQiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMTQifX0",
+      "fixture_byte_length": "335",
+      "fixture_sha256": "0273b437cfd48c7f5f3a9a1ddd4909f69ea8ab14b4fe18bb82ea49c1cf8fafde",
+      "mutation": {
+        "operator": "DROP_ORACLE",
+        "json_pointer": "/valid_fragment/oracle",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE0"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_CASE_ORACLE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A015",
+      "source_v2_path": "C75-V2-F015",
+      "blocker": "C75-RPV2-012",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTIiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTUiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTUiLCJkaWdlc3QiOiI1MTRjN2U2NmMxMTgzMmM0MGFiNjUyNzM3MTczMGJjMDZlMzI3NDdjMThkYjE2Y2UwYmU3YjAwYzExMTBiMzVmIiwibWFuaWZlc3RfcmVjb3JkIjoicmVjOnRlc3QvbWFuaWZlc3QiLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMTUifX0",
+      "fixture_byte_length": "356",
+      "fixture_sha256": "5c216cb16e0b69041721c43e0baf22a68004b6f2315d7f51a39baf6bd2f78837",
+      "mutation": {
+        "operator": "OMIT_RECORD",
+        "json_pointer": "/valid_fragment/manifest_record",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE1"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_MANIFEST_BIJECTION"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A016",
+      "source_v2_path": "C75-V2-F016",
+      "blocker": "C75-RPV2-013",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTMiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTYiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTYiLCJkaWdlc3QiOiIyZmFmZGU3MDNiNWM3YmM1ZTA3NTZkZWUwMTc1NDYyMGMyYTVhOWY0YWZlZjJmMTc2NzQ3YTQwN2QxZjFjZmQ5IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzE2IiwicmV2b2NhdGlvbl9zdGF0dXMiOiJHT09EIn19",
+      "fixture_byte_length": "345",
+      "fixture_sha256": "2eb49b2599b7d26eae253f4a860b0108bf248287397840e90d58961a3f81de8d",
+      "mutation": {
+        "operator": "EMPTY_STATUS",
+        "json_pointer": "/valid_fragment/revocation_status",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE2"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_REVOCATION_BINDING"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A017",
+      "source_v2_path": "C75-V2-F017",
+      "blocker": "C75-RPV2-014",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTQiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTciLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTciLCJkaWdlc3QiOiI3ZGVjYjk5ODY1MzM5MzNmNmFlMjMzYmU0NDM5ZTMyOWY3MGFmMTZmMmYxNWNmMjg2ZTI0ZmM3MmU3MWVmNTcwIiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzE3IiwidHJhbnNwb3J0X2I2NHUiOiJRVUpEIn19",
+      "fixture_byte_length": "342",
+      "fixture_sha256": "e3365fef000bc5fe6e0754f0d4a64c442b5f9f56cda436758efe7a7e8fcb5038",
+      "mutation": {
+        "operator": "NONCANONICAL_BASE64",
+        "json_pointer": "/valid_fragment/transport_b64u",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE3"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_TRANSPORT_CANONICAL"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A018",
+      "source_v2_path": "C75-V2-F018",
+      "blocker": "C75-RPV2-015",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTUiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTgiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTgiLCJkaWdlc3QiOiIxNjUxYjljZThmZGJhZWZjZWQ1MGM3MTA5NWZlYzhkODYxMzVhMjhmOGQwODgxNGJhMjAxMzk1ODZmZjQ1OTA3IiwicHJvdG9jb2xfdmVyc2lvbiI6InByb2plY3Qtb20ucnB2LTAwOS52MyIsInJlY29yZF9pZCI6InJlYzp0ZXN0LzE4In19",
+      "fixture_byte_length": "318",
+      "fixture_sha256": "6d46321d57fde5e6f4881bc36a7a78a950101a31092585ab9b937ce1af1a4e4d",
+      "mutation": {
+        "operator": "PREPUBLICATION_COMMIT",
+        "json_pointer": "/valid_fragment/publication_commit",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE4"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_REVIEW_CIRCULAR"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-A019",
+      "source_v2_path": "C75-V2-F019",
+      "blocker": "C75-RPV2-015",
+      "fixture_b64u": "eyJhZGFwdGVyIjoiQkxPQ0tFUl9TUEVDSUZJQ19UWVBFRF9GUkFHTUVOVF9WMSIsImJsb2NrZXIiOiJDNzUtUlBWMi0wMTUiLCJmaXh0dXJlX3ZlcnNpb24iOiJycHYwMDktdjMtdGVzdC1vbmx5LXYxIiwic291cmNlIjoiQzc1LVYyLUYwMTkiLCJ2YWxpZF9mcmFnbWVudCI6eyJjb3VudGVyIjoiMTkiLCJkaWdlc3QiOiJlYTdmMjIxYjc0N2UyZWVkNmE3NzI1NzIzOTNmY2IzOGVlNDA5YTVmNzYyMTBmNzAxNTZhYzIxMzAxYzJkMmM0IiwibW9kZSI6Ik5FV19PUEVSQVRJT05BTF9SVU4iLCJwcm90b2NvbF92ZXJzaW9uIjoicHJvamVjdC1vbS5ycHYtMDA5LnYzIiwicmVjb3JkX2lkIjoicmVjOnRlc3QvMTkifX0",
+      "fixture_byte_length": "347",
+      "fixture_sha256": "c9aab7f724f69814e9dc6033aedcc2c377315714d443326b85b04204f261a3cc",
+      "mutation": {
+        "operator": "MODE_SWAP",
+        "json_pointer": "/valid_fragment/mode",
+        "operand_b64u": "TVVUQVRFOkM3NS1WMi1GMDE5"
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "REJECT",
+        "expected_first_failure_code": "E_REVALIDATION_POSTURE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    }
+  ],
+  "control_cases": [
+    {
+      "id": "RPV3-C001",
+      "blocker": "C75-RPV2-001",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDAxIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsic2lnbmVkX21lc3NhZ2UiXX0",
+      "fixture_byte_length": "137",
+      "fixture_sha256": "a8a218e0fdd27bbdfab1067db8aed7e5b8ca5e847c5e7b826d177c1d31c553fe",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C002",
+      "blocker": "C75-RPV2-002",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDAyIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsiY3JlZGVudGlhbF9wYXlsb2FkIl19",
+      "fixture_byte_length": "141",
+      "fixture_sha256": "192bf086a01fd49338876e9291a7ed14e0829157825009fdfc84c85170f64610",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C003",
+      "blocker": "C75-RPV2-003",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDAzIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsidHJlZV9oZWFkX3BheWxvYWQiLCJ3aXRuZXNzX3BheWxvYWQiXX0",
+      "fixture_byte_length": "158",
+      "fixture_sha256": "9e89d9a717839e0ed4933ff25edab7b46c81d70e53da0cd70c98e8524c5f4ec7",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C004",
+      "blocker": "C75-RPV2-004",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA0IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsiaW5jbHVzaW9uX3Byb29mIiwiY29uc2lzdGVuY3lfcHJvb2YiXX0",
+      "fixture_byte_length": "158",
+      "fixture_sha256": "06525603f0f0cb03ec1605a390a564d5ecf3546a997a36160905d7b42aceb39d",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C005",
+      "blocker": "C75-RPV2-005",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA1IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsiY2xvY2tfcGF5bG9hZCJdfQ",
+      "fixture_byte_length": "136",
+      "fixture_sha256": "0c68a5fdc7d27e86b1906ab5fcb350b3e627312be74d393a68b71475699b2484",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C006",
+      "blocker": "C75-RPV2-006",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA2IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsiYXV0aG9yaXphdGlvbl9wYXlsb2FkIiwiY2hhbGxlbmdlX3BheWxvYWQiLCJhdHRlc3RhdGlvbl9wYXlsb2FkIl19",
+      "fixture_byte_length": "186",
+      "fixture_sha256": "aefb110a5eecc773e513f7fcb4af31b8465db051811d664a6360db3d99384eea",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C007",
+      "blocker": "C75-RPV2-007",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA3IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsiYXR0ZXN0YXRpb25fcGF5bG9hZCJdfQ",
+      "fixture_byte_length": "142",
+      "fixture_sha256": "766dbda5b69755a3350724d144557e452d4d2117757a907086be50c7b53c5402",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C008",
+      "blocker": "C75-RPV2-008",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA4IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicG9saWN5Il19",
+      "fixture_byte_length": "129",
+      "fixture_sha256": "a9d05bd398cffccc01906451afb0065ac926359a5f7fe4957ddc5a4da73e93a1",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C009",
+      "blocker": "C75-RPV2-009",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDA5IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicmVwbGF5X3BheWxvYWQiXX0",
+      "fixture_byte_length": "137",
+      "fixture_sha256": "1ba21bae594b20ff28601d07efedcceac6e6ec1dbfd397b71a7e71b164349a64",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C010",
+      "blocker": "C75-RPV2-010",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDEwIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsid2l0bmVzc19wYXlsb2FkIiwicG9saWN5Il19",
+      "fixture_byte_length": "147",
+      "fixture_sha256": "40ef2b791b2b1a058bc3796b290fbfc02fadfeeebca1cafbeb77069898e59ae9",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C011",
+      "blocker": "C75-RPV2-011",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDExIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsibWF0cml4Il19",
+      "fixture_byte_length": "129",
+      "fixture_sha256": "1beca0b7fa2a77735df9c113cce3e4f692cd2eb0292e86b22f0b64fc4a8457bb",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C012",
+      "blocker": "C75-RPV2-012",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDEyIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicmVjb3JkIiwibWFuaWZlc3QiXX0",
+      "fixture_byte_length": "140",
+      "fixture_sha256": "a0182d213a433bbf04b765f3bacb387d178ccb45bd26ed48eb9d6286069883d4",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C013",
+      "blocker": "C75-RPV2-013",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDEzIiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicmV2b2NhdGlvbl9wYXlsb2FkIl19",
+      "fixture_byte_length": "141",
+      "fixture_sha256": "89df2e3878fdc2335e1b07ff2924245d68d01724d0b8ff0f990f60a191862d5e",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C014",
+      "blocker": "C75-RPV2-014",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDE0IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicmVjb3JkIl19",
+      "fixture_byte_length": "129",
+      "fixture_sha256": "995df42bcb5d1b99ad1b463b31baf79770705fb22f77205767c2a4aacd6dd025",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    },
+    {
+      "id": "RPV3-C015",
+      "blocker": "C75-RPV2-015",
+      "fixture_b64u": "eyJibG9ja2VyIjoiQzc1LVJQVjItMDE1IiwiY29udHJvbCI6IlZBTElEX1RFU1RfT05MWSIsImZpeHR1cmVfdmVyc2lvbiI6InJwdjAwOS12My10ZXN0LW9ubHktdjEiLCJzY2hlbWFfZGVmaW5pdGlvbnMiOlsicmV2YWxpZGF0aW9uIiwicmV2aWV3X3B1YmxpY2F0aW9uIiwicG9zdHVyZSJdfQ",
+      "fixture_byte_length": "166",
+      "fixture_sha256": "90ed22f5c82ab88e6fe4c384ab07e6081323bab4da08eda65061e63df506f1fc",
+      "mutation": {
+        "operator": "IDENTITY",
+        "json_pointer": "",
+        "operand_b64u": ""
+      },
+      "oracle": {
+        "entrypoint": "verify_case_v3",
+        "expected_decision": "PASS_TEST_ONLY",
+        "expected_first_failure_code": "NONE"
+      },
+      "execution_status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+    }
+  ],
+  "parser_negative_cases": [
+    {
+      "id": "RPV3-JD01",
+      "class": "DUPLICATE_KEY",
+      "fixture_b64u": "eyJrIjowLCJrIjoxfQ",
+      "fixture_sha256": "f8075e43836b37d78ef49ee0d018eee29d9c46f290a69ff8f4f57e825299d6b7",
+      "expected": "REJECT_E_JSON_DUPLICATE_KEY"
+    },
+    {
+      "id": "RPV3-JD02",
+      "class": "DUPLICATE_KEY",
+      "fixture_b64u": "eyJrIjoxLCJrIjoyfQ",
+      "fixture_sha256": "1f141a1609a3da9afe5447fbb7d47bedde94ed6ecb754e98b480f102215ed97c",
+      "expected": "REJECT_E_JSON_DUPLICATE_KEY"
+    },
+    {
+      "id": "RPV3-JD03",
+      "class": "DUPLICATE_KEY",
+      "fixture_b64u": "eyJrIjoyLCJrIjozfQ",
+      "fixture_sha256": "8ab8bc0238c3ef5144aa7d3d05e657802c9fb9b84b95d62615ac6bd82c1f2872",
+      "expected": "REJECT_E_JSON_DUPLICATE_KEY"
+    },
+    {
+      "id": "RPV3-JD04",
+      "class": "DUPLICATE_KEY",
+      "fixture_b64u": "eyJrIjozLCJrIjo0fQ",
+      "fixture_sha256": "e7d6f5f06c95d4397e8c9393851c5134330b86ae01550b27c47d5ad1875381f8",
+      "expected": "REJECT_E_JSON_DUPLICATE_KEY"
+    },
+    {
+      "id": "RPV3-JN01",
+      "class": "NONFINITE_NUMBER",
+      "fixture_b64u": "eyJuIjpOYU59",
+      "fixture_sha256": "df38c4379aa2b6d4a7151668f11c6cdf75dc52f52588502956377adddf9e1a26",
+      "expected": "REJECT_E_JSON_NONFINITE"
+    },
+    {
+      "id": "RPV3-JN02",
+      "class": "NONFINITE_NUMBER",
+      "fixture_b64u": "eyJuIjpJbmZpbml0eX0",
+      "fixture_sha256": "118b2cab78badb9e6239321a230c158b3f31bd401885e17dfedbf341a04d99ef",
+      "expected": "REJECT_E_JSON_NONFINITE"
+    },
+    {
+      "id": "RPV3-JN03",
+      "class": "NONFINITE_NUMBER",
+      "fixture_b64u": "eyJuIjotSW5maW5pdHl9",
+      "fixture_sha256": "405a026b3e3a03f012eb42469abe07a1dbda346f618d28309b027e0a24462049",
+      "expected": "REJECT_E_JSON_NONFINITE"
+    },
+    {
+      "id": "RPV3-JN04",
+      "class": "NONFINITE_NUMBER",
+      "fixture_b64u": "eyJuIjoxZTk5OTl9",
+      "fixture_sha256": "330cee657e3722ece0c9b6de59398b29cd656b20c7eaaf544c8f7d1310d51d1e",
+      "expected": "REJECT_E_JSON_NONFINITE"
+    }
+  ],
+  "operational_execution": {
+    "cases_executed": 0,
+    "external_authority_calls": 0,
+    "status": "SPECIFIED_EXECUTABLE_NOT_EXECUTED"
+  }
+}

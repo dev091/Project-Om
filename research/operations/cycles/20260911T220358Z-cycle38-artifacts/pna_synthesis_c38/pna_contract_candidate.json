@@ -1,0 +1,237 @@
+{
+  "schema_version": "0.1.0-candidate",
+  "contract_id": "PNA-WATER-IDENTITY-v1-candidate",
+  "status": "PROPOSED_NOT_IMPLEMENTED_NOT_ACCEPTED_NOT_FROZEN",
+  "question": "Specify elemental, isotope and atomic identity fields required for the first water benchmark without implying nuclear transformation.",
+  "evaluation_boundary": {
+    "benchmark_id": "water-reference-1mol-v1",
+    "model_kind": "analytical_reference_ledger",
+    "reference_temperature": {"value": "298.15", "unit": "K"},
+    "reference_pressure": {"value": "1", "unit": "bar"},
+    "reaction_extent": {"value": "1", "unit": "mol_H2O_stipulated_endpoint"},
+    "physical_sample_present": false,
+    "physical_device_present": false,
+    "physical_execution": false,
+    "measured_data_this_run": null
+  },
+  "process": {
+    "process_class": "CHEMICAL_REARRANGEMENT",
+    "feedstock_basis": "EXISTING_H2_AND_O2",
+    "equation": "H2(g) + 0.5 O2(g) -> H2O(l)",
+    "matter_creation_claim": false,
+    "nuclear_transformation_claim": false,
+    "transmutation_required": false,
+    "nuclear_reaction_equation": null,
+    "nuclear_Q_value": null,
+    "radiation_products": [],
+    "isotope_exchange_status": "UNRESOLVED",
+    "validation_rule": "Reject CHEMICAL_REARRANGEMENT if any atomic number Z, mass number A, nuclear state, or resolved boundary nuclide inventory changes. Unknown nuclides produce NOT_EVALUATED, never PASS."
+  },
+  "elements": [
+    {
+      "element_id": "EL:H",
+      "symbol": "H",
+      "name": "hydrogen",
+      "atomic_number_Z": 1,
+      "identity_source_ids": ["SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024"]
+    },
+    {
+      "element_id": "EL:O",
+      "symbol": "O",
+      "name": "oxygen",
+      "atomic_number_Z": 8,
+      "identity_source_ids": ["SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024"]
+    }
+  ],
+  "species": [
+    {
+      "species_id": "SP:H2:GAS",
+      "formula": "H2",
+      "phase": "gas",
+      "role": "reactant",
+      "stoichiometric_coefficient": {"numerator": -1, "denominator": 1},
+      "amount": {"value": "1", "unit": "mol"},
+      "net_charge_e": 0,
+      "element_inventory_per_entity": [{"element_id": "EL:H", "multiplicity": 2}],
+      "total_nuclear_charge_e": 2,
+      "total_electron_count_if_declared_neutral": 2,
+      "isotope_status": "UNRESOLVED"
+    },
+    {
+      "species_id": "SP:O2:GAS",
+      "formula": "O2",
+      "phase": "gas",
+      "role": "reactant",
+      "stoichiometric_coefficient": {"numerator": -1, "denominator": 2},
+      "amount": {"value": "0.5", "unit": "mol"},
+      "net_charge_e": 0,
+      "element_inventory_per_entity": [{"element_id": "EL:O", "multiplicity": 2}],
+      "total_nuclear_charge_e": 16,
+      "total_electron_count_if_declared_neutral": 16,
+      "isotope_status": "UNRESOLVED"
+    },
+    {
+      "species_id": "SP:H2O:LIQUID",
+      "formula": "H2O",
+      "phase": "liquid",
+      "role": "product",
+      "stoichiometric_coefficient": {"numerator": 1, "denominator": 1},
+      "amount": {"value": "1", "unit": "mol"},
+      "net_charge_e": 0,
+      "element_inventory_per_entity": [
+        {"element_id": "EL:H", "multiplicity": 2},
+        {"element_id": "EL:O", "multiplicity": 1}
+      ],
+      "total_nuclear_charge_e": 10,
+      "total_electron_count_if_declared_neutral": 10,
+      "isotope_status": "UNRESOLVED"
+    }
+  ],
+  "isotope_state": {
+    "status": "UNRESOLVED",
+    "allowed_statuses": ["UNRESOLVED", "REFERENCE_RANGE_ONLY", "SAMPLE_MEASURED", "MODELED"],
+    "sample_id": null,
+    "sample_origin": null,
+    "sample_chain_of_custody": null,
+    "measurement_method_id": null,
+    "calibration_id": null,
+    "reference_material_id": null,
+    "mass_number_A": null,
+    "neutron_number_N": null,
+    "nuclide_symbol": null,
+    "nuclear_state": null,
+    "isomer_index": null,
+    "relative_atomic_mass": null,
+    "nuclide_amount_fractions": null,
+    "isotope_ratio_values": null,
+    "fractionation_model": null,
+    "isotopologue": null,
+    "input_nuclide_ledger": null,
+    "output_nuclide_ledger": null,
+    "neutron_inventory": null,
+    "null_lock_rule": "When status is UNRESOLVED, every isotope, nuclide, neutron, nuclear-state, isotopologue, fraction, assay and nuclide-ledger field above must remain null. Conventional molar mass and reference abundance ranges cannot unlock them.",
+    "measured_transition_requirements": [
+      "stable sample and lot identity with custody",
+      "measurand, matrix, acquisition timestamp, method and instrument provenance",
+      "calibration and reference-material identity",
+      "raw-data content hash and method version",
+      "ratios or amount fractions with units, standard uncertainty, coverage metadata and covariance where material",
+      "pre-registered normalization tolerance and decision rule",
+      "consistent explicit nuclides with integer A >= Z, N = A - Z and nuclear state"
+    ]
+  },
+  "reference_context_not_sample_identity": {
+    "standard_atomic_weight_intervals": {
+      "H": {"interval": ["1.00784", "1.00811"], "unit": "1", "source_id": "SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024"},
+      "O": {"interval": ["15.99903", "15.99977"], "unit": "1", "source_id": "SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024"}
+    },
+    "representative_isotope_amount_fraction_intervals": {
+      "H-1": ["0.99972", "0.99999"],
+      "H-2": ["0.00001", "0.00028"],
+      "O-16": ["0.99738", "0.99776"],
+      "O-17": ["0.000367", "0.000400"],
+      "O-18": ["0.00187", "0.00222"],
+      "unit": "mol/mol",
+      "source_id": "SRC:PNA:RECOVERY:C38:CIAAW-ISO-2024"
+    },
+    "assignment_rule": "REFERENCE_RANGE_ONLY data must never be treated as SAMPLE_MEASURED or used to select H2-16O, exclude tritium in an arbitrary sample, or claim nuclide conservation."
+  },
+  "derived_analytical_inventory": {
+    "classification": "DERIVED_EXACT_ARITHMETIC_CONDITIONAL_ON_DECLARATIONS",
+    "input_H_atom_amount": {"value": "2", "unit": "mol-atoms"},
+    "output_H_atom_amount": {"value": "2", "unit": "mol-atoms"},
+    "input_O_atom_amount": {"value": "1", "unit": "mol-atoms"},
+    "output_O_atom_amount": {"value": "1", "unit": "mol-atoms"},
+    "element_residual": {"H": {"value": "0", "unit": "mol-atoms"}, "O": {"value": "0", "unit": "mol-atoms"}},
+    "formula_entities": {"value": "6.02214076e23", "unit": "entities", "basis": "exact_SI_Avogadro_constant"},
+    "H_atom_entities": {"value": "1.204428152e24", "unit": "atoms"},
+    "O_atom_entities": {"value": "6.02214076e23", "unit": "atoms"},
+    "total_nuclei": {"value": "1.806642228e24", "unit": "nuclei", "isotope_independent": true},
+    "total_protons": {"value": "6.022140760e24", "unit": "protons", "basis": "evaluated_Z_and_declared_stoichiometry"},
+    "total_electrons_if_all_species_declared_neutral": {"value": "6.022140760e24", "unit": "electrons"},
+    "neutrons": null,
+    "nuclide_balance": "NOT_EVALUATED"
+  },
+  "resource_and_energy_accounting": {
+    "chemical_reference_enthalpy": {
+      "value": "-285.830",
+      "unit": "kJ/mol_H2O",
+      "uncertainty_plus_minus": "0.040",
+      "uncertainty_unit": "kJ/mol_H2O",
+      "classification": "evaluated_thermochemical_reference_not_measured_this_run",
+      "source_id": "SRC-WAT-001"
+    },
+    "conventional_formula_molar_mass": {
+      "H2O": "18.0153",
+      "unit": "g/mol",
+      "classification": "rounded_chemical_accounting_only_not_nuclide_mass"
+    },
+    "physical_conversion": null,
+    "physical_yield": null,
+    "rate": null,
+    "purity": null,
+    "minimum_electricity": {"value": null, "unit": "kJ"},
+    "device_energy": {"value": null, "unit": "kJ"},
+    "upstream_energy": {"value": null, "unit": "kJ"},
+    "feedstock_production_energy": {"value": null, "unit": "kJ"},
+    "emissions": {"value": null, "unit": "kg_CO2e"},
+    "equipment_and_consumables": null,
+    "rule": "The evaluated reaction enthalpy is not a device-energy requirement, practical energy balance, yield measurement, or resource estimate. Unknown physical/resource quantities remain null."
+  },
+  "receipts": {
+    "element_balance": "PASS_DERIVED",
+    "whole_species_charge_balance": "PASS_DERIVED_IF_TYPED_NEUTRAL_DECLARATIONS_AUTHENTICATED",
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "nuclear_transformation": "NOT_CLAIMED_AND_NOT_EVIDENCED",
+    "physical_execution": "NONE",
+    "generic_contract_behavior": "FAIL_OPEN_12_OF_12_INVALID_ATTACKS_ACCEPTED",
+    "strict_water_fixture_behavior": "FAIL_CLOSED_12_OF_12_INVALID_ATTACKS_REJECTED",
+    "contract_implementation": "ABSENT",
+    "scientific_acceptance": "REJECTED",
+    "freeze": "REJECTED"
+  },
+  "mandatory_fail_closed_rules": [
+    {"rule_id": "PNA-RULE-001", "rule": "Reject any symbol, canonical name and atomic-number Z mismatch."},
+    {"rule_id": "PNA-RULE-002", "rule": "Reject any formula whose parsed element multiplicities disagree with the typed inventory."},
+    {"rule_id": "PNA-RULE-003", "rule": "Reject non-integer charge_e and any electron-count assertion unequal to sum(Z*multiplicity)-net_charge_e."},
+    {"rule_id": "PNA-RULE-004", "rule": "Under UNRESOLVED, reject any non-null isotope/nuclide/isotopologue/neutron/sample-assay field."},
+    {"rule_id": "PNA-RULE-005", "rule": "For resolved nuclides require integer A >= Z, N=A-Z, consistent element/nuclide/state identity and source-linked evaluated mass."},
+    {"rule_id": "PNA-RULE-006", "rule": "Never silently normalize isotope fractions; require one basis, uncertainty and a preregistered decision rule."},
+    {"rule_id": "PNA-RULE-007", "rule": "Reject CHEMICAL_REARRANGEMENT if Z, A or nuclear state changes, or if nuclear equation, Q-value or radiation products are populated."},
+    {"rule_id": "PNA-RULE-008", "rule": "Issue element, charge and nuclide receipts separately; NOT_EVALUATED must not coerce to PASS."},
+    {"rule_id": "PNA-RULE-009", "rule": "Canonicalize source identity; aliases of one record do not count as independent evidence."},
+    {"rule_id": "PNA-RULE-010", "rule": "Reject promotion when source/run/artifact binding, content hash or explicit hash-unavailable state, evidence modality, assumptions or falsifier are absent."},
+    {"rule_id": "PNA-RULE-011", "rule": "Caller-provided evidence grades cannot bypass domain validation, contradiction checks or exact-head review."},
+    {"rule_id": "PNA-RULE-012", "rule": "Any physical-scope collision routes to Mahesh and remains blocked by this digital-only candidate."}
+  ],
+  "evidence_modality_separation": {
+    "evaluated_or_defined": [
+      "CIAAW element Z and normal-material atomic-weight/isotope reference intervals",
+      "NIST nuclide relative atomic masses",
+      "BIPM exact Avogadro constant",
+      "NIST evaluated water thermochemistry"
+    ],
+    "measured_this_run": [],
+    "derived_or_modeled": [
+      "element balances, entity counts, total nuclear charge and conditional electron counts",
+      "analytical thermochemical ledger output"
+    ],
+    "software_behavior": [
+      "13/13 focused water tests pass in predecessor recovery",
+      "strict fixture rejects 12/12 PNA attacks",
+      "generic surfaces accept 12/12 invalid PNA attacks"
+    ],
+    "forbidden_inference": "No evaluated datum, derived arithmetic or software pass establishes a measured sample, nuclear transformation, matter creation, device feasibility or practical production."
+  },
+  "source_ids": [
+    "SRC:PNA:RECOVERY:C38:CIAAW-SAW-2024",
+    "SRC:PNA:RECOVERY:C38:CIAAW-ISO-2024",
+    "SRC:PNA:RECOVERY:C38:NIST-H",
+    "SRC:PNA:RECOVERY:C38:NIST-O",
+    "SRC:PNA:RECOVERY:C38:BIPM-MOLE",
+    "SRC:PNA:RECOVERY:C38:IUPAC-PERIODIC",
+    "SRC-WAT-001",
+    "SRC-WAT-007"
+  ]
+}

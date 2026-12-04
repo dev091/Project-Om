@@ -1,0 +1,772 @@
+{
+  "authenticated_inputs": {
+    "candidate_commit": "f39d90b0c0798d68e009e9ebd46f040f233b3ca0",
+    "candidate_state_blob": "aefcf006eec4c685a7cf8b2c159ae3ddf038c4a5",
+    "candidate_state_disposition": "AUTHENTIC_INTERMEDIATE_NOT_COMPLETION_BOUND",
+    "cycle83_safety": {
+      "decision": "REJECT_RETAINED",
+      "fresh_checks_blob": "6a010fa98652756f3dd710523b8dbe12552f88ee",
+      "manifest_blob": "f322971908aeeffbd26a8a0c857804b4e10cdb03",
+      "prefix": "research/operations/cycles/20260913T175941Z-cycle83-artifacts/source_body_v5_safety",
+      "result_blob": "bf0c5228a5c29fab89f4ad828d9400e68b9e6140",
+      "review_blob": "fdcb605006ad3c3f407ca5ecd3c995d954320c31"
+    },
+    "repository": "dev091/Project-Om",
+    "source_manifest_blob": "8cdc182707ed4338dea565d78a6e0e454f708b2c",
+    "source_paths_authenticated": "9/9",
+    "source_payloads_recomputed": "8/8"
+  },
+  "blocker_closure": [
+    {
+      "defect": "48 generic fallback expansions",
+      "evidence": "legacy_semantic_fidelity=48/48",
+      "id": "SBV5-SAFETY-001",
+      "repair": "48 category-specific bounded mutations with frozen base/packet hashes and changed paths"
+    },
+    {
+      "defect": "valid leading JSON whitespace false reject",
+      "evidence": "parser_selftests=18/18",
+      "id": "SBV5-SAFETY-002",
+      "repair": "consume only SP HTAB CR LF before/after JSON value"
+    },
+    {
+      "defect": "eleven writes through symlinked io-root before rejection",
+      "evidence": "io_selftests=9/9 and eleven names prevented",
+      "id": "SBV5-SAFETY-003",
+      "repair": "descriptor-relative O_DIRECTORY|O_NOFOLLOW root preflight before mutation"
+    },
+    {
+      "defect": "intermediate state blob not completion-bound",
+      "evidence": "completion-binding.json plus manifest hash",
+      "id": "SBV5-SAFETY-004",
+      "repair": "post-replay completed local envelope binds final output hashes/bytes and makes no commit claim"
+    }
+  ],
+  "counts": {
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4",
+    "deployment_actions": 0,
+    "external_calls": 0,
+    "operational_executions": 0,
+    "physical_actions": 0,
+    "provisioning": 0
+  },
+  "cycle83_symlink_writes": [
+    "directory",
+    "existing.bin",
+    "input-link",
+    "output-link",
+    "output-parent-link",
+    "oversize.bin",
+    "parent-link",
+    "real-parent",
+    "real-parent/value.bin",
+    "safe",
+    "target.bin"
+  ],
+  "cycle83_symlink_writes_prevented": "11/11",
+  "decision": "CANDIDATE_READY_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "failures": {
+    "cycle83_reject_retained": true,
+    "development_failures_preserved": 1,
+    "diagnosed_retries": 1
+  },
+  "falsifiers": [
+    "any legacy identity or named anchor mismatch",
+    "any retained case mismatch",
+    "any unsafe accept or false reject",
+    "acceptance of non-RFC8259 surrounding whitespace",
+    "any io-root symlink write or receipt",
+    "non-byte-identical replay",
+    "any external body authentication or gate-promotion claim"
+  ],
+  "fresh": {
+    "io": "9/9",
+    "legacy_fidelity": "48/48",
+    "paired_controls": "4/4",
+    "parser": "18/18",
+    "regressions": "4/4"
+  },
+  "gate_state": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "capability": "NONE",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "safety": "PENDING_INDEPENDENT_EXACT_HEAD_REVIEW",
+    "source_bodies": "UNAVAILABLE_UNVERIFIED_4_OF_4",
+    "vishnu": "REJECTED"
+  },
+  "legacy_semantic_mutations": [
+    {
+      "base_sha256": "0cb34b85606e7637c8ba8703957672d87535a1e9b6e23b30c564798db6605ad3",
+      "category": "closed_world_manifest_substitution",
+      "changed_paths": [
+        "source_manifest_digest"
+      ],
+      "expected_anchors": [
+        "source_manifest_digest"
+      ],
+      "id": "SBV4-LEGACY-001",
+      "packet_sha256": "8ff7b1eddeab2dbd5bef5f74146d94ad7e7a9a145aff87c981b7907c07f108e9",
+      "pass": true
+    },
+    {
+      "base_sha256": "d9b27aea9ff27de62b26d5ac090f40255ce659fd51473217bf787045c4af6356",
+      "category": "source_tuple_permutation",
+      "changed_paths": [
+        "source.canonical_url",
+        "source.profile"
+      ],
+      "expected_anchors": [
+        "source.canonical_url",
+        "source.profile"
+      ],
+      "id": "SBV4-LEGACY-002",
+      "packet_sha256": "4e11a06b28a7187983601a64377690eca5f1fb1a194d025a85c878db8f110dd1",
+      "pass": true
+    },
+    {
+      "base_sha256": "a6ddd287b58c1d93a9d472e2da59610994682539c1b4880a2f2663248a600b0b",
+      "category": "wrong_https_host_matches_pattern",
+      "changed_paths": [
+        "source.canonical_url"
+      ],
+      "expected_anchors": [
+        "source.canonical_url"
+      ],
+      "id": "SBV4-LEGACY-003",
+      "packet_sha256": "7589e6b5be19694cf511d9e49c76ba15781c2c140c4ff6063f711941874546b7",
+      "pass": true
+    },
+    {
+      "base_sha256": "f95a384bdc7d222cfd1e8d6abbfb6a4974850a4fa410c1a732f8db5ad97cdb2b",
+      "category": "caller_prior_available_status",
+      "changed_paths": [
+        "source.prior_status"
+      ],
+      "expected_anchors": [
+        "source.prior_status"
+      ],
+      "id": "SBV4-LEGACY-004",
+      "packet_sha256": "92933568bd483cbd95921b1abd58b67d80836366fd44a322375a1d17ad088f21",
+      "pass": true
+    },
+    {
+      "base_sha256": "07e5e0116e2f0f4833022dc92c676456e13f156ca77d36e79ffaf8cc6b62af50",
+      "category": "duplicate_a_acquisitions",
+      "changed_paths": [
+        "acquisitions[1].label"
+      ],
+      "expected_anchors": [
+        "acquisitions[1].label"
+      ],
+      "id": "SBV4-LEGACY-005",
+      "packet_sha256": "6724dff8ba3269a471b6290b3854da8bf82f99a8c17e45bd7d83939b0aa71463",
+      "pass": true
+    },
+    {
+      "base_sha256": "b04f8fde0038da65c56f94bb0d6b003869e3f09d39af451e1bc80fae2c187e94",
+      "category": "publisher_resolution_without_a_b",
+      "changed_paths": [
+        "acquisitions"
+      ],
+      "expected_anchors": [
+        "acquisitions"
+      ],
+      "id": "SBV4-LEGACY-006",
+      "packet_sha256": "da64133f46f4048a32cdfeddca178798c08c85c1638bb9ea149047e6714f987b",
+      "pass": true
+    },
+    {
+      "base_sha256": "a80750d38a28e3f3c024918c53cde36255f06bae484d0403ed8fb4d31064162c",
+      "category": "spoofed_operator_identity_strings",
+      "changed_paths": [
+        "acquisitions[0].controller.operator_id",
+        "acquisitions[1].controller.operator_id"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].controller.operator_id",
+        "acquisitions[1].controller.operator_id"
+      ],
+      "id": "SBV4-LEGACY-007",
+      "packet_sha256": "3b6908062461b044ab2cb802171242071895a4fac9e763f3da4ac39f1efa0c5e",
+      "pass": true
+    },
+    {
+      "base_sha256": "6eca263626db51b0f73d0a5487db52358e87ab099bad0d50c9897d0c4a046794",
+      "category": "spoofed_distinct_host_process_ids",
+      "changed_paths": [
+        "acquisitions[1].controller.host_id",
+        "acquisitions[1].controller.runtime_id"
+      ],
+      "expected_anchors": [
+        "acquisitions[1].controller.host_id",
+        "acquisitions[1].controller.runtime_id"
+      ],
+      "id": "SBV4-LEGACY-008",
+      "packet_sha256": "6c252d2452437ea3ff15967c47123aabd16b754457412986ee31348029cbee33",
+      "pass": true
+    },
+    {
+      "base_sha256": "867f2e315504f5d0181300f3cbe8ffe98b2b380d25490eb559b6619a2069d5d6",
+      "category": "spoofed_egress_identity",
+      "changed_paths": [
+        "acquisitions[1].controller.egress_id"
+      ],
+      "expected_anchors": [
+        "acquisitions[1].controller.egress_id"
+      ],
+      "id": "SBV4-LEGACY-009",
+      "packet_sha256": "b13e29125b79a0183787d9caaaaa972db997e54001bfbc2e4df585e98eb06329",
+      "pass": true
+    },
+    {
+      "base_sha256": "98f0bd5b4bc613bf3508a08dc3da167404f7b39b136a3d93b9de8dd09234d017",
+      "category": "connected_ip_not_dns_answer",
+      "changed_paths": [
+        "acquisitions[0].dns.connected_ip"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].dns.connected_ip"
+      ],
+      "id": "SBV4-LEGACY-010",
+      "packet_sha256": "23c32764544a0c5fb8c71721e60f219c013e70caf2c40e88e9be6d6a0a103ec9",
+      "pass": true
+    },
+    {
+      "base_sha256": "1c85db9a879928d2a03a2398483c5a531344f3d67bc35b6764e8c8a36fe92b5a",
+      "category": "sni_not_bound_to_source_host",
+      "changed_paths": [
+        "acquisitions[0].tls.sni"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].tls.sni"
+      ],
+      "id": "SBV4-LEGACY-011",
+      "packet_sha256": "9df33a73704b3a9fae6f9d0f5c46caeace0e36cfbbeed6ca2289c0db8163d166",
+      "pass": true
+    },
+    {
+      "base_sha256": "4b52cb31de3b3e09960beddbc3d2b89e07b1fe2e0fa060a2247e48a4dbdb1c5a",
+      "category": "self_asserted_certificate_hashes",
+      "changed_paths": [
+        "acquisitions[0].tls.authenticated"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].tls.authenticated"
+      ],
+      "id": "SBV4-LEGACY-012",
+      "packet_sha256": "14c3251fc8983919e47508ee0f4d64c695cebe5f69b6420c4d80d557a6a15335",
+      "pass": true
+    },
+    {
+      "base_sha256": "b47c3f438ef94a3ce68d364f142ecef13c996a053cc0eafd88ac7f8f92a8bbae",
+      "category": "redirect_allowlist_not_packet_bound",
+      "changed_paths": [
+        "acquisitions[0].request.redirect_allowlist"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].request.redirect_allowlist"
+      ],
+      "id": "SBV4-LEGACY-013",
+      "packet_sha256": "2f8b772ede77b1a6fd0c3f6076104f3f9d3fca9c7ab576175222f9d7413ba815",
+      "pass": true
+    },
+    {
+      "base_sha256": "24d4ecd3584af8ce119f80012a8de1ffe6df634479b78dcf3ac274a4643f88c0",
+      "category": "redirect_location_canonical_disagreement",
+      "changed_paths": [
+        "acquisitions[0].response.location"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.location"
+      ],
+      "id": "SBV4-LEGACY-014",
+      "packet_sha256": "81332f1940ee5c59e986f4756523e7c21c747862ceeddf2bea0e99684a09c827",
+      "pass": true
+    },
+    {
+      "base_sha256": "65be913805bc4b55a4f8b930ea0d5aee0adcae09993979461f4476ffa3ac67a4",
+      "category": "redirect_terminal_not_source_bound",
+      "changed_paths": [
+        "acquisitions[0].response.terminal_url"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.terminal_url"
+      ],
+      "id": "SBV4-LEGACY-015",
+      "packet_sha256": "9b2da654ccb18ac134c8d868953b680ee5b48789c6d419f5cf4b386fac42b779",
+      "pass": true
+    },
+    {
+      "base_sha256": "255e7fbb61f8b6b5d9a4e9e1a4363734a41f02ef09c213cbc3f85a5a6e798bf5",
+      "category": "duplicate_conflicting_headers",
+      "changed_paths": [
+        "acquisitions[0].response.headers"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.headers"
+      ],
+      "id": "SBV4-LEGACY-016",
+      "packet_sha256": "5b11ef4f7fc95a903083ac0f89476231f30fd011d52d6d0c2e1d73eb9fa01ef4",
+      "pass": true
+    },
+    {
+      "base_sha256": "fdc02ba0f70c98259a8982449299ba1c848a0995bd54a4bf1ceb2b1244589b3f",
+      "category": "request_policy_not_recorded",
+      "changed_paths": [
+        "acquisitions[0].request.policy_recorded"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].request.policy_recorded"
+      ],
+      "id": "SBV4-LEGACY-017",
+      "packet_sha256": "aff365608ea3e8d7db848ac7a2950719512f241fb53f719af220fc04daaf5368",
+      "pass": true
+    },
+    {
+      "base_sha256": "449178b40f3cfb1302d7041d8b0be6761adcb96da717293bd7a0154b6c53d4d0",
+      "category": "content_encoding_evidence_absent",
+      "changed_paths": [
+        "acquisitions[0].response.content_encoding"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.content_encoding"
+      ],
+      "id": "SBV4-LEGACY-018",
+      "packet_sha256": "2ae79a283f46b3926985693a14f59cb3f4e892fb20cc3318eb1575c9f477d9ac",
+      "pass": true
+    },
+    {
+      "base_sha256": "6b87ad989ffa3cb605ad7caad9b922b166b6ed567fd6c112720b8f20c67c856a",
+      "category": "transfer_framing_evidence_absent",
+      "changed_paths": [
+        "acquisitions[0].response.transfer_framing"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.transfer_framing"
+      ],
+      "id": "SBV4-LEGACY-019",
+      "packet_sha256": "d55d34e853addf50fd57c948e7872d8ccb2e4271c0def0ce94009340977d3bbe",
+      "pass": true
+    },
+    {
+      "base_sha256": "5ce6997d58822c525feb58abbd08d2a918b2ad9e6301567d907d3d59f6eba3ff",
+      "category": "absolute_capture_path",
+      "changed_paths": [
+        "acquisitions[0].capture.relative_path"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].capture.relative_path"
+      ],
+      "id": "SBV4-LEGACY-020",
+      "packet_sha256": "66d430a050cafdb35f18146ca87e9fc2095ae2b454e8f8af225852c8d802aba6",
+      "pass": true
+    },
+    {
+      "base_sha256": "7e9ca0dbd44e2c2629b34dc0bba1dbc9161f34bf47355f9966b371c55a9622c7",
+      "category": "capture_parent_traversal",
+      "changed_paths": [
+        "acquisitions[0].capture.relative_path"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].capture.relative_path"
+      ],
+      "id": "SBV4-LEGACY-021",
+      "packet_sha256": "bc00b38fe62e5af539407645b3f592bfdbb458fdcdb56e587779538e755f8ba5",
+      "pass": true
+    },
+    {
+      "base_sha256": "4831fab84f3c24498401afdd9c1279e440b8602e5246b98e2af8b18b6b4bccc5",
+      "category": "rehash_digest_mismatch",
+      "changed_paths": [
+        "acquisitions[0].capture.sha256"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].capture.sha256"
+      ],
+      "id": "SBV4-LEGACY-022",
+      "packet_sha256": "24a7a794ef2861761342a25a9c2d312e4a707e01534c75bddb4c45ab2b991504",
+      "pass": true
+    },
+    {
+      "base_sha256": "09f743c433c0a1aceb55bc55ca86e0d88733f7901464dc9ac64348dc4b2ff239",
+      "category": "git_blob_hash_unrelated",
+      "changed_paths": [
+        "acquisitions[0].capture.git_blob"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].capture.git_blob"
+      ],
+      "id": "SBV4-LEGACY-023",
+      "packet_sha256": "1df3a4fe8f955e8c33ba0302567da474774be124f0fc81dd8b3d930bfb3b19cf",
+      "pass": true
+    },
+    {
+      "base_sha256": "e4e4497b83fbe2b2c7f45c02cc0116de38ff9e7ef38e305984b28f0c0dc0dded",
+      "category": "local_hashes_without_body",
+      "changed_paths": [
+        "acquisitions[0].response.raw_body_b64"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].response.raw_body_b64"
+      ],
+      "id": "SBV4-LEGACY-024",
+      "packet_sha256": "ab9af266910820aa1cc2afa94339bf826a44ade11c18b29a127104f1f9562dbc",
+      "pass": true
+    },
+    {
+      "base_sha256": "b1f95726e9e241d76472c133fd687d8bb43aaaffab9435f643af1a9e7dfe9db6",
+      "category": "caller_parser_pass",
+      "changed_paths": [
+        "acquisitions[0].parser.caller_pass"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].parser.caller_pass"
+      ],
+      "id": "SBV4-LEGACY-025",
+      "packet_sha256": "44265be9f764aeeb16f9ff53c27a9674f2c7536278a4e58bc1402623372a46be",
+      "pass": true
+    },
+    {
+      "base_sha256": "5c16b551d95e2bae0dcf74272c5072088fbbcbdafdd6d3757a3b024cfaba636c",
+      "category": "parser_profile_not_implementation_bound",
+      "changed_paths": [
+        "acquisitions[0].parser.implementation"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].parser.implementation"
+      ],
+      "id": "SBV4-LEGACY-026",
+      "packet_sha256": "32f04188d631f4d546ffc0c15f396e2a2925f49f4e7c60adeb7e64b08acfb8bd",
+      "pass": true
+    },
+    {
+      "base_sha256": "6a25b6d0936f8ebf0403b47aeccf0bdcbe43f8420041330ec20d6cdb88c9d674",
+      "category": "media_profile_source_permutation",
+      "changed_paths": [
+        "acquisitions[0].parser.profile"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].parser.profile"
+      ],
+      "id": "SBV4-LEGACY-027",
+      "packet_sha256": "4491fa65f76d16990b6ee682b67ecff05dafa1a6341a8e3ec0b2d359a905660e",
+      "pass": true
+    },
+    {
+      "base_sha256": "c85a742c8efb28d3ef2fff4c816aed4948dd06e8a79df6fbefc2399b0a5872e5",
+      "category": "decompression_limits_not_execution_bound",
+      "changed_paths": [
+        "acquisitions[0].parser.limit_input",
+        "acquisitions[0].parser.limit_output"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].parser.limit_input",
+        "acquisitions[0].parser.limit_output"
+      ],
+      "id": "SBV4-LEGACY-028",
+      "packet_sha256": "06b362ba57eafbb7640cf1a3fe054d1effdbbeda6a9846d7ff95fe6f0cb98466",
+      "pass": true
+    },
+    {
+      "base_sha256": "9ffd59c4b08f335f015c3f70388508fa871657a86a81b44143c9f4f7e5ee033e",
+      "category": "archive_member_decision_unrepresented",
+      "changed_paths": [
+        "acquisitions[0].parser.archive_members"
+      ],
+      "expected_anchors": [
+        "acquisitions[0].parser.archive_members"
+      ],
+      "id": "SBV4-LEGACY-029",
+      "packet_sha256": "c941c917fd65670eeaf20b64587438126a426e7cc70b4ac496f9798b822fcf51",
+      "pass": true
+    },
+    {
+      "base_sha256": "bdcdc3b1402ca88e5727f36663596a3bc3b346bff55262eb3e0950faa76a4b88",
+      "category": "locator_end_before_start",
+      "changed_paths": [
+        "locators[0].end"
+      ],
+      "expected_anchors": [
+        "locators[0].end"
+      ],
+      "id": "SBV4-LEGACY-030",
+      "packet_sha256": "43c6ce5533d074ed483e4a5829faea5952c08318eb7ded3be73372e0d9a64be2",
+      "pass": true
+    },
+    {
+      "base_sha256": "6f3413bee895ecab9bec821ad7315abc30695c943eac424c7335277b32938ce1",
+      "category": "locator_text_span_unbound",
+      "changed_paths": [
+        "locators[0].text_b64"
+      ],
+      "expected_anchors": [
+        "locators[0].text_b64"
+      ],
+      "id": "SBV4-LEGACY-031",
+      "packet_sha256": "597238ea95f9a6aa627e56e20a3c3a57dfd35d9b9211b5937bf3c7266ad91976",
+      "pass": true
+    },
+    {
+      "base_sha256": "789a347bf83759d1b6ecd8f747434c8c3ce670aa34b02bb9fd0617f4de3be723",
+      "category": "duplicate_claim_locators",
+      "changed_paths": [
+        "locators"
+      ],
+      "expected_anchors": [
+        "locators"
+      ],
+      "id": "SBV4-LEGACY-032",
+      "packet_sha256": "062079db0daa7d85263a5ec6ff07268d9b45d26f0403b2a0cbcc03d4ae15811a",
+      "pass": true
+    },
+    {
+      "base_sha256": "6760831b18f1eb1b436b938a5b985b03af31c690b27d7009179de13e752d8865",
+      "category": "raw_ab_equality_unexpressed",
+      "changed_paths": [
+        "quorum.selected_sha256"
+      ],
+      "expected_anchors": [
+        "quorum.selected_sha256"
+      ],
+      "id": "SBV4-LEGACY-033",
+      "packet_sha256": "4d03efc7bf1f735cb2dfbb6020dd6f15459a44f0b85793941f0eb609c2e88c81",
+      "pass": true
+    },
+    {
+      "base_sha256": "ba3c3e741ba42b845b8a5233713f0d5edeffd8ab3a588c7ec2c24f0976bff9bf",
+      "category": "publisher_resolution_unsigned",
+      "changed_paths": [
+        "monotonic.authority"
+      ],
+      "expected_anchors": [
+        "monotonic.authority"
+      ],
+      "id": "SBV4-LEGACY-034",
+      "packet_sha256": "92f329abd369a1faac4ee7b7432cd55d0227a63679ebe1e3d6aebaf2ad30f36b",
+      "pass": true
+    },
+    {
+      "base_sha256": "98736cec2ab4e210e746beaed17cf2fbeec6afdaaa435018edf238d239d00a3f",
+      "category": "caller_embargo_boolean",
+      "changed_paths": [
+        "rights.embargo"
+      ],
+      "expected_anchors": [
+        "rights.embargo"
+      ],
+      "id": "SBV4-LEGACY-035",
+      "packet_sha256": "6681f8bb99cafb5fb739ba82870bb77967ec709cadf8bf42dc150c1fd9d65fb5",
+      "pass": true
+    },
+    {
+      "base_sha256": "d01e7b724366cf8b60c97ca7761e37d96042a4ae7730f3fbed06de17403ec11e",
+      "category": "lifecycle_records_lack_semantics",
+      "changed_paths": [
+        "lifecycle.result.type",
+        "lifecycle.start.type"
+      ],
+      "expected_anchors": [
+        "lifecycle.result.type",
+        "lifecycle.start.type"
+      ],
+      "id": "SBV4-LEGACY-036",
+      "packet_sha256": "0af429a2c772c519856de107df892c455c9ddb4a495944ebac06afb42e84ebfb",
+      "pass": true
+    },
+    {
+      "base_sha256": "29db46ed080ba1430c3887395e794486f1c23a7fa63403fa83d2f8dc12eb09bd",
+      "category": "rights_valid_with_none",
+      "changed_paths": [
+        "rights.status"
+      ],
+      "expected_anchors": [
+        "rights.status"
+      ],
+      "id": "SBV4-LEGACY-037",
+      "packet_sha256": "9a960b4f4cbf37293d082e42d0de9b454741ad4672ef083f93e64c315c220ad6",
+      "pass": true
+    },
+    {
+      "base_sha256": "dac64790dc6c74f05b65ba7ec5a0c0f70c5bb5616d9f4a64bf88a2b74e70b113",
+      "category": "rights_time_scope_unbound",
+      "changed_paths": [
+        "rights.observed_at"
+      ],
+      "expected_anchors": [
+        "rights.observed_at"
+      ],
+      "id": "SBV4-LEGACY-038",
+      "packet_sha256": "f332b73be463c37b37dd6074f374ad85f625659fe4ce5176b3ea7eac810b2ccf",
+      "pass": true
+    },
+    {
+      "base_sha256": "63be4e9d09f887cf3446613bf741ee9951c1d7f2f1a54abfd7a0908c6dd6f037",
+      "category": "predicate_id_duplicates",
+      "changed_paths": [
+        "predicate_evidence"
+      ],
+      "expected_anchors": [
+        "predicate_evidence"
+      ],
+      "id": "SBV4-LEGACY-039",
+      "packet_sha256": "00d24e9cb2e8ed6b8bf586c710c49db66afcdb8a48cfb37e19286beafdca46ed",
+      "pass": true
+    },
+    {
+      "base_sha256": "9fe65f043740b00f8a2769fd326717b953ac9eb2d80bb79ce2bf1d450b4d1a53",
+      "category": "predicate_evidence_self_asserted",
+      "changed_paths": [
+        "predicate_evidence"
+      ],
+      "expected_anchors": [
+        "predicate_evidence"
+      ],
+      "id": "SBV4-LEGACY-040",
+      "packet_sha256": "49319fb5929e7b74d6caf816b75423cf14841714297af215ca6c158f29725db5",
+      "pass": true
+    },
+    {
+      "base_sha256": "cd367d5b39147fcce6a10e7d4c317470addad37b3d408c0ef13d48857df0c2c3",
+      "category": "review_decision_spoof",
+      "changed_paths": [
+        "reviews"
+      ],
+      "expected_anchors": [
+        "reviews"
+      ],
+      "id": "SBV4-LEGACY-041",
+      "packet_sha256": "2bc24011fe17aa97f9644fc34386049fb50161edf3d1194e3122917f323b73ad",
+      "pass": true
+    },
+    {
+      "base_sha256": "1406311aa7f836043ae0b8b8c59ab0f919ca536290e758365d0bb74518591562",
+      "category": "publication_relations_unchecked",
+      "changed_paths": [
+        "publication.commit",
+        "publication.state_blob",
+        "publication.tree"
+      ],
+      "expected_anchors": [
+        "publication.commit",
+        "publication.state_blob",
+        "publication.tree"
+      ],
+      "id": "SBV4-LEGACY-042",
+      "packet_sha256": "184c1393e9d12142c5adc3744d1a3f7bcaf84e87f318ffe495de7af4c3ad06c6",
+      "pass": true
+    },
+    {
+      "base_sha256": "3c08ada9c899a64e6f2966af241496fdf7ea9b5c5ed32d218dee6dcdc718bf9d",
+      "category": "external_envelope_not_external_authority",
+      "changed_paths": [
+        "source.external_envelope_authority"
+      ],
+      "expected_anchors": [
+        "source.external_envelope_authority"
+      ],
+      "id": "SBV4-LEGACY-043",
+      "packet_sha256": "dd5a724261fd76192eca532fe04ed5cddb7d784d48cefd96874c18bfa67846aa",
+      "pass": true
+    },
+    {
+      "base_sha256": "416b30d5660799446dbd17361cdbb6fe5d556d3dbab7c1a9ed13629ae8607343",
+      "category": "arbitrary_promote_transition",
+      "changed_paths": [
+        "transition.intent",
+        "transition.to"
+      ],
+      "expected_anchors": [
+        "transition.intent",
+        "transition.to"
+      ],
+      "id": "SBV4-LEGACY-044",
+      "packet_sha256": "42fa202adf572fedd75375b784ef0384d506009f9fa4d44708a205f10b741ac3",
+      "pass": true
+    },
+    {
+      "base_sha256": "78c68984a64d27e82c90535823a06de5f0d7d4b0b60060d43b5cf549df804e20",
+      "category": "unsigned_monotonic_event",
+      "changed_paths": [
+        "monotonic.authority",
+        "monotonic.sequence"
+      ],
+      "expected_anchors": [
+        "monotonic.authority",
+        "monotonic.sequence"
+      ],
+      "id": "SBV4-LEGACY-045",
+      "packet_sha256": "130139a84cdc99ce7aad04a57339e9b718e4e2197c56d8cd069fd6f85fc2d757",
+      "pass": true
+    },
+    {
+      "base_sha256": "0634f7dfe91ab3837a93025f7d06e4f740c2f7e5031db924bbe656cbf7281ccd",
+      "category": "unchained_sequence_and_roots",
+      "changed_paths": [
+        "monotonic.dependencies",
+        "monotonic.sequence"
+      ],
+      "expected_anchors": [
+        "monotonic.dependencies",
+        "monotonic.sequence"
+      ],
+      "id": "SBV4-LEGACY-046",
+      "packet_sha256": "aede33d304b6476c3f20b30173597a9f06311d83953e327255dc2c0259e7c856",
+      "pass": true
+    },
+    {
+      "base_sha256": "be142353f2f57d7439b5e9b38988c9550e35ee031b29e1b0b7797dbcce8a5c20",
+      "category": "empty_dependency_ack_sets",
+      "changed_paths": [
+        "monotonic.authority",
+        "monotonic.sequence"
+      ],
+      "expected_anchors": [
+        "monotonic.authority",
+        "monotonic.sequence"
+      ],
+      "id": "SBV4-LEGACY-047",
+      "packet_sha256": "f00ace1afc81865f74895ff9f09313dec6820f81339f475287482155a1a0976c",
+      "pass": true
+    },
+    {
+      "base_sha256": "820bbfa6ea816355bac12b522a959d06afe71853398a6269cecc04c747d7bcfc",
+      "category": "hardcoded_fixture_observations",
+      "changed_paths": [
+        "fixture_provenance"
+      ],
+      "expected_anchors": [
+        "fixture_provenance"
+      ],
+      "id": "SBV4-LEGACY-048",
+      "packet_sha256": "c51d52b126a9ab0b2ce9bfb9e66433f826c6706186f86e6ec18dc9c98ccf9fe5",
+      "pass": true
+    }
+  ],
+  "limits": {
+    "cpu_seconds": 8,
+    "max_body_bytes": 1048576,
+    "max_cases": 160,
+    "max_locators": 32,
+    "max_matrix_bytes": 8388608,
+    "max_memory_bytes": 268435456,
+    "max_receipt_bytes": 1048576,
+    "wall_seconds": 15
+  },
+  "replay": {
+    "byte_identical": true,
+    "runs": 2,
+    "sha256": "2cc2f7d2c324e488f8af26942225be2187b188eee4c9778c519630d266538f4e"
+  },
+  "retention": {
+    "controls": "20/20_ACCEPTED_DISTINCT",
+    "cycle81_regressions": "31/31_REJECTED",
+    "v4_cases": "84/84",
+    "v5_cases": "123/123"
+  },
+  "schema_version": "project-om.source-body-v6.closure.v1",
+  "uncertainty": "Synthetic conformance only; exact future published commit/state and independent Safety are unavailable."
+}

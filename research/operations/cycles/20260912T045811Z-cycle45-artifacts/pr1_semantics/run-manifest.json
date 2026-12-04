@@ -1,0 +1,64 @@
+{
+  "schema_version": "project-om-cycle45-run-manifest-v1",
+  "cycle_id": "20260912T045811Z",
+  "task_id": "phase1-contract-semantics-recovery-1/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "run_id": "20260912T045811Z-pr1-manifest-semantics",
+  "execution_reference": "/root/c45_pr1_semantics",
+  "started_at": "2026-09-12T04:58:11.094Z",
+  "finished_at": "2026-09-12T05:07:26.548Z",
+  "operations_start_commit": "21f62716c593c441534d6b0ed8ee45eb181cbd88",
+  "operations_start_state_blob": "378f63e0a5667011735e1978d4c20b6d58cced30",
+  "operations_start_receipt_blob": "96c1477b8c42cce32d5c53a48219d7d23e0049a3",
+  "repository": "dev091/Project-Om",
+  "branch": "codex/phase1-contract-hardening-20260910t1458z",
+  "base_revision": "8d99f1dbeea805234e55cead1e66442d73bac401",
+  "published_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+  "published_tree": "43e679a004c91db861c7072438c6e3d86ceee677",
+  "branch_update": "NON_FORCED_FAST_FORWARD_CAS_FROM_BASE",
+  "pull_request": {"number": 1, "state": "open", "draft": true, "merged": false},
+  "status": "completed",
+  "changed_files": [
+    {"path": "src/brahma/pna_trust.py", "git_blob": "547011413d7ac65fcfea24d0d7fb6a92f938159b", "sha256": "ec1d5aa050644f5b1fc4fc2b840bc505029d96c47e2809d842d2c17186b34718"},
+    {"path": "src/brahma/pna_trust_manifest.v1.json", "change": "deleted"},
+    {"path": "src/brahma/pna_trust_manifest.v2.json", "git_blob": "316db32eedbdb6c14996d281883ed60f8911613d", "sha256": "239cf83950286ccc26495baa84eea7c8e259fdff72a14f862a51e749000db56b"},
+    {"path": "tests/test_pna_contract.py", "git_blob": "e1b5ca21c64f487f86580f6c61027affeb8df538", "sha256": "da5b69974bcbed0b5f3964d611323bfc05f5efc6e02f1a948a3fca209d5fee60"}
+  ],
+  "verification": {
+    "targeted": "17/17 PASS",
+    "stored_cycle40_matrix": "55/55 expected; 0 unsafe acceptances; 0 false rejections",
+    "cycle44_matrix": "23/23 expected; 0 unsafe acceptances; 0 false rejections",
+    "combined_behavior_matrix": "78/78 expected",
+    "local_full_suite": "99/99 PASS",
+    "exact_head_ci": {"run_id": 34674722081, "job_id": 103502402299, "status": "completed", "conclusion": "success", "tests": "99/99 PASS"},
+    "water_golden": "byte-equivalent JSON PASS via test_checked_golden_exactly_matches_runtime_invariant_evaluator_payload"
+  },
+  "semantics": {
+    "schema_version": "project-om-pna-trust-manifest-v2",
+    "legacy_code_revision": "REJECTED_AS_UNKNOWN_FIELD",
+    "source_review_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+    "meaning": "Historical revision bound to a LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION entry; never authentication of the loader, checkout, or caller input.",
+    "unbound_review_revision": "REJECTED"
+  },
+  "boundaries": {
+    "external_source_bodies": "EXPLICITLY_UNAVAILABLE_UNVERIFIED",
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "minimum_electricity_kJ": null,
+    "upstream_energy_kJ": null,
+    "physical_execution": false,
+    "scientific_claims_accepted": false
+  },
+  "gates": {
+    "vishnu": "REJECT_PENDING_FRESH_INDEPENDENT_SAFETY_AND_METROLOGY_REVIEWS_AND_REMAINING_PHASE1_GATES",
+    "mahesh": "DIGITAL_ONLY_NO_PHYSICAL_PROGRESSION",
+    "contract_freeze": "REJECT",
+    "phase1": "IN_PROGRESS"
+  },
+  "next": [
+    "Queue fresh Safety skeptic review against exact head 934fc0194b014b65588191f61ec698ffe1d864d0.",
+    "After Safety terminal evidence, queue independent Metrology replay against the same immutable head.",
+    "Do not update PR #3 until reviewed source heads and integration dependencies pass."
+  ]
+}

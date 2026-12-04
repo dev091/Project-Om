@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.invalid/schemas/deterministic-benchmark-contract-1.0.0.json",
+  "title": "Project Om deterministic benchmark manifest or execution receipt",
+  "oneOf": [
+    { "$ref": "#/$defs/manifest" },
+    { "$ref": "#/$defs/receipt" }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,254}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?(0|[1-9][0-9]*))?$"
+    },
+    "sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "role", "media_type", "byte_length", "digest"],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/identifier" },
+        "role": { "enum": ["input", "output", "executable", "dependency_lock", "environment", "byproduct"] },
+        "media_type": { "type": "string", "minLength": 1 },
+        "byte_length": { "type": "integer", "minimum": 0 },
+        "digest": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "source_material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "retrieval_uri", "retrieved_at", "media_type", "byte_length", "digest", "identity_basis"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/identifier" },
+        "retrieval_uri": { "type": "string", "format": "uri" },
+        "immutable_uri": {
+          "oneOf": [
+            { "type": "string", "format": "uri" },
+            { "type": "null" }
+          ]
+        },
+        "retrieved_at": { "$ref": "#/$defs/timestamp" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "byte_length": { "type": "integer", "minimum": 0 },
+        "digest": { "$ref": "#/$defs/sha256" },
+        "identity_basis": { "const": "retrieved_bytes_sha256" }
+      }
+    },
+    "git_revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_uri", "object_format", "commit_oid", "tree_oid", "dirty_worktree"],
+      "properties": {
+        "repository_uri": { "type": "string", "format": "uri" },
+        "object_format": { "enum": ["sha1", "sha256"] },
+        "commit_oid": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+        "tree_oid": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+        "dirty_worktree": { "const": false }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "object_format": { "const": "sha1" } }, "required": ["object_format"] },
+          "then": {
+            "properties": {
+              "commit_oid": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+              "tree_oid": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "object_format": { "const": "sha256" } }, "required": ["object_format"] },
+          "then": {
+            "properties": {
+              "commit_oid": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "tree_oid": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      ]
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_id", "name", "version", "executable"],
+      "properties": {
+        "tool_id": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "executable": { "$ref": "#/$defs/artifact" }
+      }
+    },
+    "executor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["solver", "tools", "runtime_environment", "dependency_lock"],
+      "properties": {
+        "solver": { "$ref": "#/$defs/tool" },
+        "tools": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tool" },
+          "uniqueItems": true
+        },
+        "runtime_environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["os", "architecture", "language_runtime", "container_image_digest", "hardware_class"],
+          "properties": {
+            "os": { "type": "string", "minLength": 1 },
+            "architecture": { "type": "string", "minLength": 1 },
+            "language_runtime": { "type": "string", "minLength": 1 },
+            "container_image_digest": {
+              "oneOf": [
+                { "$ref": "#/$defs/sha256" },
+                { "type": "null" }
+              ]
+            },
+            "hardware_class": { "type": "string", "minLength": 1 }
+          }
+        },
+        "dependency_lock": { "$ref": "#/$defs/artifact" }
+      }
+    },
+    "environment_variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Z_][A-Z0-9_]*$" },
+        "value": { "type": "string" }
+      }
+    },
+    "determinism": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed_policy", "random_seed", "threads", "numeric_mode", "locale", "timezone", "environment_variables", "network_access"],
+      "properties": {
+        "seed_policy": { "enum": ["fixed", "not_applicable"] },
+        "random_seed": {
+          "oneOf": [
+            { "type": "integer" },
+            { "type": "null" }
+          ]
+        },
+        "threads": { "type": "integer", "minimum": 1 },
+        "numeric_mode": { "type": "string", "minLength": 1 },
+        "locale": { "type": "string", "minLength": 1 },
+        "timezone": { "type": "string", "minLength": 1 },
+        "environment_variables": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/environment_variable" },
+          "uniqueItems": true
+        },
+        "network_access": { "enum": ["disabled", "content_addressed_only"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "seed_policy": { "const": "fixed" } }, "required": ["seed_policy"] },
+          "then": { "properties": { "random_seed": { "type": "integer" } } }
+        },
+        {
+          "if": { "properties": { "seed_policy": { "const": "not_applicable" } }, "required": ["seed_policy"] },
+          "then": { "properties": { "random_seed": { "type": "null" } } }
+        }
+      ]
+    },
+    "uncertainty_component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uncertainty_id", "quantity", "unit", "model", "lower", "upper", "standard_uncertainty", "coverage_factor", "correlation_group", "justification"],
+      "properties": {
+        "uncertainty_id": { "$ref": "#/$defs/identifier" },
+        "quantity": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "model": { "enum": ["interval", "standard_uncertainty", "not_quantified"] },
+        "lower": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "upper": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "standard_uncertainty": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "coverage_factor": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "correlation_group": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "justification": { "type": "string", "minLength": 1 }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value", "lower", "upper"],
+      "properties": {
+        "kind": { "enum": ["exact", "interval"] },
+        "value": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "lower": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] },
+        "upper": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": { "enum": ["exact", "absolute", "relative", "ulp"] },
+        "value": { "oneOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }] }
+      }
+    },
+    "expected_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_id", "quantity", "unit", "expected", "tolerance", "uncertainty_ids"],
+      "properties": {
+        "result_id": { "$ref": "#/$defs/identifier" },
+        "quantity": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "expected": { "$ref": "#/$defs/expected" },
+        "tolerance": { "$ref": "#/$defs/tolerance" },
+        "uncertainty_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/identifier" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "canonicalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "media_type", "unicode_normalization", "duplicate_keys", "nonfinite_numbers", "scientific_numbers"],
+      "properties": {
+        "scheme": { "const": "RFC8785-JCS" },
+        "media_type": { "const": "application/json" },
+        "unicode_normalization": { "const": "preserve_code_points" },
+        "duplicate_keys": { "const": "reject_before_canonicalization" },
+        "nonfinite_numbers": { "const": "reject" },
+        "scientific_numbers": { "const": "canonical_decimal_strings" }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "contract_id", "benchmark_id", "benchmark_version", "created_at", "canonicalization", "source_revision", "inputs", "source_materials", "executor", "determinism", "uncertainty_model", "expected_results", "physical_scope"],
+      "properties": {
+        "record_type": { "const": "benchmark_manifest" },
+        "schema_version": { "const": "1.0.0" },
+        "contract_id": { "$ref": "#/$defs/identifier" },
+        "benchmark_id": { "$ref": "#/$defs/identifier" },
+        "benchmark_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "created_at": { "$ref": "#/$defs/timestamp" },
+        "canonicalization": { "$ref": "#/$defs/canonicalization" },
+        "source_revision": { "$ref": "#/$defs/git_revision" },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/artifact" },
+          "uniqueItems": true
+        },
+        "source_materials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_material" },
+          "uniqueItems": true
+        },
+        "executor": { "$ref": "#/$defs/executor" },
+        "determinism": { "$ref": "#/$defs/determinism" },
+        "uncertainty_model": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/uncertainty_component" },
+          "uniqueItems": true
+        },
+        "expected_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/expected_result" },
+          "uniqueItems": true
+        },
+        "physical_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "physical_execution_authorized", "physical_artifacts"],
+          "properties": {
+            "mode": { "const": "digital_only" },
+            "physical_execution_authorized": { "const": false },
+            "physical_artifacts": { "type": "array", "maxItems": 0 }
+          }
+        }
+      }
+    },
+    "task_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "team_id", "role", "logical_agent_id"],
+      "properties": {
+        "task_id": { "$ref": "#/$defs/identifier" },
+        "team_id": { "$ref": "#/$defs/identifier" },
+        "role": { "$ref": "#/$defs/identifier" },
+        "logical_agent_id": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "attempt_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_id", "run_id", "runtime_id", "backend", "execution_reference"],
+      "properties": {
+        "attempt_id": { "$ref": "#/$defs/identifier" },
+        "run_id": { "$ref": "#/$defs/identifier" },
+        "runtime_id": { "$ref": "#/$defs/identifier" },
+        "backend": { "type": "string", "minLength": 1 },
+        "execution_reference": { "type": "string", "format": "uri" }
+      }
+    },
+    "ownership_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_id", "ownership_scope", "lease_id", "fencing_token", "lease_acquired_at", "lease_expires_at"],
+      "properties": {
+        "owner_id": { "$ref": "#/$defs/identifier" },
+        "ownership_scope": { "$ref": "#/$defs/identifier" },
+        "lease_id": { "$ref": "#/$defs/identifier" },
+        "fencing_token": { "type": "integer", "minimum": 1 },
+        "lease_acquired_at": { "$ref": "#/$defs/timestamp" },
+        "lease_expires_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "lifecycle_witness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_state", "to_state", "expected_revision", "committed_revision", "started_at", "finished_at"],
+      "properties": {
+        "from_state": { "const": "running" },
+        "to_state": { "enum": ["completed", "failed", "interrupted"] },
+        "expected_revision": { "type": "integer", "minimum": 0 },
+        "committed_revision": { "type": "integer", "minimum": 1 },
+        "started_at": { "$ref": "#/$defs/timestamp" },
+        "finished_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "result_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_id", "observed_value", "unit", "tolerance_passed", "uncertainty_propagated"],
+      "properties": {
+        "result_id": { "$ref": "#/$defs/identifier" },
+        "observed_value": { "$ref": "#/$defs/decimal" },
+        "unit": { "type": "string", "minLength": 1 },
+        "tolerance_passed": { "type": "boolean" },
+        "uncertainty_propagated": { "type": "boolean" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "details_digest"],
+      "properties": {
+        "code": {
+          "enum": [
+            "VALIDATION_ERROR", "CANONICALIZATION_ERROR", "SOURCE_IDENTITY_MISMATCH",
+            "REVISION_MISMATCH", "INPUT_DIGEST_MISMATCH", "OUTPUT_DIGEST_MISMATCH",
+            "SOLVER_ERROR", "RUNTIME_ERROR", "TIMEOUT", "LEASE_EXPIRED",
+            "CANCELLED", "AUTHENTICATION_ERROR", "POLICY_BLOCKED"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "details_digest": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "self_asserted_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer_claim", "environment_claims", "notes"],
+      "properties": {
+        "producer_claim": { "type": "string", "minLength": 1 },
+        "environment_claims": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "authenticated_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attestation_format", "predicate_type", "statement_digest", "signature_bundle_digest", "verifier_id", "trust_policy_id", "verified_at"],
+      "properties": {
+        "attestation_format": { "const": "in-toto-statement-v1" },
+        "predicate_type": { "const": "https://slsa.dev/provenance/v1" },
+        "statement_digest": { "$ref": "#/$defs/sha256" },
+        "signature_bundle_digest": { "$ref": "#/$defs/sha256" },
+        "verifier_id": { "$ref": "#/$defs/identifier" },
+        "trust_policy_id": { "$ref": "#/$defs/identifier" },
+        "verified_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "receipt_id", "task_identity", "attempt_identity", "ownership_witness", "lifecycle", "manifest_digest", "observed_source_revision", "input_bindings", "source_bindings", "output_bindings", "result_assessments", "termination", "self_asserted_provenance", "authenticated_provenance"],
+      "properties": {
+        "record_type": { "const": "benchmark_receipt" },
+        "schema_version": { "const": "1.0.0" },
+        "receipt_id": { "$ref": "#/$defs/identifier" },
+        "task_identity": { "$ref": "#/$defs/task_identity" },
+        "attempt_identity": { "$ref": "#/$defs/attempt_identity" },
+        "ownership_witness": { "$ref": "#/$defs/ownership_witness" },
+        "lifecycle": { "$ref": "#/$defs/lifecycle_witness" },
+        "manifest_digest": { "$ref": "#/$defs/sha256" },
+        "observed_source_revision": { "$ref": "#/$defs/git_revision" },
+        "input_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/artifact" },
+          "uniqueItems": true
+        },
+        "source_bindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_material" },
+          "uniqueItems": true
+        },
+        "output_bindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/artifact" },
+          "uniqueItems": true
+        },
+        "result_assessments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/result_assessment" },
+          "uniqueItems": true
+        },
+        "termination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "exit_code", "error"],
+          "properties": {
+            "status": { "enum": ["completed", "failed", "interrupted"] },
+            "exit_code": {
+              "oneOf": [
+                { "type": "integer" },
+                { "type": "null" }
+              ]
+            },
+            "error": {
+              "oneOf": [
+                { "$ref": "#/$defs/error" },
+                { "type": "null" }
+              ]
+            }
+          }
+        },
+        "self_asserted_provenance": { "$ref": "#/$defs/self_asserted_provenance" },
+        "authenticated_provenance": {
+          "oneOf": [
+            { "$ref": "#/$defs/authenticated_provenance" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "termination": {
+                "properties": { "status": { "const": "completed" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["termination"]
+          },
+          "then": {
+            "properties": {
+              "output_bindings": { "minItems": 1 },
+              "termination": {
+                "properties": {
+                  "error": { "type": "null" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "termination": {
+                "properties": { "status": { "enum": ["failed", "interrupted"] } },
+                "required": ["status"]
+              }
+            },
+            "required": ["termination"]
+          },
+          "then": {
+            "properties": {
+              "termination": {
+                "properties": {
+                  "error": { "$ref": "#/$defs/error" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

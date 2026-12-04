@@ -1,0 +1,21 @@
+{
+  "schema_id": "OM-EPISTEMOLOGY-SYNTHESIS-FIXTURES-v1",
+  "positive_cases": [
+    {"case_id": "POS:EPI:SYNTH:SPECULATIVE-SCOPED:v1", "template": "speculative_scoped", "expected": "ACCEPT", "synthetic": true},
+    {"case_id": "POS:EPI:SYNTH:FRONTIER-FALSIFIABLE:v1", "template": "frontier_falsifiable", "expected": "ACCEPT", "synthetic": true},
+    {"case_id": "POS:EPI:SYNTH:ENGINEERING-STRUCTURAL:v1", "template": "engineering_structural", "expected": "ACCEPT", "synthetic": true, "limitation": "Schema positive only; asserts no Project Om feasibility or permission."},
+    {"case_id": "POS:EPI:SYNTH:DEMONSTRATED-CALCULATION:v1", "template": "demonstrated_calculation", "expected": "ACCEPT", "synthetic": true, "limitation": "Exact-digital positive only; asserts no physical demonstration."}
+  ],
+  "negative_cases": [
+    {"case_id": "NEG:EPI:REPRO:FALSE-INDEPENDENCE:v1", "family": "false_independence", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:MODEL-AS-OBSERVATION:v1", "family": "model_as_observation", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:HASH-AS-TRUTH:v1", "family": "hash_as_truth", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:READINESS-AS-PERMISSION:v1", "family": "readiness_as_permission", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:RETRACTION-ERASURE:v1", "family": "retraction_erasure", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:CORRECTION-ERASURE:v1", "family": "correction_erasure", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:CROSS-PREDICATE:v1", "family": "cross_predicate_promotion", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:ARBITRARY-CLAIM-GRADE:v1", "family": "closed_grade_bypass", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:ARBITRARY-MODALITY:v1", "family": "modality_bypass", "expected": "REJECT"},
+    {"case_id": "NEG:EPI:REPRO:VACUOUS-FALSIFIER:v1", "family": "vacuous_falsifier", "expected": "REJECT"}
+  ]
+}

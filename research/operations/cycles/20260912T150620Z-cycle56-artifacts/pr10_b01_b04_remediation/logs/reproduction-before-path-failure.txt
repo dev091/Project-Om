@@ -1,0 +1,6 @@
+Initial reproduction harness invocation failed before executing any case.
+Command: python scripts_fresh_authority_cases_before.py
+Error: FileNotFoundError for /workspace/scratch/54c3adaf339c/cycle56/_work/target/research/evidence/water/v2/validate_package.py
+Diagnosis: the inherited independent-review script computed HERE from parents[1], but the Cycle 56 artifact layout places _work beside the script.
+Remediation: changed HERE to Path(__file__).resolve().parent.
+Retry: exactly one diagnosed retry; it completed and reproduced 6/18 unsafe accepts.

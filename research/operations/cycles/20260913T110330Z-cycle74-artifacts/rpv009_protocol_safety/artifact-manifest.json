@@ -1,0 +1,120 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T113000Z-rpv009-protocol-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-1-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "INDEPENDENT_STATIC_SAFETY_REVIEW_OF_EXACT_RPV009_PROTOCOL_PUBLICATION",
+  "source_operations": {
+    "repository": "dev091/Project-Om",
+    "branch_context": "om-research-operations",
+    "commit": "95153b3cfdcc1176d1d0352bdcae177bce9ce2ce",
+    "tree": "7b54aa6a37ed5a90c53072d998f9d15362aef599",
+    "state_path": "research/operations/state.json",
+    "state_blob": "1b2a759d0c271755cff16130d379340b5e13eac7",
+    "artifact_prefix": "research/operations/cycles/20260913T110330Z-cycle74-artifacts/rpv009_operational_protocol",
+    "protocol_blob": "b36251f39e40c04603ab5cd9ef7006f26e9b95c7",
+    "schema_blob": "9a49a9a398d57ccff58303ab6a212032917d3d11",
+    "matrix_blob": "f057eacf6ffab985bb6601d180f6e54b72434c14",
+    "result_blob": "b68ca5463d135a5eb130f639bf9327f24bcd5572",
+    "manifest_blob": "b53ccd3432871524b482fc08ad75933558800d52"
+  },
+  "source_authentication": {
+    "commit_fetched_by_immutable_id": "1/1",
+    "commit_tree_matches_frozen_assignment": "1/1",
+    "state_path_resolved_at_exact_commit": "1/1",
+    "target_artifact_paths_and_git_blobs": "5/5",
+    "local_bytes_sha256_and_git_blobs_recomputed": "5/5",
+    "target_artifact_modes": "5/5_100644",
+    "target_manifest_payload_bindings": "4/4",
+    "mutable_branch_or_candidate_authentication_used": false
+  },
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "safety-review.md",
+      "mode": "100644",
+      "bytes": 9751,
+      "sha256": "c0a277a631e23b32de2037f5aeaf2748c4351ce66fa94d7a93cd0a535b4a4d6e",
+      "git_blob": "547e1705e6c7fc707b304ad1a6169031d0fd62a9",
+      "media_type": "text/markdown",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    },
+    {
+      "relative_path": "fresh-protocol-attacks.json",
+      "mode": "100644",
+      "bytes": 15215,
+      "sha256": "50c267cde3638e5a3066d9424d831dbf4599927557d3ad854d3ae95c454f3ae7",
+      "git_blob": "a977cdf224c4283e69b03127abaa66be3c3463c8",
+      "media_type": "application/json",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 2068,
+      "sha256": "bcb4f63a6a540513122579c17f74387d7efb8a2a34640c6cc1abd29a46d867fb",
+      "git_blob": "b5a5196592ba8715968a38d055fe71e77d71755a",
+      "media_type": "text/markdown",
+      "evidence_kind": "ANALYTICAL_REVIEW"
+    }
+  ],
+  "validation": {
+    "payload_bindings": "3/3",
+    "strict_source_json_parses": "3/3",
+    "duplicate_key_negative_rejections": "3/3",
+    "nonfinite_negative_rejections": "3/3",
+    "specified_attacks_reviewed": "32/32",
+    "specified_positive_controls_reviewed": "8/8",
+    "specified_total_reviewed": "40/40",
+    "specified_operational_cases_executed": "0/40",
+    "fresh_cases_analytically_challenged": "28/28",
+    "fresh_blocking_specification_paths": 18,
+    "fresh_covered_cases": 10,
+    "external_authority_executions": 0,
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0,
+    "draft_2020_12_metaschema_validation": "NOT_RUN_JSONSCHEMA_DEPENDENCY_UNAVAILABLE"
+  },
+  "decision": "REJECT",
+  "decision_scope": "PROTOCOL_ADEQUACY_REJECTION_NOT_AN_OPERATIONAL_EXECUTION_RESULT",
+  "blocking_findings": [
+    "SIGNATURE_AND_SIGNED_BYTE_SEMANTICS",
+    "TYPED_EXTERNAL_PROOF_SEMANTICS",
+    "INTEGER_PRECISION_BOUND",
+    "AUTHENTICATED_AUTHORIZATION_AND_EXECUTOR_ATTESTATION",
+    "RACE_RESISTANT_LOADED_BYTE_BINDING",
+    "ATOMIC_DURABLE_REPLAY_STATE",
+    "SPLIT_VIEW_RESISTANCE",
+    "EXACT_CONTROL_IDENTITY",
+    "MANIFEST_AND_OBSERVATION_COMPLETENESS",
+    "REVOCATION_BRACKET_AND_CHAIN_SEMANTICS",
+    "CANONICAL_PATHS_AND_BOUNDED_DECODING",
+    "ACTUAL_REVIEW_RUNTIME_PROVENANCE",
+    "UNAMBIGUOUS_REVALIDATION_VERSUS_NEW_RUN_REPLAY"
+  ],
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "next_action": "Publish a separately versioned v2 protocol/schema/matrix closing all 18 fresh findings, then run a new-ID exact-target Safety review. Metrology remains blocked.",
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest non-circularly binds the three payloads. A later operations publication record must freeze this manifest's own bytes, SHA-256 and Git blob identity."
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

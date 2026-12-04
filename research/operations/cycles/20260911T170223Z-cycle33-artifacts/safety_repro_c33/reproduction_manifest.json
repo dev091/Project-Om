@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "team_id": "safety_ethics_governance",
+    "role": "reproducibility_reviewer",
+    "task_id": "phase1-initial/safety_ethics_governance::reproducibility_reviewer",
+    "run_id": "20260911T170223Z-safety-reproducibility",
+    "runtime_id": "/root/safety_repro_c33",
+    "access_date": "2026-09-11",
+    "output_directory": "/workspace/scratch/54c3adaf339c/cycle33/safety_repro_c33"
+  },
+  "question": "Review Phase 1 scope and fail-closed release gates for research outputs and future experimental progression.",
+  "revisions": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_review_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "pre_cycle_operations_head": "4d7075abb2a8a050514b05fe3438e8b33eeaf027",
+    "pre_cycle_state_blob": "3dac605ab9f6e376cc618b22c185160491bdf2f7",
+    "locally_authenticated": false,
+    "reason": "The supplied Project-Om export has no .git metadata; revisions are task-supplied identities."
+  },
+  "copied_immutable_inputs": [
+    {"path": "experimental_run_experiments.py", "origin": "cycle32/safety_experimental_c32/run_experiments.py", "sha256": "95290f2968d7d016c5b12b0a4ffaab25f50b3e5117246eb2919cb7eca1ad78aa"},
+    {"path": "experiment_manifest.json", "origin": "cycle32/safety_experimental_c32/experiment_manifest.json", "sha256": "0006386f5d4518d04c5bb56e5253dba027ff28b0ada249e1872409321e3fdc6a"},
+    {"path": "skeptic_harness.py", "origin": "cycle32/safety_skeptic_c32/safety_skeptic_harness.py", "sha256": "22fbc6bc22159badce5e11dd51155640a8a07729e0ebfdc71b95b4e0a1363661"},
+    {"path": "skeptic_manifest.json", "origin": "cycle32/safety_skeptic_c32/adversarial_manifest.json", "sha256": "827e623159bafc4e566079191a0767d93868d41b02b27fb74588d5b996f3e034"},
+    {"path": "claim_source_ledger.json", "origin": "cycle32/safety_literature_c32/claim_source_ledger.json", "sha256": "e529f032d0d622ed204eab9fd5e17083a00e705bf09ec343807b00f06e53a662"},
+    {"path": "literature_validate_artifacts.py", "origin": "cycle32/safety_literature_c32/validate_artifacts.py", "sha256": "1801e94d2d3aec53641a8fd1c8da2a698b32df726a1aedb6288423c48848ca9f"}
+  ],
+  "commands": [
+    {
+      "id": "CMD-C33-SAFETY-001",
+      "command": "for each Cycle31/32 Safety package: sha256sum -c SHA256SUMS",
+      "exit_code": 0,
+      "scope": "Five predecessor packages; all declared entries verified."
+    },
+    {
+      "id": "CMD-C33-SAFETY-002",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle33/safety_repro_c33/replay_cycle32.py",
+      "exit_code": 0,
+      "scope": "Two isolated experimental replays and two isolated skeptic replays."
+    },
+    {
+      "id": "CMD-C33-SAFETY-003",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle33/safety_repro_c33/literature_validate_artifacts.py",
+      "exit_code": 0,
+      "scope": "Literature ledger validation; 24/24 checks and 8/8 negative mutations."
+    }
+  ],
+  "excluded_commands": [
+    {
+      "command": "full repository gate",
+      "reason": "Not rerun: code is unchanged and Cycle32 preserved the sole 79/80 gate with missing fastapi."
+    }
+  ],
+  "evidence_classes": {
+    "byte_reproducibility": "Exact result bytes compared separately for each manifest.",
+    "semantic_reproducibility": "Predecessor and replay semantic digests compared separately.",
+    "source_availability": "URLs and access dates exist, but all 12 external source bodies are unarchived.",
+    "authenticated_provenance": "BLOCKED: no local Git metadata or authenticated external source bytes.",
+    "scientific_validation": "NOT_PERFORMED: software policy probes only.",
+    "physical_validation": "NOT_PERFORMED: zero physical/HIL/device/sample actions."
+  },
+  "denominator_policy": "The 28-case experimental and 24-case skeptic manifests have different oracles and are never pooled.",
+  "resource_boundary": {
+    "measured_wrapper_wall_time": "Recorded per experimental replay but excluded from semantic identity.",
+    "actual_compute_energy_j": null,
+    "upstream_energy_j": null,
+    "modeled_physical_output": false
+  }
+}

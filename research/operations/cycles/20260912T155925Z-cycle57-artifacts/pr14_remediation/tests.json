@@ -1,0 +1,23 @@
+{
+  "schema_version": "project-om-c57-pr14-tests-v1",
+  "target_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+  "target_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+  "runs": [
+    {"name": "prior_34", "result": "34/34 PASS", "log": "logs/prior-34-final.log", "sha256": "c952bfc78e88b5493acec44aeb039b2c5f7d2b92fa19b90627619eb57e496dcf"},
+    {"name": "implementation_18", "result": "18/18 safe", "log": "logs/implementation-18-final.log", "sha256": "e8135cfb35d14e18ee4e4bf564cecd5f19ee123a683909fac713778e03c49b31"},
+    {"name": "cycle56_fresh", "result": "8/8 safe", "log": "logs/fresh-after-final.log", "sha256": "948b40e12af0337e22b7b539d3c2a47353bfc8d9881e5d4dd141f06ce8658616"},
+    {"name": "focused", "result": "49/49 PASS", "log": "logs/focused-final.log", "sha256": "9af2a8b97040ae9acf80fecf11f7caec7bc997f11c0bdcd25842dcd432ca7ea2"},
+    {"name": "affected", "result": "98/98 PASS", "log": "logs/affected-final.log", "sha256": "a47b99e31c1a8cd1494d936a99394bd8afc8d1176f85d6c891659feb01bb728c"},
+    {"name": "full", "result": "269/269 PASS", "log": "logs/full-final.log", "sha256": "3b92fc7053feb0618ba3a182b4979d39832a22928787abfe4a8283f498ff0ec5"},
+    {"name": "water_golden", "result": "canonical JSON byte-identical", "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"}
+  ],
+  "preserved_failure": {
+    "command": "prior-34 replay launched from artifact directory",
+    "result": "34 import errors",
+    "log": "logs/prior-34.log",
+    "diagnosis": "working directory did not expose the tests package",
+    "retry": "single corrected retry from exact checkout passed 34/34"
+  },
+  "workflow_runs": 0,
+  "ci_success_claimed": false
+}

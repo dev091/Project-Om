@@ -1,0 +1,16 @@
+{
+  "schema_version": "project-om-cycle44-metrology-command-receipts-v1",
+  "commands": [
+    {"command_id": "CMD:C44:M:01", "purpose": "Replay immutable Cycle 40 matrix, run 1", "timeout_seconds": 60, "exit_code": 0, "output": "stored-replay-1.json", "output_sha256": "70faa3deb89196acffa48dec1b62473a30b23e6cb57a1fed5433c07357e33938"},
+    {"command_id": "CMD:C44:M:02", "purpose": "Replay immutable Cycle 40 matrix, run 2", "timeout_seconds": 60, "exit_code": 0, "output": "stored-replay-2.json", "output_sha256": "70faa3deb89196acffa48dec1b62473a30b23e6cb57a1fed5433c07357e33938"},
+    {"command_id": "CMD:C44:M:03", "purpose": "Replay Cycle 44 Safety variants, run 1", "timeout_seconds": 60, "exit_code": 0, "output": "safety-replay-1.json", "output_sha256": "ea3c8b2eb94e4655ac4128014ecded4100e15abcedb3c4160533443193a45454"},
+    {"command_id": "CMD:C44:M:04", "purpose": "Replay Cycle 44 Safety variants, run 2", "timeout_seconds": 60, "exit_code": 0, "output": "safety-replay-2.json", "output_sha256": "ea3c8b2eb94e4655ac4128014ecded4100e15abcedb3c4160533443193a45454"},
+    {"command_id": "CMD:C44:M:05", "purpose": "Replay water benchmark twice", "timeout_seconds": 60, "exit_code": 0, "outputs": ["water-replay-1.json", "water-replay-2.json"], "output_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"},
+    {"command_id": "CMD:C44:M:06", "purpose": "Affected PNA contract tests", "timeout_seconds": 180, "exit_code": 0, "tests": 16, "result": "PASS", "stderr_sha256": "f901fbabb56c390d7ec0076b3e0fd921737c4ab64cd9dae784da066e2bb10567"},
+    {"command_id": "CMD:C44:M:07", "purpose": "Required full unittest discovery gate", "timeout_seconds": 240, "exit_code": 0, "tests": 98, "result": "PASS", "stderr_sha256": "ac9300b7a02c8ee2f922866e65e24eb37344711fd3c356c6ecf0907b2f651942"},
+    {"command_id": "CMD:C44:M:08", "purpose": "Compile exact-head source and tests", "timeout_seconds": 120, "exit_code": 0, "result": "PASS"},
+    {"command_id": "CMD:C44:M:09", "purpose": "Verify Safety SHA256 inventory", "timeout_seconds": 60, "exit_code": 0, "entries": 17, "result": "PASS"}
+  ],
+  "failed_or_interrupted_commands": 0,
+  "command_processes_counted_as_agents": false
+}

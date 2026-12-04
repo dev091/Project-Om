@@ -1,0 +1,28 @@
+setUpClass (tests.test_brahma_remote_binding_controller.BrahmaRemoteBindingControllerTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_brahma_remote_binding_controller.BrahmaRemoteBindingControllerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle64/authenticated_controller_remediation/work/src/brahma/evidence_adapter.py", line 228, in _repository_origin
+    return aliases[raw]
+           ~~~~~~~^^^^^
+KeyError: '/workspace/scratch/54c3adaf339c/cycle63/pr24_safety_review/exact-checkout'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle64/authenticated_controller_remediation/work/tests/test_brahma_remote_binding_controller.py", line 45, in setUpClass
+    receipt = load_evidence_package(ROOT, authority_repository_root=cls.authority_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle64/authenticated_controller_remediation/work/src/brahma/evidence_adapter.py", line 402, in load_evidence_package
+    canonical_origin = _repository_origin(root)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/54c3adaf339c/cycle64/authenticated_controller_remediation/work/src/brahma/evidence_adapter.py", line 230, in _repository_origin
+    raise ValueError("repository origin is not the fixed canonical Project Om origin") from exc
+ValueError: repository origin is not the fixed canonical Project Om origin
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.041s
+
+FAILED (errors=1)

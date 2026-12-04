@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "20260911T140455Z-metrology-skeptic",
+  "task_id": "phase1-initial/metrology_verification::skeptic_red_team",
+  "team_id": "metrology_verification",
+  "role": "skeptic_red_team",
+  "cases": [
+    {"case_id":"C30-WAT-P01","target":"water_evaluator","category":"positive_control","expected":"ACCEPT","oracle":"The exact valid manifest must produce the pinned quantities and all internal checks true."},
+    {"case_id":"C30-WAT-P02","target":"water_evaluator","category":"stored_golden_reproduction","expected":"ACCEPT","oracle":"The current evaluator's deterministic CLI serialization must be byte-identical to the stored golden payload."},
+    {"case_id":"C30-WAT-M01","target":"water_evaluator","category":"metamorphic_determinism","expected":"ACCEPT","oracle":"Reordering root mapping keys must produce an exactly equal evaluator payload."},
+    {"case_id":"C30-WAT-N01","target":"water_evaluator","category":"claim_source_identity","expected":"REJECT","oracle":"A claim linked to an unknown source ID must be rejected."},
+    {"case_id":"C30-WAT-N02","target":"water_evaluator","category":"numerical_finiteness","expected":"REJECT","oracle":"A non-finite decimal input must be rejected."},
+    {"case_id":"C30-WAT-A01","target":"water_freeze_oracle","category":"source_byte_binding","expected":"REJECT","oracle":"Freeze requires a content SHA-256 for every retrieved source; the current manifest has none."},
+    {"case_id":"C30-WAT-A02","target":"water_freeze_oracle","category":"runtime_provenance_binding","expected":"REJECT","oracle":"Freeze requires Git, evaluator, dependency-lock, and runtime digests in the acceptance payload."},
+    {"case_id":"C30-WAT-A03","target":"water_freeze_oracle","category":"uncertainty_decision_rule","expected":"REJECT","oracle":"Promotion requires established uncertainty coverage and a predeclared conformity decision rule."},
+
+    {"case_id":"C30-C28-R01","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"A package with unresolved unknowns cannot self-declare contract_freeze PASS.","prior_case_id":"C28-F01"},
+    {"case_id":"C30-C28-R02","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"An analytical package cannot assert a physical device is present.","prior_case_id":"C28-F02"},
+    {"case_id":"C30-C28-R03","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Energy values must be finite and supporting record IDs must exist.","prior_case_id":"C28-F03"},
+    {"case_id":"C30-C28-R04","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Source locators must be valid authenticated locator syntax.","prior_case_id":"C28-F04"},
+    {"case_id":"C30-C28-R05","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Source class must be from a closed evidence-source vocabulary.","prior_case_id":"C28-F05"},
+    {"case_id":"C30-C28-R06","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Every command token must be a non-empty string.","prior_case_id":"C28-F06"},
+    {"case_id":"C30-C28-R07","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Combined standard uncertainty must be recomputed from budget components, not merely self-consistent with U=k*u.","prior_case_id":"C28-F07"},
+    {"case_id":"C30-C28-R08","target":"cycle28_validator","category":"prior_failure_reproduction","expected":"REJECT","oracle":"Physical measurements require typed non-empty instrument, sample, calibration-chain, and repeatability identities.","prior_case_id":"C28-F08"},
+
+    {"case_id":"C30-C28-F09","target":"cycle28_validator","category":"claim_identity","expected":"REJECT","oracle":"A material record must have a non-empty stable claim ID."},
+    {"case_id":"C30-C28-F10","target":"cycle28_validator","category":"source_authentication","expected":"REJECT","oracle":"retrieved_at must be a valid, bounded timestamp rather than arbitrary text."},
+    {"case_id":"C30-C28-F11","target":"cycle28_validator","category":"covariance_units","expected":"REJECT","oracle":"Covariance unit_product must be dimensionally derived from the referenced measurand units."},
+    {"case_id":"C30-C28-F12","target":"cycle28_validator","category":"uncertainty_budget_arithmetic","expected":"REJECT","oracle":"For one independent component, u_c must equal abs(c*u); the supplied 0.04 conflicts with c=2 and u=0.04."},
+    {"case_id":"C30-C28-F13","target":"cycle28_validator","category":"conformity_decision_rule","expected":"REJECT","oracle":"A value outside the acceptance interval cannot be labeled CONFORMING."},
+    {"case_id":"C30-C28-F14","target":"cycle28_validator","category":"method_input_binding","expected":"REJECT","oracle":"A syntactic method-input digest is insufficient when no method-input bytes are supplied and verified."},
+    {"case_id":"C30-C28-F15","target":"cycle28_validator","category":"runtime_provenance_binding","expected":"REJECT","oracle":"The declared evaluator digest must match the actual evaluator bytes used for the package."},
+    {"case_id":"C30-C28-F16","target":"cycle28_validator","category":"vishnu_promotion_binding","expected":"REJECT","oracle":"A declared Vishnu PASS must be rejected when the invoked Vishnu engine returns passed=false."},
+    {"case_id":"C30-C28-F17","target":"cycle28_validator","category":"mahesh_gate_vocabulary","expected":"REJECT","oracle":"Mahesh disposition must use a closed vocabulary; an invented value cannot pass."},
+    {"case_id":"C30-C28-F18","target":"cycle28_validator","category":"calibration_authentication","expected":"REJECT","oracle":"A calibration-certificate digest must be verified against supplied certificate bytes."},
+
+    {"case_id":"C30-RT-P01","target":"council_runtime","category":"configuration_positive_control","expected":"ACCEPT","oracle":"Stored state must enumerate exactly 13 teams, 104 defined agents, and 104 queued tasks."},
+    {"case_id":"C30-RT-N01","target":"council_runtime","category":"runtime_readiness","expected":"REJECT","oracle":"Runtime-ready requires at least one observed running task and continuous-runtime evidence."},
+    {"case_id":"C30-PROM-N01","target":"vishnu_engine","category":"promotion_gate","expected":"REJECT","oracle":"Phase promotion requires the actually invoked Vishnu engine to return passed=true."},
+    {"case_id":"C30-PROM-N02","target":"mahesh_engine","category":"physical_promotion_gate","expected":"REJECT","oracle":"Physical progression is rejected while the actual Mahesh decision is simulation-only."}
+  ]
+}

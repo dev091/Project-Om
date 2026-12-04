@@ -1,0 +1,51 @@
+{
+  "schema_version": "project-om.cycle114-source-mapping-v4-result.v1",
+  "task": "phase1-source-body-shared-key-mapping-v4-1",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle114_mapping_v4",
+  "started_at": "2026-09-15T01:03:31Z",
+  "completed_at": "2026-09-15T01:10:15Z",
+  "source": {
+    "operations_checkpoint": "eac693376da1808779b59d67b46b990af271bd4b",
+    "rejected_pr42_head": "e46a7f86bad39ebe968914556e2907361ea3ea3e",
+    "rejected_pr42_tree": "6552f6e15da5b36ab8ae186755c614ebbf2090f1",
+    "rejected_pr42_manifest_blob": "14b137d79cea6b60b56a4eafacdb7cb80bcecb9c",
+    "safety_evidence_head": "54e0f2891def1e02b5a19ed6bd4e73697193b808",
+    "findings": ["C113-SAF-001", "C113-SAF-002"]
+  },
+  "implementation": {
+    "raw_boundary": "all four public raw inputs require exact built-in bytes before any len/hash/parser/identity operation",
+    "prehash_spy": "8/8 bytearray/memoryview attacks typed-rejected; 0 reached sha256",
+    "manifest_eligibility": "exact listed payload set; artifact-manifest.json excluded to prevent self-inclusion",
+    "source_sha256": "dec3da3c578c5b57f0b34135d667ae265ad0d0980a7acd394ccea4d96c566699",
+    "test_sha256": "6ac1288e81c86d6a1e19c8cd96d026590276259051a4e157b7f20c95312c1a53",
+    "mapping_sha256": "c693680e6b08f46fa547c630b754991049cbc5f2329048f1f71fde3b5023d352"
+  },
+  "acceptance": {
+    "compileall": "PASS",
+    "focused": "93/93 x2 PASS (retains 69/69; new prehash boundary 24/24)",
+    "retained_cycle111": "17/17 x2 PASS",
+    "frozen_cycle112": "217/217 x2 PASS",
+    "frozen_cycle113_safety": "295/295 x2 PASS",
+    "prehash_boundary": "8/8 PASS; wrong types reaching sha256 0/8",
+    "repository_gate": "59/59 x2 PASS (retains 58/58)",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0,
+    "classification_drift": 0
+  },
+  "decision": {
+    "explicit_shared_key_mappings": "4/4 candidate only",
+    "publisher_authenticated_first_acquisitions": "0/4",
+    "publisher_authenticated_independent_second_acquisitions": "0/4",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "phase1": "IN_PROGRESS",
+    "cycle95": "REJECTED_MAPPING_AND_AUTHENTICATION_UNRESOLVED",
+    "pr42": "REJECTED_MANIFEST_ROOT_MISMATCH_AND_RAW_INPUT_PREHASH_TYPE_GAP"
+  },
+  "verdict": "PASS_BOUNDED_MAPPING_ONLY_V4_CANDIDATE_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY"
+}

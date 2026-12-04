@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "attack_or_control": "candidate_source_identity",
+      "case_id": "ATK-SI-01",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "56a22518e6f15b17dc625e6cac7403d5fbc37422136509bcc3b1efc0845ddbbc",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_repository_trust.RepositoryAuthorityTests.test_fake_revision_and_caller_flags_cannot_mint_authority"
+    },
+    {
+      "attack_or_control": "run_source_revision",
+      "case_id": "ATK-SI-02",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "da14922b76c3eecd49466a183ce21f5ece362cc3e4a5621b88171d0a7a479b92",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_repository_trust.RepositoryAuthorityTests.test_fake_revision_and_caller_flags_cannot_mint_authority"
+    },
+    {
+      "attack_or_control": "validation_reuse_caller_omission",
+      "case_id": "ATK-SI-03",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "557e4383b25086dfddc5671ac6cfbf69b811fe947ffe0ee0b8930d017fe81f24",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_validation_history_argument_is_mandatory"
+    },
+    {
+      "attack_or_control": "validation_reuse_supplied_ledger",
+      "case_id": "ATK-SI-04",
+      "expected_remediation_outcome": "CONTROL_PASS",
+      "last_line": "OK",
+      "output_sha256": "b0da07f5e850d48a7386a6a74b0d792c257822cc561d9daabf3a520810400774",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_fresh_validation_required_including_reordered_data"
+    },
+    {
+      "attack_or_control": "public_validation_leakage",
+      "case_id": "ATK-SI-05",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "e41f03387b7e1fed9e8abf28703bb31e9318cdfe4e041eb8afc413c999068cd6",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_actual_callbacks_are_executed_and_counted"
+    },
+    {
+      "attack_or_control": "per_case_regression",
+      "case_id": "ATK-SI-06",
+      "expected_remediation_outcome": "CONTROL_PASS",
+      "last_line": "OK",
+      "output_sha256": "0c7ce29d11d97f7ceb1846c3d6060bb7f7dfcc3681efeb37e0d5524771f897ad",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_single_case_regression_blocks_mean_improvement"
+    },
+    {
+      "attack_or_control": "nonfinite_prediction",
+      "case_id": "ATK-SI-07",
+      "expected_remediation_outcome": "CONTROL_PASS",
+      "last_line": "OK",
+      "output_sha256": "ded70339ac5fa13de3213afc6346d0d16a09971e09b9690ed920f19a02065a07",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_invalid_predictions"
+    },
+    {
+      "attack_or_control": "caller_weakened_replay_policy",
+      "case_id": "ATK-SI-08",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "f8f43d4b07e5d51ec546491dad81fdb511176474d4a7f5e327cb5dd5015f15d0",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.SelfImprovementTests.test_policy_validation"
+    },
+    {
+      "attack_or_control": "ledger_truncation_without_external_head",
+      "case_id": "ATK-LL-01",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "2cd7950f7d6dfcd1c3a496e14ef56e726fff6d02a6f7f262b4e4b0e1115dd413",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_self_improvement.LearningLedgerTests.test_missing_or_wrong_expected_head_fails_closed"
+    },
+    {
+      "attack_or_control": "workbench_source_revision_authentication",
+      "case_id": "ATK-WB-01",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "ab6a379fd43095fd35a83e6f2afb3f3ecfe26854384564e82359faa7d79631c1",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_fake_revision_cannot_mint_authority"
+    },
+    {
+      "attack_or_control": "receipt_checkpoint_completeness",
+      "case_id": "ATK-WB-02",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "e20e7a90d6d82be0b8073616d25eb43a7eb33b9e0762a081ab5a057ccd6ec402",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_missing_receipt_or_checkpoint_fails_verification"
+    },
+    {
+      "attack_or_control": "postrun_source_revalidation",
+      "case_id": "ATK-WB-03",
+      "expected_remediation_outcome": "REJECTED",
+      "last_line": "OK",
+      "output_sha256": "4b91dfad1222c1533ffcf0d6bfec70658e8068c458bd28e0fbcf6ea9d099a864",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_current_source_reauthentication_is_mandatory"
+    },
+    {
+      "attack_or_control": "timeout_output_dependency_controls",
+      "case_id": "ATK-WB-04",
+      "expected_remediation_outcome": "CONTROL_PASS",
+      "last_line": "OK",
+      "output_sha256": "f462a1d2dfff93057c7d29bdd451bde889f4d6fe684d79fd0a6ca7cfe6ce3af9",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_timeout_terminates_hanging_command"
+    },
+    {
+      "attack_or_control": "ordinary_lingering_descendant_cleanup",
+      "case_id": "ATK-WB-05",
+      "expected_remediation_outcome": "CONTROL_PASS",
+      "last_line": "OK",
+      "output_sha256": "adfcb23254b9692543064f50137667b62819c90bf70bbefc9f314ba0a6668a34",
+      "result": "PASS",
+      "returncode": 0,
+      "test": "tests.test_workbench.WorkbenchTests.test_child_inherited_pipe_cannot_hang_forever"
+    }
+  ],
+  "execution_checkout_note": "Tests executed against locally committed bytes identical to the published source tree; GitHub exact-head CI separately authenticates the published PR merge tree.",
+  "generated_at": "2026-09-12T05:19:56.002561Z",
+  "independent_model_agents": 0,
+  "schema_version": "1.0",
+  "source_target": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+  "summary": {
+    "passed": 14,
+    "prior_controls_retained": 5,
+    "prior_vulnerabilities_rejected": 9,
+    "total": 14
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "project-om.cycle63-pr24-safety-result.v1",
+  "task_id": "phase1-brahma-water-remote-binding-1-review/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "20260912T220502Z-pr24-safety-review",
+  "execution_reference": "/root/c63_pr24_safety_review",
+  "started_at": "2026-09-12T22:50:14Z",
+  "finished_at": "2026-09-12T23:03:12Z",
+  "status": "FAILED_REVIEW_REJECTED",
+  "frozen_target": {
+    "pr": 24,
+    "head": "8f2c330c8562014c105982ab501bd9bac5f38e20",
+    "tree": "96a13f6abcfeb782b51dd40b7fbd00a078d26e96",
+    "parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "commits": 1,
+    "changed_paths": 5,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "workflow_runs": 0,
+    "drift": false
+  },
+  "independent_finding": {
+    "decision": "REJECT",
+    "loader_state": "LOCAL_CONSISTENCY_PENDING_REMOTE_AUTH",
+    "authority_boundary": "TEST_ONLY_CALLER_DICTIONARY_NOT_AUTHENTICATED",
+    "fresh_matrix": {
+      "invalid_total": 36,
+      "invalid_rejected": 23,
+      "unsafe_accepts": 13
+    },
+    "unsafe_accept_classes": [
+      "caller-forged authentication_state and issuer strings",
+      "pull_request values 25, 0, -1, 999999",
+      "repository_id values 1 and 0",
+      "empty, object-valued, and changed observation_id",
+      "replay with caller-reset seen set",
+      "persisted JSON replay",
+      "duplicate-key JSON parsed last-wins"
+    ],
+    "trusted_observation_native_control": "FALSE_REJECT_SCHEMA_INCOMPATIBLE",
+    "reason": "The exact trusted observation uses project-om.trusted-pr-observation.v1, but the test-only aggregator accepts a different caller-provided dictionary and has no authenticated transformer/attestation path. It does not bind exact PR #24, repository ID, observation ID provenance, or durable replay state."
+  },
+  "execution_evidence": {
+    "github_reauthentication": "Exact head/tree/parent, one commit/five paths, open draft unmerged, zero workflow runs, no drift.",
+    "specialist_matrix": "36 cases faithfully executed before environment failure; 23 rejected and 13 unsafe accepted.",
+    "lead_reproduction": "Exact candidate code reproduced the same 36/23/13 counts after specialist environment failure.",
+    "independent_tests": "NOT_EXECUTED_TRANSIENT_ENVIRONMENT_OFFLINE",
+    "implementation_tests_not_independently_relabelled": {
+      "focused": "20/20",
+      "full": "240/240",
+      "startup": "3/3",
+      "water": "17/17"
+    }
+  },
+  "missing_evidence": {
+    "historical_source_bodies": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "dispositions": {
+    "pr24": "REJECT",
+    "metrology": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_or_physical_capability": "NOT_CERTIFIED"
+  },
+  "next_remediation": "Implement a production/controller-owned authenticated observation transformer that consumes the sealed observation schema, pins repository ID and exact PR identity, rejects duplicate JSON keys, and persists non-caller-resettable replay/freshness state before a new exact-head Safety review."
+}

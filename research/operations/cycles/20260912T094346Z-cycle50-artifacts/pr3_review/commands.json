@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "commands": [
+    {
+      "process": "pass1",
+      "name": "compile",
+      "command": "python -m compileall -q src tests",
+      "exit_code": 0,
+      "artifact": "pass1/compile.log"
+    },
+    {
+      "process": "pass1",
+      "name": "pr1-focused",
+      "command": "python -m unittest -v tests.test_pna_contract tests.test_water_reference tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations",
+      "exit_code": 0,
+      "artifact": "pass1/pr1-focused.log"
+    },
+    {
+      "process": "pass1",
+      "name": "pr2-focused",
+      "command": "python -m unittest -v tests.test_repository_trust tests.test_self_improvement tests.test_workbench tests.test_improvement_integration",
+      "exit_code": 0,
+      "artifact": "pass1/pr2-focused.log"
+    },
+    {
+      "process": "pass1",
+      "name": "integration-parallel",
+      "command": "python -m unittest -v tests.test_phase1_combined tests.test_parallel_executor tests.test_phase1_parallel_combined",
+      "exit_code": 0,
+      "artifact": "pass1/integration-parallel.log"
+    },
+    {
+      "process": "pass1",
+      "name": "startup",
+      "command": "python -m unittest -v tests.test_council_startup",
+      "exit_code": 0,
+      "artifact": "pass1/startup.log"
+    },
+    {
+      "process": "pass1",
+      "name": "full-suite",
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "exit_code": 0,
+      "artifact": "pass1/full-suite.log"
+    },
+    {
+      "process": "pass1",
+      "name": "water",
+      "command": "python -m src.simulation.water_reference --manifest benchmarks/water_reference.json",
+      "exit_code": 0,
+      "artifact": "pass1/water-output.json"
+    },
+    {
+      "process": "pass2",
+      "name": "compile",
+      "command": "python -m compileall -q src tests",
+      "exit_code": 0,
+      "artifact": "pass2/compile.log"
+    },
+    {
+      "process": "pass2",
+      "name": "pr1-focused",
+      "command": "python -m unittest -v tests.test_pna_contract tests.test_water_reference tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations",
+      "exit_code": 0,
+      "artifact": "pass2/pr1-focused.log"
+    },
+    {
+      "process": "pass2",
+      "name": "pr2-focused",
+      "command": "python -m unittest -v tests.test_repository_trust tests.test_self_improvement tests.test_workbench tests.test_improvement_integration",
+      "exit_code": 0,
+      "artifact": "pass2/pr2-focused.log"
+    },
+    {
+      "process": "pass2",
+      "name": "integration-parallel",
+      "command": "python -m unittest -v tests.test_phase1_combined tests.test_parallel_executor tests.test_phase1_parallel_combined",
+      "exit_code": 0,
+      "artifact": "pass2/integration-parallel.log"
+    },
+    {
+      "process": "pass2",
+      "name": "startup",
+      "command": "python -m unittest -v tests.test_council_startup",
+      "exit_code": 0,
+      "artifact": "pass2/startup.log"
+    },
+    {
+      "process": "pass2",
+      "name": "full-suite",
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "exit_code": 0,
+      "artifact": "pass2/full-suite.log"
+    },
+    {
+      "process": "pass2",
+      "name": "water",
+      "command": "python -m src.simulation.water_reference --manifest benchmarks/water_reference.json",
+      "exit_code": 0,
+      "artifact": "pass2/water-output.json"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+test_analytical_water_stays_identical_to_pr1_golden (tests.test_phase1_combined.Phase1CombinedTests.test_analytical_water_stays_identical_to_pr1_golden) ... ok
+test_both_cli_paths_execute_under_command_workbench (tests.test_phase1_combined.Phase1CombinedTests.test_both_cli_paths_execute_under_command_workbench) ... FAIL
+test_candidate_nomination_cannot_promote_water_evidence (tests.test_phase1_combined.Phase1CombinedTests.test_candidate_nomination_cannot_promote_water_evidence) ... FAIL
+test_failed_gate_prevents_dependent_release_command (tests.test_phase1_combined.Phase1CombinedTests.test_failed_gate_prevents_dependent_release_command) ... ok
+test_registry_and_improvement_coexist_without_claiming_workers (tests.test_phase1_combined.Phase1CombinedTests.test_registry_and_improvement_coexist_without_claiming_workers) ... ok
+test_actual_overlap_and_stable_order (tests.test_parallel_executor.ParallelExecutorTests.test_actual_overlap_and_stable_order) ... ok
+test_backend_contract (tests.test_parallel_executor.ParallelExecutorTests.test_backend_contract) ... ok
+test_concurrency_cap (tests.test_parallel_executor.ParallelExecutorTests.test_concurrency_cap) ... ok
+test_concurrent_wave_on_same_executor_rejected (tests.test_parallel_executor.ParallelExecutorTests.test_concurrent_wave_on_same_executor_rejected) ... ok
+test_duplicate_ids_rejected (tests.test_parallel_executor.ParallelExecutorTests.test_duplicate_ids_rejected) ... ok
+test_empty_wave_rejected (tests.test_parallel_executor.ParallelExecutorTests.test_empty_wave_rejected) ... ok
+test_failure_not_reported_as_success_or_leaked (tests.test_parallel_executor.ParallelExecutorTests.test_failure_not_reported_as_success_or_leaked) ... ok
+test_invalid_inputs (tests.test_parallel_executor.ParallelExecutorTests.test_invalid_inputs) ... ok
+test_invalid_limits (tests.test_parallel_executor.ParallelExecutorTests.test_invalid_limits) ... ok
+test_lock_released_after_factory_error (tests.test_parallel_executor.ParallelExecutorTests.test_lock_released_after_factory_error) ... ok
+test_receipts_not_model_execution_proof (tests.test_parallel_executor.ParallelExecutorTests.test_receipts_not_model_execution_proof) ... ok
+test_result_identity_validation (tests.test_parallel_executor.ParallelExecutorTests.test_result_identity_validation) ... ok
+test_result_payload_validation (tests.test_parallel_executor.ParallelExecutorTests.test_result_payload_validation) ... ok
+test_reused_adapter_rejected_before_execution (tests.test_parallel_executor.ParallelExecutorTests.test_reused_adapter_rejected_before_execution) ... ok
+test_separate_adapter_per_task (tests.test_parallel_executor.ParallelExecutorTests.test_separate_adapter_per_task) ... ok
+test_task_limit_rejected_before_factory (tests.test_parallel_executor.ParallelExecutorTests.test_task_limit_rejected_before_factory) ... ok
+test_parallel_analytical_replay_without_model_claims (tests.test_phase1_parallel_combined.Phase1ParallelCombinedTests.test_parallel_analytical_replay_without_model_claims) ... ok
+test_pinned_source_bytes_preserved (tests.test_phase1_parallel_combined.Phase1ParallelCombinedTests.test_pinned_source_bytes_preserved) ... ok
+
+======================================================================
+FAIL: test_both_cli_paths_execute_under_command_workbench (tests.test_phase1_combined.Phase1CombinedTests.test_both_cli_paths_execute_under_command_workbench)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle50/pr3_integration/_work/repo/tests/test_phase1_combined.py", line 80, in test_both_cli_paths_execute_under_command_workbench
+    self.assertEqual(numerical["decision"], "candidate_for_review")
+AssertionError: 'development_candidate_only' != 'candidate_for_review'
+- development_candidate_only
++ candidate_for_review
+
+
+======================================================================
+FAIL: test_candidate_nomination_cannot_promote_water_evidence (tests.test_phase1_combined.Phase1CombinedTests.test_candidate_nomination_cannot_promote_water_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/54c3adaf339c/cycle50/pr3_integration/_work/repo/tests/test_phase1_combined.py", line 57, in test_candidate_nomination_cannot_promote_water_evidence
+    self.assertEqual(result["decision"], "candidate_for_review")
+AssertionError: 'development_candidate_only' != 'candidate_for_review'
+- development_candidate_only
++ candidate_for_review
+
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.542s
+
+FAILED (failures=2)

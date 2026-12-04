@@ -1,0 +1,79 @@
+{
+  "schema_version": "project-om-metrology-reproducibility-receipt-v1",
+  "cycle_id": "20260912T003315Z",
+  "task_id": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
+  "run_id": "20260912T003315Z-metrology-repro",
+  "exact_code_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "authenticated": {
+    "lifecycle_binding": true,
+    "code_runtime_files": {"matched": 40, "mismatched": 0},
+    "cycle40_artifact_files": {"matched": 7, "mismatched": 0},
+    "github_ci_run": 34657922313,
+    "github_ci_head_binding": true
+  },
+  "double_replay": {
+    "implementation_stored_attacks": {
+      "run1_sha256": "a84a4009dd0600ac1fb0868df0ce431a2e07db5930be8a0c3e6a6efa866b16b7",
+      "run2_sha256": "a84a4009dd0600ac1fb0868df0ce431a2e07db5930be8a0c3e6a6efa866b16b7",
+      "byte_identical": true,
+      "generic_G01_G12": {"rejected": 12, "accepted": 0, "errors": 0},
+      "water_W01_W12": {"rejected": 12, "accepted": 0, "errors": 0}
+    },
+    "typed_pna_contract_tests": {
+      "run1": {"passed": 9, "failed": 0, "errors": 0},
+      "run2": {"passed": 9, "failed": 0, "errors": 0},
+      "semantic_identical": true,
+      "transcript_byte_identical": false,
+      "difference_class": "nondeterministic unittest duration only"
+    },
+    "water_positive_control": {
+      "run1_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "run2_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "byte_identical": true,
+      "physical_device_present": false,
+      "minimum_electricity_kJ": null,
+      "upstream_energy_kJ": null,
+      "isotope_status": "UNRESOLVED"
+    },
+    "cycle40_challenge": {
+      "run1_sha256": "6156b40bb84595e798a957ecd71452600b8eb015f59736883288d5f075e2dd20",
+      "run2_sha256": "6156b40bb84595e798a957ecd71452600b8eb015f59736883288d5f075e2dd20",
+      "authenticated_stored_receipt_sha256": "6156b40bb84595e798a957ecd71452600b8eb015f59736883288d5f075e2dd20",
+      "byte_identical": true,
+      "counts": {"total": 55, "accepted": 22, "rejected": 33, "pass": 36, "unsafe_acceptance": 19, "false_rejection": 0},
+      "stored_G": {"expected_reject": 12, "actual_reject": 12},
+      "stored_W": {"expected_reject": 12, "actual_reject": 12},
+      "positive_P": {"expected_accept": 3, "actual_accept": 3},
+      "novel_R": {"expected_reject": 28, "actual_reject": 9, "unsafe_accept": 19},
+      "unsafe_case_ids": ["R01", "R02", "R03", "R06", "R07", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R20", "R22", "R24", "R25", "R26", "R27", "R28"]
+    }
+  },
+  "test_gate": {
+    "compile": "PASS",
+    "targeted": {"tests": 59, "result": "PASS"},
+    "full_local": {"tests": 91, "result": "PASS"},
+    "exact_head_github_ci": {"tests": 91, "result": "PASS", "run_id": 34657922313, "run_number": 14},
+    "import_failure": false,
+    "discovery_failure": false,
+    "schema_failure": false,
+    "test_environment_failure": false
+  },
+  "positive_control_receipts": {
+    "element_balance": "PASS",
+    "charge_balance": "PASS",
+    "process_boundary": "PASS",
+    "provenance_binding": "PASS_WITH_SOURCE_BYTES_UNVERIFIED",
+    "derived_evidence_state": "FRONTIER",
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "physical_execution": false
+  },
+  "decision": {
+    "vishnu": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "contract_freeze": "REJECT",
+    "reason": "The byte-stable challenge reproduces 19 unsafe acceptances across seven open contradiction families; source-body and trusted run/artifact binding remain incomplete; and authoritative latest-main exit gates remain unchecked."
+  }
+}

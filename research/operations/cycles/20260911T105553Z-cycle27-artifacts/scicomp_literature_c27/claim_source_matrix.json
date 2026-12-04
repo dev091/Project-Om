@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "phase1-initial/scientific_computing::literature_reviewer",
+  "team_id": "scientific_computing",
+  "role": "literature_reviewer",
+  "evidence_cutoff_utc": "2026-09-11",
+  "scope": "Primary-specification review of the Cycle 25 deterministic benchmark contract and Cycle 26 experimental evidence; no implementation or scientific execution.",
+  "source_context": {
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr": 1,
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "cycle25_candidate_schema_sha256": "6e840d8c60175c9a043b777e51a8b7fa5823a1ab98fbf79b2c9a720763d571e2",
+    "cycle25_state_machine_sha256": "d336ae257be4fa27daf2cdb7f454d0e377b1eda6d3570c953209a1e84adff9c8",
+    "cycle26_results_sha256": "30b6f9ebcae2a49632aefc7f73d0caed7e514b8b376f1ba868c67893fecef686"
+  },
+  "evidence_grades": {
+    "A": "Normative or approved primary specification directly supports the requirement.",
+    "B": "Primary specification supports the design direction, but Project Om adds stricter semantics.",
+    "P": "Project-Om design policy; no universal normative requirement was found in the bounded review.",
+    "X": "Primary specification exposes a conflict, caveat, or applicability limit."
+  },
+  "sources": [
+    {
+      "source_id": "SRC-C27-RFC8785",
+      "title": "RFC 8785 JSON Canonicalization Scheme",
+      "version_status": "RFC 8785, Informational, May 2020",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "accessed_utc": "2026-09-11",
+      "sections": ["3.1", "3.2.1", "3.2.2.2", "3.2.2.3", "3.2.3", "Appendix D"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-RFC8259",
+      "title": "RFC 8259 The JavaScript Object Notation Data Interchange Format",
+      "version_status": "Internet Standard 90, December 2017",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "accessed_utc": "2026-09-11",
+      "sections": ["4", "6", "8.1", "8.2", "8.3"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-JSONCORE",
+      "title": "JSON Schema Core",
+      "version_status": "Draft 2020-12 specification",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+      "accessed_utc": "2026-09-11",
+      "sections": ["6.5", "10.3.2.3", "11.3"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-JSONVALID",
+      "title": "JSON Schema Validation",
+      "version_status": "Draft 2020-12 specification",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "accessed_utc": "2026-09-11",
+      "sections": ["7.2.1", "7.2.2"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-SLSA12",
+      "title": "SLSA Build Provenance",
+      "version_status": "v1.2, Approved",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Model", "BuildDefinition", "RunDetails", "Builder", "Verification"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-INTOTO12",
+      "title": "in-toto Attestation Framework",
+      "version_status": "v1.2.0, released 2026-03-18",
+      "url": "https://github.com/in-toto/attestation/tree/v1.2.0/spec",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Framework layers", "v1 parsing rules", "v1 Statement fields", "v1 Field types: TypeURI and Timestamp"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-DSSE102",
+      "title": "Dead Simple Signing Envelope Protocol",
+      "version_status": "v1.0.2, 2024-05-10",
+      "url": "https://github.com/secure-systems-lab/dsse/blob/master/protocol.md",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Signature Definition", "Protocol", "Multi-signature Verification"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-GITOBJ",
+      "title": "Git Internals: Git Objects",
+      "version_status": "Git official documentation, live edition",
+      "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Git Objects", "Tree Objects", "Commit Objects", "Object Storage"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-GITHASH",
+      "title": "Git hash function transition",
+      "version_status": "Git official technical documentation, live edition",
+      "url": "https://git-scm.com/docs/hash-function-transition",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Objective", "Background", "Choice of Hash", "Object names", "Object format"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-OCI111",
+      "title": "OCI Image Specification: Content Descriptors",
+      "version_status": "v1.1.1, released 2025-03-03",
+      "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/descriptor.md",
+      "accessed_utc": "2026-09-11",
+      "sections": ["Properties", "Digests", "Verification", "SHA-256"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-PROVO",
+      "title": "PROV-O: The PROV Ontology",
+      "version_status": "W3C Recommendation, 2013-04-30",
+      "url": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "accessed_utc": "2026-09-11",
+      "sections": ["1", "2", "3.1", "3.3"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-GUM100",
+      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "version_status": "JCGM 100:2008, corrected 2010",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "accessed_utc": "2026-09-11",
+      "sections": ["2.3", "3.3.6", "3.3.7", "4.1", "5", "6", "7.2"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-RFC3339",
+      "title": "RFC 3339 Date and Time on the Internet: Timestamps",
+      "version_status": "RFC 3339, Proposed Standard, July 2002",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
+      "accessed_utc": "2026-09-11",
+      "sections": ["4.3", "5.1", "5.6", "5.7", "5.8"],
+      "primary": true
+    },
+    {
+      "source_id": "SRC-C27-FIPS1804",
+      "title": "Secure Hash Standard",
+      "version_status": "FIPS 180-4 Update 1, August 2015; revision planned",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "accessed_utc": "2026-09-11",
+      "sections": ["SHA-256 specification"],
+      "primary": true
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-SC-C27-001",
+      "requirement": "Reject duplicate object names before canonicalization and preserve valid Unicode strings without normalization.",
+      "classification": "normative",
+      "source_ids": ["SRC-C27-RFC8785", "SRC-C27-RFC8259"],
+      "evidence_grade": "A",
+      "support": "RFC 8785 section 3.1 requires I-JSON input without duplicate names and requires parsed strings to remain unaltered; sections 3.2.2.2 and 3.2.3 define serialization/sorting. RFC 8259 section 4 only says names SHOULD be unique and documents unpredictable duplicate handling, so JCS is the stricter applicable profile.",
+      "applicability_limits": "Duplicate detection must occur on raw parsed pairs; JSON Schema cannot recover duplicates already collapsed by a parser.",
+      "unknowns": [],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-002",
+      "requirement": "Use RFC 8785 bytes, not Python sort_keys output, as the cross-runtime canonical representation.",
+      "classification": "normative",
+      "source_ids": ["SRC-C27-RFC8785"],
+      "evidence_grade": "A",
+      "support": "JCS fixes whitespace, ECMAScript primitive serialization and UTF-16 code-unit property ordering. Python-specific sorted JSON is not declared equivalent.",
+      "applicability_limits": "A claimed JCS implementation still requires official vectors and edge cases; member reordering is a valid metamorphic control but not sufficient certification.",
+      "unknowns": ["No JCS implementation or official vector run exists at the reviewed draft head."],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-003",
+      "requirement": "Represent scientific quantities as constrained decimal strings with profile-specific lexical rules.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-RFC8785"],
+      "evidence_grade": "B",
+      "support": "RFC 8785 section 3.1 and Appendix D recommend strings for values beyond IEEE-754 precision. The exact grammar, alias rejection and significant-digit policy are Project-Om rules.",
+      "applicability_limits": "JCS canonicalizes JSON representation, not scientific equivalence among decimal aliases such as 1.0 and 1.00.",
+      "unknowns": ["Profile-specific canonical decimal spelling is not yet fixed for every benchmark quantity."],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-004",
+      "requirement": "Validate a recursively closed Draft 2020-12 schema and assert URI/date-time formats.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-JSONCORE", "SRC-C27-JSONVALID"],
+      "evidence_grade": "X",
+      "support": "Core sections 10.3.2.3 and 11.3 define additionalProperties and unevaluatedProperties. Validation section 7.2 makes format assertion optional and disabled by default under Format-Annotation.",
+      "applicability_limits": "Closedness is Project-Om policy. Composed schemas may need unevaluatedProperties:false. A validator must declare Format-Assertion support or perform equivalent semantic checks.",
+      "unknowns": ["The candidate schema has not been meta-schema validated locally because jsonschema/Ajv is unavailable."],
+      "contradiction_ids": ["CTR-SC-C27-001"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-005",
+      "requirement": "Bind each source/input/output to media type, byte length and verified content digest; treat URL as locator.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-OCI111", "SRC-C27-SLSA12", "SRC-C27-FIPS1804"],
+      "evidence_grade": "A",
+      "support": "OCI v1.1.1 descriptors require mediaType, digest and size, and recommend verifying retrieved bytes. SLSA ResourceDescriptor supports URI and digest; SHA-256 is defined by FIPS 180-4.",
+      "applicability_limits": "retrieved_at, immutable_uri and strict set equality are useful Project-Om extensions, not OCI/SLSA universal requirements. A hash is integrity relative to a trusted digest, not producer authentication.",
+      "unknowns": [],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-006",
+      "requirement": "Bind repository, object format, commit and tree, and verify repository membership/commit-to-tree linkage.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-GITOBJ", "SRC-C27-GITHASH", "SRC-C27-SLSA12"],
+      "evidence_grade": "B",
+      "support": "Git documents typed content-addressed blob/tree/commit objects and commit-to-tree linkage. SLSA gives a Git commit digest as a resolved-dependency example.",
+      "applicability_limits": "A well-formed hex value or bounded blob match is not full-tree/runtime proof. Git SHA-1 remains weak; dirty-worktree=false is a Project-Om assertion requiring an independent witness.",
+      "unknowns": ["No full clean-tree receipt is present for the supplied scratch snapshot."],
+      "contradiction_ids": ["CTR-SC-C27-004"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-007",
+      "requirement": "Record builder/tool/runtime/dependency identity and unique invocation identity.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-SLSA12", "SRC-C27-OCI111"],
+      "evidence_grade": "B",
+      "support": "SLSA v1.2 RunDetails identifies builder and invocation; BuildDefinition records parameters/resolved dependencies; OCI supplies content-addressed image descriptors.",
+      "applicability_limits": "Exact executable digest, OS, architecture, hardware class, numeric mode, thread count and lock digest are Project-Om reproducibility policy beyond the SLSA minimum.",
+      "unknowns": ["No authenticated builder/runtime record exists for Cycle 25 or 26 candidate artifacts."],
+      "contradiction_ids": ["CTR-SC-C27-003"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-008",
+      "requirement": "Separate self-asserted provenance from authenticated provenance and verify signer-builder trust plus subject/predicate bindings.",
+      "classification": "normative_direction",
+      "source_ids": ["SRC-C27-INTOTO12", "SRC-C27-DSSE102", "SRC-C27-SLSA12"],
+      "evidence_grade": "A",
+      "support": "in-toto v1.2 separates predicate, statement, envelope and bundle; Statement binds subject digests and predicateType; DSSE authenticates exact payload bytes/type; SLSA requires consumers to accept only specific signer-builder pairs.",
+      "applicability_limits": "DSSE intentionally leaves signature algorithm/key agreement out of band. A valid signature does not itself establish an acceptable trust policy or truthful predicate.",
+      "unknowns": ["No configured trust root, signer-builder allowlist or verified attestation is present."],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-009",
+      "requirement": "Use durable transactional CAS, leases, fencing tokens and explicit stale-run interruption/requeue.",
+      "classification": "project_policy",
+      "source_ids": [],
+      "evidence_grade": "P",
+      "support": "These are coherent Project-Om concurrency controls, but the reviewed provenance/canonicalization/schema/metrology standards do not prescribe this state machine.",
+      "applicability_limits": "Correctness depends on the chosen persistence backend, service-clock semantics, isolation level and race tests.",
+      "unknowns": ["No durable adapter, lease service, transactional witness or concurrency race suite is implemented at the reviewed head."],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-010",
+      "requirement": "Use canonical UTC service timestamps for ordering and lease expiry.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-RFC3339", "SRC-C27-INTOTO12"],
+      "evidence_grade": "X",
+      "support": "RFC 3339 permits numeric offsets, unknown local offset -00:00 and leap-second notation. in-toto v1.2 Field types narrows its Timestamp to RFC 3339 in UTC using Z.",
+      "applicability_limits": "Project Om should adopt at least the in-toto UTC-Z restriction, plus fixed fractional precision and a documented leap-second policy; lexical ordering otherwise is not a universal time-order proof.",
+      "unknowns": ["Persistence clock and leap-second behavior are not specified."],
+      "contradiction_ids": ["CTR-SC-C27-002"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-011",
+      "requirement": "Predeclare exact/absolute/relative/interval/ULP acceptance formulas and prohibit receipt-side tolerance widening.",
+      "classification": "project_policy",
+      "source_ids": ["SRC-C27-GUM100"],
+      "evidence_grade": "P",
+      "support": "Deterministic acceptance formulas are Project-Om benchmark policy. GUM governs measurement uncertainty and does not define this five-rule pass/fail taxonomy.",
+      "applicability_limits": "ULP requires pinned numeric format/rounding/platform. Relative tolerance around zero is ill-conditioned and needs an absolute rule.",
+      "unknowns": ["No benchmark-profile policy presently defines significant digits, rounding and ULP portability."],
+      "contradiction_ids": ["CTR-SC-C27-005"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-012",
+      "requirement": "Preserve uncertainty model, units, covariance/correlation and coverage factor; fail closed when linked uncertainty is not propagated.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-GUM100"],
+      "evidence_grade": "B",
+      "support": "GUM sections 2.3, 3.3.6-3.3.7, 5 and 6 define standard/combined/expanded uncertainty, covariance and coverage factors. Fail-closed handling of unpropagated uncertainty is Project-Om policy.",
+      "applicability_limits": "GUM is about measurement results; direct use for deterministic software outputs or modeled scientific quantities must be declared, not assumed.",
+      "unknowns": ["Candidate uncertainty_component lacks a complete propagation equation/model and degrees-of-freedom handling."],
+      "contradiction_ids": ["CTR-SC-C27-005"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-013",
+      "requirement": "Completed receipts require outputs/no error; failed/interrupted receipts require stable structured errors and preserve partial outputs.",
+      "classification": "project_policy",
+      "source_ids": [],
+      "evidence_grade": "P",
+      "support": "This is a sound Project-Om lifecycle invariant, not a rule supplied by JCS, JSON Schema, SLSA, in-toto, Git, PROV-O or GUM.",
+      "applicability_limits": "Error taxonomy, retryability and partial-output handling require an implementation-specific contract.",
+      "unknowns": ["No versioned stable error-code registry exists."],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-014",
+      "requirement": "Map artifacts, executions and responsible actors as provenance entities, activities and agents.",
+      "classification": "normative_direction",
+      "source_ids": ["SRC-C27-PROVO"],
+      "evidence_grade": "B",
+      "support": "PROV-O sections 1 and 3.1 define Entity, Activity, Agent, usage, generation and association for interoperable provenance modeling.",
+      "applicability_limits": "PROV-O is a lightweight extensible ontology; it does not authenticate claims, enforce manifest completeness, prescribe CAS, or prove deterministic reproduction.",
+      "unknowns": [],
+      "contradiction_ids": []
+    },
+    {
+      "claim_id": "CLM-SC-C27-015",
+      "requirement": "Use recursively closed Project-Om predicate fields without breaking in-toto framework parsing rules.",
+      "classification": "mixed",
+      "source_ids": ["SRC-C27-INTOTO12", "SRC-C27-JSONCORE"],
+      "evidence_grade": "X",
+      "support": "in-toto v1.2 parsing rules require consumers to ignore unrecognized fields unless a predicate specification says otherwise; JSON Schema allows a predicate to declare closedness.",
+      "applicability_limits": "Close the Project-Om predicate under its own versioned predicate spec, but do not impose recursive rejection on generic Statement/Envelope extension fields contrary to in-toto rules.",
+      "unknowns": ["Candidate schema does not identify a versioned, controlled-namespace Project-Om predicateType URI or specify framework-layer extension handling."],
+      "contradiction_ids": ["CTR-SC-C27-006"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-016",
+      "requirement": "Treat SLSA provenance fields as potentially incomplete unless the builder contract and level explicitly guarantee completeness.",
+      "classification": "normative",
+      "source_ids": ["SRC-C27-SLSA12"],
+      "evidence_grade": "X",
+      "support": "SLSA v1.2 states externalParameters are complete at Build L3, while resolvedDependencies completeness is best effort through L3; accuracy/completeness are implied by builder.id documentation.",
+      "applicability_limits": "A syntactically valid SLSA predicate does not prove all dependencies or environmental influences were captured.",
+      "unknowns": ["Project Om has no builder security model or declared SLSA build level."],
+      "contradiction_ids": ["CTR-SC-C27-003"]
+    },
+    {
+      "claim_id": "CLM-SC-C27-017",
+      "requirement": "A deterministic benchmark receipt is evidence of one bounded digital computation, not scientific validation or physical authorization.",
+      "classification": "project_policy",
+      "source_ids": ["SRC-C27-SLSA12", "SRC-C27-GUM100"],
+      "evidence_grade": "P",
+      "support": "SLSA provenance describes artifact production; GUM describes measurement uncertainty. Neither turns a software receipt into proof of physical creation, safety, efficacy or empirical validity.",
+      "applicability_limits": "Independent scientific challenge and benchmark-specific empirical evidence remain separate gates.",
+      "unknowns": [],
+      "contradiction_ids": []
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-SC-C27-001",
+      "statement": "Cycle 25 schema/state-machine files are candidate design artifacts, not integrated production contracts.",
+      "falsification_condition": "An exact-head code path imports/enforces them and regression tests prove every invariant."
+    },
+    {
+      "assumption_id": "ASM-SC-C27-002",
+      "statement": "Supply-chain provenance specifications are applied by analogy to Project Om analytical runs; they do not by themselves validate scientific conclusions.",
+      "falsification_condition": "A cited normative scope explicitly covers scientific validity for these benchmark claims."
+    },
+    {
+      "assumption_id": "ASM-SC-C27-003",
+      "statement": "Project Om intends UTF-8 JSON interchange and SHA-256 external artifact digests.",
+      "falsification_condition": "The approved versioned contract selects a different encoding or digest suite."
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "CTR-SC-C27-001",
+      "statement": "Candidate schema uses format:uri/date-time, but Draft 2020-12 Format-Annotation does not assert validity by default; Format-Assertion is optional.",
+      "resolution": "Require Format-Assertion capability or explicit semantic URI/time validation; add negative tests."
+    },
+    {
+      "contradiction_id": "CTR-SC-C27-002",
+      "statement": "Timezone-bearing RFC 3339 is broader than deterministic UTC ordering because it permits offsets, -00:00 and leap seconds.",
+      "resolution": "Adopt a narrowed canonical UTC-Z profile with fixed precision and documented leap-second handling."
+    },
+    {
+      "contradiction_id": "CTR-SC-C27-003",
+      "statement": "Cycle 25 language implies exact source/runtime binding, while SLSA v1.2 dependency completeness is best effort through L3 and builder guarantees are external.",
+      "resolution": "Make Project-Om completeness a stronger explicit contract verified by set equality and a configured builder policy."
+    },
+    {
+      "contradiction_id": "CTR-SC-C27-004",
+      "statement": "Candidate accepts sha1 Git object format as an identity while Git's own transition document says SHA-1 is weak.",
+      "resolution": "Allow SHA-1 only as repository-native locator with repository verification; use a separate SHA-256 byte/tree receipt and authenticated attestation for trust."
+    },
+    {
+      "contradiction_id": "CTR-SC-C27-005",
+      "statement": "Candidate tolerance and uncertainty fields are too shallow to establish GUM-style propagation, covariance, degrees of freedom and coverage semantics.",
+      "resolution": "Separate deterministic acceptance tolerance from metrological uncertainty; add versioned propagation model and fail closed when absent."
+    },
+    {
+      "contradiction_id": "CTR-SC-C27-006",
+      "statement": "Recursive closedness can conflict with in-toto v1.2's mandatory ignore-unknown parsing rule for framework layers.",
+      "resolution": "Close only the versioned Project-Om predicate where its specification explicitly requires it; preserve Statement/Envelope extension compatibility."
+    }
+  ],
+  "dissent": [
+    {
+      "dissent_id": "DISS-SC-C27-001",
+      "position": "A recursively closed schema is safer for the internal freeze gate.",
+      "response": "Agree for the Project-Om predicate; disagree for generic in-toto Statement/Envelope layers. Layer the validators."
+    },
+    {
+      "dissent_id": "DISS-SC-C27-002",
+      "position": "A DSSE-valid signature should be enough to label provenance authenticated.",
+      "response": "Rejected. DSSE authenticates payload bytes under a key; Project Om must also trust that signer for the claimed builder and verify the bound subject/predicate."
+    },
+    {
+      "dissent_id": "DISS-SC-C27-003",
+      "position": "Deterministic tolerance rules need not implement GUM.",
+      "response": "Accepted for pure software acceptance, provided they are not represented as propagated measurement uncertainty."
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "falsification_id": "FALS-SC-C27-001",
+      "condition": "Official RFC 8785 vectors plus duplicate/unicode/number edge cases pass identically in at least two independent runtimes."
+    },
+    {
+      "falsification_id": "FALS-SC-C27-002",
+      "condition": "A declared Draft 2020-12 validator proves meta-schema validity, format assertions and recursive Project-Om predicate closedness."
+    },
+    {
+      "falsification_id": "FALS-SC-C27-003",
+      "condition": "A durable backend passes stale-CAS, overlapping-lease, obsolete-fencing-token and reaper/late-completion race tests."
+    },
+    {
+      "falsification_id": "FALS-SC-C27-004",
+      "condition": "An in-toto v1.2/DSSE attestation verifies under a configured signer-builder trust policy and exactly matches receipt subject, inputs and outputs."
+    },
+    {
+      "falsification_id": "FALS-SC-C27-005",
+      "condition": "Tolerance and uncertainty vectors including zero-relative, correlated inputs, unquantified components and rounding boundaries all produce the predeclared fail-closed results."
+    },
+    {
+      "falsification_id": "FALS-SC-C27-006",
+      "condition": "The exact integrated production head passes the full repository gate and independent replay; candidate-only artifacts do not satisfy this condition."
+    }
+  ],
+  "gate_disposition": {
+    "vishnu_contract_freeze": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "reason": "Cycle 25/26 candidates are directionally standards-aligned, but format assertion, framework extension handling, SLSA completeness, SHA-1 trust, uncertainty propagation, durable concurrency and authenticated provenance remain unresolved and unintegrated."
+  }
+}

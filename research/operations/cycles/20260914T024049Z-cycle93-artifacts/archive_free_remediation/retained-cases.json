@@ -1,0 +1,115 @@
+{
+  "schema_version": "project-om.c93-retained-cases.v1",
+  "case_count": 18,
+  "cases": [
+    {
+      "id": "CTRL-EXACT",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Exact closed envelope and repository authority record."
+    },
+    {
+      "id": "CTRL-REORDERED",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Caller order is not authoritative."
+    },
+    {
+      "id": "CTRL-INDEPENDENT-AUTHORITY-ORDER",
+      "class": "control",
+      "expected": "ACCEPT",
+      "rationale": "Authority record order is nonsemantic."
+    },
+    {
+      "id": "MISSING-OBJECT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Missing repository object."
+    },
+    {
+      "id": "BLOB-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Envelope Git blob substitution."
+    },
+    {
+      "id": "BYTES-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Envelope byte substitution."
+    },
+    {
+      "id": "SHA256-SUBSTITUTION",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Envelope SHA-256 substitution."
+    },
+    {
+      "id": "PATH-BACKSLASH",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Backslash path."
+    },
+    {
+      "id": "PATH-WINDOWS-DRIVE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Windows drive path."
+    },
+    {
+      "id": "DUPLICATE-ENTRY",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Duplicate evidence entry."
+    },
+    {
+      "id": "CASEFOLD-DUPLICATE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Casefold duplicate."
+    },
+    {
+      "id": "UNBOUND-EXTRA",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Authority inventory extra."
+    },
+    {
+      "id": "CALLER-ORDER-ROOT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Caller order root substitution."
+    },
+    {
+      "id": "ARCHIVE-REINTRO-V13",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Excluded archive reintroduced."
+    },
+    {
+      "id": "ARCHIVE-REINTRO-SAFETY",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Excluded archive reintroduced."
+    },
+    {
+      "id": "MISSING-REQUIRED-ENTRY",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Required entry omitted."
+    },
+    {
+      "id": "WRONG-MODE",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Mode substitution."
+    },
+    {
+      "id": "INVALID-COMMIT",
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "rationale": "Moving ref substituted for commit."
+    }
+  ]
+}
+

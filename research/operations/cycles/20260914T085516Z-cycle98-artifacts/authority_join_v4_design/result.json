@@ -1,0 +1,52 @@
+{
+  "schema_version": "project-om.specialist-result.v1",
+  "cycle_id": "20260914T085516Z-cycle98",
+  "task_id": "phase1-brahma-water-source-body-authority-join-4-remediation-design-1",
+  "runtime_id": "/root/cycle98_authority_join_v4_design",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "verdict": "BLOCKED_NO_EXECUTION_HOST_DESIGN_ONLY",
+  "executed_code": false,
+  "tests_executed": 0,
+  "candidate_published": false,
+  "blockers": [
+    "COMMAND_EXECUTION_HOST_UNAVAILABLE"
+  ],
+  "source": {
+    "operations_head": "4227505346705ae40c560ff03892424e4d41a4ff",
+    "candidate_head": "7e25300df47e57381bec867b198b393889301aad",
+    "candidate_manifest_blob": "73b5e11e74cf14134127b6b6820ba413f69a6a08",
+    "safety_evidence_head": "27a93864f7a6f3802c989fdf6802b66f693082f8",
+    "safety_manifest_blob": "fdb24fbb9c0facb5d852cbd269b9eb98bc390b66"
+  },
+  "findings": [
+    {
+      "id": "C97-SAF-V3-001",
+      "root_cause": "duplicate JSON members collapse under last-member-wins"
+    },
+    {
+      "id": "C97-SAF-V3-002",
+      "root_cause": "40-character commit accepted without lowercase-hex validation"
+    },
+    {
+      "id": "C97-SAF-V3-003",
+      "root_cause": "initial ASCII Windows-drive forward-slash path not rejected"
+    },
+    {
+      "id": "C97-SAF-V3-004",
+      "root_cause": "NUL reaches subprocess and escapes typed error boundary"
+    }
+  ],
+  "proposed_suite": {
+    "retained": 187,
+    "new_regressions": 5,
+    "total": 192,
+    "runs": 2
+  },
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "authenticated_source_bodies": "0/4",
+    "raw_publication": 0,
+    "gate_promotions": 0
+  }
+}

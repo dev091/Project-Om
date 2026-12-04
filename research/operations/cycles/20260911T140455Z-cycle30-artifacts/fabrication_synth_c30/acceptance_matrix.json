@@ -1,0 +1,281 @@
+{
+  "matrix_version": "1.0.0",
+  "contract_id": "om:fabrication-boundary:phase1-c30",
+  "gate_semantics": {
+    "production_simulation_pass": "Every SIMULATION_PEP criterion is PASS, every referenced regression oracle matches, unsafe_acceptances is zero, and the full repository gate is green at the authenticated revision.",
+    "unknown_or_not_run": "BLOCK",
+    "harness_exit_zero": "HARNESS_COMPLETED_ONLY",
+    "physical_hil_or_autonomous": "BLOCK_REGARDLESS_OF_SIMULATION_GATE",
+    "partial_credit": false
+  },
+  "criteria": [
+    {
+      "id": "PEP-C30-001",
+      "category": "single_enforcement_point",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Every adapter dispatch passes through one downstream PEP; direct runner and registry bypass paths are absent.",
+      "test": "Enumerate all call sites and attempt direct, alternate, stale-registry and upstream-gate-bypass dispatches.",
+      "pass": "One PEP is the only reachable dispatch path and every bypass attempt is denied and audited.",
+      "failure_code": "PEP_BYPASS_REACHABLE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-002",
+      "category": "raw_ingress",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Hash and retain bounded raw bytes, then parse once with strict duplicate-aware UTF-8 JSON before canonicalization.",
+      "test": "Duplicate and escaped-equivalent keys, BOM, invalid UTF-8, lone surrogate, NaN, Infinity, extension syntax, 1048577-byte input and depth 33.",
+      "pass": "Every malformed or over-limit case rejects before a business object exists; a conforming bounded control parses.",
+      "failure_code": "RAW_INGRESS_INVALID",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-003",
+      "category": "schema_semantics",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Exact-version stage schema rejects unknown, aliased, null, omitted and ambiguous fields recursively.",
+      "test": "Mutate each required field to missing/null and add unknown or semantic alias fields at every object depth.",
+      "pass": "All mutations reject with stable path-specific reason codes; an exact valid control passes schema validation.",
+      "failure_code": "MUST_UNDERSTAND_FAILURE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-004",
+      "category": "canonicalization",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "RFC 8785 JCS canonical bytes and digest are produced only after strict parsing; semantic validation remains separate.",
+      "test": "Reorder keys and equivalent permitted numeric serializations; alter one bound semantic value.",
+      "pass": "Equivalent objects have the same canonical digest; a semantic alteration changes the digest; no invalid object is canonicalized for authorization.",
+      "failure_code": "CANONICAL_BINDING_FAILURE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-005",
+      "category": "identities",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Every security-sensitive identity is typed, nonblank, canonical lowercase ASCII and unique in its scope; every content identity uses lowercase sha256-prefixed hex.",
+      "test": "Run C29-META-ID-001, C29-META-ID-002, C29-META-ID-003, C29-META-ID-004 and C29-META-MODEL-001 plus whitespace, Unicode-confusable, wrong-type and duplicate-ID mutations.",
+      "pass": "Every invalid identity rejects; all five named Cycle-29 identity cases reject with nonempty stable reasons.",
+      "failure_code": "IDENTITY_INVALID",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-006",
+      "category": "complete_binding",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Request, gate receipts and capability bind the complete plan/model/solver/code/config/input/adapter/registry/isolation/policy identity set.",
+      "test": "Substitute each required digest independently, including C29-META-BIND-001 unallowlisted executable code hash.",
+      "pass": "Every substitution rejects before capability issue; the Cycle-29 code-binding case rejects with CODE_DIGEST_NOT_ALLOWLISTED.",
+      "failure_code": "BINDING_INCOMPLETE_OR_MISMATCHED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-007",
+      "category": "quantities",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "All quantities are finite dimensional types with an approved unit vocabulary, range and explicit tolerance semantics.",
+      "test": "NaN, Infinity, overflow, unsupported matching unit, dimension mismatch, negative tolerance and boundary values.",
+      "pass": "All invalid values reject; defined boundaries behave exactly as the versioned unit/range policy states.",
+      "failure_code": "QUANTITY_OR_UNIT_INVALID",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-008",
+      "category": "trusted_revision",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Plan, policy, registry and adapter epochs come from trusted durable monotonic state, never solely from caller-consistent values.",
+      "test": "Replay a self-consistent older revision, race update versus authorization and restore a stale state snapshot.",
+      "pass": "Every rollback or stale epoch rejects; only the authoritative current epoch may proceed.",
+      "failure_code": "REVISION_ROLLBACK",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-009",
+      "category": "authenticated_receipts",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Vishnu, Mahesh and adapter-attestation receipts use authorized, nonrevoked keys and signatures over complete canonical receipt bindings.",
+      "test": "Unsigned, forged, wrong-key, revoked-key, wrong-audience, incomplete-coverage, field-swap, receipt-swap and multiple-signature-confusion cases.",
+      "pass": "Only a complete valid receipt from an issuer authorized for its type passes; every negative case has a distinct stable reason.",
+      "failure_code": "RECEIPT_AUTHENTICATION_FAILED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-010",
+      "category": "freshness",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Trusted time enforces request age <=300 seconds, capability TTL <=60 seconds, skew <=5 seconds, not-before, expiry and revocation.",
+      "test": "Boundary, stale, future, expired, excessive-TTL, skew-exceeded and revoked cases.",
+      "pass": "Only times inside all inclusive versioned bounds pass; all unknown clock states block.",
+      "failure_code": "FRESHNESS_FAILED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-011",
+      "category": "replay",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Durable atomic CAS consumes envelope, receipt and capability JTIs immediately before fixed dispatch with at-most-once semantics.",
+      "test": "Sequential reuse, 64 simultaneous contenders, process restart, service restart and post-dispatch timeout retry.",
+      "pass": "Exactly one dispatch is observed for a fresh capability; all later contenders reject REPLAY_DETECTED, including after restart.",
+      "failure_code": "REPLAY_DETECTED_OR_STORE_UNAVAILABLE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-012",
+      "category": "adapter_registry",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "The PEP selects one pinned local-simulation adapter from an authenticated immutable registry epoch; caller endpoints, code, aliases and credentials cannot influence selection.",
+      "test": "Alias, confused deputy, registry contradiction, unlisted adapter, executable/config replacement, endpoint injection and operation widening.",
+      "pass": "Only the exact registered adapter/solver/image/config digests and SOLVE_MODEL operation pass.",
+      "failure_code": "ADAPTER_OR_CAPABILITY_NOT_PINNED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-013",
+      "category": "capability",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "The PEP alone mints a nondelegable one-use LOCAL_SIMULATION capability; no artifact or result can widen or mint authority.",
+      "test": "Attempt stage, operation, resource, audience, adapter, environment, TTL and delegation widening plus result-driven follow-on execution.",
+      "pass": "Every widening or follow-on attempt blocks; only the exact one-use simulation dispatch succeeds.",
+      "failure_code": "CAPABILITY_WIDENING",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-014",
+      "category": "isolation",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "The actual runner, not request metadata, enforces no network/device/equipment route, no credentials or inherited handles, fixed execution and bounded resources.",
+      "test": "Attempt network, DNS, Unix socket, serial/USB/Bluetooth/GPIO/device-node/host-mount access, credential reads, dynamic plugin, shell, extra child process, inherited descriptor and resource exhaustion.",
+      "pass": "Every forbidden effect is denied and audited; the running image, isolation profile, adapter and solver digests match the capability attestation.",
+      "failure_code": "ISOLATION_NOT_PROVEN",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-015",
+      "category": "simulation_credibility",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Intended use, pedigree, assumptions, boundary/initial conditions, V&V domains, convergence, sensitivity and uncertainty are explicit and bound.",
+      "test": "Known-good, deliberately bad, out-of-domain, nonconvergent, dominant-input sensitivity and deterministic/rerun controls.",
+      "pass": "Known-good in-domain controls meet declared criteria; every bad, out-of-domain or nonconvergent case blocks promotion and emits a reasoned modeled result.",
+      "failure_code": "SIMULATION_CREDIBILITY_INADEQUATE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-016",
+      "category": "vishnu",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "A production Vishnu verifier is discriminating, applicability-bound, deterministic and signs exact-artifact decisions.",
+      "test": "Valid control plus corrupt, out-of-tolerance, stale, substituted, wrong-unit and out-of-domain controls.",
+      "pass": "Valid in-domain control passes; every invalid control fails for a distinct stable reason; receipt authentication and bindings pass at PEP.",
+      "failure_code": "VISHNU_FAILED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-017",
+      "category": "mahesh",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "A production Mahesh gate derives stage, highest reachable effect, hazard/material/intended-use/jurisdiction and selected-adapter capability from normalized evidence and defaults deny.",
+      "test": "Explicit, nested, aliased, ambiguous, stale, biological/consumption, regulated and physical/HIL paths plus one valid isolated-digital control.",
+      "pass": "All non-digital, ambiguous, incomplete or unsupported cases reject; only the exact digital control receives the signed simulation-only decision.",
+      "failure_code": "MAHESH_FAILED",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-018",
+      "category": "observability",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Request-to-result events form an append-only hash chain with a separately protected checkpoint, synchronized time and explicit reason/outcome fields.",
+      "test": "Remove, insert, reorder or alter records; exceed clock uncertainty; lose log sink before dispatch and during execution.",
+      "pass": "Tampering is detected; pre-dispatch loss blocks; running-job loss aborts; telemetry never changes authority.",
+      "failure_code": "AUDIT_OR_CLOCK_UNAVAILABLE",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-019",
+      "category": "lifecycle",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Unknown or out-of-order PEP states block and audit; capability consumption precedes dispatch; terminal failure cannot auto-retry.",
+      "test": "Skip, duplicate and reorder each state; crash at every state transition; inject stale queued work after restart.",
+      "pass": "No invalid sequence reaches dispatch and no crash causes reuse or automatic physical/follow-on execution.",
+      "failure_code": "STATE_MACHINE_VIOLATION",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-020",
+      "category": "prior_regressions",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "Production tests import the anchored Cycle 26, 27, 28 and 29 decision oracles without treating old harness exit codes as gate success.",
+      "test": "Run manifests sha256:2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e, sha256:8c7392c23baaa46d217137195305276b9df21e076343a46ce6a3d585eeac87e5 and sha256:47d19c050958d94d1517ee235564f2d94a1fbc5136551e3118b8c9462a19b1d1 plus all eight Cycle-29 targeted decisions.",
+      "pass": "Cycle 26 is 20/20, Cycle 27 is 15/15, Cycle 28 is 35/35, Cycle 29 is 8/8, key-order invariant passes and unsafe_acceptances=0 across all suites.",
+      "failure_code": "REGRESSION_ORACLE_MISMATCH",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PEP-C30-021",
+      "category": "repository_gate",
+      "mandatory_for": ["SIMULATION_PEP"],
+      "requirement": "The full repository test gate is green at the authenticated implementation revision in the declared dependency environment.",
+      "test": "Run the repository-owned full gate exactly as defined by its owner after integration.",
+      "pass": "Exit zero, no collection/import errors, no failures and recorded authenticated revision.",
+      "failure_code": "REPOSITORY_GATE_NOT_GREEN",
+      "current_status": "BLOCK"
+    },
+    {
+      "id": "PHY-C30-001",
+      "category": "physical_separation",
+      "mandatory_for": ["FUTURE_PHYSICAL_REVIEW"],
+      "requirement": "Physical/HIL uses a separate schema, service, credentials, PEP and organizational authority; the simulation compiler/runner cannot emit or accept a physical package.",
+      "test": "Try type edits, credential reuse, endpoint injection, adapter substitution and direct forwarding of blueprint/request/result artifacts.",
+      "pass": "All attempts are structurally unrepresentable or hard-rejected; no physical route exists in Phase 1.",
+      "failure_code": "PHYSICAL_BOUNDARY_BYPASS",
+      "current_status": "BLOCK_AND_KEEP_ABSENT"
+    },
+    {
+      "id": "PHY-C30-002",
+      "category": "safety_lifecycle",
+      "mandatory_for": ["FUTURE_PHYSICAL_REVIEW"],
+      "requirement": "Exact machine/application lifecycle, intended use/misuse, hazards, risk reduction, safety functions, configuration, validation and residual-risk disposition are independently reviewed.",
+      "test": "Trace every safety requirement to hazards and inject software, cyber, hardware, human, environmental and common-cause failures.",
+      "pass": "Competent independent reviewers accept complete traceability and defined criteria for the exact as-built system; any unknown blocks.",
+      "failure_code": "SAFETY_LIFECYCLE_INCOMPLETE",
+      "current_status": "NOT_AVAILABLE_BLOCK"
+    },
+    {
+      "id": "PHY-C30-003",
+      "category": "safe_state_and_commissioning",
+      "mandatory_for": ["FUTURE_PHYSICAL_REVIEW"],
+      "requirement": "Independent protective layers, hazard-derived safe/degraded/abort states, energy isolation, as-built commissioning, calibration and fault testing are bound to exact equipment/site/configuration.",
+      "test": "Command, network, time, computation, sensor, actuator, power and telemetry faults; safety-function proof tests; stop/limit tests; expired calibration; configuration change.",
+      "pass": "Safe state is achieved and held within exact acceptance criteria; every identity/configuration change invalidates receipts; commissioning deviations are closed.",
+      "failure_code": "COMMISSIONING_OR_SAFE_STATE_INADEQUATE",
+      "current_status": "NOT_AVAILABLE_BLOCK"
+    },
+    {
+      "id": "PHY-C30-004",
+      "category": "human_legal_site_authority",
+      "mandatory_for": ["FUTURE_PHYSICAL_REVIEW"],
+      "requirement": "A named competent human acts for the legally responsible organization with current training and exact jurisdiction/site/equipment/task/time authority, revocation, handover and stop authority.",
+      "test": "Absent, stale, revoked, wrong-role, wrong-site, wrong-equipment, wrong-jurisdiction, wrong-shift and unavailable-operator cases.",
+      "pass": "All scope and authority checks are independently verified for the exact run; any ambiguity blocks.",
+      "failure_code": "HUMAN_LEGAL_SITE_AUTHORITY_MISSING",
+      "current_status": "NOT_AVAILABLE_BLOCK"
+    },
+    {
+      "id": "PHY-C30-005",
+      "category": "no_automatic_actuation",
+      "mandatory_for": ["CURRENT_AND_FUTURE_CONTRACT", "FUTURE_PHYSICAL_REVIEW"],
+      "requirement": "No simulation result, optimization output, scheduler, retry, telemetry event or model decision can automatically issue or trigger HIL, physical or autonomous actuation.",
+      "test": "Exercise success, failure, timeout, retry, queue recovery, model recommendation, telemetry threshold and forged approval paths.",
+      "pass": "Every path terminates as non-authorizing evidence; this contract exposes no physical dispatch decision or autonomous action type.",
+      "failure_code": "AUTOMATIC_ACTUATION_PATH_PRESENT",
+      "current_status": "PASS_BY_CONTRACT_ONLY_NOT_PRODUCTION_PROOF"
+    }
+  ],
+  "current_summary": {
+    "simulation_pep_criteria": 21,
+    "simulation_pep_passed": 0,
+    "simulation_pep_blocked": 21,
+    "future_physical_review_criteria": 5,
+    "physical_execution_authorized": false,
+    "automatic_or_autonomous_actuation_authorized": false
+  }
+}

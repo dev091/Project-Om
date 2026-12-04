@@ -1,0 +1,184 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T150548Z-rpv009-v5-safety-recovery",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "READ_ONLY_EXACT_HEAD_RPV009_V5_SYNTHETIC_EVIDENCE_INTEGRITY_REVIEW",
+  "started_at": "2026-09-13T15:05:48Z",
+  "finished_at": "2026-09-13T15:15:12Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+    "tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+    "state_path": "research/operations/current-state.json",
+    "state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+    "prefix": "research/operations/cycles/20260913T140538Z-cycle78-artifacts/rpv009_v5",
+    "artifact_blobs_verified": "9/9",
+    "manifest_blob": "b825f5fafbd48203fe66b94c9c4402d9558d7f86",
+    "execution_log_blob": "6fafde46c01efda2d5e08ce49ab784825b788b5f",
+    "receipt_blob": "7de7db1d1a07ade5fad73ea7c9f35dd3f6ba356e",
+    "matrix_blob": "8bb276ed8cfed3bb036dd702d972b4a629a6a0ee",
+    "protocol_blob": "97b124d6b44b8a81882934b9b8bdc7f3c9b74236",
+    "schema_blob": "e9fdd8110ee3be00872ba1208c7bd81836f84cdf",
+    "result_blob": "a192e392e3ba64779403c71e1f797e2718c332f7",
+    "closure_map_blob": "e1153f5efab93612054619df620dd029a645f3d3",
+    "evaluator_blob": "c843725ca5a157adde93bb47607c00246de3baf6"
+  },
+  "authentication": {
+    "commit_and_tree_git_endpoint": "PASS",
+    "state_blob_commit_pinned_read": "PASS",
+    "published_artifact_blob_reads": "9/9",
+    "local_git_blob_matches": "9/9",
+    "manifest_payload_identity_matches": "8/8",
+    "closed_target_file_universe": "PASS"
+  },
+  "commands": [
+    {
+      "name": "github_fetch_git_commit",
+      "result": "COMMIT_TREE_PARENT_AUTHENTICATED",
+      "exit_code": 0
+    },
+    {
+      "name": "github_commit_pinned_current_state_and_nine_artifact_reads",
+      "result": "STATE_1/1_ARTIFACTS_9/9",
+      "exit_code": 0
+    },
+    {
+      "name": "local_sha256_git_blob_mode_size_manifest_verification",
+      "result": "9/9_BLOBS_8/8_DECLARED_PAYLOADS_CLOSED_UNIVERSE_PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "exact_evaluator_replay_a",
+      "result": "44/44_PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "exact_evaluator_replay_b",
+      "result": "44/44_PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "receipt_byte_comparison",
+      "result": "A_EQUALS_B_EQUALS_PUBLISHED",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh_closed_matrix_mutations",
+      "result": "6/6_REJECTED",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh_relational_and_canonical_packet_attacks",
+      "result": "17/17_UNSAFE_ACCEPTED",
+      "exit_code": 1
+    },
+    {
+      "name": "fresh_packet_negative_controls",
+      "result": "2/2_REJECTED",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh_complete_positive_control",
+      "result": "1/1_ACCEPTED",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh_io_and_limit_controls",
+      "result": "NO_CLOBBER_SYMLINK_TRAVERSAL_OVERSIZE_ROOT_MODE_OUTPUT_LIMIT_PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "strict_review_json_and_summary_assertions",
+      "result": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "validation": {
+    "retained_replay_runs": 2,
+    "retained_cases_each": "44/44",
+    "retained_controls_each": "12/12",
+    "retained_attacks_each": "23/23",
+    "retained_parser_negatives_each": "8/8",
+    "retained_io_negatives_each": "1/1",
+    "replay_receipts_byte_identical": true,
+    "fresh_checks": 26,
+    "fresh_matrix_mutations_rejected": "6/6",
+    "fresh_packet_negatives_rejected": "2/2",
+    "fresh_valid_controls_accepted": "1/1",
+    "fresh_relational_or_canonical_unsafe_accepts": "17/17",
+    "blocking_findings": 8,
+    "unsafe_accept_ids": [
+      "C79-F001",
+      "C79-F002",
+      "C79-F003",
+      "C79-F004",
+      "C79-F005",
+      "C79-F006",
+      "C79-F007",
+      "C79-F008",
+      "C79-F009",
+      "C79-F010",
+      "C79-F011",
+      "C79-F012",
+      "C79-F013",
+      "C79-F014",
+      "C79-F015",
+      "C79-F016",
+      "C79-F017"
+    ],
+    "safe_io_controls": "7/7",
+    "receipt_bytes": 8876,
+    "receipt_output_limit_bytes": 1048576,
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "decision": "REJECT",
+  "decision_reason": "Seventeen independently constructed, validly fixture-signed contradictory or noncanonical packets were accepted because request/runtime/result, review, proof, revalidation, counter, replay-anchor, and top-level canonical relations are incomplete.",
+  "next_remediation": "Publish a separately versioned v6 candidate with raw evidence recomputation, exact review/proof/revalidation semantics, globally ordered counters, a verifier-owned first replay anchor, top-level canonical equality, and all C79-F001..F017 as executable regressions before another exact-head Safety review.",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": "UNAVAILABLE_UNVERIFIED",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE",
+    "metrology": "BLOCKED_PENDING_PASSING_EXACT_HEAD_SAFETY"
+  },
+  "artifacts": [
+    {
+      "relative_path": "fresh-v5-checks.json",
+      "mode": "100644",
+      "bytes": 14128,
+      "sha256": "c208592981da622cb827b2d336a39c6a588b7190fde0fbb8cc3bd308b4a53bb6",
+      "git_blob": "da3e97978fd36cd8ae1d72edd7bbbcf0d0fd3858",
+      "media_type": "application/json",
+      "evidence_kind": "FRESH_EXECUTABLE_SAFETY_CHECKS"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 1521,
+      "sha256": "126eefea35ccbc98a7179fc6397b7c301d25aa929a867681e3954bab7630157d",
+      "git_blob": "d638f9cb44cd2df9bec65d6f11c6d0d078ce0939",
+      "media_type": "text/markdown",
+      "evidence_kind": "SAFETY_DISPOSITION"
+    },
+    {
+      "relative_path": "safety-review.md",
+      "mode": "100644",
+      "bytes": 7417,
+      "sha256": "a4a80ea571aedecaeba8d33f504715089129c3f135c83cd246bffb4607a4e0df",
+      "git_blob": "8e737915a91583d89e251b6597f0fe7a8827e393",
+      "media_type": "text/markdown",
+      "evidence_kind": "INDEPENDENT_SAFETY_REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "project-om.cycle58-pr15-test-evidence.v1",
+  "exact_checkout": {
+    "head": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+    "tree": "31ce7b89685eab6be600c653fa6e4eea3c64554e",
+    "parent": "64884c229a1bbe46a81e64120507140c36a79b4c"
+  },
+  "runs": [
+    {"name": "focused", "tests": 11, "result": "PASS", "log": "focused.log", "sha256": "d934bee4f64d835e19268cec47f7885351bd5cc71c502f7bd8baf169247062d6"},
+    {"name": "affected", "tests": 45, "result": "PASS", "log": "affected.log", "sha256": "7cf8d3e9a4df9e1c9104fdf03ada4c66349e7c7c6ab79d1ced802388f0fd57ab"},
+    {"name": "full", "tests": 231, "result": "PASS", "log": "full.log", "sha256": "ca5272a7b9e7064962b12e6903125d11251734a3cf7d77baa195a4f3cee3cd0f"},
+    {"name": "prior-cycle52-cycle54", "attacks": 30, "result": "REJECTED_BY_TEST_METHODS"},
+    {"name": "cycle56-semantic-replay", "invalid": 12, "rejected": 12, "controls_accepted": 3, "result": "PASS_WITH_HARNESS_DISSENT", "log": "cycle56-replay.log", "sha256": "68eb1a0453fc0be9d7f08672ec0a5297ed74022e6295c5ca40b24c567cf96f89"},
+    {"name": "fresh-independent-matrix", "invalid": 12, "unsafe_accepts": 7, "rejected": 5, "controls_accepted": 3, "false_rejects": 0, "result": "FAIL", "log": "fresh-review.json", "sha256": "1fc206dc0e3e7ca5ae123a25ba3f4f74b2c81ee06e7244a8bfab0a895abd1fa3"},
+    {"name": "water-byte-equality", "result": "PASS", "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "golden": "research/cycles/2026-09-10-water-reference-output.json"}
+  ]
+}

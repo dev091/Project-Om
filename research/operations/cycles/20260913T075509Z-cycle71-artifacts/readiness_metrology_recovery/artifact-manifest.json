@@ -1,0 +1,82 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T075509Z-readiness-metrology-recovery",
+  "task_id": "phase1-brahma-water-external-authority-readiness-1-review-recovery-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "scope": "READ_ONLY_RECOVERY_BUNDLE_INTEGRITY_AND_DETERMINISTIC_REPRODUCTION_ONLY",
+  "frozen_operations_source": {
+    "commit": "22528d914f313b5cb9db6bada644031d32d68c75",
+    "tree": "7561cba117722d40a08b162630e368aed4455211",
+    "state_blob": "b48335cd685e65795eee6f59a75e0cbda530454b"
+  },
+  "frozen_readiness_publication": {
+    "commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
+    "tree": "4d7de1e1fea2ef3e57039ab16db5a20891cbcf7e"
+  },
+  "frozen_pr29_head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+  "recovered_cycle70_bindings": {
+    "review_blob": "faf3dc683e73f81c06c0e7337f8293c513282e34",
+    "actual_reproduction_blob": "e2465a706c8f1b3600d1973baf3649625c38589a",
+    "actual_reproduction_bytes": 3322,
+    "actual_reproduction_sha256": "5342beb3d4be7fdf5bfb9c7609b494081b935adcf5ca3b4f634fc7c103a4c405",
+    "result_blob": "040691e0194561dee371abf4651005c18bba8cac",
+    "stale_manifest_blob": "ac720a7428fd5007dfc6aa3c94f2d5c6c45c2798",
+    "lead_integrity_report_blob": "97f8677ec39b0367c0eadfa92d7df6499a4ba4db",
+    "original_manifest_payloads_verified": "2/3",
+    "original_bundle_disposition": "REJECTED"
+  },
+  "artifact_root": "c71_metrology_recovery",
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "relative_path": "metrology-recovery-review.md",
+      "bytes": 7847,
+      "sha256": "a945d0d2f252bab6da379235ffdb584e450c2873d343533c96f932799c57fcd7",
+      "local_git_blob_sha": "841d75772b12b548e220605b1eaf06228317ad3f"
+    },
+    {
+      "relative_path": "reproduction.json",
+      "bytes": 7326,
+      "sha256": "66f0d50087a9c94472820f256d1636339db78af49c9a3858105d1a7352b1a3e1",
+      "local_git_blob_sha": "c840c2c5b4b8260980c86321d16dc3fee0cb2358"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 2452,
+      "sha256": "6c703243d037219c1490790b209842afe9963955b77ba577d766c6a045e2ab5a",
+      "local_git_blob_sha": "83f65b181f4e29f400da8d225322aa01e842186e"
+    }
+  ],
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest cannot contain its own final byte count and cryptographic digests without circular self-reference; its final values are reported by the post-generation handoff."
+  },
+  "verification_summary": {
+    "authenticated_cycle70_metrology_artifacts": "4/4",
+    "authenticated_readiness_publication_artifacts": "4/4",
+    "readiness_manifest_payloads": "3/3",
+    "matrix_parses_with_duplicate_key_rejection": "2/2",
+    "matrix_requirements": "23/23",
+    "unique_ordered_ids": "23/23",
+    "coverage_areas": "21/21",
+    "canonical_matrix_sha256": "7e16db757502ed08dc431e63178af8bf5060929770d608635b9d194f3a44a946",
+    "real_authority_gate_passes": "0/23",
+    "recovery_payload_bindings_expected": "3/3"
+  },
+  "retained_limits": {
+    "safety_controlling_disposition": "REJECT",
+    "metrology_may_override_safety": false,
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "count": 4,
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "prior_rejections_preserved": true,
+    "phase1": "IN_PROGRESS",
+    "capability_certification": "NONE"
+  },
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "RECOVERY_BUNDLE_INTEGRITY_EXACT_ARTIFACT_AUTHENTICATION_AND_DETERMINISTIC_REPRODUCTION_ONLY"
+}

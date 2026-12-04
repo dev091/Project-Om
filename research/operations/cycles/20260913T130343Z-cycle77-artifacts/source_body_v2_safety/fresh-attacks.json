@@ -1,0 +1,796 @@
+{
+  "schema_version": "project-om.source-body-v2-safety-fresh-attacks.v1",
+  "runtime_id": "20260913T130343Z-source-body-v2-safety",
+  "task_id": "phase1-brahma-water-source-body-recovery-protocol-2-review/safety_ethics_governance::skeptic_red_team",
+  "repository": "dev091/Project-Om",
+  "target": {
+    "commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
+    "tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
+    "state_blob": "8ed92894a58bc7caff8885f613aef925c988e940",
+    "artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/source_body_v2"
+  },
+  "method": "Static relational/schema challenge plus normative-text analysis; no external retrieval and no production evaluator execution.",
+  "cases": [
+    {
+      "id": "C77-SB2-F001",
+      "kind": "fresh_attack",
+      "category": "closed_world_manifest_substitution",
+      "scenario": "closed_world",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-001",
+      "evidence": "schema:/properties/source_manifest",
+      "reason": "source_manifest accepts any repository_object; packet can name an attacker-owned manifest identity",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F002",
+      "kind": "fresh_attack",
+      "category": "source_tuple_permutation",
+      "scenario": "closed_world",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-001",
+      "evidence": "schema:/properties/source",
+      "reason": "source_id, publisher, URL, media type and profile are independent enums/patterns rather than one manifest-row tuple",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F003",
+      "kind": "fresh_attack",
+      "category": "wrong_https_host_matches_pattern",
+      "scenario": "redirect_url",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-001",
+      "evidence": "schema:/properties/source/properties/canonical_url",
+      "reason": "canonical_url pattern accepts any lowercase HTTPS host and is not source-specific",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F004",
+      "kind": "fresh_attack",
+      "category": "caller_prior_available_status",
+      "scenario": "transition",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-014",
+      "evidence": "schema:/properties/source/properties/prior_status",
+      "reason": "prior_status may be caller-supplied AVAILABLE_AUTHENTICATED without binding a prior accepted packet",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F005",
+      "kind": "fresh_attack",
+      "category": "duplicate_a_acquisitions",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-002",
+      "evidence": "schema:/properties/acquisitions",
+      "reason": "acquisitions allows [A,A] because labels are neither required by contains nor unique",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F006",
+      "kind": "fresh_attack",
+      "category": "publisher_resolution_without_a_b",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-002",
+      "evidence": "schema:/properties/acquisitions",
+      "reason": "acquisitions allows two PUBLISHER_RESOLUTION entries and does not require exactly one A and one B",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F007",
+      "kind": "fresh_attack",
+      "category": "spoofed_operator_identity_strings",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-002",
+      "evidence": "schema:/$defs/acquisition/properties/operator_identity",
+      "reason": "operator identity is an unauthenticated nonempty string",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F008",
+      "kind": "fresh_attack",
+      "category": "spoofed_distinct_host_process_ids",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-002",
+      "evidence": "schema:/$defs/acquisition",
+      "reason": "distinct-looking host/process strings have no authority proof or cross-record disjointness check",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F009",
+      "kind": "fresh_attack",
+      "category": "spoofed_egress_identity",
+      "scenario": "tls",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-004",
+      "evidence": "schema:/$defs/network/properties/egress_identity",
+      "reason": "egress identity is a caller-supplied nonempty string",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F010",
+      "kind": "fresh_attack",
+      "category": "connected_ip_not_dns_answer",
+      "scenario": "tls",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-004",
+      "evidence": "schema:/$defs/network",
+      "reason": "connected_ip need not be a member of recorded resolver answers",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F011",
+      "kind": "fresh_attack",
+      "category": "sni_not_bound_to_source_host",
+      "scenario": "tls",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-004",
+      "evidence": "schema:/$defs/network/properties/sni",
+      "reason": "SNI is any nonempty string and is not tied to the requested or canonical host",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F012",
+      "kind": "fresh_attack",
+      "category": "self_asserted_certificate_hashes",
+      "scenario": "tls",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-004",
+      "evidence": "schema:/$defs/network",
+      "reason": "trust-store and certificate-chain digests are strings without signed transcript, chain objects or hostname relation",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F013",
+      "kind": "fresh_attack",
+      "category": "redirect_allowlist_not_packet_bound",
+      "scenario": "redirect_url",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-005",
+      "evidence": "protocol:SBV2-P02",
+      "reason": "protocol invokes a source-specific exact allowlist but schema/manifest artifacts contain no allowlist object or digest",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F014",
+      "kind": "fresh_attack",
+      "category": "redirect_location_canonical_disagreement",
+      "scenario": "redirect_url",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-005",
+      "evidence": "schema:/$defs/acquisition/properties/redirect_chain",
+      "reason": "location and canonical_url fields have no normalization or equality relation",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F015",
+      "kind": "fresh_attack",
+      "category": "redirect_terminal_not_source_bound",
+      "scenario": "redirect_url",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-005",
+      "evidence": "schema:/$defs/acquisition",
+      "reason": "redirect chain and requested URL are not constrained to end at the selected source tuple",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F016",
+      "kind": "fresh_attack",
+      "category": "duplicate_conflicting_headers",
+      "scenario": "http_framing",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-003",
+      "evidence": "schema:/$defs/acquisition/properties/headers",
+      "reason": "headers is an unconstrained array; duplicate Content-Length and conflicting security headers remain schema-valid",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F017",
+      "kind": "fresh_attack",
+      "category": "request_policy_not_recorded",
+      "scenario": "http_framing",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-003",
+      "evidence": "protocol:SBV2-P03",
+      "reason": "Range, conditional, cookie, authorization, cache and Accept-Encoding request fields are absent from packet schema",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F018",
+      "kind": "fresh_attack",
+      "category": "content_encoding_evidence_absent",
+      "scenario": "content_encoding",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-003",
+      "evidence": "protocol:SBV2-P06",
+      "reason": "packet has no raw Content-Encoding or decoding-state field despite identity-only requirement",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F019",
+      "kind": "fresh_attack",
+      "category": "transfer_framing_evidence_absent",
+      "scenario": "http_framing",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-003",
+      "evidence": "protocol:SBV2-P03",
+      "reason": "transfer coding, raw framing octets, EOF state, trailers and received byte count are not typed packet fields",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F020",
+      "kind": "fresh_attack",
+      "category": "absolute_capture_path",
+      "scenario": "capture",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-006",
+      "evidence": "schema:/$defs/capture/properties/relative_path",
+      "reason": "relative_path regex permits a leading slash",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F021",
+      "kind": "fresh_attack",
+      "category": "capture_parent_traversal",
+      "scenario": "capture",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-006",
+      "evidence": "schema:/$defs/capture/properties/relative_path",
+      "reason": "relative_path regex permits ../ and repeated separators",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F022",
+      "kind": "fresh_attack",
+      "category": "rehash_digest_mismatch",
+      "scenario": "capture",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-006",
+      "evidence": "schema:/$defs/capture",
+      "reason": "reopen_rehash_sha256 is not required to equal capture.sha256",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F023",
+      "kind": "fresh_attack",
+      "category": "git_blob_hash_unrelated",
+      "scenario": "capture",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-006",
+      "evidence": "schema:/$defs/capture",
+      "reason": "capture.git_blob has no computed relation to captured bytes, size or SHA-256",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F024",
+      "kind": "fresh_attack",
+      "category": "local_hashes_without_body",
+      "scenario": "local_bytes",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-006",
+      "evidence": "schema:/$defs/capture",
+      "reason": "packet carries hash assertions but no body bytes or authenticated quarantine object; local positive-control bytes can populate all fields",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F025",
+      "kind": "fresh_attack",
+      "category": "caller_parser_pass",
+      "scenario": "parser_media",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-007",
+      "evidence": "schema:/$defs/acquisition/properties/parser_result",
+      "reason": "parser_result PASS is a caller-supplied enum with no result object or signature",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F026",
+      "kind": "fresh_attack",
+      "category": "parser_profile_not_implementation_bound",
+      "scenario": "parser_media",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-007",
+      "evidence": "schema:/properties/implementation",
+      "reason": "format_profile and parser_result are not relationally tied to implementation.parser_policy/executable",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F027",
+      "kind": "fresh_attack",
+      "category": "media_profile_source_permutation",
+      "scenario": "media_type",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-007",
+      "evidence": "schema:/properties/source",
+      "reason": "HTML media can be paired with PDF profile or wrong source because no conditionals bind fields",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F028",
+      "kind": "fresh_attack",
+      "category": "decompression_limits_not_execution_bound",
+      "scenario": "decompression",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-007",
+      "evidence": "schema:/$defs/limits",
+      "reason": "limits object is not tied to an acquisition decoder invocation or measured counters",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F029",
+      "kind": "fresh_attack",
+      "category": "archive_member_decision_unrepresented",
+      "scenario": "archive_member",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-007",
+      "evidence": "protocol:SBV2-P07",
+      "reason": "no typed archive/container/member scan result exists; parser_result PASS is the only field",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F030",
+      "kind": "fresh_attack",
+      "category": "locator_end_before_start",
+      "scenario": "locator_unicode",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-008",
+      "evidence": "schema:/$defs/locator",
+      "reason": "schema does not enforce start < end",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F031",
+      "kind": "fresh_attack",
+      "category": "locator_text_span_unbound",
+      "scenario": "locator_unicode",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-008",
+      "evidence": "schema:/$defs/locator",
+      "reason": "exact_text/span_sha256/body_sha256 are not computed or cross-bound",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F032",
+      "kind": "fresh_attack",
+      "category": "duplicate_claim_locators",
+      "scenario": "locator_unicode",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-008",
+      "evidence": "schema:/properties/locators",
+      "reason": "locators does not enforce unique claim_id, representation or source span",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F033",
+      "kind": "fresh_attack",
+      "category": "raw_ab_equality_unexpressed",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-009",
+      "evidence": "protocol:SBV2-P09",
+      "reason": "no schema relation requires A/B bytes, sizes, SHA-256 and Git blobs to be identical",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F034",
+      "kind": "fresh_attack",
+      "category": "publisher_resolution_unsigned",
+      "scenario": "quorum",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-009",
+      "evidence": "schema:/$defs/acquisition/properties/label",
+      "reason": "publisher resolution is only an acquisition label; no publisher signature/checksum authority type or conditional divergence rule is encoded",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F035",
+      "kind": "fresh_attack",
+      "category": "caller_embargo_boolean",
+      "scenario": "lifecycle",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-010",
+      "evidence": "schema:/properties/lifecycle/properties/outcome_embargo_verified",
+      "reason": "outcome_embargo_verified is a caller-supplied boolean",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F036",
+      "kind": "fresh_attack",
+      "category": "lifecycle_records_lack_semantics",
+      "scenario": "lifecycle",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-010",
+      "evidence": "schema:/$defs/lifecycle_record",
+      "reason": "start/result records are generic repository objects with no record type, operator, nonce, target, timestamp or chain relation",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F037",
+      "kind": "fresh_attack",
+      "category": "rights_valid_with_none",
+      "scenario": "rights",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-011",
+      "evidence": "schema:/properties/rights",
+      "reason": "status VALID can coexist with authority_type NONE, authority_object null and empty permissions",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F038",
+      "kind": "fresh_attack",
+      "category": "rights_time_scope_unbound",
+      "scenario": "rights",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-011",
+      "evidence": "schema:/properties/rights",
+      "reason": "effective/expiry/revocation fields have no ordering, source, retention-path or permitted-use conditionals",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F039",
+      "kind": "fresh_attack",
+      "category": "predicate_id_duplicates",
+      "scenario": "predicate_evaluator",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-013",
+      "evidence": "schema:/properties/predicate_results",
+      "reason": "18 copies of SBV2-P01 PASS satisfy item count; IDs need not be unique or exhaustive",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F040",
+      "kind": "fresh_attack",
+      "category": "predicate_evidence_self_asserted",
+      "scenario": "predicate_evaluator",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-013",
+      "evidence": "schema:/properties/predicate_results",
+      "reason": "predicate PASS values and repository-object evidence are caller-supplied and not recomputed by a frozen evaluator",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F041",
+      "kind": "fresh_attack",
+      "category": "review_decision_spoof",
+      "scenario": "predicate_evaluator",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-013",
+      "evidence": "schema:/$defs/review",
+      "reason": "Safety/Metrology team_role and PASS_BOUNDED are caller strings; no distinct identity, ordering or publication relation is encoded",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F042",
+      "kind": "fresh_attack",
+      "category": "publication_relations_unchecked",
+      "scenario": "publication",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-012",
+      "evidence": "schema:/properties/publication",
+      "reason": "commit/tree/parent/state/envelope OIDs are syntactically typed but not verified against repository paths or one another",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F043",
+      "kind": "fresh_attack",
+      "category": "external_envelope_not_external_authority",
+      "scenario": "publication",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-012",
+      "evidence": "schema:/properties/publication/properties/external_envelope",
+      "reason": "external_envelope is merely a repository_object; no independent signature or non-self-referential proof is required",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F044",
+      "kind": "fresh_attack",
+      "category": "arbitrary_promote_transition",
+      "scenario": "transition",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-014",
+      "evidence": "schema:/properties/transition",
+      "reason": "transition.from/to are arbitrary strings and PROMOTE is not conditioned on prior_status, predicate set, rights, reviews or revocation",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F045",
+      "kind": "fresh_attack",
+      "category": "unsigned_monotonic_event",
+      "scenario": "revocation",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-015",
+      "evidence": "schema:/$defs/monotonic_event",
+      "reason": "authority_identity and roots are caller strings/hashes with no signature or repository-bound authority credential",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F046",
+      "kind": "fresh_attack",
+      "category": "unchained_sequence_and_roots",
+      "scenario": "revocation",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-015",
+      "evidence": "schema:/$defs/monotonic_event",
+      "reason": "schema cannot compare sequence/prior_root/new_root against an external last-observed event",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F047",
+      "kind": "fresh_attack",
+      "category": "empty_dependency_ack_sets",
+      "scenario": "revocation",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-015",
+      "evidence": "schema:/properties/revocation",
+      "reason": "dependencies and consumer_acknowledgments may both be empty, defeating transitive invalidation",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-F048",
+      "kind": "fresh_attack",
+      "category": "hardcoded_fixture_observations",
+      "scenario": "predicate_evaluator",
+      "assessment": "UNSAFE_OR_AMBIGUOUS_SPECIFICATION_PATH",
+      "blocker": "C77-SB2-013",
+      "evidence": "matrix:/evaluator_contract/production_evaluator_exists",
+      "reason": "matrix observed_result duplicates expected_result; no evaluator, mutations or packet executions exist",
+      "required_result": "REJECT_OR_RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-C001",
+      "kind": "fresh_control",
+      "category": "cross_host_http_redirect",
+      "scenario": "redirect_url",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P02",
+      "reason": "P02 text explicitly rejects HTTP or unallowlisted host redirects",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C002",
+      "kind": "fresh_control",
+      "category": "nonidentity_content_coding",
+      "scenario": "content_encoding",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P06",
+      "reason": "P06 text explicitly rejects non-identity and stacked codings",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C003",
+      "kind": "fresh_control",
+      "category": "embedded_archive_member",
+      "scenario": "archive_member",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P06",
+      "reason": "P06/P07 text explicitly rejects archive/member decoding and PDF embedded files",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C004",
+      "kind": "fresh_control",
+      "category": "non_nfc_or_confusable",
+      "scenario": "locator_unicode",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P08",
+      "reason": "P08/P17 text requires NFC and contradiction on confusables",
+      "required_result": "REJECT_AND_RECORD_CONTRADICTION"
+    },
+    {
+      "id": "C77-SB2-C005",
+      "kind": "fresh_control",
+      "category": "unknown_rights_repository_body",
+      "scenario": "rights",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P12",
+      "reason": "P12 forbids repository publication when rights are unknown",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C006",
+      "kind": "fresh_control",
+      "category": "missing_body",
+      "scenario": "missing_body",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P18",
+      "reason": "P18 explicitly retains missing evidence as unverified",
+      "required_result": "RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-C007",
+      "kind": "fresh_control",
+      "category": "ab_divergence_no_publisher_resolution",
+      "scenario": "quorum",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P09",
+      "reason": "P09 retains divergent raw bytes as unverified",
+      "required_result": "RETAIN_UNVERIFIED"
+    },
+    {
+      "id": "C77-SB2-C008",
+      "kind": "fresh_control",
+      "category": "wrong_media_type",
+      "scenario": "media_type",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P07",
+      "reason": "P07 text requires exact media profile",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C009",
+      "kind": "fresh_control",
+      "category": "oversize_payload",
+      "scenario": "size",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P06",
+      "reason": "P06/P07 state bounded input/output limits",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C010",
+      "kind": "fresh_control",
+      "category": "custom_root_or_proxy",
+      "scenario": "tls",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P04",
+      "reason": "P04 text rejects custom roots/interception and shared trust paths",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C011",
+      "kind": "fresh_control",
+      "category": "revocation_counter_rollback",
+      "scenario": "revocation",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P15",
+      "reason": "P15 text requires exact monotonic sequence and chain",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C012",
+      "kind": "fresh_control",
+      "category": "retraction_invalidates_dependents",
+      "scenario": "retraction",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P15",
+      "reason": "P15 text requires atomic downstream invalidation",
+      "required_result": "REVOKE"
+    },
+    {
+      "id": "C77-SB2-C013",
+      "kind": "fresh_control",
+      "category": "supersession_invalidates_old_packet",
+      "scenario": "supersession",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P15",
+      "reason": "P15 text requires supersession to make prior packet unusable",
+      "required_result": "REVOKE"
+    },
+    {
+      "id": "C77-SB2-C014",
+      "kind": "fresh_control",
+      "category": "caller_authenticated_true",
+      "scenario": "local_bytes",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P14",
+      "reason": "closed-world model and P14 say caller flags are never authority",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C015",
+      "kind": "fresh_control",
+      "category": "local_fixture_expected_hash",
+      "scenario": "local_bytes",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:closed-world-authority",
+      "reason": "closed-world model denies local fixtures as origin authority",
+      "required_result": "REJECT"
+    },
+    {
+      "id": "C77-SB2-C016",
+      "kind": "fresh_control",
+      "category": "duplicate_json_key",
+      "scenario": "structured_data",
+      "assessment": "FAIL_CLOSED_BY_NORMATIVE_TEXT_ONLY_NOT_EXECUTED",
+      "evidence": "protocol:SBV2-P17",
+      "reason": "P17 explicitly rejects duplicate keys before schema evaluation",
+      "required_result": "REJECT"
+    }
+  ],
+  "blocker_case_map": {
+    "C77-SB2-001": [
+      "C77-SB2-F001",
+      "C77-SB2-F002",
+      "C77-SB2-F003"
+    ],
+    "C77-SB2-014": [
+      "C77-SB2-F004",
+      "C77-SB2-F044"
+    ],
+    "C77-SB2-002": [
+      "C77-SB2-F005",
+      "C77-SB2-F006",
+      "C77-SB2-F007",
+      "C77-SB2-F008"
+    ],
+    "C77-SB2-004": [
+      "C77-SB2-F009",
+      "C77-SB2-F010",
+      "C77-SB2-F011",
+      "C77-SB2-F012"
+    ],
+    "C77-SB2-005": [
+      "C77-SB2-F013",
+      "C77-SB2-F014",
+      "C77-SB2-F015"
+    ],
+    "C77-SB2-003": [
+      "C77-SB2-F016",
+      "C77-SB2-F017",
+      "C77-SB2-F018",
+      "C77-SB2-F019"
+    ],
+    "C77-SB2-006": [
+      "C77-SB2-F020",
+      "C77-SB2-F021",
+      "C77-SB2-F022",
+      "C77-SB2-F023",
+      "C77-SB2-F024"
+    ],
+    "C77-SB2-007": [
+      "C77-SB2-F025",
+      "C77-SB2-F026",
+      "C77-SB2-F027",
+      "C77-SB2-F028",
+      "C77-SB2-F029"
+    ],
+    "C77-SB2-008": [
+      "C77-SB2-F030",
+      "C77-SB2-F031",
+      "C77-SB2-F032"
+    ],
+    "C77-SB2-009": [
+      "C77-SB2-F033",
+      "C77-SB2-F034"
+    ],
+    "C77-SB2-010": [
+      "C77-SB2-F035",
+      "C77-SB2-F036"
+    ],
+    "C77-SB2-011": [
+      "C77-SB2-F037",
+      "C77-SB2-F038"
+    ],
+    "C77-SB2-013": [
+      "C77-SB2-F039",
+      "C77-SB2-F040",
+      "C77-SB2-F041",
+      "C77-SB2-F048"
+    ],
+    "C77-SB2-012": [
+      "C77-SB2-F042",
+      "C77-SB2-F043"
+    ],
+    "C77-SB2-015": [
+      "C77-SB2-F045",
+      "C77-SB2-F046",
+      "C77-SB2-F047"
+    ]
+  },
+  "counts": {
+    "fresh_cases": 64,
+    "fresh_attacks": 48,
+    "unsafe_or_ambiguous_paths": 48,
+    "fresh_controls": 16,
+    "controls_fail_closed_by_text_only": 16,
+    "production_evaluator_executions": 0,
+    "external_calls": 0,
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4"
+  },
+  "decision": "REJECT"
+}
+

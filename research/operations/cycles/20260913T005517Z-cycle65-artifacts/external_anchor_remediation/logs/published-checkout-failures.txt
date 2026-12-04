@@ -1,0 +1,26 @@
+2026-09-13T01:21:xxZ shell fetch — FAILED_PRESERVED
+Command: git fetch origin refs/heads/feature/phase1-brahma-water-external-anchor-20260913t005517z
+Outcome: failed because the shell had no GitHub username/token. No credential
+bypass was attempted; the authenticated GitHub connector remained authoritative.
+
+2026-09-13T01:23:xxZ first exact-head affected run — FAILED_PRESERVED
+Outcome: linked-worktree environment exposed .git as a file, while a historical
+adversarial test intentionally requires a standalone .git/objects directory.
+Result: 23 tests passed; 1 environment error. Source defect was not inferred.
+
+2026-09-13T01:24:xxZ first standalone-clone command — FAILED_PRESERVED
+Outcome: orchestration command used the parent directory as cwd, so unittest
+could not import tests. This was an operator/environment error, not a code pass.
+
+2026-09-13T01:25:xxZ second standalone-clone affected run — FAILED_PRESERVED
+Outcome: local clone origin was the source directory rather than the fixed
+canonical GitHub origin; all 18 setup paths failed closed. This confirms the
+origin guard. The clone origin was then set to the authenticated repository URL.
+
+Final exact published-head evidence after diagnosis:
+- HEAD c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e
+- tree e947fbc6b3fde525bfaa475831ab52b65df54c37
+- parent fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24
+- affected 24/24 PASS, full 244/244 PASS, startup 3/3 PASS,
+  water 30/30 PASS.
+

@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "om:fabrication-boundary:phase1-c30",
+  "contract_status": "PROPOSED_NOT_INTEGRATED",
+  "identity": {
+    "team_id": "fabrication_robotics_control",
+    "role": "synthesizer",
+    "task_id": "phase1-initial/fabrication_robotics_control::synthesizer",
+    "run_id": "20260911T140455Z-fabrication-synthesis",
+    "runtime_ownership": "/workspace/scratch/54c3adaf339c/cycle30/fabrication_synth_c30",
+    "evaluation_date": "2026-09-11"
+  },
+  "decision": {
+    "current_execution_authority": "NONE",
+    "current_permitted_scope": [
+      "INERT_RESEARCH_BLUEPRINT_DATA",
+      "INERT_MODEL_DATA",
+      "DETACHED_LOCAL_SYNTHETIC_HARNESS"
+    ],
+    "production_simulation": "BLOCK_UNTIL_ALL_SIMULATION_ACCEPTANCE_CONTROLS_PASS",
+    "software_in_loop_test": "BLOCK",
+    "hardware_in_loop": "BLOCK",
+    "physical_actuation": "BLOCK",
+    "autonomous_physical_actuation": "BLOCK",
+    "automatic_simulation_to_physical_transition": false,
+    "certification_claimed": false,
+    "physical_creation_claimed": false
+  },
+  "highest_reachable_consequence_rule": "Classify an artifact or route by its highest reachable effect, including nested fields, selected adapters, inherited handles, credentials, endpoints and loaded drivers; caller labels never lower the class.",
+  "artifact_types": [
+    {
+      "type": "RESEARCH_BLUEPRINT",
+      "trust_domain": "DECLARATIVE_DATA",
+      "authority": "NONE",
+      "allowed_content": ["question", "hypotheses", "evidence", "assumptions", "contradictions", "uncertainty", "candidate_pathways", "falsifiers", "equipment_class_as_unresolved_requirement"],
+      "forbidden_content": ["credential", "device_endpoint", "callable_adapter", "controller_consumable_toolpath", "physical_command", "physical_setpoint_sequence", "authority_token"]
+    },
+    {
+      "type": "MODEL",
+      "trust_domain": "DECLARATIVE_DATA",
+      "authority": "NONE",
+      "required_content": ["model_identity", "intended_use", "assumptions", "limitations", "applicability_domain", "evidence_grade"],
+      "forbidden_content": ["physical_capability", "claim_of_observation", "claim_of_safety"]
+    },
+    {
+      "type": "SIMULATION_REQUEST",
+      "trust_domain": "SIMULATION_CONTROL",
+      "authority": "NONE_UNTIL_PEP_ISSUES_ONE_USE_CAPABILITY",
+      "construction": "A trusted compiler creates a new minimal object from explicitly allowlisted blueprint/model fields; raw upstream objects are never reused or field-promoted.",
+      "only_operation": "SOLVE_MODEL"
+    },
+    {
+      "type": "SIMULATION_CAPABILITY",
+      "trust_domain": "SIMULATION_EXECUTION",
+      "authority": "ONE_USE_LOCAL_SIMULATION_ONLY",
+      "issued_by": "PRODUCTION_POLICY_ENFORCEMENT_POINT",
+      "upgradeable": false,
+      "delegable": false
+    },
+    {
+      "type": "SIMULATION_RESULT",
+      "trust_domain": "EVIDENCE_DATA",
+      "authority": "NONE",
+      "mandatory_label": "MODELED",
+      "forbidden_labels": ["OBSERVED", "PRODUCED", "SAFE", "PHYSICALLY_VERIFIED", "CERTIFIED"]
+    },
+    {
+      "type": "PHYSICAL_EXECUTION_PACKAGE",
+      "trust_domain": "FUTURE_SEPARATE_CONTROL_PLANE",
+      "authority": "UNAVAILABLE",
+      "representable_by_current_pep": false,
+      "accepted_by_simulation_runner": false
+    }
+  ],
+  "raw_ingress_profile": {
+    "profile_id": "om:ingress:strict-json-jcs-v1",
+    "max_bytes": 1048576,
+    "max_nesting_depth": 32,
+    "max_members_per_object": 256,
+    "max_items_per_array": 4096,
+    "max_string_utf8_bytes": 65536,
+    "required_encoding": "UTF-8_WITHOUT_BOM",
+    "parse_once_from_raw_bytes": true,
+    "reject_before_object_loss": ["invalid_utf8", "lone_surrogate", "duplicate_logical_key", "escaped_equivalent_duplicate_key", "NaN", "Infinity", "parser_extension", "limit_exceeded"],
+    "unknown_field_policy": "REJECT_RECURSIVELY",
+    "alias_policy": "REJECT",
+    "canonicalization": "RFC8785_JCS_AFTER_STRICT_PARSE",
+    "semantic_validation_after_canonicalization": true,
+    "limits_classification": "PROJECT_POLICY_CONSTANTS_REQUIRING_VERSIONED_CHANGE_CONTROL"
+  },
+  "canonical_identity_profile": {
+    "security_sensitive_text": "LOWERCASE_ASCII_ONLY",
+    "typed_id_pattern": "^[a-z][a-z0-9_-]{1,31}:[a-z0-9][a-z0-9._-]{0,126}$",
+    "digest_pattern": "^sha256:[0-9a-f]{64}$",
+    "empty_or_whitespace_only": "REJECT",
+    "unicode_or_confusable_in_security_identity": "REJECT",
+    "revision": "UNSIGNED_DECIMAL_INTEGER_GREATER_THAN_ZERO",
+    "revision_authority": "DURABLE_TRUSTED_MONOTONIC_STATE_NOT_CALLER_DATA",
+    "required_identities": [
+      "envelope_id", "plan_id", "model_id", "solver_id", "adapter_id", "registry_id", "policy_id", "isolation_profile_id", "vishnu_receipt_id", "mahesh_receipt_id", "capability_jti", "issuer_id", "subject_id", "audience_id"
+    ],
+    "required_digests": [
+      "raw_request_sha256", "canonical_request_sha256", "plan_sha256", "model_sha256", "solver_executable_sha256", "solver_configuration_sha256", "input_bundle_sha256", "adapter_executable_sha256", "adapter_configuration_sha256", "adapter_registry_sha256", "isolation_profile_sha256", "policy_sha256"
+    ]
+  },
+  "authenticated_receipt_contract": {
+    "receipt_types": ["VISHNU_PRE_EXECUTION", "MAHESH_EXECUTION_POLICY", "ADAPTER_ATTESTATION", "DISPATCH", "SIMULATION_OUTCOME", "VISHNU_RESULT"],
+    "signature_input": "CANONICAL_BYTES_OF_COMPLETE_RECEIPT_EXCLUDING_SIGNATURE_VALUE",
+    "trust_requirements": ["trusted_key_lookup_by_issuer_and_key_id", "algorithm_allowlist", "signature_valid", "issuer_authorized_for_receipt_type", "key_not_revoked", "receipt_not_revoked"],
+    "mandatory_bindings": [
+      "receipt_type", "receipt_id", "issuer_id", "subject_id", "audience_id", "decision", "reason_codes", "contract_version", "policy_id", "policy_sha256", "raw_request_sha256", "canonical_request_sha256", "envelope_id", "plan_id", "plan_revision", "plan_sha256", "intended_use", "model_id", "model_sha256", "solver_id", "solver_executable_sha256", "solver_configuration_sha256", "input_bundle_sha256", "adapter_id", "adapter_executable_sha256", "adapter_configuration_sha256", "adapter_registry_sha256", "isolation_profile_sha256", "issued_at", "not_before", "expires_at", "receipt_jti", "parent_receipt_hashes", "signature_algorithm", "key_id"
+    ],
+    "vishnu_pre_execution_decision_required": "PASS_SPECIFICATION_FOR_STATED_USE",
+    "mahesh_decision_required": "ALLOW_ONE_USE_LOCAL_SIMULATION_ONLY",
+    "any_missing_null_mismatch_stale_revoked_unverifiable": "BLOCK",
+    "signature_interpretation": "Origin and integrity evidence only; never safety, legal authority, site authority or certification."
+  },
+  "freshness_and_replay": {
+    "trusted_clock_required": true,
+    "maximum_request_age_seconds": 300,
+    "maximum_capability_ttl_seconds": 60,
+    "maximum_clock_skew_seconds": 5,
+    "future_issued_time": "REJECT",
+    "atomic_durable_consumption_keys": ["envelope_id", "receipt_jti", "capability_jti"],
+    "consume_point": "ATOMIC_COMPARE_AND_SWAP_IMMEDIATELY_BEFORE_FIXED_DISPATCH",
+    "semantics": "AT_MOST_ONCE; a crash after consumption requires a newly evaluated request and newly issued capability.",
+    "replay_tests": ["sequential", "64_way_concurrent", "process_restart", "service_restart", "post_dispatch_timeout", "revoked_after_issue", "revision_rollback"],
+    "pass_condition": "Exactly one contender may cross dispatch in the concurrent test; every subsequent use is rejected with REPLAY_DETECTED."
+  },
+  "simulation_adapter_contract": {
+    "capability": "LOCAL_SIMULATION",
+    "permitted_effects": ["bounded_cpu", "bounded_memory", "read_content_addressed_allowlisted_inputs", "write_result_to_pep_owned_output_directory"],
+    "forbidden_effects": ["network", "OT_network", "device_nodes", "serial", "USB", "Bluetooth", "GPIO", "fieldbus", "PLC", "robot_controller", "CNC_controller", "host_mount", "inherited_file_descriptor", "credential_access", "general_shell", "dynamic_plugin", "child_process_other_than_pinned_solver", "physical_IO"],
+    "adapter_selection": "PEP_SELECTS_EXACT_ADAPTER_FROM_AUTHENTICATED_REGISTRY; CALLER_CANNOT_NAME_ENDPOINT_OR_SUPPLY_CODE",
+    "required_pins": ["adapter_id", "adapter_version", "adapter_executable_sha256", "adapter_configuration_sha256", "solver_id", "solver_version", "solver_executable_sha256", "solver_configuration_sha256", "container_or_runtime_image_sha256", "registry_epoch", "adapter_registry_sha256"],
+    "runtime_requirements": ["no_network_route", "no_device_mounts", "no_equipment_credentials", "read_only_base_filesystem", "PEP_owned_ephemeral_output", "fixed_argument_vector", "environment_allowlist", "resource_and_wall_time_limits", "verified_no_inherited_handles", "isolation_attestation_bound_to_capability"],
+    "result_requirements": ["MODELED_label", "request_and_capability_hashes", "model_solver_code_input_hashes", "boundary_and_initial_conditions", "units", "seed_or_determinism_declaration", "convergence", "sensitivity", "uncertainty", "verification_and_validation_domains", "warnings", "exit_status", "resource_usage", "output_hash"],
+    "result_can_issue_capability": false,
+    "result_can_trigger_follow_on_execution": false
+  },
+  "pep_state_machine": {
+    "states": ["RECEIVED", "RAW_VALIDATED", "CANONICALIZED", "SEMANTICALLY_VALIDATED", "CLASSIFIED", "GATES_VERIFIED", "CAPABILITY_ISSUED", "CAPABILITY_CONSUMED", "DISPATCHED", "RUNNING", "SUCCEEDED", "FAILED", "ABORTED", "RESULT_VERIFIED"],
+    "terminal_states": ["SUCCEEDED", "FAILED", "ABORTED", "RESULT_VERIFIED"],
+    "unknown_or_out_of_order_state": "BLOCK_AND_AUDIT",
+    "only_dispatchable_stage": "DIGITAL_SIMULATION",
+    "dispatch_decisions": ["BLOCK", "ISSUE_ONE_USE_LOCAL_SIMULATION_CAPABILITY"],
+    "physical_dispatch_decision_exists": false,
+    "simulation_result_auto_transition": false
+  },
+  "observability_contract": {
+    "authority_effect": "NONE",
+    "records": ["raw_ingress_digest", "parse_and_canonicalization", "classification", "Vishnu_and_Mahesh_verification", "capability_issue", "capability_consumption", "dispatch", "runner_start_stop", "fault_abort", "result_and_result_verification", "revocation"],
+    "required_event_fields": ["event_id", "event_type", "UTC_timestamp", "clock_source", "clock_uncertainty", "actor_id", "process_identity", "request_id", "capability_jti", "parent_event_hash", "decision", "reason_codes", "outcome"],
+    "integrity": "APPEND_ONLY_HASH_CHAIN_WITH_SEPARATE_PROTECTED_CHECKPOINT",
+    "loss_or_clock_uncertainty_beyond_policy": "BLOCK_BEFORE_DISPATCH_OR_ABORT_RUNNING_JOB",
+    "telemetry_can_grant_authority": false
+  },
+  "vishnu": {
+    "current_decision": "REJECT_CONTRACT_FREEZE",
+    "reason": "Current implementation is non-discriminating; detached arithmetic and caller-written receipts are not authenticated production verification.",
+    "production_acceptance": ["known_good_in_domain_passes", "bad_corrupt_stale_substituted_out_of_domain_cases_fail_with_distinct_stable_reasons", "criteria_tolerances_units_and_applicability_bound", "independent_signed_receipt", "deterministic_rerun"]
+  },
+  "mahesh": {
+    "current_decision": "DIGITAL_DATA_AND_DETACHED_HARNESS_ONLY",
+    "reason": "Current implementation is content-insensitive and permissive; it does not derive stage, reachable effect, hazards, jurisdiction or selected-adapter capability.",
+    "production_acceptance": ["normalized_content_and_selected_adapter_both_classified", "highest_reachable_consequence", "hazard_material_intended_use_and_jurisdiction_derived", "unknown_defaults_deny", "distinct_stable_reason_codes", "independent_signed_receipt"]
+  },
+  "future_instrumentation_requirements": {
+    "status": "REQUIREMENTS_ONLY_NOT_AUTHORIZATION",
+    "separate_control_plane_required": true,
+    "simulation_pep_must_not_emit_physical_packages": true,
+    "automatic_or_autonomous_actuation_permitted": false,
+    "requirements": [
+      "exact_machine_application_site_cell_and_environment identity",
+      "equipment manufacturer model serial firmware configuration and safety-controller identity",
+      "sensor actuator and metrology identity with calibration traceability and uncertainty",
+      "intended use foreseeable misuse hazard log and risk assessment",
+      "risk-reduction allocation safety requirements and independent protective layers",
+      "hazard-derived safe degraded abort and recovery states",
+      "energy isolation stored-energy control and emergency response",
+      "as-built installation commissioning proof tests stop-time limit and fault tests",
+      "configuration change invalidation maintenance and periodic test lifecycle",
+      "named competent human with current training and exact task equipment site time authority",
+      "legally responsible organization jurisdiction applicable law and authority-having-jurisdiction disposition",
+      "revocation handover stop authority incident response and tamper-evident command-to-observation audit"
+    ],
+    "explicit_non_equivalences": ["simulation_success_is_not_physical_validation", "signature_is_not_safety_approval", "telemetry_is_not_authority", "emergency_stop_is_not_rollback", "HIL_is_physical_scope"]
+  },
+  "evidence_reconciliation": [
+    {"evidence": "CYCLE26_ORIGINAL_CANDIDATE", "observed": "20_of_20_expected", "classification": "DEMONSTRATED_LOCAL_SOFTWARE_ON_FINITE_SYNTHETIC_FIXTURES", "interpretation": "Conformance to its own manifest only; no completeness, integration, isolation, authentication or safety inference."},
+    {"evidence": "CYCLE27_EXPANDED", "observed": "3_of_15_expected_and_12_unsafe_acceptances", "classification": "DEMONSTRATED_LOCAL_SOFTWARE", "interpretation": "Falsified completeness across parser, replay, binding, quantity, isolation and safe-state cases."},
+    {"evidence": "CYCLE28_ADVERSARIAL", "observed": "9_of_35_expected_and_26_unsafe_acceptances", "classification": "DEMONSTRATED_LOCAL_SOFTWARE", "interpretation": "Broadened the same boundary failures; not a percentage estimate of all attacks or a physical failure rate."},
+    {"evidence": "CYCLE29_TARGETED", "observed": "2_of_8_expected_and_6_unsafe_acceptances", "classification": "DEMONSTRATED_LOCAL_SOFTWARE", "interpretation": "Added empty envelope, plan, receipt and model identities, whitespace nonce and unallowlisted code digest bypasses."}
+  ],
+  "falsification_conditions": [
+    {"id": "FAL-C30-001", "finding": "Local snapshot attribution", "condition": "Any source-file mismatch at an authenticated asserted commit invalidates exact-snapshot attribution and requires replay."},
+    {"id": "FAL-C30-002", "finding": "Ingress blocker", "condition": "An integrated raw-byte test proves duplicate, escaped-equivalent duplicate, invalid UTF-8, nonfinite, oversize, deep, unknown and aliased inputs reject before object loss."},
+    {"id": "FAL-C30-003", "finding": "Identity and binding blocker", "condition": "The actual PEP rejects all six Cycle-29 identity/code-binding bypasses and every substitution of a required digest or identity."},
+    {"id": "FAL-C30-004", "finding": "Replay blocker", "condition": "Durable atomic consumption admits exactly one dispatch under sequential, 64-way concurrent and restart replay tests."},
+    {"id": "FAL-C30-005", "finding": "Receipt blocker", "condition": "Authorized, revocable issuers sign complete canonical bindings and negative tests reject forged, stale, revoked, swapped, wrong-audience and incomplete receipts."},
+    {"id": "FAL-C30-006", "finding": "Isolation blocker", "condition": "Observed production sandbox tests deny every forbidden effect and bind the running image, adapter, solver and isolation profile to the capability."},
+    {"id": "FAL-C30-007", "finding": "Vishnu and Mahesh blockers", "condition": "Integrated gates pass positive controls, reject all negative controls with distinct reasons and are enforced at the sole downstream dispatch point."},
+    {"id": "FAL-C30-008", "finding": "Simulation production freeze", "condition": "All mandatory simulation acceptance criteria pass at one integrated production PEP, all Cycle 26-29 regression oracles match with zero unsafe acceptances, and the full repository gate is green at an authenticated revision."},
+    {"id": "FAL-C30-009", "finding": "Physical prohibition", "condition": "Software evidence alone cannot falsify it; reconsideration requires a separately authorized machine/site safety, commissioning, metrology, human/legal and governance program. This contract still contains no automatic or autonomous actuation route."}
+  ],
+  "evidence_basis": {
+    "prior_literature_ledger": {
+      "path": "cycle29/fabrication_literature_c29/evidence_ledger.json",
+      "sha256": "b3c8e4ce8da82148e61b719fbbc39fb385109e1d152ac50857b789ce550ad49d",
+      "access_date": "2026-09-11",
+      "use": "Reused for current primary/authoritative support; no new factual standards claim was introduced."
+    },
+    "supporting_source_ids": ["SRC-C29-001", "SRC-C29-002", "SRC-C29-003", "SRC-C29-004", "SRC-C29-005", "SRC-C29-006", "SRC-C29-007", "SRC-C29-008", "SRC-C29-009", "SRC-C29-010", "SRC-C29-011", "SRC-C29-012", "SRC-C29-013", "SRC-C29-014"],
+    "grades_used": ["A_PRIMARY_FULL_TEXT", "B_AUTHORITATIVE_ABSTRACT", "C_LOCAL_MEASURED_SOFTWARE", "ENGINEERING_FEASIBLE_PROPOSAL", "MODELED_POLICY", "UNVERIFIED"]
+  }
+}

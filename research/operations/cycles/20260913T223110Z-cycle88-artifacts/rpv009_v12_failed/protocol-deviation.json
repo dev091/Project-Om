@@ -1,0 +1,11 @@
+{
+  "schema_version": "project-om.rpv009-v12-protocol-deviation.v1",
+  "timestamp_utc": "2026-09-13T22:52:27Z",
+  "classification": "DIAGNOSTIC_REPLAY_AFTER_PERMITTED_RETRY",
+  "command": "python3 evaluator.py --matrix matrix.json --output debug.json",
+  "result": "SAME_FAILURE_BYTE_IDENTICAL",
+  "replay_sha256": "b9709da39295478997d5220dde1ac88750063379766c0c9eb224708152b0c06a",
+  "impact": "The unchanged diagnostic repeated the failed receipt after the single bounded retry. It did not alter artifacts or gates, but exceeds the intended no-repeat discipline and is explicitly preserved.",
+  "corrective_action": "No further evaluator execution or remediation attempt in Cycle88; queue a new-ID recovery.",
+  "decision": "PROCESS_FAILURE_PRESERVED"
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T110330Z-rpv009-operational-protocol",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-1/metrology_verification::principal_investigator",
+  "team_id": "metrology_verification",
+  "role": "principal_investigator",
+  "scope": "DEPLOYMENT_FREE_RPV009_OPERATIONAL_EVIDENCE_PROTOCOL_ONLY",
+  "source_operations": {
+    "repository": "dev091/Project-Om",
+    "branch_context": "om-research-operations",
+    "commit": "8da6d4daf19cf6a8ff0a677848a88354c371279f",
+    "tree": "5602cf9104365709164084d4a12e232cc515c9ae",
+    "state_path": "research/operations/state.json",
+    "state_blob": "f8884bb5b43902fbb83ec3f37ecc5948db4f3afb",
+    "gate_ledger_blob": "cd5abd7f2fd499ee0ac8b6bae03933682e9180bc",
+    "adjudication_result_blob": "29080d487fc6e33d572c927fce062f409dec3168",
+    "adjudication_manifest_blob": "b07e94c1dd1d5b700fc4d91eea6e7eaf2076595e"
+  },
+  "source_authentication": {
+    "operations_commit_fetched_by_immutable_id": "1/1",
+    "operations_tree_matches_assigned_identity": "1/1",
+    "state_path_resolved_to_assigned_blob": "1/1",
+    "assigned_evidence_blobs_fetched_by_immutable_id": "3/3",
+    "mutable_branch_or_caller_authentication_used": false
+  },
+  "artifact_count": 4,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifacts": [
+    {
+      "relative_path": "operational-evidence-protocol.md",
+      "mode": "100644",
+      "bytes": 13217,
+      "sha256": "26ff9873e81e877be6a33709af15a09e0579e882f0ed2a8d0452d38bdc3c45f9",
+      "git_blob": "b36251f39e40c04603ab5cd9ef7006f26e9b95c7",
+      "media_type": "text/markdown",
+      "evidence_kind": "REPOSITORY_RECORD"
+    },
+    {
+      "relative_path": "operational-evidence-schema.json",
+      "mode": "100644",
+      "bytes": 17098,
+      "sha256": "37bc32da359020330a1ec2cfa8ffba251491095de14589d199594b1c4c554c61",
+      "git_blob": "9a49a9a398d57ccff58303ab6a212032917d3d11",
+      "media_type": "application/schema+json",
+      "evidence_kind": "REPOSITORY_RECORD"
+    },
+    {
+      "relative_path": "attack-and-control-matrix.json",
+      "mode": "100644",
+      "bytes": 8996,
+      "sha256": "f38e267004e581f1fa8811fa8d4f42419aabca793b7d52a128f471953a82471c",
+      "git_blob": "f057eacf6ffab985bb6601d180f6e54b72434c14",
+      "media_type": "application/json",
+      "evidence_kind": "REPOSITORY_RECORD"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 2393,
+      "sha256": "69ca219220e91cb5a7225a868414a7711f5da56844c56e4986a68d1f5cb35e89",
+      "git_blob": "b68ca5463d135a5eb130f639bf9327f24bcd5572",
+      "media_type": "text/markdown",
+      "evidence_kind": "REPOSITORY_RECORD"
+    }
+  ],
+  "validation": {
+    "payload_bindings": "4/4",
+    "strict_duplicate_key_safe_json_parses": "3/3",
+    "schema_structural_invariants": "7/7",
+    "matrix_attack_records": "32/32",
+    "matrix_positive_controls": "8/8",
+    "matrix_unique_case_ids": "40/40",
+    "matrix_cases_executed": "0/40",
+    "external_authority_executions": 0,
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0,
+    "draft_2020_12_metaschema_validation": "NOT_RUN_JSONSCHEMA_DEPENDENCY_UNAVAILABLE"
+  },
+  "decision": "PASS_BOUNDED_PROTOCOL_ONLY",
+  "decision_scope": "SPECIFICATION_COMPLETENESS_ONLY_NO_OPERATIONAL_GATE_CLEARANCE",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "next_review_task": {
+    "team_id": "safety_ethics_governance",
+    "role": "skeptic_red_team",
+    "dependency": "EXACT_FROZEN_PUBLICATION_OF_THIS_PROTOCOL_BUNDLE",
+    "question": "Can candidate-controlled trust, parser ambiguity, missing attack classes, review-order bypass, or evidence-kind relabeling allow a plan or test double to clear RPV-009?",
+    "metrology_order": "BLOCKED_UNTIL_EXACT_TARGET_SAFETY_PASS_IS_PUBLISHED"
+  },
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest non-circularly binds the four payloads finalized before it. A later operations publication record must freeze this manifest's own bytes, SHA-256 and Git blob identity."
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

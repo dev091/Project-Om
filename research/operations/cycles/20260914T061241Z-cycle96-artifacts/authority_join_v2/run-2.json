@@ -1,0 +1,604 @@
+{
+  "blockers_closed_locally": [
+    "C96-SAF-001",
+    "C96-SAF-002",
+    "C96-SAF-003",
+    "C96-SAF-004",
+    "C96-SAF-005",
+    "C96-SAF-006"
+  ],
+  "candidate_id": "C96-AUTHORITY-JOIN-V2",
+  "case_summary": {
+    "false_rejects": 0,
+    "fd_after": 4,
+    "fd_before": 4,
+    "fd_delta": 0,
+    "matched": 66,
+    "retained_safety": "30/30",
+    "retained_v1": "24/24",
+    "total": 66,
+    "unsafe_accepts": 0,
+    "untyped_errors": 0,
+    "v2_regressions_and_controls": "12/12"
+  },
+  "command_contract": "timeout 30s python3 validate_authority_join_v2.py",
+  "determinism": "NO_CLOCK_RANDOM_NETWORK_OR_CALLER_SELECTED_AUTHORITY_INPUTS",
+  "input_identities": [
+    {
+      "bytes": 1119,
+      "git_blob": "882a185901e79fb96ac32cddf12e06e14a559f74",
+      "path": "repository-authority-index.v2.json",
+      "sha256": "20c0d16bfcd58a3031606fc1011f40414b9d5655851d2ee179056f00fc8f391d"
+    },
+    {
+      "bytes": 2197,
+      "git_blob": "8ca704012488f90dfa0cb49240ca67ce8b8a01ff",
+      "path": "authority-join.v2.json",
+      "sha256": "13287e17a4792478d295f93a763a6c5ad488c4affd6839dfc407416db6edc0eb"
+    },
+    {
+      "bytes": 2826,
+      "git_blob": "02f7019b7c5077644706cb17737b8bdca5167e7c",
+      "path": "rights-matrix.v2.json",
+      "sha256": "b7db2dd4e42ccbbe934ed6f24e22b10f254dd70e3e8ca308df6b8fa099fafeac"
+    },
+    {
+      "bytes": 619,
+      "git_blob": "42a03abe23554530908e2de82fae30cf070b7ef0",
+      "path": "cases.v2.json",
+      "sha256": "b021d041de533dd86c34065a81fd3e0d6f1e7575db7bdb026e9c57eeb3074cb6"
+    },
+    {
+      "bytes": 22081,
+      "git_blob": "4f3996ae15c3438f82aad2e731f67342a9ad71f3",
+      "path": "validate_authority_join_v2.py",
+      "sha256": "0c53214bb5d80bfd6819ddbd51489fa634fe298d188ac918f41f583c8964b08b"
+    }
+  ],
+  "results": [
+    {
+      "case_id": "C96-CASE-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C96-CASE-002",
+      "diagnostic": "duplicate body slot SB-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-003",
+      "diagnostic": "body slot set drift",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-004",
+      "diagnostic": "duplicate canonical source SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-005",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-006",
+      "diagnostic": "canonical source set drift",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-007",
+      "diagnostic": "canonical source identity drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['candidate_hints']",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['caller_authenticated']",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-010",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "C96-CASE-011",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-012",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-013",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-014",
+      "diagnostic": "rights source set drift",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-015",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-016",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-017",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-018",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-019",
+      "diagnostic": "immutable evidence transcription drift NIST-EV-C96-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-020",
+      "diagnostic": "immutable evidence transcription drift NIST-EV-C96-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-021",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-022",
+      "diagnostic": "duplicate mapping SB-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-023",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C96-CASE-024",
+      "diagnostic": "mapping requires verifier-owned shared-key record SB-001",
+      "expected": "REJECT",
+      "group": "retained-v1",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "FRESH-003",
+      "diagnostic": "duplicate repository record REPO-WATER-REFERENCE",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-004",
+      "diagnostic": "mapping set drift",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-005",
+      "diagnostic": "body slot set drift",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-006",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-007",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-008",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-009",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['source_authenticated_by_caller']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-010",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-011",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-012",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['publisher_verifier_evidence']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-013",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-014",
+      "diagnostic": "rights SRC-WAT-001 schema mismatch missing=[] unknown=['republication_authorized_by_policy']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-015",
+      "diagnostic": "rights state or evidence drift SRC-WAT-007",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-016",
+      "diagnostic": "Rossini employment/applicability is not established",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-017",
+      "diagnostic": "repository record identity or schema drift",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-018",
+      "diagnostic": "repository record identity or schema drift",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-019",
+      "diagnostic": "duplicate repository record REPO-WATER-REFERENCE",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-020",
+      "diagnostic": "authority index schema mismatch missing=[] unknown=['receipt_bytes_drift']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-021",
+      "diagnostic": "repository record identity or schema drift",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-022",
+      "diagnostic": "immutable evidence transcription drift NIST-EV-C96-001",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-023",
+      "diagnostic": "authority gate schema mismatch missing=[] unknown=['gate_promotions']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-024",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-025",
+      "diagnostic": "authority gate must be object",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-026",
+      "diagnostic": "rights state or evidence drift SRC-WAT-001",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-027",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-028",
+      "diagnostic": "body promotion or identity drift SB-001",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-029",
+      "diagnostic": "authority gate promotion",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "FRESH-030",
+      "diagnostic": "rights gate promotion",
+      "expected": "REJECT",
+      "group": "retained-safety",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-CTRL-001",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-002",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-003",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-004",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-005",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-CTRL-006",
+      "diagnostic": null,
+      "expected": "PASS",
+      "group": "v2-control",
+      "matched": true,
+      "observed": "PASS"
+    },
+    {
+      "case_id": "V2-REG-001",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['authority_records']",
+      "expected": "REJECT",
+      "group": "C96-SAF-001",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-002",
+      "diagnostic": "rights schema mismatch missing=[] unknown=['publisher_proof']",
+      "expected": "REJECT",
+      "group": "C96-SAF-002",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-003",
+      "diagnostic": "authority schema mismatch missing=[] unknown=['hidden_promotion']",
+      "expected": "REJECT",
+      "group": "C96-SAF-003",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-004",
+      "diagnostic": "immutable evidence transcription drift NIST-EV-C96-001",
+      "expected": "REJECT",
+      "group": "C96-SAF-004",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-005",
+      "diagnostic": "Rossini employment/applicability is not established",
+      "expected": "REJECT",
+      "group": "C96-SAF-005",
+      "matched": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "V2-REG-006",
+      "diagnostic": "rights gate must be object",
+      "expected": "REJECT",
+      "group": "C96-SAF-006",
+      "matched": true,
+      "observed": "REJECT"
+    }
+  ],
+  "retained_gates": {
+    "accepted_mappings": "0/4",
+    "phase1": "IN_PROGRESS",
+    "publishable_full_bodies": "0/4",
+    "raw_bodies_published": 0,
+    "source_bodies_authenticated": "0/4"
+  },
+  "schema_version": "authority-join-execution-receipt.v2",
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY",
+  "verifier_index_identity": {
+    "bytes": 1119,
+    "git_blob": "882a185901e79fb96ac32cddf12e06e14a559f74",
+    "path": "repository-authority-index.v2.json",
+    "sha256": "20c0d16bfcd58a3031606fc1011f40414b9d5655851d2ee179056f00fc8f391d",
+    "source_operations_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39"
+  }
+}

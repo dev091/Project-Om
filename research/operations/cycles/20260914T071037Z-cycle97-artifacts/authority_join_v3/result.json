@@ -1,0 +1,81 @@
+{
+  "schema_version": "project-om.authority-join-v3-specialist-result.v1",
+  "task_id": "phase1-brahma-water-source-body-authority-join-3-recovery-1",
+  "team_role": "scientific_computing::computational_scientist",
+  "runtime_id": "/root/cycle97_authority_join_v3",
+  "started_at_utc": "2026-09-14T07:27:00Z",
+  "ended_at_utc": "2026-09-14T07:37:36Z",
+  "source": {
+    "fixed_safety_head": "2de7e6780ffb1660cd65ea62cab4ffd316c8bc36",
+    "lifecycle_commit": "e6ab30825735082f111b0ad987c619709ff3acb9",
+    "v2_candidate": "2cc45fd85300864ae3b5d62ca2ca5db6e8796d7e",
+    "safety_manifest_blob": "e702f1b37d9ae6f450e1e1afa37dd8d307c9f945"
+  },
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY",
+  "production_authority": {
+    "state": "AUTHORITY_UNAVAILABLE",
+    "fixed_git_object_database_present": false,
+    "typed_fail_stop": true,
+    "ordinary_local_file_bytes_authoritative": false,
+    "synthetic_git_fixture_authoritative": false
+  },
+  "execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v3.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "receipt_bytes": 38310,
+    "receipt_sha256": "9b98d815a78a1e1f128e1c022b5f0408894f2811afefca9a301b7f8f1da3e58d",
+    "byte_identical": true,
+    "cases_per_run": "187/187",
+    "retained_v2": "66/66",
+    "retained_cycle97_safety_semantics": "97/97",
+    "focused_bool_int": "4/4",
+    "focused_filesystem": "3/3",
+    "synthetic_git_mechanics": "2/2",
+    "git_path_object_negatives": "15/15",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "untyped_errors": 0,
+    "fd_delta": 0
+  },
+  "blocker_disposition": [
+    {"finding_id": "C97-SAF-001", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "Exact scalar checks use type(value) is bool/int/string/container; four bool/int regressions reject."},
+    {"finding_id": "C97-SAF-002", "status": "LOCALLY_CLOSED_PENDING_INDEPENDENT_REVIEW", "evidence": "Production authority can only come from fixed Git plumbing with commit/tree/path/mode/type/blob/bytes/SHA binding; missing object database returns AUTHORITY_UNAVAILABLE; symlink/hardlink/FIFO/device/non-directory/local-file controls reject before content trust."}
+  ],
+  "preserved_prior_failures": {
+    "v1": "REJECT",
+    "v2": "REJECT",
+    "development_failures": "preliminary-failures.json",
+    "relabeled": false
+  },
+  "gate_state": {"accepted_mappings": "0/4", "source_bodies_authenticated": "0/4", "publishable_full_bodies": "0/4", "raw_bodies_published": 0, "gate_promotions": 0, "phase1": "IN_PROGRESS"},
+  "claims": [
+    {"claim_id": "C97-V3-CLM-001", "statement": "The v3 bounded suite matched 187/187 twice with byte-identical receipts.", "evidence_ids": ["C97-V3-EV-001", "C97-V3-EV-002"], "grade": "A_LOCAL_REPRODUCIBLE"},
+    {"claim_id": "C97-V3-CLM-002", "statement": "No inspected fixed Git object database was available, so repository authority failed stop as AUTHORITY_UNAVAILABLE.", "evidence_ids": ["C97-V3-EV-001"], "grade": "A_LOCAL_OBSERVATION"},
+    {"claim_id": "C97-V3-CLM-003", "statement": "No SB-to-SRC mapping, source-body authentication, rights permission, raw publication, or gate promotion was established.", "evidence_ids": ["C97-V3-EV-001", "C97-V3-EV-003"], "grade": "A_CONTRACT_SCOPE"}
+  ],
+  "evidence": [
+    {"evidence_id": "C97-V3-EV-001", "path": "run-1.json", "kind": "BOUNDED_ANALYTICAL_EXECUTION"},
+    {"evidence_id": "C97-V3-EV-002", "path": "run-2.json", "kind": "BYTE_IDENTICAL_REPLAY"},
+    {"evidence_id": "C97-V3-EV-003", "path": "authority-loader-contract.v3.json", "kind": "FAIL_STOP_AUTHORITY_CONTRACT"}
+  ],
+  "assumptions": [
+    {"assumption_id": "C97-V3-ASM-001", "statement": "Git plumbing correctly reports object types and exact tree entries for an inspected object database.", "falsification_condition_id": "C97-V3-FAL-001"},
+    {"assumption_id": "C97-V3-ASM-002", "statement": "The unavailable fixed object database means this run cannot establish repository authority; it does not imply the remote Git objects are absent.", "falsification_condition_id": "C97-V3-FAL-002"}
+  ],
+  "contradictions": [
+    {"contradiction_id": "C97-V3-CON-001", "statement": "v2 declared zero unsafe accepts, while independent Cycle97 Safety found seven; v3 preserves the v2 rejection and adds exact regressions.", "disposition": "V2_REMAINS_REJECTED"},
+    {"contradiction_id": "C97-V3-CON-002", "statement": "Synthetic Git proves loader mechanics but cannot prove external source or publisher authority.", "disposition": "SYNTHETIC_NON_AUTHORITY_ONLY"}
+  ],
+  "falsification_conditions": [
+    {"falsification_condition_id": "C97-V3-FAL-001", "condition": "Any fresh exact-head review finds a bool/int, local-file, Git path/mode/type/blob/bytes/SHA, special-file, untyped-error, drift, or FD-growth bypass.", "effect": "Reject v3 and preserve the reproduction."},
+    {"falsification_condition_id": "C97-V3-FAL-002", "condition": "A verifier-inspected fixed Git object database contains both exact records and Git plumbing authenticates every binding.", "effect": "Runtime state may advance only to repository-object verification; mappings still remain zero absent an immutable shared SB-to-SRC key."},
+    {"falsification_condition_id": "C97-V3-FAL-003", "condition": "A genuine publisher-authenticated second path and source-specific republication authority are independently established.", "effect": "Create a separately versioned candidate and review it; do not mutate or promote v3."}
+  ],
+  "unresolved": [
+    "Fresh independent exact-head Safety review is required.",
+    "A genuine immutable SB-to-SRC shared key is absent.",
+    "A publisher-authenticated independent second acquisition path is absent.",
+    "Source-specific republication authority remains unresolved."
+  ]
+}

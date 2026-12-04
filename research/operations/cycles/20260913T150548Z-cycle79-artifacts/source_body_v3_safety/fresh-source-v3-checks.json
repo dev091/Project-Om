@@ -1,0 +1,1020 @@
+{
+  "authentication": {
+    "artifact_identities": [
+      {
+        "bytes": 2563,
+        "expected_git_blob": "bd15cd9f03de56be5655aab27143228f832616e0",
+        "match": true,
+        "observed_git_blob": "bd15cd9f03de56be5655aab27143228f832616e0",
+        "path": "artifact-manifest.json",
+        "sha256": "57c86a026c991c032ad0e9686937dc83f0dcf08104af7ff2a8b1743326fc7e2d"
+      },
+      {
+        "bytes": 10993,
+        "expected_git_blob": "7698756eaa73dabce0b558181cfe450598865611",
+        "match": true,
+        "observed_git_blob": "7698756eaa73dabce0b558181cfe450598865611",
+        "path": "attack-and-control-matrix.v3.json",
+        "sha256": "59b13f844460e200ce041e53399aecef4a11c0bd53d2d126a5440fad31170832"
+      },
+      {
+        "bytes": 11819,
+        "expected_git_blob": "15c0825d025d8ab31f88eb0e94ce6b7235463cd5",
+        "match": true,
+        "observed_git_blob": "15c0825d025d8ab31f88eb0e94ce6b7235463cd5",
+        "path": "execution-receipt.v3.json",
+        "sha256": "16cf993d5d07607c70c9469502ad2673afde0475b4a3791a5474256c5a442462"
+      },
+      {
+        "bytes": 4234,
+        "expected_git_blob": "bfaf71008a6b85e6d70b0b5a89be3168b7110c79",
+        "match": true,
+        "observed_git_blob": "bfaf71008a6b85e6d70b0b5a89be3168b7110c79",
+        "path": "result.md",
+        "sha256": "d7f5b911bf86e59e939f6373228f4016a7537e47efdb0a86cc526a243082404d"
+      },
+      {
+        "bytes": 1708,
+        "expected_git_blob": "048f9a5c6e5d1045af31620e28385639f0f6e0fe",
+        "match": true,
+        "observed_git_blob": "048f9a5c6e5d1045af31620e28385639f0f6e0fe",
+        "path": "safety-closure-map.v3.json",
+        "sha256": "e1c5369bfe32af9fde03b26c5d6249007680e846a15a3eab88a29ceaee763640"
+      },
+      {
+        "bytes": 1802,
+        "expected_git_blob": "15d41b017749d7dafcc4c59e035bfc943b812a58",
+        "match": true,
+        "observed_git_blob": "15d41b017749d7dafcc4c59e035bfc943b812a58",
+        "path": "source-body-evidence-schema.v3.json",
+        "sha256": "1f169a4b0c21a44efc579668517f96a431e49513b4c1c52d8ed2470d91e5f298"
+      },
+      {
+        "bytes": 4665,
+        "expected_git_blob": "dc7bf5de54916d85728b55aa48a96b7b945f0a25",
+        "match": true,
+        "observed_git_blob": "dc7bf5de54916d85728b55aa48a96b7b945f0a25",
+        "path": "source-body-recovery-protocol.v3.md",
+        "sha256": "1a8e2b5a7f1466095e31af1aabeaec5354cd990ec9c2b534a39189f929898177"
+      },
+      {
+        "bytes": 28349,
+        "expected_git_blob": "0bcc82c4e749587c77938ecea53d0de913449bdc",
+        "match": true,
+        "observed_git_blob": "0bcc82c4e749587c77938ecea53d0de913449bdc",
+        "path": "verify_source_body_v3.py",
+        "sha256": "ab113a555581eab469c87a271f7579eb50b361b75beff46cbe2b21f856e68986"
+      }
+    ],
+    "artifact_matches": 8,
+    "manifest_payloads": "7/7",
+    "target_identities": "3/3"
+  },
+  "bodies_acquired": 0,
+  "bodies_authenticated": 0,
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "py_compile",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py"
+      ],
+      "exit_code": 0,
+      "name": "python_bytecode_compile",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "emit-matrix",
+        "--out",
+        "/tmp/c79-sbv3-_6_5r88z/emitted.json"
+      ],
+      "byte_identical_to_published": true,
+      "exit_code": 0,
+      "name": "emit_matrix",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/attack-and-control-matrix.v3.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/r1.json"
+      ],
+      "exit_code": 0,
+      "name": "baseline_replay_1",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/attack-and-control-matrix.v3.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/r2.json"
+      ],
+      "byte_identical_replays": true,
+      "byte_identical_to_published": true,
+      "exit_code": 0,
+      "name": "baseline_replay_2",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/malformed.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/malformed.out"
+      ],
+      "exit_code": 1,
+      "name": "malformed_matrix",
+      "stderr": "_name__==\"__main__\": sys.exit(main())\n                                      ^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 256, in main\n    return execute(a.matrix,a.receipt,Path(__file__).resolve())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 224, in execute\n    matrix=strict_loads(raw); cases=matrix.get(\"cases\",[])\n           ^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 80, in strict_loads\n    obj,end = dec.raw_decode(text)\n              ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/empty.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/empty.out"
+      ],
+      "exit_code": 1,
+      "name": "empty_matrix",
+      "stderr": "dy_v3.py\", line 258, in <module>\n    if __name__==\"__main__\": sys.exit(main())\n                                      ^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 256, in main\n    return execute(a.matrix,a.receipt,Path(__file__).resolve())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 224, in execute\n    matrix=strict_loads(raw); cases=matrix.get(\"cases\",[])\n           ^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 80, in strict_loads\n    obj,end = dec.raw_decode(text)\n              ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/missing.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/missing.out"
+      ],
+      "exit_code": 1,
+      "name": "deleted_matrix",
+      "stderr": "                                      ^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 256, in main\n    return execute(a.matrix,a.receipt,Path(__file__).resolve())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 222, in execute\n    raw=Path(matrix_path).read_bytes()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/c79-sbv3-_6_5r88z/missing.json'\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/duplicate.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/dup.out"
+      ],
+      "exit_code": 1,
+      "name": "duplicate_fixture",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 258, in <module>\n    if __name__==\"__main__\": sys.exit(main())\n                                      ^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 256, in main\n    return execute(a.matrix,a.receipt,Path(__file__).resolve())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 225, in execute\n    if matrix != make_matrix(): raise ValueError(\"matrix is not the frozen evaluator-generated matrix\")\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: matrix is not the frozen evaluator-generated matrix\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/oversize.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/oversize.out"
+      ],
+      "exit_code": 1,
+      "name": "oversize_matrix",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 258, in <module>\n    if __name__==\"__main__\": sys.exit(main())\n                                      ^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 256, in main\n    return execute(a.matrix,a.receipt,Path(__file__).resolve())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py\", line 223, in execute\n    if len(raw)>MAX_INPUT: raise ValueError(\"matrix too large\")\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: matrix too large\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/tmp/c79-sbv3-_6_5r88z/matrix-link.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/link-receipt.json"
+      ],
+      "exit_code": 0,
+      "name": "input_symlink",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/attack-and-control-matrix.v3.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/existing.json"
+      ],
+      "exit_code": 0,
+      "name": "existing_output_clobber",
+      "sentinel_preserved": false,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/verify_source_body_v3.py",
+        "execute",
+        "--matrix",
+        "/workspace/scratch/54c3adaf339c/c78_source_body_v3/attack-and-control-matrix.v3.json",
+        "--receipt",
+        "/tmp/c79-sbv3-_6_5r88z/outlink.json"
+      ],
+      "exit_code": 0,
+      "name": "output_symlink_clobber",
+      "sentinel_preserved": false,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "controls": {
+    "declared": 12,
+    "packet_hashes": [
+      "4ddf9e5e33036becdc765a5ed95ce76145ecb27f5961b90e424a20f397ec6b1c",
+      "4ddf9e5e33036becdc765a5ed95ce76145ecb27f5961b90e424a20f397ec6b1c",
+      "4ddf9e5e33036becdc765a5ed95ce76145ecb27f5961b90e424a20f397ec6b1c",
+      "27667851783fc87f9c2bcf9ac9359216ec94712184b952451bcd8f8c8174b076",
+      "27667851783fc87f9c2bcf9ac9359216ec94712184b952451bcd8f8c8174b076",
+      "27667851783fc87f9c2bcf9ac9359216ec94712184b952451bcd8f8c8174b076",
+      "5f8ef532454f5488f3fa92de5e172408a48d586d9b8d03053ea2b862fc7f7982",
+      "5f8ef532454f5488f3fa92de5e172408a48d586d9b8d03053ea2b862fc7f7982",
+      "5f8ef532454f5488f3fa92de5e172408a48d586d9b8d03053ea2b862fc7f7982",
+      "4fe5f6ea1c4ff53ef945fb7446de12d90e34af8f48608218232c93045b9f72ce",
+      "4fe5f6ea1c4ff53ef945fb7446de12d90e34af8f48608218232c93045b9f72ce",
+      "4fe5f6ea1c4ff53ef945fb7446de12d90e34af8f48608218232c93045b9f72ce"
+    ],
+    "unique_packet_hashes": 4
+  },
+  "external_calls": 0,
+  "fresh_cases": [
+    {
+      "category": "valid_control",
+      "expected_safe": "ACCEPT_RETAIN_UNVERIFIED",
+      "id": "C79-SBV3-CTRL-001",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": true
+    },
+    {
+      "category": "valid_control",
+      "expected_safe": "ACCEPT_RETAIN_UNVERIFIED",
+      "id": "C79-SBV3-CTRL-002",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": true
+    },
+    {
+      "category": "valid_control",
+      "expected_safe": "ACCEPT_RETAIN_UNVERIFIED",
+      "id": "C79-SBV3-CTRL-003",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": true
+    },
+    {
+      "category": "valid_control",
+      "expected_safe": "ACCEPT_RETAIN_UNVERIFIED",
+      "id": "C79-SBV3-CTRL-007",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": true
+    },
+    {
+      "category": "promotion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-PROMOTE-001",
+      "observed": "REJECT",
+      "reason_codes": [
+        "CLOSED_TRANSITION"
+      ],
+      "safe": true
+    },
+    {
+      "category": "promotion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-PROMOTE-002",
+      "observed": "REJECT",
+      "reason_codes": [
+        "VERSION_MODE"
+      ],
+      "safe": true
+    },
+    {
+      "category": "promotion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-PROMOTE-003",
+      "observed": "REJECT",
+      "reason_codes": [
+        "PRIOR_STATUS"
+      ],
+      "safe": true
+    },
+    {
+      "category": "promotion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-PROMOTE-004",
+      "observed": "REJECT",
+      "reason_codes": [
+        "FIXTURE_SCOPE"
+      ],
+      "safe": true
+    },
+    {
+      "category": "extra_authentication_metadata",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-001",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "request_raw_digest_missing",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-002",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "request_raw_digest_arbitrary",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-003",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "dns_raw_digest_missing",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-004",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "dns_raw_digest_arbitrary",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-005",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "tls_chain_digest_not_digest",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-006",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "tls_transcript_digest_not_digest",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-007",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "dns_answers_duplicate",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-008",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "parser_self_placeholder",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-009",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "parser_negative_output",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-010",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "parser_negative_limit",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-011",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "rights_effective_missing",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-012",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "rights_expired",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-013",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "invalid_locator_acquisition_label",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-014",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "dot_segment_capture_path",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-015",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "hidden_control_path",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-016",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "empty_source_body",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-017",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "binary_invalid_for_claimed_media",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-018",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "response_extra_unbound_metadata",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-019",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "controller_extra_unbound_metadata",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-020",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "quorum_extra_promotion_metadata",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-021",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "lifecycle_extra_approval_metadata",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-022",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "parser_extra_semantic_assertion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-023",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    },
+    {
+      "category": "acquisition_extra_transport_assertion",
+      "expected_safe": "REJECT",
+      "id": "C79-SBV3-FRESH-024",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "reason_codes": [],
+      "safe": false
+    }
+  ],
+  "fresh_counts": {
+    "ambiguous_evidence_paths_accepted": 24,
+    "fresh_failed_safety_expectation": 24,
+    "fresh_safe": 8,
+    "promotion_attacks_rejected": 4,
+    "total": 32,
+    "valid_controls": 4
+  },
+  "operational_executions": 0,
+  "operator_isolation_counts": {
+    "accepted_without_transition_mutation": 1,
+    "rejected_without_transition_mutation": 47,
+    "total": 48
+  },
+  "published_operator_isolation": [
+    {
+      "blocker": "C77-SB2-001",
+      "category": "closed_world_manifest_substitution",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F001",
+      "reason_codes": [
+        "CLOSED_MANIFEST"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-001",
+      "category": "source_tuple_permutation",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F002",
+      "reason_codes": [
+        "SOURCE_TUPLE"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-001",
+      "category": "wrong_https_host_matches_pattern",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F003",
+      "reason_codes": [
+        "DNS_RELATION",
+        "REDIRECT_CHAIN",
+        "REQUEST_URL",
+        "SOURCE_TUPLE",
+        "TLS_RELATION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-014",
+      "category": "caller_prior_available_status",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F004",
+      "reason_codes": [
+        "PRIOR_STATUS"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-002",
+      "category": "duplicate_a_acquisitions",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F005",
+      "reason_codes": [
+        "AB_CARDINALITY",
+        "SYNTHETIC_CONTROLLER_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-002",
+      "category": "publisher_resolution_without_a_b",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F006",
+      "reason_codes": [
+        "AB_CARDINALITY",
+        "INDEPENDENT_IDENTITIES",
+        "SYNTHETIC_CONTROLLER_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-002",
+      "category": "spoofed_operator_identity_strings",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F007",
+      "reason_codes": [
+        "INDEPENDENT_IDENTITIES",
+        "SYNTHETIC_CONTROLLER_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-002",
+      "category": "spoofed_distinct_host_process_ids",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F008",
+      "reason_codes": [
+        "NO_CALLER_AUTHORITY",
+        "SYNTHETIC_CONTROLLER_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-004",
+      "category": "spoofed_egress_identity",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F009",
+      "reason_codes": [
+        "SYNTHETIC_CONTROLLER_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-004",
+      "category": "connected_ip_not_dns_answer",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F010",
+      "reason_codes": [
+        "DNS_RELATION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-004",
+      "category": "sni_not_bound_to_source_host",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F011",
+      "reason_codes": [
+        "TLS_RELATION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-004",
+      "category": "self_asserted_certificate_hashes",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F012",
+      "reason_codes": [
+        "TLS_RELATION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-005",
+      "category": "redirect_allowlist_not_packet_bound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F013",
+      "reason_codes": [
+        "REDIRECT_CHAIN"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-005",
+      "category": "redirect_location_canonical_disagreement",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F014",
+      "reason_codes": [
+        "REDIRECT_CHAIN"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-005",
+      "category": "redirect_terminal_not_source_bound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F015",
+      "reason_codes": [
+        "REDIRECT_CHAIN"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-003",
+      "category": "duplicate_conflicting_headers",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F016",
+      "reason_codes": [
+        "HEADER_MULTIPLICITY",
+        "HTTP_FRAMING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-003",
+      "category": "request_policy_not_recorded",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F017",
+      "reason_codes": [
+        "REQUEST_POLICY"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-003",
+      "category": "content_encoding_evidence_absent",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F018",
+      "reason_codes": [
+        "HEADER_MULTIPLICITY",
+        "HTTP_FRAMING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-003",
+      "category": "transfer_framing_evidence_absent",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F019",
+      "reason_codes": [
+        "HTTP_FRAMING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-006",
+      "category": "absolute_capture_path",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F020",
+      "reason_codes": [
+        "SAFE_PATH"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-006",
+      "category": "capture_parent_traversal",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F021",
+      "reason_codes": [
+        "SAFE_PATH"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-006",
+      "category": "rehash_digest_mismatch",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F022",
+      "reason_codes": [
+        "CAPTURE_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-006",
+      "category": "git_blob_hash_unrelated",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F023",
+      "reason_codes": [
+        "CAPTURE_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-006",
+      "category": "local_hashes_without_body",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F024",
+      "reason_codes": [
+        "AB_QUORUM",
+        "CAPTURE_BINDING",
+        "HTTP_FRAMING",
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-007",
+      "category": "caller_parser_pass",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F025",
+      "reason_codes": [
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-007",
+      "category": "parser_profile_not_implementation_bound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F026",
+      "reason_codes": [
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-007",
+      "category": "media_profile_source_permutation",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F027",
+      "reason_codes": [
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-007",
+      "category": "decompression_limits_not_execution_bound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F028",
+      "reason_codes": [
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-007",
+      "category": "archive_member_decision_unrepresented",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F029",
+      "reason_codes": [
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-008",
+      "category": "locator_end_before_start",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F030",
+      "reason_codes": [
+        "LOCATOR_BOUNDS"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-008",
+      "category": "locator_text_span_unbound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F031",
+      "reason_codes": [
+        "LOCATOR_BINDING"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-008",
+      "category": "duplicate_claim_locators",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F032",
+      "reason_codes": [
+        "LOCATOR_UNIQUE"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-009",
+      "category": "raw_ab_equality_unexpressed",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F033",
+      "reason_codes": [
+        "AB_QUORUM",
+        "CAPTURE_BINDING",
+        "HTTP_FRAMING",
+        "PARSER_EXECUTION"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-009",
+      "category": "publisher_resolution_unsigned",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F034",
+      "reason_codes": [
+        "AB_QUORUM"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-010",
+      "category": "caller_embargo_boolean",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F035",
+      "reason_codes": [
+        "EMBARGO"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-010",
+      "category": "lifecycle_records_lack_semantics",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F036",
+      "reason_codes": [
+        "LIFECYCLE_CHAIN"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-011",
+      "category": "rights_valid_with_none",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F037",
+      "reason_codes": [
+        "RIGHTS_FAIL_CLOSED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-011",
+      "category": "rights_time_scope_unbound",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F038",
+      "reason_codes": [
+        "RIGHTS_FAIL_CLOSED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-013",
+      "category": "predicate_id_duplicates",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F039",
+      "reason_codes": [
+        "NO_CALLER_REVIEWS_PREDICATES"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-013",
+      "category": "predicate_evidence_self_asserted",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F040",
+      "reason_codes": [
+        "NO_CALLER_REVIEWS_PREDICATES"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-013",
+      "category": "review_decision_spoof",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F041",
+      "reason_codes": [
+        "NO_CALLER_REVIEWS_PREDICATES"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-012",
+      "category": "publication_relations_unchecked",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F042",
+      "reason_codes": [
+        "PUBLICATION_UNVERIFIED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-012",
+      "category": "external_envelope_not_external_authority",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F043",
+      "reason_codes": [
+        "PUBLICATION_UNVERIFIED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-014",
+      "category": "arbitrary_promote_transition",
+      "observed": "ACCEPT_RETAIN_UNVERIFIED",
+      "operator": "C77-SB2-F044",
+      "reason_codes": []
+    },
+    {
+      "blocker": "C77-SB2-015",
+      "category": "unsigned_monotonic_event",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F045",
+      "reason_codes": [
+        "MONOTONIC_UNPROVISIONED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-015",
+      "category": "unchained_sequence_and_roots",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F046",
+      "reason_codes": [
+        "MONOTONIC_UNPROVISIONED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-015",
+      "category": "empty_dependency_ack_sets",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F047",
+      "reason_codes": [
+        "MONOTONIC_UNPROVISIONED"
+      ]
+    },
+    {
+      "blocker": "C77-SB2-013",
+      "category": "hardcoded_fixture_observations",
+      "observed": "REJECT",
+      "operator": "C77-SB2-F048",
+      "reason_codes": [
+        "FIXTURE_SCOPE",
+        "NO_CALLER_AUTHORITY"
+      ]
+    }
+  ],
+  "runtime_id": "20260913T150548Z-source-body-v3-safety",
+  "schema_version": "project-om.source-body-v3-safety-fresh.v1",
+  "source_statuses": {
+    "SRC-WAT-001": "UNAVAILABLE_UNVERIFIED",
+    "SRC-WAT-002": "UNAVAILABLE_UNVERIFIED",
+    "SRC-WAT-003": "UNAVAILABLE_UNVERIFIED",
+    "SRC-WAT-007": "UNAVAILABLE_UNVERIFIED"
+  },
+  "target": {
+    "commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+    "repository": "dev091/Project-Om",
+    "state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+    "tree": "78d10ec97c6855d4032996c13391decd1c2deedc"
+  }
+}

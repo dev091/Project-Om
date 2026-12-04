@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "phase1-initial/scientific_computing::synthesizer",
+  "run_id": "20260911T115730Z-scicomp-synth",
+  "execution_reference": "/root/scicomp_synth_c28",
+  "scope": "Local deterministic candidate checks and read-only current-snapshot tests; no scientific execution, production integration, external attestation, or CI runner.",
+  "environment": {
+    "python": "CPython 3.12.14",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "sqlite": "3.53.1",
+    "unavailable": ["jsonschema", "rfc8785", "jcs", "fastapi"]
+  },
+  "current_snapshot": {
+    "claimed_draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "git_metadata_present": false,
+    "bounded_source_sha256": {
+      "src/council/operations.py": "3c8f30bd515415c63456eae166fe62f67aef37e5e0eb50b8ce87e9def1df03a8",
+      "src/council/reproducibility.py": "d611ab2c24baa36614f8eba19ffc23469e40aa90d2010f77e1708fab6c038e81",
+      "src/council/benchmark.py": "66ba23bfb847132f37d04f38d0a8fc06bb22c9a08b10b870a262297ad3ca0101"
+    },
+    "prior_cycle26_probe": {
+      "total": 30,
+      "passed": 13,
+      "failed": 17,
+      "status": "preserved_not_rerun",
+      "reason": "Cycle 26 harness results are integrity-checked inputs; this synthesis did not relabel them as current candidate behavior."
+    },
+    "focused_repository_tests": {
+      "command": "python -m unittest -v tests.test_operations tests.test_research_stack tests.test_water_reference",
+      "working_directory": "Project-Om",
+      "exit_code": 0,
+      "run": 33,
+      "passed": 33,
+      "failed": 0,
+      "errors": 0,
+      "duration_seconds": "0.210"
+    },
+    "full_repository_discovery": {
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "working_directory": "Project-Om",
+      "exit_code": 1,
+      "run": 80,
+      "passed": 79,
+      "failed": 0,
+      "errors": 1,
+      "duration_seconds": "0.229",
+      "exact_error": "ModuleNotFoundError: No module named 'fastapi' while importing test_council_startup",
+      "gate": "NOT_GREEN"
+    }
+  },
+  "candidate": {
+    "compile": {
+      "command": "python -m py_compile contract_harness.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "harness": {
+      "command": "python contract_harness.py",
+      "exit_code": 0,
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "blocked": 4,
+      "passed_case_ids": [
+        "SC28-CAND-001",
+        "SC28-CAND-002",
+        "SC28-CAND-003",
+        "SC28-CAND-004",
+        "SC28-CAND-005",
+        "SC28-CAND-006",
+        "SC28-CAND-007",
+        "SC28-CAND-008",
+        "SC28-CAND-009",
+        "SC28-CAND-010",
+        "SC28-CAND-011",
+        "SC28-CAND-012",
+        "SC28-CAND-013",
+        "SC28-CAND-014",
+        "SC28-CAND-015",
+        "SC28-CAND-016",
+        "SC28-CAND-017",
+        "SC28-CAND-018",
+        "SC28-CAND-019",
+        "SC28-CAND-020",
+        "SC28-CAND-021",
+        "SC28-CAND-022",
+        "SC28-CAND-023"
+      ],
+      "sqlite_probe": {
+        "claim_successes": 1,
+        "claim_conflicts": 7,
+        "stale_completion_rows": 0,
+        "current_completion_rows": 1,
+        "final_state": "completed",
+        "final_revision": 5,
+        "event_count": 5
+      },
+      "scope_limit": "Executable candidate model only; it is not referenced by Project-Om source."
+    },
+    "repeatability": {
+      "command": "python contract_harness.py | sha256sum; python contract_harness.py | sha256sum",
+      "exit_code": 0,
+      "first_stdout_sha256": "c1736ffdbd2e7afa8857f3ee19215553f017a153b82e1187e8abbb34eeb8047f",
+      "second_stdout_sha256": "c1736ffdbd2e7afa8857f3ee19215553f017a153b82e1187e8abbb34eeb8047f",
+      "equal": true
+    },
+    "blocked_checks": [
+      {"id": "SC28-BLOCK-001", "reason": "No Draft 2020-12 implementation with Format-Assertion is installed; meta-schema validation was not executed."},
+      {"id": "SC28-BLOCK-002", "reason": "No independent RFC 8785 implementation or second runtime is installed; only the restricted no-float profile was exercised."},
+      {"id": "SC28-BLOCK-003", "reason": "The SQLite model is local and disposable; no integrated production persistence adapter or backend race suite exists."},
+      {"id": "SC28-BLOCK-004", "reason": "No trust root, signer-builder policy, DSSE/in-toto bundle, or external attestation verifier exists."}
+    ]
+  },
+  "prior_artifact_integrity": {
+    "command": "(cd cycle25/scientific_theory_c25 && sha256sum -c SHA256SUMS); (cd cycle26/scicomp_experimental_c26 && sha256sum -c SHA256SUMS); (cd cycle27/scicomp_literature_c27 && sha256sum -c SHA256SUMS)",
+    "exit_code": 0,
+    "verified_files": 10,
+    "failures": 0
+  },
+  "gate_disposition": {
+    "vishnu_contract_freeze": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS",
+    "scientific_execution_claimed": false,
+    "ci_success_claimed": false
+  }
+}

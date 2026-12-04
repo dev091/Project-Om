@@ -1,0 +1,79 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "cycle_id": "20260913T050446Z",
+  "task_id": "phase1-brahma-water-process-boundary-1-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "20260913T050446Z-pr29-safety-recovery",
+  "execution_reference": "/root/c69_pr29_safety_recovery",
+  "started_at": "2026-09-13T05:06:22.795Z",
+  "finished_at": "2026-09-13T05:17:16.229638419Z",
+  "status": "completed",
+  "decision": "PASS_BOUNDED",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 29,
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "commits": 1,
+    "changed_paths": 6,
+    "modes": ["100644"],
+    "workflow_runs": 0
+  },
+  "independent_conformance": {
+    "retained_invalid_cases": 32,
+    "retained_invalid_rejected": 32,
+    "retained_controls": 3,
+    "retained_controls_accepted": 3,
+    "fresh_invalid_cases": 17,
+    "fresh_invalid_rejected": 17,
+    "fresh_controls": 9,
+    "fresh_controls_accepted": 9,
+    "unsafe_accepts": 0,
+    "false_rejects": 0
+  },
+  "tests": {
+    "focused": "18/18 PASS",
+    "affected": "35/35 PASS",
+    "full_dependency_complete": "255/255 PASS",
+    "startup": "3/3 PASS",
+    "safe_water": "17/17 PASS",
+    "water_reference": "13/13 PASS",
+    "water_byte_replay": "2x7424 bytes, identical to each other and checked reference, sha256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "finding": "PR29 correctly prevents parent-issued observation and authenticated-package receipts from validating in fork children while preserving issuer-process verification, child-local test-double issuance, and the retained identity/evidence fail-closed bindings exercised here.",
+  "evidence_grade": "DEMONSTRATED_BOUNDED_SOFTWARE_CONFORMANCE_ON_EXACT_TREE",
+  "contradictions": [
+    "The exact tree passes local independent and repository replays, but the exact remote head has zero workflow runs; no CI success is inferred.",
+    "The in-process atomic test double accepts the bounded positive path, while the deployed external monotonic authority remains absent and unverified; the unpatched production path correctly fails closed.",
+    "The first full/startup invocation used a default Python missing fastapi; preserved logs show the environment import errors, while the dependency-complete project environment passes 255/255 and 3/3 without source changes."
+  ],
+  "uncertainty": [
+    "No deployed external monotonic authority was available for a production positive-path replay.",
+    "Positive authentication behavior was exercised only with an in-process atomic test double.",
+    "Literal operating-system PID reuse cannot be forced safely in this bounded review; process restart/reuse was modeled by epoch rotation, registry loss, nested fork, and module reload.",
+    "The runtime coverage is Linux/POSIX fork on Python 3.12; other interpreters and operating systems were not exercised.",
+    "Direct same-process mutation privilege remains inside the trusted computing boundary.",
+    "Four source bodies remain UNAVAILABLE_UNVERIFIED."
+  ],
+  "falsification_conditions": [
+    "Any child or nested child validates an observation or package issued only by its parent.",
+    "Removing at-fork support permits a child to validate a parent-issued receipt despite the PID binding.",
+    "An exact receipt fails in its issuing process without a semantic revocation or lifecycle reset.",
+    "A PID/epoch registry tuple disagrees with the issuer PID or current module-local epoch.",
+    "Epoch rotation, registry loss, or module restart leaves a pre-reset receipt valid.",
+    "The production loader accepts while the external monotonic authority is absent.",
+    "Any retained identity, evidence, replay, construction, copy, substitution, or wrapper attack is accepted.",
+    "Any target head/tree/parent/path/blob/mode/byte binding changes or any bounded replay ceases to pass."
+  ],
+  "source_body_limit": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+  "external_service_instantiated": false,
+  "limitations": [
+    "This is a bounded exact-tree software review, not production trust or CI certification.",
+    "No deployment, external-service write, source/PR/branch/main/operations-ref change, permission change, credential change, or physical operation was performed.",
+    "No scientific or physical capability, Vishnu, Mahesh, freeze, or Phase 1 completion is claimed."
+  ],
+  "next": "Metrology may independently replay this unchanged exact head under the existing gate; any target change requires a new Safety review."
+}

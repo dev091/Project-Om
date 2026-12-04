@@ -1,0 +1,707 @@
+{
+  "authentication": {
+    "artifacts": [
+      {
+        "bytes": 47233,
+        "git_blob": "ce5c1e759c219e95cbf1d093614fcfae33bb46dc",
+        "match": true,
+        "path": "evaluator.py",
+        "sha256": "2d60e4fd252786b2c92df3d8d47306ecf3efc5f64f4c74e4fb163701d879ff48"
+      },
+      {
+        "bytes": 5590,
+        "git_blob": "c9d604c850476b80f5bb6ca02edbe660027207de",
+        "match": true,
+        "path": "protocol.md",
+        "sha256": "d2fec874c6d5e55e66b2a8ab3a3a9be55806e01e9f63eaead99417e30cc5f649"
+      },
+      {
+        "bytes": 2721,
+        "git_blob": "574287bcfb6a0a64c4f2151a98d721f6ab299689",
+        "match": true,
+        "path": "schema.json",
+        "sha256": "b013bedbc4ed74d19a51401ad7eac36dd9b370ff98ea6564985e289f07b64804"
+      },
+      {
+        "bytes": 15464,
+        "git_blob": "5b1293ed4a285fa7689ee096d5813fbce07935c5",
+        "match": true,
+        "path": "matrix.json",
+        "sha256": "b93e643de5ce212997cd07c8639a8231ac92afa8193e133381e10e9862f41f9d"
+      },
+      {
+        "bytes": 2181,
+        "git_blob": "d83a1a542664b25dcc912dc85177dad7af27338f",
+        "match": true,
+        "path": "result.md",
+        "sha256": "6f1cb03884fc64164b09426ccab4de3942b81042f33cf77a8cb94dbacedbe8b5"
+      },
+      {
+        "bytes": 17670,
+        "git_blob": "09e1f1ebaea4bb99390a39ee24530cde86b5607f",
+        "match": true,
+        "path": "replay-receipt.json",
+        "sha256": "faf463c5b6a9b8d16da582f3e1239ebdf79817a75dc81d04302044684985927a"
+      },
+      {
+        "bytes": 2295,
+        "git_blob": "f2b6fc3426767a9cf781c62a750553480f1d9fa0",
+        "match": true,
+        "path": "closure-map.json",
+        "sha256": "f0d9fba104e48903ec73e9051ba280d1d01f99ace2f2a8993531101709a36761"
+      },
+      {
+        "bytes": 17611,
+        "git_blob": "754802a020c99930a9a31d6582e8541f3f57bd97",
+        "match": true,
+        "path": "failed-replay-receipt.json",
+        "sha256": "862d5328975bb17ae6a5fddeeaca357511d884f922a5a2d05e6855533aa31e87"
+      },
+      {
+        "bytes": 529,
+        "git_blob": "8ce8bdb397bdc5b1b03d13a4df6892da05ac8cea",
+        "match": true,
+        "path": "preserved-failure.json",
+        "sha256": "173315b03631a9bc80b876fbc57005d439a477b34bd9700061d0aad999dc126f"
+      }
+    ],
+    "manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+    "manifest_blob_expected": "b2d79cd5b5122658661340cde8860f849ffc10fb",
+    "manifest_payloads": "9/9",
+    "path_identities": "10/10",
+    "target_commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+    "target_state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0"
+  },
+  "counts": {
+    "controls": 6,
+    "controls_accepted": 6,
+    "false_rejects": 0,
+    "fresh_attacks": 61,
+    "fresh_rejected": 56,
+    "total": 67,
+    "unsafe_accepts": 5
+  },
+  "coverage": {
+    "anchors": "counter/replay/policy/clock/credential/nonce",
+    "canonical_and_unicode": "strict",
+    "io": "bounded no-follow/no-clobber plus fresh parent-symlink/TOCTOU/fd-leak",
+    "packet_relations": "request/result/variant/review/revocation",
+    "v7_blocker_families": "5/5",
+    "v7_mapped_regressions": "9/9"
+  },
+  "decision": "REJECT",
+  "operations": {
+    "deployment_actions": 0,
+    "external_authority_calls": 0,
+    "operational_executions": 0,
+    "provisioning_actions": 0
+  },
+  "outcomes": [
+    {
+      "actual": "E_RUNTIME_BINDING",
+      "description": "external_calls bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-RUNTIME",
+      "id": "C82-V8-F001",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RUNTIME_BINDING",
+      "description": "external_calls float",
+      "expected": "REJECT",
+      "family": "V7-TYPE-RUNTIME",
+      "id": "C82-V8-F002",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RUNTIME_MANIFEST_EVIDENCE",
+      "description": "runtime variant bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-RUNTIME",
+      "id": "C82-V8-F003",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RUNTIME_MANIFEST_EVIDENCE",
+      "description": "runtime variant float",
+      "expected": "REJECT",
+      "family": "V7-TYPE-RUNTIME",
+      "id": "C82-V8-F004",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_OUTPUT_EVIDENCE",
+      "description": "output exit bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-OUTPUT",
+      "id": "C82-V8-F005",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_OUTPUT_EVIDENCE",
+      "description": "output exit float",
+      "expected": "REJECT",
+      "family": "V7-TYPE-OUTPUT",
+      "id": "C82-V8-F006",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_OUTPUT_EVIDENCE",
+      "description": "output variant bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-OUTPUT",
+      "id": "C82-V8-F007",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REQUEST_EVIDENCE",
+      "description": "request variant bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-REQUEST",
+      "id": "C82-V8-F008",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVOCATION_REVALIDATION",
+      "description": "revoked integer",
+      "expected": "REJECT",
+      "family": "V7-TYPE-REVOCATION",
+      "id": "C82-V8-F009",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVOCATION_REVALIDATION",
+      "description": "revocation variant bool",
+      "expected": "REJECT",
+      "family": "V7-TYPE-REVOCATION",
+      "id": "C82-V8-F010",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PACKET_SCHEMA",
+      "description": "packet extra field",
+      "expected": "REJECT",
+      "family": "CLOSED-SCHEMA",
+      "id": "C82-V8-F011",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RECORD_IDENTITY",
+      "description": "record extra field",
+      "expected": "REJECT",
+      "family": "CLOSED-SCHEMA",
+      "id": "C82-V8-F012",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_ROOT_BINDING",
+      "description": "authority payload extra field",
+      "expected": "REJECT",
+      "family": "CLOSED-SCHEMA",
+      "id": "C82-V8-F013",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_PUBLICATION",
+      "description": "review payload extra field",
+      "expected": "REJECT",
+      "family": "CLOSED-SCHEMA",
+      "id": "C82-V8-F014",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REQUEST_EVIDENCE",
+      "description": "request target changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F015",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_START_BINDING",
+      "description": "start request id changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F016",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_START_BINDING",
+      "description": "start request digest changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F017",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RESULT_BINDING",
+      "description": "result start id changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F018",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RESULT_BINDING",
+      "description": "result runtime id changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F019",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RESULT_BINDING",
+      "description": "result output id changed",
+      "expected": "REJECT",
+      "family": "REQUEST-RESULT-RELATION",
+      "id": "C82-V8-F020",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REQUEST_EVIDENCE",
+      "description": "outer variant float",
+      "expected": "REJECT",
+      "family": "VARIANT-RELATION",
+      "id": "C82-V8-F021",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_RUNTIME_MANIFEST_EVIDENCE",
+      "description": "runtime variant changed",
+      "expected": "REJECT",
+      "family": "VARIANT-RELATION",
+      "id": "C82-V8-F022",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_OUTPUT_EVIDENCE",
+      "description": "output variant changed",
+      "expected": "REJECT",
+      "family": "VARIANT-RELATION",
+      "id": "C82-V8-F023",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVOCATION_REVALIDATION",
+      "description": "revocation variant changed",
+      "expected": "REJECT",
+      "family": "VARIANT-RELATION",
+      "id": "C82-V8-F024",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_RESULT",
+      "description": "Safety result start id changed",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F025",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_RESULT",
+      "description": "Safety passed count integer",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F026",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_RESULT",
+      "description": "Safety total 97",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F027",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_PUBLICATION",
+      "description": "Safety publication result id changed",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F028",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_START",
+      "description": "Safety target changed",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F029",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_START",
+      "description": "Metrology dependency changed",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F030",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_PUBLICATION",
+      "description": "Metrology publication sequence int",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F031",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVIEW_PUBLICATION",
+      "description": "Safety publication precedes result",
+      "expected": "REJECT",
+      "family": "REVIEW-RELATION",
+      "id": "C82-V8-F032",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVOCATION_REVALIDATION",
+      "description": "revocation serial order reversed",
+      "expected": "REJECT",
+      "family": "REVOCATION-RELATION",
+      "id": "C82-V8-F033",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REVOCATION_REVALIDATION",
+      "description": "revocation status false",
+      "expected": "REJECT",
+      "family": "REVOCATION-RELATION",
+      "id": "C82-V8-F034",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PROOF_SEMANTICS",
+      "description": "revocation proof role changed",
+      "expected": "REJECT",
+      "family": "REVOCATION-RELATION",
+      "id": "C82-V8-F035",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_INITIAL_REPLAY_ANCHOR",
+      "description": "initial epoch leading zero",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F036",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REPLAY_TRANSITION",
+      "description": "reserve prior root changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F037",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_REPLAY_TRANSITION",
+      "description": "consume transaction changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F038",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_SIGNED_OPERATION",
+      "description": "operation nonce changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F039",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_POLICY_REVALIDATION",
+      "description": "policy digest changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F040",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_CLOCK_REVALIDATION",
+      "description": "clock counter changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F041",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_CREDENTIAL_BINDING",
+      "description": "credential window changed",
+      "expected": "REJECT",
+      "family": "ANCHORS",
+      "id": "C82-V8-F042",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_SCALAR",
+      "description": "lone high surrogate value",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P001",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_SCALAR",
+      "description": "lone low surrogate value",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P002",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_SCALAR",
+      "description": "lone surrogate key",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P003",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_SCALAR",
+      "description": "nested lone surrogate",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P004",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_NFC",
+      "description": "non-NFC value",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P005",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UNICODE_NFC",
+      "description": "non-NFC key",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P006",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_DUPLICATE_KEY",
+      "description": "duplicate nested key",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P007",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_NONFINITE",
+      "description": "positive infinity",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P008",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_NONFINITE",
+      "description": "overflow float",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P009",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_UTF8",
+      "description": "invalid UTF-8",
+      "expected": "REJECT",
+      "family": "UNICODE-CANONICAL-PARSER",
+      "id": "C82-V8-P010",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PACKET_CANONICAL_BYTES",
+      "description": "trailing newline",
+      "expected": "REJECT",
+      "family": "CANONICAL-BYTES",
+      "id": "C82-V8-CAN01",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PACKET_CANONICAL_BYTES",
+      "description": "leading whitespace",
+      "expected": "REJECT",
+      "family": "CANONICAL-BYTES",
+      "id": "C82-V8-CAN02",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PACKET_CANONICAL_BYTES",
+      "description": "escaped ASCII spelling",
+      "expected": "REJECT",
+      "family": "CANONICAL-BYTES",
+      "id": "C82-V8-CAN03",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "E_PACKET_CANONICAL_BYTES",
+      "description": "negative zero alternate",
+      "expected": "REJECT",
+      "family": "CANONICAL-BYTES",
+      "id": "C82-V8-CAN04",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_IO_ROOT",
+      "description": "intermediate-parent symlink accepted by safe_root",
+      "expected": "REJECT",
+      "family": "BOUNDED-NOFOLLOW-IO",
+      "id": "C82-V8-IO01",
+      "pass": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT_READ",
+      "description": "intermediate-parent symlink accepted by safe_read",
+      "expected": "REJECT",
+      "family": "BOUNDED-NOFOLLOW-IO",
+      "id": "C82-V8-IO02",
+      "pass": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT_WRITE",
+      "description": "intermediate-parent symlink accepted by safe_write",
+      "expected": "REJECT",
+      "family": "BOUNDED-NOFOLLOW-IO",
+      "id": "C82-V8-IO03",
+      "pass": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT_SUBSTITUTED_READ",
+      "description": "root swapped after lstat before directory open",
+      "expected": "REJECT",
+      "family": "BOUNDED-NOFOLLOW-IO",
+      "id": "C82-V8-IO04",
+      "pass": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "FD_DELTA_32",
+      "description": "safe_read root descriptor remains open across 32 reads",
+      "expected": "REJECT",
+      "family": "BOUNDED-NOFOLLOW-IO",
+      "id": "C82-V8-IO05",
+      "pass": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT_SYNTHETIC_PACKET",
+      "description": "valid variant 1",
+      "expected": "ACCEPT_SYNTHETIC_PACKET",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-01",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_SYNTHETIC_PACKET",
+      "description": "valid variant 6",
+      "expected": "ACCEPT_SYNTHETIC_PACKET",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-06",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_SYNTHETIC_PACKET",
+      "description": "valid variant 11",
+      "expected": "ACCEPT_SYNTHETIC_PACKET",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-11",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_SYNTHETIC_PACKET",
+      "description": "valid variant 16",
+      "expected": "ACCEPT_SYNTHETIC_PACKET",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-16",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_VALID_READ",
+      "description": "valid private-root read",
+      "expected": "ACCEPT_VALID_READ",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-IO-R",
+      "pass": true,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT_VALID_WRITE",
+      "description": "valid private-root no-clobber write",
+      "expected": "ACCEPT_VALID_WRITE",
+      "family": "DISTINCT-VALID-CONTROL",
+      "id": "C82-V8-CTRL-IO-W",
+      "pass": true,
+      "unsafe_accept": false
+    }
+  ],
+  "runtime_id": "20260913T171826Z-rpv009-v8-safety",
+  "schema_version": "project-om.rpv009-v8-independent-safety-fresh-checks.v1",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-8-review/safety_ethics_governance::skeptic_red_team"
+}

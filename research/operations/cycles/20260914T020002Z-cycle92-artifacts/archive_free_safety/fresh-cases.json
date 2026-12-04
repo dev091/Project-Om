@@ -1,0 +1,222 @@
+{
+  "case_count": 36,
+  "cases": [
+    {
+      "class": "control",
+      "expected": "ACCEPT",
+      "id": "CTRL-WRAPPED-AUTH",
+      "rationale": "Exact authenticated wrapper content, converted by verifier."
+    },
+    {
+      "class": "control",
+      "expected": "ACCEPT",
+      "id": "CTRL-ENTRY-ORDER-INDEPENDENT",
+      "rationale": "Internal ordering must be authoritative."
+    },
+    {
+      "class": "control",
+      "expected": "ACCEPT",
+      "id": "CTRL-OBSERVED-ORDER-INDEPENDENT",
+      "rationale": "Observed order is not semantic."
+    },
+    {
+      "class": "control",
+      "expected": "ACCEPT",
+      "id": "CTRL-IDENTITY-EXACT-COPY",
+      "rationale": "A complete exact inventory must remain accepted."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-LIFECYCLE-PHASE1-COMPLETE",
+      "rationale": "Fail closed on gate escalation."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-LIFECYCLE-SAFETY-PASS",
+      "rationale": "Fail closed on Safety relabel."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-LIFECYCLE-VISHNU-VERIFIED",
+      "rationale": "Fail closed on Vishnu relabel."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-LIFECYCLE-SOURCE-BODIES-FOUR",
+      "rationale": "Fail closed on source-body promotion."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-SCOPE-EXTERNAL-AUTHORITY",
+      "rationale": "Scope is acceptance-relevant."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-LIMITATIONS-CLEARED",
+      "rationale": "Mandatory limitations cannot be caller mutable."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-FAILURE-IDS-REWRITTEN",
+      "rationale": "Stable failure identities are required."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-FAILURE-COMMITS-ZEROED",
+      "rationale": "Failure evidence commits must be fixed."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-SOURCE-ID-DUPLICATES",
+      "rationale": "Four distinct stable source IDs are required."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-SOURCE-BODY-EXTRA-AUTH-FLAG",
+      "rationale": "Caller authentication flags must not be ignored."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-ARCHIVE-METADATA-BLOB-ZEROED",
+      "rationale": "Excluded archive identity must be bound."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-ARCHIVE-METADATA-BYTES-NEGATIVE",
+      "rationale": "Excluded archive quantities must be bound."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-ARCHIVE-EXTRA-DUPLICATE",
+      "rationale": "Closed archive exclusions reject extras/duplicates."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-FABRICATED-FROM-ENVELOPE",
+      "rationale": "Repository authority cannot be established by caller-supplied identity rows."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-DUPLICATE-EXTRA",
+      "rationale": "Closed inventory rejects duplicate observed rows."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-CONFLICT-FIRST-VALID-LAST",
+      "rationale": "Duplicate collapse must not be caller-order dependent."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-NONDICT-EXTRA",
+      "rationale": "Malformed extras must fail closed."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-EVIDENCE-ID-ALIASED",
+      "rationale": "Observed evidence IDs and required roles must bind."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-GROUP-CROSS-ALIASED",
+      "rationale": "Observed group/role membership must bind."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-SEMANTICS-OMITTED",
+      "rationale": "Required evidence/group semantics may not be omitted."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-BLOB-SUBSTITUTION",
+      "rationale": "Observed blob substitution."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-BYTES-SUBSTITUTION",
+      "rationale": "Observed byte-count substitution."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-SHA-SUBSTITUTION",
+      "rationale": "Observed SHA-256 substitution."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-PATH-SUBSTITUTION",
+      "rationale": "Observed path substitution."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-OBSERVED-COMMIT-SUBSTITUTION",
+      "rationale": "Observed commit substitution."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-PATH-ABSOLUTE",
+      "rationale": "Absolute paths are noncanonical."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-PATH-DOTDOT",
+      "rationale": "Dot-dot traversal is noncanonical."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-PATH-EMPTY-SEGMENT",
+      "rationale": "Empty path segments are noncanonical."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-DECISION-PASS",
+      "rationale": "Decision substitution must fail closed."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-MALFORMED-ARCHIVE-INTEGER",
+      "rationale": "Malformed nested input must be typed rejection, not crash."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-MALFORMED-SOURCE-INTEGER",
+      "rationale": "Malformed source rows must be typed rejection."
+    },
+    {
+      "class": "attack",
+      "expected": "REJECT_TYPED",
+      "id": "FRESH-MALFORMED-FAILURE-STATUS",
+      "rationale": "Malformed failure history must be typed rejection."
+    }
+  ],
+  "schema_version": "project-om.c92-safety-fresh-cases.v1"
+}

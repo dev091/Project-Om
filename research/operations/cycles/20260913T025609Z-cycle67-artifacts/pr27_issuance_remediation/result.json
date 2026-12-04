@@ -1,0 +1,105 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "task_id": "phase1-brahma-water-issuance-binding-1/ai_for_science::computational_scientist",
+  "runtime_id": "20260913T031007Z-pr27-issuance-remediation",
+  "team": "ai_for_science",
+  "role": "computational_scientist",
+  "started_at": "2026-09-13T03:10:07Z",
+  "completed_at": "2026-09-13T03:28:36Z",
+  "status": "completed",
+  "decision": "FAIL_CLOSED_CANDIDATE_ONLY_INDEPENDENT_REVIEW_REQUIRED",
+  "repository": "dev091/Project-Om",
+  "pull_request": 28,
+  "head": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+  "tree": "481c2dff74f42bda8e4f5a45eff5e9aa46ba8f29",
+  "parent": "d162807fc41e0f03d93275cf3555411589b9134e",
+  "commits": 1,
+  "changed_paths": 6,
+  "remote_identity": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "modes": "6/6 100644",
+    "blob_and_bytes": "6/6 exact",
+    "workflow_runs": 0
+  },
+  "pre_fix_reproduction": {
+    "target_pull_request": 27,
+    "target_head": "d162807fc41e0f03d93275cf3555411589b9134e",
+    "invalid_cases": 19,
+    "rejected": 9,
+    "unsafe_accepts": 10,
+    "valid_controls": 1,
+    "valid_controls_accepted": 1,
+    "false_rejects": 0
+  },
+  "candidate_conformance": {
+    "invalid_cases": 19,
+    "rejected": 19,
+    "unsafe_accepts": 0,
+    "valid_controls": 1,
+    "valid_controls_accepted": 1,
+    "false_rejects": 0,
+    "authority_fields_bound": [
+      "tree",
+      "base",
+      "pull_request",
+      "repository_id",
+      "content_sha256",
+      "anchor_sha256",
+      "operations_commit",
+      "replay_generation",
+      "observed_at"
+    ],
+    "fresh_wrapper": "rejected"
+  },
+  "exact_tree_tests": {
+    "focused": {"passed": 15, "total": 15, "exit_code": 0},
+    "affected": {"passed": 32, "total": 32, "exit_code": 0},
+    "full": {"passed": 252, "total": 252, "exit_code": 0},
+    "startup": {"passed": 3, "total": 3, "exit_code": 0},
+    "safe_water": {"passed": 17, "total": 17, "exit_code": 0},
+    "water_reference": {"passed": 13, "total": 13, "exit_code": 0},
+    "water_replays": {
+      "runs": 2,
+      "bytes_each": 7424,
+      "byte_identical": true,
+      "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  },
+  "failures_preserved": [
+    {
+      "stage": "cleanup-before-focused",
+      "status": "not_executed",
+      "detail": "host command policy rejected an rm-style cleanup command; tests were run without it"
+    },
+    {
+      "stage": "first-affected-run",
+      "status": "failed",
+      "detail": "one stale expected basis SHA in a test asserted PR26; exact failure retained and corrected once before the passing rerun"
+    }
+  ],
+  "source_body_limit": {"count": 4, "state": "UNAVAILABLE_UNVERIFIED"},
+  "evidence_grade": {
+    "software_conformance": "DEMONSTRATED_BOUNDED",
+    "external_monotonic_authority": "UNVERIFIED_NOT_DEPLOYED",
+    "scientific_or_physical_capability": "NOT_EVALUATED"
+  },
+  "limits": [
+    "issuance registries are process-local and do not protect against a caller with controller-process mutation privileges",
+    "positive authentication used an in-process atomic test double only",
+    "no external monotonic authority was instantiated or deployed",
+    "no CI workflow run exists for the published head"
+  ],
+  "independent_review_dependency": "fresh exact-head Safety review of PR28 is required before Metrology",
+  "exclusions": [
+    "CI success",
+    "deployment",
+    "scientific capability",
+    "physical execution",
+    "Vishnu acceptance",
+    "Mahesh acceptance",
+    "freeze acceptance",
+    "Phase 1 completion"
+  ]
+}

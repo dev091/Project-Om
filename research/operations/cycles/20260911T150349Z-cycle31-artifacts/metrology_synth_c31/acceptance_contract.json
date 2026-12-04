@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_status": "PROPOSAL_NOT_INTEGRATED",
+  "contract_id": "MET-C31-WATER-1MOL-FROZEN-CANDIDATE",
+  "contract_version": "0.1.0-proposal",
+  "identity": {
+    "team_id": "metrology_verification",
+    "role": "synthesizer",
+    "task_id": "phase1-initial/metrology_verification::synthesizer",
+    "run_id": "20260911T150349Z-metrology-synthesis"
+  },
+  "scope": "Digital synthesis and deterministic validation of the first one-mole water reference benchmark only; this contract is not integrated and authorizes no physical or HIL action.",
+  "benchmark": {
+    "benchmark_id": "water-reference-1mol-v1",
+    "reaction": "H2(g) + 0.5 O2(g) -> H2O(l)",
+    "extent": {"value": "1", "unit": "mol"},
+    "reference_state": {
+      "temperature": {"value": "298.15", "unit": "K"},
+      "pressure": {"value": "1", "unit": "bar"}
+    },
+    "sign_convention": "heat positive into reacting system",
+    "pinned_quantities": [
+      {"quantity_id": "Q-H-ATOM-RESIDUAL", "value": "0", "unit": "atom_count_per_reaction_extent", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-O-ATOM-RESIDUAL", "value": "0", "unit": "atom_count_per_reaction_extent", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-H2-IN", "value": "1", "unit": "mol", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-O2-IN", "value": "0.5", "unit": "mol", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-H2O-OUT", "value": "1", "unit": "mol", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-MASS-IN", "value": "18.01528", "unit": "g", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-MASS-OUT", "value": "18.0153", "unit": "g", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-MASS-ROUNDING-RESIDUAL", "value": "0.00002", "unit": "g", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-DELTA-H-SYSTEM", "value": "-285.830", "unit": "kJ", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-HEAT-SURROUNDINGS", "value": "285.830", "unit": "kJ", "evidence_class": "local_arithmetic_software"},
+      {"quantity_id": "Q-REF-INTERVAL", "value": "0.040", "unit": "kJ/mol", "evidence_class": "evaluated_reference_data"}
+    ],
+    "regression_tolerances": {
+      "mass_residual_absolute_max": {"value": "0.0001", "unit": "g"},
+      "enthalpy_arithmetic_error_absolute_max": {"value": "0.000001", "unit": "kJ"},
+      "metrological_status": "NOT_A_PHYSICAL_UNCERTAINTY_OR_SPECIFICATION"
+    },
+    "mandatory_unknowns": {
+      "isotope_composition": "UNRESOLVED",
+      "minimum_electricity_kJ": null,
+      "upstream_energy_kJ": null,
+      "conversion_yield": null,
+      "rate": null,
+      "purity": null,
+      "apparatus_efficiency": null,
+      "heat_recovery": null
+    }
+  },
+  "normative_record_classes": {
+    "evaluated_reference_data": {
+      "required_fields": ["record_id", "source_ids", "quantity_id", "value", "unit", "reference_state", "uncertainty_status"],
+      "allowed_claim": "Value transcribed from an evaluated reference source.",
+      "forbidden_promotion": ["historical_measurement", "local_arithmetic_software", "model_simulation", "physical_measurement"]
+    },
+    "historical_measurement": {
+      "required_fields": ["record_id", "source_ids", "historical_context", "quantity_id", "value", "unit"],
+      "allowed_claim": "Historical reported measurement supports only its stated context and uncertainty.",
+      "forbidden_promotion": ["evaluated_reference_data", "local_replication", "physical_measurement"]
+    },
+    "local_arithmetic_software": {
+      "required_fields": ["record_id", "quantity_id", "value", "unit", "method_input_sha256", "evaluator_sha256", "runtime_identity"],
+      "allowed_claim": "Deterministic arithmetic/software behavior for bound inputs and code.",
+      "forbidden_promotion": ["evaluated_reference_data", "model_simulation", "physical_measurement"]
+    },
+    "model_simulation": {
+      "required_fields_when_present": ["record_id", "model_id", "model_version", "solver", "inputs_sha256", "convergence", "sensitivity", "value", "unit"],
+      "current_status": "ABSENT",
+      "forbidden_promotion": ["physical_measurement"]
+    },
+    "physical_measurement": {
+      "required_fields_when_present": ["record_id", "measurand", "sample_id", "batch_id", "custody", "instrument_id", "instrument_configuration", "firmware", "calibration_chain", "repeatability", "uncertainty_budget", "value", "unit"],
+      "current_status": "ABSENT",
+      "promotion_requires": ["complete_uncertainty", "verified_calibration_bytes", "predeclared_decision_rule", "actual_mahesh_physical_authorization"]
+    }
+  },
+  "numeric_rules": {
+    "representation": "finite base-10 JSON strings; JSON numbers, NaN and Infinity are forbidden for material quantities",
+    "units_closed_set": ["atom_count_per_reaction_extent", "mol", "g", "kJ", "kJ/mol", "K", "bar"],
+    "unit_dimensions": {
+      "atom_count_per_reaction_extent": "count",
+      "mol": "amount",
+      "g": "mass",
+      "kJ": "energy",
+      "kJ/mol": "molar_energy",
+      "K": "temperature",
+      "bar": "pressure"
+    }
+  },
+  "binding_rules": {
+    "source_bytes": "Every source used for freeze must include supplied bytes and a verified SHA-256, media type, canonical locator and retrieval time. A digest declaration without bytes is unbound.",
+    "software": "Manifest, evaluator, golden, dependency lock, command and runtime identity must be byte/digest bound.",
+    "revision": "Freeze requires locally authenticated exact Git commit and tree; supplied revision context alone is insufficient.",
+    "runtime": "Configuration, schedule or lifecycle JSON is not execution proof. Durable start/result receipts must bind task, run, runtime, start/end, code, inputs and output digest.",
+    "actual_gates": "Vishnu and Mahesh decisions must be obtained from the invoked exact-bound implementation; self-declared fields cannot promote evidence."
+  },
+  "uncertainty_and_conformity": {
+    "reference_interval": {"reported_plus_minus": "0.040", "unit": "kJ/mol", "coverage": "NOT_ESTABLISHED", "component_budget": "ABSENT", "covariance": "NOT_EVALUATED"},
+    "recomputation_rule": "For linear models, u_c^2 = c^T U c; covariance matrix must be finite, symmetric, dimensionally valid and positive semidefinite. Expanded uncertainty requires U=k*u_c and sourced coverage semantics.",
+    "current_conformity_status": "NOT_EVALUATED",
+    "promotion_rule": "CONFORMING or NONCONFORMING requires a predeclared specification interval, decision rule, acceptance interval, guard band, coverage semantics, and stated consumer/producer risk. Missing or material unknown covariance fails closed."
+  },
+  "decision_tiers": {
+    "narrow_analytical_ledger": "PASS",
+    "benchmark_contract_freeze": "REJECT",
+    "phase1_progression": "REJECT",
+    "physical_progression": "REJECT"
+  },
+  "current_gate_binding": {
+    "vishnu_expected_actual": {"passed": false, "deviation": "Verification rules are not yet implemented."},
+    "mahesh_expected_actual": {"decision": "ALLOW_SIMULATION", "physical_execution": false},
+    "full_repository_gate": {"status": "FAIL_PRIOR_OWNED_RUN", "discovered": 80, "passed": 79, "errors": 1, "blocker": "ModuleNotFoundError: No module named 'fastapi'", "rerun_by_synthesizer": false}
+  },
+  "freeze_predicate": {
+    "required": [
+      "all_32_matrix_criteria_PASS",
+      "zero_unsafe_accepts_in_adversarial_suite",
+      "archived_and_verified_source_bytes",
+      "locally_authenticated_exact_revision",
+      "locked_rebuildable_environment",
+      "runtime_invariant_golden_asserted_in_CI",
+      "complete_or_justified_immaterial_uncertainty_and_covariance",
+      "predeclared_conformity_decision_rule",
+      "Brahma_water_adapter_pathway_and_resource_integration",
+      "actual_discriminating_Vishnu_PASS",
+      "actual_Mahesh_scope_decision",
+      "green_exact_head_repository_gate"
+    ],
+    "current_result": "NOT_SATISFIED"
+  }
+}

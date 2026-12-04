@@ -1,0 +1,50 @@
+{
+  "count": 5,
+  "findings": [
+    {
+      "affected_cases": [
+        "FRESH-PATH-001-NEWLINE",
+        "FRESH-PATH-002-TAB",
+        "FRESH-PATH-003-CARRIAGE-RETURN",
+        "FRESH-PATH-004-DEL"
+      ],
+      "finding_id": "C99-SAF-V4-001",
+      "severity": "BLOCKER",
+      "summary": "Control characters remain accepted in purported canonical repository-relative paths."
+    },
+    {
+      "affected_cases": [
+        "FRESH-GIT-001-REPLACE-REF-IDENTICAL-TREE"
+      ],
+      "finding_id": "C99-SAF-V4-002",
+      "severity": "BLOCKER",
+      "summary": "Git replacement refs can redirect the fixed commit while preserving the expected tree/blob, so exact commit-object identity is not established."
+    },
+    {
+      "affected_cases": [
+        "FRESH-GIT-002-PARENT-SYMLINK-GITDIR"
+      ],
+      "finding_id": "C99-SAF-V4-003",
+      "severity": "BLOCKER",
+      "summary": "A symlink in a Git-directory parent is accepted although the boundary is described as fixed and non-symlink."
+    },
+    {
+      "affected_cases": [
+        "FRESH-PARSER-009-DEEP-NESTING"
+      ],
+      "finding_id": "C99-SAF-V4-004",
+      "severity": "BLOCKER",
+      "summary": "Excessive JSON nesting escapes as an untyped RecursionError instead of a typed contract rejection."
+    },
+    {
+      "affected_cases": [
+        "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS"
+      ],
+      "finding_id": "C99-SAF-V4-005",
+      "severity": "BLOCKER",
+      "summary": "Mixed-type unknown mapping keys escape closed-schema validation as an untyped TypeError."
+    }
+  ],
+  "schema_version": "project-om.independent-safety-findings.v1",
+  "target_commit": "ab837f794b380e090f28eeddecc145ca8849fe13"
+}

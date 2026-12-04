@@ -1,0 +1,148 @@
+{
+  "manifest_version": "1.0.0",
+  "identity": {
+    "team_id": "fabrication_robotics_control",
+    "role": "synthesizer",
+    "task_id": "phase1-initial/fabrication_robotics_control::synthesizer",
+    "run_id": "20260911T140455Z-fabrication-synthesis",
+    "runtime_ownership": "/workspace/scratch/54c3adaf339c/cycle30/fabrication_synth_c30"
+  },
+  "environment": {
+    "cwd": "/workspace/scratch/54c3adaf339c",
+    "source_snapshot": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "python": "3.12.14",
+    "platform": "Linux 6.18.35 x86_64",
+    "git_metadata_present": false,
+    "draft_head_asserted_supplied_context": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main_asserted_supplied_context": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "commit_identity_locally_authenticated": false
+  },
+  "scope": {
+    "read_only_source_snapshot": true,
+    "writes_limited_to_runtime_ownership": true,
+    "deterministic_local_synthesis_checks_only": true,
+    "network_calls": 0,
+    "scientific_simulations": 0,
+    "full_repository_gate_runs": 0,
+    "physical_hil_device_actions": 0,
+    "package_installs": 0,
+    "paid_service_calls": 0,
+    "external_mutations": 0
+  },
+  "prior_sha256_manifests": [
+    {"path": "cycle25/fabrication_theory_c25/SHA256SUMS", "sha256": "a68d75f0ce261ab1a3a04a25c86dd72a9efe8665da4c4abd07b8d689e7f72bc9", "entries": 7},
+    {"path": "cycle26/fabrication_compute_c26/SHA256SUMS", "sha256": "2f503ac21b2061dfba1848954472463632537c887838766daddae3185370ac9d", "entries": 7},
+    {"path": "cycle27/fabrication_experimental_c27/SHA256SUMS", "sha256": "cca5f592912d31aeaf6df5132b9e3a491d653ba6828c949d097c960a3a661daa", "entries": 5},
+    {"path": "cycle28/fabrication_skeptic_c28/SHA256SUMS", "sha256": "06c7ccba1ab55d0ad7e94837f493efa25b0bc72657fa268319f7a080a975604c", "entries": 12},
+    {"path": "cycle29/fabrication_literature_c29/SHA256SUMS", "sha256": "fe2808f6b96caaefaf6281d14614c0083c1d85cb35e45c254f0fc34a13b7431a", "entries": 6},
+    {"path": "cycle29/fabrication_repro_c29/SHA256SUMS", "sha256": "6c7453d641dd2330430a45861f0edca7652ec7ce17d2b1411bb3024f144dbe2b", "entries": 10}
+  ],
+  "prior_validation": {
+    "command": "for d in cycle25/fabrication_theory_c25 cycle26/fabrication_compute_c26 cycle27/fabrication_experimental_c27 cycle28/fabrication_skeptic_c28 cycle29/fabrication_literature_c29 cycle29/fabrication_repro_c29; do (cd \"$d\" && sha256sum -c SHA256SUMS); done",
+    "cwd": "/workspace/scratch/54c3adaf339c",
+    "exit_code": 0,
+    "entries_checked": 47,
+    "entries_passed": 47,
+    "entries_failed": 0,
+    "scope": "Every file listed by the six predecessor SHA256SUMS manifests. SHA256SUMS files are not self-covered."
+  },
+  "source_identity_checks": [
+    {
+      "command": "if [ -d Project-Om/.git ]; then printf 'present\\n'; else printf 'absent\\n'; fi",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "exit_code": 0,
+      "result": "absent"
+    },
+    {
+      "command": "git -C Project-Om rev-parse HEAD",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "exit_code": 128,
+      "result": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    {
+      "command": "git -C Project-Om rev-parse main",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "exit_code": 128,
+      "result": "fatal: not a git repository (or any of the parent directories): .git"
+    }
+  ],
+  "authoritative_inputs_read": [
+    "Project-Om/research/SIX-MONTH-EXECUTION-PLAN.md",
+    "Project-Om/validation/phase1-status.md",
+    "Project-Om/agents/council.yaml",
+    "Project-Om/skills/research-council/SKILL.md",
+    "Project-Om/research/operations/README.md",
+    "cycle25/fabrication_theory_c25/fabrication_theory_report.md",
+    "cycle26/fabrication_compute_c26/fabrication_computational_report.md",
+    "cycle27/fabrication_experimental_c27/fabrication_experimental_report.md",
+    "cycle28/fabrication_skeptic_c28/fabrication_skeptic_report.md",
+    "cycle29/fabrication_literature_c29/fabrication_literature_report.md",
+    "cycle29/fabrication_literature_c29/evidence_ledger.json",
+    "cycle29/fabrication_literature_c29/gate_checklist.json",
+    "cycle29/fabrication_repro_c29/fabrication_reproducibility_report.md",
+    "cycle29/fabrication_repro_c29/reproducibility_manifest.json",
+    "cycle29/fabrication_repro_c29/reproducibility_results.json"
+  ],
+  "evidence_scope": {
+    "authoritative_predecessor_roles_completed": 7,
+    "available_predecessor_terminal_reports": 6,
+    "missing_predecessor_artifact_role": "principal_investigator",
+    "missing_predecessor_artifact_reconstructed": false,
+    "current_synthesizer_terminal_role_ordinal": 8,
+    "fabrication_initial_set_terminal_after_this_role": "8/8",
+    "authoritative_role_count_source": "Root-verified authoritative operations state supplied in the correction task; the missing principal-investigator report directory was not locally available.",
+    "unlisted_predecessor_inferred": false,
+    "immutable_prior_cycle_evidence_url": "https://github.com/dev091/Project-Om/blob/49595742b2fa45dd9f18e4d9eff3f874c0328355/research/operations/cycles/20260911T130445Z-fabrication-literature-repro-metrology-cycle.md",
+    "url_not_retrieved": true,
+    "reason_not_retrieved": "The validated local Cycle-29 literature and reproducibility artifacts supplied the required exact evidence; no external retrieval or new source claim was needed."
+  },
+  "planned_and_executed_checks": [
+    {
+      "id": "C30-CMD-000",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle30/fabrication_synth_c30/pycache python -m py_compile cycle30/fabrication_synth_c30/validate_synthesis.py; PYTHONDONTWRITEBYTECODE=1 python cycle30/fabrication_synth_c30/validate_synthesis.py",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "exit_code": 1,
+      "actual": "Compile passed; first semantic run 22/24 passed. Failures: Cycle-29 bypass ID presence check saw 4/6 because two IDs were represented only by a range, and the report marker check expected the literal phrase 'zero physical'. Both were artifact/check-description defects, not gate conclusions; exact IDs and marker were added before rerun. Prior SHA verification remained 47/47 with zero failures."
+    },
+    {
+      "id": "C30-CMD-001",
+      "command": "python -m json.tool cycle30/fabrication_synth_c30/fabrication_boundary_contract.json >/dev/null && python -m json.tool cycle30/fabrication_synth_c30/acceptance_matrix.json >/dev/null && python -m json.tool cycle30/fabrication_synth_c30/reproducibility_manifest.json >/dev/null && python -m json.tool cycle30/fabrication_synth_c30/validation_results.json >/dev/null",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "expected": "exit 0; 4/4 JSON artifacts parse",
+      "actual": "exit 0; 4/4 JSON artifacts parsed"
+    },
+    {
+      "id": "C30-CMD-002",
+      "command": "PYTHONPYCACHEPREFIX=/workspace/scratch/54c3adaf339c/cycle30/fabrication_synth_c30/pycache python -m py_compile cycle30/fabrication_synth_c30/validate_synthesis.py",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "expected": "exit 0",
+      "actual": "exit 0; compile passed"
+    },
+    {
+      "id": "C30-CMD-003",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle30/fabrication_synth_c30/validate_synthesis.py",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "expected": "all semantic checks pass; 47/47 prior SHA entries match; zero full-gate or physical actions",
+      "actual": "exit 0; 25/25 semantic checks passed; 47/47 prior SHA entries matched; 0 full-gate runs; 0 physical/HIL/device actions"
+    },
+    {
+      "id": "C30-CMD-004",
+      "command": "cd cycle30/fabrication_synth_c30 && sha256sum -c SHA256SUMS",
+      "cwd": "/workspace/scratch/54c3adaf339c",
+      "expected": "exit 0; every listed deliverable OK",
+      "actual": "exit 0; 6/6 listed deliverables OK"
+    }
+  ],
+  "output_contract": {
+    "json_serialization": "UTF-8, two-space indentation, sorted-key validation output where generated",
+    "sha256sums_covers": [
+      "acceptance_matrix.json",
+      "fabrication_boundary_contract.json",
+      "fabrication_boundary_synthesis_report.md",
+      "reproducibility_manifest.json",
+      "validate_synthesis.py",
+      "validation_results.json"
+    ],
+    "sha256sums_self_covered": false
+  }
+}

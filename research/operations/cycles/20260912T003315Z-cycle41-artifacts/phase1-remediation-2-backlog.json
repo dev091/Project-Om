@@ -1,0 +1,41 @@
+{
+  "schema_version": "project-om-remediation-backlog-v1",
+  "cycle_id": "20260912T003315Z",
+  "basis": {
+    "exact_code_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+    "metrology_artifact_commit": "e5496450a9aa305cc5dc822b03d144bd34489b2b",
+    "reproduced_unsafe_acceptances": 19,
+    "novel_invalid_cases": 28,
+    "open_contradictions": [
+      "CTR:C40:LOCATOR-EQUIVALENCE",
+      "CTR:C40:PROVENANCE-SELF-ASSERTION",
+      "CTR:C40:REPORT-CONSTRUCTION",
+      "CTR:C40:MUTABILITY",
+      "CTR:C40:NAMESPACE-BYPASS",
+      "CTR:C40:RUN-ARTIFACT-BINDING",
+      "CTR:C40:SEMANTIC-IDENTITY-SCOPE",
+      "CTR:C41:SOURCE-BODY-BINDING",
+      "CTR:C41:SAMPLE-VS-REFERENCE"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "phase1-remediation-2/scientific_computing::computational_scientist",
+      "dependency": "phase1-remediation-1/metrology_verification::reproducibility_reviewer",
+      "objective": "Implement the smallest reviewable fail-closed fix set for R01-R28 and preserve all valid, stored-water and stored-G/W behavior."
+    },
+    {
+      "task_id": "phase1-remediation-2/safety_ethics_governance::skeptic_red_team",
+      "dependency": "phase1-remediation-2/scientific_computing::computational_scientist",
+      "objective": "Independently challenge the newly pinned head, including stored and novel cases, without modifying fixtures."
+    },
+    {
+      "task_id": "phase1-remediation-2/metrology_verification::reproducibility_reviewer",
+      "dependencies": [
+        "phase1-remediation-2/scientific_computing::computational_scientist",
+        "phase1-remediation-2/safety_ethics_governance::skeptic_red_team"
+      ],
+      "objective": "Double-reproduce implementation and challenge packages, run targeted/full/CI gates, and adjudicate Phase 1 without assertion-based promotion."
+    }
+  ]
+}

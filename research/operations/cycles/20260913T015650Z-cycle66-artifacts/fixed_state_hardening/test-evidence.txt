@@ -1,0 +1,23 @@
+Cycle: 20260913T015650Z
+Task: phase1-brahma-water-external-anchor-hardening-1
+Specialist: ai_for_science::computational_scientist
+Published PR: 27 (open draft, unmerged)
+Published head: d162807fc41e0f03d93275cf3555411589b9134e
+Published tree: f57eb56851d19b700ebcd97c8c4d8d2b5f042e74
+Parent/base: c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e
+
+PASS exact published head focused fixed-state regressions: 13/13, 8.949 s
+PASS exact published head safe-water contract: 17/17, 24.390 s
+PASS exact published head startup: 3/3
+PASS exact published head water-reference: 13/13
+PASS exact published head full dependency-complete suite: 250/250, 37.248 s
+PASS exact published head water replays: 2/2 byte-identical; 7424 bytes each; SHA-256 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+PASS production negative control: missing external monotonic authority rejects
+PASS Git diff check; exactly 1 commit; 7 changed paths; all modes 100644
+OBSERVED GitHub workflow runs for exact head: 0
+
+FAILED_PRESERVED initial positive peer harness: AF_UNIX server creation denied by host, PermissionError [Errno 1] Operation not permitted.
+FAILED_PRESERVED plain-host full suite: 247 executable tests passed; tests.test_council_startup import failed because fastapi was unavailable. Dependency-complete venv rerun passed 250/250.
+INVALIDATED parallel safe-water/full attempt: suites mutate repository fixtures by design and interfered when run concurrently. Acceptance reruns were serialized on a clean exact checkout.
+
+The in-process compare-and-advance double is analytical test infrastructure only. It is not a deployed or externally monotonic production authority.

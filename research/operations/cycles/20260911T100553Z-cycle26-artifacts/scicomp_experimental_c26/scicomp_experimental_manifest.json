@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "cycle_id": "cycle26",
+  "task_id": "phase1-initial/scientific_computing::experimentalist",
+  "team_id": "scientific_computing",
+  "role": "experimentalist",
+  "generated_at": "2026-09-11T10:11:02.657375Z",
+  "execution_scope": "local digital analytical validation only",
+  "source_revision": {
+    "repository": "https://github.com/dev091/Project-Om",
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr": 1,
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "authenticated_bounded_blob_matches": "7/7"
+  },
+  "candidate_inputs": [
+    {
+      "path": "cycle25/scientific_theory_c25/deterministic_benchmark_contract.schema.json",
+      "sha256": "6e840d8c60175c9a043b777e51a8b7fa5823a1ab98fbf79b2c9a720763d571e2",
+      "byte_length": 19998
+    },
+    {
+      "path": "cycle25/scientific_theory_c25/execution_state_machine.json",
+      "sha256": "d336ae257be4fa27daf2cdb7f454d0e377b1eda6d3570c953209a1e84adff9c8",
+      "byte_length": 7395
+    },
+    {
+      "path": "cycle25/scientific_theory_c25/adversarial_falsification_matrix.json",
+      "sha256": "5ac3514c77981ee988eda1e2a0aba56a77aca115fd726efd52da8aac7e575f30",
+      "byte_length": 9499
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "scicomp_experimental_harness.py",
+      "sha256": "9e54316b7817c33811f0f651c0047b10261893e144f5b1403f85c05f7facfc8c",
+      "byte_length": 24236,
+      "role": "executable_harness"
+    },
+    {
+      "path": "scicomp_experimental_results.json",
+      "sha256": "30b6f9ebcae2a49632aefc7f73d0caed7e514b8b376f1ba868c67893fecef686",
+      "byte_length": 18776,
+      "role": "machine_readable_results"
+    },
+    {
+      "path": "scicomp_experimental_report.md",
+      "sha256": "6d7ee85193ab0fda93f1eb879e0159ab8ce4adec8b10123d811966bd8cb55f95",
+      "byte_length": 13805,
+      "role": "human_readable_report"
+    }
+  ],
+  "measured_results": {
+    "current_interface": {"total": 30, "passed": 13, "failed": 17},
+    "candidate_artifacts": {"total": 16, "passed": 12, "failed": 4},
+    "focused_repository_tests": {"run": 33, "passed": 33, "exit_code": 0},
+    "full_repository_gate": {"run": 80, "passed": 79, "errors": 1, "exit_code": 1, "error": "ModuleNotFoundError: No module named 'fastapi'"}
+  },
+  "gate_decision": {
+    "vishnu_contract_freeze": "REJECT",
+    "mahesh": "DIGITAL_ONLY",
+    "phase1": "IN_PROGRESS"
+  },
+  "primary_specifications_accessed_utc": "2026-09-11",
+  "primary_specification_urls": [
+    "https://www.rfc-editor.org/rfc/rfc8785.html",
+    "https://json-schema.org/draft/2020-12/json-schema-core",
+    "https://slsa.dev/spec/v1.2/build-provenance",
+    "https://github.com/in-toto/attestation/blob/main/spec/README.md",
+    "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf"
+  ]
+}

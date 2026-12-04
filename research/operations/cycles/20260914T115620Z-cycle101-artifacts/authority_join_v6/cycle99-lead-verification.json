@@ -1,0 +1,76 @@
+{
+  "schema_version": "project-om.cycle99-safety-lead-verification.v1",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "pull_request": 31,
+    "commit": "ab837f794b380e090f28eeddecc145ca8849fe13",
+    "manifest_blob": "2a4c3080e31a26a8fb87dc2dff9ac7ee1568bca6",
+    "payload_root_sha256": "7dd733f34595d5b9d4d7bcd8f325e6d19cd647453d9228c2518f1723b24fb978"
+  },
+  "candidate_replay": {
+    "cases": "192/192 x2",
+    "exit_codes": [0, 0],
+    "stdout_bytes": [39615, 39615],
+    "stdout_sha256": [
+      "9596a811ca45213ba82f047b430957529c45ce8049b6c3f92eb90332b9a4323f",
+      "9596a811ca45213ba82f047b430957529c45ce8049b6c3f92eb90332b9a4323f"
+    ],
+    "byte_identical": true
+  },
+  "independent_safety_artifact_readback": {
+    "payloads": "35/35",
+    "manifest_bytes": 8122,
+    "manifest_sha256": "8acd932773dae99351d96493ce081b021f950d484f1abd91ee7fa8617318415f",
+    "manifest_git_blob": "cff6b29e88764d36329c3cd4d561232f9e2be106",
+    "payload_root_declared": "c03de990f8ec62d0073ad72a44278de99ee86385ac31b18818452914bcf850c6",
+    "payload_root_computed": "c03de990f8ec62d0073ad72a44278de99ee86385ac31b18818452914bcf850c6",
+    "payload_root_match": true
+  },
+  "prior_cycle97_replay": {
+    "cases": "92/92 x2",
+    "exit_codes": [0, 0],
+    "stdout_sha256": [
+      "fc6aa924c4a7c31eb6dc69da4a25b9e6cd226a456e3f15bbacca3011d56d4f0b",
+      "fc6aa924c4a7c31eb6dc69da4a25b9e6cd226a456e3f15bbacca3011d56d4f0b"
+    ],
+    "byte_identical": true
+  },
+  "fresh_safety_replay": {
+    "cases": "59/67 x2",
+    "exit_codes": [1, 1],
+    "unsafe_accepts_per_run": 6,
+    "false_rejects_per_run": 0,
+    "untyped_errors_per_run": 2,
+    "fd_delta": 0,
+    "stdout_bytes": [15829, 15829],
+    "stdout_sha256": [
+      "7eb229acadba9a662f33fc3c7ac8b1509da3746fc1195f9cf4e3f19e23806852",
+      "b0b7acac410248d17a14f9e9a568545afc5e64de96ce276c7cddf2fc80731638"
+    ],
+    "byte_identical": false,
+    "drift": {
+      "case_id": "FRESH-SCHEMA-001-MIXED-UNKNOWN-KEYS",
+      "run_1_diagnostic": "TypeError: '<' not supported between instances of 'str' and 'int'",
+      "run_2_diagnostic": "TypeError: '<' not supported between instances of 'int' and 'str'",
+      "classification": "C99-LEAD-INT-001-SAFETY-RECEIPT-DRIFT"
+    }
+  },
+  "safety_verdict": "REJECT",
+  "blocking_findings": [
+    "C99-SAF-V4-001",
+    "C99-SAF-V4-002",
+    "C99-SAF-V4-003",
+    "C99-SAF-V4-004",
+    "C99-SAF-V4-005",
+    "C99-LEAD-INT-001-SAFETY-RECEIPT-DRIFT"
+  ],
+  "interpretation": "The independent Safety rejection is reproduced. Counts and blocker classifications are stable, but fresh raw receipts are not byte-identical across lead processes; the specialist's byte-identical claim is therefore not accepted as reproducible evidence.",
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "source_bodies_authenticated": "0/4",
+    "raw_bodies_published": 0,
+    "gate_promotions": 0,
+    "metrology": "BLOCKED"
+  }
+}
+

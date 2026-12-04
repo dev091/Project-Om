@@ -1,0 +1,88 @@
+{
+  "schema_version": "project-om.trusted-pr-threat-matrix.v1",
+  "target": "dev091/Project-Om#22@7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+  "decision": "B01_BLOCKED_IN_LOCAL_LOADER_TWO_LAYER_GATE_AVAILABLE",
+  "threats": [
+    {
+      "id": "TB-01",
+      "threat": "Unpublished locally minted authority commit or same-tree sibling",
+      "current_pr22": "UNSAFE_ACCEPT observed",
+      "live_api": "Remote commit/ref/PR tuple mismatch rejects",
+      "pinned_key": "Signature mismatch rejects if key predates attacker",
+      "artifact_attestation": "Subject/source mismatch rejects if trusted workflow and policy exist",
+      "two_layer": "LOCAL_CONSISTENCY may pass; REMOTE_AUTHENTICATED absent/mismatch prevents PASS",
+      "falsification": "Any unpublished sibling reaches aggregator PASS"
+    },
+    {
+      "id": "TB-02",
+      "threat": "Forged PR number or authority selecting PR 19/999",
+      "current_pr22": "UNSAFE_ACCEPT observed",
+      "live_api": "Request exact /pulls/22 and require response number/repository identity",
+      "pinned_key": "Exact PR number must be signed",
+      "artifact_attestation": "Not normally bound; custom predicate or live API required",
+      "two_layer": "Exact target tuple comparison rejects",
+      "falsification": "Different PR number with same commit reaches PASS"
+    },
+    {
+      "id": "TB-03",
+      "threat": "PR head moves or state changes after observation",
+      "current_pr22": "Local ref can be attacker-controlled and stale",
+      "live_api": "Short expiry plus final live recheck; mismatch rejects",
+      "pinned_key": "Attestation expires but cannot prove later mutable state",
+      "artifact_attestation": "Commit stays immutable; PR state still needs live query",
+      "two_layer": "Correlated tuple expires and must be re-observed",
+      "falsification": "Old tuple remains PASS after head/state change"
+    },
+    {
+      "id": "TB-04",
+      "threat": "Caller substitutes or replays an API-shaped JSON response",
+      "current_pr22": "No API boundary exists",
+      "live_api": "Verifier ignores caller payload and calls connector directly; nonce/expiry/final recheck",
+      "pinned_key": "Canonical signature and expiry reject substitution/replay",
+      "artifact_attestation": "Bundle signature/identity verifies; freshness policy still required",
+      "two_layer": "Unsigned persisted response is audit-only",
+      "falsification": "Caller JSON alone yields REMOTE_AUTHENTICATED"
+    },
+    {
+      "id": "TB-05",
+      "threat": "Pinned signing key rotates or is revoked",
+      "current_pr22": "No key exists",
+      "live_api": "Connector credential lifecycle remains inside provider boundary",
+      "pinned_key": "Versioned trust set, overlap and signed revocation cutoff required",
+      "artifact_attestation": "Verify current GitHub/Sigstore trust root and identity policy",
+      "two_layer": "Connector failure/revocation becomes UNAVAILABLE_UNVERIFIED",
+      "falsification": "Revoked key or issuer still authenticates"
+    },
+    {
+      "id": "TB-06",
+      "threat": "Executable working-mode substitution",
+      "current_pr22": "9 UNSAFE_ACCEPT cases observed including authority",
+      "live_api": "Authenticate tree modes; does not inspect working mode",
+      "pinned_key": "May bind modes; local same-handle comparison still required",
+      "artifact_attestation": "Artifact digest may bind bytes, not checkout mode",
+      "two_layer": "Local descriptor check compares fstat executable bits to Git mode",
+      "falsification": "chmod +x on any trusted path still passes local layer"
+    },
+    {
+      "id": "TB-07",
+      "threat": "Symlink in a parent path component",
+      "current_pr22": "3 UNSAFE_ACCEPT cases observed",
+      "live_api": "Remote tree identity does not close local traversal",
+      "pinned_key": "Attestation does not close traversal",
+      "artifact_attestation": "Attestation does not close traversal",
+      "two_layer": "Descriptor-relative no-follow traversal of every component",
+      "falsification": "Any parent symlink reaches a trusted file and passes"
+    },
+    {
+      "id": "TB-08",
+      "threat": "Repository rename, transfer or look-alike owner/name",
+      "current_pr22": "Origin string is locally configurable",
+      "live_api": "Bind stable repository ID 1362058380 and exact owner/name policy",
+      "pinned_key": "Bind both repository ID and owner/name",
+      "artifact_attestation": "Verify repository claim and policy; add numeric ID when available",
+      "two_layer": "Any mismatch is MISMATCH_REJECTED pending explicit policy update",
+      "falsification": "Different repository ID or owner/name reaches PASS"
+    }
+  ]
+}
+

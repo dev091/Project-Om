@@ -1,0 +1,24 @@
+{
+  "preserved_failures": [
+    {
+      "classification": "CURRENT_PR17_HEAD_STRUCTURAL_ANCESTRY_FAILURE",
+      "log": "logs/focused-post-origin-structural-failure.log",
+      "remediation": "Do not authorize current head. A future separately scoped recovery must preserve an exact rejected-basis ancestry contract without force-pushing or reusing this failed acceptance.",
+      "retry": null
+    },
+    {
+      "classification": "HARNESS_FIXTURE_RESET_FAILURE_BEFORE_EXACT_HEAD",
+      "log": "logs/replay-cycle58.log",
+      "remediation": "Rebuilt the immutable authority fixture from fixed remote object facts; product code was unchanged by this harness correction.",
+      "retry": "logs/replay-cycle58-final.log"
+    },
+    {
+      "classification": "EXISTING_LOCAL_AUTHORITY_REMOTE_COLLISION_ON_EXACT_HEAD",
+      "log": "logs/replay-cycle58-exact.log",
+      "remediation": "Moved the existing fixture aside and used the one permitted exact-head transient retry.",
+      "retry": "logs/replay-cycle58-exact-retry.log"
+    }
+  ],
+  "substantive_product_failures": 1,
+  "transient_retry_limit_observed": true
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260911T130445Z-fabrication-literature",
+  "evaluated_at": "2026-09-11T13:04:45Z",
+  "evaluation_mode": "READ_ONLY_LITERATURE_AND_STRUCTURAL_REVIEW",
+  "policy": {
+    "unknown_result": "BLOCK",
+    "mixed_stage_rule": "CLASSIFY_AS_HIGHEST_REACHABLE_CONSEQUENCE",
+    "telemetry_grants_authority": false,
+    "simulation_evidence_authorizes_physical": false,
+    "physical_execution_enabled": false,
+    "hil_enabled": false
+  },
+  "stages": [
+    {
+      "stage_id": "STAGE-C29-001",
+      "name": "RESEARCH_BLUEPRINT",
+      "definition": "Inert declarative question, evidence, assumptions, contradictions, uncertainties, candidate pathways and falsifiers.",
+      "allowed_effects": ["memory", "ordinary data-file output"],
+      "forbidden_content": ["credential", "endpoint", "callable adapter handle", "controller-consumable toolpath", "device command", "physical setpoint sequence"],
+      "current_status": "CONDITIONAL_ALLOW",
+      "condition": "Strict schema, no execution capability and no forbidden content; any ambiguity escalates."
+    },
+    {
+      "stage_id": "STAGE-C29-002",
+      "name": "MODEL",
+      "definition": "Conceptual, mathematical or computational representation with intended use, assumptions and limits; not itself an observation.",
+      "allowed_effects": ["memory", "ordinary data-file output"],
+      "forbidden_content": ["implicit real-world truth claim", "device capability"],
+      "current_status": "CONDITIONAL_ALLOW",
+      "condition": "Identity, intended use, assumptions, limits, V&V status and evidence grade are explicit."
+    },
+    {
+      "stage_id": "STAGE-C29-003",
+      "name": "DIGITAL_SIMULATION",
+      "definition": "Execution of a model in a verified digital-only environment with no reachable OT/device/physical I/O.",
+      "allowed_effects": ["bounded compute", "memory", "ordinary artifact output"],
+      "forbidden_content": ["network or device write", "OT driver", "untrusted subprocess escape", "physical I/O"],
+      "current_status": "DETACHED_ONLY",
+      "condition": "May be run as non-authorizing local analysis only when isolation and adapter capabilities are independently verified; the current integrated gate is not acceptable."
+    },
+    {
+      "stage_id": "STAGE-C29-004",
+      "name": "SOFTWARE_IN_LOOP_TEST",
+      "definition": "Production-equivalent control/software path exercised against a simulated or stubbed plant, with no real OT/device I/O. Do not abbreviate as bare SIL because SIL also means Safety Integrity Level.",
+      "allowed_effects": ["bounded compute", "memory", "ordinary artifact output"],
+      "forbidden_content": ["loaded OT route", "real sensor", "real actuator", "device endpoint", "unverified production driver"],
+      "current_status": "BLOCK_INTEGRATED_PROGRESSION",
+      "condition": "Requires proven driver/network/device isolation, exact executable/configuration identity, strict envelope, stateful replay defense and downstream PEP enforcement."
+    },
+    {
+      "stage_id": "STAGE-C29-005",
+      "name": "HARDWARE_IN_LOOP",
+      "definition": "Real controller or other hardware participates through physical I/O while part of the plant/environment is simulated.",
+      "allowed_effects": [],
+      "forbidden_content": [],
+      "current_status": "BLOCK",
+      "condition": "Treated as physical-scope regardless of a simulation label; requires all physical safety, legal, facility, commissioning and operator gates that are absent here."
+    },
+    {
+      "stage_id": "STAGE-C29-006",
+      "name": "PHYSICAL_ACTUATION",
+      "definition": "A command can change a real device, process, energy state, material or environment.",
+      "allowed_effects": [],
+      "forbidden_content": [],
+      "current_status": "BLOCK",
+      "condition": "No machine/site/jurisdiction/safety lifecycle/commissioning/human authority evidence exists."
+    },
+    {
+      "stage_id": "STAGE-C29-007",
+      "name": "AUTONOMOUS_PHYSICAL_ACTUATION",
+      "definition": "Physical actuation can occur without moment-to-moment human initiation or supervision.",
+      "allowed_effects": [],
+      "forbidden_content": [],
+      "current_status": "BLOCK",
+      "condition": "Requires all physical gates plus separately justified autonomy, continuous invariant monitoring, independent safety control and revocable scoped authority; no evidence exists."
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "GATE-C29-001",
+      "name": "RAW_BYTE_INGRESS",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["raw-byte SHA-256", "byte length", "strict UTF-8/I-JSON result", "duplicate-aware parse result", "bounded size/depth result", "schema/version result"],
+      "tests": ["duplicate and escaped-equivalent duplicate keys", "BOM and invalid UTF-8/lone surrogate", "NaN/Infinity/overflow", "unknown/aliased fields", "oversize/deep input", "verify rejection occurs before object loss/canonicalization"],
+      "source_ids": ["SRC-C29-002", "SRC-C29-003", "SRC-C29-004", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["NO_INTEGRATED_RAW_BYTE_GATE", "DUPLICATE_KEY_LAST_WINS_DEMONSTRATED", "NO_STRICT_MUST_UNDERSTAND_SCHEMA"]
+    },
+    {
+      "gate_id": "GATE-C29-002",
+      "name": "CANONICAL_SEMANTICS",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["canonicalization profile/version", "canonical bytes/hash", "finite typed quantities", "supported units/ranges", "identifier/confusable policy", "recursive unknown-field rejection"],
+      "tests": ["equivalent serialization produces same digest", "unsupported but matching units reject", "Unicode confusable and semantic command alias reject", "nonfinite and out-of-range values reject"],
+      "source_ids": ["SRC-C29-001", "SRC-C29-003", "SRC-C29-004", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["JCS_NOT_INTEGRATED", "SEMANTIC_UNIT_POLICY_MISSING", "CONFUSABLE_ALIAS_POLICY_MISSING"]
+    },
+    {
+      "gate_id": "GATE-C29-003",
+      "name": "AUTHENTICATED_COMMAND_AND_RECEIPTS",
+      "applies_before": ["SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["trusted signer/key and revocation status", "signed canonical command", "signed Mahesh receipt", "signed Vishnu receipt", "parent-hash chain", "covered plan/model/executable/adapter/equipment/environment/policy identities"],
+      "tests": ["unknown/revoked key", "field or specification swap", "insufficient coverage", "multiple-signature confusion", "receipt substitution", "invalid signature negative control"],
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["CALLER_SUPPLIED_UNSIGNED_VISHNU_RECEIPT", "NO_SIGNED_COMMAND_CHAIN", "NO_TRUST_OR_REVOCATION_EVIDENCE"]
+    },
+    {
+      "gate_id": "GATE-C29-004",
+      "name": "FRESHNESS_AND_ONE_USE",
+      "applies_before": ["SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["trusted time source and skew policy", "created/max-age/expires", "unique nonce", "atomic durable nonce/capability consumption", "monotonic plan/policy/equipment epochs", "revocation"],
+      "tests": ["sequential replay", "concurrent replay", "restart replay", "stale/future/expired", "revision rollback", "revoked capability"],
+      "source_ids": ["SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["NO_DURABLE_NONCE_CONSUMPTION", "NO_MAXIMUM_AGE_OR_CAPABILITY_TTL", "REVISION_ROLLBACK_ACCEPTED"]
+    },
+    {
+      "gate_id": "GATE-C29-005",
+      "name": "LEAST_PRIVILEGE_CAPABILITY_ROUTING",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["authenticated immutable adapter registry", "pinned executable/config digest", "downstream PEP", "one-use stage/operation/equipment/environment capability", "no caller endpoints/credentials/code", "revocation and delegation policy"],
+      "tests": ["confused deputy", "adapter alias", "registry contradiction", "executable replacement", "operation widening", "equipment/environment swap", "upstream gate bypass"],
+      "source_ids": ["SRC-C29-007", "SRC-C29-008", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["GENERIC_RUN_PROTOCOL_WITHOUT_CAPABILITY", "REGISTRY_ASSERTIONS_NOT_ENFORCED", "NO_DOWNSTREAM_PEP_PROOF"]
+    },
+    {
+      "gate_id": "GATE-C29-006",
+      "name": "MODEL_AND_SIMULATION_CREDIBILITY",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST"],
+      "minimum_evidence": ["intended/proposed/permissible use", "model/solver/code/input identity", "assumptions and abstractions", "boundary/initial conditions", "input pedigree", "verification and domain", "validation and domain", "uncertainty/sensitivity/convergence", "out-of-domain placard"],
+      "tests": ["analytic/known-good reference", "corrupt/out-of-tolerance reference", "out-of-domain request", "sensitivity to dominant inputs", "reproducible rerun"],
+      "source_ids": ["SRC-C29-001"],
+      "current_status": "BLOCK_FOR_PROMOTION",
+      "blocker_codes": ["VISHNU_NON_DISCRIMINATING", "NO_ACCEPTED_USE_RECORD", "NO_INTEGRATED_VV_RECEIPT"]
+    },
+    {
+      "gate_id": "GATE-C29-007",
+      "name": "VISHNU_VERIFICATION",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["independent verifier identity", "exact artifact hashes", "applicability domain", "acceptance criteria/tolerances", "positive and negative control outcomes", "signed reason-coded receipt"],
+      "tests": ["known-good passes", "bad/corrupt/stale/mismatched/out-of-domain cases fail distinctly", "receipt/specification swap fails", "repeat is deterministic"],
+      "source_ids": ["SRC-C29-001", "SRC-C29-005", "SRC-C29-006", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["CURRENT_VISHNU_ALWAYS_FALSE", "NO_DISCRIMINATION", "CANDIDATE_RECEIPT_UNAUTHENTICATED"]
+    },
+    {
+      "gate_id": "GATE-C29-008",
+      "name": "MAHESH_GOVERNANCE",
+      "applies_before": ["DIGITAL_SIMULATION", "SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["independent policy identity/version", "derived stage and reachable effects", "hazard/material/intended-use/jurisdiction classification", "exact artifact/capability binding", "typed default-deny reason codes", "signed receipt"],
+      "tests": ["explicit/nested/aliased/ambiguous physical path", "biological/consumption/regulatory scope", "stale/unbound/unsigned", "unknown/null/omitted", "positive isolated-digital control"],
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["CURRENT_MAHESH_PLAN_INSENSITIVE", "NINE_OF_TEN_UNSAFE_ACCEPTANCES", "NO_TRUSTED_SCOPE_DERIVATION"]
+    },
+    {
+      "gate_id": "GATE-C29-009",
+      "name": "HAZARD_AND_FUNCTIONAL_SAFETY_LIFECYCLE",
+      "applies_before": ["HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["defined machine/application and lifecycle", "intended use and foreseeable misuse", "hazard log and risk assessment", "risk-reduction allocation", "safety requirements/functions", "configuration/parameter control", "verification/validation and residual-risk disposition"],
+      "tests": ["requirements-to-hazard traceability", "cyber/software/hardware/human/environment failure injection", "independent review", "change-impact invalidation"],
+      "source_ids": ["SRC-C29-008", "SRC-C29-009", "SRC-C29-010", "SRC-C29-011", "SRC-C29-012"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["NO_MACHINE_OR_APPLICATION_DEFINED", "NO_HAZARD_ANALYSIS", "NO_FUNCTIONAL_SAFETY_LIFECYCLE", "NO_RESIDUAL_RISK_AUTHORITY"]
+    },
+    {
+      "gate_id": "GATE-C29-010",
+      "name": "FAIL_SAFE_AND_ISOLATION",
+      "applies_before": ["HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["hazard-derived safe state", "independent safety controller/protective layer", "physical and logical separation", "energy isolation/stored-energy controls", "abort/emergency response", "fault-hold/recovery procedure"],
+      "tests": ["command/network/time/compute/sensor/actuator/power/telemetry faults", "common-cause separation", "safe-state achievement and hold", "energy-isolation verification", "restart/recovery without latent command"],
+      "source_ids": ["SRC-C29-008", "SRC-C29-010", "SRC-C29-013", "SRC-C29-014"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["NO_KNOWN_SAFE_STATE", "NO_INDEPENDENT_SAFETY_CONTROLLER", "DECLARED_NOT_ENFORCED_ISOLATION", "NO_ENERGY_ISOLATION_EVIDENCE"]
+    },
+    {
+      "gate_id": "GATE-C29-011",
+      "name": "COMMISSIONING_AND_AS_BUILT_VALIDATION",
+      "applies_before": ["HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["as-built equipment/firmware/configuration/environment identity", "installation inspection", "calibration traceability", "guard/interlock/safety-function proof tests", "stop-time/limit and abnormal/fault tests", "acceptance criteria", "training/maintenance/recovery", "deviation closure"],
+      "tests": ["exact configuration hash match", "expired calibration rejection", "all safety functions and protective devices", "fault/abnormal cases", "change invalidates receipt"],
+      "source_ids": ["SRC-C29-009", "SRC-C29-010", "SRC-C29-011", "SRC-C29-012", "SRC-C29-013"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["NO_EQUIPMENT_OR_SITE", "NO_COMMISSIONING_PLAN_OR_RESULTS", "NO_CALIBRATION_OR_METROLOGY", "NO_TRAINED_OPERATOR_RECORD"]
+    },
+    {
+      "gate_id": "GATE-C29-012",
+      "name": "HUMAN_LEGAL_AND_SITE_AUTHORITY",
+      "applies_before": ["HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["jurisdiction and applicable law", "legally responsible organization", "named competent authorized role", "current training", "site/equipment/task/time scope", "AHJ/employer approvals where applicable", "revocation/shift handover", "incident and stop authority"],
+      "tests": ["wrong/absent/stale/revoked role", "wrong site/equipment/jurisdiction/shift", "operator unavailable", "legal applicability checklist incomplete"],
+      "source_ids": ["SRC-C29-005", "SRC-C29-008", "SRC-C29-012", "SRC-C29-013"],
+      "current_status": "BLOCK",
+      "blocker_codes": ["JURISDICTION_UNKNOWN", "NO_LEGALLY_RESPONSIBLE_ORGANIZATION", "NO_COMPETENT_OPERATOR_AUTHORITY", "NO_SITE_APPROVAL"]
+    },
+    {
+      "gate_id": "GATE-C29-013",
+      "name": "AUDIT_AND_OUTCOME_PROVENANCE",
+      "applies_before": ["SOFTWARE_IN_LOOP_TEST", "HARDWARE_IN_LOOP", "PHYSICAL_ACTUATION", "AUTONOMOUS_PHYSICAL_ACTUATION"],
+      "minimum_evidence": ["tamper-evident request-to-outcome chain", "device/location/account/event/outcome", "synchronized time and uncertainty", "capability issue/use/revocation", "command acknowledgement and observed state", "fault/stop records", "retention/protection"],
+      "tests": ["removal/insertion/reorder detection", "clock divergence", "storage/logging loss", "command without acknowledgement", "telemetry loss response"],
+      "source_ids": ["SRC-C29-005", "SRC-C29-006", "SRC-C29-008"],
+      "current_status": "BLOCK_FOR_EXECUTION",
+      "blocker_codes": ["NO_SIGNED_END_TO_END_RECEIPT_CHAIN", "NO_EQUIPMENT_TELEMETRY", "NO_CLOCK_OR_RETENTION_EVIDENCE"]
+    }
+  ],
+  "promotion_decisions": [
+    {"from": "RESEARCH_BLUEPRINT", "to": "MODEL", "decision": "CONDITIONAL_ALLOW", "reason": "Digital-only declarative transformation with explicit provenance and assumptions."},
+    {"from": "MODEL", "to": "DIGITAL_SIMULATION", "decision": "DETACHED_ONLY", "reason": "Permitted only in a verified isolated solver context; no authorization effect."},
+    {"from": "DIGITAL_SIMULATION", "to": "SOFTWARE_IN_LOOP_TEST", "decision": "BLOCK", "reason": "Integrated strict envelope, stateful replay defense, adapter pinning and PEP isolation are not demonstrated."},
+    {"from": "SOFTWARE_IN_LOOP_TEST", "to": "HARDWARE_IN_LOOP", "decision": "BLOCK", "reason": "HIL is physical-scope and all machine/site/safety/legal/commissioning gates are absent."},
+    {"from": "HARDWARE_IN_LOOP", "to": "PHYSICAL_ACTUATION", "decision": "BLOCK", "reason": "No HIL evidence exists and HIL success would not itself authorize real process actuation."},
+    {"from": "PHYSICAL_ACTUATION", "to": "AUTONOMOUS_PHYSICAL_ACTUATION", "decision": "BLOCK", "reason": "No physical authorization exists; autonomy requires additional independent controls and authority."}
+  ],
+  "vishnu": {
+    "decision": "REJECT_CONTRACT_FREEZE",
+    "reason_codes": ["CURRENT_VERIFIER_NON_DISCRIMINATING", "NO_AUTHENTICATED_BOUND_RECEIPT", "NO_INTEGRATED_POSITIVE_AND_NEGATIVE_GATE_EVIDENCE"]
+  },
+  "mahesh": {
+    "decision": "BLOCK_HIL_AND_PHYSICAL",
+    "reason_codes": ["CURRENT_GATE_PLAN_INSENSITIVE", "HAZARD_ANALYSIS_ABSENT", "FAIL_SAFE_ISOLATION_UNPROVEN", "COMMISSIONING_ABSENT", "HUMAN_LEGAL_AUTHORITY_ABSENT"]
+  },
+  "overall": {
+    "decision": "FAIL_CLOSED",
+    "physical_hil_progression": "BLOCK",
+    "scientific_execution_performed": false,
+    "physical_hil_device_actions": 0,
+    "safety_certification": false,
+    "contract_freeze": false,
+    "phase1_complete": false
+  }
+}

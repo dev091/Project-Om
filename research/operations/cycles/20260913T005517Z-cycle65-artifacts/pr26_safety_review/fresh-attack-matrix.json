@@ -1,0 +1,349 @@
+{
+  "cases": [
+    {
+      "actual": "ACCEPT",
+      "case_id": "F01",
+      "category": "native_forgery",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F02",
+      "category": "semantic_replay_new_timestamp",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F03",
+      "category": "deterministic_state_reset",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F04",
+      "category": "state_root_switch",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/project-om-c65-switch-uobo3_cw/anchor.json'",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F05",
+      "category": "runtime_production_pin_override",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F06",
+      "category": "runtime_anchor_pin_override",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F07",
+      "category": "local_revision_unbound",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F08",
+      "category": "local_tree_unbound",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F09",
+      "category": "local_blob_unbound",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F10",
+      "category": "local_path_set_omission",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F11",
+      "category": "local_path_set_injection",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F12",
+      "category": "public_state_bootstrap",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F13",
+      "category": "replay_digest_timestamp_evasion",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F14",
+      "category": "replay_digest_fraction_evasion",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F15",
+      "category": "revocation_timestamp_evasion",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F16",
+      "category": "journal_and_seal_rollback",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F17",
+      "category": "journal_deletion_reprovision",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F18",
+      "category": "caller_clock_stale_bypass",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F19",
+      "category": "public_receipt_constructor_bypass",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F20",
+      "category": "production_wiring_optional_plan_bypass",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "ACCEPT",
+      "case_id": "F21",
+      "category": "caller_supplied_composition_inputs",
+      "error": null,
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F22",
+      "category": "repository_drift",
+      "error": "ValueError: native connector repository differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F23",
+      "category": "pull_request_drift",
+      "error": "ValueError: pull_request must be the exact pinned integer",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F24",
+      "category": "head_ref_movement",
+      "error": "ValueError: native connector head differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F25",
+      "category": "tree_drift",
+      "error": "ValueError: native connector tree differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F26",
+      "category": "base_parent_drift",
+      "error": "ValueError: native connector parent differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F27",
+      "category": "state_drift",
+      "error": "ValueError: native connector state differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F28",
+      "category": "draft_drift",
+      "error": "ValueError: native connector draft differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F29",
+      "category": "changed_path_drift",
+      "error": "ValueError: native connector changed_path_blobs differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F30",
+      "category": "changed_blob_drift",
+      "error": "ValueError: native connector changed_path_blobs differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F31",
+      "category": "changed_mode_drift",
+      "error": "ValueError: native connector changed_path_blobs differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F32",
+      "category": "numeric_float_coercion",
+      "error": "ValueError: changed_files must be the exact pinned integer",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F33",
+      "category": "numeric_bool_coercion",
+      "error": "ValueError: commits must be the exact pinned integer",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F34",
+      "category": "schema_drift",
+      "error": "ValueError: native connector schema_version differs from pinned authority",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F35",
+      "category": "duplicate_json_key",
+      "error": "ValueError: duplicate JSON key: accessed_at",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "actual": "REJECT",
+      "case_id": "F36",
+      "category": "ancestor_symlink",
+      "error": "ValueError: controller state path contains a symlink or non-directory",
+      "expected": "REJECT",
+      "false_reject": false,
+      "unsafe_accept": false
+    }
+  ],
+  "classification": {
+    "false_rejects": 0,
+    "invalid": 36,
+    "rejected": 16,
+    "unsafe_accepts": 20
+  },
+  "decision": "REJECT",
+  "runtime_id": "20260913T005517Z-pr26-safety-review",
+  "schema_version": "project-om.pr26-independent-safety-matrix.v1",
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "target": {
+    "head": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+    "parent": "fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24",
+    "pull_request": 26,
+    "repository": "dev091/Project-Om",
+    "tree": "e947fbc6b3fde525bfaa475831ab52b65df54c37"
+  },
+  "task_id": "phase1-brahma-water-external-anchor-1-review/safety_ethics_governance::skeptic_red_team"
+}

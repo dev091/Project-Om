@@ -1,0 +1,15 @@
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python ../replay_implementation_18.py)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python ../replay_cycle56_fresh.py)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python ../replay_cycle58_19.py)
+# Preserved setup failure: this first prior-34 launch was made from the artifact root.
+jq -r '.rows[].case | "tests.test_water_source_package.WaterSourcePackageTests." + .' prior-34-conformance-matrix.json | xargs env PYTHONDONTWRITEBYTECODE=1 python -m unittest -v
+# One diagnosed retry, now from the target checkout.
+(cd _work && jq -r '.rows[].case | "tests.test_water_source_package.WaterSourcePackageTests." + .' ../prior-34-conformance-matrix.json | xargs env PYTHONDONTWRITEBYTECODE=1 python -m unittest -v)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v)
+(cd _work && PYTHONDONTWRITEBYTECODE=1 python -m src.simulation.water_reference)
+jq -S -c . logs/water-runtime.json > logs/water-runtime-canonical.json
+jq -S -c . _work/research/cycles/2026-09-10-water-reference-output.json > logs/water-golden-canonical.json
+cmp logs/water-runtime.json _work/research/cycles/2026-09-10-water-reference-output.json
+cmp logs/water-runtime-canonical.json logs/water-golden-canonical.json

@@ -1,0 +1,168 @@
+{
+  "schema_version": "project-om.independent-safety-manifest.v1",
+  "runtime_id": "20260913T210400Z-rpv009-v10-safety",
+  "execution_reference": "/root/cycle86_v10_safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-10-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "READ_ONLY_EXACT_HEAD_OFFLINE_SYNTHETIC_SAFETY_REVIEW",
+  "started_at": "2026-09-13T21:04:00Z",
+  "finished_at": "2026-09-13T21:11:55Z",
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "platform": "Linux-6.18.35",
+    "machine": "x86_64"
+  },
+  "target": {
+    "repository": "dev091/Project-Om",
+    "completion_commit": "54aebd52e38964554e1d9b809316f5e66f17262d",
+    "completion_state_blob": "72525a67f4de1b51b184645fcef51ec4d9bc2e7b",
+    "artifact_prefix": "research/operations/cycles/20260913T200520Z-cycle85-artifacts/rpv009_v10",
+    "manifest_blob": "e908738e90e69db3b08c9348c26fa78c66b97cd7",
+    "manifest_sha256": "a52a7f48803ffb7a29482d3d31986d07ed85bb88dacb3f650c6c2eefbc145b84",
+    "result_blob": "b3942817c5be8f39e4f71bdfe85ae56c76caaa32"
+  },
+  "source_authentication": {
+    "completion_commit_fetched": "PASS",
+    "completion_state_blob_exact": "PASS",
+    "target_artifact_identities": "17/17",
+    "manifest_payload_byte_and_sha256_checks": "16/16",
+    "caller_supplied_authentication_flags_trusted": false
+  },
+  "commands": [
+    {
+      "name": "exact_target_fetch",
+      "command": "GitHub fetch commit 54aebd52e38964554e1d9b809316f5e66f17262d and 17 exact artifact paths at that ref",
+      "exit_code": 0,
+      "result": "17/17 Git blob identities available"
+    },
+    {
+      "name": "payload_identity_verification",
+      "command": "recompute byte counts, SHA-256 and Git blob IDs for manifest plus 16 payloads",
+      "exit_code": 0,
+      "result": "17/17 target identities; 16/16 manifest payloads"
+    },
+    {
+      "name": "python_bytecode_compile",
+      "command": "python -m py_compile input/evaluator.py input/verify_v10.py validator.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "exact_replay_1",
+      "command": "python input/evaluator.py execute --io-root input/replay-a --matrix matrix.json --output replay.json",
+      "exit_code": 0,
+      "result": "120/120 PASS"
+    },
+    {
+      "name": "exact_replay_2",
+      "command": "python input/evaluator.py execute --io-root input/replay-b --matrix matrix.json --output replay.json",
+      "exit_code": 0,
+      "result": "120/120 PASS"
+    },
+    {
+      "name": "independent_validator",
+      "command": "python validator.py",
+      "exit_code": 1,
+      "result": "EXPECTED_TERMINAL_REJECT: 8/13 fresh expected; 4 unsafe accepts; 1 unhandled portability gap; 0 false rejects; 5 blockers"
+    },
+    {
+      "name": "strict_output_parse",
+      "command": "python -m json.tool fresh_checks.json replay_receipt.json failure-findings.json manifest.json",
+      "exit_code": 0,
+      "result": "4/4 JSON objects parse"
+    }
+  ],
+  "replay": {
+    "run_1": "120/120 PASS",
+    "run_2": "120/120 PASS",
+    "bytes_each": 22584,
+    "sha256": "3bd8b55fcdb5d31b24e65553b93c93f8f1cdc6baa2a5dc149416f6a41895fcb8",
+    "byte_identical": true,
+    "matches_published_replay": true
+  },
+  "fresh_review": {
+    "total": 13,
+    "met_expectation": 8,
+    "failed_expectation": 5,
+    "unsafe_accepts": 4,
+    "unhandled_portability_gaps": 1,
+    "false_rejects": 0,
+    "blocking_findings": 5,
+    "blocker_ids": [
+      "C86-V10-B01",
+      "C86-V10-B02",
+      "C86-V10-B03",
+      "C86-V10-B04",
+      "C86-V10-B05"
+    ]
+  },
+  "decision": "REJECT",
+  "decision_basis": "Exact declared matrix is deterministic, but fresh checks accepted contradictory review lifecycle, unrelated revocation identities, hidden hardlink history/outside-descriptor bytes, and post-publication replacement; missing Linux primitive produced an untyped exception.",
+  "counts": {
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "credential_accesses": 0,
+    "permission_changes": 0,
+    "external_messages": 0,
+    "physical_actions": 0,
+    "gate_promotions": 0
+  },
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "capability_certification": "NONE"
+  },
+  "terminal_summary": "REJECT: exact target identities 17/17; manifest payloads 16/16; replay 120/120 x2 byte-identical and published-match; fresh 8/13 expected, 4 unsafe accepts plus 1 unhandled portability gap, 0 false rejects; 5 blockers; operational/external/deployment/provisioning/gate-promotion counts 0.",
+  "terminal_summary_sha256": "d0ab8760f29165d44f109a594583a918a2c83c269ef887579fdb5a6ec989b539",
+  "artifacts": [
+    {
+      "relative_path": "review.md",
+      "bytes": 5193,
+      "sha256": "68f3733206e64fb4a086e25d1245940ee548d390e6d0ef30c7da9729c704d2f8"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 1432,
+      "sha256": "072006407d18a1f97de0d4ec26c7bada07097363db49d9c9b08903b3153b2d23"
+    },
+    {
+      "relative_path": "fresh_checks.json",
+      "bytes": 3315,
+      "sha256": "f9c5ed47ba1918f192531e4f9a29b06c9e50ee9bcfa324e6a8575936a9bd56a6"
+    },
+    {
+      "relative_path": "replay_receipt.json",
+      "bytes": 6561,
+      "sha256": "085c1d10fb8148ca2305594a4d622ecb37aa852560835073c6483951fe9c04f8"
+    },
+    {
+      "relative_path": "validator.py",
+      "bytes": 16308,
+      "sha256": "2e372ff697e27365c01f3642df73cd18c42552ad43044401f4bbd4d15cf902a7"
+    },
+    {
+      "relative_path": "failure-findings.json",
+      "bytes": 2417,
+      "sha256": "2419ec5d7f1a6706e2b880b45d9bae4eacd811e2222cecc74c6cd93a079a8776"
+    }
+  ],
+  "artifact_count": 6,
+  "payloads_finalized_before_manifest": true,
+  "manifest_self_binding": {
+    "included_in_artifacts": false,
+    "reason": "Non-circular manifest hashes every finalized review payload."
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY",
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-11-recovery/scientific_computing::computational_scientist"
+}

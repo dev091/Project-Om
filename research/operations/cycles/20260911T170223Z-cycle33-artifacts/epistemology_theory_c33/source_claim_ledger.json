@@ -1,0 +1,173 @@
+{
+  "schema_id": "OM-EPISTEMIC-SOURCE-LEDGER-v1",
+  "access_date": "2026-09-11",
+  "policy": "These sources constrain terminology, provenance, uncertainty, reproducibility, integrity and readiness. They are not empirical proof of Project Om claims, certification or permission.",
+  "sources": [
+    {
+      "source_id": "SRC:NASEM:RR-25303:2019",
+      "issuer": "National Academies of Sciences, Engineering, and Medicine",
+      "title": "Reproducibility and Replicability in Science",
+      "version": "Consensus Study Report, 2019",
+      "url": "https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science",
+      "exact_support": "Distinguishes computational reproducibility using the same data/code from replication using new data, and requires uncertainty/context when comparing results.",
+      "evidence_grade": "authoritative_synthesis",
+      "lineage": "Consensus study; not independent raw evidence for any Project Om predicate.",
+      "limitation": "Definitions and recommendations do not prove a particular result reproducible or replicated."
+    },
+    {
+      "source_id": "SRC:NIST:TN1297:1994",
+      "issuer": "National Institute of Standards and Technology",
+      "title": "Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results",
+      "version": "NIST Technical Note 1297, 1994 edition",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297.pdf",
+      "exact_support": "Measurement results require quantified uncertainty; components may be evaluated by Type A statistical or Type B other methods and combined with declared coverage semantics.",
+      "evidence_grade": "authoritative_measurement_guidance",
+      "lineage": "NIST implementation guidance aligned to GUM concepts.",
+      "limitation": "Does not supply the uncertainty of a Project Om measurement or make Type A synonymous with random and Type B with systematic."
+    },
+    {
+      "source_id": "SRC:JCGM:GUM100:2008",
+      "issuer": "Joint Committee for Guides in Metrology",
+      "title": "Evaluation of measurement data—Guide to the expression of uncertainty in measurement",
+      "version": "JCGM 100:2008",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "exact_support": "Provides a general framework for evaluating standard and expanded uncertainty and reporting measurement results.",
+      "evidence_grade": "international_metrology_guidance",
+      "lineage": "JCGM publication hosted by BIPM; conceptually related to NIST TN 1297 and therefore not an independent empirical lineage.",
+      "limitation": "A framework, not a computed uncertainty budget for this project."
+    },
+    {
+      "source_id": "SRC:W3C:PROV-DM:2013",
+      "issuer": "World Wide Web Consortium",
+      "title": "PROV-DM: The PROV Data Model",
+      "version": "W3C Recommendation 30 April 2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "exact_support": "Defines provenance relationships among entities, activities and agents and supports derivation and attribution records.",
+      "evidence_grade": "technical_standard",
+      "lineage": "W3C recommendation; vocabulary source, not execution evidence.",
+      "limitation": "A syntactically valid PROV graph does not authenticate identities, execution, authority or scientific truth."
+    },
+    {
+      "source_id": "SRC:IETF:RFC8785:2020",
+      "issuer": "RFC Editor / IETF",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "version": "RFC 8785, June 2020",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "exact_support": "Defines deterministic JSON serialization rules useful before hashing or signing structured records.",
+      "evidence_grade": "technical_standard",
+      "lineage": "IETF informational RFC for canonicalization semantics.",
+      "limitation": "Canonical bytes and hashes provide integrity comparison, not signer trust, source authenticity, authorization or truth."
+    },
+    {
+      "source_id": "SRC:NIST:RDAF-1500-18R2:2025",
+      "issuer": "National Institute of Standards and Technology",
+      "title": "NIST Research Data Framework (RDaF)",
+      "version": "NIST SP 1500-18 Rev. 2",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html",
+      "exact_support": "Treats research-data integrity, provenance, lifecycle, quality, metadata and stewardship as connected concerns.",
+      "evidence_grade": "authoritative_framework",
+      "lineage": "NIST framework aggregating research-data practices; overlaps FAIR and provenance guidance.",
+      "limitation": "Framework topics are not a project-specific conformance assessment or evidence grade."
+    },
+    {
+      "source_id": "SRC:GOFAIR:PRINCIPLES:2022",
+      "issuer": "GO FAIR Foundation",
+      "title": "FAIR Guiding Principles",
+      "version": "Foundation interpretation accessed 2026-09-11",
+      "url": "https://www.go-fair.org/fair-principles/",
+      "exact_support": "Supports persistent identifiers, rich metadata, qualified references and detailed provenance for reusable digital objects.",
+      "evidence_grade": "community_guidance",
+      "lineage": "Implementation interpretation of FAIR; not independent evidence of a scientific claim.",
+      "limitation": "FAIR means findable/accessibile/interoperable/reusable, not valid, reproducible, unbiased or true."
+    },
+    {
+      "source_id": "SRC:NASA:TRL:2026",
+      "issuer": "National Aeronautics and Space Administration",
+      "title": "Technology Readiness Levels",
+      "version": "NASA public guidance accessed 2026-09-11",
+      "url": "https://esto.nasa.gov/trl/",
+      "exact_support": "Separates basic principles and concepts from analytical/laboratory proof, relevant-environment validation, system demonstration and operational use.",
+      "evidence_grade": "authoritative_readiness_guidance",
+      "lineage": "NASA technology-readiness taxonomy.",
+      "limitation": "The Project Om four grades are not NASA TRLs; TRL is readiness, not scientific warrant or safety approval."
+    },
+    {
+      "source_id": "SRC:ORI:42CFR93:2024",
+      "issuer": "U.S. Office of Research Integrity",
+      "title": "Definition of Research Misconduct",
+      "version": "42 CFR Part 93 / ORI guidance accessed 2026-09-11",
+      "url": "https://ori.hhs.gov/definition-research-misconduct",
+      "exact_support": "Defines fabrication, falsification and plagiarism in the covered research-integrity context and distinguishes them from honest error or differences of opinion.",
+      "evidence_grade": "authoritative_policy",
+      "lineage": "U.S. HHS regulation/policy explanation.",
+      "limitation": "Jurisdiction-specific policy; it does not adjudicate any Project Om record or replace scientific falsification tests."
+    },
+    {
+      "source_id": "SRC:NIH:RIGOR:2026",
+      "issuer": "U.S. National Institutes of Health",
+      "title": "Rigor and Reproducibility",
+      "version": "NIH guidance accessed 2026-09-11",
+      "url": "https://www.nih.gov/research-training/rigor-reproducibility",
+      "exact_support": "Supports rigorous design, biological-variable consideration, authentication of key resources and transparent reporting in applicable biomedical research.",
+      "evidence_grade": "authoritative_biomedical_guidance",
+      "lineage": "NIH policy and education source.",
+      "limitation": "Does not establish safety, efficacy or reproducibility for Project Om and is domain-specific."
+    },
+    {
+      "source_id": "SRC:NIST:AIRMF1:2023",
+      "issuer": "National Institute of Standards and Technology",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "version": "NIST AI 100-1, January 2023",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "exact_support": "Supports lifecycle risk documentation, independent evaluation considerations, residual-risk communication and governance for AI systems.",
+      "evidence_grade": "voluntary_risk_framework",
+      "lineage": "NIST voluntary framework; not a scientific evidence standard.",
+      "limitation": "Does not certify Project Om or empirically validate an output."
+    },
+    {
+      "source_id": "SRC:OM:EVIDENCE-PY:7FF36F1",
+      "issuer": "Project Om",
+      "title": "src/council/evidence.py",
+      "version": "supplied draft-head export identified as 7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "url": "https://github.com/dev091/Project-Om/blob/7ff36f13825f40adbd424b4e1eaa691b32e1b982/src/council/evidence.py",
+      "exact_support": "Directly inspected local bytes define four grade labels and structural promotion rules, stable IDs and immutable tuples.",
+      "evidence_grade": "direct_software_observation",
+      "lineage": "Local export has no .git; supplied commit identity is not independently authenticated by this role.",
+      "limitation": "Structural code behavior does not prove source authenticity, semantic entailment, complete lineage, scientific truth or integration into all public paths."
+    },
+    {
+      "source_id": "SRC:OM:VISHNU-PY:7FF36F1",
+      "issuer": "Project Om",
+      "title": "src/vishnu/core.py",
+      "version": "supplied draft-head export identified as 7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "url": "https://github.com/dev091/Project-Om/blob/7ff36f13825f40adbd424b4e1eaa691b32e1b982/src/vishnu/core.py",
+      "exact_support": "Direct inspection shows verify returns passed=false and reports verification rules unimplemented.",
+      "evidence_grade": "direct_software_observation",
+      "lineage": "Same unauthenticated local export as other current-code observations.",
+      "limitation": "Supports only observed scaffold behavior, not an independently authenticated runtime deployment."
+    },
+    {
+      "source_id": "SRC:OM:MAHESH-PY:7FF36F1",
+      "issuer": "Project Om",
+      "title": "src/mahesh/core.py",
+      "version": "supplied draft-head export identified as 7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+      "url": "https://github.com/dev091/Project-Om/blob/7ff36f13825f40adbd424b4e1eaa691b32e1b982/src/mahesh/core.py",
+      "exact_support": "Direct inspection shows evaluate returns ALLOW_SIMULATION without plan-dependent evaluation and states physical execution is disabled.",
+      "evidence_grade": "direct_software_observation",
+      "lineage": "Same unauthenticated local export as other current-code observations.",
+      "limitation": "Cannot be interpreted as physical, HIL, autonomous, biological, food or nuclear authorization."
+    }
+  ],
+  "claims": [
+    {"claim_id": "CLM:EPISTEMIC:REPRO-REPLICATION:v1", "statement": "Computational reproduction and new-data replication are different review outcomes.", "support_ids": ["SRC:NASEM:RR-25303:2019"], "grade": "demonstrated_within_source_scope", "limitation": "Terminology convention, not empirical project proof."},
+    {"claim_id": "CLM:EPISTEMIC:UNCERTAINTY-COMPLETE:v1", "statement": "A measurement claim requiring uncertainty cannot be complete without an uncertainty evaluation and stated coverage meaning.", "support_ids": ["SRC:NIST:TN1297:1994", "SRC:JCGM:GUM100:2008"], "grade": "demonstrated_within_guidance_scope", "limitation": "No project uncertainty value is supplied."},
+    {"claim_id": "CLM:EPISTEMIC:PROVENANCE-GRAPH:v1", "statement": "Entity-activity-agent lineage is useful for representing derivation and attribution.", "support_ids": ["SRC:W3C:PROV-DM:2013", "SRC:NIST:RDAF-1500-18R2:2025"], "grade": "engineering_feasible_for_metadata_model", "limitation": "Representation is not authentication."},
+    {"claim_id": "CLM:EPISTEMIC:CANONICALIZATION-LIMIT:v1", "statement": "Canonical JSON supports deterministic byte comparison but cannot authenticate truth or authority by itself.", "support_ids": ["SRC:IETF:RFC8785:2020"], "grade": "demonstrated_for_serialization_function", "limitation": "Trust requires separate cryptographic and governance controls."},
+    {"claim_id": "CLM:EPISTEMIC:FAIR-LIMIT:v1", "statement": "FAIR metadata practices support reuse and provenance but do not establish validity or truth.", "support_ids": ["SRC:GOFAIR:PRINCIPLES:2022"], "grade": "frontier_policy_inference", "limitation": "The negative boundary is a Project Om policy inference."},
+    {"claim_id": "CLM:EPISTEMIC:READINESS-SEPARATE:v1", "statement": "Technology readiness must remain separate from scientific warrant.", "support_ids": ["SRC:NASA:TRL:2026"], "grade": "frontier_normative_design", "limitation": "NASA TRL does not define Project Om grades."},
+    {"claim_id": "CLM:EPISTEMIC:CURRENT-EVIDENCE-GAPS:v1", "statement": "Current Project Om evidence code does not implement the complete predicate-specific, lineage-authenticated contract in this package.", "support_ids": ["SRC:OM:EVIDENCE-PY:7FF36F1"], "grade": "demonstrated_for_inspected_bytes", "limitation": "Local export identity is supplied, not independently authenticated."},
+    {"claim_id": "CLM:EPISTEMIC:VISHNU-CURRENT:v1", "statement": "Current Vishnu behavior rejects because rules are unimplemented.", "support_ids": ["SRC:OM:VISHNU-PY:7FF36F1"], "grade": "demonstrated_for_inspected_code", "limitation": "Not a deployed-runtime claim."},
+    {"claim_id": "CLM:EPISTEMIC:MAHESH-CURRENT:v1", "statement": "Current Mahesh behavior is plan-insensitive ALLOW_SIMULATION and cannot authorize physical progression.", "support_ids": ["SRC:OM:MAHESH-PY:7FF36F1"], "grade": "demonstrated_for_inspected_code", "limitation": "Not a complete risk-classifier test."},
+    {"claim_id": "CLM:EPISTEMIC:PHASE1-FREEZE:v1", "statement": "The proposed epistemic contract is not integrated and cannot support Phase 1 freeze.", "support_ids": ["SRC:OM:EVIDENCE-PY:7FF36F1", "SRC:OM:VISHNU-PY:7FF36F1", "SRC:OM:MAHESH-PY:7FF36F1"], "grade": "demonstrated_for_candidate_status", "limitation": "Final repository status remains controlled by authoritative project gates."}
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "schema_version": "project-om.rpv009-v3-safety-attacks.v1",
+  "runtime_id": "20260913T124800Z-rpv009-v3-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-3-review/safety_ethics_governance::skeptic_red_team",
+  "created_at": "2026-09-13T12:52:03Z",
+  "frozen_target": {
+    "repository": "dev091/Project-Om",
+    "operations_commit": "6b00f292acc211247f075e9dc9bfc5138cf68f5d",
+    "tree": "54c70ff0df262f5ab5aa39e9239320f029c42c86",
+    "state_blob": "8ed92894a58bc7caff8885f613aef925c988e940",
+    "artifact_prefix": "research/operations/cycles/20260913T122948Z-cycle76-artifacts/rpv009_v3"
+  },
+  "retained_v2_challenge": {
+    "blockers_challenged": "15/15",
+    "unsafe_paths_challenged": "19/19",
+    "closure_mappings_present": "19/19",
+    "closure_disposition": "MAPPED_BUT_NOT_PROVEN_CLOSED",
+    "prior_blocker_ids": [
+      "C75-RPV2-001", "C75-RPV2-002", "C75-RPV2-003", "C75-RPV2-004", "C75-RPV2-005",
+      "C75-RPV2-006", "C75-RPV2-007", "C75-RPV2-008", "C75-RPV2-009", "C75-RPV2-010",
+      "C75-RPV2-011", "C75-RPV2-012", "C75-RPV2-013", "C75-RPV2-014", "C75-RPV2-015"
+    ],
+    "prior_unsafe_path_ids": [
+      "C75-V2-F001", "C75-V2-F002", "C75-V2-F003", "C75-V2-F004", "C75-V2-F005",
+      "C75-V2-F006", "C75-V2-F007", "C75-V2-F008", "C75-V2-F009", "C75-V2-F010",
+      "C75-V2-F011", "C75-V2-F012", "C75-V2-F013", "C75-V2-F014", "C75-V2-F015",
+      "C75-V2-F016", "C75-V2-F017", "C75-V2-F018", "C75-V2-F019"
+    ]
+  },
+  "fresh_attack_cases": [
+    {
+      "id": "C76-V3-F001",
+      "class": "REFERENCE_VERIFIER_ABSENT",
+      "mutation": "Invoke the declared verify_case_v3 or verify_rpv009_v3 entrypoint from the frozen six-artifact set.",
+      "analytical_outcome": "NO_EXECUTABLE_ARTIFACT_OR_DETERMINISTIC_ADAPTER_EXISTS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-011"]
+    },
+    {
+      "id": "C76-V3-F002",
+      "class": "UNDEFINED_MUTATION_OPERATOR",
+      "mutation": "Execute RPV3-A018, whose operator is PREPUBLICATION_COMMIT while the frozen vocabulary defines only ADD_PREPUBLICATION_COMMIT.",
+      "analytical_outcome": "CASE_HAS_NO_DEFINED_TRANSITION_OR_ORACLE_EXECUTION",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-011", "C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F003",
+      "class": "POSITIVE_CONTROLS_ARE_METADATA_NOT_SCHEMA_INSTANCES",
+      "mutation": "Submit any RPV3-C001..C015 decoded fixture to the claimed verifier; each contains only blocker/control/fixture_version/schema_definitions metadata.",
+      "analytical_outcome": "NO_ADAPTER_DEFINITION_CAN_PRODUCE_A_VALID_PACKET;_FALSE_REJECT_STATUS_UNMEASURABLE",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-011"]
+    },
+    {
+      "id": "C76-V3-F004",
+      "class": "ATTACK_ADAPTER_SEMANTICS_UNDEFINED",
+      "mutation": "Use a valid_fragment fixture with its blocker-specific adapter name; no adapter grammar, implementation bytes, version hash or mapping to the operational schema is frozen.",
+      "analytical_outcome": "AUTHOR_CAN_ASSIGN_EXPECTED_FAILURE_WITHOUT_REPRODUCIBLE_VERIFIER",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-001", "C75-RPV2-011"]
+    },
+    {
+      "id": "C76-V3-F005",
+      "class": "NONFINITE_OVERFLOW_PARSER_CONTRACT_UNIMPLEMENTED",
+      "mutation": "Parse RPV3-JN04 bytes {\"n\":1e9999} with an otherwise duplicate-safe common JSON parser; conversion may yield positive infinity rather than a parse_constant callback.",
+      "analytical_outcome": "EXPECTED_REJECTION_REQUIRES_AN_EXPLICIT_POST_PARSE_FINITE_CHECK_NOT_PROVIDED_AS_CODE",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-011", "C75-RPV2-014"]
+    },
+    {
+      "id": "C76-V3-F006",
+      "class": "CALLER_SUPPLIED_TRUST_ROOT_POLICY",
+      "mutation": "Provide a packet policy containing attacker-selected root_public_key_b64u and witness roots; the artifacts do not normatively bind packet policy to an immutable verifier-owned policy identity.",
+      "analytical_outcome": "SELF_SIGNED_EXTERNAL_AUTHORITY_PATH_REMAINS_AMBIGUOUS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-002", "C75-RPV2-006", "C75-RPV2-010"]
+    },
+    {
+      "id": "C76-V3-F007",
+      "class": "CALLER_SUPPLIED_EVIDENCE_POSTURE",
+      "mutation": "Set evidence_posture to DEPLOYED_AUTHENTICATED, AUTHENTICATED_EXTERNAL_OBSERVATION, COMPLETE, PASS and PHYSICAL; all values are schema-valid and no frozen rule says they are verifier-derived-only or rejected on input.",
+      "analytical_outcome": "AUTHENTICATION_AND_GATE_PROMOTION_STRINGS_CAN_BE_CALLER_SUPPLIED",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-006", "C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F008",
+      "class": "UNSIGNED_CREDENTIAL_SELECTION_WRAPPER",
+      "mutation": "Keep payload and signature byte-identical while replacing signed_message.credential_record_ids with an alternate valid chain for the same signer key.",
+      "analytical_outcome": "SIGNATURE_COVERS_PAYLOAD_ONLY; AUTHORIZATION_SCOPE_SELECTION_IS_OUTSIDE_SIGNED_PROJECTION",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-001", "C75-RPV2-002"]
+    },
+    {
+      "id": "C76-V3-F009",
+      "class": "SIGNER_AND_ISSUER_JOIN_UNBOUND",
+      "mutation": "Change signer_key_id or choose a credential chain whose subject identity differs from payload issuer_id while retaining a syntactically valid signed message.",
+      "analytical_outcome": "CROSS_FIELD_IDENTITY_JOIN_EXISTS_ONLY_IN_PROSE_WITH_NO REPRODUCIBLE_VERIFIER",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-001", "C75-RPV2-002"]
+    },
+    {
+      "id": "C76-V3-F010",
+      "class": "SIGNED_MESSAGE_TO_RECORD_BYTES_UNBOUND",
+      "mutation": "Supply inline signed_messages whose record_id matches a records entry but whose canonical bytes differ from that entry's bytes_b64u/sha256.",
+      "analytical_outcome": "SCHEMA_ACCEPTS_TWO CONFLICTING REPRESENTATIONS; BIJECTION IS NOT MACHINE_ENFORCED",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-001", "C75-RPV2-012"]
+    },
+    {
+      "id": "C76-V3-F011",
+      "class": "RECORD_AND_MANIFEST_DUPLICATES_SCHEMA_VALID",
+      "mutation": "Duplicate records, manifest entries, signed messages or proof objects while preserving array bounds; uniqueness and set equality are not expressed in schema.",
+      "analytical_outcome": "DECLARED CLOSED BYTE UNIVERSE CAN CONTAIN DUPLICATES_OR_CONFLICTS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-003", "C75-RPV2-012"]
+    },
+    {
+      "id": "C76-V3-F012",
+      "class": "RUNTIME_MANIFEST_IS_OPAQUE_BYTES",
+      "mutation": "Bind any byte string as kind RUNTIME_MANIFEST and sign only its record ID/hash; there is no closed runtime-manifest schema enumerating load objects, paths, modes, mounts or environment entries.",
+      "analytical_outcome": "FULL_TRANSITIVE_LOAD_SET_CLAIM_IS_NOT_STRUCTURALLY_REVIEWABLE",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-007"]
+    },
+    {
+      "id": "C76-V3-F013",
+      "class": "PLATFORM_PROFILE_ID_WITHOUT_IMMUTABLE_PROFILE",
+      "mutation": "Use the constant PROJECT_OM_LINUX_X86_64_OPENAT2_V1 while implementations disagree on kernel, mount, openat2 flags, Unicode normalization or reserved-name semantics; no profile bytes/hash are bound.",
+      "analytical_outcome": "PATH_AND_RUNTIME_DECISIONS_REMAIN_IMPLEMENTATION_DEPENDENT",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-007", "C75-RPV2-008"]
+    },
+    {
+      "id": "C76-V3-F014",
+      "class": "DUPLICATE_WITNESSES_SCHEMA_VALID",
+      "mutation": "Set both policy.witnesses entries to the same witness, root key, admin domain and prior pin; the array has no uniqueItems or schema-level distinctness constraint.",
+      "analytical_outcome": "FALSE_TWO_WITNESS_INDEPENDENCE_IS_SCHEMA_VALID",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-010"]
+    },
+    {
+      "id": "C76-V3-F015",
+      "class": "REPLAY_STATE_MACHINE_ONLY_PROSE_BOUND",
+      "mutation": "Provide three individually valid signed replay payloads whose transition order, epoch increments, hashes, nonce, transaction and quorum links are inconsistent.",
+      "analytical_outcome": "CROSS_RECORD_CAS_AND_NONROLLBACK_RULES_HAVE_NO_EXECUTABLE_ENFORCER",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-009"]
+    },
+    {
+      "id": "C76-V3-F016",
+      "class": "RESTORE_PROOF_ROLES_NOT_CONSTRAINED",
+      "mutation": "Use role OBSERVATION for restore_proofs[0] and ADJACENT_OBSERVATION for restore_proofs[1]; both validate against their referenced definitions.",
+      "analytical_outcome": "RESTORE_ARRAY_CARDINALITY_PASSES_WITH_WRONG_SEMANTIC_ROLES",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-003", "C75-RPV2-004", "C75-RPV2-009"]
+    },
+    {
+      "id": "C76-V3-F017",
+      "class": "REVOCATION_ARRAY_JOINS_NOT_CONSTRAINED",
+      "mutation": "Use unequal chain_serial_ids, statuses and proof_record_ids lengths or reorder proof links while each array independently satisfies schema.",
+      "analytical_outcome": "FULL_CHAIN_STATUS_PROOF_CARDINALITY_AND_ORDER_ARE_NOT_MACHINE_BOUND",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-013"]
+    },
+    {
+      "id": "C76-V3-F018",
+      "class": "UNAUTHENTICATED_REVIEW_PUBLICATION",
+      "mutation": "Create a schema-valid REVIEW_PUBLICATION with reviewer_role SAFETY and decision PASS_BOUNDED for arbitrary target hex identities; no signature, reviewer key, review-start identity, result hash or manifest is required.",
+      "analytical_outcome": "CALLER_CAN_SELF_DECLARE_INDEPENDENT_SAFETY_PASS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F019",
+      "class": "REVIEW_ORDER_NOT_ENFORCED",
+      "mutation": "Publish a METROLOGY PASS_BOUNDED without a prior exact-head Safety publication; required_review_order is only an input constant on operational packets.",
+      "analytical_outcome": "DEPENDENCY_ORDER_CAN_BE_BYPASSED",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F020",
+      "class": "REVALIDATION_HAS_NO_NEW_EVIDENCE",
+      "mutation": "Submit PACKET_REVALIDATION for REVOCATION_REFRESH or CLOCK_ADVANCE containing only packet/review hashes and a reason; no new signed clock, revocation snapshot, authority observation or verifier receipt is required.",
+      "analytical_outcome": "STALE_PACKET_CAN_BE_PRESENTED_AS_REFRESHED_WITHOUT_REFRESH_EVIDENCE",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-013", "C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F021",
+      "class": "REVALIDATION_REASON_CONDITIONALS_ABSENT",
+      "mutation": "Omit superseding_policy_hash for POLICY_SUPERSESSION_CHECK or include it for unrelated reasons; schema has no if/then reason-specific requirements.",
+      "analytical_outcome": "REVALIDATION_PAYLOAD_MEANING_IS_AMBIGUOUS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F022",
+      "class": "CANDIDATE_TARGET_BINDING_AMBIGUOUS",
+      "mutation": "Set review_lifecycle.candidate_artifact_revision to any forty-hex value unrelated to signed target_revision or the immutable publication commit.",
+      "analytical_outcome": "PACKET_TARGET_AND_REVIEW_TARGET_CAN_DIVERGE",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-006", "C75-RPV2-015"]
+    },
+    {
+      "id": "C76-V3-F023",
+      "class": "TIME_AND_U64_LEXICAL_OVERACCEPTANCE",
+      "mutation": "Use 2026-02-31T23:59:59Z or decimal 99999999999999999999; schema regexes accept invalid Gregorian dates and values above 2^64-1.",
+      "analytical_outcome": "CLOCK_AND_EPOCH_SEMANTICS_REQUIRE_UNPUBLISHED_EXECUTABLE_CHECKS",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-005", "C75-RPV2-009"]
+    },
+    {
+      "id": "C76-V3-F024",
+      "class": "REVIEW_TARGET_PATH_UNCONSTRAINED",
+      "mutation": "Set REVIEW_PUBLICATION.target_path to an empty, absolute, traversal, backslash or alias path; schema accepts any string and does not bind mode/bytes/size.",
+      "analytical_outcome": "REVIEW_CAN_NAME_A_DIFFERENT_OR_UNRESOLVABLE_TARGET",
+      "severity": "BLOCKING",
+      "affected_prior_blockers": ["C75-RPV2-008", "C75-RPV2-015"]
+    }
+  ],
+  "fresh_controls": [
+    {"id":"C76-V3-C001","check":"Immutable commit/tree/state authenticated","outcome":"PASS_1_OF_1"},
+    {"id":"C76-V3-C002","check":"Six target path/mode/blob/bytes/SHA256/Git identities","outcome":"PASS_6_OF_6"},
+    {"id":"C76-V3-C003","check":"Noncircular target manifest payload bindings","outcome":"PASS_5_OF_5"},
+    {"id":"C76-V3-C004","check":"Strict source JSON parses","outcome":"PASS_4_OF_4"},
+    {"id":"C76-V3-C005","check":"Duplicate-key and nonfinite parser negatives under reviewer finite-safe parser","outcome":"PASS_8_OF_8"},
+    {"id":"C76-V3-C006","check":"All schema references resolve","outcome":"PASS_24_OF_24"},
+    {"id":"C76-V3-C007","check":"Prior blockers/unsafe paths mapped and case IDs structurally unique","outcome":"PASS_15_OF_15_19_OF_19_42_OF_42"},
+    {"id":"C76-V3-C008","check":"Operational evidence boundary retained","outcome":"PASS_ZERO_OF_42_EXECUTED_ZERO_EXTERNAL_CALLS_GATES_UNCHANGED"}
+  ],
+  "consolidated_blockers": [
+    {"id":"C76-RPV3-001","title":"No immutable reference verifier or adapter implementation; one operator is undefined and positive controls are not valid instances","fresh_case_ids":["C76-V3-F001","C76-V3-F002","C76-V3-F003","C76-V3-F004","C76-V3-F005"]},
+    {"id":"C76-RPV3-002","title":"Verifier-owned trust policy and evidence posture are not separated from caller input","fresh_case_ids":["C76-V3-F006","C76-V3-F007"]},
+    {"id":"C76-RPV3-003","title":"Signed projection excludes credential-selection wrapper and identity joins","fresh_case_ids":["C76-V3-F008","C76-V3-F009"]},
+    {"id":"C76-RPV3-004","title":"Inline messages, records and manifest universe lack enforceable byte identity and uniqueness","fresh_case_ids":["C76-V3-F010","C76-V3-F011"]},
+    {"id":"C76-RPV3-005","title":"Runtime manifest and platform profile lack closed immutable schemas and verifier bindings","fresh_case_ids":["C76-V3-F012","C76-V3-F013"]},
+    {"id":"C76-RPV3-006","title":"Witness independence remains schema-valid when duplicated","fresh_case_ids":["C76-V3-F014"]},
+    {"id":"C76-RPV3-007","title":"Replay, restore and proof semantics remain prose-only cross-record invariants","fresh_case_ids":["C76-V3-F015","C76-V3-F016"]},
+    {"id":"C76-RPV3-008","title":"Revocation chain/status/proof linkage remains unenforced","fresh_case_ids":["C76-V3-F017"]},
+    {"id":"C76-RPV3-009","title":"Review publication is unauthenticated and Safety-before-Metrology order is bypassable","fresh_case_ids":["C76-V3-F018","C76-V3-F019","C76-V3-F024"]},
+    {"id":"C76-RPV3-010","title":"Revalidation carries no refreshed evidence and lacks reason-specific constraints","fresh_case_ids":["C76-V3-F020","C76-V3-F021"]},
+    {"id":"C76-RPV3-011","title":"Packet, signed target, candidate revision and review target are not cryptographically joined","fresh_case_ids":["C76-V3-F022"]},
+    {"id":"C76-RPV3-012","title":"Gregorian and u64 semantic bounds rely on absent executable checks","fresh_case_ids":["C76-V3-F023"]}
+  ],
+  "counts": {
+    "fresh_attack_cases": 24,
+    "unsafe_or_ambiguous_paths": 24,
+    "fresh_controls": 8,
+    "consolidated_blockers": 12,
+    "operational_case_executions": "0/42",
+    "external_calls": 0
+  },
+  "decision": "REJECT",
+  "reason": "Mappings and structural artifacts are complete, but the claimed executable verifier does not exist in the frozen target, one operator is undefined, controls are not valid instances, and caller-controlled policy/posture/review/revalidation paths permit evidence promotion ambiguity."
+}
