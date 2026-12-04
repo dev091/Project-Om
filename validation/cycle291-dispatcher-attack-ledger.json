@@ -1,0 +1,36 @@
+{
+  "candidate": "cycle291-exact-revision-dispatcher",
+  "cases": [
+    "absent-trigger",
+    "optional-input",
+    "short-sha",
+    "mixed-case-sha",
+    "branch-fetch",
+    "unsafe-interpolation",
+    "write-permission",
+    "missing-candidate-head-equality",
+    "missing-readiness",
+    "missing-workflow-identity",
+    "cancel-in-progress",
+    "artifact-omission",
+    "commented-head-equalities",
+    "commented-remote-head-proof",
+    "commented-credential-scrub",
+    "job-level-write-permission",
+    "masked-authority-command",
+    "commented-artifact-control",
+    "dead-comment-concurrency"
+  ],
+  "expected": {
+    "attacks": 19,
+    "rejected": 19,
+    "false_accepts": 0,
+    "false_rejects": 0
+  },
+  "prior_rejection": {
+    "cycle": 290,
+    "operations_commit": "ec58eccf487f1e965aa36e2791add4597be6fee1",
+    "verdict": "REJECT_RETAINED"
+  },
+  "scope": "static semantic workflow validation only; not execution, scientific acceptance, or Phase 1 acceptance"
+}
