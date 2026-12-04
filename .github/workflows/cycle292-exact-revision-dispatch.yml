@@ -1,0 +1,168 @@
+name: Cycle 292 typed authorized exact-revision evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_revision:
+        description: Exact repository-authorized 40-character lowercase commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cycle292-exact-revision-${{ inputs.candidate_revision }}
+  cancel-in-progress: false
+
+jobs:
+  exact-revision-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CANDIDATE_REVISION: ${{ inputs.candidate_revision }}
+      DISPATCH_REPOSITORY: ${{ github.repository }}
+      DISPATCH_REF: ${{ github.ref }}
+      DISPATCH_WORKFLOW_SHA: ${{ github.workflow_sha }}
+      EVIDENCE: ${{ runner.temp }}/cycle292-evidence
+      PYTHONPYCACHEPREFIX: ${{ runner.temp }}/cycle292-pycache-${{ inputs.candidate_revision }}
+    steps:
+      - name: Checkout reviewed dispatcher from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Authenticate typed default-branch dispatcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$PYTHONPYCACHEPREFIX"
+          exec > >(tee -a "$EVIDENCE/dispatcher.log") 2>&1
+          export CHECKOUT_HEAD="$(git rev-parse HEAD)"
+          export CHECKOUT_TREE="$(git rev-parse HEAD^{tree})"
+          export REMOTE_MAIN="$(git ls-remote --exit-code --heads origin refs/heads/main | awk 'NR == 1 { print $1 }')"
+          git fetch --no-tags origin refs/heads/om-research-operations:refs/remotes/origin/om-research-operations
+          operations_head="$(git rev-parse refs/remotes/origin/om-research-operations)"
+          python scripts/cycle292_authority.py dispatcher --operations-head "$operations_head" --output "$EVIDENCE/dispatcher-authority-proof.json"
+          printf '%s\n' "$operations_head" > "$EVIDENCE/operations-head.txt"
+
+      - name: Validate immutable candidate request and dispatcher structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          python scripts/validate_cycle292_dispatcher.py .github/workflows/cycle292-exact-revision-dispatch.yml
+          printf '%s\n' "$CANDIDATE_REVISION" > "$EVIDENCE/requested-revision.txt"
+
+      - name: Fetch exact branch-head candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-remote --exit-code --heads origin | awk -v sha="$CANDIDATE_REVISION" '$1 == sha { found=1 } END { exit !found }'
+          git fetch --no-tags --depth=1 origin "$CANDIDATE_REVISION"
+          resolved_head="$(git rev-parse "$CANDIDATE_REVISION^{commit}")"
+          test "$resolved_head" = "$CANDIDATE_REVISION"
+          resolved_tree="$(git rev-parse "$CANDIDATE_REVISION^{tree}")"
+          operations_head="$(tr -d '\n' < "$EVIDENCE/operations-head.txt")"
+          python scripts/cycle292_authority.py candidate --operations-head "$operations_head" --revision "$CANDIDATE_REVISION" --resolved-head "$resolved_head" --tree "$resolved_tree" --output "$EVIDENCE/candidate-authority-proof.json"
+          printf '%s\n' "$resolved_tree" > "$EVIDENCE/authenticated-tree.txt"
+
+      - name: Checkout authenticated candidate and irrevocably scrub credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout --detach "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_REVISION"
+          test "$(git rev-parse HEAD^{tree})" = "$(tr -d '\n' < "$EVIDENCE/authenticated-tree.txt")"
+          git config --local --unset-all http.https://github.com/.extraheader
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          git status --porcelain=v1 --untracked-files=all > "$EVIDENCE/pre-status.txt"
+          test ! -s "$EVIDENCE/pre-status.txt"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install candidate dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          python -m pip install -r requirements.txt 2>&1 | tee "$EVIDENCE/install.log"
+
+      - name: Compile and startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          python -m compileall -q src examples 2>&1 | tee "$EVIDENCE/compile.log"
+          python -c 'from src.council.api import app; assert app is not None; print("startup import PASS")' 2>&1 | tee "$EVIDENCE/startup.log"
+
+      - name: Focused trust and workbench gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          python -m unittest tests.test_repository_trust tests.test_cycle255_controller_cache tests.test_cycle255_workflow_identity tests.test_cycle256_candidate_only_evidence tests.test_cycle258_focused_targets -v 2>&1 | tee "$EVIDENCE/trust-focused.log"
+          python -m unittest tests.test_protected_evaluation tests.test_operations_receipt tests.test_workbench -v 2>&1 | tee "$EVIDENCE/workbench-focused.log"
+
+      - name: Focused PNA evidence water and parallel gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          python -m unittest tests.test_pna_contract tests.test_evidence_contract tests.test_evidence_redteam_cycle8 tests.test_operations tests.test_water_reference -v 2>&1 | tee "$EVIDENCE/pna-evidence-water.log"
+          python -m unittest tests.test_parallel_executor tests.test_phase1_combined tests.test_phase1_parallel_combined -v 2>&1 | tee "$EVIDENCE/parallel-integration.log"
+
+      - name: Golden water byte comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          tmp="$RUNNER_TEMP/cycle292-water.json"
+          python -m src.simulation.water_reference > "$tmp"
+          cmp --silent "$tmp" research/cycles/2026-09-10-water-reference-output.json
+          sha256sum "$tmp" research/cycles/2026-09-10-water-reference-output.json | tee "$EVIDENCE/water-golden.sha256"
+
+      - name: Full combined repository gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          python scripts/cycle292_authority.py credentials
+          python -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$EVIDENCE/full-suite.log"
+
+      - name: Capture clean state
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          git status --porcelain=v1 --untracked-files=all > "$EVIDENCE/dirty-input.txt"
+
+      - name: Atomically finalize evidence
+        if: ${{ always() }}
+        shell: bash
+        env:
+          PRIOR_JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python scripts/cycle292_finalize.py --evidence "$EVIDENCE" --prior-status "$PRIOR_JOB_STATUS" --dirty-file "$EVIDENCE/dirty-input.txt" --required dispatcher-authority-proof.json --required candidate-authority-proof.json --required requested-revision.txt --required authenticated-tree.txt
+
+      - name: Upload immutable exact-revision evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycle292-exact-revision-evidence-${{ inputs.candidate_revision }}
+          path: ${{ runner.temp }}/cycle292-evidence
+          if-no-files-found: error
+          retention-days: 90
