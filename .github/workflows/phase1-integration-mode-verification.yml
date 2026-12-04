@@ -1,0 +1,211 @@
+name: Phase 1 Integration Mode Runtime-Closed Verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/phase1-integration-mode-verification.yml
+      - tools/verify_phase1_integration_mode_contract.py
+      - tests/test_phase1_integration_repository_verifier.py
+      - validation/phase1-integration-mode-contract.json
+      - validation/phase1-integration-mode-contract.md
+      - validation/integration-manifests/**
+permissions:
+  contents: read
+jobs:
+  repository-and-runtime-closed-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact pull-request head with complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - name: Acquire exact CPython source and build trusted bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR=/tmp/project-om-phase1-integration-cycle200
+          RUNTIME_DIR="$AUDIT_DIR/runtime"
+          rm -rf "$AUDIT_DIR"
+          mkdir -p "$RUNTIME_DIR"
+          python -I -S -B - "$RUNTIME_DIR/Python-3.12.14.tar.xz" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from urllib.request import urlopen
+          destination = Path(sys.argv[1])
+          raw = urlopen(
+              'https://www.python.org/ftp/python/3.12.14/Python-3.12.14.tar.xz',
+              timeout=60,
+          ).read(20820301)
+          if (
+              destination.name != 'Python-3.12.14.tar.xz'
+              or len(raw) != 20820300
+              or sha256(raw).hexdigest()
+                 != '5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a'
+          ):
+              raise SystemExit('CPYTHON_SOURCE_ARCHIVE_IDENTITY_MISMATCH')
+          destination.write_bytes(raw)
+          print(len(raw), sha256(raw).hexdigest())
+          PY
+          cat > "$AUDIT_DIR/trusted-bootstrap.py" <<'PY'
+          """Workflow-bound source snapshot and exact-byte execution bootstrap."""
+          import sys
+
+          MAX_SOURCE_BYTES = 4 * 1024 * 1024
+          MAX_TOTAL_BYTES = 32 * 1024 * 1024
+          executed_raw = {}
+          recorded = 0
+
+          def audit_hook(event, arguments):
+              global recorded
+              if event != "compile" or len(arguments) < 2:
+                  return
+              source, filename = arguments[:2]
+              if type(filename) is not str or not filename.endswith(".py"):
+                  return
+              if type(source) is str:
+                  raw = source.encode("utf-8")
+              elif type(source) is bytes:
+                  raw = source
+              else:
+                  return
+              if len(raw) > MAX_SOURCE_BYTES:
+                  raise RuntimeError("EXECUTED_SOURCE_BUDGET_EXCEEDED")
+              recorded += len(raw)
+              if recorded > MAX_TOTAL_BYTES:
+                  raise RuntimeError("EXECUTED_SOURCE_TOTAL_BUDGET_EXCEEDED")
+              values = executed_raw.setdefault(filename, [])
+              if raw not in values:
+                  values.append(raw)
+
+          sys.addaudithook(audit_hook)
+          prebootstrap = tuple(sys.modules)
+
+          import hashlib
+          import importlib.machinery
+          import importlib.util
+          from pathlib import Path
+
+          AUDIT_ROOT = Path("/tmp/project-om-phase1-integration-cycle200")
+          REPOSITORY = Path.cwd().resolve(strict=True)
+          SOURCE_PATHS = (
+              "tests/test_phase1_integration_repository_verifier.py",
+              "tools/verify_phase1_integration_mode_contract.py",
+          )
+
+          def identity(raw):
+              return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+          baseline_raw = {}
+          baseline = {}
+          for relative in SOURCE_PATHS:
+              raw = (REPOSITORY / relative).read_bytes()
+              if len(raw) > MAX_SOURCE_BYTES:
+                  raise SystemExit("BOOTSTRAP_SOURCE_BUDGET_EXCEEDED")
+              baseline_raw[relative] = raw
+              baseline[relative] = identity(raw)
+
+          startup = {}
+          for module_name in prebootstrap:
+              module = sys.modules.get(module_name)
+              file_value = getattr(module, "__file__", None)
+              if type(file_value) is str and file_value.endswith(".py"):
+                  path = Path(file_value).resolve(strict=True)
+                  startup[str(path)] = identity(path.read_bytes())
+
+          sys._project_om_source_baseline = baseline
+          sys._project_om_executed_source_records = executed_raw
+          sys._project_om_startup_source_baseline = startup
+          bootstrap_path = Path(__file__).resolve(strict=True)
+          sys._project_om_trusted_bootstrap = {
+              "path": str(bootstrap_path),
+              **identity(bootstrap_path.read_bytes()),
+          }
+
+          def load_exact(name, relative):
+              path = (REPOSITORY / relative).resolve(strict=True)
+              loader = importlib.machinery.SourceFileLoader(name, str(path))
+              spec = importlib.util.spec_from_file_location(name, path, loader=loader)
+              if spec is None:
+                  raise SystemExit("BOOTSTRAP_SPEC_CREATION_FAILED")
+              module = importlib.util.module_from_spec(spec)
+              sys.modules[name] = module
+              code = compile(baseline_raw[relative], str(path), "exec", dont_inherit=True)
+              exec(code, module.__dict__)
+              return module
+
+          if len(sys.argv) < 2 or sys.argv[1] not in {"test", "verify"}:
+              raise SystemExit("usage: trusted-bootstrap.py {test|verify} ...")
+          if sys.argv[1] == "test":
+              import unittest
+              module = load_exact(
+                  "_project_om_integration_tests",
+                  "tests/test_phase1_integration_repository_verifier.py",
+              )
+              result = unittest.TextTestRunner(verbosity=2).run(
+                  unittest.defaultTestLoader.loadTestsFromModule(module)
+              )
+              raise SystemExit(0 if result.wasSuccessful() else 1)
+
+          verifier = load_exact(
+              "_project_om_integration_verifier",
+              "tools/verify_phase1_integration_mode_contract.py",
+          )
+          sys.argv = [
+              "tools/verify_phase1_integration_mode_contract.py",
+              *sys.argv[2:],
+          ]
+          raise SystemExit(verifier.main())
+          PY
+          sha256sum "$AUDIT_DIR/trusted-bootstrap.py"             | tee "$AUDIT_DIR/trusted-bootstrap.sha256"
+      - name: Run bounded adversarial regressions twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR=/tmp/project-om-phase1-integration-cycle200
+          for seed in 23 424242; do
+            PYTHONHASHSEED="$seed" python -I -S -B               -X pycache_prefix="$AUDIT_DIR/runtime-pycache"               "$AUDIT_DIR/trusted-bootstrap.py" test
+          done
+      - name: Verify repository objects and executed runtime twice
+        env:
+          CANDIDATE_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIT_DIR=/tmp/project-om-phase1-integration-cycle200
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_HEAD"
+          for seed in 17 8675309; do
+            PYTHONHASHSEED="$seed" python -I -S -B               -X pycache_prefix="$AUDIT_DIR/runtime-pycache"               "$AUDIT_DIR/trusted-bootstrap.py" verify               --repo .               --contract validation/phase1-integration-mode-contract.json               --candidate-head "$CANDIDATE_HEAD"               --receipt "$AUDIT_DIR/receipt-$seed.json"
+          done
+          cmp "$AUDIT_DIR/receipt-17.json" "$AUDIT_DIR/receipt-8675309.json"
+          sha256sum "$AUDIT_DIR/receipt-17.json"             | tee "$AUDIT_DIR/receipt.sha256"
+          git archive --format=tar --output="$AUDIT_DIR/exact-inputs.tar" HEAD             .github/workflows/phase1-integration-mode-verification.yml             tools/verify_phase1_integration_mode_contract.py             tests/test_phase1_integration_repository_verifier.py             validation/phase1-integration-mode-contract.json             validation/phase1-integration-mode-contract.md             validation/integration-manifests
+          sha256sum "$AUDIT_DIR/exact-inputs.tar"             | tee "$AUDIT_DIR/exact-inputs.sha256"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Upload non-authoritative review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase1-integration-runtime-${{ github.event.pull_request.head.sha }}
+          path: /tmp/project-om-phase1-integration-cycle200/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove transient audit material
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/project-om-phase1-integration-cycle200
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          git diff --exit-code
+          git diff --cached --exit-code
