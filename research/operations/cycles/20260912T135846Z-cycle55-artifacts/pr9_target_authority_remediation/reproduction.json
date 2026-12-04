@@ -1,0 +1,27 @@
+{
+  "schema_version": "project-om-c55-prefx-reproduction-v1",
+  "executed_at": "2026-09-12T14:01:13.873666Z",
+  "target_revision": "7793188bc49f7382dd6df85460940969430733b0",
+  "target_tree": "10426611482b8d05121f0d444a863e75536f3f9e",
+  "cases": [
+    {
+      "case": "F01_TARGET_REF_AND_HEAD_SAME_TREE_MOVE",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case": "F02_TARGET_REF_AND_HEAD_CHANGED_TREE_MOVE",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    },
+    {
+      "case": "F03_LOCAL_INSTEADOF_ORIGIN_SPOOF",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "unsafe_accept": true
+    }
+  ],
+  "summary": "3/3 prior blocking attacks reproduced before editing"
+}

@@ -1,0 +1,143 @@
+{
+  "accessed_at": "2026-09-11T21:05:35.309Z",
+  "acceptance_criteria": [
+    "Authenticate main 9a6265a503dcaf2e56298927355859e9e8aa6b9c and review head 7ff36f13825f40adbd424b4e1eaa691b32e1b982.",
+    "Verify predecessor report bytes against the five recorded SHA-256 values.",
+    "Rerun the narrow water controls and PNA negative attacks without changing fixtures; report every acceptance, rejection and error.",
+    "Preserve isotope and nuclide status as UNRESOLVED unless sample-linked calibrated evidence exists.",
+    "Return an actual terminal role report with run identity, timestamps, source/run provenance, uncertainties, dissent and falsification conditions.",
+    "Apply Vishnu and Mahesh; do not infer practical creation, physical execution or contract freeze from arithmetic or software replay."
+  ],
+  "authoritative_source_recheck": [
+    {
+      "access_date": "2026-09-11",
+      "evidence_grade": "A2 authoritative evaluated table",
+      "id": "SRC:PNA:RECOVERY:CIAAW-SAW-2024",
+      "scope": "Normal-material standard atomic weights; not a sample assay.",
+      "supported_quantities": {
+        "H_atomic_number": 1,
+        "H_standard_atomic_weight_interval": [1.00784, 1.00811],
+        "O_atomic_number": 8,
+        "O_standard_atomic_weight_interval": [15.99903, 15.99977],
+        "units": "dimensionless"
+      },
+      "url": "https://ciaaw.org/atomic-weights.htm"
+    },
+    {
+      "access_date": "2026-09-11",
+      "evidence_grade": "A2 authoritative evaluated table",
+      "id": "SRC:PNA:RECOVERY:CIAAW-ISO-2024",
+      "scope": "Representative normal-material isotope-composition intervals; not Project Om feed or product measurements.",
+      "supported_quantities": {
+        "H-1_amount_fraction": [0.99972, 0.99999],
+        "H-2_amount_fraction": [0.00001, 0.00028],
+        "O-16_amount_fraction": [0.99738, 0.99776],
+        "O-17_amount_fraction": [0.000367, 0.0004],
+        "O-18_amount_fraction": [0.00187, 0.00222],
+        "units": "mol/mol (dimensionless)"
+      },
+      "url": "https://ciaaw.org/isotopic-abundances.htm"
+    },
+    {
+      "access_date": "2026-09-11",
+      "evidence_grade": "A2 authoritative evaluated database",
+      "id": "SRC:PNA:RECOVERY:NIST-H-O",
+      "scope": "Nuclide relative atomic masses and representative compositions; not sample-specific evidence.",
+      "urls": [
+        "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+        "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O"
+      ]
+    },
+    {
+      "access_date": "2026-09-11",
+      "evidence_grade": "A0 defining SI standard",
+      "id": "SRC:PNA:RECOVERY:BIPM-MOLE",
+      "scope": "Defines exact entity count per mole; does not establish sample isotope composition or physical yield.",
+      "supported_quantities": {
+        "Avogadro_constant": "6.02214076e23 mol^-1",
+        "exact": true
+      },
+      "url": "https://www.bipm.org/en/si-base-units/mole"
+    }
+  ],
+  "checks": {
+    "failed_record_is_terminal": true,
+    "failed_record_output_is_null": true,
+    "failed_record_output_sha256_is_null": true,
+    "failed_record_preserved": true,
+    "live_or_running_owner_found": false,
+    "predecessor_hashes_verified": "5/5",
+    "scientific_result_returned_by_failed_run": false,
+    "synthesis_dependency_ready": false
+  },
+  "cycle_id": "20260911T210535Z",
+  "decision": "QUEUE_NEW_BOUNDED_RETRY",
+  "decision_basis": "The original role task is terminal failed because its runtime was interrupted before any report returned. It must not be overwritten. No running owner or task-owned partial PNA artifact exists, while all five available predecessor reports are intact and hash-verified. A new task identity is therefore eligible and necessary before synthesis.",
+  "gate_status": {
+    "mahesh": "ALLOW_DIGITAL_ANALYTICAL_RETRY_ONLY",
+    "phase_1": "IN_PROGRESS",
+    "vishnu": "REJECT_CONTRACT_FREEZE"
+  },
+  "historical_failed_task": {
+    "agent_id": "particle_nuclear_atomic::reproducibility_reviewer",
+    "error": "Runtime interrupted before returning a role report; execution reference was absent from the live-agent registry at recovery and no task-owned partial artifact was returned.",
+    "execution_reference": "/root/pna_repro_cycle14",
+    "finished_at": "2026-09-10T23:24:34.790Z",
+    "run_id": "20260910T2258Z-pna-repro",
+    "started_at": "2026-09-10T22:58:20Z",
+    "status": "failed",
+    "task_id": "phase1-initial/particle_nuclear_atomic::reproducibility_reviewer"
+  },
+  "new_task": {
+    "agent_id": "particle_nuclear_atomic::reproducibility_reviewer",
+    "desired_outcomes": [
+      "Atom inventory and isotope assumptions",
+      "Clear separation of chemical changes and nuclear changes"
+    ],
+    "ownership": "Read-only reproducibility package and terminal report only; no code, branch, PR, physical equipment or external action.",
+    "question": "Specify elemental, isotope and atomic identity fields required for the first water benchmark without implying nuclear transformation.",
+    "role": "reproducibility_reviewer",
+    "status": "queued",
+    "task_id": "phase1-recovery-1/particle_nuclear_atomic::reproducibility_reviewer",
+    "team_id": "particle_nuclear_atomic"
+  },
+  "operation_heads": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "operations_pre_head": "a7872c2b94bee2bc9d5cc71e3808f08c0c52775f",
+    "review_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982"
+  },
+  "orchestrator": {
+    "execution_reference": "/root",
+    "mode": "lead-agent recovery audit; not a Council role execution",
+    "specialist_completions": 0
+  },
+  "predecessor_output_sha256": {
+    "computational_scientist": "9e3478069cc08b3490e6ae3be11fa7c5ae0c66acb38e14a29d77f9dc4f6ab4a2",
+    "experimentalist": "8349ecc66b4d5aa92d79cef789eb2f79d5dd7337b15edbbebe9e8aab47d00ed8",
+    "literature_reviewer": "0f9a5ca6c2d41ae5fcb6000695c1ad3d166af1d42f19178141a41706797a0a92",
+    "skeptic_red_team": "7e64b9b683116cf6e9eddf03ba86b948106c0ca1b1d57141f9384f458b24624b",
+    "theorist": "462da5cf1c6f7cec9ddc74b984f8589e35c16cd7f4c14450638de7e5f6bcf5be"
+  },
+  "stable_records": {
+    "assumptions": [
+      "ASM:PNA:RECOVERY:C37:CHEMICAL-SCOPE:v1 — the reviewed water path is a closed analytical chemical-rearrangement ledger using existing H2 and O2 feedstock.",
+      "ASM:PNA:RECOVERY:C37:UNRESOLVED:v1 — no sample-linked isotope assay is present; isotope and nuclide identity remain UNRESOLVED.",
+      "ASM:PNA:RECOVERY:C37:RETRY:v1 — runtime interruption is retryable only under a new task and run identity."
+    ],
+    "contradictions": [
+      "CTR:PNA:RECOVERY:C37:STRICT-VS-GENERIC:v1 — OPEN: the strict water fixture rejects PNA mutations while generic Brahma accepted prior semantic attacks.",
+      "CTR:PNA:RECOVERY:C37:ATOMIC-WEIGHT-VS-SAMPLE:v1 — RESOLVED BY SCOPE: CIAAW normal-material intervals and NIST representative values cannot be promoted to sample composition."
+    ],
+    "dissent": "A complete retry can reproduce software behavior but cannot establish source independence, sample isotope identity, physical conversion, nuclear transformation or practical creation.",
+    "falsification_conditions": [
+      "FAL:PNA:RECOVERY:C37:INTERRUPTION:v1 — invalidate the no-output finding only with an authenticated task-owned report whose bytes and timestamp predate the recorded failure.",
+      "FAL:PNA:RECOVERY:C37:RETRY:v1 — do not complete the recovery unless the new runtime returns a terminal report with all acceptance criteria.",
+      "FAL:PNA:RECOVERY:C37:FREEZE:v1 — contract freeze remains rejected if any required generic semantic attack is accepted, any required source/run binding is absent, or the full repository gate is not green."
+    ],
+    "unknowns": [
+      "UNK:PNA:RECOVERY:C37:SAMPLE:v1 — actual H/O isotope fractions, isotopologues, purity and chain of custody.",
+      "UNK:PNA:RECOVERY:C37:SOURCE-BYTES:v1 — immutable hashes for the live external source bodies.",
+      "UNK:PNA:RECOVERY:C37:PRODUCTION:v1 — physical yield, device energy, upstream resources and emissions; all remain null/unmeasured."
+    ]
+  }
+}

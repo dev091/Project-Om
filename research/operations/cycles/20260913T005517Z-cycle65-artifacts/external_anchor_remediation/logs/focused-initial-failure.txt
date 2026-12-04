@@ -1,0 +1,11 @@
+2026-09-13T00:xx:xxZ initial focused regression run — FAILED_PRESERVED
+Command: python -m unittest -v tests.test_brahma_remote_binding_controller
+Outcome: 6 tests executed; failures=1; errors=1.
+Finding: Cycle64 duplicate-key case S26 incorrectly used a prefix that did not
+match canonical JSON, so the nominal attack was unchanged and accepted. That
+acceptance then polluted the shared replay journal and made the following native
+positive control fail as an already-accepted replay.
+Remediation: match the exact canonical key token b'"changed_files":', isolate
+the corrected case, and execute the permitted diagnosed retry. The corrected
+focused suite passed 7/7; see focused-published.txt.
+

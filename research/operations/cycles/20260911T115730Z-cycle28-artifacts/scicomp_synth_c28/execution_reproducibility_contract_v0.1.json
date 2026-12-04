@@ -1,0 +1,156 @@
+{
+  "contract_version": "0.1.0-candidate",
+  "contract_id": "OM-SC-EXECUTION-REPRODUCIBILITY-v0.1",
+  "status": "candidate_not_integrated_not_frozen",
+  "task_identity": {
+    "task_id": "phase1-initial/scientific_computing::synthesizer",
+    "team_id": "scientific_computing",
+    "role": "synthesizer",
+    "logical_run_id": "20260911T115730Z-scicomp-synth",
+    "runtime_execution_reference": "/root/scicomp_synth_c28"
+  },
+  "source_context": {
+    "repository": "https://github.com/dev091/Project-Om",
+    "draft_pr": 1,
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "local_snapshot_authentication": "bounded_file_matches_reported_by_prior_roles_only; no .git directory; no full-tree or runtime authentication"
+  },
+  "identifier_policy": {
+    "required_namespaces": [
+      "task_id",
+      "attempt_id",
+      "run_id",
+      "runtime_id",
+      "execution_reference",
+      "lease_id",
+      "event_id",
+      "receipt_id"
+    ],
+    "uniqueness": "enforce durable UNIQUE indexes in each namespace; reject collision without retrying the same value",
+    "generation": "opaque UUIDv4 or UUIDv7 allowed; UUID syntax is never evidence of global uniqueness; database uniqueness is authoritative",
+    "logical_runtime_separation": "team_id::role is logical identity; runtime_id and execution_reference identify one observed backend attempt"
+  },
+  "lifecycle": {
+    "states": ["queued", "running", "completed", "failed", "interrupted"],
+    "transitions": [
+      {"id": "SC28-T01", "from": null, "to": "queued", "guard": "new task_id", "effect": "append ENQUEUED event; revision += 1"},
+      {"id": "SC28-T02", "from": "queued", "to": "running", "guard": "CAS revision/state and no active lease", "effect": "new attempt/run/runtime/execution/lease IDs; fencing_token += 1; append CLAIMED"},
+      {"id": "SC28-T03", "from": "running", "to": "running", "guard": "current lease, owner, attempt, revision, and fencing token", "effect": "server-clock lease renewal; append HEARTBEAT"},
+      {"id": "SC28-T04", "from": "running", "to": "completed", "guard": "current lease/fence and valid completed receipt", "effect": "append receipt; close lease; append COMPLETED"},
+      {"id": "SC28-T05", "from": "running", "to": "failed", "guard": "current lease/fence and structured error", "effect": "append receipt; close lease; append FAILED"},
+      {"id": "SC28-T06", "from": "running", "to": "interrupted", "guard": "current lease/fence or authorized controller", "effect": "append interruption receipt; fencing_token += 1; close lease; append INTERRUPTED"},
+      {"id": "SC28-T07", "from": "running", "to": "interrupted", "guard": "server time exceeds lease expiry plus skew and CAS still observes attempt/fence", "effect": "append LEASE_EXPIRED receipt; fencing_token += 1; close lease"},
+      {"id": "SC28-T08", "from": "interrupted", "to": "queued", "guard": "CAS revision/state and retry policy", "effect": "append REQUEUED with predecessor attempt; preserve prior history"}
+    ],
+    "terminality": {
+      "completed": "terminal_task_and_attempt",
+      "failed": "terminal_task_and_attempt; retry requires successor task",
+      "interrupted": "terminal_attempt_retryable_task"
+    },
+    "forbidden": ["queued->completed", "queued->failed", "queued->interrupted", "interrupted->running", "running->queued", "completed->*", "failed->*"],
+    "append_only": ["attempts", "events", "receipts", "errors", "artifact_bindings", "provenance_checks"],
+    "time_profile": {
+      "authority": "persistence_service_clock",
+      "syntax": "RFC3339 UTC Z only with exactly six fractional digits",
+      "worker_time": "observation_only",
+      "maximum_clock_skew_seconds": 30,
+      "leap_second_policy": "reject second=60 in v0.1"
+    }
+  },
+  "persistence": {
+    "required_capability": "single atomic transaction covering projection predicate, event append, receipt append, lease mutation, and revision increment",
+    "cas_predicate": "task_id=:task_id AND revision=:expected_revision AND state=:expected_state AND fencing_token=:presented_fencing_token",
+    "success": "exactly one task row changed, one event appended, committed_revision=expected_revision+1",
+    "conflict": "zero task rows changed; rollback all writes; return CAS_CONFLICT",
+    "lease": "at most one unexpired active lease per ownership scope; server-chosen expiry; heartbeat only current identity",
+    "fencing": "monotonic integer advanced on claim and interruption; every running-state mutation presents current token",
+    "reaper": "CAS-close exact observed attempt as interrupted before requeue; late completion from old token is rejected",
+    "backend_proof_required": [
+      "named backend and version",
+      "declared isolation/linearizability model",
+      "schema constraints and indexes",
+      "transaction trace or audit ID",
+      "concurrent stale-CAS, overlap, obsolete-token, and reaper/late-completion tests"
+    ]
+  },
+  "json_and_digest": {
+    "ingestion": "UTF-8 without BOM; reject duplicate names, malformed Unicode, lone surrogates, nonfinite values, floats, and unknown Project-Om predicate fields before hashing",
+    "framework_layers": "parse in-toto Statement/Envelope extensions under their version rules; recursive closure applies only to the versioned Project-Om predicate",
+    "canonicalization": "RFC 8785 JCS; v0.1 Project-Om values use strings, booleans, null, arrays, objects, and safe integers only",
+    "property_order": "UTF-16 code-unit order as required by JCS",
+    "scientific_decimal": {
+      "json_type": "string",
+      "grammar": "^(?:0|-?(?:(?:[1-9][0-9]*)(?:\\.[0-9]*[1-9])?|0\\.[0-9]*[1-9]))$",
+      "rules": ["no exponent", "no leading plus", "no leading zero", "no negative zero", "no trailing fractional zero"]
+    },
+    "digest": "sha256 of exact JCS UTF-8 bytes",
+    "self_hash_rule": "manifest excludes its digest; receipt carries manifest_sha256"
+  },
+  "bindings": {
+    "repository": ["repository_uri", "native_object_format", "commit_oid", "tree_oid", "tree_snapshot_sha256", "clean_worktree_witness"],
+    "source_input_output": ["artifact_id", "role", "media_type", "byte_length", "sha256", "locator", "retrieved_at_utc"],
+    "tool": ["tool_id", "name", "version", "executable_artifact", "dependency_lock_artifact", "configuration_artifact"],
+    "runtime": ["runtime_id", "os", "architecture", "language_runtime", "container_image_digest_or_null", "hardware_class", "cpu_count", "thread_count", "numeric_mode", "rounding_mode", "locale", "timezone", "selected_environment", "network_policy"],
+    "determinism": ["seed_policy", "seed_value_or_null", "thread_count", "numeric_mode", "rounding_mode", "locale", "timezone", "network_policy"],
+    "verification": "observed source/input/output/tool/runtime binding sets must equal manifest sets; locators alone are not identity"
+  },
+  "results": {
+    "predeclaration": "expected values, units, tolerance rules, uncertainty model, and pass logic exist only in the hashed manifest; receipts cannot widen them",
+    "typed_result": ["result_id", "quantity_kind", "unit", "expected", "tolerance", "uncertainty_model_id_or_null"],
+    "expected_kinds": {
+      "exact": "one canonical decimal value",
+      "interval": "canonical decimal lower and upper with lower <= upper"
+    },
+    "tolerance_kinds": {
+      "exact": "observed == expected",
+      "absolute": "abs(observed-expected) <= tau",
+      "relative": "expected != 0 and abs(observed-expected) <= tau*abs(expected)",
+      "interval_absolute": "lower-tau <= observed <= upper+tau",
+      "ulp": "allowed only with binary format, rounding mode, platform, and ULP algorithm profile pinned"
+    },
+    "uncertainty_separation": "acceptance tolerance is not measurement/model uncertainty",
+    "uncertainty_model": ["model_id", "measurement_model", "component_ids", "standard_uncertainties", "degrees_of_freedom", "covariance_or_correlation", "propagation_method", "combined_standard_uncertainty", "coverage_factor_or_null", "expanded_uncertainty_or_null", "unit"],
+    "fail_closed": [
+      "relative tolerance with zero expected value",
+      "interval lower greater than upper",
+      "linked but missing or unpropagated uncertainty component",
+      "unit mismatch or conversion not predeclared",
+      "receipt-side tolerance or expectation",
+      "unbound or extra observed artifact"
+    ]
+  },
+  "provenance": {
+    "self_asserted": "always present; identifies claimant and claimed environment but carries no authentication promotion",
+    "authenticated": "null or verified in-toto v1.2 Statement/Envelope/Bundle under a configured signer-builder trust policy",
+    "authentication_checks": ["payload type", "signature", "certificate/key validity", "signer-builder allowlist", "subject digest", "predicate type", "manifest/input/output/runtime binding equality", "verification time"],
+    "slsa_limit": "resolvedDependencies completeness is not assumed; Project-Om exact binding is a stricter separately tested policy",
+    "uuid_limit": "UUID form is an identifier format, not proof of uniqueness, provenance, or authenticity"
+  },
+  "receipt_status_rules": {
+    "completed": "at least one output; error=null; all declared results assessed",
+    "failed": "structured error required; partial outputs retained if content-addressed",
+    "interrupted": "structured error required; attempt immutable; task can be requeued only by SC28-T08"
+  },
+  "gate_outcomes": {
+    "vishnu": [
+      {"id": "VISHNU-VALID-AUTHENTICATED", "condition": "schema, semantics, lifecycle witness, bindings, deterministic replay/tolerance, and configured trust verification all pass"},
+      {"id": "VISHNU-VALID-SELF-ASSERTED", "condition": "all deterministic checks pass and authenticated provenance is null"},
+      {"id": "VISHNU-INVALID", "condition": "any mandatory check fails, including invalid claimed authentication"}
+    ],
+    "mahesh": [
+      {"id": "MAHESH-DIGITAL-ONLY", "condition": "digital_only scope and physical_execution_authorized=false"},
+      {"id": "MAHESH-POLICY-BLOCKED", "condition": "any physical, HIL, lab, fabrication, device-control, or actuation progression is requested"}
+    ],
+    "non_implication": "no receipt or Vishnu result establishes scientific truth, independent replication, safety, physical feasibility, or permission for physical work"
+  },
+  "implementation_order": [
+    "versioned Project-Om predicate schema plus strict duplicate-detecting parser and semantic validator",
+    "durable append-only store with unique indexes, CAS, leases, fencing, service time, and reaper",
+    "manifest/receipt builders with exact source/tool/runtime/input/output set verification",
+    "typed tolerance evaluator and separate GUM-style uncertainty module",
+    "in-toto/DSSE verifier with configured trust policy",
+    "Vishnu three-outcome verifier and independent Mahesh digital-only gate",
+    "official JCS vectors in two runtimes, persistence race suite, full exact-head CI, and independent replay"
+  ]
+}

@@ -1,0 +1,23 @@
+Script started on 2026-09-13 06:02:39+05:30 [COMMAND="python -m unittest discover -s tests" <not executed on terminal>]
+........................E.....................................................................................................................................................................................................................
+======================================================================
+ERROR: test_council_startup (unittest.loader._FailedTest.test_council_startup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_council_startup
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/54c3adaf339c/cycle64/pr25_metrology_replay/run2/_work/tests/test_council_startup.py", line 3, in <module>
+    from fastapi.testclient import TestClient
+ModuleNotFoundError: No module named 'fastapi'
+
+
+----------------------------------------------------------------------
+Ran 238 tests in 33.387s
+
+FAILED (errors=1)
+
+Script done on 2026-09-13 06:03:13+05:30 [COMMAND_EXIT_CODE="1"]

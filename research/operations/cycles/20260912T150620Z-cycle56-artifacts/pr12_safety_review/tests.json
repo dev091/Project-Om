@@ -1,0 +1,19 @@
+{
+  "schema_version": "project-om.cycle56-pr12-review-tests.v1",
+  "target_remote_commit": "64884c229a1bbe46a81e64120507140c36a79b4c",
+  "executed_tree": "05061df77b58dacc7f08677d186207210b9c4b11",
+  "runs": [
+    {"name": "cycle55_artifact_manifest", "result": "17/17 PASS", "log_source": "authenticated Cycle55 SHA256SUMS"},
+    {"name": "prior_20_plus_cycle54_10_semantic_replay", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract", "result": "10/10 test methods PASS; embedded prior 20/20 plus Cycle54 10/10 invalid cases reject", "log": "logs/focused.log", "sha256": "e316497360a08eb232a340762f958dc09a6d47e001bb533faae974367181fd26"},
+    {"name": "affected", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_pna_contract", "result": "44/44 PASS", "log": "logs/affected.log", "sha256": "7136ae9bf2365ddfeb269d0723c76fefebf52b00d52555be8147867e155781cb"},
+    {"name": "full", "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -v tests", "result": "230/230 PASS", "log": "logs/full.log", "sha256": "ad0ec40d7283e172a6b7267dc2eff4473e670d2e1bb7547046a7fe3fc747ca9b"},
+    {"name": "fresh_independent_semantic", "command": "PROJECT_OM_EXACT_TREE=<exact-tree> PYTHONDONTWRITEBYTECODE=1 python fresh_semantic_attacks.py", "result": "0/12 invalid rejected; 12 unsafe accepts; 3/3 controls accepted; 0 false rejects", "log": "logs/fresh-semantic.log", "sha256": "083592ac737d52dc851400d416bd7641acc03d8d2f7daa9c307d2618187de156"},
+    {"name": "water_golden", "command": "python -m src.simulation.water_reference; sha256sum; cmp checked golden", "result": "byte-identical", "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6", "log": "logs/water-sha256-corrected.log", "log_sha256": "f981a63f88db2034f39430047ad101990010a2539ab4dd689744adb931233c87"}
+  ],
+  "negative_execution_evidence": [
+    "Direct local Git fetch of the private PR head failed because credentials were unavailable; no retry was attempted.",
+    "The first combined authentication command selected the artifact directory for Git identity reads; the checksum verification still passed 17/17, and one diagnosed identity retry against the exact-tree directory succeeded.",
+    "The first water comparison named a nonexistent benchmark path; the single execution output was retained. A subsequent inferred benchmarks/water_reference.json comparison failed because that file is the input manifest, not the checked golden. Inspection of tests/test_water_reference.py identified the checked golden; comparing the retained runtime bytes to research/cycles/2026-09-10-water-reference-output.json passed byte-identically without rerunning the CLI."
+  ],
+  "ci": "NOT_CLAIMED"
+}

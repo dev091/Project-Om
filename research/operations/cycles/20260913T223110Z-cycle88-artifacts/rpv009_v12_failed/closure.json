@@ -1,0 +1,17 @@
+{
+  "schema_version": "project-om.rpv009-v12-blocker-closure.v1",
+  "source_safety_decision": "REJECT",
+  "closures": [
+    {"id": "C88-V11-B01", "status": "LOCALLY_CLOSED_IN_FAILED_ATTEMPT_NOT_ACCEPTED", "cases": ["C88-AUTH-OLD-SIGNATURE", "C88-AUTH-CALLER-TABLE", "C88-AUTH-UNKNOWN-NAME", "CTRL-AUTH-TRUSTED"]},
+    {"id": "C88-V11-B02", "status": "LOCALLY_CLOSED_IN_FAILED_ATTEMPT_NOT_ACCEPTED", "cases": ["C88-HANDLE-FORGED", "C88-HANDLE-DUPLICATE", "C88-HANDLE-MUTATION", "CTRL-HANDLE-ISSUED"]},
+    {"id": "C88-V11-B03", "status": "LOCALLY_CLOSED_IN_FAILED_ATTEMPT_NOT_ACCEPTED", "cases": ["C88-CAP-DICT", "C88-CAP-CONTRADICTORY", "CTRL-CAP-TYPED", "CTRL-CAP-UNSUPPORTED"]},
+    {"id": "C88-V11-B04", "status": "LOCALLY_CLOSED_IN_FAILED_ATTEMPT_NOT_ACCEPTED", "cases": ["C88-VARIANT-STRING", "C88-VARIANT-DICT", "C88-VARIANT-BOOL", "C88-VARIANT-NEG", "CTRL-VARIANT-1", "CTRL-VARIANT-2"]},
+    {"id": "C88-V11-B05", "status": "OPEN_FAILED", "cases": ["C88-CLEANUP-WRITE", "C88-CLEANUP-FSYNC", "C88-CLEANUP-CDLL", "C88-CLEANUP-POSTLINK_FSYNC", "CTRL-CLEANUP-SUCCESS"], "failure": "C88-CLEANUP-CDLL"}
+  ],
+  "retained_v10": "120/120 x2 byte-identical",
+  "retained_v11": "17/17 x2 byte-identical",
+  "fresh": "22/23",
+  "unsafe_accepts": 1,
+  "false_rejects": 0,
+  "decision": "FAIL_NO_CANDIDATE_PUBLISHED"
+}

@@ -1,0 +1,102 @@
+{
+  "branch": "phase1/source-body-authority-path-v3-cycle106",
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_path_policy_v3.py",
+      "duration_ms": 3341,
+      "ended_at": "2026-09-14T17:18:30.014193554Z",
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30
+      },
+      "run": 1,
+      "schema_version": "project-om.bounded-command-receipt.v1",
+      "started_at": "2026-09-14T17:18:26.669924733Z",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 216068,
+        "sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111"
+      },
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_path_policy_v3.py",
+      "duration_ms": 3393,
+      "ended_at": "2026-09-14T17:18:33.411447923Z",
+      "exit_code": 0,
+      "limits": {
+        "stderr_bytes": 65536,
+        "stdout_bytes": 262144,
+        "timeout_seconds": 30
+      },
+      "run": 2,
+      "schema_version": "project-om.bounded-command-receipt.v1",
+      "started_at": "2026-09-14T17:18:30.015288359Z",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 216068,
+        "sha256": "a4c6ca9ba932227877a6fd292e4131de0685b4cfb0948e6abfc4e906cfd86111"
+      },
+      "timed_out": false
+    }
+  ],
+  "independent_safety_review": "NOT_STARTED_BY_THIS_ROLE",
+  "metrology_review": "BLOCKED_PENDING_SAFETY",
+  "network_during_bounded_execution": false,
+  "rejected_v2_head": "ffcbdadbcf2c3659877f8271d08a025295a4d5bd",
+  "rejected_v2_manifest_blob": "984dc11c56fcc525ca0ef8c645d01657644db0d0",
+  "rejected_v2_payload_root": "e970e3f45ec1ac6644cbbeb7817c63454dc0ac37077fd02eecd220114075ccdb",
+  "repository_gate": {
+    "default_environment_attempt": {
+      "log": "repository-gate.stderr",
+      "result": "FAILED_MISSING_FASTAPI",
+      "tests_observed": 223
+    },
+    "dependency_environment_recovery": {
+      "log": "repository-gate-venv.stderr",
+      "result": "PASS",
+      "tests": 225
+    },
+    "exact_source_checkout_final": {
+      "errors": 0,
+      "failures": 0,
+      "inventory": "repository-gate-exact-checkout.json",
+      "log": "repository-gate-exact.stderr",
+      "result": "PASS",
+      "seconds": 0.203,
+      "tests": 41
+    },
+    "exact_source_checkout_initial_attempt": {
+      "disposition": "observed error count retained; log overwritten during reconstruction repair",
+      "errors": 13,
+      "log_retained": false,
+      "result": "FAILED_INCOMPLETE_RECONSTRUCTION"
+    },
+    "exact_source_checkout_missing_research_attempt": {
+      "errors": 1,
+      "log": "repository-gate-exact-missing-research.stderr",
+      "result": "FAILED_MISSING_RESEARCH_PROTOCOL",
+      "tests_observed": 39
+    },
+    "required_command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_*.py -v"
+  },
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle106_authority_path_v3_impl",
+  "safety_evidence_head": "e11bb3350e4fd8f643f4ee76050b1e01ce307d47",
+  "safety_manifest_blob": "b204f0ee0f98bfd7922fac64f6d56c9a07e4d417",
+  "safety_result_blob": "59f423031674eae139b62b9c3e212b7c05111c16",
+  "schema_version": "project-om.cycle106-path-policy-v3-provenance.v1",
+  "source_operations_head": "975e20a3a2a3875b2a18b4d7e16ff14f67f3ded6",
+  "source_publication_commit": "bfc6fe879c0f10d22af1e83138739dcfa3021377",
+  "task_id": "phase1-authority-join-path-policy-v3-remediation-1",
+  "team": "scientific_computing"
+}
+

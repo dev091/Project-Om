@@ -1,0 +1,52 @@
+{
+  "schema_version": "project-om.lead-verification.v1",
+  "cycle_id": "20260914T061241Z-cycle96",
+  "verified_at_utc": "2026-09-14T06:26:45Z",
+  "candidate_runtime": "/root/cycle96_authority_join",
+  "source_operations_head": "2462a55676cb11cb4ae41e30cb4cb09e8c21f5e9",
+  "artifact_identity_checks": {
+    "files_checked": 11,
+    "bytes_sha256_git_blob": "33/33 PASS",
+    "duplicate_receipts_identical": true,
+    "duplicate_logs_identical": true
+  },
+  "independent_replay": {
+    "command": "timeout 30s python3 validate_authority_join_v1.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "stdout_sha256": [
+      "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd",
+      "a2768acc9cb9f3ba427b4061707e239bc0bf48d2aed3d9574ea8498d5d9d94cd"
+    ],
+    "cases": "24/24 per run",
+    "positive_controls": "2/2 per run",
+    "negative_controls": "22/22 per run",
+    "byte_identical": true
+  },
+  "preserved_failure": {
+    "path": "preliminary-failure.json",
+    "bytes": 6159,
+    "sha256": "6c17e205e3605866e0341a726b36d798b577b814dc17a028eab16b77e1a383ac",
+    "git_blob": "b1f83a826076c99ab9ee575eaab572c5806b58d3",
+    "matched": "22/24",
+    "relabelled_success": false
+  },
+  "official_sources_accessed_2026_09_14": [
+    "https://www.nist.gov/open/license",
+    "https://www.nist.gov/copyrights-disclaimers",
+    "https://www.nist.gov/nist-research-library/journal-research-volume-6",
+    "https://webbook.nist.gov/"
+  ],
+  "lead_raw_access_disclosure": {
+    "accessed_prior_cycle_local_src_wat_007_pdf_for_metadata_and_first_two_text_pages": true,
+    "used_as_mapping_or_publisher_authentication_authority": false,
+    "published": false,
+    "other_raw_bodies_accessed": false
+  },
+  "decision": "LEAD_REPLAY_PASS_CANDIDATE_STILL_PENDING_INDEPENDENT_EXACT_HEAD_SAFETY",
+  "accepted_mappings": "0/4",
+  "source_bodies_authenticated": "0/4",
+  "publishable_full_bodies": "0/4",
+  "raw_bodies_published": 0,
+  "gate_promotions": 0
+}

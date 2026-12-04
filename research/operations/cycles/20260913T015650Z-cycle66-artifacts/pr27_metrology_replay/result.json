@@ -1,0 +1,107 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "task_id": "phase1-brahma-water-fixed-state-1-review/metrology_verification::reproducibility_reviewer",
+  "runtime_id": "20260913T015650Z-pr27-metrology-replay",
+  "started_at": "2026-09-13T02:32:48Z",
+  "completed_at": "2026-09-13T02:41:18Z",
+  "status": "completed",
+  "decision": "PASS_BOUNDED_REPRODUCIBILITY_EXTERNAL_SERVICE_UNPROVEN",
+  "repository": "dev091/Project-Om",
+  "pull_request": 27,
+  "draft": true,
+  "merged": false,
+  "head": "d162807fc41e0f03d93275cf3555411589b9134e",
+  "tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+  "parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+  "commits": 1,
+  "changed_paths": 7,
+  "remote_path_bindings": {
+    "verified": 7,
+    "total": 7,
+    "modes": "7/7 100644",
+    "bytes_exact": true
+  },
+  "implementation_artifacts": {
+    "verified": 5,
+    "total": 5,
+    "manifest_sha256": "a1655451fb87020fdfc122d1e1a2baf00f8e07ad962ad8b4fc7f082889e70af0"
+  },
+  "independent_replays": {
+    "runs": 2,
+    "deterministic_classification_sha256": "7aada84a4e9ba42b695c64674aafd7fba7d07a6477bfa1d0c1b6798657ec2bd7",
+    "invalid_cases_each": {
+      "total": 16,
+      "rejected": 16,
+      "unsafe_accepts": 0
+    },
+    "valid_controls_each": {
+      "total": 2,
+      "accepted": 2,
+      "false_rejects": 0
+    },
+    "retained_cycle65_and_pr26_classes": "13/13 focused tests passed in each replay, including F01-F21 group coverage and PR26-M01/M02",
+    "fixed_root_and_state": {
+      "caller_selected_root_cases": "3/3 rejected",
+      "semantic_restart_replay": "rejected",
+      "journal_and_seal_rollback": "rejected",
+      "audit_state_delete_and_reprovision": "rejected",
+      "revocation_then_marker_delete": "2/2 rejected"
+    },
+    "atomic_race_each": {
+      "callers": 8,
+      "accepted": 1,
+      "replay_rejected": 7
+    },
+    "production_adapter": {
+      "test_double_control": "accepted",
+      "physical_execution": false,
+      "vishnu_status": "REJECTED",
+      "mahesh_status": "DIGITAL_ONLY"
+    },
+    "missing_external_authority": {
+      "result": "FAIL_CLOSED",
+      "error": "external monotonic authority is unavailable",
+      "external_service_instantiated": false
+    }
+  },
+  "tests_each_run": {
+    "focused": {"passed": 13, "total": 13},
+    "affected": {"passed": 30, "total": 30},
+    "full": {"passed": 250, "total": 250},
+    "startup": {"passed": 3, "total": 3},
+    "water": {"passed": 30, "total": 30}
+  },
+  "water_replays": {
+    "runs": 4,
+    "bytes_each": 7424,
+    "byte_identical": true,
+    "sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+  },
+  "source_operations_commit": "1026c7e58c30c4b5500bb46a20632a2061d68d31",
+  "source_state_blob": "f5edbb19e15ee03569b56e96366607156a38c458",
+  "external_source_bodies": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "failures_preserved": [
+    "git clone --no-local failed because the implementation checkout has a partial ancestor object database; recovered once with two byte-copied isolated exact-head directories",
+    "independent harness setup first lacked checkout sys.path and then referenced an absent artifact_count field; both setup failures were retained before the corrected bounded replay",
+    "test-only external compare-and-advance was an in-process atomic double; no external service was instantiated or proven"
+  ],
+  "limitations": [
+    "bounded software reproducibility only",
+    "positive production authentication remains unexecuted because the fixed external authority is absent",
+    "no Safety conclusions were read or shared",
+    "four connector source bodies remain unavailable and unverified"
+  ],
+  "claims_excluded": [
+    "CI success",
+    "external service deployment",
+    "scientific capability",
+    "physical execution",
+    "Vishnu acceptance",
+    "Mahesh acceptance",
+    "freeze acceptance",
+    "Phase 1 completion"
+  ]
+}

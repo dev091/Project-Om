@@ -1,0 +1,45 @@
+{
+  "schema_version": "project-om-c56-pr13-tests-v1",
+  "candidate_revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+  "candidate_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+  "runs": [
+    {
+      "name": "focused",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package",
+      "result": "46/46 PASS",
+      "return_code": 0,
+      "log": "logs/focused.log",
+      "log_sha256": "5ce73cada2f0ec21c135aaee698248dbbace4e7421a37d17238dc7737f25b1c8"
+    },
+    {
+      "name": "affected",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest -v tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract",
+      "result": "95/95 PASS",
+      "return_code": 0,
+      "log": "logs/affected.log",
+      "log_sha256": "f71f3d793f510f819a95b3e3f6b22589c71a712af619cb87c8fd2ad0453ca804"
+    },
+    {
+      "name": "full",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v",
+      "result": "266/266 PASS",
+      "return_code": 0,
+      "log": "logs/full.log",
+      "log_sha256": "5c19345c6ba7ee8434b192ed47cb6c2cd9898a9e91f29c93a399f06f9c40cb00"
+    },
+    {
+      "name": "water_golden",
+      "command": "run water CLI; jq -S runtime and checked golden; sha256sum; cmp",
+      "result": "canonical JSON byte-identical",
+      "return_code": 0,
+      "runtime_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6"
+    }
+  ],
+  "workflow_runs": 0,
+  "ci_success_claimed": false,
+  "preserved_failures": [
+    "Initial reproduction harness path error; one diagnosed retry completed.",
+    "Initial water golden path error; one diagnosed retry completed."
+  ]
+}

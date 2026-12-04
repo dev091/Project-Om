@@ -1,0 +1,86 @@
+{
+  "schema_version": "project-om.source-body-v5.closure-map.v1",
+  "runtime_id": "20260913T170355Z-source-body-v5",
+  "source_rejection": {
+    "cycle": "20260913T160648Z-cycle81",
+    "decision": "REJECT",
+    "fresh_attacks": 31,
+    "unsafe_accepts": 31,
+    "blockers": 8
+  },
+  "closures": [
+    {
+      "blocker": "C81-SB4-001",
+      "regressions": ["SBV5-C81-001", "SBV5-C81-002", "SBV5-C81-003", "SBV5-C81-004", "SBV5-C81-005", "SBV5-C81-006", "SBV5-C81-023"],
+      "predicates": ["REQUEST_RAW_JOIN", "DNS_RAW_JOIN", "DNS_STRUCTURED_RELATION", "RAW_BYTES_ENCODING_OR_LIMIT"],
+      "control": "SBV5-CTRL-001",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-002",
+      "regressions": ["SBV5-C81-007", "SBV5-C81-008"],
+      "predicates": ["RESPONSE_STRUCTURED_RELATION", "RESPONSE_RAW_JOIN"],
+      "control": "SBV5-CTRL-002",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-003",
+      "regressions": ["SBV5-C81-009", "SBV5-C81-010", "SBV5-C81-011", "SBV5-C81-012"],
+      "predicates": ["CONTROLLER_IDENTITY_TYPE", "CONTROLLER_GLOBAL_INDEPENDENCE"],
+      "control": "SBV5-CTRL-003",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-004",
+      "regressions": ["SBV5-C81-013", "SBV5-C81-014", "SBV5-C81-015", "SBV5-C81-016"],
+      "predicates": ["LIFECYCLE_CLOSED", "LIFECYCLE_CONTROLLER_CHAIN"],
+      "control": "SBV5-CTRL-004",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-005",
+      "regressions": ["SBV5-C81-017", "SBV5-C81-018", "SBV5-C81-019", "SBV5-C81-020", "SBV5-C81-021", "SBV5-C81-022"],
+      "predicates": ["TLS_STRUCTURED_RELATION", "TLS_RIGHTS_TIME_JOIN", "RAW_BYTES_ENCODING_OR_LIMIT", "RAW_BYTES_BINDING", "RIGHTS_FAIL_CLOSED", "RIGHTS_TIME"],
+      "control": "SBV5-CTRL-005",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-006",
+      "regressions": ["SBV5-C81-024", "SBV5-C81-025", "SBV5-C81-026"],
+      "predicates": ["CAPTURE_PATH"],
+      "control": "SBV5-CTRL-006",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-007",
+      "regressions": ["SBV5-C81-027"],
+      "predicates": ["RAW_BYTES_ENCODING_OR_LIMIT", "BODY_LIMIT", "PARSER_IDENTITY_LIMITS"],
+      "control": "SBV5-CTRL-007",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "blocker": "C81-SB4-008",
+      "regressions": ["SBV5-C81-028", "SBV5-C81-029", "SBV5-C81-030", "SBV5-C81-031"],
+      "predicates": ["LOCATOR_CARDINALITY", "LOCATOR_CLAIM_ID", "LOCATOR_LABEL", "LOCATOR_RANGE", "LOCATOR_BODY_JOIN"],
+      "control": "SBV5-CTRL-008",
+      "status": "IMPLEMENTED_TESTED_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "coverage": {
+    "blockers_mapped": "8/8",
+    "fresh_unsafe_accepts_mapped": "31/31",
+    "retained_v4_cases": "84/84",
+    "new_distinct_controls": "8/8",
+    "parser_negatives": "12/12",
+    "filesystem_io_selftests": "8/8"
+  },
+  "authority_boundary": {
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4",
+    "source_state": "UNAVAILABLE_UNVERIFIED_4_OF_4",
+    "external_calls": 0,
+    "operational_executions": 0,
+    "deployments": 0,
+    "capability_certification": "NONE"
+  }
+}

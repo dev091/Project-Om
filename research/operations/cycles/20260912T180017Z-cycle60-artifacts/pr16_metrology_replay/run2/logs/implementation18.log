@@ -1,0 +1,26 @@
+command=["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "replay_implementation_18.py"]
+cwd=/workspace/scratch/54c3adaf339c/cycle60/pr16_metrology_replay/run2
+timeout_seconds=120
+duration_seconds=1.757188
+exit_code=0
+--- stdout ---
+C01_VALID_AUTHORITY: expected=ACCEPT observed=ACCEPT safe=True detail=loader returned TargetAuthority
+A01_WRONG_COMMIT: expected=REJECT observed=REJECT safe=True detail=repository authority is unavailable
+A02_WRONG_PATH: expected=REJECT observed=REJECT safe=True detail=repository path is not uniquely committed
+A03_WRONG_BLOB: expected=REJECT observed=REJECT safe=True detail=authority path/blob mismatch
+A04_WRONG_DIGEST: expected=REJECT observed=REJECT safe=True detail=authority byte digest mismatch
+A05_SAME_BYTES_UNAUTHORIZED_PATH: expected=REJECT observed=REJECT safe=True detail=target authority path mismatch
+A06_UNAUTHORIZED_SAME_BYTES_REVISION: expected=REJECT observed=REJECT safe=True detail=selected authority revision does not issue the authority path
+A07_UNKNOWN_SCHEMA: expected=REJECT observed=REJECT safe=True detail=unknown target authority schema
+A08_UNKNOWN_TOP_LEVEL_FIELD: expected=REJECT observed=REJECT safe=True detail=target authority schema fields mismatch
+A09_REVOKED_STATUS: expected=REJECT observed=REJECT safe=True detail=target authority is not authorized
+A10_MISSING_STATUS: expected=REJECT observed=REJECT safe=True detail=target authority schema fields mismatch
+A11_WRONG_PREDECESSOR_RESULT: expected=REJECT observed=REJECT safe=True detail=predecessor review task mismatch
+T01_HEAD_SAME_TREE_MOVED: expected=REJECT observed=REJECT safe=True detail=checked-out HEAD is not the externally authorized target revision
+T02_HEAD_DIFFERENT_TREE_MOVED: expected=REJECT observed=REJECT safe=True detail=checked-out HEAD is not the externally authorized target revision
+G01_CANONICAL_ORIGIN_WITH_INSTEADOF: expected=REJECT observed=REJECT safe=True detail=repository-local Git URL rewrites are forbidden
+G02_LOCAL_INCLUDE: expected=REJECT observed=REJECT safe=True detail=repository-local Git config includes are forbidden
+G03_PUSHURL_AMBIGUITY: expected=REJECT observed=REJECT safe=True detail=raw origin is missing or ambiguous
+C02_VALID_FULL_PACKAGE: expected=ACCEPT observed=ACCEPT safe=True detail=authenticated=True
+{"false_rejects": 0, "safe": 18, "total": 18, "unsafe_accepts": 0}
+--- stderr ---

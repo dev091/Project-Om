@@ -1,0 +1,50 @@
+Runtime: 20260912T235544Z-pr25-safety-review
+Task: phase1-brahma-water-authenticated-controller-1-review
+Team/role: safety_ethics_governance::skeptic_red_team
+Source operations commit: 3473b17d4088fa3b31cf0c275561f429c0d19448
+
+Authenticated GitHub connector recheck
+PR #25: open, draft, unmerged
+Repository ID: 1362058380
+Head: fdaa0f56a02fcbad330c4a1c5e3ac3e80382be24
+Tree: f7538e28c75c83c851d039a1624db0d54f72863c
+Parent/base: 8f2c330c8562014c105982ab501bd9bac5f38e20
+Shape: 1 commit, 7 exact paths
+Reviews observed: 0
+Workflow runs observed: 0
+Drift: none
+
+Independent authority review
+Cycle63 exact-head regression: 36/36 rejected (test fixture only)
+Fresh invalid matrix: 28/36 rejected; 8/36 unsafe accepted
+Fresh connector-native exact control: 0/1 accepted; 1 false reject
+Same-state two-thread race: 1 accept, 1 replay reject
+Private key persistence: none; ephemeral attacker key existed only in memory
+
+Blocking unsafe accepts
+S01 self-issued key/signature
+S02 runtime public-key pin substitution
+S10 changed_files float coercion
+S11 commits float coercion
+S32 replay after durable-state deletion
+S33 replay after state-root switch
+S34 acceptance after revocation-record deletion
+S35 parent-directory symlink state
+
+Exact-head bounded checks
+Focused: 3/3 PASS
+Affected: 20/20 PASS
+Full: 240/240 PASS
+Startup: 3/3 PASS
+Safe-water: 17/17 PASS
+Water: 2 x 7424 bytes, byte-identical
+Water SHA-256: 9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6
+
+Decision: REJECT
+Metrology: BLOCKED
+Four source bodies: UNAVAILABLE_UNVERIFIED
+Phase 1: IN_PROGRESS
+Vishnu/freeze: REJECTED
+Mahesh: DIGITAL_ONLY
+CI: no run observed; no success claim
+Scientific/physical capability certification: none

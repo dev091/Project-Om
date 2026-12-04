@@ -1,0 +1,78 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T071900Z-readiness-metrology",
+  "task_id": "phase1-brahma-water-external-authority-readiness-1-review",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "scope": "READ_ONLY_PUBLICATION_INTEGRITY_AND_DETERMINISTIC_REPRODUCTION",
+  "frozen_source": {
+    "repository": "dev091/Project-Om",
+    "operations_ref": "refs/heads/om-research-operations",
+    "commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
+    "tree": "4d7de1e1fea2ef3e57039ab16db5a20891cbcf7e",
+    "state": {
+      "path": "research/operations/state.json",
+      "mode": "100644",
+      "bytes": 2651670,
+      "git_blob": "60bc6e278fee02e629f43a80471189e3e2793e1d"
+    },
+    "artifact_prefix": "research/operations/cycles/20260913T070402Z-cycle70-artifacts/external_authority_readiness/"
+  },
+  "published_source_artifacts_verified": {
+    "payloads": "3/3",
+    "manifest": "1/1",
+    "paths_modes_bytes_git_blobs": "5/5 including source state",
+    "sha256_bindings": "4/4 artifacts",
+    "matrix_canonical_sha256": "7e16db757502ed08dc431e63178af8bf5060929770d608635b9d194f3a44a946"
+  },
+  "artifact_root": "c70_readiness_metrology",
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "relative_path": "metrology-review.md",
+      "bytes": 8133,
+      "sha256": "2cabee860fbf02a8fc19632173a72f4e2f3afab36f9cdcf27b3c21d438c055cb",
+      "local_git_blob_sha": "faf3dc683e73f81c06c0e7337f8293c513282e34"
+    },
+    {
+      "relative_path": "reproduction.json",
+      "bytes": 7452,
+      "sha256": "d2bb6af001e841836a78cd36f640bff11e9923b57d943d0d34b31bfa146fa4ab",
+      "local_git_blob_sha": "1be57332e77308c393c840f08c6238ae2f1b54bf"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 2192,
+      "sha256": "a3363e050aaf3e5326befacc00fc900075f6107abe16b71bb1c2ad86f44d14b1",
+      "local_git_blob_sha": "040691e0194561dee371abf4651005c18bba8cac"
+    }
+  ],
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "The final manifest cannot contain its own final byte count and cryptographic digests without circular self-reference; its final bindings are reported in the enclosing handoff."
+  },
+  "verification_summary": {
+    "matrix_requirements": "23/23",
+    "unique_ids": "23/23",
+    "independent_parses": "2/2",
+    "schema_errors": 0,
+    "duplicate_json_keys": 0,
+    "coverage_areas": "21/21",
+    "contradictions": 0,
+    "material_omissions": 0,
+    "real_authority_gate_passes": "0/23"
+  },
+  "retained_limits": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_control": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "count": 4,
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "prior_rejections_preserved": true,
+    "phase1": "IN_PROGRESS",
+    "capability_certification": false
+  },
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "PUBLICATION_INTEGRITY_DETERMINISTIC_REPRODUCTION_AND_READINESS_DOCUMENT_COMPLETENESS_ONLY"
+}

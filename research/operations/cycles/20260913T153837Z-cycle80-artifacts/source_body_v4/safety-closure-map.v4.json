@@ -1,0 +1,20 @@
+{
+  "schema_version": "project-om.source-body-v4.closure-map.v1",
+  "runtime_id": "20260913T153837Z-source-body-v4",
+  "prior_decision": "REJECT_RETAINED",
+  "prior_review_blobs": {"review": "bc600e7fce1ff3f1a5816bc337d69dfec5626cd4", "fresh_checks": "267b39e65beaa86fbbe49adf5bf1f32a7754e916", "result": "8ddd79faab57507c745dc039d8683124f01daebc", "manifest": "87784a7386d358221bc6dd498b657e28cfdb5193"},
+  "blockers": [
+    {"id": "C79-SB3-001", "recovery": "12 complete byte-distinct controls; hashes frozen in matrix and receipt", "tests": ["SBV4-CTRL-001..012"]},
+    {"id": "C79-SB3-002", "recovery": "top-level and every nested evidence object use exact key sets", "tests": ["SBV4-C79-001", "SBV4-C79-019..024"]},
+    {"id": "C79-SB3-003", "recovery": "retained request/DNS bytes and recomputed digests; unique DNS answers", "tests": ["SBV4-C79-002..005", "SBV4-C79-008"]},
+    {"id": "C79-SB3-004", "recovery": "retained TLS chain/transcript/trust-store bytes with exact digests and typed validation time", "tests": ["SBV4-C79-006", "SBV4-C79-007"]},
+    {"id": "C79-SB3-005", "recovery": "actual bounded HTML/PDF parsing; implementation identity and nonnegative exact measurements", "tests": ["SBV4-C79-009..011", "SBV4-C79-017", "SBV4-C79-018"]},
+    {"id": "C79-SB3-006", "recovery": "effective <= observed < expiry when expiry exists", "tests": ["SBV4-C79-012", "SBV4-C79-013"]},
+    {"id": "C79-SB3-007", "recovery": "locator acquisition labels closed to A/B and spans byte-bound", "tests": ["SBV4-C79-014"]},
+    {"id": "C79-SB3-008", "recovery": "closed relative capture paths and descriptor-relative no-follow/no-clobber atomic CLI I/O", "tests": ["SBV4-C79-015", "SBV4-C79-016", "input_symlink", "parent_symlink", "existing_output", "output_symlink"]},
+    {"id": "C79-SB3-009", "recovery": "regular-file fstat size check before bounded read plus 256 MiB RLIMIT_AS", "tests": ["oversize_1048577"]},
+    {"id": "C79-SB3-010", "recovery": "operational path remains absent and fail-closed; no promotion possible", "tests": ["gate_state", "bodies_authenticated_0_of_4"]}
+  ],
+  "coverage": {"blockers": "10/10", "cycle79_accepted_paths": "24/24_EXECUTABLE_REGRESSIONS", "retained_v3_attacks": "48/48", "controls": "12/12_UNIQUE_COMPLETE"},
+  "decision": "PENDING_INDEPENDENT_EXACT_HEAD_SAFETY"
+}

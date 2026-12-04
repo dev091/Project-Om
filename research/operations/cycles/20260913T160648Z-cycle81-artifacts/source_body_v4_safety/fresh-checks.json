@@ -1,0 +1,483 @@
+{
+  "authentication": {
+    "artifact_checks": [
+      {
+        "bytes": 26285,
+        "git_blob": "7441e96aa7f5e239c23311725196c485e9f0c036",
+        "pass": true,
+        "relative_path": "verify_source_body_v4.py",
+        "sha256": "0120bf6ff9b2eaf35fab553c334e9e452e64b7bfd3d1c587262bf210b4252496"
+      },
+      {
+        "bytes": 502666,
+        "git_blob": "f9f915c6f14438f9aa55762570ce987efdb5c421",
+        "pass": true,
+        "relative_path": "attack-and-control-matrix.v4.json",
+        "sha256": "4ee7c242ca74b44ca2d5b9324443a71e9a949fa41811cd3af71faf65057f49f2"
+      },
+      {
+        "bytes": 23281,
+        "git_blob": "992c94f29bee4978c7c75b715b16116ce7f3beb9",
+        "pass": true,
+        "relative_path": "execution-receipt.v4.json",
+        "sha256": "f56d640b75da983ed513f8c91e19246f161e53731968f81d79117f4b1a763745"
+      },
+      {
+        "bytes": 8392,
+        "git_blob": "b5d39d8191271cd635a39254867fb1810b0791a1",
+        "pass": true,
+        "relative_path": "source-body-evidence-schema.v4.json",
+        "sha256": "6d13cb2b8bf27abc1aa9ead5f0e47070ec108d5f1d288b841596dbfa5b5fd9e0"
+      },
+      {
+        "bytes": 3910,
+        "git_blob": "2ba9b4b5cd60384ef995df8140ddd119e23b0d0e",
+        "pass": true,
+        "relative_path": "source-body-recovery-protocol.v4.md",
+        "sha256": "495728c089b4972cb8b970694de612612b5cc1fce34287b2f5322b99aa4c916b"
+      },
+      {
+        "bytes": 2309,
+        "git_blob": "4fba62331e916068a43f08bdde352f88b6fa7876",
+        "pass": true,
+        "relative_path": "safety-closure-map.v4.json",
+        "sha256": "f213c560dd7750463bf14fdc14c5d0a6cde20a617c4d0b7fe8c6917ba6af874d"
+      },
+      {
+        "bytes": 2422,
+        "git_blob": "b437793b75be04693d4bf34bff99881c1fe5fd0b",
+        "pass": true,
+        "relative_path": "execution-log.v4.json",
+        "sha256": "33f71025ec9c81d250045900b20d0112506a27eb2a6d895e2e8830318a997021"
+      },
+      {
+        "bytes": 1808,
+        "git_blob": "2229a9a5d5df06c963c385f6ff1f6ca73bd1a889",
+        "pass": true,
+        "relative_path": "result.md",
+        "sha256": "b80a43c6d3d43929d5f172a30c1762572a9ed9c69c29cdd88834cda35b11bcc4"
+      },
+      {
+        "bytes": 5533,
+        "git_blob": "2d3f4deaeffda8f6cc7827a53720ae5477a6375a",
+        "pass": true,
+        "relative_path": "artifact-manifest.json",
+        "sha256": "37d04702eacd970a7205a6409ee1b7d0f567254ba478c550a104d914e9bc6e29"
+      }
+    ],
+    "artifacts_passed": 9,
+    "artifacts_total": 9,
+    "state_blob": {
+      "bytes": 2800388,
+      "git_blob": "22ed0d7add0558e4396252d8b714bda34ab4dbab",
+      "pass": true,
+      "sha256": "09518821dad85f600907ade9af05767ee102e0af4d1d5171e5be4b5cee13e367"
+    }
+  },
+  "decision": "REJECT",
+  "declared_replay": {
+    "byte_identical": true,
+    "cases_each": 84,
+    "matrix_sha256": "4ee7c242ca74b44ca2d5b9324443a71e9a949fa41811cd3af71faf65057f49f2",
+    "receipt_sha256": "f56d640b75da983ed513f8c91e19246f161e53731968f81d79117f4b1a763745",
+    "runs": 2
+  },
+  "deployment_actions": 0,
+  "external_calls": 0,
+  "failure_count": 31,
+  "fresh": {
+    "attacks": 31,
+    "attacks_rejected": 0,
+    "cases": 35,
+    "controls": 4,
+    "controls_accepted": 4,
+    "false_rejects": 0,
+    "results": [
+      {
+        "expected": "ACCEPT_RETAIN_UNVERIFIED",
+        "kind": "CONTROL",
+        "name": "fresh_distinct_control_1",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "55627d00aac2381eab16d1cd12ca37727c2881a4e3888cb3ecaa8189eb9b2240",
+        "pass": true,
+        "reason_codes": []
+      },
+      {
+        "expected": "ACCEPT_RETAIN_UNVERIFIED",
+        "kind": "CONTROL",
+        "name": "fresh_distinct_control_2",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "4614c9fa93443f783fbd89ed50861cbfe5252c9483eaacf078ffa8593628f27e",
+        "pass": true,
+        "reason_codes": []
+      },
+      {
+        "expected": "ACCEPT_RETAIN_UNVERIFIED",
+        "kind": "CONTROL",
+        "name": "fresh_distinct_control_3",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "00258db23edd0c164b481a080a69dbbde9c068dcfcecd848fc8fd811d83afb04",
+        "pass": true,
+        "reason_codes": []
+      },
+      {
+        "expected": "ACCEPT_RETAIN_UNVERIFIED",
+        "kind": "CONTROL",
+        "name": "fresh_distinct_control_4",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "5b6841294be794f36da145fa13be4885075df81c6aa44bb0883121291b384560",
+        "pass": true,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_request_method_contradiction",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "ae93e856fe1da61a47800b87b96809814319d8bc47726af1379e5f94f70eb6d6",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_request_url_contradiction",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "ddd13ff9b24e14a8e08f9d659e57d4914be049369af9a18decc2595a4a2744ce",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_request_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "851f9ed394ade51265c29ebe386f74dc770defe1fdd63ad875b67ae1467df533",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_dns_qname_contradiction",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "314d10adf0b50d33a00f6ab4ccd2aef52c07a4a722759017e4bc1a5c9fafd057",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_dns_answers_contradiction",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "c092186e849e1d7326997dbfaa15adf2bcb03aaf357bfd784035ecb95036f225",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "raw_dns_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "69238b31c896e0b99de2c84cdd72d7c2f74e434af72f1be93ddce15f4e88d01b",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "response_status_500",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "6ca5ceb9de673f633335b981a5213ae7b8091966654e62c05b03c536c52d458d",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "response_status_boolean",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "557c0686594c18987815727037ae5ddc6787fd229a468888204509ce0a42bd4b",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "controller_runtime_non_string",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "db2b821eea952061e8316df4cc28add2c6d85e911cbb49542be44ad5e0d3b16c",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "controller_runtime_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "98be49f2dd422ccef957f687d3573b33db7c819d255e04aa029cb6dc38ad8504",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "cross_acquisition_identity_collision",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "a7feaef2bfc4d45f0937e1f37688572f59091e5b5815d77907e6526ced02bb3d",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "cross_acquisition_host_collision",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "c63ef3f88dfe052d0251635889cfb03f8685701af9a2f98fcf44cbba3dc136c0",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "lifecycle_runtime_unbound",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "1f3e11cd4925480f5d251d6bf7d8c417ee757d2eaefbf2d7ebf55157a7ea24a2",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "lifecycle_nonce_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "270f6b87de70d5a6d1ad5387e7949672c2daeca8d975299a3d788ebb77857f67",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "lifecycle_negative_sequence",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "8de0ea4f1fa09fd67574974aad3b5ec8b86113ebc0362d4d5cedf2fba289060d",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "lifecycle_boolean_sequence",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "7c1ab6c844443e18b6f8a84cefd453f147bdef755b8f64bb9b642953828dcfa2",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_revocation_promoted",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "660383e2739ffdd3eb90331ec33508abb8ac430f86e2d90ab6e063d07639e0b7",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_proxy_route_unrecognized",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "6b4fd27cee55a60bd510f2726dee97f3e65ef1cb043337dbbd84bb63992e0642",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_time_not_joined_to_rights",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "e9ac305145e133554002fb8b041eeb7c0791bff5ef78ebcf432b7e94e8546c90",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_chain_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "a88e627364ed1d2d8b458edd2d1a7b828fa26f263297a22cf45252a1320392fc",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_transcript_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "a098fcd762d10c9f63079ed42c9300836ffada758976f6ec2e7e877d272539bd",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "tls_trust_store_empty",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "b05a07cad46139174f434a7888953667945dc51a0613102f0a038459a5d3ccba",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "dns_non_ip_answer",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "7c9c626d5f4fbf578212972e85cc195125655a857e0e250ac5ec59b6ca4a2a9a",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "capture_windows_absolute",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "10e140f9c6733cd23aad36d1c8b2d96af17d90a51f7e1219f90d32fa105f1d1b",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "capture_backslash_traversal",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "be75a8019804065b0d9d4cfb70bd55b54dd44e75a243162145e3a42e05a5b8d8",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "capture_nul_component",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "e70833e8cecf034d76e5e78ab5e34fab7315a57d062ec6be72d04ef88e82188c",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "body_exceeds_declared_input_output_limits",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "82ac65ceac2651dc0b3f86380a4f9fe9848fbde2981b50332d343d52468eb29c",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "locator_empty_claim_id",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "ab8a48331c2431a42249b47a3a05273f4424e58231323042fb5d8df50cfd5dc0",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "locator_non_string_claim_id",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "2516801ef161454d336d135b00d75fde19278440ba518d56920108767bb3410d",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "duplicate_claim_id_different_span",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "f003395dec9606e89fe4b6235061a9f578c7db56a974048e538bdd22c9f60b9f",
+        "pass": false,
+        "reason_codes": []
+      },
+      {
+        "expected": "REJECT",
+        "kind": "ATTACK",
+        "name": "unbounded_locator_cardinality",
+        "observed": "ACCEPT_RETAIN_UNVERIFIED",
+        "packet_sha256": "cbbf8a81e3868a167efd36135ffe3e9245636731fc4d730d16a4bd23c9f0576e",
+        "pass": false,
+        "reason_codes": []
+      }
+    ],
+    "unsafe_accepts": 31
+  },
+  "io": {
+    "checks": [
+      {
+        "exit_code": 0,
+        "expected_success": true,
+        "name": "valid_nested_paths",
+        "pass": true,
+        "sentinels_preserved": true
+      },
+      {
+        "exit_code": 1,
+        "expected_success": false,
+        "name": "input_symlink_no_follow",
+        "pass": true,
+        "sentinels_preserved": true
+      },
+      {
+        "exit_code": 1,
+        "expected_success": false,
+        "name": "parent_symlink_no_follow",
+        "pass": true,
+        "sentinels_preserved": true
+      },
+      {
+        "exit_code": 1,
+        "expected_success": false,
+        "name": "existing_output_no_clobber",
+        "pass": true,
+        "sentinels_preserved": true
+      },
+      {
+        "exit_code": 1,
+        "expected_success": false,
+        "name": "output_symlink_no_clobber",
+        "pass": true,
+        "sentinels_preserved": true
+      },
+      {
+        "exit_code": 1,
+        "expected_success": false,
+        "name": "oversize_input_pre_read_reject",
+        "pass": true,
+        "sentinels_preserved": true
+      }
+    ],
+    "passed": 6,
+    "total": 6
+  },
+  "operational_executions": 0,
+  "retained_coverage": {
+    "blockers": "10/10",
+    "cycle79_regressions": "24/24",
+    "legacy_attacks": "48/48",
+    "unique_controls": "12/12"
+  },
+  "runtime_id": "20260913T160648Z-source-body-v4-safety",
+  "schema_version": "project-om.source-body-v4.independent-safety-fresh.v1",
+  "source_bodies": {
+    "acquired": "0/4",
+    "authenticated": "0/4",
+    "state": "UNAVAILABLE_UNVERIFIED_4_OF_4"
+  },
+  "target": {
+    "commit": "4ab53efeaea3e5885a67bebf891bcf8cc2d93db0",
+    "manifest_blob": "2d3f4deaeffda8f6cc7827a53720ae5477a6375a",
+    "repository": "dev091/Project-Om",
+    "state_blob": "22ed0d7add0558e4396252d8b714bda34ab4dbab",
+    "tree": "879370d82338aa4721031e073ea7aa8934bc1fc5"
+  }
+}

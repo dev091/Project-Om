@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "phase1-initial/metrology_verification::literature_reviewer",
+  "run_id": "20260911T140455Z-metrology-literature",
+  "observed_at_utc": "2026-09-11T14:14:42Z",
+  "decision": {
+    "narrow_analytical_ledger": "PASS",
+    "continuous_council_runtime_ready": false,
+    "metrologically_traceable_measurement_claim_eligible": false,
+    "uncertainty_aware_conformity_eligible": false,
+    "contract_freeze": "REJECT",
+    "phase_progression": "REJECT",
+    "vishnu": "REJECT",
+    "mahesh": "DIGITAL_ONLY"
+  },
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "implementation": "CPython",
+    "python_version": "3.12.14",
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "runtime_identity_sha256": "fe43956fb8d453d988ecc7a793fb8e03c052f5f6fe94539c2615d749541f4b17",
+    "modules": {
+      "PyYAML": {"available": true, "version": "6.0.3"},
+      "fastapi": {"available": false, "error": "ModuleNotFoundError: No module named 'fastapi'"},
+      "jsonschema": {"available": false, "error": "ModuleNotFoundError: No module named 'jsonschema'"}
+    }
+  },
+  "revision": {
+    "asserted_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "asserted_main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "local_git_authenticated": false,
+    "git_rev_parse_exit": 128,
+    "limitation": "Identity is supplied context because Project-Om/.git is absent."
+  },
+  "council_runtime": {
+    "configured_teams": 13,
+    "configured_logical_roles": 104,
+    "static_main_phase1_initial_tasks": {"queued": 104, "running": 0, "completed": 0, "failed": 0},
+    "authoritative_operations_pre_cycle": {
+      "head_commit": "9faaf28f901643c86fab5f4c372768c3c03f9339",
+      "execution_state_blob": "ee77e2db1a505409688599a5ac82306a52447fd7",
+      "tasks": {"queued": 17, "running": 0, "completed": 84, "failed": 3},
+      "authentication": "supplied by root after verification through connected private-repository GitHub tool"
+    },
+    "authoritative_operations_cycle30_start": {
+      "commit": "b332556fbb982f1532a84ff46bc70ffb903ed43a",
+      "execution_state_blob": "87aff1004b126afcc1af2d031ba7a67ff1503979",
+      "tasks": {"queued": 14, "running": 3, "completed": 84, "failed": 3},
+      "authentication": "supplied by root after verification through connected private-repository GitHub tool"
+    },
+    "direct_live_tree_observation": {"root_agents": 1, "task_scoped_specialists": 3, "total_listed": 4},
+    "direct_live_specialists": ["/root/fabrication_synth_c30", "/root/metrology_lit_c30", "/root/metrology_skeptic_c30"],
+    "scope_limitation": "Session-only listing; not a heartbeat, scheduler receipt, 104-worker fleet, or uptime proof.",
+    "activation_first_scheduled_run_verified": false,
+    "supplied_immutable_cycle_url_public_path_status": "HTTP_404",
+    "supplied_immutable_cycle_url_private_repo_status": "authenticated by root; body not directly inspected by this role"
+  },
+  "commands": {
+    "focused_unittests": {
+      "command": "python -m unittest tests.test_water_reference tests.test_operations tests.test_integrity_regressions -v",
+      "exit_code": 0,
+      "tests_run": 37,
+      "passed": 37,
+      "failed": 0,
+      "errors": 0
+    },
+    "water_cli_replays": {
+      "runs": 2,
+      "successful": 2,
+      "stdout_sha256_each": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "stored_golden_sha256": "9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6",
+      "all_equal": true
+    },
+    "independent_arithmetic": {
+      "method": "fractions.Fraction for atom balance and decimal.Decimal precision 50 for quantities; evaluator not imported",
+      "hydrogen_atom_residual": "0",
+      "oxygen_atom_residual": "0",
+      "total_input_mass_g": "18.01528",
+      "water_mass_g": "18.0153",
+      "mass_residual_g": "0.00002",
+      "system_enthalpy_change_kJ": "-285.830",
+      "heat_into_surroundings_kJ": "285.830",
+      "reported_interval_to_arithmetic_tolerance_ratio": "40000"
+    },
+    "prior_sha256sums": {
+      "cycle27": {"entries": 4, "passed": 4, "failed": 0},
+      "cycle28": {"entries": 5, "passed": 5, "failed": 0},
+      "cycle29": {"entries": 5, "passed": 5, "failed": 0},
+      "total": {"entries": 14, "passed": 14, "failed": 0}
+    },
+    "source_response_retrieval": {
+      "attempted": 16,
+      "succeeded_and_hashed": 15,
+      "failed": 1,
+      "failed_source_id": "EXT-C30-016",
+      "failure": "this role's public path: curl exit 22 / HTTP 404; web open also returned 404",
+      "private_repo_resolution": "root authenticated the artifact through the connected private-repository GitHub tool; public 404 does not imply absence"
+    },
+    "full_repository_unittest": {
+      "run_by_this_role": false,
+      "reason": "Explicitly excluded; skeptic role owns it this cycle.",
+      "current_blocker_observed": "fastapi is unavailable",
+      "prior_cycle_status": "FAILED with 1 import error"
+    }
+  },
+  "acceptance_matrix": {
+    "criteria": 32,
+    "PASS": 15,
+    "PARTIAL": 6,
+    "FAIL": 11,
+    "NOT_APPLICABLE": 0,
+    "required_not_pass": 17
+  },
+  "artifact_validator_expected": {
+    "checks": 15,
+    "json_files_parsed": 2,
+    "csv_rows": 32,
+    "sha256_entries": 5
+  },
+  "physical_actions": 0,
+  "external_mutations": 0,
+  "package_installs": 0
+}

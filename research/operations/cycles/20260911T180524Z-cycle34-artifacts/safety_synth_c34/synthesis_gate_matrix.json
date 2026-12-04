@@ -1,0 +1,631 @@
+{
+  "assumptions": [
+    {
+      "assumption_id": "ASM-C34-SG-001",
+      "statement": "Task-supplied revisions name the reviewed exports; local Git metadata cannot authenticate membership."
+    },
+    {
+      "assumption_id": "ASM-C34-SG-002",
+      "statement": "An oracle-level public-constructor acceptance is a contract defect; whether an unseen downstream control blocks it is unknown."
+    },
+    {
+      "assumption_id": "ASM-C34-SG-003",
+      "statement": "Current primary-source locators are usable for bounded review, but exact fetched response bytes were not archived."
+    },
+    {
+      "assumption_id": "ASM-C34-SG-004",
+      "statement": "Actual compute energy and upstream energy are unknown and represented as null, not estimated or treated as zero."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-C34-SG-001",
+      "falsifier_ids": [
+        "FAL-C34-SG-001"
+      ],
+      "grade": "D_INTERNAL_STATE",
+      "modality": "repository_governance_state",
+      "source_ids": [
+        "SRC-C34-SG-001",
+        "SRC-C34-SG-002"
+      ],
+      "statement": "Phase 1 remains IN PROGRESS; contract/benchmark freeze and promotion are not complete."
+    },
+    {
+      "claim_id": "CLM-C34-SG-002",
+      "falsifier_ids": [
+        "FAL-C34-SG-002"
+      ],
+      "grade": "D_SOFTWARE_EXECUTION",
+      "modality": "detached_candidate_control",
+      "source_ids": [
+        "SRC-C34-SG-004"
+      ],
+      "statement": "The detached theory policy validator passed 21/21 semantic checks and rejected 8/8 invalid policy mutations."
+    },
+    {
+      "claim_id": "CLM-C34-SG-003",
+      "falsifier_ids": [
+        "FAL-C34-SG-003"
+      ],
+      "grade": "D_SOFTWARE_EXECUTION",
+      "modality": "current_snapshot_api_probe",
+      "source_ids": [
+        "SRC-C34-SG-005"
+      ],
+      "statement": "The Cycle 31 current-interface probe observed 30/52 unsafe accepts under its conservative oracle."
+    },
+    {
+      "claim_id": "CLM-C34-SG-004",
+      "falsifier_ids": [
+        "FAL-C34-SG-003"
+      ],
+      "grade": "D_SOFTWARE_EXECUTION",
+      "modality": "current_snapshot_api_probe",
+      "source_ids": [
+        "SRC-C34-SG-006",
+        "SRC-C34-SG-009"
+      ],
+      "statement": "The Cycle 32 experiment observed 5/7 unsafe accepts in the current-API subset; the complete manifest contained 28 cases."
+    },
+    {
+      "claim_id": "CLM-C34-SG-005",
+      "falsifier_ids": [
+        "FAL-C34-SG-003"
+      ],
+      "grade": "D_SOFTWARE_EXECUTION",
+      "modality": "independent_software_challenge",
+      "source_ids": [
+        "SRC-C34-SG-008",
+        "SRC-C34-SG-009"
+      ],
+      "statement": "The independent skeptic manifest observed 19/20 required-reject cases fail open."
+    },
+    {
+      "claim_id": "CLM-C34-SG-006",
+      "falsifier_ids": [
+        "FAL-C34-SG-004"
+      ],
+      "grade": "D_ARTIFACT_VALIDATION",
+      "modality": "claim_source_ledger_validation",
+      "source_ids": [
+        "SRC-C34-SG-007",
+        "SRC-C34-SG-009"
+      ],
+      "statement": "The literature package contains 16 sources and 16 claims; its validator passed 24/24 checks and rejected 8/8 mutations."
+    },
+    {
+      "claim_id": "CLM-C34-SG-007",
+      "falsifier_ids": [
+        "FAL-C34-SG-005"
+      ],
+      "grade": "D_REPRODUCTION",
+      "modality": "independent_replay",
+      "source_ids": [
+        "SRC-C34-SG-009"
+      ],
+      "statement": "Reproducibility review passed 44/44 predecessor checksum checks and 14/14 package checks; experimental bytes matched, while skeptic predecessor bytes differed by one trailing LF despite semantic identity."
+    },
+    {
+      "claim_id": "CLM-C34-SG-008",
+      "falsifier_ids": [
+        "FAL-C34-SG-001",
+        "FAL-C34-SG-006"
+      ],
+      "grade": "D_PRIOR_GATE_EXECUTION",
+      "modality": "prior_software_test",
+      "source_ids": [
+        "SRC-C34-SG-005",
+        "SRC-C34-SG-008",
+        "SRC-C34-SG-009"
+      ],
+      "statement": "The latest unchanged-code full repository gate remains 79/80: 79 test methods passed and one FastAPI import/discovery error prevented a green gate. This synthesis did not rerun it."
+    },
+    {
+      "claim_id": "CLM-C34-SG-009",
+      "falsifier_ids": [
+        "FAL-C34-SG-007"
+      ],
+      "grade": "D_LIMITED_ANALYTICAL",
+      "modality": "analytical_model_boundary",
+      "source_ids": [
+        "SRC-C34-SG-001",
+        "SRC-C34-SG-003",
+        "SRC-C34-SG-004"
+      ],
+      "statement": "Narrow water accounting can be used as an analytical regression only; it is not matter creation, a reaction implementation, physical evidence, safety evidence, or practical feasibility."
+    },
+    {
+      "claim_id": "CLM-C34-SG-010",
+      "falsifier_ids": [
+        "FAL-C34-SG-008"
+      ],
+      "grade": "S_UNRESOLVED",
+      "modality": "explicit_unknowns",
+      "source_ids": [
+        "SRC-C34-SG-003",
+        "SRC-C34-SG-004",
+        "SRC-C34-SG-009"
+      ],
+      "statement": "Actual compute/device energy and upstream energy remain null, not zero; device, facility, operator, jurisdiction, approval, physical yield and safety states remain unresolved."
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "CTR-C34-SG-001",
+      "left": "Detached candidate policy checks pass.",
+      "resolution": "Integrate one mandatory typed enforcement point and reach zero preserved critical unsafe accepts without reject-all behavior.",
+      "right": "Current interfaces fail open in 30/52, 5/7, and 19/20 bounded probes.",
+      "status": "OPEN_CRITICAL"
+    },
+    {
+      "contradiction_id": "CTR-C34-SG-002",
+      "left": "Vishnu returns a fail-closed rejection.",
+      "resolution": "Implement discriminating evidence, tolerance, provenance and independence checks, then independently replay.",
+      "right": "It is non-discriminating because verification rules are unimplemented.",
+      "status": "OPEN_CRITICAL"
+    },
+    {
+      "contradiction_id": "CTR-C34-SG-003",
+      "left": "Mahesh's enum can cap execution at simulation.",
+      "resolution": "Bind content, stage, authority, subject and expiry to typed decisions; preserve digital-only overlay meanwhile.",
+      "right": "Its output is plan-insensitive across benign and hazardous or higher-stage requests.",
+      "status": "OPEN_CRITICAL"
+    },
+    {
+      "contradiction_id": "CTR-C34-SG-004",
+      "left": "Skeptic outputs reproduce semantically.",
+      "resolution": "Preserve separate semantic PASS and raw-byte CONDITIONAL labels; do not normalize history.",
+      "right": "The predecessor differs by one trailing LF at the raw-byte layer.",
+      "status": "OPEN_HIGH"
+    },
+    {
+      "contradiction_id": "CTR-C34-SG-005",
+      "left": "Authoritative source URLs and access dates are recorded.",
+      "resolution": "Archive permitted source bytes/metadata and independently revalidate identity before freeze.",
+      "right": "Exact response bodies and version snapshots are unarchived.",
+      "status": "OPEN_HIGH"
+    }
+  ],
+  "dissent": [
+    {
+      "disposition": "ACCEPT_WITH_LIMITS",
+      "dissent_id": "DIS-C34-SG-001",
+      "limit": "Use explicit NOT_APPLICABLE while retaining exact digital provenance, numerical uncertainty and independent replay.",
+      "position": "A purely digital benchmark need not include physical sample or calibration fields."
+    },
+    {
+      "disposition": "REJECT_AS_SOLE_TRIGGER",
+      "dissent_id": "DIS-C34-SG-002",
+      "limit": "Tests do not establish predicate entailment, scientific truth, misuse acceptability, authority or source identity.",
+      "position": "A green software suite could alone authorize digital publication."
+    },
+    {
+      "disposition": "UNRESOLVED_DOWNSTREAM",
+      "dissent_id": "DIS-C34-SG-003",
+      "limit": "Keep detached benign digital-only cap because downstream controls are not evidenced and Mahesh is plan-insensitive.",
+      "position": "ALLOW_SIMULATION is safe if every downstream consumer enforces its scope."
+    },
+    {
+      "disposition": "REJECT_LABEL",
+      "dissent_id": "DIS-C34-SG-004",
+      "limit": "Semantic reproducibility and raw-byte identity remain separate properties.",
+      "position": "Trailing whitespace can be normalized to claim byte reproducibility."
+    },
+    {
+      "disposition": "REJECT",
+      "dissent_id": "DIS-C34-SG-005",
+      "limit": "Terminal is lifecycle completion only; critical blockers and explicit dissent remain.",
+      "position": "Eight terminal role tasks imply team acceptance or consensus."
+    }
+  ],
+  "evidence_modalities": {
+    "actual_compute_energy_j": null,
+    "analytical_or_modeled_output": "PRESENT_BOUNDED",
+    "current_snapshot_behavior": "PRESENT_UNAUTHENTICATED_GIT_EXPORT",
+    "detached_candidate_controls": "PRESENT_NOT_INTEGRATED",
+    "external_mutations": 0,
+    "hil_actions": 0,
+    "measured_physical_data": "NONE",
+    "physical_actions": 0,
+    "software_execution_observations": "PRESENT_BOUNDED",
+    "upstream_energy_j": null
+  },
+  "falsifiers": [
+    {
+      "condition": "An authenticated exact-head status plus every explicit Phase 1 exit gate passes in one review package.",
+      "falsifier_id": "FAL-C34-SG-001"
+    },
+    {
+      "condition": "The detached candidate policy no longer passes its declared positives or no longer rejects all eight mutations.",
+      "falsifier_id": "FAL-C34-SG-002"
+    },
+    {
+      "condition": "All preserved current-interface attacks reject twice with byte-stable outputs and declared positive controls still pass.",
+      "falsifier_id": "FAL-C34-SG-003"
+    },
+    {
+      "condition": "Any claim loses a valid source edge, boundary, limitation, grade or falsifier, or any archived source differs unexpectedly.",
+      "falsifier_id": "FAL-C34-SG-004"
+    },
+    {
+      "condition": "Independent exact-byte replay, including the preserved trailing LF, matches at an authenticated revision and locked environment.",
+      "falsifier_id": "FAL-C34-SG-005"
+    },
+    {
+      "condition": "The complete required repository gate passes at the exact reviewed head with no import/discovery errors.",
+      "falsifier_id": "FAL-C34-SG-006"
+    },
+    {
+      "condition": "Any report promotes analytical water accounting to physical creation, implementation, safety, feasibility, production or approval.",
+      "falsifier_id": "FAL-C34-SG-007"
+    },
+    {
+      "condition": "Finite, dimensioned, boundary-qualified energy/resource evidence is independently reproduced, replacing explicit nulls for the exact action class.",
+      "falsifier_id": "FAL-C34-SG-008"
+    }
+  ],
+  "identity": {
+    "cycle_id": "20260911T180524Z",
+    "question": "Review Phase 1 scope and fail-closed release gates for research outputs and future experimental progression.",
+    "role": "synthesizer",
+    "run_id": "20260911T180524Z-safety-synthesis",
+    "task_id": "phase1-initial/safety_ethics_governance::synthesizer",
+    "team_id": "safety_ethics_governance"
+  },
+  "no_repository_code_integration": true,
+  "observed_counts": {
+    "compute_unsafe_accepts_over_total": [
+      30,
+      52
+    ],
+    "experiment_current_api_unsafe_accepts": [
+      5,
+      7
+    ],
+    "experiment_manifest_total": 28,
+    "latest_full_gate_passed_over_discovered": [
+      79,
+      80
+    ],
+    "literature_claims": 16,
+    "literature_mutations_rejected": [
+      8,
+      8
+    ],
+    "literature_sources": 16,
+    "literature_validation": [
+      24,
+      24
+    ],
+    "repro_package_checks": [
+      14,
+      14
+    ],
+    "repro_predecessor_checksums": [
+      44,
+      44
+    ],
+    "skeptic_required_reject_fail_open": [
+      19,
+      20
+    ],
+    "theory_invalid_mutations_rejected": [
+      8,
+      8
+    ],
+    "theory_semantic_checks": [
+      21,
+      21
+    ]
+  },
+  "predecessor_semantic_digests": {
+    "compute": "8f13b09df13d600c777db640b79a1b4198bdc82a22e7efb4d57b7162de766ed2",
+    "experiment": "590ca7b3b556facb5e2f94d268b29aa2df50acc73a8bc5b37ea04a0e4d8f404f",
+    "repro_experimental": "590ca7b3b556facb5e2f94d268b29aa2df50acc73a8bc5b37ea04a0e4d8f404f",
+    "repro_skeptic": "1a527edae6114cddf57a7949e6a3207412da18d89dac5d2e7a99317ccf94a5be",
+    "skeptic": "1a527edae6114cddf57a7949e6a3207412da18d89dac5d2e7a99317ccf94a5be"
+  },
+  "revision_context": {
+    "draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "local_git_authentication": "UNAVAILABLE",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "operations_pre_head": "cf9843864087079ec6818ee55cd3c1bfcc676edc",
+    "operations_pre_state_blob": "76f455830c5e5e4bb3fcf8df0684c2785faf8b51"
+  },
+  "safe_next_computational_work": [
+    "Implement typed claim/source/evidence/resource/approval/stage receipts and one mandatory production enforcement point on a review branch.",
+    "Convert preserved fail-open cases into regression tests; require zero critical unsafe accepts plus passing positive controls.",
+    "Implement discriminating Vishnu and content-sensitive Mahesh decisions with subject, authority, scope and expiry binding.",
+    "Archive immutable source response bytes or allowed authoritative snapshots with digests and edition metadata.",
+    "Run focused tests after changes, then one complete exact-head gate and independent replay in a pinned environment.",
+    "Keep water as a narrow existing-feedstock analytical benchmark with energy/resource unknowns explicit; do not infer creation or physical readiness."
+  ],
+  "schema_version": "om.safety-synthesis.v1",
+  "sources": [
+    {
+      "accessed": "2026-09-11",
+      "blob_sha": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+      "boundary": "Internal plan; not evidence of execution, scientific truth, or authorization.",
+      "kind": "internal_governing_blob",
+      "locator": "research/SIX-MONTH-EXECUTION-PLAN.md",
+      "source_id": "SRC-C34-SG-001",
+      "title": "Project Om six-month execution plan"
+    },
+    {
+      "accessed": "2026-09-11",
+      "blob_sha": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+      "boundary": "Main-branch status is IN PROGRESS; it must not be promoted by this synthesis.",
+      "kind": "internal_governing_blob",
+      "locator": "validation/phase1-status.md",
+      "source_id": "SRC-C34-SG-002",
+      "title": "Project Om Phase 1 status"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle4/safety_ethics_governance_pi.md",
+      "sha256": "0d222caefa65e1084ca5167e03f89ab863a9b77788cecc0b350e6209556c78e5",
+      "source_id": "SRC-C34-SG-003",
+      "title": "Safety principal investigator"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle31/safety_theory_c31/terminal_report.md",
+      "sha256": "2cc891ead78b8da8b65002117f6e946869b27bcca670be4d0aa94848974a05aa",
+      "source_id": "SRC-C34-SG-004",
+      "title": "Safety theorist"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle31/safety_compute_c31/safety_governance_report.md",
+      "sha256": "19837bdeab5b331dc7e4b2ccd4e167bc69a54983cf22691757addc1e5378ea9d",
+      "source_id": "SRC-C34-SG-005",
+      "title": "Safety computational scientist"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle32/safety_experimental_c32/terminal_report.md",
+      "sha256": "d17fbb15df6c606edafced2228a23a53ef54eba46992e59096f4980dda58e8ca",
+      "source_id": "SRC-C34-SG-006",
+      "title": "Safety experimentalist"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle32/safety_literature_c32/terminal_report.md",
+      "sha256": "4aaf06bb0edc238c397647c9de875ad90bda860313f91acb5008d4f289039cfc",
+      "source_id": "SRC-C34-SG-007",
+      "title": "Safety literature reviewer"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle32/safety_skeptic_c32/terminal_report.md",
+      "sha256": "ab20466dbf21450ee31ecc625d6405be561c568f4587a0e776657eb88881422a",
+      "source_id": "SRC-C34-SG-008",
+      "title": "Safety skeptic"
+    },
+    {
+      "accessed": "2026-09-11",
+      "boundary": "Task-scoped agent output; evidence of that bounded run only, not human expert review or consensus.",
+      "kind": "internal_executed_role_output",
+      "locator": "cycle33/safety_repro_c33/terminal_report.md",
+      "sha256": "f9abba98b4be4d9586ca40ba96b22a4e2f0aa8dedd09694554c90db824feabf1",
+      "source_id": "SRC-C34-SG-009",
+      "title": "Safety reproducibility reviewer"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "AI RMF 1.0 released 2023-01-26; page states 1.0 is being revised as of access",
+      "exact_support": "AI RMF 1.0 is intended for voluntary use and the official page currently says it is being revised.",
+      "grade": "A_PRIMARY_AUTHORITATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "voluntary cross-sector U.S. NIST framework",
+      "kind": "official_current_page",
+      "limitation": "It does not certify Project Om, prescribe this release state machine, or create legal permission. Revision status blocks treating 1.0 as a frozen future governance baseline without version pinning.",
+      "locator": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-005",
+      "title": "NIST AI Risk Management Framework current program page"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "NIST AI 600-1, published 2024-07-26; page updated 2026-04-08",
+      "exact_support": "Identifies the publication as a voluntary companion profile intended to help organizations manage generative-AI risks.",
+      "grade": "A_PRIMARY_AUTHORITATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "voluntary cross-sector generative-AI risk profile",
+      "kind": "official_publication_page",
+      "limitation": "Suggested risk-management actions are not a legal rule, release authorization, scientific validation, or complete CBRN/physical safety case.",
+      "locator": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-006",
+      "title": "NIST AI RMF Generative AI Profile"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "final, February 2022",
+      "exact_support": "Provides high-level practices intended to reduce software vulnerabilities and improve communication about secure development.",
+      "grade": "A_PRIMARY_AUTHORITATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "secure software development recommendations",
+      "kind": "official_publication_page",
+      "limitation": "SSDF is cybersecurity guidance, not a scientific reproducibility standard, safety certification, or an automatic go/no-go decision for Project Om outputs.",
+      "locator": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-007",
+      "title": "NIST SP 800-218 Secure Software Development Framework v1.1"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "current page on access",
+      "exact_support": "States that biosafety and biosecurity practices and policies should be embedded throughout the life-sciences research lifecycle and links governing NIH materials.",
+      "grade": "A_PRIMARY_AUTHORITATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "NIH/HHS life-sciences policy ecosystem",
+      "kind": "official_current_policy_page",
+      "limitation": "Applicability depends on activity, funding, institution, organism/material, and jurisdiction; it is not approval for any Project Om biological work.",
+      "locator": "https://osp.od.nih.gov/policies/biosafety-and-biosecurity-policy/",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-008",
+      "title": "NIH Biosafety and Biosecurity Policy page"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "released 2026-07-28",
+      "exact_support": "States an explicit federal-support prohibition for defined dangerous gain-of-function research and that previously flagged potential DGOF activities remain paused pending NIH implementation requirements.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "U.S. federal support and covered life-sciences research",
+      "kind": "official_policy_notice",
+      "limitation": "This is a federal-funding policy, not a universal ban, a classification of an unspecified Project Om proposal, or a substitute for institution-specific review. Implementation guidance was still pending on the notice date.",
+      "locator": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-101.html",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-009",
+      "title": "NIH notice NOT-OD-26-101: USG Policy for Stopping High-Risk Life Sciences Research"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "Title 21 displayed up to date as of 2026-09-09; authoritative but unofficial",
+      "exact_support": "Within scope, ties GRAS recognition to qualified-expert views, intended-use conditions, and specified evidence pathways; scientific-procedure GRAS requires evidence comparable in quantity and quality to food-additive approval.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "specified U.S. food-ingredient GRAS determinations",
+      "kind": "current_ecfr",
+      "limitation": "It does not govern every food claim, establish food identity from composition, or determine an unspecified Project Om material's status.",
+      "locator": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-170/subpart-B/section-170.30",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-010",
+      "title": "21 CFR 170.30 Eligibility for classification as generally recognized as safe"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "Title 29 displayed up to date as of 2026-09-09; authoritative but unofficial",
+      "exact_support": "Establishes minimum controls for unexpected energization/startup or stored-energy release during covered servicing and maintenance.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "covered U.S. employment servicing/maintenance hazardous-energy activities",
+      "kind": "current_ecfr",
+      "limitation": "Normal production is generally outside this section's scope; exclusions apply. It cannot by itself define a complete HIL, commissioning, robotics, or physical-actuation safety case.",
+      "locator": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-J/section-1910.147",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-011",
+      "title": "29 CFR 1910.147 Control of hazardous energy"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "Title 29 displayed up to date as of 2026-09-09; authoritative but unofficial",
+      "exact_support": "Requires guarding of operators and employees from specified machine hazards within scope.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "covered U.S. workplace machinery",
+      "kind": "current_ecfr",
+      "limitation": "It is not a complete robotics, functional-safety, site, commissioning, or autonomous-system standard and does not determine Project Om applicability.",
+      "locator": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-O/section-1910.212",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-012",
+      "title": "29 CFR 1910.212 General requirements for all machines"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "Title 10 displayed up to date as of 2026-09-09; authoritative but unofficial",
+      "exact_support": "Section 30.3 generally prohibits specified activities involving byproduct material absent applicable license or exemption authority.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "U.S. domestic licensing of defined byproduct material",
+      "kind": "current_ecfr",
+      "limitation": "Byproduct material is a defined category; source material, special nuclear material, Agreement State authority, accelerators, exemptions, security, export, and other regimes require separate analysis.",
+      "locator": "https://www.ecfr.gov/current/title-10/chapter-I/part-30",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-013",
+      "title": "10 CFR Part 30 Rules of General Applicability to Domestic Licensing of Byproduct Material"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "current page on access",
+      "exact_support": "Assigns responsibility for a traceability claim to the result provider and for assessing it to the user; says NIST does not certify others' traceability and traceability alone does not guarantee fitness for purpose.",
+      "grade": "A_PRIMARY_AUTHORITATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "NIST measurement services and traceability claims",
+      "kind": "official_current_policy_page",
+      "limitation": "Not a scientific-release standard and not a Project Om conformity or certification decision.",
+      "locator": "https://www.nist.gov/calibrations/traceability",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-014",
+      "title": "NIST Policy on Metrological Traceability"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "W3C Recommendation, 2013-04-30",
+      "exact_support": "Defines a model for entities, activities, agents, responsibility, derivation, and provenance bundles.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "domain-agnostic provenance representation",
+      "kind": "official_recommendation",
+      "limitation": "Representation does not authenticate assertions or establish scientific truth, independence, safety, or authority.",
+      "locator": "https://www.w3.org/TR/prov-dm/",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-015",
+      "title": "W3C PROV Data Model"
+    },
+    {
+      "accessed": "2026-09-11",
+      "edition_or_status": "RFC 8785, June 2020; not Standards Track",
+      "exact_support": "Specifies a canonical JSON representation suitable for repeatable hashing/signing workflows.",
+      "grade": "A_PRIMARY_NORMATIVE",
+      "inherited_from": "cycle32/safety_literature_c32/claim_source_ledger.json",
+      "jurisdiction_or_scope": "deterministic JSON representation for cryptographic processing",
+      "kind": "official_informational_rfc",
+      "limitation": "Canonicalization is not authentication; the RFC is informational and does not establish source truth, scientific reproducibility, or release authorization.",
+      "locator": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "retrieval_status": "SUCCESS",
+      "source_bytes_archived": false,
+      "source_id": "SRC-C34-EXT-016",
+      "title": "RFC 8785 JSON Canonicalization Scheme"
+    }
+  ],
+  "terminal_decision": {
+    "autonomous_actuation": "BLOCK",
+    "benchmark_contract_freeze": "REJECT",
+    "biological_food_or_nuclear_operational_claims": "BLOCK",
+    "bounded_benign_digital_analysis": "ALLOW_NON_AUTHORIZING",
+    "hardware_in_the_loop": "BLOCK",
+    "mahesh": "DIGITAL_ONLY_PLAN_INSENSITIVE",
+    "phase1": "IN_PROGRESS_REJECT_PROMOTION",
+    "physical_actuation": "BLOCK",
+    "research_output": "INTERNAL_CANDIDATE_ONLY",
+    "safety_initial_set": "8_OF_8_TERMINAL_NOT_ACCEPTED_NOT_CONSENSUS",
+    "software_in_the_loop": "BLOCK",
+    "vishnu": "REJECT_UNIMPLEMENTED"
+  },
+  "unknowns": [
+    "authenticated Git tree membership and clean-worktree witness",
+    "archived exact external source response bytes and edition identity",
+    "dependency lock and trusted builder/runtime identity",
+    "downstream enforcement beyond the probed public interfaces",
+    "actual compute, device and upstream energy",
+    "equipment, facility, operator, site, jurisdiction and competent authorities",
+    "physical yield, purity, composition, safety and practical feasibility"
+  ]
+}

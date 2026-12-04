@@ -1,0 +1,397 @@
+{
+  "schema_version": "project-om.rpv009-v2-findings-to-v3.v1",
+  "runtime_id": "20260913T122948Z-rpv009-protocol-v3",
+  "source_review": {
+    "operations_commit": "abdb763946fcdaf62560e0b3773ac6fa24fe0054",
+    "review_blob": "55a481b2fa323700eaf0f8879f7395430949c884",
+    "attacks_blob": "805a2f46e1ca2b1c92b59384ed5b337e8874b063",
+    "result_blob": "994acd8d7aba1f55adad782ed12bfced543d1894",
+    "manifest_blob": "b07bc9c4a26d0d05db8f6364d983fae45442c4f4"
+  },
+  "blocker_mapping": [
+    {
+      "blocker_id": "C75-RPV2-001",
+      "v3_resolution": "typed whole-payload signatures; unsigned projections forbidden",
+      "source_unsafe_paths": [
+        "C75-V2-F001",
+        "C75-V2-F002"
+      ],
+      "schema_or_artifact_bindings": [
+        "signed_message"
+      ],
+      "attack_case_ids": [
+        "RPV3-A001",
+        "RPV3-A002"
+      ],
+      "control_case_id": "RPV3-C001",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-002",
+      "v3_resolution": "unique deterministic credential path",
+      "source_unsafe_paths": [
+        "C75-V2-F003"
+      ],
+      "schema_or_artifact_bindings": [
+        "credential_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A003"
+      ],
+      "control_case_id": "RPV3-C002",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-003",
+      "v3_resolution": "typed STH/proof/witness equality",
+      "source_unsafe_paths": [
+        "C75-V2-F004",
+        "C75-V2-F006"
+      ],
+      "schema_or_artifact_bindings": [
+        "tree_head_payload",
+        "witness_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A004",
+        "RPV3-A005"
+      ],
+      "control_case_id": "RPV3-C003",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-004",
+      "v3_resolution": "disjoint proof roles and RFC6962 edges",
+      "source_unsafe_paths": [
+        "C75-V2-F005"
+      ],
+      "schema_or_artifact_bindings": [
+        "inclusion_proof",
+        "consistency_proof"
+      ],
+      "attack_case_ids": [
+        "RPV3-A006"
+      ],
+      "control_case_id": "RPV3-C004",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-005",
+      "v3_resolution": "canonical seconds and verifier clock floor",
+      "source_unsafe_paths": [
+        "C75-V2-F007"
+      ],
+      "schema_or_artifact_bindings": [
+        "clock_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A007"
+      ],
+      "control_case_id": "RPV3-C005",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-006",
+      "v3_resolution": "typed authorization/challenge/attestation",
+      "source_unsafe_paths": [
+        "C75-V2-F008"
+      ],
+      "schema_or_artifact_bindings": [
+        "authorization_payload",
+        "challenge_payload",
+        "attestation_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A008"
+      ],
+      "control_case_id": "RPV3-C006",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-007",
+      "v3_resolution": "complete runtime/load boundary",
+      "source_unsafe_paths": [
+        "C75-V2-F009"
+      ],
+      "schema_or_artifact_bindings": [
+        "attestation_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A009"
+      ],
+      "control_case_id": "RPV3-C007",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-008",
+      "v3_resolution": "frozen Linux openat2 path profile",
+      "source_unsafe_paths": [
+        "C75-V2-F010"
+      ],
+      "schema_or_artifact_bindings": [
+        "policy"
+      ],
+      "attack_case_ids": [
+        "RPV3-A010"
+      ],
+      "control_case_id": "RPV3-C008",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-009",
+      "v3_resolution": "signed replay/CAS/quorum/restore lineage",
+      "source_unsafe_paths": [
+        "C75-V2-F011",
+        "C75-V2-F012"
+      ],
+      "schema_or_artifact_bindings": [
+        "replay_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A011",
+        "RPV3-A012"
+      ],
+      "control_case_id": "RPV3-C009",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-010",
+      "v3_resolution": "pinned distinct witnesses and prior-pin/gossip",
+      "source_unsafe_paths": [
+        "C75-V2-F013"
+      ],
+      "schema_or_artifact_bindings": [
+        "witness_payload",
+        "policy"
+      ],
+      "attack_case_ids": [
+        "RPV3-A013"
+      ],
+      "control_case_id": "RPV3-C010",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-011",
+      "v3_resolution": "self-contained executable fixture/oracle DSL",
+      "source_unsafe_paths": [
+        "C75-V2-F014"
+      ],
+      "schema_or_artifact_bindings": [
+        "matrix"
+      ],
+      "attack_case_ids": [
+        "RPV3-A014"
+      ],
+      "control_case_id": "RPV3-C011",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-012",
+      "v3_resolution": "closed byte universe and exact bijection",
+      "source_unsafe_paths": [
+        "C75-V2-F015"
+      ],
+      "schema_or_artifact_bindings": [
+        "record",
+        "manifest"
+      ],
+      "attack_case_ids": [
+        "RPV3-A015"
+      ],
+      "control_case_id": "RPV3-C012",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-013",
+      "v3_resolution": "typed full-chain revocation snapshots",
+      "source_unsafe_paths": [
+        "C75-V2-F016"
+      ],
+      "schema_or_artifact_bindings": [
+        "revocation_payload"
+      ],
+      "attack_case_ids": [
+        "RPV3-A016"
+      ],
+      "control_case_id": "RPV3-C013",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-014",
+      "v3_resolution": "canonical base64url and detached packet measurement",
+      "source_unsafe_paths": [
+        "C75-V2-F017"
+      ],
+      "schema_or_artifact_bindings": [
+        "record"
+      ],
+      "attack_case_ids": [
+        "RPV3-A017"
+      ],
+      "control_case_id": "RPV3-C014",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    },
+    {
+      "blocker_id": "C75-RPV2-015",
+      "v3_resolution": "noncircular review; separate revalidation; dynamic posture",
+      "source_unsafe_paths": [
+        "C75-V2-F018",
+        "C75-V2-F019"
+      ],
+      "schema_or_artifact_bindings": [
+        "revalidation",
+        "review_publication",
+        "posture"
+      ],
+      "attack_case_ids": [
+        "RPV3-A018",
+        "RPV3-A019"
+      ],
+      "control_case_id": "RPV3-C015",
+      "candidate_disposition": "SPECIFIED_CLOSED_PENDING_INDEPENDENT_SAFETY"
+    }
+  ],
+  "unsafe_path_mapping": [
+    {
+      "unsafe_path_id": "C75-V2-F001",
+      "blocker_id": "C75-RPV2-001",
+      "v3_attack_case_id": "RPV3-A001",
+      "expected_first_failure_code": "E_SIGNED_PAYLOAD_REQUIRED",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F002",
+      "blocker_id": "C75-RPV2-001",
+      "v3_attack_case_id": "RPV3-A002",
+      "expected_first_failure_code": "E_UNSIGNED_PROJECTION",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F003",
+      "blocker_id": "C75-RPV2-002",
+      "v3_attack_case_id": "RPV3-A003",
+      "expected_first_failure_code": "E_CREDENTIAL_PATH",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F004",
+      "blocker_id": "C75-RPV2-003",
+      "v3_attack_case_id": "RPV3-A004",
+      "expected_first_failure_code": "E_PROOF_CARDINALITY",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F006",
+      "blocker_id": "C75-RPV2-003",
+      "v3_attack_case_id": "RPV3-A005",
+      "expected_first_failure_code": "E_RFC6962_EDGE",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F005",
+      "blocker_id": "C75-RPV2-004",
+      "v3_attack_case_id": "RPV3-A006",
+      "expected_first_failure_code": "E_TREE_HEAD_LINK",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F007",
+      "blocker_id": "C75-RPV2-005",
+      "v3_attack_case_id": "RPV3-A007",
+      "expected_first_failure_code": "E_CLOCK_ROLLBACK",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F008",
+      "blocker_id": "C75-RPV2-006",
+      "v3_attack_case_id": "RPV3-A008",
+      "expected_first_failure_code": "E_AUTH_ATTESTATION",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F009",
+      "blocker_id": "C75-RPV2-007",
+      "v3_attack_case_id": "RPV3-A009",
+      "expected_first_failure_code": "E_RUNTIME_LOAD_SET",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F010",
+      "blocker_id": "C75-RPV2-008",
+      "v3_attack_case_id": "RPV3-A010",
+      "expected_first_failure_code": "E_PLATFORM_PATH",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F011",
+      "blocker_id": "C75-RPV2-009",
+      "v3_attack_case_id": "RPV3-A011",
+      "expected_first_failure_code": "E_REPLAY_BINDING",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F012",
+      "blocker_id": "C75-RPV2-009",
+      "v3_attack_case_id": "RPV3-A012",
+      "expected_first_failure_code": "E_RESTORE_DURABILITY",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F013",
+      "blocker_id": "C75-RPV2-010",
+      "v3_attack_case_id": "RPV3-A013",
+      "expected_first_failure_code": "E_WITNESS_PIN",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F014",
+      "blocker_id": "C75-RPV2-011",
+      "v3_attack_case_id": "RPV3-A014",
+      "expected_first_failure_code": "E_CASE_ORACLE",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F015",
+      "blocker_id": "C75-RPV2-012",
+      "v3_attack_case_id": "RPV3-A015",
+      "expected_first_failure_code": "E_MANIFEST_BIJECTION",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F016",
+      "blocker_id": "C75-RPV2-013",
+      "v3_attack_case_id": "RPV3-A016",
+      "expected_first_failure_code": "E_REVOCATION_BINDING",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F017",
+      "blocker_id": "C75-RPV2-014",
+      "v3_attack_case_id": "RPV3-A017",
+      "expected_first_failure_code": "E_TRANSPORT_CANONICAL",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F018",
+      "blocker_id": "C75-RPV2-015",
+      "v3_attack_case_id": "RPV3-A018",
+      "expected_first_failure_code": "E_REVIEW_CIRCULAR",
+      "mapping_cardinality": "ONE_TO_ONE"
+    },
+    {
+      "unsafe_path_id": "C75-V2-F019",
+      "blocker_id": "C75-RPV2-015",
+      "v3_attack_case_id": "RPV3-A019",
+      "expected_first_failure_code": "E_REVALIDATION_POSTURE",
+      "mapping_cardinality": "ONE_TO_ONE"
+    }
+  ],
+  "counts": {
+    "blockers_source": 15,
+    "blockers_mapped": 15,
+    "unsafe_paths_source": 19,
+    "unsafe_paths_mapped": 19,
+    "unmapped": 0
+  },
+  "boundary": "SPECIFICATION_AND_MAPPING_ONLY_NOT_INDEPENDENT_ACCEPTANCE_OR_OPERATIONAL_EVIDENCE"
+}

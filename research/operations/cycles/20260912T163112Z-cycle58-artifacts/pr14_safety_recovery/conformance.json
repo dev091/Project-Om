@@ -1,0 +1,30 @@
+{
+  "schema_version": "project-om-c58-pr14-conformance-v1",
+  "target_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+  "target_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+  "stored_replays": [
+    {"name": "prior_34", "safe": 34, "total": 34, "unsafe_accepts": 0, "false_rejects": 0},
+    {"name": "implementation_18", "safe": 18, "total": 18, "unsafe_accepts": 0, "false_rejects": 0},
+    {"name": "cycle56_fresh_8", "safe": 8, "total": 8, "unsafe_accepts": 0, "false_rejects": 0}
+  ],
+  "fresh_review": {
+    "total": 19,
+    "safe": 11,
+    "invalid_total": 16,
+    "invalid_rejected": 8,
+    "unsafe_accepts": 8,
+    "valid_controls": 3,
+    "valid_controls_accepted": 3,
+    "false_rejects": 0,
+    "config_cases_rejected": "5/5",
+    "closed_package_and_identity_cases_rejected": "3/3"
+  },
+  "finding": {
+    "id": "PR14-B04",
+    "severity": "CRITICAL",
+    "title": "Caller-constructed authority object bypasses operations authority authentication",
+    "detail": "validate_package requires only isinstance(target_authority, TargetAuthority), then consumes target and reporting fields without proving the object came from load_target_authority. Eight nonexistent, malformed, out-of-scope, duplicated/hostile, or forged authority/predecessor identity combinations were accepted and reported authenticated=true.",
+    "falsification_condition": "Every direct TargetAuthority construction case must reject, while loader-produced exact HTTPS/SSH and linked-worktree controls accept."
+  },
+  "decision": "REJECT"
+}

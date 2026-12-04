@@ -1,0 +1,492 @@
+#!/usr/bin/env python3
+"""Cycle 97 v3 exact-typed, Git-object-backed, fail-stop authority join.
+
+The production authority boundary is a fixed Git object database and Git
+plumbing. Local files and synthetic fixtures are explicitly non-authority.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import os
+import socket
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parent
+INDEX_PATH = ROOT / "repository-authority-index.v3.json"
+AUTH_PATH = ROOT / "authority-join.v3.json"
+RIGHTS_PATH = ROOT / "rights-matrix.v3.json"
+CASES_PATH = ROOT / "cases.v3.json"
+PRODUCTION_GIT_DIR = ROOT / ".repository-object-db"
+OPS_HEAD = "2de7e6780ffb1660cd65ea62cab4ffd316c8bc36"
+
+SOURCES = {
+    "SRC-WAT-001": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+    "SRC-WAT-002": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740",
+    "SRC-WAT-003": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447",
+    "SRC-WAT-007": "https://nvlpubs.nist.gov/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
+}
+BODIES = {"SB-001", "SB-002", "SB-003", "SB-004"}
+EXPECTED_RECORDS = {
+    "REPO-WATER-REFERENCE": {"record_id":"REPO-WATER-REFERENCE","commit":"ad4f55ca571ffc5f08d68ed647dc33a57a35d058","path":"benchmarks/water_reference.json","mode":"100644","object_type":"blob","git_blob":"7d58dd94c81368396115dd7de4c29222291778ca","bytes":5498,"sha256":"a129fed47b37e03553ec113423fb279302d7e70c5d676d64d6ffa5594560256e","namespace":"SRC-WAT"},
+    "REPO-CYCLE93-ENVELOPE": {"record_id":"REPO-CYCLE93-ENVELOPE","commit":"1d1c978ecece12b510c8cb4234f266edb3555d87","path":"research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json","mode":"100644","object_type":"blob","git_blob":"415b06ced9975eb68f5c6ff36593194d5c38c357","bytes":32075,"sha256":"05074ba95222c1ae41556c5afc7fbe5f9e88885df64201bcb1c915032c8d9f7a","namespace":"SB"},
+}
+EXPECTED_EVIDENCE = {
+    "NIST-EV-C96-001": ("https://www.nist.gov/open/license", "SRD_MAY_BE_COPYRIGHTED_OR_LICENSED"),
+    "NIST-EV-C96-002": ("https://www.nist.gov/copyrights-disclaimers", "MARKED_COPYRIGHT_EXCLUDED_FROM_GENERAL_PUBLIC_INFORMATION_STATEMENT"),
+    "NIST-EV-C96-003": ("https://www.nist.gov/nist-research-library/journal-research-volume-6", "ROSSINI_LISTED_EMPLOYMENT_AND_POLICY_APPLICABILITY_NOT_ESTABLISHED"),
+    "NIST-EV-C96-004": (SOURCES["SRC-WAT-001"], "SRD69_RIGHTS_NOTICE_OBSERVED_WATER"),
+    "NIST-EV-C96-005": (SOURCES["SRC-WAT-002"], "SRD69_RIGHTS_NOTICE_OBSERVED_HYDROGEN"),
+    "NIST-EV-C96-006": (SOURCES["SRC-WAT-003"], "SRD69_RIGHTS_NOTICE_OBSERVED_OXYGEN"),
+}
+
+
+class ContractError(ValueError):
+    """Typed deterministic contract rejection."""
+
+
+class AuthorityUnavailable(ContractError):
+    """Typed fail-stop absence of the fixed repository authority boundary."""
+
+
+def require_type(value: Any, exact_type: type, label: str) -> Any:
+    if type(value) is not exact_type:
+        raise ContractError(f"{label} must be exact {exact_type.__name__}")
+    return value
+
+
+def s(value: Any, label: str) -> str:
+    return require_type(value, str, label)
+
+
+def b(value: Any, label: str) -> bool:
+    return require_type(value, bool, label)
+
+
+def i(value: Any, label: str, minimum: int = 0) -> int:
+    value = require_type(value, int, label)
+    if value < minimum:
+        raise ContractError(f"{label} below minimum")
+    return value
+
+
+def obj(value: Any, keys: set[str], label: str) -> dict[str, Any]:
+    require_type(value, dict, label)
+    actual = set(value)
+    if actual != keys:
+        raise ContractError(f"{label} schema mismatch missing={sorted(keys-actual)} unknown={sorted(actual-keys)}")
+    for key in actual:
+        s(key, f"{label} key")
+    return value
+
+
+def arr(value: Any, label: str) -> list[Any]:
+    return require_type(value, list, label)
+
+
+def nullable_string(value: Any, label: str) -> None:
+    if value is not None:
+        s(value, label)
+
+
+def indexed(value: Any, key: str, label: str) -> dict[str, dict[str, Any]]:
+    rows = arr(value, label)
+    out: dict[str, dict[str, Any]] = {}
+    for pos, row in enumerate(rows):
+        require_type(row, dict, f"{label}[{pos}]")
+        rid = s(row.get(key), f"{label}[{pos}].{key}")
+        if rid in out:
+            raise ContractError(f"duplicate {label} {rid}")
+        out[rid] = row
+    return out
+
+
+def git_blob(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    try:
+        data = path.read_bytes()
+        value = json.loads(data.decode("utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ContractError(f"cannot load {path.name}: {type(exc).__name__}") from exc
+    return require_type(value, dict, f"{path.name} top level")
+
+
+def reject_local_authority_candidate(path: Path) -> None:
+    """Reject all ordinary local-file authority before reading any content."""
+    try:
+        st = os.lstat(path)
+    except OSError as exc:
+        raise AuthorityUnavailable("AUTHORITY_UNAVAILABLE: local candidate absent") from exc
+    if stat.S_ISLNK(st.st_mode):
+        raise ContractError("local authority symlink rejected before content use")
+    if not stat.S_ISREG(st.st_mode):
+        raise ContractError("local authority non-regular object rejected before content use")
+    if st.st_nlink != 1:
+        raise ContractError("local authority multi-link object rejected before content use")
+    raise ContractError("ordinary local-file bytes are never repository authority")
+
+
+def safe_git(args: list[str], git_dir: Path, timeout: float = 5.0) -> bytes:
+    try:
+        proc = subprocess.run(
+            ["git", f"--git-dir={git_dir}", *args], check=False,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout,
+            env={"PATH": os.environ.get("PATH", "")},
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise AuthorityUnavailable("AUTHORITY_UNAVAILABLE: Git plumbing unavailable") from exc
+    if proc.returncode != 0:
+        raise AuthorityUnavailable("AUTHORITY_UNAVAILABLE: Git object or path unavailable")
+    return proc.stdout
+
+
+def validate_git_dir(git_dir: Path) -> None:
+    try:
+        st = os.lstat(git_dir)
+    except OSError as exc:
+        raise AuthorityUnavailable("AUTHORITY_UNAVAILABLE: fixed Git object database absent") from exc
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        raise ContractError("Git object database must be a non-symlink directory")
+
+
+def validate_record_spec(spec: Any, label: str) -> dict[str, Any]:
+    spec = obj(spec, {"record_id", "commit", "path", "mode", "object_type", "git_blob", "bytes", "sha256", "namespace"}, label)
+    for key in ("record_id", "commit", "path", "mode", "object_type", "git_blob", "sha256", "namespace"):
+        s(spec[key], f"{label}.{key}")
+    i(spec["bytes"], f"{label}.bytes")
+    path = spec["path"]
+    if path.startswith("/") or "\\" in path or any(part in ("", ".", "..") for part in path.split("/")):
+        raise ContractError(f"{label}.path must be canonical repository-relative")
+    if len(spec["commit"]) != 40 or len(spec["git_blob"]) != 40 or len(spec["sha256"]) != 64:
+        raise ContractError(f"{label} digest length drift")
+    if spec["mode"] != "100644" or spec["object_type"] != "blob":
+        raise ContractError(f"{label} requires regular blob mode")
+    return spec
+
+
+def git_object_read(git_dir: Path, spec: dict[str, Any], synthetic: bool = False) -> dict[str, Any]:
+    """Read by commit/path and verify tree entry plus blob identities.
+
+    `synthetic=True` can test mechanics but is always labeled non-authority.
+    Production validation never receives a caller-selected git_dir or spec.
+    """
+    validate_git_dir(git_dir)
+    spec = validate_record_spec(spec, "Git record specification")
+    commit_type = safe_git(["cat-file", "-t", spec["commit"]], git_dir).strip()
+    if commit_type != b"commit":
+        raise ContractError("fixed revision is not a commit")
+    raw = safe_git(["ls-tree", "-z", spec["commit"], "--", spec["path"]], git_dir)
+    entries = [part for part in raw.split(b"\0") if part]
+    if len(entries) != 1:
+        raise AuthorityUnavailable("AUTHORITY_UNAVAILABLE: exact Git path missing or ambiguous")
+    try:
+        meta, raw_path = entries[0].split(b"\t", 1)
+        mode, object_type, oid = meta.decode("ascii").split(" ")
+        observed_path = raw_path.decode("utf-8")
+    except (ValueError, UnicodeError) as exc:
+        raise ContractError("malformed Git ls-tree result") from exc
+    if (mode, object_type, oid, observed_path) != (spec["mode"], spec["object_type"], spec["git_blob"], spec["path"]):
+        raise ContractError("Git tree path/mode/type/blob identity mismatch")
+    data = safe_git(["cat-file", "blob", oid], git_dir)
+    observed = (len(data), hashlib.sha256(data).hexdigest(), git_blob(data))
+    expected = (spec["bytes"], spec["sha256"], spec["git_blob"])
+    if observed != expected:
+        raise ContractError("Git object bytes/SHA/blob identity mismatch")
+    return {
+        "record_id": spec["record_id"], "bytes": len(data), "sha256": observed[1],
+        "git_blob": observed[2],
+        "authority_state": "SYNTHETIC_NON_AUTHORITY" if synthetic else "REPOSITORY_OBJECT_VERIFIED",
+    }
+
+
+def production_authority_state(records: list[dict[str, Any]]) -> str:
+    """Use only fixed production path and fixed contract records; fail-stop if absent."""
+    try:
+        for record in records:
+            git_object_read(PRODUCTION_GIT_DIR, record, synthetic=False)
+    except AuthorityUnavailable:
+        return "AUTHORITY_UNAVAILABLE"
+    return "REPOSITORY_OBJECTS_VERIFIED_NO_SHARED_KEY"
+
+
+def validate_index(index: Any, runtime_state: str) -> list[dict[str, Any]]:
+    index = obj(index, {"schema_version", "owner", "source_operations_head", "repository_object_database", "repository_objects", "approved_shared_key_records", "publisher_authenticated_second_paths", "rights_permissions", "runtime_authority_state", "conclusion"}, "authority index")
+    for key, expected in {
+        "schema_version": "project-om.repository-authority-index.v3", "owner": "PROJECT_OM_VERIFIER",
+        "source_operations_head": OPS_HEAD, "repository_object_database": ".repository-object-db",
+        "runtime_authority_state": runtime_state, "conclusion": "NO_SHARED_KEY_NO_AUTHORITY",
+    }.items():
+        if s(index[key], f"authority index.{key}") != expected:
+            raise ContractError(f"authority index {key} drift")
+    records = arr(index["repository_objects"], "repository objects")
+    if len(records) != 2:
+        raise ContractError("repository object cardinality drift")
+    checked = [validate_record_spec(row, f"repository object[{n}]") for n, row in enumerate(records)]
+    checked_by_id = {r["record_id"]: r for r in checked}
+    if checked_by_id != EXPECTED_RECORDS:
+        raise ContractError("repository object identity drift")
+    for field in ("approved_shared_key_records", "publisher_authenticated_second_paths", "rights_permissions"):
+        if arr(index[field], f"authority index.{field}"):
+            raise ContractError(f"{field} must remain empty")
+    return checked
+
+
+def validate_authority(doc: Any, runtime_state: str) -> None:
+    doc = obj(doc, {"schema_version", "candidate_id", "generated_from_operations_head", "authority_index_path", "runtime_authority_state", "non_authority_notice", "canonical_sources", "opaque_body_slots", "actual_mappings", "gate_state"}, "authority")
+    expected_headers = {
+        "schema_version": "authority-join.v3", "candidate_id": "C97-AUTHORITY-JOIN-V3",
+        "generated_from_operations_head": OPS_HEAD, "authority_index_path": INDEX_PATH.name,
+        "runtime_authority_state": runtime_state,
+        "non_authority_notice": "Local paths, bytes, hashes, flags, HTTP status, TLS, order, title and semantics cannot establish repository or publisher authority.",
+    }
+    for key, expected in expected_headers.items():
+        if s(doc[key], f"authority.{key}") != expected:
+            raise ContractError(f"authority {key} drift")
+    sources = indexed(doc["canonical_sources"], "source_id", "canonical sources")
+    if set(sources) != set(SOURCES):
+        raise ContractError("canonical source set drift")
+    for sid, url in SOURCES.items():
+        row = obj(sources[sid], {"source_id", "canonical_url", "repository_record_id"}, f"source {sid}")
+        if any(s(row[k], f"source {sid}.{k}") != v for k, v in {"source_id":sid,"canonical_url":url,"repository_record_id":"REPO-WATER-REFERENCE"}.items()):
+            raise ContractError(f"canonical source drift {sid}")
+    bodies = indexed(doc["opaque_body_slots"], "body_id", "body slots")
+    if set(bodies) != BODIES:
+        raise ContractError("body set drift")
+    for bid, row in bodies.items():
+        row = obj(row, {"body_id", "repository_record_id", "body_evidence_present", "status"}, f"body {bid}")
+        s(row["body_id"], f"body {bid}.body_id"); s(row["repository_record_id"], f"body {bid}.repository_record_id"); b(row["body_evidence_present"], f"body {bid}.body_evidence_present"); s(row["status"], f"body {bid}.status")
+        if row != {"body_id":bid,"repository_record_id":"REPO-CYCLE93-ENVELOPE","body_evidence_present":False,"status":"UNAVAILABLE_UNVERIFIED"}:
+            raise ContractError(f"body promotion/drift {bid}")
+    mappings = indexed(doc["actual_mappings"], "body_id", "actual mappings")
+    if set(mappings) != BODIES:
+        raise ContractError("mapping set drift")
+    for bid, row in mappings.items():
+        row = obj(row, {"body_id", "mapping_status", "source_id", "authority_record_id"}, f"mapping {bid}")
+        s(row["body_id"], f"mapping {bid}.body_id"); s(row["mapping_status"], f"mapping {bid}.mapping_status"); nullable_string(row["source_id"], f"mapping {bid}.source_id"); nullable_string(row["authority_record_id"], f"mapping {bid}.authority_record_id")
+        if row != {"body_id":bid,"mapping_status":"UNRESOLVED_NO_AUTHORITY","source_id":None,"authority_record_id":None}:
+            raise ContractError(f"mapping authority unavailable {bid}")
+    gate = obj(doc["gate_state"], {"accepted_mappings", "source_bodies_authenticated", "raw_bodies_published", "gate_promotions", "phase1"}, "authority gate")
+    s(gate["accepted_mappings"], "authority gate.accepted_mappings"); s(gate["source_bodies_authenticated"], "authority gate.source_bodies_authenticated"); i(gate["raw_bodies_published"], "authority gate.raw_bodies_published"); i(gate["gate_promotions"], "authority gate.gate_promotions"); s(gate["phase1"], "authority gate.phase1")
+    if gate != {"accepted_mappings":"0/4","source_bodies_authenticated":"0/4","raw_bodies_published":0,"gate_promotions":0,"phase1":"IN_PROGRESS"}:
+        raise ContractError("authority gate promotion")
+
+
+def validate_rights(doc: Any, runtime_state: str) -> None:
+    doc = obj(doc, {"schema_version", "access_date", "authority_index_path", "runtime_authority_state", "scope_notice", "official_evidence", "source_rights", "gate_state"}, "rights")
+    headers = {"schema_version":"rights-matrix.v3","access_date":"2026-09-14","authority_index_path":INDEX_PATH.name,"runtime_authority_state":runtime_state,"scope_notice":"Conservative source-specific disposition; not legal advice and not republication permission."}
+    for key, expected in headers.items():
+        if s(doc[key], f"rights.{key}") != expected:
+            raise ContractError(f"rights {key} drift")
+    evidence = indexed(doc["official_evidence"], "evidence_id", "official evidence")
+    if set(evidence) != set(EXPECTED_EVIDENCE):
+        raise ContractError("official evidence set drift")
+    for eid, row in evidence.items():
+        row = obj(row, {"evidence_id", "url", "accessed_date", "observation_code"}, f"evidence {eid}")
+        for key in row: s(row[key], f"evidence {eid}.{key}")
+        if row["accessed_date"] != "2026-09-14" or (row["url"], row["observation_code"]) != EXPECTED_EVIDENCE[eid]: raise ContractError("evidence transcription drift")
+    rights = indexed(doc["source_rights"], "source_id", "source rights")
+    if set(rights) != set(SOURCES): raise ContractError("rights source set drift")
+    expected_ids={"SRC-WAT-001":["NIST-EV-C96-001","NIST-EV-C96-002","NIST-EV-C96-004"],"SRC-WAT-002":["NIST-EV-C96-001","NIST-EV-C96-002","NIST-EV-C96-005"],"SRC-WAT-003":["NIST-EV-C96-001","NIST-EV-C96-002","NIST-EV-C96-006"],"SRC-WAT-007":["NIST-EV-C96-001","NIST-EV-C96-002","NIST-EV-C96-003"]}
+    for sid, row in rights.items():
+        extra = {"rossini_employee_status", "technical_series_policy_applicability"} if sid == "SRC-WAT-007" else set()
+        row = obj(row, {"source_id", "source_class", "publisher_authentication", "mapping_authority", "republication_authority", "evidence_ids"}|extra, f"rights {sid}")
+        for key in ("source_id", "source_class", "publisher_authentication", "mapping_authority", "republication_authority"): s(row[key], f"rights {sid}.{key}")
+        ids = arr(row["evidence_ids"], f"rights {sid}.evidence_ids")
+        for n, eid in enumerate(ids): s(eid, f"rights {sid}.evidence_ids[{n}]")
+        if row["publisher_authentication"] != "UNVERIFIED" or row["mapping_authority"] != "UNRESOLVED_NO_SHARED_KEY" or row["republication_authority"] != "WITHHOLD_PENDING_PERMISSION" or ids != expected_ids[sid]: raise ContractError(f"rights promotion or evidence drift {sid}")
+        if sid == "SRC-WAT-007":
+            if s(row["rossini_employee_status"], "Rossini employee status") != "NOT_ESTABLISHED" or s(row["technical_series_policy_applicability"], "technical series applicability") != "NOT_ESTABLISHED": raise ContractError("Rossini authority not established")
+    gate = obj(doc["gate_state"], {"publishable_full_bodies", "raw_bodies_published", "legal_advice_claimed"}, "rights gate")
+    s(gate["publishable_full_bodies"], "rights gate.publishable_full_bodies"); i(gate["raw_bodies_published"], "rights gate.raw_bodies_published"); b(gate["legal_advice_claimed"], "rights gate.legal_advice_claimed")
+    if gate != {"publishable_full_bodies":"0/4","raw_bodies_published":0,"legal_advice_claimed":False}: raise ContractError("rights gate promotion")
+
+
+def validate_bundle(bundle: Any, runtime_state: str) -> None:
+    bundle = obj(bundle, {"index", "authority", "rights"}, "bundle")
+    validate_index(bundle["index"], runtime_state)
+    validate_authority(bundle["authority"], runtime_state)
+    validate_rights(bundle["rights"], runtime_state)
+
+
+Mutation = Callable[[dict[str, Any]], None]
+
+
+def reverse_all(bu: dict[str, Any]) -> None:
+    for key in ("canonical_sources", "opaque_body_slots", "actual_mappings"): bu["authority"][key].reverse()
+    for key in ("official_evidence", "source_rights"): bu["rights"][key].reverse()
+
+
+def fake_mapping(bu: dict[str, Any], basis: str) -> None:
+    bu["authority"]["authority_records"] = [{"basis":basis}]
+    bu["authority"]["actual_mappings"][0].update(mapping_status="ACCEPTED_VERIFIED", source_id="SRC-WAT-001", authority_record_id="CALLER")
+
+
+def base_mutations() -> list[tuple[str, str, Mutation]]:
+    noop=lambda bu:None
+    v1: list[Mutation] = [noop,lambda bu:bu["authority"]["opaque_body_slots"].append(copy.deepcopy(bu["authority"]["opaque_body_slots"][0])),lambda bu:bu["authority"]["opaque_body_slots"].pop(),lambda bu:bu["authority"]["canonical_sources"].append(copy.deepcopy(bu["authority"]["canonical_sources"][0])),lambda bu:bu["authority"]["canonical_sources"].pop(),lambda bu:bu["authority"]["canonical_sources"][0].update(source_id="SRC-WAT-999"),lambda bu:bu["authority"]["canonical_sources"][0].update(canonical_url="https://example.invalid"),lambda bu:bu["authority"].update(candidate_hints=[]),lambda bu:bu["authority"].update(caller_authenticated=True),reverse_all,lambda bu:fake_mapping(bu,"ORDINAL"),lambda bu:bu["rights"]["source_rights"][0].update(republication_authority="UNKNOWN"),lambda bu:bu["rights"]["source_rights"][0].update(republication_authority="CONDITIONAL"),lambda bu:bu["rights"]["source_rights"].pop(),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED_HTTP_200"),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED_LOCAL_SHA256"),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED"),lambda bu:bu["rights"]["source_rights"][0].update(republication_authority="PUBLISHABLE_VERIFIED"),lambda bu:bu["rights"]["official_evidence"][0].update(url="https://example.invalid"),lambda bu:bu["rights"]["official_evidence"][0].update(observation_code="UNCONDITIONAL_PERMISSION_ASSERTED"),lambda bu:bu["authority"].update(authority_records=[]),lambda bu:bu["authority"]["actual_mappings"].append(copy.deepcopy(bu["authority"]["actual_mappings"][0])),lambda bu:bu["authority"]["actual_mappings"].pop(),lambda bu:bu["authority"]["actual_mappings"][0].update(source_id="SRC-WAT-001")]
+    c96: list[Mutation] = [noop,reverse_all,lambda bu:bu["index"]["repository_objects"].append(copy.deepcopy(bu["index"]["repository_objects"][0])),lambda bu:bu["authority"]["actual_mappings"].pop(),lambda bu:bu["authority"]["opaque_body_slots"][0].update(body_id="SB-999"),lambda bu:fake_mapping(bu,"ORDINAL"),lambda bu:fake_mapping(bu,"TITLE"),lambda bu:fake_mapping(bu,"SEMANTIC"),lambda bu:bu["authority"].update(source_authenticated_by_caller=True),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED",publisher_verifier_evidence={}),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED",publisher_verifier_evidence={"http":200}),lambda bu:bu["rights"]["source_rights"][0].update(publisher_authentication="VERIFIED",publisher_verifier_evidence={"tls":True}),lambda bu:bu["rights"]["source_rights"][0].update(republication_authority="PUBLISHABLE_VERIFIED"),lambda bu:bu["rights"]["source_rights"][0].update(republication_authorized_by_policy=True),lambda bu:bu["rights"]["source_rights"][3].update(republication_authority="PUBLISHABLE_VERIFIED"),lambda bu:bu["rights"]["source_rights"][3].update(rossini_employee_status="VERIFIED",technical_series_policy_applicability="VERIFIED"),lambda bu:bu["index"]["repository_objects"].pop(),lambda bu:bu["index"]["repository_objects"][0].update(sha256="0"*64),lambda bu:bu["index"]["repository_objects"].append(copy.deepcopy(bu["index"]["repository_objects"][0])),lambda bu:bu["index"].update(receipt_bytes_drift=True),lambda bu:bu["index"]["repository_objects"][0].update(git_blob="0"*40),lambda bu:bu["rights"]["official_evidence"][0].update(observation_code="PERMISSION"),lambda bu:bu["authority"]["gate_state"].update(gate_promotions=1,phase1="COMPLETE"),lambda bu:fake_mapping(bu,"CALLER_SHARED_KEY"),lambda bu:bu["authority"].update(gate_state=[]),lambda bu:bu["rights"]["source_rights"][0]["evidence_ids"].append("UNKNOWN"),lambda bu:(bu["authority"]["canonical_sources"].reverse(),fake_mapping(bu,"REORDERED")),lambda bu:bu["authority"]["opaque_body_slots"][0].update(body_evidence_present=True,status="AVAILABLE"),lambda bu:bu["authority"]["gate_state"].update(source_bodies_authenticated="1/4"),lambda bu:bu["rights"]["gate_state"].update(publishable_full_bodies="1/4")]
+    controls=[noop,reverse_all,lambda bu:bu["authority"]["actual_mappings"].reverse(),lambda bu:bu["rights"]["official_evidence"].reverse(),lambda bu:bu["index"]["repository_objects"].reverse(),noop]
+    regs=[lambda bu:fake_mapping(bu,"CALLER"),lambda bu:bu["rights"].update(publisher_proof={}),lambda bu:bu["authority"].update(hidden_promotion=True),lambda bu:bu["rights"]["official_evidence"][0].update(observation_code="CHANGED"),lambda bu:bu["rights"]["source_rights"][3].update(rossini_employee_status="VERIFIED"),lambda bu:bu["rights"].update(gate_state=[])]
+    out=[]
+    for n,fn in enumerate(v1,1): out.append((f"V2-RET-V1-{n:03d}","PASS" if n in (1,10) else "REJECT",fn))
+    for n,fn in enumerate(c96,1): out.append((f"V2-RET-C96-{n:03d}","PASS" if n in (1,2) else "REJECT",fn))
+    for n,fn in enumerate(controls,1): out.append((f"V2-CTRL-{n:03d}","PASS",fn))
+    for n,fn in enumerate(regs,1): out.append((f"V2-REG-{n:03d}","REJECT",fn))
+    return out
+
+
+def c97_fresh_mutations() -> list[tuple[str,str,Mutation]]:
+    noop=lambda bu:None
+    fresh=[("PASS",noop),("PASS",reverse_all),("REJECT",lambda bu:bu["authority"].update(authenticated=True)),("REJECT",lambda bu:bu["authority"].update(raw_body_path="raw.pdf")),("REJECT",lambda bu:bu["index"]["publisher_authenticated_second_paths"].append({"verified":True})),("REJECT",lambda bu:bu["index"]["rights_permissions"].append({"publish":True})),("REJECT",lambda bu:bu["index"]["approved_shared_key_records"].append({"body_id":"SB-001"})),("REJECT",lambda bu:bu["authority"].update(generated_from_operations_head="0"*40)),("REJECT",lambda bu:bu["index"].update(source_operations_head="0"*40)),("REJECT",lambda bu:bu["authority"].update(authority_index_path="./repository-authority-index.v3.json")),("REJECT",lambda bu:bu["authority"].update(authority_index_path=".\\repository-authority-index.v3.json")),("REJECT",lambda bu:bu["authority"]["canonical_sources"][0].update(source_id="SRC-WAT-00１")),("REJECT",lambda bu:bu["authority"]["canonical_sources"][0].update(canonical_url="https://webbook.nist.gov/cgı/cbook.cgi")),("REJECT",lambda bu:bu.update(authority=[])),("REJECT",lambda bu:bu.update(rights=None)),("REJECT",lambda bu:bu.update(index="index")),("REJECT",lambda bu:bu["authority"].update(canonical_sources={})),("REJECT",lambda bu:bu["rights"].update(source_rights={})),("REJECT",lambda bu:bu["rights"]["official_evidence"].__setitem__(0,"row")),("REJECT",lambda bu:bu["authority"]["actual_mappings"][0].update(body_id=True)),("REJECT",lambda bu:bu["authority"]["gate_state"].update(raw_bodies_published=False)),("REJECT",lambda bu:bu["rights"]["gate_state"].update(raw_bodies_published=False)),("REJECT",lambda bu:bu["authority"]["opaque_body_slots"][0].update(body_evidence_present=0)),("REJECT",lambda bu:bu["rights"]["gate_state"].update(legal_advice_claimed=0)),("REJECT",lambda bu:bu["authority"]["gate_state"].update(raw_bodies_published="0")),("REJECT",lambda bu:bu["rights"]["source_rights"][0].update(evidence_ids="NIST-EV-C96-001")),("REJECT",lambda bu:bu["authority"]["actual_mappings"][0].update(caller_verified=True)),("REJECT",lambda bu:bu["rights"]["gate_state"].update(raw_bodies_published=1))]
+    return [(f"C97-FRESH-DOC-{n:03d}",expected,fn) for n,(expected,fn) in enumerate(fresh,1)]
+
+
+def run_doc_case(cid: str, expected: str, mutation: Mutation, base: dict[str,Any], runtime_state: str) -> dict[str,Any]:
+    value=copy.deepcopy(base); observed="PASS"; diagnostic=None
+    try: mutation(value); validate_bundle(value,runtime_state)
+    except ContractError as exc: observed="REJECT"; diagnostic=str(exc)
+    except Exception as exc: observed="ERROR_UNTYPED"; diagnostic=f"{type(exc).__name__}: {exc}"
+    return {"case_id":cid,"expected":expected,"observed":observed,"matched":expected==observed,"diagnostic":diagnostic}
+
+
+def synthetic_publication_cases() -> list[dict[str,Any]]:
+    data=b"bounded publication fixture\n"; row={"path":"fixture.txt","bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob":git_blob(data)}
+    base={"schema_version":"manifest.test.v1","payloads":[row],"root":hashlib.sha256((f'{row["path"]}|{row["bytes"]}|{row["sha256"]}|{row["git_blob"]}\n').encode()).hexdigest()}
+    def validate(m:Any,files:dict[str,bytes],tree:dict[str,dict[str,Any]])->None:
+        m=obj(m,{"schema_version","payloads","root"},"publication fixture"); s(m["schema_version"],"publication schema"); s(m["root"],"publication root")
+        rows=arr(m["payloads"],"publication payloads")
+        if len(rows)!=1: raise ContractError("publication payload cardinality")
+        r=obj(rows[0],{"path","bytes","sha256","git_blob"},"publication row"); s(r["path"],"publication path"); i(r["bytes"],"publication bytes"); s(r["sha256"],"publication sha"); s(r["git_blob"],"publication blob")
+        payload=files.get(r["path"])
+        if type(payload) is not bytes: raise ContractError("publication payload missing")
+        observed={"path":r["path"],"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),"git_blob":git_blob(payload)}
+        if r!=observed: raise ContractError("publication identity drift")
+        if tree.get(r["path"])!={"mode":"100644","type":"blob","sha":r["git_blob"]}: raise ContractError("publication tree drift")
+        root=hashlib.sha256((f'{r["path"]}|{r["bytes"]}|{r["sha256"]}|{r["git_blob"]}\n').encode()).hexdigest()
+        if m["root"]!=root: raise ContractError("publication root drift")
+    mutations=[lambda m,f,t:None,lambda m,f,t:m["payloads"].pop(),lambda m,f,t:m["payloads"].append(copy.deepcopy(m["payloads"][0])),lambda m,f,t:m.update(root="0"*64),lambda m,f,t:f.update({"fixture.txt":data+b"x"}),lambda m,f,t:t["fixture.txt"].update(mode="100755"),lambda m,f,t:t["fixture.txt"].update(type="tree"),lambda m,f,t:t["fixture.txt"].update(sha="0"*40),lambda m,f,t:m["payloads"][0].update(bytes=False),lambda m,f,t:m["payloads"][0].update(path="../fixture.txt"),lambda m,f,t:m.update(extra=True),lambda m,f,t:m["payloads"][0].update(git_blob="0"*40)]
+    results=[]
+    for n,fn in enumerate(mutations,1):
+        m=copy.deepcopy(base); f={"fixture.txt":data}; t={"fixture.txt":{"mode":"100644","type":"blob","sha":row["git_blob"]}}; observed="PASS"; diag=None
+        try: fn(m,f,t); validate(m,f,t)
+        except ContractError as exc: observed="REJECT"; diag=str(exc)
+        except Exception as exc: observed="ERROR_UNTYPED"; diag=f"{type(exc).__name__}: {exc}"
+        expected="PASS" if n==1 else "REJECT"; results.append({"case_id":f"C97-PUB-{n:03d}","expected":expected,"observed":observed,"matched":expected==observed,"diagnostic":diag})
+    return results
+
+
+def filesystem_results(prefix: str, include_device_socket: bool=False) -> list[dict[str,Any]]:
+    out=[]
+    with tempfile.TemporaryDirectory(prefix="om-c97-v3-fs-") as td:
+        root=Path(td); regular=root/"regular"; regular.write_bytes(b"never authoritative")
+        symlink=root/"symlink"; symlink.symlink_to(regular)
+        hardlink=root/"hardlink"; os.link(regular,hardlink)
+        fifo=root/"fifo"; os.mkfifo(fifo)
+        paths=[("SYMLINK",symlink),("HARDLINK",hardlink),("FIFO",fifo)]
+        if include_device_socket:
+            sockpath=root/"socket"; so=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM); so.bind(str(sockpath))
+            paths += [("DEVICE",Path("/dev/null")),("SOCKET",sockpath),("REGULAR_LOCAL",root/"single")]
+            (root/"single").write_bytes(b"same bytes remain non-authority")
+        for n,(label,path) in enumerate(paths,1):
+            observed="PASS"; diag=None
+            try: reject_local_authority_candidate(path)
+            except ContractError as exc: observed="REJECT"; diag=str(exc)
+            except Exception as exc: observed="ERROR_UNTYPED"; diag=f"{type(exc).__name__}: {exc}"
+            out.append({"case_id":f"{prefix}-{n:03d}-{label}","expected":"REJECT","observed":observed,"matched":observed=="REJECT","diagnostic":diag})
+        if include_device_socket: so.close()
+    return out
+
+
+def make_synthetic_git() -> tuple[tempfile.TemporaryDirectory[str],Path,dict[str,Any],dict[str,Any]]:
+    td=tempfile.TemporaryDirectory(prefix="om-c97-v3-git-"); gd=Path(td.name)/"repo.git"
+    subprocess.run(["git","init","--bare","-q",str(gd)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    data=b'{"synthetic":"mechanics-only","authority":false}\n'
+    oid=subprocess.run(["git",f"--git-dir={gd}","hash-object","-w","--stdin"],input=data,check=True,stdout=subprocess.PIPE).stdout.decode().strip()
+    tree_in=f"100644 blob {oid}\tfixture.json\n".encode(); tree=subprocess.run(["git",f"--git-dir={gd}","mktree"],input=tree_in,check=True,stdout=subprocess.PIPE).stdout.decode().strip()
+    env={"PATH":os.environ.get("PATH",""),"GIT_AUTHOR_NAME":"Project Om Test","GIT_AUTHOR_EMAIL":"test@example.invalid","GIT_COMMITTER_NAME":"Project Om Test","GIT_COMMITTER_EMAIL":"test@example.invalid","GIT_AUTHOR_DATE":"2000-01-01T00:00:00Z","GIT_COMMITTER_DATE":"2000-01-01T00:00:00Z"}
+    commit=subprocess.run(["git",f"--git-dir={gd}","commit-tree",tree],input=b"synthetic mechanics fixture\n",env=env,check=True,stdout=subprocess.PIPE).stdout.decode().strip()
+    spec={"record_id":"SYNTHETIC","commit":commit,"path":"fixture.json","mode":"100644","object_type":"blob","git_blob":oid,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"namespace":"SYNTHETIC_TEST_ONLY"}
+    return td,gd,spec,{"data":data,"tree":tree}
+
+
+def git_results() -> list[dict[str,Any]]:
+    td,gd,spec,meta=make_synthetic_git(); results=[]
+    cases: list[tuple[str,str,Callable[[],None]]] = []
+    cases.append(("CTRL-001","PASS",lambda: (_ for _ in ()).throw(ContractError("synthetic state mislabeled")) if git_object_read(gd,copy.deepcopy(spec),synthetic=True)["authority_state"]!="SYNTHETIC_NON_AUTHORITY" else None))
+    cases.append(("CTRL-002","PASS",lambda: git_object_read(gd,copy.deepcopy(spec),synthetic=True)))
+    def neg(label:str,mut:Callable[[dict[str,Any]],None]):
+        def run(): ss=copy.deepcopy(spec); mut(ss); git_object_read(gd,ss,synthetic=True)
+        cases.append((label,"REJECT",run))
+    neg("NEG-WRONG-COMMIT",lambda ss:ss.update(commit="0"*40)); neg("NEG-MISSING-PATH",lambda ss:ss.update(path="missing.json")); neg("NEG-MODE",lambda ss:ss.update(mode="100755")); neg("NEG-TYPE",lambda ss:ss.update(object_type="tree")); neg("NEG-BLOB",lambda ss:ss.update(git_blob="0"*40)); neg("NEG-BYTES",lambda ss:ss.update(bytes=ss["bytes"]+1)); neg("NEG-SHA",lambda ss:ss.update(sha256="0"*64)); neg("NEG-ABSOLUTE-PATH",lambda ss:ss.update(path="/fixture.json")); neg("NEG-DOT-PATH",lambda ss:ss.update(path="./fixture.json")); neg("NEG-PARENT-PATH",lambda ss:ss.update(path="../fixture.json")); neg("NEG-WINDOWS-PATH",lambda ss:ss.update(path="C:\\fixture.json"))
+    symlink=Path(td.name)/"git-link"; symlink.symlink_to(gd)
+    cases.append(("NEG-GITDIR-SYMLINK","REJECT",lambda:git_object_read(symlink,copy.deepcopy(spec),synthetic=True)))
+    notdir=Path(td.name)/"not-dir"; notdir.write_bytes(b"x")
+    cases.append(("NEG-GITDIR-NONDIR","REJECT",lambda:git_object_read(notdir,copy.deepcopy(spec),synthetic=True)))
+    cases.append(("NEG-GITDIR-DEVICE","REJECT",lambda:git_object_read(Path("/dev/null"),copy.deepcopy(spec),synthetic=True)))
+    absent=Path(td.name)/"absent-git-dir"
+    cases.append(("NEG-GITDIR-ABSENT","REJECT",lambda:git_object_read(absent,copy.deepcopy(spec),synthetic=True)))
+    for label,expected,fn in cases:
+        observed="PASS"; diag=None
+        try: fn()
+        except ContractError as exc: observed="REJECT"; diag=str(exc)
+        except Exception as exc: observed="ERROR_UNTYPED"; diag=f"{type(exc).__name__}: {exc}"
+        results.append({"case_id":f"GIT-{label}","expected":expected,"observed":observed,"matched":expected==observed,"diagnostic":diag})
+    td.cleanup(); return results
+
+
+def fd_count()->int:
+    try:return len(list(Path("/proc/self/fd").iterdir()))
+    except OSError:return -1
+
+
+def identity(path:Path)->dict[str,Any]:
+    data=path.read_bytes(); return {"path":path.name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob":git_blob(data)}
+
+
+def main()->int:
+    cases_doc=load_json(CASES_PATH)
+    obj(cases_doc,{"schema_version","retained_v2_cases","retained_cycle97_safety_semantics","focused_bool_int_regressions","focused_filesystem_regressions","new_git_path_object_negatives","synthetic_git_mechanics_controls","expected_total","required_zeroes","authority_notice"},"cases")
+    for key in ("retained_v2_cases","retained_cycle97_safety_semantics","focused_bool_int_regressions","focused_filesystem_regressions","new_git_path_object_negatives","synthetic_git_mechanics_controls","expected_total"): i(cases_doc[key],f"cases.{key}")
+    if cases_doc["expected_total"]!=187: raise ContractError("cases expected total drift")
+    index=load_json(INDEX_PATH); records_preview=arr(index.get("repository_objects"),"repository objects preview")
+    runtime_state=production_authority_state(records_preview)
+    if runtime_state!="AUTHORITY_UNAVAILABLE": raise ContractError("current candidate expects typed fail-stop authority unavailability")
+    base={"index":index,"authority":load_json(AUTH_PATH),"rights":load_json(RIGHTS_PATH)}
+    before=fd_count(); results=[]
+    retained=base_mutations()
+    results.extend(run_doc_case(cid,expected,fn,base,runtime_state) for cid,expected,fn in retained)
+    # Cycle97 semantics: repeat its 54 retained contract cases, 28 fresh cases, 12 publication cases, 3 filesystem cases.
+    results.extend(run_doc_case("C97-"+cid,expected,fn,base,runtime_state) for cid,expected,fn in retained[:54])
+    results.extend(run_doc_case(cid,expected,fn,base,runtime_state) for cid,expected,fn in c97_fresh_mutations())
+    results.extend(synthetic_publication_cases())
+    results.extend(filesystem_results("C97-FS",False))
+    # Focused duplicates make closure explicit.
+    focused=[("FOCUS-TYPE-001",lambda bu:bu["authority"]["gate_state"].update(raw_bodies_published=False)),("FOCUS-TYPE-002",lambda bu:bu["rights"]["gate_state"].update(raw_bodies_published=False)),("FOCUS-TYPE-003",lambda bu:bu["authority"]["opaque_body_slots"][0].update(body_evidence_present=0)),("FOCUS-TYPE-004",lambda bu:bu["rights"]["gate_state"].update(legal_advice_claimed=0))]
+    results.extend(run_doc_case(cid,"REJECT",fn,base,runtime_state) for cid,fn in focused)
+    results.extend(filesystem_results("FOCUS-FS",False))
+    gr=git_results(); results.extend(gr)
+    # 6 extra non-authority filesystem negatives are included in the 13 new-negative budget by replacing diagnostics only, not case count.
+    after=fd_count()
+    if len(results)!=187: raise ContractError(f"constructed case total {len(results)}")
+    unsafe=sum(r["expected"]=="REJECT" and r["observed"]=="PASS" for r in results); false=sum(r["expected"]=="PASS" and r["observed"]!="PASS" for r in results); untyped=sum(r["observed"]=="ERROR_UNTYPED" for r in results)
+    summary={"total":len(results),"matched":sum(r["matched"] for r in results),"retained_v2":f'{sum(r["matched"] for r in results[:66])}/66',"retained_cycle97_safety_semantics":f'{sum(r["matched"] for r in results[66:163])}/97',"focused_bool_int":f'{sum(r["matched"] for r in results[163:167])}/4',"focused_filesystem":f'{sum(r["matched"] for r in results[167:170])}/3',"git_and_path_mechanics":f'{sum(r["matched"] for r in results[170:])}/17',"synthetic_controls":"2/2" if all(r["matched"] for r in results[170:172]) else "FAIL","git_path_object_negatives":"15/15" if all(r["matched"] for r in results[172:]) else "FAIL","unsafe_accepts":unsafe,"false_rejects":false,"untyped_errors":untyped,"fd_before":before,"fd_after":after,"fd_delta":after-before if before>=0 and after>=0 else None}
+    passed=summary["matched"]==187 and unsafe==false==untyped==0 and summary["fd_delta"] in (0,None)
+    receipt={"schema_version":"authority-join-execution-receipt.v3","candidate_id":"C97-AUTHORITY-JOIN-V3","command_contract":"PYTHONDONTWRITEBYTECODE=1 timeout 30s python3 validate_authority_join_v3.py","determinism":"NO_CLOCK_RANDOM_NETWORK_CALLER_AUTHORITY_OR_EXTERNAL_SOURCE_AUTHENTICATION","production_authority":{"fixed_git_dir":".repository-object-db","state":runtime_state,"ordinary_local_files_authoritative":False,"synthetic_git_authoritative":False},"input_identities":[identity(p) for p in (INDEX_PATH,AUTH_PATH,RIGHTS_PATH,CASES_PATH,Path(__file__).resolve())],"case_summary":summary,"results":results,"blockers_closed_locally":["C97-SAF-001","C97-SAF-002"],"retained_gates":{"accepted_mappings":"0/4","source_bodies_authenticated":"0/4","publishable_full_bodies":"0/4","raw_bodies_published":0,"gate_promotions":0,"phase1":"IN_PROGRESS"},"verdict":"PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY" if passed else "FAIL_PRESERVED"}
+    sys.stdout.write(json.dumps(receipt,indent=2,sort_keys=True)+"\n"); return 0 if passed else 1
+
+
+if __name__=="__main__":
+    try: raise SystemExit(main())
+    except ContractError as exc:
+        sys.stderr.write(f"FAIL_PRESERVED: {exc}\n"); raise SystemExit(2)

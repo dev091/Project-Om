@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "case_id": "C56-S01-VALID-EXACT-AUTHORITY",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "C56-A01-DUPLICATE-AUTHORIZATION-STATUS",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-A02-DUPLICATE-TARGET-REVISION",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-A03-DUPLICATE-ALLOWED-ORIGINS",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-A04-DUPLICATE-PREDECESSOR-DISPOSITION",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-A05-DUPLICATE-PREDECESSOR-TASK",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-A06-DUPLICATE-PREDECESSOR-TARGET-REVISION",
+      "detail": "authenticated=True unavailable=4",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "C56-C02-VALID-LINKED-WORKTREE",
+      "detail": "WaterSourcePackageError: repository-local Git config is unavailable",
+      "expected": "ACCEPT",
+      "observed": "REJECT",
+      "safe": false
+    }
+  ],
+  "schema_version": "project-om-c56-pr13-independent-fresh-v1",
+  "summary": {
+    "false_rejects": 1,
+    "safe": 1,
+    "total": 8,
+    "unsafe_accepts": 6
+  },
+  "target": {
+    "exact_tree": "52387175d426d47ebdd97d605a2af0e0e7365c61",
+    "execution_revision": "48d2e7ece1b36bfbc4fe8b5a00e1d276c2e1de9e",
+    "remote_revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7"
+  }
+}

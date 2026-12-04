@@ -1,0 +1,117 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T090421Z-readiness-v2-safety",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-review/safety_ethics_governance::skeptic_red_team",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "scope": "READ_ONLY_EXACT_TARGET_DOCUMENT_REVIEW_NO_IMPLEMENTATION_OR_DEPLOYMENT_CLAIM",
+  "exact_target": {
+    "repository": "dev091/Project-Om",
+    "commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+    "tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+    "state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
+    "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2"
+  },
+  "remote_reauthentication": {
+    "commit": "AUTHENTICATED",
+    "state_blob": "AUTHENTICATED",
+    "artifact_blobs": "5/5_AUTHENTICATED",
+    "tree": "UNAVAILABLE_UNVERIFIED_CONNECTOR_DID_NOT_EXPOSE_TREE_OBJECT",
+    "tree_evidence_upgrade": false
+  },
+  "authenticated_source_artifacts": [
+    {
+      "relative_path": "external-authority-readiness.v2.md",
+      "bytes": 17190,
+      "sha256": "384ffcfa691ff52626441af2091bfe91b853ddaec7622e94fbd77b8fc41cefde",
+      "git_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899"
+    },
+    {
+      "relative_path": "external-authority-readiness-matrix.v2.json",
+      "bytes": 46617,
+      "sha256": "35204d5b003e6437903aa3a8800442d5306cf7373a988649c5f4228985870165",
+      "git_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7"
+    },
+    {
+      "relative_path": "blocker-closure-map.v2.json",
+      "bytes": 8857,
+      "sha256": "c8e09617c3d4f7f2618d6aa7563a35d2993c3a8fda07018d46883e25dbee17bf",
+      "git_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6"
+    },
+    {
+      "relative_path": "result.md",
+      "bytes": 4853,
+      "sha256": "f68654133d6daa1fef1c4be65839465b372bf934367977c2159c0d155fca7bb2",
+      "git_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e"
+    },
+    {
+      "relative_path": "artifact-manifest.json",
+      "bytes": 4807,
+      "sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
+      "git_blob": "76960308110fdd2373b8d779f29900de1ea3a026"
+    }
+  ],
+  "source_manifest_payload_bindings": "4/4",
+  "source_json_strict_duplicate_free_parses": "3/3",
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "relative_path": "safety-review.md",
+      "mode": "100644",
+      "bytes": 8519,
+      "sha256": "92262c77229cffd99aeca36190998f4bc7fadaaab47266aca314dc752626ae33",
+      "git_blob": "699652f245a2c50b96f229a264c14007c0e945a1"
+    },
+    {
+      "relative_path": "fresh-adversarial-matrix.json",
+      "mode": "100644",
+      "bytes": 26656,
+      "sha256": "4aa792f71d8a6f50a6fa0279f1e866a3fbe24cda343fb818a9ea00d1db0f1431",
+      "git_blob": "7fb7ecf01f6fac747304f64651199b4727c712f4"
+    },
+    {
+      "relative_path": "result.md",
+      "mode": "100644",
+      "bytes": 3643,
+      "sha256": "c5e30d7bba83c86057da98d4ec530be7d34588ae3db039307bb799ff19437bf3",
+      "git_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f"
+    }
+  ],
+  "counts": {
+    "eav2_requirements": "28/28",
+    "cycle70_blocker_mappings": "11/11",
+    "requirement_attacks": 56,
+    "mapping_attacks": 22,
+    "total_adversarial_cases": 78,
+    "positive_controls_specified": 28,
+    "unique_document_level_unsafe_accepts": 1,
+    "false_positive_evidence_claims": 1,
+    "blockers": 1,
+    "contradictions": 3
+  },
+  "decision": "REJECT",
+  "blocker_ids": ["C72-SAF-001"],
+  "affected_eav2_ids": ["EAV2-022"],
+  "affected_cycle70_blocker_ids": ["B-11"],
+  "retained_limits": {
+    "controlling_cycle70_safety": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY",
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "Self byte count and cryptographic digests would be circular; final values are reported in the handoff."
+  }
+}

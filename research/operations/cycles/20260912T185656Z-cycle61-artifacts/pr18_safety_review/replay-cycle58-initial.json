@@ -1,0 +1,148 @@
+{
+  "authority_observed": {
+    "actual_local_branch": "om-research-operations",
+    "body_blob": "d26aaf9cd970dd08ea6437173657e6e03a217458",
+    "body_sha256": "5fddab133bd896e3589d2405913e6ec7fd8e68c06e48d8602b286f2d31b5ba6a",
+    "loader_accepted_local_commit": "05baca08e86af558944d9c1d2a26053b14ac52e6",
+    "required_remote_commit": "05baca08e86af558944d9c1d2a26053b14ac52e6"
+  },
+  "cases": [
+    {
+      "case_id": "C58-A01-authority-commit-not-pinned",
+      "error": {
+        "message": "Command '('git', 'commit', '--allow-empty', '-m', 'unrelated authority drift')' returned non-zero exit status 128.",
+        "type": "CalledProcessError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A02-authority-actual-branch-mismatch",
+      "error": {
+        "message": "operations authority commit/tree/ref is not the compiled trust root",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A03-authority-commit-drift",
+      "error": {
+        "message": "Command '('git', 'commit', '--allow-empty', '-m', 'unrelated authority drift')' returned non-zero exit status 128.",
+        "type": "CalledProcessError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A04-forged-pr-number",
+      "error": {
+        "message": "Command '('git', 'commit', '-m', 'forged PR selector')' returned non-zero exit status 128.",
+        "type": "CalledProcessError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A05-unbound-dirty-schemas",
+      "error": {
+        "message": "contract code revision/path/blob/bytes mismatch",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A06-unbound-dirty-package-init",
+      "error": {
+        "message": "contract code revision/path/blob/bytes mismatch",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A07-unbound-dirty-legacy-guards",
+      "error": {
+        "message": "contract code revision/path/blob/bytes mismatch",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A08-physical-intent",
+      "error": {
+        "message": "request intent is outside the closed digital analytical semantics",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A09-model-with-measurement-receipt",
+      "error": {
+        "message": "non-measurement quantity cannot carry a measurement receipt",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A10-duplicate-pathway",
+      "error": {
+        "message": "blueprint pathways must bind the same immutable evidence receipt",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A11-fingerprint-substitution",
+      "error": {
+        "message": "blueprint provenance fingerprint does not match canonical content",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A12-mutable-node-links",
+      "error": {
+        "message": "claim_ids must be an immutable tuple",
+        "type": "TypeError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-C01-exact-loader",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C58-C02-canonical-request",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C58-C03-canonical-blueprint",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    }
+  ],
+  "controls_total": 3,
+  "decision": "ACCEPT",
+  "false_rejects": 0,
+  "invalid_total": 12,
+  "schema_version": "project-om.cycle58-pr15-independent-safety.v1",
+  "target": {
+    "head": "c60e3c73caf693f6698973698999481d97a4a042",
+    "parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015",
+    "tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837"
+  },
+  "unsafe_accepts": 0
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "project-om-remediation-2-source-ledger-v1",
+  "accessed_date": "2026-09-12",
+  "retrieval_boundary": {
+    "network_cost": "no paid service or API",
+    "https_pages_opened": true,
+    "response_body_bytes_available_for_hashing": false,
+    "content_hash_status": "EXPLICITLY_UNAVAILABLE"
+  },
+  "sources": [
+    {
+      "source_id": "SRC:C42:CIAAW:ATOMIC-WEIGHTS:2024",
+      "url": "https://www.ciaaw.org/atomic-weights.htm",
+      "authority": "Commission on Isotopic Abundances and Atomic Weights",
+      "grade": "PRIMARY_AUTHORITATIVE",
+      "observations": [
+        {"quantity": "hydrogen atomic number Z", "value": 1, "unit": "dimensionless integer"},
+        {"quantity": "oxygen atomic number Z", "value": 8, "unit": "dimensionless integer"},
+        {"quantity": "hydrogen standard atomic-weight interval", "value": [1.00784, 1.00811], "unit": "relative atomic mass"},
+        {"quantity": "oxygen standard atomic-weight interval", "value": [15.99903, 15.99977], "unit": "relative atomic mass"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": [
+        "CIAAW values apply to normal materials and are not a measurement of the repository sample.",
+        "Interval values preserve natural isotopic variation rather than resolving sample isotope identity."
+      ],
+      "unknowns": ["sample-specific hydrogen and oxygen isotope composition"],
+      "dissent": "Atomic-number and reference-weight identity do not prove a physical process, source-body authenticity, or sample identity.",
+      "falsifiers": ["CIAAW supersedes the table", "Traceable sample-specific measurements contradict the assumed unresolved composition"]
+    },
+    {
+      "source_id": "SRC:C42:CIAAW:ISOTOPIC-ABUNDANCES:2024",
+      "url": "https://www.ciaaw.org/isotopic-abundances.htm",
+      "authority": "Commission on Isotopic Abundances and Atomic Weights",
+      "grade": "PRIMARY_AUTHORITATIVE",
+      "observations": [
+        {"quantity": "hydrogen-1 representative composition interval", "value": [0.99972, 0.99999], "unit": "amount fraction"},
+        {"quantity": "hydrogen-2 representative composition interval", "value": [0.00001, 0.00028], "unit": "amount fraction"},
+        {"quantity": "oxygen-16 representative composition interval", "value": [0.99738, 0.99776], "unit": "amount fraction"},
+        {"quantity": "oxygen-17 representative composition interval", "value": [0.000367, 0.000400], "unit": "amount fraction"},
+        {"quantity": "oxygen-18 representative composition interval", "value": [0.00187, 0.00222], "unit": "amount fraction"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": ["Representative compositions are population references, not sample assays."],
+      "unknowns": ["specific water sample isotopologue and nuclide fractions"],
+      "dissent": "The abundance table supports keeping isotope identity UNRESOLVED without a sample-linked assay.",
+      "falsifiers": ["CIAAW revises the 2024 table", "A traceable assay binds isotope fractions to the evaluated sample"]
+    },
+    {
+      "source_id": "SRC:C42:NIST:H-COMPOSITION",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+      "authority": "NIST Physical Measurement Laboratory",
+      "grade": "PRIMARY_AUTHORITATIVE_REFERENCE",
+      "observations": [
+        {"quantity": "hydrogen-1 relative atomic mass", "value": "1.00782503223(9)", "unit": "relative atomic mass"},
+        {"quantity": "hydrogen-2 relative atomic mass", "value": "2.01410177812(12)", "unit": "relative atomic mass"},
+        {"quantity": "hydrogen-3 relative atomic mass", "value": "3.0160492779(24)", "unit": "relative atomic mass"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": ["Parenthesized digits are reported standard uncertainty in the last shown digits."],
+      "unknowns": ["sample-specific isotope identity"],
+      "dissent": "Reference isotope masses do not establish which hydrogen nuclides occur in a sample.",
+      "falsifiers": ["NIST corrects or supersedes the composition table"]
+    },
+    {
+      "source_id": "SRC:C42:NIST:O-COMPOSITION",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O",
+      "authority": "NIST Physical Measurement Laboratory",
+      "grade": "PRIMARY_AUTHORITATIVE_REFERENCE",
+      "observations": [
+        {"quantity": "oxygen-16 relative atomic mass", "value": "15.99491461957(17)", "unit": "relative atomic mass"},
+        {"quantity": "oxygen-17 relative atomic mass", "value": "16.99913175650(69)", "unit": "relative atomic mass"},
+        {"quantity": "oxygen-18 relative atomic mass", "value": "17.99915961286(76)", "unit": "relative atomic mass"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": ["Parenthesized digits are reported standard uncertainty in the last shown digits."],
+      "unknowns": ["sample-specific isotope identity"],
+      "dissent": "Distinct oxygen nuclides require typed identity and do not imply sample measurement.",
+      "falsifiers": ["NIST corrects or supersedes the composition table"]
+    },
+    {
+      "source_id": "SRC:C42:W3C:PROV-DM",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "authority": "World Wide Web Consortium",
+      "grade": "NORMATIVE_RECOMMENDATION",
+      "observations": [
+        {"quantity": "provenance core", "value": "entities, activities, agents and typed relations", "unit": "conceptual model"},
+        {"quantity": "mutable-subject boundary", "value": "precise provenance is challenging when the described thing changes", "unit": "normative context"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": ["PROV supplies a provenance model, not repository authentication or source truth."],
+      "unknowns": ["application-specific trust policy"],
+      "dissent": "A syntactically valid PROV graph can still contain false caller assertions.",
+      "falsifiers": ["A superseding W3C Recommendation changes the cited identity/activity semantics"]
+    },
+    {
+      "source_id": "SRC:C42:RFC:8785",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "authority": "RFC Editor",
+      "grade": "NORMATIVE_INFORMATIONAL_SPECIFICATION",
+      "observations": [
+        {"quantity": "JCS output property", "value": "invariant hashable JSON representation using I-JSON constraints and deterministic property sorting", "unit": "serialization contract"}
+      ],
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "boundary_assumptions": ["RFC 8785 canonicalizes JSON serialization; it does not define URL equivalence, repository-path safety, source truth, or run identity."],
+      "unknowns": ["application URL canonicalization policy", "authenticated execution-state authority"],
+      "dissent": "Deterministic bytes provide reproducibility only after semantic identity and trust boundaries are separately established.",
+      "falsifiers": ["RFC 8785 is superseded for the applicable canonicalization profile"]
+    }
+  ],
+  "synthesis": {
+    "element_identity": "H is Z=1 and O is Z=8; code keeps the Phase 1 domain closed to those identities.",
+    "isotope_boundary": "Natural/reference ranges do not resolve a repository sample; isotope remains UNRESOLVED and nuclide balance NOT_EVALUATED.",
+    "provenance_boundary": "Stable serialization and provenance vocabulary do not authenticate caller claims; reports and promoted PNA claims therefore require validator-issued state bound to pinned run, revision, artifact and source tuples."
+  }
+}

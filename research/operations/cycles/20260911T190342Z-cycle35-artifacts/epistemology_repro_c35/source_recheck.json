@@ -1,0 +1,64 @@
+{
+  "schema_id": "OM-EPISTEMOLOGY-SOURCE-RECHECK-v1",
+  "run_id": "20260911T190342Z-epistemology-reproducibility",
+  "accessed_at": "2026-09-11",
+  "retrieval_boundary": "Fresh web-tool text/PDF projections were inspected. No response-body bytes, TLS attestations or archival snapshots were preserved; reachability is not authenticity, independence or scientific truth.",
+  "sources": [
+    {
+      "source_id": "SRC:NIST:TN1297-S2:2023",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty",
+      "status": "RETRIEVED",
+      "metadata_observed": "NIST page; created 2015-11-06; updated 2023-03-01",
+      "exact_support_rechecked": "Measurement result completeness requires a quantitative uncertainty statement; Type A and B classify evaluation methods; correlations are represented by covariance/correlation.",
+      "limitation": "Guidance does not supply any Project Om uncertainty value and does not make Type A/B equivalent to random/systematic."
+    },
+    {
+      "source_id": "SRC:JCGM:GUM100:2008",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+      "status": "RETRIEVED_PDF_TEXT_PROJECTION",
+      "metadata_observed": "JCGM 100:2008; first edition September 2008; corrected version 2010; 134-page PDF projection",
+      "exact_support_rechecked": "Official guide covers modelling measurement, Type A/Type B evaluation, combined and expanded uncertainty.",
+      "limitation": "No raw PDF digest was captured here; framework cannot establish a project-specific uncertainty budget."
+    },
+    {
+      "source_id": "SRC:NASEM:RR-25303:2019",
+      "url": "https://www.nationalacademies.org/projects/DBASSE-BBCSS-17-03/publication/25303",
+      "status": "RETRIEVED",
+      "metadata_observed": "2019 consensus report; 256 pages; DOI 10.17226/25303",
+      "exact_support_rechecked": "The report distinguishes reproducibility expectations between computations from more nuanced replicability expectations and emphasizes rigor and transparency.",
+      "limitation": "Consensus terminology is not a reproducibility receipt for Project Om and the landing page is not the report's full archived bytes."
+    },
+    {
+      "source_id": "SRC:W3C:PROV-DM:2013",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "status": "RETRIEVED",
+      "metadata_observed": "W3C Recommendation 2013-04-30",
+      "exact_support_rechecked": "PROV-DM models entities, activities, agents, derivation and provenance-of-provenance bundles.",
+      "limitation": "A PROV assertion can aid trust analysis but does not authenticate who asserted it or prove the represented activity or claim true."
+    },
+    {
+      "source_id": "SRC:IETF:RFC8785:2020",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "status": "RETRIEVED",
+      "metadata_observed": "RFC 8785, June 2020, Informational; explicitly not IETF standards track",
+      "exact_support_rechecked": "Defines deterministic canonical JSON constraints including no duplicate properties and fixed serialization behavior.",
+      "limitation": "Canonical bytes support stable hashing/signing inputs only; they do not prove signer trust, source truth, scientific validity or authorization."
+    },
+    {
+      "source_id": "SRC:CROSSREF:CROSSMARK:2026",
+      "url": "https://www.crossref.org/documentation/crossmark/",
+      "status": "RETRIEVED",
+      "metadata_observed": "Crossref documentation page last updated 2020-04-08",
+      "exact_support_rechecked": "Crossmark exposes member-deposited corrections, retractions and updates; the page explicitly says Crossmark presence is not a guarantee.",
+      "limitation": "Member metadata can be incomplete or wrong and does not itself adjudicate truth."
+    },
+    {
+      "source_id": "SRC:DATACITE:SCHEMA4.6-REL:2024",
+      "url": "https://datacite-metadata-schema.readthedocs.io/en/4.6/properties/relatedidentifier/",
+      "status": "RETRIEVED",
+      "metadata_observed": "DataCite Metadata Schema 4.6 RelatedIdentifier documentation",
+      "exact_support_rechecked": "Controlled relations include HasVersion, IsVersionOf, IsNewVersionOf, IsPreviousVersionOf, IsObsoletedBy and Obsoletes.",
+      "limitation": "A relation is metadata assertion, not content equivalence, authenticity, independence or scientific validity."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "project-om.rpv009-v15-recovery-result.v1",
+  "runtime_id": "20260914T012748Z-rpv009-v15-recovery",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-15-recovery/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-14T01:27:48Z",
+  "finished_at": "2026-09-14T01:29:26Z",
+  "decision": "NO_CANDIDATE_SOURCE_AUTHENTICATION_FAILED",
+  "scope": "LOCAL_OFFLINE_SYNTHETIC_RECOVERY_PREFLIGHT_ONLY",
+  "source_authentication": {
+    "v14_candidate": {
+      "publication_commit": "d51691a536ea07a3949925ed4242dbb219d2ef0c",
+      "manifest_git_blob": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+      "manifest_sha256": "5ffd55b7ee9c23b90055c850621562f7697d21f14c189d12b9e3d8ef73f0fecf",
+      "declared_payloads": 16,
+      "identity_mismatches": 2,
+      "decision": "FAIL_CLOSED"
+    },
+    "cycle91_safety_package": {
+      "publication_commit": "702e6cc9f0c41c4fb4141611a5dba4c05151d4ec",
+      "manifest_git_blob": "833f9f5064292fd8aaff3c98ad39cab94b30019d",
+      "manifest_sha256": "82d05095891b71983c784cdc104ece224749859bb4601cb631f6203e1408c00b",
+      "declared_payloads": 15,
+      "repository_metadata_identities_matching": "15/15",
+      "decision": "PACKAGE_IDENTITY_MATCHES_BUT_UPSTREAM_TARGET_AUTHENTICATION_FALSE"
+    }
+  },
+  "mismatches": [
+    {
+      "path": "source-v13.tar.gz",
+      "declared_bytes": 188903,
+      "observed_bytes": 344935,
+      "declared_git_blob": "c799acb92c3a1ae171e1bff5c75e9f1391fedc96",
+      "observed_git_blob": "431cf346120ce25c05ce8f93f66dc5095849e2f4"
+    },
+    {
+      "path": "source-safety.tar.gz",
+      "declared_bytes": 209929,
+      "observed_bytes": 382395,
+      "declared_git_blob": "68fc2d7c9ac64316b0f54ee10d95abee3f47d942",
+      "observed_git_blob": "2829ae506efe8d0bf4a53de8b1d1aaf27580db91"
+    }
+  ],
+  "verification": {
+    "source_authentication_runs": 2,
+    "fail_closed_runs": "2/2",
+    "exit_codes": [1, 1],
+    "stdout_bytes_each": 437,
+    "stdout_sha256_each": "88363699f126817fb3af4855d7a825a5037abf9bc2c4e95c80906499d9ff26e6",
+    "byte_identical": true,
+    "retained_suites_executed": 0,
+    "v15_regressions_executed": 0,
+    "candidate_created": false
+  },
+  "preserved": {
+    "cycle90_platform_filtered_failure": true,
+    "cycle91_v14_safety_decision": "REJECT",
+    "cycle91_safety_findings": ["C91-SAF-001", "C91-SAF-002", "C91-SAF-003", "C91-SAF-004", "C91-SAF-005", "C91-SAF-006"],
+    "cycle91_safety_harness_development_failure": true,
+    "prior_artifacts_relabelled": false
+  },
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "source_bodies_verified": "0/4",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY"
+  },
+  "limitations": [
+    "The exact v14 candidate package is internally inconsistent and cannot be trusted as a replay source.",
+    "The Cycle91 Safety review's REJECT findings remain useful, but its claimed exact-target authentication is contradicted and is not valid acceptance evidence.",
+    "No external authority or source body was accessed or authenticated; no operational, scientific, deployment, or physical capability was tested."
+  ],
+  "next_task": "immutable binary-safe republication/integrity recovery binding actual archive bytes and Git blobs; authenticate under a new runtime before any v15 Safety or Metrology"
+}

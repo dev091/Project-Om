@@ -1,0 +1,5 @@
+Command: PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 python cycle50/pr2_metrology/metrology_replay.py
+Exit code: 1
+Observed: KeyError: 'baseline_development' while summarizing the fresh development evaluation.
+Diagnosis: the driver read numerical metrics from the outer workbench report rather than numerical/evaluation.json.
+Resolution: read the retained nested evaluation object directly. This was a driver-only reporting defect; repository code and evidence were not changed.

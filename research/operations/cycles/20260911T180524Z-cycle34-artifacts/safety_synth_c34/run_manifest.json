@@ -1,0 +1,66 @@
+{
+  "schema_version": "om.role-run.v1",
+  "identity": {
+    "cycle_id": "20260911T180524Z",
+    "run_id": "20260911T180524Z-safety-synthesis",
+    "task_id": "phase1-initial/safety_ethics_governance::synthesizer",
+    "team_id": "safety_ethics_governance",
+    "role": "synthesizer",
+    "runtime_id": "/root/safety_synth_c34",
+    "ownership": "/workspace/scratch/54c3adaf339c/cycle34/safety_synth_c34"
+  },
+  "started_at": "2026-09-11T18:05:24Z",
+  "source_access_date": "2026-09-11",
+  "revision_context": {
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "draft_pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "operations_pre_head": "cf9843864087079ec6818ee55cd3c1bfcc676edc",
+    "operations_pre_state_blob": "76f455830c5e5e4bb3fcf8df0684c2785faf8b51",
+    "local_git_authentication": "UNAVAILABLE"
+  },
+  "inputs": [
+    "cycle4/safety_ethics_governance_pi.md",
+    "cycle31/safety_theory_c31",
+    "cycle31/safety_compute_c31",
+    "cycle32/safety_experimental_c32",
+    "cycle32/safety_literature_c32",
+    "cycle32/safety_skeptic_c32",
+    "cycle33/safety_repro_c33"
+  ],
+  "commands": [
+    {
+      "command": "sha256sum -c SHA256SUMS for six predecessor packages",
+      "exit_code": 0,
+      "result": "79/79 declared entries passed (6+8+18+4+8+35)"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python build_synthesis.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python validate_synthesis.py validation_results_run1.json validation_run1.log",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python validate_synthesis.py validation_results_run2.json validation_run2.log",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "network_research_by_this_role": false,
+    "paid_api_calls": 0,
+    "external_mutations": 0,
+    "physical_actions": 0,
+    "hil_actions": 0,
+    "device_actions": 0,
+    "actual_compute_energy_j": null,
+    "upstream_energy_j": null
+  },
+  "full_repository_gate": {
+    "run_by_this_role": false,
+    "reason": "No repository code changed; duplicate unchanged-head gate was intentionally avoided.",
+    "latest_preserved_result": "79/80, one FastAPI import/discovery error"
+  },
+  "scope": "Conservative synthesis and deterministic artifact validation only; no repository code integration."
+}

@@ -1,0 +1,41 @@
+Project Om Cycle 78 RPV-009 v5 implementation log
+Runtime: 20260913T140538Z-rpv009-v5
+Task: phase1-brahma-water-external-authority-operational-evidence-protocol-5-recovery/scientific_computing::computational_scientist
+Scope: local synthetic evaluator only; operational executions=0; external authority calls=0
+
+Input authentication
+- v4 artifacts: local SHA-256 and Git blob recomputation matched the eight Cycle 77 identities 8/8; exit 0.
+- v4 Safety artifacts: local SHA-256 and Git blob recomputation matched review 4116e7f..., attacks 24d0743..., result bdd4b78..., manifest 53b9d90...; 4/4; exit 0.
+- Safety result retained as REJECT with 23/23 unsafe-or-ambiguous paths and 8 blockers.
+
+Retained implementation attempts
+- Attempt 1: matrix emission exited 1 with NameError for undefined case-ID variable. Diagnosed as a matrix-comprehension defect; fixed once.
+- Attempt 2: execution exited 1 with 38/44 passing, 6 mismatches, and 2 unsafe accepts. Root cause: shallow references allowed provenance/limit mutation to alter the expected matrix; two expected rejection codes differed; dot-prefixed probe names violated the basename grammar. Fixed by deep-copying frozen source/limits, correcting exact expectations, and using legal probe names.
+- No failed attempt was relabelled accepted.
+
+Final verification (fresh owned mode-0700 root)
+1. `python -m py_compile c78_rpv009_v5/verify_rpv009_v5.py` -> exit 0.
+2. `python ... emit-matrix --io-root <fresh-root> --output emitted.json` -> exit 0.
+3. `cmp -s emitted.json matrix.json` -> exit 0, byte-identical.
+4. `python ... execute --io-root <fresh-root> --matrix matrix.json --receipt receipt1.json` -> exit 0, 44/44 PASS.
+5. Independent second execute to `receipt2.json` -> exit 0, 44/44 PASS.
+6. `cmp -s receipt1.json receipt2.json` -> exit 0, byte-identical.
+7. Re-execute to existing `receipt1.json` -> exit 2, `E_OUTPUT_EXISTS`; existing file preserved.
+8. Empty matrix execute -> exit 2, `E_MATRIX_CLOSED_UNIVERSE`.
+9. Matrix input symlink execute -> exit 2, `E_INPUT_OPEN`.
+10. Receipt output symlink execute -> exit 2, `E_OUTPUT_EXISTS`; target bytes remained exactly `sentinel`.
+11. 1,048,577-byte matrix input execute -> exit 2, `E_INPUT_FILE` before read.
+12. JSON parses for schema, matrix, closure map, and receipt -> exit 0.
+13. Manifest payload identity check -> recorded after final payloads, expected 8/8.
+
+Final receipt
+- disposition: PASS_BOUNDED_SYNTHETIC_EVALUATOR_PENDING_INDEPENDENT_SAFETY
+- controls: 12/12 accepted; attacks: 23/23 rejected or safe checks passed; parser negatives: 8/8 rejected; input-symlink negative: 1/1 rejected.
+- total: 44/44 PASS; unsafe accepts=0; false rejects=0.
+- limits: CPU 5 s, wall 10 s, input 1,048,576 bytes, output 1,048,576 bytes, records 64, external calls 0.
+- evaluator: 47,840 bytes; SHA-256 0f04d28889ff442193006a2ac4b0e425d1a962e9cd287221b08d70a15b41d53f; Git blob c843725ca5a157adde93bb47607c00246de3baf6.
+- matrix: 7,126 bytes; SHA-256 2aa8faec600161594133419f6a803448aa38ac85e782fdc5de5f77137a079fa1.
+- receipt: 8,876 bytes; SHA-256 924a8f726ca49dd5deb8ac5fdbf006a0bb295446c7a534cded54f1b835562974; Git blob 7de7db1d1a07ade5fad73ea7c9f35dd3f6ba356e.
+
+Gate retention
+RPV-009 OPEN_BLOCKING_OPERATIONAL; Safety/Vishnu/freeze REJECTED; Phase 1 IN_PROGRESS; Mahesh DIGITAL_ONLY; positive path TEST_DOUBLE_ONLY; external authority NOT_DEPLOYED_NOT_VERIFIED; source bodies UNAVAILABLE_UNVERIFIED; capability certification NONE.

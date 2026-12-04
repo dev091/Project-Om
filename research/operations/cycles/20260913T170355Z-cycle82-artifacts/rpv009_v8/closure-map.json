@@ -1,0 +1,58 @@
+{
+  "schema_version": "project-om.rpv009-v8-cycle81-closure-map.v1",
+  "source": {
+    "v7_commit": "89a08b3080effce22d529c44d7cb5d240890637a",
+    "v7_state_blob": "7d2f300ed30251dd7d8851ec4cd9341c558c8802",
+    "v7_manifest_blob": "a01062c97979bd923bc75b409b67f823f5cc9701",
+    "safety_review_blob": "ca7a4ed883a23e952121ff7b85eecebd9bfdcebd",
+    "safety_fresh_checks_blob": "d1f2ed6c295e36ee11bdaa2e3a7cdd72682e187f",
+    "safety_result_blob": "c06a8394995fb37155126a78f6d3902190c14fda",
+    "safety_manifest_blob": "89f8e4257e9f19d7eb8d3a9aa7b98cf78f175f30"
+  },
+  "closures": [
+    {
+      "finding": "C81-RPV7-001",
+      "cases": ["C81-R01", "C81-R02"],
+      "prior_unsafe_paths": ["C81-F001", "C81-F005"],
+      "predicate": "runtime external_calls and manifest variant require exact integer type, excluding bool and float, before exact-value and join checks"
+    },
+    {
+      "finding": "C81-RPV7-002",
+      "cases": ["C81-R03", "C81-R04", "C81-R05"],
+      "prior_unsafe_paths": ["C81-F007", "C81-F008", "C81-F009"],
+      "predicate": "output exit_code and variant require exact integer type, excluding bool and float, before closed-object comparison"
+    },
+    {
+      "finding": "C81-RPV7-003",
+      "cases": ["C81-R06"],
+      "prior_unsafe_paths": ["C81-F011"],
+      "predicate": "request variant requires exact integer type and joins verifier-owned packet variant"
+    },
+    {
+      "finding": "C81-RPV7-004",
+      "cases": ["C81-R07", "C81-R08"],
+      "prior_unsafe_paths": ["C81-F022", "C81-F023"],
+      "predicate": "revoked requires exact boolean false and revocation variant requires exact integer type before closed revocation join"
+    },
+    {
+      "finding": "C81-RPV7-005",
+      "cases": ["C81-R09"],
+      "prior_unsafe_paths": ["C81-P004"],
+      "predicate": "strict parser recursively rejects every U+D800 through U+DFFF code point before canonicalization or semantic use"
+    }
+  ],
+  "counts": {
+    "findings_mapped": 5,
+    "findings_total": 5,
+    "cycle81_cases_mapped": 9,
+    "cycle81_cases_total": 9,
+    "retained_v7_cases": 84,
+    "retained_v7_attacks": 59,
+    "total_attacks": 67,
+    "total_closed_cases": 98
+  },
+  "operational_executions": 0,
+  "external_authority_calls": 0,
+  "deployment_actions": 0,
+  "provisioning_actions": 0
+}

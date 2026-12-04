@@ -1,0 +1,50 @@
+{
+  "commands": [
+    {
+      "command": "GitHub fetch_blob batch summary using unavailable TextEncoder helper",
+      "error": "ReferenceError: TextEncoder is not defined",
+      "exit_code": 1,
+      "name": "github_exact_identity_resolution_initial",
+      "output_artifacts": 0,
+      "started_at_observed_window": "2026-09-13T21:58:00Z/2026-09-13T21:59:00Z",
+      "status": "FAILED_DIAGNOSED_PRESERVED"
+    },
+    {
+      "command": "GitHub fetch_commit/fetch_blob exact identifiers (read-only)",
+      "exit_code": 0,
+      "finished_at": "2026-09-13T21:59:00Z",
+      "name": "github_exact_identity_resolution",
+      "result": "completion 2/2; recovery 19/19; source-v6 13/13",
+      "started_at": "2026-09-13T21:58:00Z"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python recovery_input/verifier.py --manifest manifest.json --label cycle87-metrology-recovery-verification-1 --output verification-run-1.json",
+      "exit_code": 0,
+      "finished_at": "2026-09-13T21:59:58.489186293Z",
+      "name": "recovery_manifest_verify_1",
+      "result": "16/16 PASS; manifest and payload root match"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python recovery_input/verifier.py --manifest manifest.json --label cycle87-metrology-recovery-verification-2 --output verification-run-2.json",
+      "exit_code": 0,
+      "finished_at": "2026-09-13T21:59:58.541727593Z",
+      "name": "recovery_manifest_verify_2",
+      "result": "16/16 PASS; manifest and payload root stable"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python workroot/cycle86/sourcev6_safety/verifier.py",
+      "exit_code": 0,
+      "finished_at": "2026-09-13T21:59:59.092842450Z",
+      "name": "sourcev6_independent_protocol",
+      "result": "PASS_BOUNDED; target 13/13; payloads 12/12; replay 123/123 x2; fresh 32/32; identities 48/48; parser 7/7; I/O 4/4; unsafe 0; false rejects 0"
+    }
+  ],
+  "retry_policy": "One corrected retry after diagnosing local summary-helper failure; retry succeeded 32/32 and no further retry occurred.",
+  "runtime": {
+    "kernel": "6.18.35",
+    "machine": "x86_64",
+    "python": "3.12.14"
+  },
+  "schema_version": "project-om.cycle87.sourcev6-metrology-commands.v1",
+  "writes": "assigned Cycle87 scratch directory only"
+}

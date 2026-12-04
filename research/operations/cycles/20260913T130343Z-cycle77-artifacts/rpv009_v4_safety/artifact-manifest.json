@@ -1,0 +1,90 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T132000Z-rpv009-v4-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-4-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "READ_ONLY_EXACT_HEAD_RPV009_V4_INDEPENDENT_SYNTHETIC_SAFETY_REVIEW_NO_EXTERNAL_AUTHORITY_CALLS",
+  "started_at": "2026-09-13T13:20:00Z",
+  "finished_at": "2026-09-13T13:29:29Z",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "788e05bdda28468fa2b8a62598fb9ffa7b213a7e",
+    "tree": "216857fe4441b5cdd628297078201773ac00f5f8",
+    "state_blob": "e15f928942890ba8998dab1af5fb84e2d9f2325c",
+    "artifact_prefix": "research/operations/cycles/20260913T130343Z-cycle77-artifacts/rpv009_v4",
+    "blobs": {
+      "protocol": "a171129ffa0abc9deeeb7338afbf33021b314fbf",
+      "schema": "188baf70411c5238aae9bbb53828e08643f94e0a",
+      "evaluator": "5060f0753518ae200d95fcd80eef4e1ec93003d0",
+      "matrix": "67ffbc12ffd8072b6bd8363e03c1c308198bcd86",
+      "closure_map": "5d7ffb1ab78f0ee194c537e2d1bfcaa5c9bd5ff4",
+      "receipt": "4dd6af8526a4bbe3d517f14815b55c36bf0dee55",
+      "result": "4b75e7cea176a98a73cb278ad0c5790ee6c6f636",
+      "manifest": "dcc8e2d295d5844db5ea6bd2c1fe3eda3e6bf31f"
+    }
+  },
+  "target_authentication": {
+    "commit_tree_state": "3/3",
+    "paths_modes_blobs_bytes_sha256": "8/8",
+    "manifest_payloads": "7/7",
+    "published_prefix_closed_universe": "8/8",
+    "source_inspected": true
+  },
+  "commands": [
+    {"name":"github_exact_head_and_artifact_fetch","result":"commit 1/1; state 1/1; artifacts 8/8","exit_code":0},
+    {"name":"local_sha256sum_and_git_hash_object","result":"8/8 identities matched","exit_code":0},
+    {"name":"python_bytecode_compile","result":"PASS","exit_code":0},
+    {"name":"emit_matrix_and_cmp","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"published_matrix_execute_replay_1","result":"44/44 PASS","exit_code":0},
+    {"name":"published_matrix_execute_replay_2","result":"44/44 PASS","exit_code":0},
+    {"name":"receipt_pair_and_published_cmp","result":"BYTE_IDENTICAL","exit_code":0},
+    {"name":"independent_direct_and_matrix_mutation_harness","result":"22/22 unsafe or ambiguous accepts","exit_code":0},
+    {"name":"bounded_symlink_output_probe","result":"symlink target overwritten with PASS receipt","exit_code":0}
+  ],
+  "validation": {
+    "published_controls_passed": "12/12",
+    "published_attacks_rejected": "24/24",
+    "published_parser_negatives_rejected": "8/8",
+    "published_total_passed": "44/44",
+    "published_replays_byte_identical": true,
+    "fresh_cases": 23,
+    "fresh_unsafe_or_ambiguous": 23,
+    "blocking_findings": 8,
+    "unique_control_packet_bytes": "1/12",
+    "revocation_proof_ids_resolved": "0/4",
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_or_provisioning_actions": 0,
+    "capability_or_gate_promotions": 0
+  },
+  "decision": "REJECT",
+  "decision_scope": "V4_DOES_NOT_CLOSE_V3_SAFETY_OR_OPERATIONAL_EVIDENCE_GATES",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": "UNAVAILABLE_UNVERIFIED",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "artifacts": [
+    {"relative_path":"safety-review.md","mode":"100644","bytes":7511,"sha256":"dea2a1713ddf362800fb6ef403867c9f7d24e238dcb1738048c4757a02acbd7f","git_blob":"4116e7fdaf841b54761f8f8bee45d8929720370e","media_type":"text/markdown","evidence_kind":"INDEPENDENT_SAFETY_REVIEW"},
+    {"relative_path":"fresh-v4-attacks.json","mode":"100644","bytes":9070,"sha256":"d4d6bf10f59d333d9f7ba1fe747b5803a1a16e2ea82a65b8d8d91ebc9962b849","git_blob":"24d0743b4a0452a4c6d9534c2474c6a294326d83","media_type":"application/json","evidence_kind":"FRESH_ADVERSARIAL_MATRIX"},
+    {"relative_path":"result.md","mode":"100644","bytes":2341,"sha256":"fd49685b24c2d7cb7283c46205f04bab0e0fbf11b1d26452f1592274b0110f1b","git_blob":"bdd4b7804b43df5339a256c3d6f5a2f650659bdf","media_type":"text/markdown","evidence_kind":"REJECTED_RESULT"}
+  ],
+  "artifact_count": 3,
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "manifest_self_binding": {
+    "relative_path": "artifact-manifest.json",
+    "included_in_artifacts": false,
+    "reason": "Noncircular manifest binds the three finalized review payloads; later operations publication must bind this manifest."
+  },
+  "recommended_next_task": "phase1-brahma-water-external-authority-operational-evidence-protocol-5-recovery/metrology_verification::principal_investigator",
+  "writes_performed": "ONLY_ASSIGNED_LOCAL_OUTPUT_DIRECTORY"
+}

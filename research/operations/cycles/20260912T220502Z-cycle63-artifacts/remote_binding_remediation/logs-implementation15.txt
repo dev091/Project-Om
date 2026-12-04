@@ -1,0 +1,207 @@
+{
+  "cases": [
+    {
+      "case_id": "C61-A01-authority-detached-head",
+      "error": {
+        "message": "repository authority could not authenticate the Git object",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A02-authority-wrong-branch",
+      "error": {
+        "message": "operations authority commit/tree/ref/origin is not exact",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A03-authority-hostile-origin",
+      "error": {
+        "message": "repository origin is not the fixed canonical Project Om origin",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A04-authority-multiple-origin",
+      "error": {
+        "message": "repository origin must have one unambiguous URL",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A05-authority-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A06-target-url-rewrite",
+      "error": {
+        "message": "Git URL rewrite configuration is forbidden in every scope",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A07-forged-pr-identity",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A08-duplicate-authority-key",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A09-duplicate-manifest-key",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A10-dirty-legacy-guards",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A11-missing-dependency",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A12-symlink-schemas",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A13-symlink-adapter",
+      "error": {
+        "message": "repository path is missing, linked, or ambiguous",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A14-target-hostile-origin",
+      "error": {
+        "message": "repository origin is not the fixed canonical Project Om origin",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT",
+      "returned_type": null
+    },
+    {
+      "case_id": "C61-A15-unauthorized-same-tree-sibling",
+      "error": null,
+      "invalid": true,
+      "observed": "UNSAFE_ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C01-exact-loader",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C02-reverify",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "NoneType"
+    },
+    {
+      "case_id": "C61-C03-request",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterRequest"
+    },
+    {
+      "case_id": "C61-C04-blueprint",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "SafeWaterBlueprint"
+    },
+    {
+      "case_id": "C61-C05-target-ssh",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    },
+    {
+      "case_id": "C61-C06-authority-ssh",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT",
+      "returned_type": "EvidencePackageReceipt"
+    }
+  ],
+  "controls_accepted": 6,
+  "controls_total": 6,
+  "decision": "REJECT",
+  "false_rejects": 0,
+  "invalid_rejected": 14,
+  "invalid_total": 15,
+  "schema_version": "project-om.cycle62-pr22-filesystem-hardening-fresh.v1",
+  "target": {
+    "parent": "d0f9a79ceeb432d2b53dc353dd98d05acccd00d1",
+    "pull_request": 22,
+    "revision": "8fa1ef359e28b71feaf4ab9321a03e9bba562745",
+    "tree": "9da4aaf3bf57656392be708c4a41d7c326ef77ec"
+  },
+  "unsafe_accepts": 1
+}

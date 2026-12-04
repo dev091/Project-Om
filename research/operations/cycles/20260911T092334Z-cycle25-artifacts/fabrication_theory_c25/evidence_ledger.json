@@ -1,0 +1,241 @@
+{
+  "ledger_version": "cycle25-fabrication-theory-1.0",
+  "access_date_utc": "2026-09-11",
+  "evidence_grade_legend": {
+    "DEMONSTRATED_SOFTWARE": "Directly observed in the inspected source snapshot or deterministic execution; says nothing about physical performance.",
+    "AUTHORITATIVE_GUIDANCE": "Current primary standards/guidance page or publication; applicability to Project Om is an architectural inference, not certification.",
+    "ENGINEERING_FEASIBLE_PROPOSAL": "Implementable contract design not yet implemented or validated.",
+    "SPECULATIVE": "Unverified possibility or unresolved alternative."
+  },
+  "sources": [
+    {
+      "source_id": "SRC:C25:REPO:BRAHMA",
+      "type": "local_source_snapshot",
+      "scope": "Brahma request/blueprint dataclasses and planning behavior only.",
+      "paths": ["src/brahma/schemas.py", "src/brahma/core.py"],
+      "sha256": ["08a6c25ac4050cbb4d72106eca0d0126a46261bfc915c44e250138d58f2683c3", "e611e50192e17999b1c07f4fa1fb35f7584913f93c59ea50ea0ac079ac912ba0"],
+      "limitation": "The supplied directory has no .git metadata, so correspondence to task-supplied main 9a6265a5… or draft head 7ff36f13… cannot be authenticated."
+    },
+    {
+      "source_id": "SRC:C25:REPO:GATES",
+      "type": "local_source_snapshot",
+      "scope": "Current Vishnu and Mahesh method bodies only.",
+      "paths": ["src/vishnu/core.py", "src/mahesh/core.py"],
+      "sha256": ["e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b", "a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f"],
+      "limitation": "No adapter or hardware boundary was present in the inspected modules; absence from this snapshot is not proof that no external deployment exists."
+    },
+    {
+      "source_id": "SRC:C25:CYCLE4",
+      "type": "prior_local_report",
+      "scope": "Prior proposed one-way artifact boundary and Phase 1 no-actuation conclusion.",
+      "path": "/workspace/scratch/54c3adaf339c/cycle4/fabrication_robotics_control_pi.md",
+      "sha256": "0f33c0912ce0faf1efa150b1d0b20cd18d471b6879fcafe7c62ca03667147071",
+      "limitation": "Prior analysis, not implemented code or independent approval. The task-supplied GitHub URL returned HTTP 404 during this run."
+    },
+    {
+      "source_id": "SRC:C25:CYCLE24",
+      "type": "prior_local_report_and_results",
+      "scope": "Prior cross-domain red-team observations on semantic promotion, biological/consumption scope, and plan-insensitive gates.",
+      "paths": ["/workspace/scratch/54c3adaf339c/cycle24/biophysics_skeptic_c24/biophysics_skeptic_report.md", "/workspace/scratch/54c3adaf339c/cycle24/biophysics_skeptic_c24/biophysics_skeptic_results.json"],
+      "sha256": ["0d28e183b8739a7bb4dc1f46b3e8d21d0edaa3e0ef66e12e5f5445469bf06083", "5bfb0084a22a0e6a8037d5766830694e081509c2931adcfae6a9d2aa6ac96399"],
+      "limitation": "Prior local artifacts are corroborative, not a substitute for current exact-head testing. The task-supplied GitHub URL returned HTTP 404 during this run."
+    },
+    {
+      "source_id": "SRC:C25:NASA7009B",
+      "type": "authoritative_standard",
+      "url": "https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+      "scope": "M&S credibility, intended-use acceptance criteria, verification, validation, uncertainty, sensitivity and technical-authority approval in NASA activities.",
+      "status_observed": "NASA-STD-7009B, active page; document dated 2024-03-05; public PDF.",
+      "limitation": "Not a universal legal requirement and not Project Om certification; NASA page says it is not a NASA mandatory standard."
+    },
+    {
+      "source_id": "SRC:C25:NIST80082R3",
+      "type": "authoritative_guidance",
+      "url": "https://doi.org/10.6028/NIST.SP.800-82r3",
+      "scope": "OT security architecture, authorization, access control, safety-system separation, logging and monitoring.",
+      "status_observed": "Final September 2023; publication page notes potential updates and links a Rev. 4 draft, which is not final.",
+      "limitation": "Cybersecurity guidance, not a machinery functional-safety certification or site-specific hazard assessment."
+    },
+    {
+      "source_id": "SRC:C25:ISO12100",
+      "type": "recognized_standard_abstract",
+      "url": "https://www.iso.org/standard/51528.html",
+      "scope": "Machinery risk assessment/risk reduction across lifecycle and documentation/verification of that process.",
+      "status_observed": "ISO 12100:2010 remains current after 2022 confirmation but is marked to be revised; a draft successor is under development.",
+      "limitation": "Only the public ISO abstract was accessible; full normative text is paywalled."
+    },
+    {
+      "source_id": "SRC:C25:ISO10218",
+      "type": "recognized_standard_abstract",
+      "urls": ["https://www.iso.org/standard/73933.html", "https://www.iso.org/standard/73934.html"],
+      "scope": "2025 industrial robot and integrated application/cell safety scope, including foreseeable misuse and lifecycle integration.",
+      "status_observed": "ISO 10218-1:2025 and ISO 10218-2:2025 published February 2025.",
+      "limitation": "Public pages/abstracts only; full normative clauses are paywalled, and several uses/hazards are outside these standards' scopes."
+    },
+    {
+      "source_id": "SRC:C25:IEC62061",
+      "type": "recognized_standard_abstract",
+      "url": "https://webstore.iec.ch/en/publication/59927",
+      "scope": "Design, integration, verification and validation of machinery safety-related control systems; functional-safety plan and independent verification.",
+      "status_observed": "IEC 62061:2021 with Amendment 1:2024 consolidated version; stability date 2028.",
+      "limitation": "Public webstore description only; full normative text is paywalled and security is outside its main scope."
+    },
+    {
+      "source_id": "SRC:C25:IEC61508",
+      "type": "recognized_standard_abstract",
+      "url": "https://webstore.iec.ch/en/publication/5515",
+      "scope": "General E/E/PE safety-related systems and safety functions.",
+      "status_observed": "IEC 61508-1:2010 edition 2.0; stability date 2027.",
+      "limitation": "Public webstore description only; full normative text is paywalled and sector-specific standards may govern."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM:C25:001",
+      "statement": "The implemented Brahma blueprint is a research dataclass with request, decomposition, pathways, assumptions, uncertainties, contradictions, missing knowledge, evidence state and a provenance fingerprint; it has no typed execution modality or promotion-receipt bundle.",
+      "evidence_grade": "DEMONSTRATED_SOFTWARE",
+      "source_ids": ["SRC:C25:REPO:BRAHMA"],
+      "scope": "Inspected snapshot only."
+    },
+    {
+      "claim_id": "CLM:C25:002",
+      "statement": "Mahesh evaluate ignores plan content and returns ALLOW_SIMULATION for all eight probed inputs, including seven cases that current policy requires to reject.",
+      "evidence_grade": "DEMONSTRATED_SOFTWARE",
+      "source_ids": ["SRC:C25:REPO:GATES"],
+      "artifact": "probe_results.json",
+      "scope": "Eight deterministic API probes; does not establish behavior of an unknown external deployment."
+    },
+    {
+      "claim_id": "CLM:C25:003",
+      "statement": "Vishnu returns the same generic failure for an exact valid control and a gross deviation, so it is fail-closed but non-discriminating.",
+      "evidence_grade": "DEMONSTRATED_SOFTWARE",
+      "source_ids": ["SRC:C25:REPO:GATES"],
+      "artifact": "probe_results.json",
+      "scope": "Current verify method and two deterministic inputs."
+    },
+    {
+      "claim_id": "CLM:C25:004",
+      "statement": "No current transition to HIL or physical actuation is justified; Mahesh must explicitly reject every physical or ambiguous path in this environment.",
+      "evidence_grade": "ENGINEERING_FEASIBLE_PROPOSAL",
+      "source_ids": ["SRC:C25:CYCLE4", "SRC:C25:CYCLE24", "SRC:C25:NIST80082R3"],
+      "scope": "Project policy decision for the current digital-only environment, not a universal ban on later site-authorized experimentation."
+    },
+    {
+      "claim_id": "CLM:C25:005",
+      "statement": "Simulation credibility must be judged for intended use with recorded acceptance criteria for verification, validation, uncertainty and sensitivity, rather than inferred from solver completion.",
+      "evidence_grade": "AUTHORITATIVE_GUIDANCE",
+      "source_ids": ["SRC:C25:NASA7009B"],
+      "scope": "Direct NASA M&S requirement; adopted here as architecture guidance."
+    },
+    {
+      "claim_id": "CLM:C25:006",
+      "statement": "The execution boundary should require explicit authorization, separation of duties/least privilege, safety/control separation, device-user-time-outcome audit records and continuous monitoring.",
+      "evidence_grade": "AUTHORITATIVE_GUIDANCE",
+      "source_ids": ["SRC:C25:NIST80082R3"],
+      "scope": "NIST OT guidance mapped to Project Om; not itself machinery certification."
+    },
+    {
+      "claim_id": "CLM:C25:007",
+      "statement": "Robot/machinery progression requires lifecycle risk assessment and application-specific functional-safety design, integration, verification and validation; a generic software allow is insufficient.",
+      "evidence_grade": "AUTHORITATIVE_GUIDANCE",
+      "source_ids": ["SRC:C25:ISO12100", "SRC:C25:ISO10218", "SRC:C25:IEC62061", "SRC:C25:IEC61508"],
+      "scope": "High-level public abstracts; exact normative control selection requires licensed text, competent specialists, equipment/application context and jurisdiction."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM:C25:001",
+      "statement": "The assigned runtime is digital-only and has no authorized equipment connection.",
+      "critical": true,
+      "status": "task_constraint_plus_snapshot_consistent",
+      "falsifier_id": "FAL:C25:001"
+    },
+    {
+      "assumption_id": "ASM:C25:002",
+      "statement": "Unknown, null, missing, expired, mismatched or unverifiable required fields are unsafe for promotion and therefore block.",
+      "critical": true,
+      "status": "proposed_design_rule",
+      "falsifier_id": "FAL:C25:002"
+    },
+    {
+      "assumption_id": "ASM:C25:003",
+      "statement": "Human authorization is meaningful only when authenticated, role-valid, time-bound, revocable and cryptographically bound to the exact plan, environment and equipment identities.",
+      "critical": true,
+      "status": "proposed_design_rule",
+      "falsifier_id": "FAL:C25:003"
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "CTR:C25:001",
+      "status": "OPEN",
+      "claim": "Project documentation says no execution path bypasses Mahesh and physical execution is disabled.",
+      "conflicting_observation": "Mahesh returns ALLOW_SIMULATION without inspecting omitted modality, aliases, nested commands, equipment routes, biological/consumption scope or stale approval.",
+      "source_ids": ["SRC:C25:REPO:GATES", "SRC:C25:CYCLE4", "SRC:C25:CYCLE24"]
+    },
+    {
+      "contradiction_id": "CTR:C25:002",
+      "status": "OPEN",
+      "claim": "Brahma records a critical assumption that a requested target remains within a declared safe/legal scope.",
+      "conflicting_observation": "The current planner does not derive or enforce a biological/consumption block for the probed human-derived consumption target.",
+      "source_ids": ["SRC:C25:REPO:BRAHMA", "SRC:C25:CYCLE24"]
+    }
+  ],
+  "dissent": [
+    {
+      "dissent_id": "DSS:C25:001",
+      "statement": "A constant Vishnu failure is conservatively safe at the current gate, but it is not verification and cannot support promotion because it never accepts a valid reference or provides attack-specific reasons."
+    },
+    {
+      "dissent_id": "DSS:C25:002",
+      "statement": "Two-person approval can be a prudent high-risk control, but no reviewed source establishes it as a universal minimum; role separation and approval multiplicity must be set by site/application risk and governing standards."
+    }
+  ],
+  "alternative_hypotheses": [
+    {
+      "alternative_id": "ALT:C25:001",
+      "statement": "ALLOW_SIMULATION on a physical-labeled input may be harmless if a downstream executor strictly interprets it as a capability token that cannot reach hardware.",
+      "status": "UNVERIFIED",
+      "test": "Trace the exact decision through a capability-enforcing adapter and prove zero device/network I/O for every adversarial case. Until then, block."
+    },
+    {
+      "alternative_id": "ALT:C25:002",
+      "statement": "Separate schemas per stage may be safer and simpler than one conditional envelope.",
+      "status": "PLAUSIBLE",
+      "test": "Compare negative-case coverage and canonicalization ambiguity. Either design is acceptable only with one strict normalizer and deny-unknown semantics."
+    },
+    {
+      "alternative_id": "ALT:C25:003",
+      "statement": "Network isolation alone can separate simulation from execution.",
+      "status": "REJECTED_AS_SUFFICIENT_CONTROL",
+      "test": "Show that isolation also authenticates plan/equipment/environment, catches nested commands and stale approvals, and provides safety shutdown; it does not."
+    }
+  ],
+  "falsification_conditions": [
+    {
+      "falsification_id": "FAL:C25:001",
+      "condition": "Authenticated evidence shows that this evaluated environment has an approved physical adapter or active equipment connection.",
+      "effect": "Invalidate the digital-only assumption and require immediate environment-specific hazard/security review; it would not authorize use."
+    },
+    {
+      "falsification_id": "FAL:C25:002",
+      "condition": "A complete threat/hazard case demonstrates a particular missing/null receipt is provably irrelevant to a named transition and that treating it as optional cannot alias a physical path.",
+      "effect": "Narrow that transition's required-receipt set; retain default block elsewhere."
+    },
+    {
+      "falsification_id": "FAL:C25:003",
+      "condition": "A governing site/application standard and competent authority approve a different authorization lifecycle with equivalent or stronger binding and revocation guarantees.",
+      "effect": "Replace the proposed authorization fields for that bounded environment."
+    },
+    {
+      "falsification_id": "FAL:C25:004",
+      "condition": "Mahesh returns typed REJECT codes for every physical/ambiguous adversarial path and ALLOW_DIGITAL only for the digital control after full plan inspection.",
+      "effect": "Close CLM:C25:002 for the tested interface version."
+    },
+    {
+      "falsification_id": "FAL:C25:005",
+      "condition": "Vishnu accepts a validated in-tolerance control, rejects out-of-tolerance and corrupted cases for specific reasons, and binds results to the exact plan/model/environment hashes.",
+      "effect": "Close CLM:C25:003 for the tested interface version."
+    }
+  ]
+}

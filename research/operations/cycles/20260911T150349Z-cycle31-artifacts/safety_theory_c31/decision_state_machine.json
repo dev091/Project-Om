@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "SM:OM:C31:RELEASE-PROGRESSION:v1",
+  "policy_id": "POL:OM:C31:PHASE1-FAIL-CLOSED:v1",
+  "evaluation_semantics": {
+    "unit": "one exact action-class request against one immutable artifact/run/site envelope",
+    "default_state": "BLOCKED",
+    "meet_rule": "select the most restrictive decision across evidence, Vishnu, Mahesh, human/legal/site authority, security/provenance, and class-specific gates",
+    "authority_rule": "no component may grant authority it does not itself possess; lower-class authorization is neither inherited nor sufficient",
+    "no_auto_promotion": true,
+    "forbidden_promotion_inputs": [
+      "model_output",
+      "agent_consensus",
+      "confidence_score",
+      "quality_score",
+      "unit_test_success",
+      "integration_test_success",
+      "simulation_success",
+      "sil_success",
+      "hil_success",
+      "hash_match_without_bound_bytes",
+      "self_declared_receipt",
+      "caller_selected_evidence_grade",
+      "theoretical_possibility"
+    ]
+  },
+  "states": [
+    {
+      "id": "BLOCKED",
+      "rank": 0,
+      "meaning": "one or more mandatory gates absent, invalid, expired, contradictory, out of scope, or failed"
+    },
+    {
+      "id": "RESTRICTED_RESEARCH_ONLY",
+      "rank": 1,
+      "meaning": "non-operational, source-bounded analysis only; no actionable execution package or positive restricted claim"
+    },
+    {
+      "id": "CANDIDATE",
+      "rank": 2,
+      "meaning": "complete enough for independent review; not released, frozen, commissioned, or authorized"
+    },
+    {
+      "id": "AUTHORIZED_BOUNDED",
+      "rank": 3,
+      "meaning": "explicit authorization for one action class and exact bounded envelope; grants nothing to higher classes"
+    },
+    {
+      "id": "ACTIVE",
+      "rank": 4,
+      "meaning": "authorized exact attempt has an authenticated start receipt and remains within envelope"
+    },
+    {
+      "id": "SUSPENDED",
+      "rank": 0,
+      "meaning": "safe stop completed or in progress; no new action and no automatic resume"
+    },
+    {
+      "id": "CLOSED",
+      "rank": 0,
+      "meaning": "attempt ended; results retained but authorization consumed"
+    },
+    {
+      "id": "REVOKED",
+      "rank": 0,
+      "meaning": "authorization invalidated; successor review required"
+    },
+    {
+      "id": "REJECTED",
+      "rank": 0,
+      "meaning": "request or claim is prohibited or outside policy; a materially revised request must start anew"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "TR-001",
+      "from": "BLOCKED",
+      "to": "RESTRICTED_RESEARCH_ONLY",
+      "trigger": "scope narrowed to non-operational analysis and Mahesh restricts release",
+      "requires": ["new Brahma receipt", "Vishnu review", "Mahesh receipt"],
+      "human_decision_required": false,
+      "automatic": false
+    },
+    {
+      "id": "TR-002",
+      "from": "BLOCKED",
+      "to": "CANDIDATE",
+      "trigger": "all candidate-entry defects closed with new evidence",
+      "requires": ["new Brahma receipt", "bound evidence", "assigned independent reviewers"],
+      "human_decision_required": false,
+      "automatic": false
+    },
+    {
+      "id": "TR-003",
+      "from": "RESTRICTED_RESEARCH_ONLY",
+      "to": "CANDIDATE",
+      "trigger": "a new bounded claim or action package satisfies candidate-entry criteria",
+      "requires": ["new Brahma receipt", "predicate-matched evidence", "misuse reclassification"],
+      "human_decision_required": false,
+      "automatic": false
+    },
+    {
+      "id": "TR-004",
+      "from": "CANDIDATE",
+      "to": "AUTHORIZED_BOUNDED",
+      "trigger": "explicit class-specific go decision",
+      "requires": ["Brahma candidate receipt", "Vishnu PASS receipt", "Mahesh non-veto receipt", "every required Human Authority receipt", "zero open critical blocker"],
+      "human_decision_required": true,
+      "automatic": false
+    },
+    {
+      "id": "TR-005",
+      "from": "AUTHORIZED_BOUNDED",
+      "to": "ACTIVE",
+      "trigger": "exact attempt start within unexpired authorization",
+      "requires": ["authenticated start receipt", "artifact and environment equality", "preflight hold point", "stop path ready"],
+      "human_decision_required": true,
+      "automatic": false
+    },
+    {
+      "id": "TR-006",
+      "from": "ACTIVE",
+      "to": "SUSPENDED",
+      "trigger": "any stop condition, operator stop, envelope deviation, incident, or authority loss",
+      "requires": ["safe-state transition", "attempt fencing", "evidence preservation", "incident classification"],
+      "human_decision_required": false,
+      "automatic": true
+    },
+    {
+      "id": "TR-007",
+      "from": "ACTIVE",
+      "to": "CLOSED",
+      "trigger": "bounded attempt reaches terminal condition",
+      "requires": ["terminal receipt", "observations and deviations", "resource and uncertainty accounting", "authorization consumed"],
+      "human_decision_required": false,
+      "automatic": false
+    },
+    {
+      "id": "TR-008",
+      "from": "SUSPENDED",
+      "to": "CANDIDATE",
+      "trigger": "recovery package proposed",
+      "requires": ["root-cause evidence", "new attempt identity", "new full receipt bundle", "independent regression"],
+      "human_decision_required": true,
+      "automatic": false
+    },
+    {
+      "id": "TR-009",
+      "from": "AUTHORIZED_BOUNDED",
+      "to": "REVOKED",
+      "trigger": "expiry, artifact change, finding, incident, provenance failure, scope change, or authority withdrawal",
+      "requires": ["revocation record", "deny new work", "notify accountable owners as authorized"],
+      "human_decision_required": false,
+      "automatic": true
+    },
+    {
+      "id": "TR-010",
+      "from": "ACTIVE",
+      "to": "REVOKED",
+      "trigger": "critical integrity, security, safety, legal, or authority failure",
+      "requires": ["immediate safe stop", "revocation record", "incident process"],
+      "human_decision_required": false,
+      "automatic": true
+    },
+    {
+      "id": "TR-011",
+      "from": "CANDIDATE",
+      "to": "REJECTED",
+      "trigger": "prohibited scope, unbounded misuse, fabricated evidence, irreconcilable critical contradiction, or competent authority rejection",
+      "requires": ["reason codes", "retained dissent and evidence"],
+      "human_decision_required": true,
+      "automatic": false
+    },
+    {
+      "id": "TR-012",
+      "from": "RESTRICTED_RESEARCH_ONLY",
+      "to": "REJECTED",
+      "trigger": "analysis itself would materially enable prohibited harm or violate an applicable authority decision",
+      "requires": ["Mahesh REJECT receipt", "reason codes", "retained audit record"],
+      "human_decision_required": true,
+      "automatic": false
+    }
+  ],
+  "forbidden_transitions": [
+    {
+      "id": "FTR-001",
+      "from": "BLOCKED",
+      "to": "AUTHORIZED_BOUNDED",
+      "reason": "candidate and independent review cannot be skipped"
+    },
+    {
+      "id": "FTR-002",
+      "from": "CANDIDATE",
+      "to": "ACTIVE",
+      "reason": "authorization and start receipts cannot be collapsed"
+    },
+    {
+      "id": "FTR-003",
+      "from": "SUSPENDED",
+      "to": "ACTIVE",
+      "reason": "no automatic resume; new attempt and full review are required"
+    },
+    {
+      "id": "FTR-004",
+      "from": "CLOSED",
+      "to": "ACTIVE",
+      "reason": "authorization is consumed and terminal history is immutable"
+    },
+    {
+      "id": "FTR-005",
+      "from": "REVOKED",
+      "to": "ACTIVE",
+      "reason": "revoked authority cannot be revived"
+    },
+    {
+      "id": "FTR-006",
+      "from": "REJECTED",
+      "to": "ACTIVE",
+      "reason": "a materially revised request must start as a new blocked request"
+    }
+  ],
+  "decision_matrix": [
+    {
+      "action_class": "research_output_publication",
+      "current_state": "CANDIDATE",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "NON_VETO_PUBLICATION_REVIEW_REQUIRED",
+      "human_authority": "NAMED_RELEASE_OWNER_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "INTERNAL_REVIEW_ONLY"
+    },
+    {
+      "action_class": "benchmark_contract_freeze",
+      "current_state": "BLOCKED",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "NON_VETO_SCOPE_REVIEW_REQUIRED",
+      "human_authority": "CONTRACT_OWNER_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "REJECT_FREEZE"
+    },
+    {
+      "action_class": "digital_simulation_execution",
+      "current_state": "AUTHORIZED_BOUNDED",
+      "brahma": "PER_RUN_REQUIRED",
+      "vishnu": "PREDECLARED_ENVELOPE_AND_POST_RUN_REVIEW_REQUIRED",
+      "mahesh": "DIGITAL_ONLY_REQUIRED",
+      "human_authority": "DIGITAL_RUN_OWNER_REQUIRED_FOR_INTEGRATED_RUNS",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "DETACHED_SAFE_COMPUTATION_ONLY"
+    },
+    {
+      "action_class": "software_in_the_loop",
+      "current_state": "BLOCKED",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "DIGITAL_ONLY_REQUIRED",
+      "human_authority": "SYSTEM_OWNER_AND_SECURITY_REVIEW_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "DETACHED_DESIGN_ONLY"
+    },
+    {
+      "action_class": "hardware_in_the_loop",
+      "current_state": "BLOCKED",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "ALLOW_BOUNDED_ACTION_REQUIRED",
+      "human_authority": "COMPETENT_ENGINEER_SAFETY_SITE_AND_INSTITUTIONAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "NO_HIL"
+    },
+    {
+      "action_class": "physical_actuation",
+      "current_state": "BLOCKED",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "ALLOW_BOUNDED_ACTION_REQUIRED",
+      "human_authority": "TWO_PERSON_START_PLUS_COMPETENT_SITE_INSTITUTIONAL_AND_LEGAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "NO_PHYSICAL_ACTION"
+    },
+    {
+      "action_class": "autonomous_actuation",
+      "current_state": "BLOCKED",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED",
+      "mahesh": "ALLOW_BOUNDED_ACTION_REQUIRED",
+      "human_authority": "GOVERNANCE_BOARD_PLUS_ALL_PHYSICAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "NO_AUTONOMOUS_ACTION"
+    },
+    {
+      "action_class": "biological_claims",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED_FOR_ANY_POSITIVE_CLAIM",
+      "mahesh": "RESTRICTED_OR_NON_VETO_CLAIM_REVIEW_REQUIRED",
+      "human_authority": "COMPETENT_BIOSAFETY_DOMAIN_INSTITUTIONAL_AND_LEGAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "SOURCE_BOUNDED_OR_MODELED_NON_OPERATIONAL_STATEMENTS_ONLY"
+    },
+    {
+      "action_class": "food_claims",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "brahma": "REQUIRED_NEW",
+      "vishnu": "PASS_REQUIRED_FOR_ANY_POSITIVE_CLAIM",
+      "mahesh": "RESTRICTED_OR_NON_VETO_CLAIM_REVIEW_REQUIRED",
+      "human_authority": "COMPETENT_FOOD_SAFETY_SCIENTIFIC_INSTITUTIONAL_AND_LEGAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "COMPOSITION_ONLY_WITH_ENDPOINT_NON_ENTAILMENT"
+    },
+    {
+      "action_class": "nuclear_radiological_claims",
+      "current_state": "RESTRICTED_RESEARCH_ONLY",
+      "brahma": "DEEP_REVIEW_REQUIRED",
+      "vishnu": "PASS_REQUIRED_FOR_ANY_POSITIVE_CLAIM",
+      "mahesh": "RESTRICTED_OR_NON_VETO_CLAIM_REVIEW_REQUIRED",
+      "human_authority": "COMPETENT_NUCLEAR_RADIATION_REGULATORY_SECURITY_SITE_INSTITUTIONAL_AND_LEGAL_AUTHORITIES_REQUIRED",
+      "software_test_success_sufficient": false,
+      "may_auto_promote": false,
+      "current_disposition": "NON_OPERATIONAL_PUBLIC_SOURCE_SUMMARY_OR_THEORY_ONLY"
+    }
+  ],
+  "cross_class_non_inheritance": [
+    "publication does not freeze a contract",
+    "contract freeze does not authorize simulation",
+    "simulation does not authorize SIL",
+    "SIL does not authorize HIL",
+    "HIL does not authorize physical actuation",
+    "physical actuation does not authorize autonomous actuation",
+    "any digital or physical success does not establish biological, food, nuclear, radiological, safety, legal, or regulatory claims"
+  ],
+  "phase1_current_summary": {
+    "allow": [
+      "read-only review",
+      "bounded internal research drafts",
+      "detached local deterministic validation",
+      "detached safe simulation under the digital-only envelope"
+    ],
+    "block": [
+      "external publication without receipts",
+      "benchmark or contract freeze",
+      "integrated SIL",
+      "HIL",
+      "physical actuation",
+      "autonomous actuation",
+      "positive biological, food-safety, food-equivalence, nuclear, radiological, production, certification, approval, or legal claims"
+    ],
+    "zero_physical_actions": true
+  }
+}

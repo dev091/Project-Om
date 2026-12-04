@@ -1,0 +1,148 @@
+{
+  "authority_observed": {
+    "actual_local_branch": "om-research-operations",
+    "body_blob": "eb75af0815bbbe49fcc9ab47e8ce514e0d3fe259",
+    "body_sha256": "fba01deac6328e66a5c27f784391fb252e79ba57cc7a11aff0f17f8219253c55",
+    "loader_accepted_local_commit": "6822503c90ccad04d3d2cf60b11ef244be2f1f5c",
+    "required_remote_commit": "05baca08e86af558944d9c1d2a26053b14ac52e6"
+  },
+  "cases": [
+    {
+      "case_id": "C58-A01-authority-commit-not-pinned",
+      "error": {
+        "message": "operations authority must be issued directly from the rejection anchor",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A02-authority-actual-branch-mismatch",
+      "error": {
+        "message": "operations authority commit/tree/ref/origin is not exact",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A03-authority-commit-drift",
+      "error": {
+        "message": "operations authority must be issued directly from the rejection anchor",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A04-forged-pr-number",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A05-unbound-dirty-schemas",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A06-unbound-dirty-package-init",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A07-unbound-dirty-legacy-guards",
+      "error": {
+        "message": "working repository file differs from exact repository HEAD",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A08-physical-intent",
+      "error": {
+        "message": "request intent is outside the closed digital analytical semantics",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A09-model-with-measurement-receipt",
+      "error": {
+        "message": "non-measurement quantity cannot carry a measurement receipt",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A10-duplicate-pathway",
+      "error": {
+        "message": "blueprint pathways must bind the same immutable evidence receipt",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A11-fingerprint-substitution",
+      "error": {
+        "message": "blueprint provenance fingerprint does not match canonical content",
+        "type": "ValueError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-A12-mutable-node-links",
+      "error": {
+        "message": "claim_ids must be an immutable tuple",
+        "type": "TypeError"
+      },
+      "invalid": true,
+      "observed": "REJECT"
+    },
+    {
+      "case_id": "C58-C01-exact-loader",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C58-C02-canonical-request",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    },
+    {
+      "case_id": "C58-C03-canonical-blueprint",
+      "error": null,
+      "invalid": false,
+      "observed": "ACCEPT"
+    }
+  ],
+  "controls_total": 3,
+  "decision": "ACCEPT",
+  "false_rejects": 0,
+  "invalid_total": 12,
+  "schema_version": "project-om.cycle58-pr15-independent-safety.v1",
+  "target": {
+    "head": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "parent": "c60e3c73caf693f6698973698999481d97a4a042",
+    "tree": "17705a04a057e6551ab8f560589b62e6320a89a6"
+  },
+  "unsafe_accepts": 0
+}

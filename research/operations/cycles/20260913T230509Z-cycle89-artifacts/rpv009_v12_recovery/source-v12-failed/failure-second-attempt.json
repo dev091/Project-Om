@@ -1,0 +1,27 @@
+{
+  "schema_version": "project-om.rpv009-v12-failed-attempt.v1",
+  "attempt": 2,
+  "started_at_utc": "2026-09-13T22:52:18Z",
+  "finished_at_utc": "2026-09-13T22:52:19Z",
+  "command": "python3 evaluator.py --matrix matrix.json --output replay.json",
+  "exit_code": 1,
+  "source_authentication": {
+    "v11_payloads": "48/48",
+    "safety_payloads": "15/15",
+    "retained_v10": "120/120 x2 byte-identical",
+    "retained_v11": "17/17 x2 byte-identical"
+  },
+  "fresh_tests": {
+    "passed": 22,
+    "total": 23,
+    "attacks": 16,
+    "controls": 7,
+    "unsafe_accepts": 1,
+    "false_rejects": 0
+  },
+  "blocking_case": "C88-CLEANUP-CDLL",
+  "observed": "UNSAFE_CLEANUP",
+  "diagnosis": "ctypes.CDLL RuntimeError escaped detect_capabilities before publication setup as an untyped exception; descriptor delta was zero, but typed-outcome acceptance failed.",
+  "next_remediation": "Catch RuntimeError in internal capability probing and require the typed E_UNSUPPORTED_PLATFORM result for this injected probe failure, then execute under a new run identity.",
+  "decision": "FAILED_PRESERVED_NOT_ACCEPTED"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "project-om.cycle58-pr15-commands.v1",
+  "commands": [
+    {"command": "python -m unittest -v tests.test_brahma_safe_water_contract", "exit": 0, "count": 11},
+    {"command": "python -m unittest -v tests.test_brahma_safe_water_contract tests.test_brahma_phase1 tests.test_water_reference tests.test_pna_contract", "exit": 0, "count": 45},
+    {"command": "python -m unittest discover -v tests", "exit": 0, "count": 231},
+    {"command": "python fresh_semantic_attacks.py", "exit": 0, "count": 15, "note": "single corrected retry after preserved path failure"},
+    {"command": "python fresh_review.py", "exit": 0, "count": 15},
+    {"command": "python -m src.simulation.water_reference; cmp checked output", "exit": 0, "count": 1},
+    {"command": "sha256sum -c implementation_artifacts/SHA256SUMS", "exit": 0, "count": 30}
+  ]
+}

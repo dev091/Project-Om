@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-om.source-body-evidence-packet.v2",
+  "title": "Project Om source-body evidence packet v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository", "source_manifest", "source", "acquisitions", "rights", "locators", "lifecycle", "implementation", "publication", "reviews", "revocation", "predicate_results", "transition"],
+  "properties": {
+    "schema_version": {"const": "project-om.source-body-evidence-packet.v2"},
+    "repository": {"const": "dev091/Project-Om"},
+    "source_manifest": {"$ref": "#/$defs/repository_object"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "publisher", "canonical_url", "expected_media_type", "format_profile", "prior_status"],
+      "properties": {
+        "source_id": {"enum": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"]},
+        "publisher": {"enum": ["NIST Chemistry WebBook, SRD 69", "National Bureau of Standards Journal of Research"]},
+        "canonical_url": {"type": "string", "pattern": "^https://[a-z0-9.-]+(?::443)?/[^#\\\\]*$"},
+        "expected_media_type": {"enum": ["text/html; charset=utf-8", "application/pdf"]},
+        "format_profile": {"enum": ["nist_webbook_html_v1", "nist_jres_pdf_v1"]},
+        "prior_status": {"enum": ["UNAVAILABLE_UNVERIFIED", "ACCESS_DENIED_UNVERIFIED", "OBTAINED_UNAUTHENTICATED", "OBTAINED_FORMAT_REJECTED", "OBTAINED_METADATA_CONTRADICTED", "OBTAINED_LICENSE_UNCLEAR_UNPUBLISHED", "OBTAINED_INDEPENDENT_BYTES_DIVERGED", "AVAILABLE_AUTHENTICATED", "REVOKED_UNVERIFIED"]}
+      }
+    },
+    "acquisitions": {
+      "type": "array", "minItems": 2, "maxItems": 3,
+      "items": {"$ref": "#/$defs/acquisition"}
+    },
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "authority_type", "authority_object", "jurisdiction", "permitted_use", "retention_locations", "reviewer_access", "derivative_publication", "hash_publication", "approver_identity", "effective_at", "expires_at", "revocation_check"],
+      "properties": {
+        "status": {"enum": ["VALID", "UNKNOWN", "EXPIRED", "REVOKED", "INSUFFICIENT_SCOPE"]},
+        "authority_type": {"enum": ["PUBLISHER_TERMS", "LICENSE", "AUTHORIZED_LEGAL_DETERMINATION", "NONE"]},
+        "authority_object": {"anyOf": [{"$ref": "#/$defs/byte_object"}, {"type": "null"}]},
+        "jurisdiction": {"type": "string", "minLength": 1},
+        "permitted_use": {"type": "array", "items": {"enum": ["VIEW", "HASH", "QUARANTINE_RETAIN", "REVIEW", "DERIVATIVE", "REPOSITORY_PUBLISH"]}, "uniqueItems": true},
+        "retention_locations": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "reviewer_access": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "derivative_publication": {"type": "boolean"},
+        "hash_publication": {"type": "boolean"},
+        "approver_identity": {"type": "string", "minLength": 1},
+        "effective_at": {"$ref": "#/$defs/timestamp"},
+        "expires_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "revocation_check": {"$ref": "#/$defs/monotonic_event"}
+      }
+    },
+    "locators": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/locator"}},
+    "lifecycle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["acquisition_a_start", "acquisition_a_result", "acquisition_b_start", "acquisition_b_result", "outcome_embargo_verified"],
+      "properties": {
+        "acquisition_a_start": {"$ref": "#/$defs/lifecycle_record"},
+        "acquisition_a_result": {"$ref": "#/$defs/lifecycle_record"},
+        "acquisition_b_start": {"$ref": "#/$defs/lifecycle_record"},
+        "acquisition_b_result": {"$ref": "#/$defs/lifecycle_record"},
+        "outcome_embargo_verified": {"type": "boolean"}
+      }
+    },
+    "implementation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["executable", "source_revision", "source_tree", "build_recipe", "configuration", "dependency_lock", "os_runtime", "command", "arguments", "environment_allowlist", "limits", "parser_policy", "log"],
+      "properties": {
+        "executable": {"$ref": "#/$defs/byte_object"},
+        "source_revision": {"$ref": "#/$defs/git_oid"},
+        "source_tree": {"$ref": "#/$defs/git_oid"},
+        "build_recipe": {"$ref": "#/$defs/byte_object"},
+        "configuration": {"$ref": "#/$defs/byte_object"},
+        "dependency_lock": {"$ref": "#/$defs/byte_object"},
+        "os_runtime": {"type": "string", "minLength": 1},
+        "command": {"type": "string", "minLength": 1},
+        "arguments": {"type": "array", "items": {"type": "string"}},
+        "environment_allowlist": {"type": "object", "additionalProperties": {"type": "string"}},
+        "limits": {"$ref": "#/$defs/limits"},
+        "parser_policy": {"$ref": "#/$defs/byte_object"},
+        "log": {"$ref": "#/$defs/byte_object"}
+      }
+    },
+    "publication": {
+      "type": "object", "additionalProperties": false,
+      "required": ["packet_manifest", "repository", "directory_tree", "commit", "parent_commit", "parent_state_blob", "external_envelope"],
+      "properties": {
+        "packet_manifest": {"$ref": "#/$defs/repository_object"},
+        "repository": {"const": "dev091/Project-Om"},
+        "directory_tree": {"$ref": "#/$defs/git_oid"},
+        "commit": {"$ref": "#/$defs/git_oid"},
+        "parent_commit": {"$ref": "#/$defs/git_oid"},
+        "parent_state_blob": {"$ref": "#/$defs/git_oid"},
+        "external_envelope": {"$ref": "#/$defs/repository_object"}
+      }
+    },
+    "reviews": {
+      "type": "object", "additionalProperties": false,
+      "required": ["safety", "metrology"],
+      "properties": {
+        "safety": {"$ref": "#/$defs/review"},
+        "metrology": {"$ref": "#/$defs/review"}
+      }
+    },
+    "revocation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["current_event", "dependencies", "consumer_acknowledgments"],
+      "properties": {
+        "current_event": {"$ref": "#/$defs/monotonic_event"},
+        "dependencies": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "consumer_acknowledgments": {"type": "array", "items": {"$ref": "#/$defs/repository_object"}}
+      }
+    },
+    "predicate_results": {
+      "type": "array", "minItems": 18, "maxItems": 18,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["predicate_id", "result", "evidence"],
+        "properties": {
+          "predicate_id": {"pattern": "^SBV2-P(0[1-9]|1[0-8])$"},
+          "result": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+          "evidence": {"type": "array", "items": {"$ref": "#/$defs/repository_object"}, "minItems": 1}
+        }
+      }
+    },
+    "transition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evaluator", "from", "to", "decision", "contradictions", "atomic_output"],
+      "properties": {
+        "evaluator": {"$ref": "#/$defs/byte_object"},
+        "from": {"type": "string", "minLength": 1},
+        "to": {"type": "string", "minLength": 1},
+        "decision": {"enum": ["PROMOTE", "RETAIN_UNVERIFIED", "REJECT", "REVOKE"]},
+        "contradictions": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "atomic_output": {"$ref": "#/$defs/repository_object"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "git_oid": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "byte_object": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bytes", "sha256", "git_blob"],
+      "properties": {"bytes": {"type": "integer", "minimum": 0, "maximum": 104857600}, "sha256": {"$ref": "#/$defs/sha256"}, "git_blob": {"$ref": "#/$defs/git_oid"}}
+    },
+    "repository_object": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "mode", "bytes", "sha256", "git_blob"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "mode": {"const": "100644"}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "git_blob": {"$ref": "#/$defs/git_oid"}}
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_bytes", "output_bytes", "cpu_seconds", "memory_bytes", "files", "decompression_ratio", "nesting", "members"],
+      "properties": {
+        "input_bytes": {"type": "integer", "minimum": 1, "maximum": 52428800},
+        "output_bytes": {"type": "integer", "minimum": 1, "maximum": 104857600},
+        "cpu_seconds": {"type": "integer", "minimum": 1, "maximum": 10},
+        "memory_bytes": {"type": "integer", "minimum": 1, "maximum": 268435456},
+        "files": {"type": "integer", "minimum": 1, "maximum": 1024},
+        "decompression_ratio": {"type": "number", "minimum": 1, "maximum": 20},
+        "nesting": {"const": 0}, "members": {"const": 1}
+      }
+    },
+    "network": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proxy_disabled", "cache_disabled", "resolver_config_sha256", "answers", "connected_ip", "connected_port", "sni", "alpn", "tls_version", "cipher", "trust_store_sha256", "certificate_chain_sha256", "hostname_valid", "custom_roots", "interception_detected", "egress_identity"],
+      "properties": {
+        "proxy_disabled": {"const": true}, "cache_disabled": {"const": true},
+        "resolver_config_sha256": {"$ref": "#/$defs/sha256"},
+        "answers": {"type": "array", "items": {"type": "string", "format": "ipv4"}, "minItems": 1, "uniqueItems": true},
+        "connected_ip": {"type": "string", "format": "ipv4"}, "connected_port": {"const": 443},
+        "sni": {"type": "string", "minLength": 1}, "alpn": {"enum": ["h2", "http/1.1"]},
+        "tls_version": {"enum": ["TLSv1.2", "TLSv1.3"]}, "cipher": {"type": "string", "minLength": 1},
+        "trust_store_sha256": {"$ref": "#/$defs/sha256"}, "certificate_chain_sha256": {"$ref": "#/$defs/sha256"},
+        "hostname_valid": {"const": true}, "custom_roots": {"const": false}, "interception_detected": {"const": false},
+        "egress_identity": {"type": "string", "minLength": 1}
+      }
+    },
+    "capture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["root_identity", "relative_path", "flags", "mode", "regular", "owner", "device", "inode", "nlink", "size", "sha256", "git_blob", "fsync_file", "fsync_parent", "reopen_rehash_sha256"],
+      "properties": {
+        "root_identity": {"type": "string", "minLength": 1}, "relative_path": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"},
+        "flags": {"const": "O_CREAT|O_EXCL|O_NOFOLLOW"}, "mode": {"const": "0600"}, "regular": {"const": true},
+        "owner": {"type": "string", "minLength": 1}, "device": {"type": "integer", "minimum": 0}, "inode": {"type": "integer", "minimum": 1},
+        "nlink": {"const": 1}, "size": {"type": "integer", "minimum": 1, "maximum": 52428800},
+        "sha256": {"$ref": "#/$defs/sha256"}, "git_blob": {"$ref": "#/$defs/git_oid"},
+        "fsync_file": {"const": true}, "fsync_parent": {"const": true}, "reopen_rehash_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "acquisition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "operator_identity", "runtime_id", "host_identity", "process_identity", "configuration_sha256", "network", "requested_url", "redirect_chain", "terminal_status", "headers", "capture", "media_type", "format_profile", "parser_result", "started_at", "finished_at"],
+      "properties": {
+        "label": {"enum": ["A", "B", "PUBLISHER_RESOLUTION"]}, "operator_identity": {"type": "string", "minLength": 1}, "runtime_id": {"type": "string", "minLength": 1},
+        "host_identity": {"type": "string", "minLength": 1}, "process_identity": {"type": "string", "minLength": 1}, "configuration_sha256": {"$ref": "#/$defs/sha256"},
+        "network": {"$ref": "#/$defs/network"}, "requested_url": {"type": "string", "format": "uri"},
+        "redirect_chain": {"type": "array", "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["status", "location", "canonical_url"], "properties": {"status": {"enum": [301,302,303,307,308]}, "location": {"type": "string", "format": "uri-reference"}, "canonical_url": {"type": "string", "format": "uri"}}}},
+        "terminal_status": {"const": 200}, "headers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "value"], "properties": {"name": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"}, "value": {"type": "string"}}}},
+        "capture": {"$ref": "#/$defs/capture"}, "media_type": {"enum": ["text/html; charset=utf-8", "application/pdf"]}, "format_profile": {"enum": ["nist_webbook_html_v1", "nist_jres_pdf_v1"]},
+        "parser_result": {"enum": ["PASS", "FAIL"]}, "started_at": {"$ref": "#/$defs/timestamp"}, "finished_at": {"$ref": "#/$defs/timestamp"}
+      }
+    },
+    "locator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claim_id", "body_sha256", "representation", "start", "end", "encoding", "unicode_normalization", "locale", "exact_text", "occurrences", "quantity_type", "decimal_lexeme", "unit", "phase", "temperature_K", "pressure_Pa", "span_sha256", "contradiction"],
+      "properties": {
+        "claim_id": {"type": "string", "minLength": 1}, "body_sha256": {"$ref": "#/$defs/sha256"}, "representation": {"enum": ["raw_utf8", "pdf_text_profile_v1"]},
+        "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1}, "encoding": {"const": "UTF-8"}, "unicode_normalization": {"const": "NFC"}, "locale": {"const": "en-US"},
+        "exact_text": {"type": "string", "minLength": 1}, "occurrences": {"const": 1}, "quantity_type": {"type": "string", "minLength": 1},
+        "decimal_lexeme": {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"}, "unit": {"type": "string", "minLength": 1}, "phase": {"type": "string", "minLength": 1},
+        "temperature_K": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}, "pressure_Pa": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "span_sha256": {"$ref": "#/$defs/sha256"}, "contradiction": {"type": "boolean"}
+      }
+    },
+    "lifecycle_record": {
+      "allOf": [{"$ref": "#/$defs/repository_object"}, {"type": "object", "properties": {"path": {"type": "string"}}}]
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["team_role", "target_commit", "target_tree", "start", "result", "decision"],
+      "properties": {"team_role": {"type": "string", "minLength": 1}, "target_commit": {"$ref": "#/$defs/git_oid"}, "target_tree": {"$ref": "#/$defs/git_oid"}, "start": {"$ref": "#/$defs/repository_object"}, "result": {"$ref": "#/$defs/repository_object"}, "decision": {"enum": ["PASS_BOUNDED", "REJECT"]}}
+    },
+    "monotonic_event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authority_identity", "sequence", "prior_root", "new_root", "event_sha256", "source_id", "packet_sha256", "event_type", "reason", "observed_at"],
+      "properties": {
+        "authority_identity": {"type": "string", "minLength": 1}, "sequence": {"type": "integer", "minimum": 0},
+        "prior_root": {"$ref": "#/$defs/sha256"}, "new_root": {"$ref": "#/$defs/sha256"}, "event_sha256": {"$ref": "#/$defs/sha256"},
+        "source_id": {"enum": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"]}, "packet_sha256": {"$ref": "#/$defs/sha256"},
+        "event_type": {"enum": ["PROVISION", "ACCEPT", "REVOKE", "RETRACT", "SUPERSEDE"]}, "reason": {"type": "string", "minLength": 1}, "observed_at": {"$ref": "#/$defs/timestamp"}
+      }
+    }
+  }
+}

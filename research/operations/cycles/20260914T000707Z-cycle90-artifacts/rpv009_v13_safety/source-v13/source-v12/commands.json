@@ -1,0 +1,33 @@
+{
+  "schema_version": "project-om.rpv009-v12-recovery1-commands.v1",
+  "runtime_id": "20260913T230929Z-rpv009-v12-recovery-1",
+  "started_at": "2026-09-13T23:09:29Z",
+  "finished_at": "2026-09-13T23:12:45Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": "python evaluator.py --matrix matrix.json --output replay-1.json; repeated once for determinism",
+      "status": "FAILED_PRESERVED",
+      "fresh": "22/23",
+      "open_case": "C88-CLEANUP-CDLL",
+      "failure_sha256": "d683a4cea2913504f2752f41ecb70ee61c6a4110534e7cd932b21d58fc46550a"
+    },
+    {
+      "attempt": 2,
+      "retry": "single permitted bounded retry after diagnosing typed-outcome recognizer omission",
+      "command": "python evaluator.py --matrix matrix.json --output replay-1.json; repeated once for determinism",
+      "status": "PASS_BOUNDED",
+      "fresh": "23/23",
+      "replay_sha256": "5898c1d76546b43ae6ed3d7f22cc78f023ad6963176059885799d7b83c81b1bc"
+    },
+    {
+      "command": "python verify_candidate.py; python -m py_compile evaluator.py verify_candidate.py",
+      "status": "PASS",
+      "checks": "14/14",
+      "cdll_stress": "256/256",
+      "descriptor_delta": 0
+    }
+  ],
+  "retry_budget_used": 1,
+  "retry_budget_remaining": 0
+}

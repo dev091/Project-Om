@@ -1,0 +1,118 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "task_id": "phase1-brahma-water-fixed-state-1-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "20260913T025609Z-pr27-safety-recovery",
+  "team": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "started_at": "2026-09-13T02:59:55.488Z",
+  "completed_at": "2026-09-13T03:10:07Z",
+  "status": "completed",
+  "decision": "REJECT_RECEIPT_AUTHORITY_FIELDS_NOT_ISSUANCE_BOUND",
+  "repository": "dev091/Project-Om",
+  "pull_request": 27,
+  "head": "d162807fc41e0f03d93275cf3555411589b9134e",
+  "tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74",
+  "parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+  "commits": 1,
+  "changed_paths": 7,
+  "remote_identity": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "modes": "7/7 100644",
+    "blob_and_bytes": "7/7 exact",
+    "workflow_runs": 0
+  },
+  "independent_matrix": {
+    "invalid_cases": 19,
+    "rejected": 9,
+    "unsafe_accepts": 10,
+    "valid_controls": 1,
+    "valid_controls_accepted": 1,
+    "false_rejects": 0,
+    "retained_contract": {
+      "caller_selected_fixed_inputs": "3/3 rejected",
+      "missing_external_authority": "1/1 rejected",
+      "same_semantic_timestamp_replay": "1/1 rejected",
+      "coordinated_journal_and_seal_rollback": "1/1 rejected",
+      "audit_state_delete_and_reprovision": "1/1 rejected",
+      "revocation_persistence": "2/2 rejected"
+    },
+    "new_receipt_integrity": {
+      "issued_observation_fields_mutated_and_accepted": [
+        "tree",
+        "base",
+        "pull_request",
+        "repository_id",
+        "content_sha256",
+        "anchor_sha256",
+        "operations_commit",
+        "replay_generation",
+        "observed_at"
+      ],
+      "fresh_wrapper_around_issued_components": "accepted",
+      "mechanism": "object.__setattr__ plus caller-recomputed package receipt_sha256",
+      "contradiction": "verify_observation_receipt binds only object identity plus semantic_digest, while verify_authenticated_evidence_package trusts a caller-recomputable checksum and does not re-derive all authority fields"
+    }
+  },
+  "exact_tests": {
+    "focused": {
+      "passed": 13,
+      "total": 13,
+      "exit_code": 0
+    },
+    "affected": {
+      "passed": 30,
+      "total": 30,
+      "exit_code": 0
+    },
+    "full": {
+      "passed": 250,
+      "total": 250,
+      "exit_code": 0
+    },
+    "startup": {
+      "passed": 3,
+      "total": 3,
+      "exit_code": 0
+    },
+    "water": {
+      "passed": 30,
+      "total": 30,
+      "exit_code": 0
+    },
+    "full_invocation_failures_preserved": 2
+  },
+  "evidence_grade": {
+    "exact_software_reproductions": "DEMONSTRATED_BOUNDED",
+    "external_monotonic_authority": "UNVERIFIED_NOT_DEPLOYED",
+    "scientific_or_physical_capability": "NOT_EVALUATED"
+  },
+  "uncertainty": [
+    "positive production authentication was not executed because no external monotonic authority exists",
+    "the test double is process-local and does not establish durability, non-rollback behavior, or service identity",
+    "process listing failed in this host; fixed paths were absent and the orchestrator supplied exclusive ownership"
+  ],
+  "falsification_conditions": [
+    "bind every authenticated observation authority field to controller issuance and re-derive or compare it during verification",
+    "bind AuthenticatedEvidencePackage to an unforgeable issuance registry or controller-sealed digest rather than a caller-recomputed checksum",
+    "fresh exact-head review reports zero unsafe accepts and zero false rejects",
+    "independent external authority deployment evidence is separately supplied before any production authentication claim"
+  ],
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "exclusions": [
+    "CI success",
+    "external service deployment",
+    "scientific capability",
+    "physical execution",
+    "Vishnu acceptance",
+    "Mahesh acceptance",
+    "freeze acceptance",
+    "Phase 1 completion"
+  ],
+  "next": "publish a separate direct-child remediation candidate for observation/package issuance binding, then repeat independent Safety before Metrology"
+}
+

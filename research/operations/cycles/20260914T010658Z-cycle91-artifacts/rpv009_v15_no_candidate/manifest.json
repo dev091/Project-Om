@@ -1,0 +1,54 @@
+{
+  "schema_version": "project-om.rpv009-v15-recovery-manifest.v1",
+  "runtime_id": "20260914T012748Z-rpv009-v15-recovery",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-15-recovery/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-14T01:27:48Z",
+  "finished_at": "2026-09-14T01:29:26Z",
+  "decision": "NO_CANDIDATE_SOURCE_AUTHENTICATION_FAILED",
+  "scope": "LOCAL_OFFLINE_SYNTHETIC_RECOVERY_PREFLIGHT_ONLY",
+  "artifact_count": 10,
+  "artifacts": [
+    {"relative_path":"authenticate_sources.py","bytes":1127,"sha256":"8c81d483123a41716f85e70bb369176b82ea9c4ccd7b56e5df350d475a4bad38","git_blob":"0251020c5dd8010904a677fb1530d64b61d321c2"},
+    {"relative_path":"failure-source-authentication.json","bytes":990,"sha256":"fba4710179ff0ce7e357500c4715996962e4686f348792d8d3a109db27051c3b","git_blob":"0281b5ea24be2e26cf741af1061149ebe0967e50"},
+    {"relative_path":"manifest.payloads.json","bytes":1789,"sha256":"1873e23ff812f399b96739c5c2d8e1ce796523f3f2095fd4bc2ee80839ef5066","git_blob":"ab75b79e00403d9fc720770358e1291968e8d272"},
+    {"relative_path":"protocol.md","bytes":963,"sha256":"9b40d68c21d5dc70a2c2c85831fa43b11fb847ddfb562eeae3cb4cd663cad106","git_blob":"0c563a25b20ba9fd6253e1d38da49c19372de81f"},
+    {"relative_path":"regression-matrix.json","bytes":1430,"sha256":"be8978a84aadbf173bb2dade1fbcbcbe45c2e52c375f5509a181599f99ec0669","git_blob":"f88e20b70dda32a39e2927f349b7ef73a38e3c72"},
+    {"relative_path":"replay-1.log","bytes":531,"sha256":"c91dc5dd30e7ed4eef4f4d2ebc9459d66db1566f6de5ab7b71bca0f6e65642ec","git_blob":"27aefe9474658701b00ee5a3e3438ed17d47428a"},
+    {"relative_path":"replay-2.log","bytes":531,"sha256":"c91dc5dd30e7ed4eef4f4d2ebc9459d66db1566f6de5ab7b71bca0f6e65642ec","git_blob":"27aefe9474658701b00ee5a3e3438ed17d47428a"},
+    {"relative_path":"result.json","bytes":3625,"sha256":"9098b14b551ca969ff7434003e8086fb77b3500bd9e0ae5897c5b1dd270e5db4","git_blob":"2e5205c4ad5cdacb59a6443384c5650f592806d5"},
+    {"relative_path":"result.md","bytes":2056,"sha256":"fcfbac2a021efe03be1bea19c790b66eb9a05d16763422ab1d8d0bc36e5b6f49","git_blob":"173d2918af2fd92bc2dc5f7e5dbac8f5fa92f081"},
+    {"relative_path":"source-authentication.json","bytes":4886,"sha256":"db7a94595d257ecd6d8c0715b73a3491d4a4ed41c6f37a3614bcc8238f3b5d06","git_blob":"7e4bcf60a8ecb1d744ac8ffe86cb8aa7edeee7df"}
+  ],
+  "payload_root_sha256": "39c71ea2ba09dc47bb9a2384335ac1a6197702d8dd87983502c56ef9cbea3e0a",
+  "manifest_self_binding": "EXCLUDED_NON_CIRCULAR",
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "caller_order_authoritative": false,
+  "ordering_contract": "INTERNAL_SORT_BY_STRICT_RELATIVE_PATH",
+  "source_authentication": {
+    "v14_candidate": "FAIL_CLOSED_2_IDENTITY_MISMATCHES",
+    "cycle91_safety_package": "15/15_METADATA_IDENTITIES_MATCH_BUT_UPSTREAM_TARGET_AUTHENTICATION_FALSE"
+  },
+  "tests": {
+    "source_authentication_fail_closed": "2/2",
+    "source_authentication_output_sha256_each": "88363699f126817fb3af4855d7a825a5037abf9bc2c4e95c80906499d9ff26e6",
+    "retained_suites_executed": 0,
+    "v15_regressions_executed": 0,
+    "candidate_created": false
+  },
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "source_bodies_verified": "0/4",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY"
+  },
+  "next_task": "immutable binary-safe republication/integrity recovery before any new v15 Safety or Metrology"
+}

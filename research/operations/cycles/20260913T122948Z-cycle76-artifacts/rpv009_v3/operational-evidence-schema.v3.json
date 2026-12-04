@@ -1,0 +1,1822 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.invalid/rpv009-v3.json",
+  "title": "Project Om RPV-009 operational evidence v3",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/operational_packet"
+    },
+    {
+      "$ref": "#/$defs/revalidation"
+    },
+    {
+      "$ref": "#/$defs/review_publication"
+    }
+  ],
+  "$defs": {
+    "credential_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "serial_id",
+        "subject_key_id",
+        "subject_public_key_b64u",
+        "issuer_key_id",
+        "not_before",
+        "not_after",
+        "path_len_remaining",
+        "usage",
+        "critical_extensions"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "CREDENTIAL_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "serial_id": {
+          "type": "string",
+          "pattern": "^cred:"
+        },
+        "subject_key_id": {
+          "type": "string",
+          "pattern": "^key:"
+        },
+        "subject_public_key_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "issuer_key_id": {
+          "type": "string",
+          "pattern": "^key:"
+        },
+        "not_before": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "not_after": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "path_len_remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "usage": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "AUTHORITY",
+              "WITNESS",
+              "AUTHORIZER",
+              "EXECUTOR",
+              "CLOCK",
+              "REPLAY"
+            ]
+          }
+        },
+        "critical_extensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "namespace",
+              "policy",
+              "environment",
+              "service",
+              "admin_domain"
+            ]
+          }
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "service_id": {
+          "type": "string"
+        },
+        "admin_domain_id": {
+          "type": "string"
+        }
+      }
+    },
+    "authorization_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "decision",
+        "operation",
+        "resource",
+        "challenge_id",
+        "nonce_b64u",
+        "environment_id",
+        "service_id",
+        "expires_at"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "AUTHORIZATION_DECISION_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "decision": {
+          "const": "ALLOW"
+        },
+        "operation": {
+          "const": "VERIFY_RPV009_OPERATIONAL_EVIDENCE"
+        },
+        "resource": {
+          "type": "string",
+          "pattern": "^repository:dev091/Project-Om@sha1:[0-9a-f]{40}$"
+        },
+        "challenge_id": {
+          "type": "string",
+          "pattern": "^challenge:"
+        },
+        "nonce_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "service_id": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        }
+      }
+    },
+    "challenge_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "challenge_id",
+        "nonce_b64u",
+        "issued_counter",
+        "expires_counter",
+        "clock_snapshot_id",
+        "environment_id",
+        "service_id"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "CHALLENGE_ISSUE_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "challenge_id": {
+          "type": "string",
+          "pattern": "^challenge:"
+        },
+        "nonce_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "issued_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "expires_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "clock_snapshot_id": {
+          "type": "string",
+          "pattern": "^clock:"
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "service_id": {
+          "type": "string"
+        }
+      }
+    },
+    "attestation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "challenge_id",
+        "nonce_b64u",
+        "environment_id",
+        "service_id",
+        "platform_profile_id",
+        "runtime_manifest_record_id",
+        "load_set_hash",
+        "argv_hash",
+        "environment_hash",
+        "mount_table_hash",
+        "network_mode"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "EXECUTOR_ATTESTATION_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "challenge_id": {
+          "type": "string"
+        },
+        "nonce_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "service_id": {
+          "type": "string"
+        },
+        "platform_profile_id": {
+          "const": "PROJECT_OM_LINUX_X86_64_OPENAT2_V1"
+        },
+        "runtime_manifest_record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "load_set_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "argv_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "mount_table_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "network_mode": {
+          "const": "DENY_ALL"
+        }
+      }
+    },
+    "observation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "slot",
+        "operation_id",
+        "challenge_id",
+        "nonce_b64u",
+        "state_epoch",
+        "event_counter",
+        "body_record_id",
+        "body_hash",
+        "tree_head_id"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "AUTHORITY_OBSERVATION_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "slot": {
+          "enum": [
+            "C0",
+            "R",
+            "C1",
+            "C2",
+            "V0",
+            "V1"
+          ]
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^op:"
+        },
+        "challenge_id": {
+          "type": "string"
+        },
+        "nonce_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "state_epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "event_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "body_record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "body_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tree_head_id": {
+          "type": "string",
+          "pattern": "^sth:"
+        }
+      }
+    },
+    "tree_head_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "tree_id",
+        "tree_size",
+        "root_hash",
+        "clock_snapshot_id",
+        "clock_counter"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "SIGNED_TREE_HEAD_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "tree_id": {
+          "type": "string",
+          "pattern": "^tree:"
+        },
+        "tree_size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "clock_snapshot_id": {
+          "type": "string"
+        },
+        "clock_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        }
+      }
+    },
+    "witness_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "witness_id",
+        "admin_domain_id",
+        "tree_id",
+        "tree_size",
+        "root_hash",
+        "prior_pin_record_id",
+        "gossip_digest"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "WITNESS_CHECKPOINT_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "witness_id": {
+          "type": "string",
+          "pattern": "^witness:"
+        },
+        "admin_domain_id": {
+          "type": "string",
+          "pattern": "^admin:"
+        },
+        "tree_id": {
+          "type": "string"
+        },
+        "tree_size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prior_pin_record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "gossip_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "replay_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "transition",
+        "nonce_b64u",
+        "prior_state_hash",
+        "new_state_hash",
+        "prior_epoch",
+        "new_epoch",
+        "transaction_id",
+        "lineage_parent_id",
+        "quorum_index",
+        "ack_state",
+        "tombstone",
+        "reviewer_pinned_epoch",
+        "reviewer_pin_record_id"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "REPLAY_TRANSITION_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "transition": {
+          "enum": [
+            "RESERVE",
+            "CONSUME",
+            "RESTORE"
+          ]
+        },
+        "nonce_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "prior_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "new_state_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prior_epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "new_epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "transaction_id": {
+          "type": "string",
+          "pattern": "^txn:"
+        },
+        "lineage_parent_id": {
+          "type": "string",
+          "pattern": "^(GENESIS|txn:[a-z0-9._-]{3,96})$"
+        },
+        "quorum_index": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "ack_state": {
+          "const": "COMMITTED_BEFORE_ACK"
+        },
+        "tombstone": {
+          "type": "boolean"
+        },
+        "reviewer_pinned_epoch": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "reviewer_pin_record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        }
+      }
+    },
+    "revocation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "slot",
+        "snapshot_id",
+        "clock_snapshot_id",
+        "evaluation_counter",
+        "source_id",
+        "source_root_hash",
+        "chain_serial_ids",
+        "statuses",
+        "proof_record_ids"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "REVOCATION_SNAPSHOT_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "slot": {
+          "enum": [
+            "V0",
+            "V1"
+          ]
+        },
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^revoke:"
+        },
+        "clock_snapshot_id": {
+          "type": "string"
+        },
+        "evaluation_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^revocation-source:"
+        },
+        "source_root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "chain_serial_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^cred:"
+          }
+        },
+        "statuses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "enum": [
+              "GOOD",
+              "REVOKED",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "proof_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+          }
+        }
+      }
+    },
+    "clock_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "clock_id",
+        "counter",
+        "utc_second",
+        "prior_snapshot_hash",
+        "rollback_floor_counter"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "CLOCK_SNAPSHOT_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "clock_id": {
+          "type": "string",
+          "pattern": "^clock:"
+        },
+        "counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "utc_second": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "prior_snapshot_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rollback_floor_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        }
+      }
+    },
+    "result_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_type",
+        "protocol_version",
+        "issuer_id",
+        "subject_id",
+        "policy_id",
+        "issued_at",
+        "run_id",
+        "target_revision",
+        "namespace",
+        "exit_code",
+        "stdout_record_ids",
+        "stderr_record_ids",
+        "started_counter",
+        "finished_counter",
+        "output_hash",
+        "verifier_policy_hash"
+      ],
+      "properties": {
+        "message_type": {
+          "const": "OPERATION_RESULT_V1"
+        },
+        "protocol_version": {
+          "const": "project-om.rpv-009.v3"
+        },
+        "issuer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "issued_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^run:"
+        },
+        "target_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^project-om/"
+        },
+        "exit_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "stdout_record_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+          }
+        },
+        "stderr_record_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+          }
+        },
+        "started_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "finished_counter": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "output_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verifier_policy_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "signed_message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "signature_suite",
+        "signer_key_id",
+        "credential_record_ids",
+        "payload",
+        "signature_b64u"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "signature_suite": {
+          "const": "Ed25519"
+        },
+        "signer_key_id": {
+          "type": "string",
+          "pattern": "^key:"
+        },
+        "credential_record_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+          }
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/credential_payload"
+            },
+            {
+              "$ref": "#/$defs/authorization_payload"
+            },
+            {
+              "$ref": "#/$defs/challenge_payload"
+            },
+            {
+              "$ref": "#/$defs/attestation_payload"
+            },
+            {
+              "$ref": "#/$defs/observation_payload"
+            },
+            {
+              "$ref": "#/$defs/tree_head_payload"
+            },
+            {
+              "$ref": "#/$defs/witness_payload"
+            },
+            {
+              "$ref": "#/$defs/replay_payload"
+            },
+            {
+              "$ref": "#/$defs/revocation_payload"
+            },
+            {
+              "$ref": "#/$defs/clock_payload"
+            },
+            {
+              "$ref": "#/$defs/result_payload"
+            }
+          ]
+        },
+        "signature_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "kind",
+        "bytes_b64u",
+        "byte_length",
+        "sha256"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "kind": {
+          "enum": [
+            "SIGNED_MESSAGE",
+            "CREDENTIAL_TBS",
+            "CREDENTIAL_SIGNATURE",
+            "OBSERVATION_BODY",
+            "INCLUSION_PROOF",
+            "CONSISTENCY_PROOF",
+            "RUNTIME_OBJECT",
+            "RUNTIME_MANIFEST",
+            "STDOUT_CHUNK",
+            "STDERR_CHUNK",
+            "PRIOR_PIN",
+            "REVOCATION_PROOF",
+            "POLICY",
+            "VERIFIER_RECEIPT",
+            "REVIEW_RESULT"
+          ]
+        },
+        "bytes_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]*$",
+          "maxLength": 22369622
+        },
+        "byte_length": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "git_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "media_type": {
+          "type": "string"
+        }
+      }
+    },
+    "manifest_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "kind",
+        "byte_length",
+        "sha256"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "kind": {
+          "enum": [
+            "SIGNED_MESSAGE",
+            "CREDENTIAL_TBS",
+            "CREDENTIAL_SIGNATURE",
+            "OBSERVATION_BODY",
+            "INCLUSION_PROOF",
+            "CONSISTENCY_PROOF",
+            "RUNTIME_OBJECT",
+            "RUNTIME_MANIFEST",
+            "STDOUT_CHUNK",
+            "STDERR_CHUNK",
+            "PRIOR_PIN",
+            "REVOCATION_PROOF",
+            "POLICY",
+            "VERIFIER_RECEIPT",
+            "REVIEW_RESULT"
+          ]
+        },
+        "byte_length": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "git_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closed_universe",
+        "declared_record_count",
+        "entries"
+      ],
+      "properties": {
+        "closed_universe": {
+          "const": true
+        },
+        "declared_record_count": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 51,
+          "maxItems": 512,
+          "items": {
+            "$ref": "#/$defs/manifest_entry"
+          }
+        }
+      }
+    },
+    "inclusion_proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_id",
+        "role",
+        "leaf_record_id",
+        "leaf_index",
+        "tree_size",
+        "root_hash",
+        "audit_path_hashes"
+      ],
+      "properties": {
+        "proof_id": {
+          "type": "string",
+          "pattern": "^inc:"
+        },
+        "role": {
+          "enum": [
+            "OBSERVATION",
+            "RESTORE"
+          ]
+        },
+        "leaf_record_id": {
+          "type": "string",
+          "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+        },
+        "leaf_index": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "tree_size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "audit_path_hashes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "consistency_proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_id",
+        "role",
+        "old_tree_size",
+        "new_tree_size",
+        "old_root_hash",
+        "new_root_hash",
+        "path_hashes"
+      ],
+      "properties": {
+        "proof_id": {
+          "type": "string",
+          "pattern": "^con:"
+        },
+        "role": {
+          "enum": [
+            "ADJACENT_OBSERVATION",
+            "RESTORE_FROM_REVIEWER_PIN"
+          ]
+        },
+        "old_tree_size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "new_tree_size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "old_root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "new_root_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "path_hashes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "posture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "external_authority",
+        "positive_path",
+        "source_bodies",
+        "phase1",
+        "system_safety",
+        "vishnu",
+        "freeze",
+        "mahesh",
+        "capability_certification"
+      ],
+      "properties": {
+        "external_authority": {
+          "enum": [
+            "NOT_DEPLOYED_NOT_VERIFIED",
+            "DEPLOYED_UNVERIFIED",
+            "DEPLOYED_AUTHENTICATED"
+          ]
+        },
+        "positive_path": {
+          "enum": [
+            "TEST_DOUBLE_ONLY",
+            "AUTHENTICATED_EXTERNAL_OBSERVATION"
+          ]
+        },
+        "source_bodies": {
+          "enum": [
+            "UNAVAILABLE_UNVERIFIED",
+            "PARTIAL_AUTHENTICATED",
+            "AVAILABLE_AUTHENTICATED"
+          ]
+        },
+        "phase1": {
+          "enum": [
+            "IN_PROGRESS",
+            "EXIT_REVIEW_PENDING",
+            "COMPLETE"
+          ]
+        },
+        "system_safety": {
+          "enum": [
+            "REJECT",
+            "PASS_BOUNDED",
+            "PASS"
+          ]
+        },
+        "vishnu": {
+          "enum": [
+            "REJECTED",
+            "PENDING",
+            "VERIFIED"
+          ]
+        },
+        "freeze": {
+          "enum": [
+            "REJECTED",
+            "PENDING",
+            "ACCEPTED"
+          ]
+        },
+        "mahesh": {
+          "enum": [
+            "DIGITAL_ONLY",
+            "PHYSICAL_VERIFIED"
+          ]
+        },
+        "capability_certification": {
+          "enum": [
+            "NONE",
+            "BOUNDED_SCIENTIFIC",
+            "PHYSICAL"
+          ]
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "root_key_id",
+        "root_public_key_b64u",
+        "witnesses",
+        "platform_profile_id",
+        "clock_rollback_floor",
+        "max_packet_bytes",
+        "required_slots"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "pattern": "^policy:"
+        },
+        "root_key_id": {
+          "type": "string",
+          "pattern": "^key:"
+        },
+        "root_public_key_b64u": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "witnesses": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "witness_id",
+              "root_key_id",
+              "admin_domain_id",
+              "prior_pin_record_id"
+            ],
+            "properties": {
+              "witness_id": {
+                "type": "string"
+              },
+              "root_key_id": {
+                "type": "string"
+              },
+              "admin_domain_id": {
+                "type": "string"
+              },
+              "prior_pin_record_id": {
+                "type": "string",
+                "pattern": "^rec:[a-z0-9][a-z0-9._/-]{2,127}$"
+              }
+            }
+          }
+        },
+        "platform_profile_id": {
+          "const": "PROJECT_OM_LINUX_X86_64_OPENAT2_V1"
+        },
+        "clock_rollback_floor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "maxLength": 20
+        },
+        "max_packet_bytes": {
+          "const": "16777216"
+        },
+        "required_slots": {
+          "const": [
+            "C0",
+            "R",
+            "C1",
+            "C2",
+            "V0",
+            "V1"
+          ]
+        }
+      }
+    },
+    "operational_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "mode",
+        "packet_id",
+        "evidence_posture",
+        "policy",
+        "records",
+        "manifest",
+        "signed_messages",
+        "observation_slots",
+        "inclusion_proofs",
+        "consistency_proofs",
+        "restore_proofs",
+        "review_lifecycle"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "project-om.rpv-009-operational-evidence.v3"
+        },
+        "mode": {
+          "const": "NEW_OPERATIONAL_RUN"
+        },
+        "packet_id": {
+          "type": "string",
+          "pattern": "^packet:"
+        },
+        "evidence_posture": {
+          "$ref": "#/$defs/posture"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "records": {
+          "type": "array",
+          "minItems": 51,
+          "maxItems": 512,
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "manifest": {
+          "$ref": "#/$defs/manifest"
+        },
+        "signed_messages": {
+          "type": "array",
+          "minItems": 34,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/signed_message"
+          }
+        },
+        "observation_slots": {
+          "const": [
+            "C0",
+            "R",
+            "C1",
+            "C2",
+            "V0",
+            "V1"
+          ]
+        },
+        "inclusion_proofs": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/inclusion_proof"
+          }
+        },
+        "consistency_proofs": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/consistency_proof"
+          }
+        },
+        "restore_proofs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/inclusion_proof"
+            },
+            {
+              "$ref": "#/$defs/consistency_proof"
+            }
+          ]
+        },
+        "review_lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidate_artifact_revision",
+            "publication_state",
+            "required_review_order"
+          ],
+          "properties": {
+            "candidate_artifact_revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "publication_state": {
+              "const": "CANDIDATE_PACKET_UNREVIEWED"
+            },
+            "required_review_order": {
+              "const": [
+                "SAFETY",
+                "METROLOGY"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "revalidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "mode",
+        "packet_sha256",
+        "prior_review_commit",
+        "prior_review_result_blob",
+        "reason"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "project-om.rpv-009-revalidation.v3"
+        },
+        "mode": {
+          "const": "PACKET_REVALIDATION"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prior_review_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "prior_review_result_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reason": {
+          "enum": [
+            "REVOCATION_REFRESH",
+            "CLOCK_ADVANCE",
+            "POLICY_SUPERSESSION_CHECK"
+          ]
+        },
+        "superseding_policy_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "review_publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "mode",
+        "target_commit",
+        "target_tree",
+        "target_path",
+        "target_blob",
+        "runtime_id",
+        "reviewer_role",
+        "decision",
+        "supersedes",
+        "invalidates"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "project-om.rpv-009-review-publication.v3"
+        },
+        "mode": {
+          "const": "REVIEW_PUBLICATION"
+        },
+        "target_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "target_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "target_path": {
+          "type": "string"
+        },
+        "target_blob": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "runtime_id": {
+          "type": "string"
+        },
+        "reviewer_role": {
+          "enum": [
+            "SAFETY",
+            "METROLOGY"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "PASS_BOUNDED",
+            "REJECT"
+          ]
+        },
+        "supersedes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        },
+        "invalidates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    }
+  }
+}

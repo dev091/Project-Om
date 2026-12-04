@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:project-om:rpv-009:operational-evidence-packet:v1",
+  "title": "Project Om RPV-009 operational evidence packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "run_id",
+    "target",
+    "authorization",
+    "trust_configuration",
+    "authority_identity",
+    "observations",
+    "monotonic_evidence",
+    "revocation_evidence",
+    "consumer_execution",
+    "controls",
+    "manifest",
+    "retained_states"
+  ],
+  "properties": {
+    "schema_version": {"const": "project-om.rpv-009-operational-evidence.v1"},
+    "packet_id": {"$ref": "#/$defs/id"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "target": {"$ref": "#/$defs/target"},
+    "authorization": {"$ref": "#/$defs/authorization"},
+    "trust_configuration": {"$ref": "#/$defs/trustConfiguration"},
+    "authority_identity": {"$ref": "#/$defs/authorityIdentity"},
+    "observations": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 256,
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "monotonic_evidence": {"$ref": "#/$defs/monotonicEvidence"},
+    "revocation_evidence": {"$ref": "#/$defs/revocationEvidence"},
+    "consumer_execution": {"$ref": "#/$defs/consumerExecution"},
+    "controls": {"$ref": "#/$defs/controls"},
+    "manifest": {"$ref": "#/$defs/manifest"},
+    "retained_states": {"$ref": "#/$defs/retainedStates"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "rfc3339": {"type": "string", "format": "date-time"},
+    "evidenceKind": {
+      "enum": [
+        "REPOSITORY_RECORD",
+        "AUTHENTICATED_EXTERNAL_OBSERVATION",
+        "MEASURED_RUN_OUTPUT",
+        "MODEL_OUTPUT",
+        "TEST_DOUBLE_OUTPUT",
+        "SOURCE_TRANSCRIPTION",
+        "UNKNOWN"
+      ]
+    },
+    "byteIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256", "media_type", "raw_bytes_base64"],
+      "properties": {
+        "bytes": {"type": "integer", "minimum": 0, "maximum": 4194304},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "git_blob": {"$ref": "#/$defs/gitSha"},
+        "media_type": {"type": "string", "minLength": 1, "maxLength": 128},
+        "raw_bytes_base64": {"type": "string", "contentEncoding": "base64"}
+      }
+    },
+    "repositoryObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree", "path", "mode", "bytes", "sha256", "git_blob"],
+      "properties": {
+        "repository": {"const": "dev091/Project-Om"},
+        "commit": {"$ref": "#/$defs/gitSha"},
+        "tree": {"$ref": "#/$defs/gitSha"},
+        "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "mode": {"const": "100644"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "git_blob": {"$ref": "#/$defs/gitSha"}
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_id", "frozen_at", "consumer", "dependency_digest", "configuration_digest", "schema_digest", "matrix_digest"],
+      "properties": {
+        "target_id": {"$ref": "#/$defs/id"},
+        "frozen_at": {"$ref": "#/$defs/rfc3339"},
+        "consumer": {"$ref": "#/$defs/repositoryObject"},
+        "dependency_digest": {"$ref": "#/$defs/sha256"},
+        "configuration_digest": {"$ref": "#/$defs/sha256"},
+        "schema_digest": {"$ref": "#/$defs/sha256"},
+        "matrix_digest": {"$ref": "#/$defs/sha256"},
+        "executable_image_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_id", "record", "principal_id", "scope", "service_instance_id", "environment_id", "valid_from", "valid_until", "consumer_target_id", "resource_bounds", "created_before_run"],
+      "properties": {
+        "authorization_id": {"$ref": "#/$defs/id"},
+        "record": {"$ref": "#/$defs/repositoryObject"},
+        "principal_id": {"$ref": "#/$defs/id"},
+        "scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "service_instance_id": {"$ref": "#/$defs/id"},
+        "environment_id": {"$ref": "#/$defs/id"},
+        "valid_from": {"$ref": "#/$defs/rfc3339"},
+        "valid_until": {"$ref": "#/$defs/rfc3339"},
+        "consumer_target_id": {"$ref": "#/$defs/id"},
+        "resource_bounds": {"$ref": "#/$defs/bounds"},
+        "created_before_run": {"const": true}
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_timeout_seconds", "run_timeout_seconds", "packet_max_bytes", "record_max_bytes", "record_max_count", "clock_skew_max_seconds"],
+      "properties": {
+        "request_timeout_seconds": {"type": "integer", "const": 30},
+        "run_timeout_seconds": {"type": "integer", "const": 300},
+        "packet_max_bytes": {"type": "integer", "const": 16777216},
+        "record_max_bytes": {"type": "integer", "const": 4194304},
+        "record_max_count": {"type": "integer", "const": 256},
+        "clock_skew_max_seconds": {"type": "integer", "const": 300}
+      }
+    },
+    "trustConfiguration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configuration_id", "record", "verifier_id", "root_key_ids", "authority_allowlist_digest", "revocation_source_id", "monotonic_source_id", "persistent_state_namespace", "bounds", "candidate_override_allowed"],
+      "properties": {
+        "configuration_id": {"$ref": "#/$defs/id"},
+        "record": {"$ref": "#/$defs/repositoryObject"},
+        "verifier_id": {"$ref": "#/$defs/id"},
+        "root_key_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "authority_allowlist_digest": {"$ref": "#/$defs/sha256"},
+        "revocation_source_id": {"$ref": "#/$defs/id"},
+        "monotonic_source_id": {"$ref": "#/$defs/id"},
+        "persistent_state_namespace": {"$ref": "#/$defs/id"},
+        "bounds": {"$ref": "#/$defs/bounds"},
+        "candidate_override_allowed": {"const": false}
+      }
+    },
+    "authorityIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_kind", "authority_id", "provider_id", "service_instance_id", "environment_id", "endpoint_identity", "protocol_version", "root_key_id", "leaf_key_id", "leaf_public_key_sha256", "chain_digests", "valid_from", "valid_until", "policy_digest", "authentication_recomputed"],
+      "properties": {
+        "evidence_kind": {"const": "AUTHENTICATED_EXTERNAL_OBSERVATION"},
+        "authority_id": {"$ref": "#/$defs/id"},
+        "provider_id": {"$ref": "#/$defs/id"},
+        "service_instance_id": {"$ref": "#/$defs/id"},
+        "environment_id": {"$ref": "#/$defs/id"},
+        "endpoint_identity": {"type": "string", "minLength": 1, "maxLength": 512},
+        "protocol_version": {"$ref": "#/$defs/id"},
+        "root_key_id": {"$ref": "#/$defs/id"},
+        "leaf_key_id": {"$ref": "#/$defs/id"},
+        "leaf_public_key_sha256": {"$ref": "#/$defs/sha256"},
+        "chain_digests": {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/sha256"}},
+        "valid_from": {"$ref": "#/$defs/rfc3339"},
+        "valid_until": {"$ref": "#/$defs/rfc3339"},
+        "policy_digest": {"$ref": "#/$defs/sha256"},
+        "authentication_recomputed": {"const": true}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "evidence_kind", "observation_type", "authority_id", "environment_id", "state_namespace", "request_digest", "nonce", "sequence", "authority_timestamp", "received_at", "signer_key_id", "signature_base64", "raw", "strict_parse", "authentication_recomputed"],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/id"},
+        "evidence_kind": {"const": "AUTHENTICATED_EXTERNAL_OBSERVATION"},
+        "observation_type": {"enum": ["CHECKPOINT_PRE", "TRANSACTION_RECEIPT", "CHECKPOINT_POST", "CHECKPOINT_PERSISTENCE", "REVOCATION_PRE", "REVOCATION_POST", "INCLUSION_PROOF", "CONSISTENCY_PROOF"]},
+        "authority_id": {"$ref": "#/$defs/id"},
+        "environment_id": {"$ref": "#/$defs/id"},
+        "state_namespace": {"$ref": "#/$defs/id"},
+        "request_digest": {"$ref": "#/$defs/sha256"},
+        "nonce": {"type": "string", "minLength": 32, "maxLength": 256},
+        "sequence": {"type": "integer", "minimum": 0},
+        "authority_timestamp": {"$ref": "#/$defs/rfc3339"},
+        "received_at": {"$ref": "#/$defs/rfc3339"},
+        "signer_key_id": {"$ref": "#/$defs/id"},
+        "signature_base64": {"type": "string", "minLength": 1, "contentEncoding": "base64"},
+        "raw": {"$ref": "#/$defs/byteIdentity"},
+        "strict_parse": {"const": true},
+        "authentication_recomputed": {"const": true},
+        "prior_checkpoint_sha256": {"$ref": "#/$defs/sha256"},
+        "target_id": {"$ref": "#/$defs/id"},
+        "authorization_id": {"$ref": "#/$defs/id"},
+        "consumer_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "monotonicEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint_pre_id", "receipt_id", "checkpoint_post_id", "checkpoint_persistence_id", "external_anchor_proof_ids", "sequence_relation_verified", "nonce_unique_in_persistent_state", "state_survived_restart", "local_counter_used_as_authority"],
+      "properties": {
+        "checkpoint_pre_id": {"$ref": "#/$defs/id"},
+        "receipt_id": {"$ref": "#/$defs/id"},
+        "checkpoint_post_id": {"$ref": "#/$defs/id"},
+        "checkpoint_persistence_id": {"$ref": "#/$defs/id"},
+        "external_anchor_proof_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "sequence_relation_verified": {"const": "C0<R<=C1<=C2"},
+        "nonce_unique_in_persistent_state": {"const": true},
+        "state_survived_restart": {"const": true},
+        "local_counter_used_as_authority": {"const": false}
+      }
+    },
+    "revocationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pre_snapshot_id", "post_snapshot_id", "revocation_source_id", "freshness_max_seconds", "key_status_at_receipt", "authorization_status_at_receipt", "sequence_non_decreasing", "outage_policy"],
+      "properties": {
+        "pre_snapshot_id": {"$ref": "#/$defs/id"},
+        "post_snapshot_id": {"$ref": "#/$defs/id"},
+        "revocation_source_id": {"$ref": "#/$defs/id"},
+        "freshness_max_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+        "key_status_at_receipt": {"const": "VALID_NOT_REVOKED"},
+        "authorization_status_at_receipt": {"const": "VALID_NOT_REVOKED"},
+        "sequence_non_decreasing": {"const": true},
+        "outage_policy": {"const": "FAIL_CLOSED"}
+      }
+    },
+    "consumerExecution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_kind", "consumer_id", "target_id", "authorization_id", "executable_sha256", "configuration_digest", "dependency_digest", "input_digest", "request_digest", "receipt_id", "started_at", "finished_at", "duration_ms", "exit_status", "timed_out", "stdout_truncated", "stderr_truncated", "output_digest", "execution_attestation_digest", "actual_invocation"],
+      "properties": {
+        "evidence_kind": {"const": "MEASURED_RUN_OUTPUT"},
+        "consumer_id": {"$ref": "#/$defs/id"},
+        "target_id": {"$ref": "#/$defs/id"},
+        "authorization_id": {"$ref": "#/$defs/id"},
+        "executable_sha256": {"$ref": "#/$defs/sha256"},
+        "configuration_digest": {"$ref": "#/$defs/sha256"},
+        "dependency_digest": {"$ref": "#/$defs/sha256"},
+        "input_digest": {"$ref": "#/$defs/sha256"},
+        "request_digest": {"$ref": "#/$defs/sha256"},
+        "receipt_id": {"$ref": "#/$defs/id"},
+        "started_at": {"$ref": "#/$defs/rfc3339"},
+        "finished_at": {"$ref": "#/$defs/rfc3339"},
+        "duration_ms": {"type": "integer", "minimum": 0, "maximum": 300000},
+        "exit_status": {"const": 0},
+        "timed_out": {"const": false},
+        "stdout_truncated": {"const": false},
+        "stderr_truncated": {"const": false},
+        "output_digest": {"$ref": "#/$defs/sha256"},
+        "execution_attestation_digest": {"$ref": "#/$defs/sha256"},
+        "actual_invocation": {"const": true}
+      }
+    },
+    "controlResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "expected", "actual", "failure_code", "target_id"],
+      "properties": {
+        "case_id": {"$ref": "#/$defs/id"},
+        "expected": {"enum": ["ACCEPT", "REJECT"]},
+        "actual": {"enum": ["ACCEPT", "REJECT"]},
+        "failure_code": {"type": ["string", "null"], "maxLength": 128},
+        "target_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrix_digest", "attack_results", "positive_control_results", "unsafe_accepts", "false_rejects"],
+      "properties": {
+        "matrix_digest": {"$ref": "#/$defs/sha256"},
+        "attack_results": {"type": "array", "minItems": 32, "maxItems": 32, "items": {"$ref": "#/$defs/controlResult"}},
+        "positive_control_results": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/controlResult"}},
+        "unsafe_accepts": {"const": 0},
+        "false_rejects": {"const": 0}
+      }
+    },
+    "manifestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "relative_path", "mode", "bytes", "sha256", "git_blob", "media_type", "evidence_kind"],
+      "properties": {
+        "record_id": {"$ref": "#/$defs/id"},
+        "relative_path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "mode": {"const": "100644"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "git_blob": {"$ref": "#/$defs/gitSha"},
+        "media_type": {"type": "string", "minLength": 1, "maxLength": 128},
+        "evidence_kind": {"$ref": "#/$defs/evidenceKind"}
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payloads_finalized_before_manifest", "self_binding", "entries"],
+      "properties": {
+        "payloads_finalized_before_manifest": {"const": true},
+        "self_binding": {"const": false},
+        "entries": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/manifestEntry"}}
+      }
+    },
+    "retainedStates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["RPV-009", "SYSTEM-SAFETY", "external_authority", "positive_path", "source_bodies", "phase1", "vishnu", "freeze", "mahesh", "capability_certification"],
+      "properties": {
+        "RPV-009": {"const": "OPEN_BLOCKING_OPERATIONAL"},
+        "SYSTEM-SAFETY": {"const": "REJECT"},
+        "external_authority": {"const": "NOT_DEPLOYED_NOT_VERIFIED"},
+        "positive_path": {"const": "TEST_DOUBLE_ONLY"},
+        "source_bodies": {"const": "UNAVAILABLE_UNVERIFIED"},
+        "phase1": {"const": "IN_PROGRESS"},
+        "vishnu": {"const": "REJECTED"},
+        "freeze": {"const": "REJECTED"},
+        "mahesh": {"const": "DIGITAL_ONLY"},
+        "capability_certification": {"const": "NONE"}
+      }
+    }
+  },
+  "x-parser-requirements": {
+    "encoding": "UTF-8_WITHOUT_BOM",
+    "duplicate_keys": "REJECT",
+    "non_finite_numbers": "REJECT",
+    "unknown_fields": "REJECT",
+    "digest_serialization": "RFC8785_OR_FROZEN_EXACT_BYTES_AS_DECLARED"
+  },
+  "x-cross-record-invariants": [
+    "All run_id, target_id, authority_id, environment_id, authorization_id and consumer_id references resolve exactly and agree.",
+    "C0.sequence < R.sequence <= C1.sequence <= C2.sequence and all four records share one external state namespace.",
+    "Receipt nonce is unique in verifier-owned persistent state and remains rejected after verifier restart.",
+    "V0 and V1 are authenticated, fresh, nondecreasing revocation snapshots that bracket receipt use.",
+    "Consumer execution binds the same request digest and receipt and matches the frozen code/config/dependency identities.",
+    "Every attack result is REJECT, every positive control is ACCEPT, unsafe_accepts=0 and false_rejects=0.",
+    "Packet size <=16777216 bytes, each record <=4194304 bytes, count <=256, and run duration <=300 seconds.",
+    "Manifest does not bind itself; a later immutable publication record binds manifest bytes."
+  ]
+}

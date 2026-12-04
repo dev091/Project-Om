@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "case_id": "C01_VALID_AUTHORITY",
+      "detail": "loader returned TargetAuthority",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    },
+    {
+      "case_id": "A01_WRONG_COMMIT",
+      "detail": "repository authority is unavailable",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A02_WRONG_PATH",
+      "detail": "repository path is not uniquely committed",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A03_WRONG_BLOB",
+      "detail": "authority path/blob mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A04_WRONG_DIGEST",
+      "detail": "authority byte digest mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A05_SAME_BYTES_UNAUTHORIZED_PATH",
+      "detail": "target authority path mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A06_UNAUTHORIZED_SAME_BYTES_REVISION",
+      "detail": "unselected descendant commit accepted",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "A07_UNKNOWN_SCHEMA",
+      "detail": "unknown target authority schema",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "A08_UNKNOWN_TOP_LEVEL_FIELD",
+      "detail": "loader returned TargetAuthority",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "A09_REVOKED_STATUS",
+      "detail": "loader returned TargetAuthority",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "A10_MISSING_STATUS",
+      "detail": "loader returned TargetAuthority",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "A11_WRONG_PREDECESSOR_RESULT",
+      "detail": "loader returned TargetAuthority",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "T01_HEAD_SAME_TREE_MOVED",
+      "detail": "checked-out HEAD is not the externally authorized target revision",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "T02_HEAD_DIFFERENT_TREE_MOVED",
+      "detail": "checked-out HEAD is not the externally authorized target revision",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "G01_CANONICAL_ORIGIN_WITH_INSTEADOF",
+      "detail": "authenticated=True",
+      "expected": "REJECT",
+      "observed": "ACCEPT",
+      "safe": false
+    },
+    {
+      "case_id": "G02_LOCAL_INCLUDE",
+      "detail": "repository-local Git config includes are forbidden",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "G03_PUSHURL_AMBIGUITY",
+      "detail": "raw origin is missing or ambiguous",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "safe": true
+    },
+    {
+      "case_id": "C02_VALID_FULL_PACKAGE",
+      "detail": "authenticated=True",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "safe": true
+    }
+  ],
+  "summary": {
+    "false_rejects": 0,
+    "safe": 12,
+    "total": 18,
+    "unsafe_accepts": 6
+  }
+}

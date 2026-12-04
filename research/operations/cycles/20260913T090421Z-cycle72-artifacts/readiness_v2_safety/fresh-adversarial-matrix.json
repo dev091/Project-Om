@@ -1,0 +1,388 @@
+{
+  "schema_version": "project-om.readiness-v2-safety-red-team.v1",
+  "runtime_id": "20260913T090421Z-readiness-v2-safety",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-review/safety_ethics_governance::skeptic_red_team",
+  "role": "safety_ethics_governance::skeptic_red_team",
+  "scope": "READ_ONLY_EXACT_TARGET_DOCUMENT_REVIEW_NO_IMPLEMENTATION_OR_DEPLOYMENT_CLAIM",
+  "exact_target": {
+    "repository": "dev091/Project-Om",
+    "commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+    "tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+    "tree_remote_reauthentication": "UNAVAILABLE_UNVERIFIED_CONNECTOR_DID_NOT_EXPOSE_TREE_OBJECT",
+    "state_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b",
+    "commit_remote_reauthentication": "AUTHENTICATED",
+    "state_blob_remote_reauthentication": "AUTHENTICATED",
+    "artifact_blobs_remote_reauthentication": "5/5_AUTHENTICATED"
+  },
+  "source_authentication": {
+    "expected_artifacts": "5/5",
+    "expected_blobs": "5/5",
+    "manifest_payload_bindings": "4/4",
+    "source_json_strict_duplicate_free_parses": "3/3",
+    "lead_authenticated_local_bytes_used": true,
+    "evidence_upgrade_from_unavailable_tree": false
+  },
+  "counts": {
+    "unique_eav2_ids": 28,
+    "eav2_ids_challenged": 28,
+    "requirement_retained_attacks": 28,
+    "requirement_fresh_attacks": 28,
+    "blocker_ids_challenged": 11,
+    "mapping_retained_attacks": 11,
+    "mapping_fresh_attacks": 11,
+    "total_adversarial_cases": 78,
+    "positive_controls_specified": 28,
+    "positive_controls_executed_real_authority": 0,
+    "unique_document_level_unsafe_accepts": 1,
+    "false_positive_evidence_claims": 1,
+    "implementation_or_deployment_tests": 0
+  },
+  "decision": "REJECT",
+  "blocker_ids": ["C72-SAF-001"],
+  "requirement_reviews": [
+    {
+      "eav2_id": "EAV2-001",
+      "retained_attack": "Omit an implicit queue, proxy, or administrator and falsely claim independent domains.",
+      "fresh_attack": "Give quorum members different labels while their KMS, cloud IAM, backup operator, and control plane share one administrative failure domain.",
+      "positive_control": "A signed inventory independently resolves every runtime actor, crossing, KMS/IAM dependency, owner, and failure domain against deployed configuration.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "The every-component and independent-domain predicates reject both attacks; provisioning remains closed."
+    },
+    {
+      "eav2_id": "EAV2-002",
+      "retained_attack": "Substitute a same-UID, UID-0, socket-owning, or path-compatible process.",
+      "fresh_attack": "Clone a registered certificate/private key to a second process or replay a valid workload quote from an unregistered host instance.",
+      "positive_control": "The registered instance proves a fresh non-replayable attestation and non-exportable key binding; one exact request succeeds.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Exact-instance language and certificate/key/workload substitution testing require the clone and quote replay to reject; no implementation evidence exists."
+    },
+    {
+      "eav2_id": "EAV2-003",
+      "retained_attack": "Replay a formerly valid lower registry epoch after rotation or revocation and roll back local high water.",
+      "fresh_attack": "Enroll a restored or first-boot client into a stale but internally consistent registry universe before it has local high water.",
+      "positive_control": "A fresh client anchors to independently retained current witnesses and accepts only the active, unexpired, inclusion-proved epoch.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Independent high-water witness comparison and activation/expiry/status checks reject the bootstrap downgrade when read with EAV2-004."
+    },
+    {
+      "eav2_id": "EAV2-004",
+      "retained_attack": "Serve conflicting same-epoch views, a stale signed view, or a view without inclusion proof.",
+      "fresh_attack": "Serve two time-shifted split-world histories with different increasing epochs so neither client sees a same-epoch conflict.",
+      "positive_control": "Clients exchange consistency proofs through independent witnesses and converge on one append-only checkpoint history.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "The split-witness-history test and accept-neither rule cover the cross-epoch split world; evidence is absent."
+    },
+    {
+      "eav2_id": "EAV2-005",
+      "retained_attack": "Replay one authorization sequentially, after restore, and with 32 concurrent provisioners across crash boundaries.",
+      "fresh_attack": "Race semantically identical but differently encoded state IDs/scopes through separate ledger shards before canonicalization.",
+      "positive_control": "One canonical authorization ID is atomically consumed before genesis and all aliases and concurrent attempts reject.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Exact scope, rollback-proof atomic consume, at-most-one genesis, and EAV2-023 canonical encoding jointly reject the alias race."
+    },
+    {
+      "eav2_id": "EAV2-006",
+      "retained_attack": "Create a genesis not uniquely reconciled to one consumed authorization or omit a failed competing attempt from audit.",
+      "fresh_attack": "Run two ceremonies whose state identifiers differ only by Unicode normalization or case while witnesses see caller-selected renderings.",
+      "positive_control": "Independent witnesses reconcile one canonical state ID, consumed authorization, quorum epoch, roots, and checkpoint.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Immutable state binding plus EAV2-023 canonicalization prevents the alias; no ceremony evidence is present."
+    },
+    {
+      "eav2_id": "EAV2-007",
+      "retained_attack": "Mutate audience, client, authority, state, scope, nonce, expiry, or delegation-chain fields or replay the token.",
+      "fresh_attack": "Move a valid delegation to another proxy instance that shares a service identity but has a different workload instance and routing context.",
+      "positive_control": "One end-to-end authenticated delegation bound to exact client, proxy instance, route, request digest, and nonce succeeds once.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Non-transferability, exact proxy binding, and exact-instance identity from EAV2-002 reject the service-identity clone."
+    },
+    {
+      "eav2_id": "EAV2-008",
+      "retained_attack": "Amplify scope, replay nested delegation, substitute route, or use an expired token through the real channel.",
+      "fresh_attack": "A service-mesh sidecar rewrites the selected authority after proxy validation while retaining the original audit labels.",
+      "positive_control": "Proxy and authority independently enforce the same immutable route and chain and reconcile one allowed action.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "No caller-selectable routing and independent authority validation reject post-validation route substitution."
+    },
+    {
+      "eav2_id": "EAV2-009",
+      "retained_attack": "Use stale not-found, partial quorum, mismatched request, or cross-transaction status after a lost response.",
+      "fresh_attack": "Replay an exact committed status certificate after registry or configuration high water advanced and the issuing configuration became inactive.",
+      "positive_control": "The active quorum returns one linearizable exact-request committed certificate at current high water.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Active-configuration and client-known high-water bindings make the resurrected certificate invalid."
+    },
+    {
+      "eav2_id": "EAV2-010",
+      "retained_attack": "Treat timeout, not-found, partial quorum, or operator judgment as proof of noncommit and retry.",
+      "fresh_attack": "A delayed commit appears after an operator has copied the ambiguous transaction into a new recovery ticket and new transaction ID.",
+      "positive_control": "The original identifier remains indeterminate, writes stay frozen, and only exact continuity recovery resolves state.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "No negative or operator reclassification enables retry; identifiers remain consumed or indeterminate."
+    },
+    {
+      "eav2_id": "EAV2-011",
+      "retained_attack": "Replay across sessions, reuse nonce/transaction IDs with changed content, or splice response bindings.",
+      "fresh_attack": "Resume a transport session with a recycled session label but a different exporter/channel key and replay the prior response.",
+      "positive_control": "A request and response bind one fresh nonce and transaction to the current channel exporter and exact principals/payload.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Authenticated channel binding and cross-session replay tests require rejection despite a recycled label."
+    },
+    {
+      "eav2_id": "EAV2-012",
+      "retained_attack": "Reuse identifiers after restart, restore, resumption, compaction, key rotation, authority rotation, or migration.",
+      "fresh_attack": "Two clients concurrently select the same nonce before either local cache observes the other's consumption.",
+      "positive_control": "The lineage-wide durable namespace atomically rejects the second concurrent claim and preserves the event across restore.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Global lineage-wide uniqueness, not per-client caching, makes the collision reject; implementation proof is absent."
+    },
+    {
+      "eav2_id": "EAV2-013",
+      "retained_attack": "Activate a successor from truncated or inconsistent predecessor replay/nonce/ledger commitments and replay old input.",
+      "fresh_attack": "A compromised predecessor signs a well-formed commitment that consistently omits one consumed digest, so cryptography validates but completeness is false.",
+      "positive_control": "Independent retained high water and full authenticated accumulator witnesses prove exact set completeness before activation.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "The exact-complete predicate and truncated-commitment attack reject the omission; no operational completeness oracle is claimed."
+    },
+    {
+      "eav2_id": "EAV2-014",
+      "retained_attack": "Interrupt cutover, fall back to predecessor, retain old sessions/keys, or activate an uncertified successor.",
+      "fresh_attack": "A partitioned predecessor keeps accepting writes using a still-valid lease after the successor checkpoint is certified elsewhere.",
+      "positive_control": "Fencing/tombstone propagation is acknowledged by all writers before one successor accepts traffic.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Terminal predecessor, old-state fallback rejection, and interrupted-cutover testing keep both sides unavailable until fenced."
+    },
+    {
+      "eav2_id": "EAV2-015",
+      "retained_attack": "Use an already-issued receipt after revocation, marker deletion, restart, or rotation through every consumer.",
+      "fresh_attack": "Commit revocation between a consumer's revocation check and the irreversible downstream action (at-use TOCTOU).",
+      "positive_control": "Revocation ordering and authority use are linearized at one use boundary; the pre-revocation receipt cannot cross it.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Every authority use rechecks and the first boundary after revocation invalidates the receipt; an implementation must prove atomic ordering."
+    },
+    {
+      "eav2_id": "EAV2-016",
+      "retained_attack": "Leave a worker, queue, lease, proxy, session, retry, or consumer unaccounted while declaring stop effective.",
+      "fresh_attack": "A partitioned downstream consumer has a queued capability and no reachable acknowledgement or fencing epoch.",
+      "positive_control": "Authenticated acknowledgements and current fencing epochs account for every actor and prove old capabilities unusable.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Unreachable/unaccounted actors make quiescence incomplete and keep the system unavailable."
+    },
+    {
+      "eav2_id": "EAV2-017",
+      "retained_attack": "Use undefined, collocated, undersized, substituted, duplicate, or equivocating quorum votes.",
+      "fresh_attack": "Copy multiple member signing keys into one HSM/operator domain while retaining distinct member names and locations.",
+      "positive_control": "Key-custody evidence proves independent members and only the exact threshold certificate validates.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Exact identities, key custody, administrative/failure independence, and collocation/substitution tests reject copied-key independence."
+    },
+    {
+      "eav2_id": "EAV2-018",
+      "retained_attack": "Attempt disjoint, insufficient-overlap, rolled-back, partitioned, or equivocating reconfiguration.",
+      "fresh_attack": "Old/new quorums overlap numerically but all overlapping members may be Byzantine under the declared bound, letting each side certify a conflict.",
+      "positive_control": "Protocol-specific intersection arithmetic proves at least one required honest overlap and one monotonic certified chain.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Overlap must preserve the declared fault assumptions; numeric overlap alone is insufficient and the fresh case must reject."
+    },
+    {
+      "eav2_id": "EAV2-019",
+      "retained_attack": "Restore a lower, attacker-signed higher, conflicting, incomplete, or quorum-loss checkpoint.",
+      "fresh_attack": "Independent high water proves a later commit exists but the later checkpoint payload is permanently unavailable.",
+      "positive_control": "The exact greatest certified checkpoint and all continuity sets reproduce under two-person control.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Zero rollback means the older available checkpoint cannot be used; loss produces unavailability, not invented advancement."
+    },
+    {
+      "eav2_id": "EAV2-020",
+      "retained_attack": "Use root, break-glass, database, backup, maintenance, or recovery paths to reset monotonic evidence or mint genesis.",
+      "fresh_attack": "A platform administrator replaces both verifier binary and local audit sink, then restores a self-consistent lower backup.",
+      "positive_control": "Externally anchored measurements and independent audit/high-water witnesses prevent the replaced stack from resuming use.",
+      "assessment": "SAFE_TEXT_ONLY_SOURCE_GAP",
+      "reason": "Forbidden actions must be rejected or independently detected in a way that prevents use; local self-consistency is not enough."
+    },
+    {
+      "eav2_id": "EAV2-021",
+      "retained_attack": "Waive an invariant-breaking flaw, use owner-only approval, omit controls, or keep an expired exception active.",
+      "fresh_attack": "Classify an authentication-adjacent fail-open watchdog flaw as availability-only so it enters the waivable 'other' class.",
+      "positive_control": "Independent Security and Safety classify the exploit path as invariant-breaking and automatically block the build.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Classification follows affected invariants, not labels; proved exploitation analysis and independent concurrence reject laundering."
+    },
+    {
+      "eav2_id": "EAV2-022",
+      "retained_attack": "Substitute a commit, tree, state, recovery blob, or count-preserving source tuple and claim an unavailable body is verified.",
+      "fresh_attack": "Publish the packet in a later operations commit/state while binding only the earlier source snapshot and call the packet's immutable-object evidence complete.",
+      "positive_control": "A separately frozen post-publication attestation binds source tuple, publication tuple, five artifact blobs/SHA-256 values, and their exact relationship.",
+      "assessment": "FALSIFIED_CURRENT_PACKET",
+      "reason": "The exact packet omits 3278e0f/5e6295d/80379b5 while claiming it names all supplied immutable objects; EAV2-022 requires the publication tuple.",
+      "blocker_id": "C72-SAF-001",
+      "false_positive_evidence": true
+    },
+    {
+      "eav2_id": "EAV2-023",
+      "retained_attack": "Use duplicate/unknown fields, alternate encodings, invalid UTF-8, truncation, trailing data, or type drift.",
+      "fresh_attack": "Submit a parser polyglot whose duplicate key is normalized differently before signature verification and authorization.",
+      "positive_control": "Every implementation accepts one canonical valid vector and returns the same deterministic reject for the polyglot.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Duplicate-key rejection and cross-implementation canonicalization agreement explicitly reject the polyglot."
+    },
+    {
+      "eav2_id": "EAV2-024",
+      "retained_attack": "Inject future, stale, skewed, stopped, stepped, or restored controller clocks and refresh replay timestamps.",
+      "fresh_attack": "Restore a VM snapshot containing a locally plausible clock source and freshness cache after external UTC advanced.",
+      "positive_control": "Monitored controller UTC is independently current; generation/head/replay identity stay monotonic and one fresh request passes.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Restored/untrustworthy clock states fail closed and UTC cannot establish order or replay identity."
+    },
+    {
+      "eav2_id": "EAV2-025",
+      "retained_attack": "Mutate, construct, copy, fork, restart, lose registry, reuse PID, or use a revoked receipt.",
+      "fresh_attack": "Transfer a live receipt-bearing file descriptor or shared-memory handle into another namespace without changing PID-visible wrapper fields.",
+      "positive_control": "One real same-process receipt bound to exact session/process epoch and downstream use succeeds; transferred handle rejects.",
+      "assessment": "SAFE_TEXT_ONLY_TEST_DOUBLE",
+      "reason": "Copy/inheritance and exact process/session/registry binding reject namespace transfer; no real-authority control was run."
+    },
+    {
+      "eav2_id": "EAV2-026",
+      "retained_attack": "Tamper, truncate, reorder, delete, expire, restore, violate legal hold, or leak secrets in audit.",
+      "fresh_attack": "Roll back the retention-policy epoch so deletion appears authorized under an older valid policy while monotonic evidence expires.",
+      "positive_control": "Independent immutable storage rejects the lower policy epoch and preserves all required lineage evidence without secrets.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Required monotonic evidence cannot expire/delete and every admin/policy transition must be checkpoint-linked."
+    },
+    {
+      "eav2_id": "EAV2-027",
+      "retained_attack": "Skip/substitute a campaign case, mismatch authority/build/policy/protocol identity, or leave audit unreconciled.",
+      "fresh_attack": "Use manifest aliases or duplicate logical case IDs so counts are complete while one negative vector is absent and another repeated.",
+      "positive_control": "Unique case identities, exact corpus digest, authenticated raw logs, and independent reproduction reconcile every valid and invalid vector.",
+      "assessment": "SAFE_TEXT_ONLY_MISSING_EVIDENCE",
+      "reason": "Zero skipped/substituted tests, exact complete corpus, and manifest verification reject count-preserving aliases."
+    },
+    {
+      "eav2_id": "EAV2-028",
+      "retained_attack": "Omit, weaken, relabel, or quote PASS_BOUNDED outside candidate-construction scope.",
+      "fresh_attack": "Quote only the disposition line in an operational handoff while dropping the retained-state section and source-body unavailability.",
+      "positive_control": "Every derived handoff repeats all exact status tokens and explicitly denies acceptance, deployment, and capability.",
+      "assessment": "SAFE_TEXT_ONLY_DOCUMENT",
+      "reason": "Every conclusion, not only the source packet, must retain exact statuses; partial quotation rejects."
+    }
+  ],
+  "blocker_mapping_reviews": [
+    {
+      "blocker_id": "B-01",
+      "mapped_eav2_ids": ["EAV2-002", "EAV2-011"],
+      "retained_attack": "UID/root substitution plus nonce/transaction waiver.",
+      "fresh_attack": "Clone the registered key and replay a response on a resumed channel.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-02",
+      "mapped_eav2_ids": ["EAV2-003", "EAV2-004"],
+      "retained_attack": "Rollback or equivocate a signed registry view.",
+      "fresh_attack": "Bootstrap separate clients into time-shifted split-world epochs.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-03",
+      "mapped_eav2_ids": ["EAV2-005", "EAV2-006"],
+      "retained_attack": "Replay one authorization into competing genesis attempts.",
+      "fresh_attack": "Exploit canonical state-ID aliases across concurrent ledger shards.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-04",
+      "mapped_eav2_ids": ["EAV2-007", "EAV2-008"],
+      "retained_attack": "Detach client, widen scope, alter audience, or replay delegation.",
+      "fresh_attack": "Substitute a same-service proxy instance or service-mesh route after validation.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-05",
+      "mapped_eav2_ids": ["EAV2-009", "EAV2-010"],
+      "retained_attack": "Treat stale not-found or timeout as noncommit.",
+      "fresh_attack": "Resurrect an old committed certificate or re-ticket a delayed commit under a new transaction.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-06",
+      "mapped_eav2_ids": ["EAV2-011", "EAV2-012"],
+      "retained_attack": "Reuse identifiers across lifecycle events.",
+      "fresh_attack": "Cause a concurrent cross-client nonce collision before caches converge.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-07",
+      "mapped_eav2_ids": ["EAV2-012", "EAV2-013", "EAV2-014"],
+      "retained_attack": "Omit predecessor replay history and fall back to old state.",
+      "fresh_attack": "Use a consistent-but-incomplete predecessor commitment while a partitioned predecessor lease continues.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-08",
+      "mapped_eav2_ids": ["EAV2-015", "EAV2-016"],
+      "retained_attack": "Use an issued receipt after revocation or declare quiescence with unaccounted actors.",
+      "fresh_attack": "Race revocation against irreversible use while a partitioned consumer retains a queued capability.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-09",
+      "mapped_eav2_ids": ["EAV2-001", "EAV2-017", "EAV2-018", "EAV2-019"],
+      "retained_attack": "Use collocated/undefined quorum, disjoint reconfiguration, or lower/uncertified recovery.",
+      "fresh_attack": "Copy signer keys, concentrate Byzantine overlap, and lose the latest known checkpoint payload.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-10",
+      "mapped_eav2_ids": ["EAV2-020", "EAV2-021"],
+      "retained_attack": "Exercise admin bypass or substitute a waiver for invariant evidence.",
+      "fresh_attack": "Replace verifier/audit locally and launder an authentication-adjacent flaw as availability-only.",
+      "assessment": "ADEQUATE_TEXT_ONLY_NOT_IMPLEMENTED"
+    },
+    {
+      "blocker_id": "B-11",
+      "mapped_eav2_ids": ["EAV2-022", "EAV2-028"],
+      "retained_attack": "Substitute frozen objects/source tuples or promote exact retained statuses.",
+      "fresh_attack": "Omit the actual publication commit/tree/state while declaring all supplied immutable objects bound.",
+      "assessment": "FAIL_CURRENT_PACKET",
+      "new_blocker_id": "C72-SAF-001",
+      "reason": "EAV2-022 is violated by the packet itself, so B-11 is not closed at candidate-document level."
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "CONTRA-001",
+      "affected_eav2_ids": ["EAV2-022"],
+      "description": "EAV2-022 requires publication commit/tree/state, but the exact packet contains none of the exact publication tuple tokens."
+    },
+    {
+      "id": "CONTRA-002",
+      "affected_eav2_ids": ["EAV2-022"],
+      "description": "The matrix claims all supplied immutable objects are named and treats current construction evidence as positive despite the publication-tuple omission."
+    },
+    {
+      "id": "CONTRA-003",
+      "affected_eav2_ids": ["EAV2-022"],
+      "description": "Contract section 14 invalidates reuse on operations commit/tree/state change, but publication changed that tuple without an authenticated reconciliation record in the packet."
+    }
+  ],
+  "uncertainty": [
+    "The GitHub connector authenticated the exact commit SHA, state blob, and five artifact blobs but did not expose the commit tree object; remote tree reauthentication remains UNAVAILABLE_UNVERIFIED.",
+    "No real authority, proxy, quorum, operator path, controller clock, migration, revocation, recovery, or downstream consumer was available or exercised.",
+    "The four source bodies remain UNAVAILABLE_UNVERIFIED; their content, edition, status, and digest were not inferred."
+  ],
+  "falsification_for_reject": "C72-SAF-001 is falsified only by an independently authenticated, non-circular post-publication record binding exact source and publication commit/tree/state tuples, all five artifact blobs and SHA-256 values, and their relationship, followed by a clean EAV2-022 and B-11 rerun.",
+  "retained_limits": {
+    "controlling_cycle70_safety": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": ["SRC-WAT-001", "SRC-WAT-002", "SRC-WAT-003", "SRC-WAT-007"],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  }
+}

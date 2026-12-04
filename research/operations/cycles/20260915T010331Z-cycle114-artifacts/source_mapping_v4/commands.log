@@ -1,0 +1,12 @@
+P1-T01-C114-MAPPING-V4 runtime=/root/cycle114_mapping_v4
+source checkpoint=eac693376da1808779b59d67b46b990af271bd4b rejected PR42=e46a7f86bad39ebe968914556e2907361ea3ea3e safety=54e0f2891def1e02b5a19ed6bd4e73697193b808
+python -m compileall -q src tests research/operations/cycles/20260915T010331Z-cycle114-artifacts/source_mapping_v4 -> EXIT 0
+python -m unittest tests.test_source_body_shared_key_mapping -> EXIT 0; 18 methods; 93 logical cases; repeated twice
+python .../retained17_replay.py -> EXIT 0; 17/17; repeated twice; identical receipt 5dec574c...
+python .../frozen217_replay.py -> EXIT 0; 217/217; repeated twice; identical receipt 54a058b1...
+python .../fresh295_replay.py -> EXIT 0; 295/295; repeated twice; identical receipt 2dadd1bf...
+python .../prehash_boundary_probe.py -> EXIT 0; 8/8 typed rejects; wrong type reached sha256 0/8
+default-host python -m unittest discover -s tests -> EXIT 1 twice; ModuleNotFoundError fastapi; failure preserved
+supported exact Python environment sha256=fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7
+supported exact Python -m unittest discover -s tests -> EXIT 0; 59/59; repeated twice
+cmp repeated retained/frozen/fresh receipts -> EXIT 0

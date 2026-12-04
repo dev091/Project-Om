@@ -1,0 +1,50 @@
+{
+  "schema_version": "project-om-cycle-start-v1",
+  "cycle_id": "20260912T070452Z",
+  "started_at": "2026-09-12T07:05:58.659Z",
+  "previous_operations_commit": "db730a26755199f101a7cbab1a0254cf516d37d3",
+  "previous_state_blob": "5d4be7b1bb7b645ba22bc4094733e88cd9eb6927",
+  "main_head": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+  "heads": {
+    "pr1": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+    "pr3": "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+    "pr4": "65b6cad8bc8cd50d7349747c491cd2b8598fd202"
+  },
+  "submitted_review_counts": {
+    "pr1": 0,
+    "pr2": 0,
+    "pr3": 0,
+    "pr4": 0
+  },
+  "required_blobs": {
+    "plan": "7e167ace4db01204fe509c30a4baa36e38fe3f67",
+    "phase1_status": "fbfc86a584516c73e4651127fc6fae650c4a107e",
+    "council": "d3876af122f5aebcc57fa1b7bf1500c58f3a27a8",
+    "research_council_skill": "a21d362b720a01311fe179d68e4fab57f81f2873",
+    "operations_readme": "f8ba29947361f087cc5e63eb625c1c6b97ceaa3a",
+    "agents_md": "e58f6677f778f58f0df16ad537729c3da39879e1",
+    "workbench_skill": "37fd2790c4c107259e70607b3d8398776cb4a6c6",
+    "integration_plan": "d1531606c8c01e2b7f8c8dd35c4c868c38533918",
+    "cycle46_summary": "0437017bd779c7ce6b704ec465529ca2e322ee15"
+  },
+  "actual_executions": [
+    {
+      "task_id": "phase1-workbench-remediation-review-recovery-1/ai_for_science::skeptic_red_team",
+      "team_id": "ai_for_science",
+      "role": "skeptic_red_team",
+      "question": "Perform an independent read-only software conformance review of PR #2 exact head a6c9e07e0612852c67dfa97e5f89821c19ef9e69, verifying repository identity, validation-history continuity, evaluator policy, artifact completeness and bounded execution through ordinary offline tests.",
+      "run_id": "20260912T070452Z-pr2-workbench-conformance",
+      "execution_reference": "/root/c47_pr2_conformance",
+      "target_revision": "a6c9e07e0612852c67dfa97e5f89821c19ef9e69",
+      "ownership": "Read-only offline software-conformance artifacts in a distinct path; no source/test edits, repository branch writes, merge, deployment, external contact, paid API, credential/billing/permission change or physical action.",
+      "acceptance_criteria": [
+        "Authenticate the exact Git revision and Cycle 45 implementation artifacts before running inspected trusted repository tests.",
+        "Reproduce the published 14-case conformance matrix and add narrowly scoped ordinary unit variants for manifest identity, expected ledger head, validation reuse, policy bounds, artifact presence and current-source binding.",
+        "Verify failed-candidate retention, champion preservation, dependency blocking, timeout/output bounds and process cleanup without making a security certification.",
+        "Require affected/full direct-head tests and associated CI; preserve the public fixture as development-only and do not promote or modify source."
+      ]
+    }
+  ],
+  "command_processes_counted_as_agents": false
+}

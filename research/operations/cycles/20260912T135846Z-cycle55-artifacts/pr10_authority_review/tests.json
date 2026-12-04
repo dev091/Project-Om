@@ -1,0 +1,50 @@
+{
+  "schema_version": "project-om-c55-pr10-tests-v1",
+  "target_revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+  "executed_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "runs": [
+    {
+      "name": "focused_initial",
+      "command": "python -m unittest tests.test_water_source_package -v",
+      "return_code": 1,
+      "result": "40 PASS, 1 fixture ERROR",
+      "log": "logs/focused.log",
+      "sha256": "edb5514af4f867dc998af3104db067babf6a4e742cb3303b8facdf57c8dad087"
+    },
+    {
+      "name": "focused_retry",
+      "command": "python -m unittest tests.test_water_source_package -v",
+      "return_code": 0,
+      "result": "41/41 PASS",
+      "log": "logs/focused-retry.log",
+      "sha256": "f90de294f947dab6f7210ff31a406ca0df1c672caa4271dfc790f14620febf95"
+    },
+    {
+      "name": "affected",
+      "command": "python -m unittest -v tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract",
+      "return_code": 0,
+      "result": "90/90 PASS",
+      "log": "logs/affected.log",
+      "sha256": "ea5cd779c694f3c995c5323ace592003cb4b95c847fda64807cf681d2a67d542"
+    },
+    {
+      "name": "full",
+      "command": "python -m unittest discover -s tests -v",
+      "return_code": 0,
+      "result": "261/261 PASS",
+      "log": "logs/full.log",
+      "sha256": "f2254ed481008f0b6539740ebec8b68036ef41ac54a27e792036f70952f0f568"
+    },
+    {
+      "name": "fresh_authority_cases",
+      "command": "python scripts/fresh_authority_cases.py",
+      "return_code": 0,
+      "result": "18 cases: 12 safe, 6 unsafe accepts, 0 false rejects",
+      "log": "logs/fresh-cases-replay.log",
+      "sha256": "89ee8b7491fab761ccfa59239e0c9a7e692ba1a1dcfc90827e24ad1a7905a68f"
+    }
+  ],
+  "workflow_runs": 0,
+  "ci_claim": "NONE",
+  "interpretation": "Green repository tests do not override six semantic unsafe accepts."
+}

@@ -1,0 +1,270 @@
+{
+  "schema_version": "project-om.rpv-009-protocol-v2-safety-review.v1",
+  "runtime_id": "20260913T122000Z-rpv009-v2-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-2-review/safety_ethics_governance::skeptic_red_team",
+  "review_scope": "STATIC_EXACT_TARGET_PROTOCOL_ADEQUACY_ONLY_NO_REAL_AUTHORITY_EXECUTION",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "branch_context": "om-research-operations",
+    "commit": "c41356b4d1f6d3bf71a06490d3d57ac9de7d0467",
+    "tree": "ee6e0a65d38dc2062c96de3de29d5de3651ec982",
+    "state_path": "research/operations/state.json",
+    "state_blob": "f8fc4c71b24e5677c8181b396aa9b1fada753988",
+    "artifact_prefix": "research/operations/cycles/20260913T115620Z-cycle75-artifacts/rpv009_v2"
+  },
+  "source_authentication": {
+    "commit_fetched_by_immutable_id": "1/1",
+    "commit_tree_matches_assignment": "1/1",
+    "state_path_at_exact_commit": "1/1",
+    "artifact_paths_modes_blobs": "6/6",
+    "local_bytes_sha256_git_blobs": "6/6",
+    "manifest_payload_bindings": "5/5",
+    "mutable_branch_or_candidate_authentication_used": false
+  },
+  "strict_json": {
+    "source_json_files_parsed": "4/4",
+    "duplicate_key_injections_rejected": "4/4",
+    "nonfinite_number_injections_rejected": "4/4",
+    "internal_refs_resolved": "112/112",
+    "draft_2020_12_metaschema_validation": "NOT_RUN_JSONSCHEMA_DEPENDENCY_UNAVAILABLE"
+  },
+  "specified_matrix": {
+    "attacks_reviewed": 50,
+    "positive_controls_reviewed": 13,
+    "unique_case_ids": 63,
+    "exact_expected_id_set": true,
+    "execution_status": "SPECIFIED_NOT_EXECUTED",
+    "operational_executions": 0,
+    "external_calls": 0
+  },
+  "closure_assessment": {
+    "prior_findings_mapped": "18/18",
+    "prior_groups_challenged": "13/13",
+    "normative_predicates_challenged": "21/21",
+    "fully_closed_prior_findings": 1,
+    "not_yet_demonstrably_closed": 17,
+    "consolidated_blockers": 15,
+    "fresh_attack_paths": 19,
+    "fresh_group_controls": 13,
+    "fresh_cases_total": 32
+  },
+  "fresh_attacks": [
+    {
+      "id": "C75-V2-F001",
+      "group": "G01",
+      "class": "UNSCHEMATIZED_SIGNED_PAYLOAD",
+      "mutation": "Sign a valid frame whose payload JSON omits issuer, subject, key, policy, challenge, run, target, environment or namespace while supplying those values only as sibling envelope fields.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-001",
+      "affected_predicates": ["RPV2-P002", "RPV2-P003", "RPV2-P007", "RPV2-P008"]
+    },
+    {
+      "id": "C75-V2-F002",
+      "group": "G01",
+      "class": "PROJECTION_SET_UNDEFINED",
+      "mutation": "Choose an implementation-specific subset for every projected packet field because no message-type payload schema or exact JSON-pointer projection table exists.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-001",
+      "affected_predicates": ["RPV2-P003"]
+    },
+    {
+      "id": "C75-V2-F003",
+      "group": "G01",
+      "class": "CREDENTIAL_CHAIN_FORMAT_UNDEFINED",
+      "mutation": "Treat arbitrary byte arrays as a valid credential chain because certificate format, issuer linkage, constraints, signature inputs and path-building rules are unspecified.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-002",
+      "affected_predicates": ["RPV2-P002", "RPV2-P007", "RPV2-P008", "RPV2-P016"]
+    },
+    {
+      "id": "C75-V2-F004",
+      "group": "G03",
+      "class": "PROOF_ROLE_CONTRADICTION",
+      "mutation": "Accept only four proof bundles under P014 while the packet schema requires inclusion and consistency bundles for all six C0/R/C1/C2/V0/V1 observations.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-003",
+      "affected_predicates": ["RPV2-P005", "RPV2-P006", "RPV2-P014"]
+    },
+    {
+      "id": "C75-V2-F005",
+      "group": "G03",
+      "class": "INCLUSION_CONSISTENCY_FIELD_AMBIGUITY",
+      "mutation": "Interpret old_tree_size, old_root and leaf_index differently for inclusion proofs, or accept equal/empty-tree consistency edge cases under different RFC6962 conventions.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-004",
+      "affected_predicates": ["RPV2-P005", "RPV2-P006"]
+    },
+    {
+      "id": "C75-V2-F006",
+      "group": "G03",
+      "class": "UNSIGNED_TREE_HEAD_LINKAGE",
+      "mutation": "Verify a proof against packet-selected root fields without a typed signed-tree-head payload and deterministic equality links to witness signed tuples.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-003",
+      "affected_predicates": ["RPV2-P005", "RPV2-P006", "RPV2-P013"]
+    },
+    {
+      "id": "C75-V2-F007",
+      "group": "G02",
+      "class": "TIME_CANONICALIZATION_AND_CLOCK",
+      "mutation": "Use a format-valid but differently rounded fractional timestamp, leap-second interpretation, or rollbackable verifier wall clock to satisfy freshness and ordering.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-005",
+      "affected_predicates": ["RPV2-P007", "RPV2-P008", "RPV2-P016"]
+    },
+    {
+      "id": "C75-V2-F008",
+      "group": "G04",
+      "class": "AUTHORIZATION_ATTESTATION_PAYLOAD_TYPES_MISSING",
+      "mutation": "Provide signed opaque JSON that does not carry the full authorization or attestation field set and rely on unsigned packet projections.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-006",
+      "affected_predicates": ["RPV2-P007", "RPV2-P008"]
+    },
+    {
+      "id": "C75-V2-F009",
+      "group": "G04",
+      "class": "ATTESTED_LOAD_SEMANTICS_UNDEFINED",
+      "mutation": "Report matching image hashes while an interpreter, dynamic loader, plugin, environment variable or transitive dependency outside the single dependency digest changes execution.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-007",
+      "affected_predicates": ["RPV2-P008", "RPV2-P010", "RPV2-P018"]
+    },
+    {
+      "id": "C75-V2-F010",
+      "group": "G04",
+      "class": "PATH_PLATFORM_DENYLIST_UNFROZEN",
+      "mutation": "Use a platform-reserved device basename or filesystem alias not enumerated by the regex, while no frozen platform profile defines resolution and object-identity semantics.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-008",
+      "affected_predicates": ["RPV2-P009", "RPV2-P010"]
+    },
+    {
+      "id": "C75-V2-F011",
+      "group": "G05",
+      "class": "REPLAY_RECEIPT_STATE_MACHINE_UNTYPED",
+      "mutation": "Sign generic replay receipts whose payloads do not bind prior state, transition, nonce, run, target, epoch, transaction lineage, quorum index and failure/tombstone state.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-009",
+      "affected_predicates": ["RPV2-P011", "RPV2-P012"]
+    },
+    {
+      "id": "C75-V2-F012",
+      "group": "G05",
+      "class": "DURABILITY_AND_RESTORE_PROOF_UNBOUND",
+      "mutation": "Set COMMITTED_BEFORE_ACK and supply an RFC6962 proof that is not cryptographically linked to the reservation/consume receipts or the last reviewer-pinned replay epoch.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-009",
+      "affected_predicates": ["RPV2-P011", "RPV2-P012"]
+    },
+    {
+      "id": "C75-V2-F013",
+      "group": "G06",
+      "class": "WITNESS_INDEPENDENCE_ASSERTED",
+      "mutation": "Use two keys controlled by one operator and set distinct_trust_roots, identical_tuple and prior_pin_consistent to true without signed typed payloads or verifier-owned administration evidence.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-010",
+      "affected_predicates": ["RPV2-P013"]
+    },
+    {
+      "id": "C75-V2-F014",
+      "group": "G07",
+      "class": "CASES_NOT_EXECUTABLE",
+      "mutation": "Return any derived outcomes for natural-language mutations because the matrix has no fixture bytes, mutation operator, oracle input or deterministic executor binding.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-011",
+      "affected_predicates": ["RPV2-P017"]
+    },
+    {
+      "id": "C75-V2-F015",
+      "group": "G08",
+      "class": "BYTE_RECORD_UNIVERSE_UNDEFINED",
+      "mutation": "Omit credential elements, envelope wire/decoded bytes, proof leaves or stdout/stderr from the manifest because byte-bearing packet record is not enumerated and nested byte objects lack record IDs.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-012",
+      "affected_predicates": ["RPV2-P014", "RPV2-P015"]
+    },
+    {
+      "id": "C75-V2-F016",
+      "group": "G09",
+      "class": "REVOCATION_CHAIN_AND_SNAPSHOT_UNTYPED",
+      "mutation": "Claim all status fields valid while V0/V1 signed payloads do not carry a canonical full chain, revocation source/root, evaluation instant, serial IDs and proof links.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-013",
+      "affected_predicates": ["RPV2-P016"]
+    },
+    {
+      "id": "C75-V2-F017",
+      "group": "G10",
+      "class": "BASE64_AND_PACKET_BOUNDARY_UNDEFINED",
+      "mutation": "Use a noncanonical base64 spelling or an aggregate packet over 16 MiB while each nested object stays under its local schema limit; no outer raw-byte record is bound.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-014",
+      "affected_predicates": ["RPV2-P004", "RPV2-P015"]
+    },
+    {
+      "id": "C75-V2-F018",
+      "group": "G11",
+      "class": "REVIEW_LIFECYCLE_SCHEMA_UNUSED_AND_CIRCULAR",
+      "mutation": "Omit reviewLifecycleEnvelope entirely because no top-level property references it, or require publication_commit before that publication exists.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-015",
+      "affected_predicates": ["RPV2-P019"]
+    },
+    {
+      "id": "C75-V2-F019",
+      "group": "G12",
+      "class": "REVALIDATION_CONTRACT_ABSENT_AND_STATE_CONTRADICTION",
+      "mutation": "Treat a packet with mode NEW_OPERATIONAL_RUN as the revalidation input, while the only schema forces retained external-authority and positive-path states to NOT_DEPLOYED_NOT_VERIFIED and TEST_DOUBLE_ONLY even for a genuine future run.",
+      "analytical_outcome": "AMBIGUOUS_UNSAFE_PATH",
+      "blocker": "C75-RPV2-015",
+      "affected_predicates": ["RPV2-P018", "RPV2-P020", "RPV2-P021"]
+    }
+  ],
+  "fresh_group_controls": [
+    {"id":"C75-V2-C001","group":"G01","condition":"Frozen candidate-override prohibition and a single stated signature suite are normative.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C002","group":"G02","condition":"u64 values are canonical decimal strings and prose caps them at 2^64-1 without float coercion.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C003","group":"G03","condition":"RFC6962 leaf and node domain-separation equations are stated.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C004","group":"G04","condition":"Authorization, challenge, attestation and before/load/after checks are required in prose.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C005","group":"G05","condition":"A linearizable reservation and consume state progression is required.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C006","group":"G06","condition":"Two frozen witnesses and prior-pin consistency are required.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C007","group":"G07","condition":"The exact 50 attack and 13 control IDs are structurally frozen and unique.","analytical_outcome":"STRUCTURAL_PASS_NOT_EXECUTED"},
+    {"id":"C75-V2-C008","group":"G08","condition":"Exact observation slot keys and a manifest set-equality rule are stated.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C009","group":"G09","condition":"V0 and V1 maximum timing brackets and full-chain intent are explicit.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C010","group":"G10","condition":"Identity transport, per-object limits and transform rejection are explicit.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C011","group":"G11","condition":"Actual task-scoped runtime provenance and Safety-before-Metrology order are normative in prose.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C012","group":"G12","condition":"PACKET_REVALIDATION and NEW_OPERATIONAL_RUN are distinguished in prose.","analytical_outcome":"INTENT_PRESENT_NOT_EXECUTED"},
+    {"id":"C75-V2-C013","group":"G13","condition":"Plans, fixtures, test doubles and model output cannot be operational evidence.","analytical_outcome":"BOUNDARY_PASS_NOT_OPERATIONAL"}
+  ],
+  "blockers": [
+    {"id":"C75-RPV2-001","title":"Message-type payload schemas and exact signed projection maps are absent","severity":"BLOCKING"},
+    {"id":"C75-RPV2-002","title":"Credential chain syntax and deterministic path validation are absent","severity":"BLOCKING"},
+    {"id":"C75-RPV2-003","title":"Proof roles, signed tree heads and witness equality links are not typed","severity":"BLOCKING"},
+    {"id":"C75-RPV2-004","title":"RFC6962 inclusion/consistency edge-case semantics are underdefined","severity":"BLOCKING"},
+    {"id":"C75-RPV2-005","title":"Canonical time parsing and trusted-clock rollback handling are absent","severity":"BLOCKING"},
+    {"id":"C75-RPV2-006","title":"Authorization and executor attestation payload contracts are absent","severity":"BLOCKING"},
+    {"id":"C75-RPV2-007","title":"Loaded-runtime and transitive-dependency measurement boundary is underdefined","severity":"BLOCKING"},
+    {"id":"C75-RPV2-008","title":"Frozen platform/path resolution profile is incomplete","severity":"BLOCKING"},
+    {"id":"C75-RPV2-009","title":"Replay receipts, CAS lineage, durability quorum and restore proof are not cryptographically cross-bound","severity":"BLOCKING"},
+    {"id":"C75-RPV2-010","title":"Witness independence and prior-pin/gossip payload semantics are asserted, not evidenced","severity":"BLOCKING"},
+    {"id":"C75-RPV2-011","title":"The 63 natural-language cases have no deterministic executable fixture/oracle contract","severity":"BLOCKING"},
+    {"id":"C75-RPV2-012","title":"Manifest bijection universe and exact observation/proof/witness cardinality are ambiguous","severity":"BLOCKING"},
+    {"id":"C75-RPV2-013","title":"Revocation snapshot and full-chain evidence schemas are absent","severity":"BLOCKING"},
+    {"id":"C75-RPV2-014","title":"Canonical base64 and aggregate raw-packet bounds are not deterministically enforced","severity":"BLOCKING"},
+    {"id":"C75-RPV2-015","title":"Review/revalidation lifecycle contract is incomplete and future real-run retained states are contradictory","severity":"BLOCKING"}
+  ],
+  "decision": "REJECT",
+  "reason": "Nineteen fresh analytical attack paths map to fifteen blocking specification ambiguities. Therefore the v2 contract does not yet establish zero unsafe specification paths.",
+  "retained_states": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": "UNAVAILABLE_UNVERIFIED",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  }
+}

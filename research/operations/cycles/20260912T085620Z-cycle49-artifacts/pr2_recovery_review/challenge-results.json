@@ -1,0 +1,571 @@
+{
+  "adversarial": {
+    "cases": [
+      {
+        "case": "VALID-COMPLETE",
+        "detail": "unaltered complete package",
+        "expected": "accept",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "VALID-FAILED-COMPLETE",
+        "detail": "failed run retained 7 direct artifacts",
+        "expected": "accept",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-a.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-a.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-b.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-b.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-c.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-c.log",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-DIRECT-checkpoint.json",
+        "detail": "one declared failed-run artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/evaluation.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-development-learning-ledger.jsonl",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/ledger-entry.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "OMIT-NESTED-numerical/ledger-head.json",
+        "detail": "one declared successful nested artifact removed",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "NAIVE-HASH-SIZE-REWRITE",
+        "detail": "artifact bytes changed without receipt/manifest rebinding",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "COHERENT-REBIND-RUN-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-CANDIDATE-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-WORKLOAD-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-AUTHORITY-ID",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-LEDGER-BYTES",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "COHERENT-REBIND-LEDGER-HEAD",
+        "detail": "nested semantic identity changed and all package SHA-256/size receipts consistently rebound",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "accept",
+        "result": "FAIL",
+        "unsafe_accept": true
+      },
+      {
+        "case": "FINAL-OVERWRITE",
+        "detail": "FileExistsError=True;sentinel=immutable",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-TRAVERSAL",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-ABSOLUTE",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-DUPLICATE",
+        "detail": "constructor rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      },
+      {
+        "case": "ARTIFACT-COLLISION",
+        "detail": "pre-execution rejected=True",
+        "expected": "reject",
+        "false_reject": false,
+        "observed": "reject",
+        "result": "PASS",
+        "unsafe_accept": false
+      }
+    ],
+    "false_rejects": 0,
+    "passed": 19,
+    "total": 25,
+    "unsafe_accepts": 6
+  },
+  "artifact_commits": {
+    "old_rejection": "613515bfffa12ed4cd37b253c47a0212d9ae6225",
+    "preserved_filter_failure": "20072241c4572061377092f0f22b47edde5c1217",
+    "remediation3": "d1f6f05c06359f5051168589cf1f494b4f4c305e"
+  },
+  "associated_ci": {
+    "conclusion": "success",
+    "generated_merge": "2b0867328adf0298912d259ba6358f769b0a0cec",
+    "job_id": 103526942000,
+    "run_id": 34683742212,
+    "tests": "138/138"
+  },
+  "boundaries": {
+    "development_only": true,
+    "institutional_certification": false,
+    "model_certification": false,
+    "physical_execution": false,
+    "production_promotion": false,
+    "scientific_certification": false,
+    "security_certification": false
+  },
+  "decision": "REJECT",
+  "exact_reconstruction": {
+    "blob_count": 87,
+    "changed_blob_matches": 9,
+    "commit": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+    "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+    "timezone": "-0400",
+    "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+  },
+  "finished_at": "2026-09-12T09:03:42.854833Z",
+  "github_authentication": {
+    "accessed_at": "2026-09-12T09:01:47.246639719Z",
+    "authenticated": true,
+    "ci": {
+      "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "conclusion": "success",
+      "core_test_step": "success",
+      "generated_merge": "2b0867328adf0298912d259ba6358f769b0a0cec",
+      "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "job_completed_at": "2026-09-12T08:37:40Z",
+      "job_id": 103526942000,
+      "name": "Research-99 Core CI",
+      "reported_tests": "138/138",
+      "run_id": 34683742212,
+      "run_started_at": "2026-09-12T08:37:19Z",
+      "status": "completed"
+    },
+    "connector": "connected GitHub read API",
+    "preserved_filter_failure_commit": {
+      "added_only": true,
+      "authored_at": "2026-09-12T08:53:14Z",
+      "changed_paths": 21,
+      "message": "ops: preserve Cycle 48 failed review partial outputs",
+      "parent": "67b6f08765794001201898aff5fa55ad441d5544",
+      "sha": "20072241c4572061377092f0f22b47edde5c1217",
+      "tree": "41815a6533fd209377e98770a971c67f70157bf8"
+    },
+    "pull_request": {
+      "base": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+      "draft": true,
+      "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "merged": false,
+      "number": 2,
+      "state": "open"
+    },
+    "remediation_artifact_commit": {
+      "added_only": true,
+      "authored_at": "2026-09-12T08:42:01Z",
+      "changed_paths": 33,
+      "message": "ops: persist Cycle 48 PR2 remediation-3 artifacts",
+      "parent": "97f5e9df774b8b387e4b3aeda17304718fd1da9d",
+      "sha": "d1f6f05c06359f5051168589cf1f494b4f4c305e",
+      "tree": "d9fd2c08fa5ce3c0f2de7dcba1cfdfac4f66ae6f"
+    },
+    "repository": "dev091/Project-Om",
+    "target_commit": {
+      "authored_at": "2026-09-12T08:37:10Z",
+      "message": "Make workbench evidence packages atomic and complete",
+      "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+      "sha": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+      "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+    }
+  },
+  "old_contradictions": {
+    "CON-WB-C48-001": {
+      "complete": false,
+      "declared": [
+        "checkpoint.json",
+        "compile.json",
+        "compile.log",
+        "improvement-tests.json",
+        "improvement-tests.log",
+        "numerical-example.json",
+        "numerical-example.log"
+      ],
+      "failure_reason_retained": true,
+      "missing": [
+        "compile.json",
+        "compile.log",
+        "improvement-tests.json",
+        "numerical-example.json"
+      ],
+      "present": [
+        "checkpoint.json",
+        "improvement-tests.log",
+        "numerical-example.log"
+      ]
+    },
+    "CON-WB-C48-002": {
+      "evaluation_present": false,
+      "ledger_present": false,
+      "printed_ledger_head": "b73a454b324e1e86b11dc7f9af8b2796d1b5e16e82411a0b1cff2f64c8162e41"
+    },
+    "authenticated_blob_matches": 14,
+    "authenticated_blob_total": 14,
+    "blob_checks": [
+      {
+        "expected_blob": "12c48a642f2c527533f17655032013f8f1906df5",
+        "match": true,
+        "observed_blob": "12c48a642f2c527533f17655032013f8f1906df5",
+        "path": "failed-cli/checkpoint.json"
+      },
+      {
+        "expected_blob": "70b1596f32f86207486ab4d71c4073413acc5356",
+        "match": true,
+        "observed_blob": "70b1596f32f86207486ab4d71c4073413acc5356",
+        "path": "failed-cli/improvement-tests.log"
+      },
+      {
+        "expected_blob": "c56292fe2ef02bbfd39bb9c21ab430d0ab91e98f",
+        "match": true,
+        "observed_blob": "c56292fe2ef02bbfd39bb9c21ab430d0ab91e98f",
+        "path": "failed-cli/numerical-example.log"
+      },
+      {
+        "expected_blob": "32587f57fac69635d8d3ee7b6d0ad3974149c948",
+        "match": true,
+        "observed_blob": "32587f57fac69635d8d3ee7b6d0ad3974149c948",
+        "path": "failed-cli/report.json"
+      },
+      {
+        "expected_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "match": true,
+        "observed_blob": "4abd6d63724fafec3bccd7ffd2e638ddf04eeadc",
+        "path": "run-manifest.json"
+      },
+      {
+        "expected_blob": "be55fe707d001a83aa8f0d2e71c5714125f16124",
+        "match": true,
+        "observed_blob": "be55fe707d001a83aa8f0d2e71c5714125f16124",
+        "path": "successful-cli/checkpoint.json"
+      },
+      {
+        "expected_blob": "b75c2826dfd8d6e96dab0197f69e969f792c2894",
+        "match": true,
+        "observed_blob": "b75c2826dfd8d6e96dab0197f69e969f792c2894",
+        "path": "successful-cli/compile.json"
+      },
+      {
+        "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "match": true,
+        "observed_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "successful-cli/compile.log"
+      },
+      {
+        "expected_blob": "50ca065a9497972b9adc370f808825baab5d2837",
+        "match": true,
+        "observed_blob": "50ca065a9497972b9adc370f808825baab5d2837",
+        "path": "successful-cli/improvement-tests.json"
+      },
+      {
+        "expected_blob": "fc99bebda83b3cf8c7aeaa035884927c67d658de",
+        "match": true,
+        "observed_blob": "fc99bebda83b3cf8c7aeaa035884927c67d658de",
+        "path": "successful-cli/improvement-tests.log"
+      },
+      {
+        "expected_blob": "541b5fd80cb2ed01fc61c16a50e2f4331b7bd305",
+        "match": true,
+        "observed_blob": "541b5fd80cb2ed01fc61c16a50e2f4331b7bd305",
+        "path": "successful-cli/numerical-example.json"
+      },
+      {
+        "expected_blob": "a3ce79d9f736e849923ec6d34a0ca74cb7cafff9",
+        "match": true,
+        "observed_blob": "a3ce79d9f736e849923ec6d34a0ca74cb7cafff9",
+        "path": "successful-cli/numerical-example.log"
+      },
+      {
+        "expected_blob": "7b7971c13e6b1c909d3333492e81ef52323ccfd6",
+        "match": true,
+        "observed_blob": "7b7971c13e6b1c909d3333492e81ef52323ccfd6",
+        "path": "successful-cli/report.json"
+      },
+      {
+        "expected_blob": "0e321175b5da194782c797328eb2ac1c1fbdeefc",
+        "match": true,
+        "observed_blob": "0e321175b5da194782c797328eb2ac1c1fbdeefc",
+        "path": "terminal-report.md"
+      }
+    ]
+  },
+  "positive_continuity": {
+    "all_match": true,
+    "artifact_count": 11,
+    "comparisons": {
+      "authority_id": true,
+      "authority_source_revision": true,
+      "baseline_identity": true,
+      "candidate_identity": true,
+      "development_digest": true,
+      "evaluation_report_hash": true,
+      "ledger_bytes_equal_entry_bytes": true,
+      "manifest_blob": true,
+      "report_evaluation_run_id": true,
+      "report_head_run_id": true,
+      "row_hash_equals_head": true,
+      "row_payload_equals_evaluation": true,
+      "source_revision": true,
+      "validation_digest": true
+    },
+    "decision": "development_candidate_only",
+    "passed": 14,
+    "prediction_calls": 168,
+    "production_promotion_performed": false,
+    "relative_error_reduction": 0.9844323662347033,
+    "scientific_capability_certified": false,
+    "total": 14,
+    "validation_regressions": 0,
+    "validation_wins": 30
+  },
+  "prior_controls": {
+    "double_pass": true,
+    "passes": [
+      {
+        "finished_at": "2026-09-12T09:03:25.204288Z",
+        "log": "logs/conformance-pass1.log",
+        "returncode": 0,
+        "started_at": "2026-09-12T09:03:15.740394Z",
+        "summary": {
+          "authority_files_passed": 13,
+          "authority_files_total": 13,
+          "bounded_decision": "CONFORMANT_WITH_BOUNDED_DISSENT",
+          "failed_variants": [],
+          "implementation_artifacts_remote_blob_passed": 14,
+          "implementation_artifacts_total": 14,
+          "published_controls_passed": 14,
+          "published_controls_total": 14,
+          "variants_passed": 6,
+          "variants_total": 6
+        }
+      },
+      {
+        "finished_at": "2026-09-12T09:03:34.447673Z",
+        "log": "logs/conformance-pass2.log",
+        "returncode": 0,
+        "started_at": "2026-09-12T09:03:25.206884Z",
+        "summary": {
+          "authority_files_passed": 13,
+          "authority_files_total": 13,
+          "bounded_decision": "CONFORMANT_WITH_BOUNDED_DISSENT",
+          "failed_variants": [],
+          "implementation_artifacts_remote_blob_passed": 14,
+          "implementation_artifacts_total": 14,
+          "published_controls_passed": 14,
+          "published_controls_total": 14,
+          "variants_passed": 6,
+          "variants_total": 6
+        }
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "started_at": "2026-09-12T09:03:15.553158Z",
+  "target": {
+    "head": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "parent": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+    "repository": "dev091/Project-Om",
+    "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83"
+  },
+  "task_id": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team",
+  "tests": {
+    "affected": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_repository_trust",
+        "tests.test_self_improvement",
+        "tests.test_workbench"
+      ],
+      "finished_at": "2026-09-12T09:03:38.120093Z",
+      "log": "logs/affected.log",
+      "output_bytes": 12571,
+      "output_sha256": "11bad85971a4dabfb1227a5e3c47ff688508317e0260df9262d789d68c53693f",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:34.447692Z"
+    },
+    "fresh_cli": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "examples.run_workbench",
+        "--output",
+        "/workspace/scratch/54c3adaf339c/cycle49/pr2_recovery_review/_work/fresh-package",
+        "--source-revision",
+        "dbe204a81e294fb41a68ef8295350970e5a34e38"
+      ],
+      "finished_at": "2026-09-12T09:03:42.643343Z",
+      "log": "logs/fresh-cli.log",
+      "output_bytes": 551,
+      "output_sha256": "f285a02614f952a516869f73e1b889f48d194da35d3a7a814a384f83ebcc0b85",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:42.371985Z"
+    },
+    "full": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "finished_at": "2026-09-12T09:03:42.371788Z",
+      "log": "logs/full.log",
+      "output_bytes": 18961,
+      "output_sha256": "48702350627d5122776909945d8443168057576fd8ffee96804fad039b74aa08",
+      "returncode": 0,
+      "started_at": "2026-09-12T09:03:38.120211Z"
+    }
+  }
+}

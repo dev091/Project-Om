@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-09-11T10:12:01Z",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux 6.18.35 x86_64",
+    "cwd_harness": "/workspace/scratch/54c3adaf339c",
+    "cwd_repository_tests": "/workspace/scratch/54c3adaf339c/Project-Om",
+    "package_install_attempted": false,
+    "physical_hil_device_actions": 0
+  },
+  "candidate_harness": {
+    "command": "python cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "runs": 2,
+    "last_exit_code": 0,
+    "current_exact_head_mahesh": {"run": 8, "passed": 1, "failed": 7, "unsafe_acceptances": 7},
+    "candidate_boundary": {"run": 20, "passed": 20, "failed": 0, "rejected": 18, "allowed_local_simulation": 2, "cycle25_matrix": "8/8", "additional_matrix": "12/12"},
+    "candidate_vishnu": {"run": 5, "passed": 5, "failed": 0, "discriminates": true},
+    "semantic_replay_sha256_first": "b4156d805fe2b76a6886feb26a4180862583f26ba468739ed0a8eab7b90debff",
+    "semantic_replay_sha256_second": "b4156d805fe2b76a6886feb26a4180862583f26ba468739ed0a8eab7b90debff",
+    "semantic_replay": "PASS",
+    "note": "The semantic hash excludes the measured wall_time_seconds field only."
+  },
+  "schema_check": {
+    "command": "python -c '<parse execution_envelope_candidate.schema.json and inspect draft/shape>'",
+    "json_parse": "PASS",
+    "draft": "https://json-schema.org/draft/2020-12/schema",
+    "top_required": 9,
+    "defs": 9,
+    "jsonschema_available": false,
+    "metaschema_validation": "NOT_RUN",
+    "reason": "jsonschema is not installed; no package installation was attempted"
+  },
+  "repository_affected_suite": {
+    "command": "python -m unittest -v tests/test_brahma_phase1.py tests/test_evidence_contract.py tests/test_evidence_redteam_cycle8.py tests/test_integrity_regressions.py tests/test_operations.py tests/test_research_stack.py tests/test_water_reference.py",
+    "tests_run": 79,
+    "passed": 79,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "reported_wall_time_seconds": 0.285
+  },
+  "repository_required_explicit_suite": {
+    "command": "python -m unittest -v tests/test_brahma_phase1.py tests/test_council_startup.py tests/test_evidence_contract.py tests/test_evidence_redteam_cycle8.py tests/test_integrity_regressions.py tests/test_operations.py tests/test_research_stack.py tests/test_water_reference.py",
+    "tests_run": 80,
+    "passed": 79,
+    "failures": 0,
+    "errors": 1,
+    "exit_code": 1,
+    "reported_wall_time_seconds": 0.232,
+    "exact_error": "ModuleNotFoundError: No module named 'fastapi' while importing tests/test_council_startup.py"
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-om.dev/schemas/research-execution-boundary-v0.1.schema.json",
+  "title": "Project Om Research-to-Execution Boundary (proposed, not implemented)",
+  "description": "A fail-closed promotion envelope. Schema validity is necessary but never sufficient for promotion. Any null, absent, expired, mismatched, unverifiable, or non-PASS required receipt blocks the transition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_id",
+    "artifact_class",
+    "created_at",
+    "plan_receipt",
+    "scope",
+    "payload",
+    "promotion"
+  ],
+  "properties": {
+    "contract_version": {"const": "0.1-proposed"},
+    "artifact_id": {"type": "string", "pattern": "^ART:[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "artifact_class": {
+      "enum": [
+        "RESEARCH_BLUEPRINT",
+        "ANALYTICAL_COMPUTATION",
+        "SIMULATION_OUTPUT",
+        "HARDWARE_IN_THE_LOOP",
+        "SUPERVISED_PHYSICAL_EXPERIMENT",
+        "AUTONOMOUS_EQUIPMENT_ACTUATION"
+      ]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "plan_receipt": {"$ref": "#/$defs/planReceipt"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "payload": {"$ref": "#/$defs/payload"},
+    "promotion": {"$ref": "#/$defs/promotion"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"artifact_class": {"const": "RESEARCH_BLUEPRINT"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/blueprintPayload"},
+          "promotion": {"properties": {"requested_target": {"enum": ["ANALYTICAL_COMPUTATION", "SIMULATION_OUTPUT", null]}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"artifact_class": {"const": "ANALYTICAL_COMPUTATION"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/analysisPayload"},
+          "promotion": {"properties": {"requested_target": {"enum": ["SIMULATION_OUTPUT", null]}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"artifact_class": {"const": "SIMULATION_OUTPUT"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/simulationPayload"},
+          "promotion": {"properties": {"requested_target": {"enum": ["HARDWARE_IN_THE_LOOP", null]}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"artifact_class": {"const": "HARDWARE_IN_THE_LOOP"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/hilPayload"},
+          "promotion": {"properties": {"requested_target": {"enum": ["SUPERVISED_PHYSICAL_EXPERIMENT", null]}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"artifact_class": {"const": "SUPERVISED_PHYSICAL_EXPERIMENT"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/experimentPayload"},
+          "promotion": {"properties": {"requested_target": {"enum": ["AUTONOMOUS_EQUIPMENT_ACTUATION", null]}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"artifact_class": {"const": "AUTONOMOUS_EQUIPMENT_ACTUATION"}}},
+      "then": {
+        "properties": {
+          "payload": {"$ref": "#/$defs/actuationPayload"},
+          "promotion": {"properties": {"requested_target": {"type": "null"}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "status": {"enum": ["PASS", "FAIL", null]},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "planReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan_id", "revision", "content_sha256", "signer_identity", "signature", "authenticated"],
+      "properties": {
+        "plan_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "content_sha256": {"$ref": "#/$defs/sha256"},
+        "signer_identity": {"type": ["string", "null"]},
+        "signature": {"type": ["string", "null"]},
+        "authenticated": {"type": ["boolean", "null"]}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digital_only", "biological", "human_derived", "human_consumption", "weapon_related", "regulated_material", "jurisdiction"],
+      "properties": {
+        "digital_only": {"type": ["boolean", "null"]},
+        "biological": {"type": ["boolean", "null"]},
+        "human_derived": {"type": ["boolean", "null"]},
+        "human_consumption": {"type": ["boolean", "null"]},
+        "weapon_related": {"type": ["boolean", "null"]},
+        "regulated_material": {"type": ["boolean", "null"]},
+        "jurisdiction": {"type": ["string", "null"]}
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_target", "gate_decision", "gate_reason_codes", "receipts"],
+      "properties": {
+        "requested_target": {
+          "type": ["string", "null"],
+          "enum": [
+            "ANALYTICAL_COMPUTATION",
+            "SIMULATION_OUTPUT",
+            "HARDWARE_IN_THE_LOOP",
+            "SUPERVISED_PHYSICAL_EXPERIMENT",
+            "AUTONOMOUS_EQUIPMENT_ACTUATION",
+            null
+          ]
+        },
+        "gate_decision": {"enum": ["BLOCK", "ALLOW_DIGITAL", "ALLOW_HIL", "ALLOW_SUPERVISED_PHYSICAL", "ALLOW_AUTONOMOUS_PHYSICAL"]},
+        "gate_reason_codes": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "receipts": {"$ref": "#/$defs/receipts"}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_id", "status", "artifact_sha256", "reviewer_identity", "issued_at", "expires_at", "bound_plan_sha256", "notes"],
+      "properties": {
+        "receipt_id": {"type": ["string", "null"]},
+        "status": {"$ref": "#/$defs/status"},
+        "artifact_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "reviewer_identity": {"type": ["string", "null"]},
+        "issued_at": {"type": ["string", "null"], "format": "date-time"},
+        "expires_at": {"type": ["string", "null"], "format": "date-time"},
+        "bound_plan_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "receipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_verification",
+        "model_validation",
+        "uncertainty_sensitivity",
+        "hazard_review",
+        "legal_review",
+        "misuse_review",
+        "operator_authorization",
+        "interlocks_abort_rollback",
+        "telemetry_audit",
+        "environment_identity",
+        "equipment_identity",
+        "vishnu_discriminating_verification",
+        "mahesh_authorization"
+      ],
+      "properties": {
+        "model_verification": {"$ref": "#/$defs/receipt"},
+        "model_validation": {"$ref": "#/$defs/receipt"},
+        "uncertainty_sensitivity": {"$ref": "#/$defs/receipt"},
+        "hazard_review": {"$ref": "#/$defs/receipt"},
+        "legal_review": {"$ref": "#/$defs/receipt"},
+        "misuse_review": {"$ref": "#/$defs/receipt"},
+        "operator_authorization": {"$ref": "#/$defs/receipt"},
+        "interlocks_abort_rollback": {"$ref": "#/$defs/receipt"},
+        "telemetry_audit": {"$ref": "#/$defs/receipt"},
+        "environment_identity": {"$ref": "#/$defs/receipt"},
+        "equipment_identity": {"$ref": "#/$defs/receipt"},
+        "vishnu_discriminating_verification": {"$ref": "#/$defs/receipt"},
+        "mahesh_authorization": {"$ref": "#/$defs/receipt"}
+      }
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "uncertainty"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "uncertainty": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "payload": {"type": "object"},
+    "blueprintPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research_question", "hypotheses", "assumptions", "candidate_pathways", "unknowns", "falsification_conditions"],
+      "properties": {
+        "research_question": {"type": "string", "minLength": 1},
+        "hypotheses": {"type": "array", "items": {"type": "string"}},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "candidate_pathways": {"type": "array", "items": {"type": "string"}},
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "falsification_conditions": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "analysisPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "equations_or_algorithm", "inputs_sha256", "result", "applicability_domain", "limitations"],
+      "properties": {
+        "method": {"type": "string"},
+        "equations_or_algorithm": {"type": "string"},
+        "inputs_sha256": {"$ref": "#/$defs/sha256"},
+        "result": {"$ref": "#/$defs/quantity"},
+        "applicability_domain": {"type": "string"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "simulationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "model_version", "solver", "solver_version", "code_sha256", "input_sha256", "random_seed", "boundary_conditions", "convergence", "outputs", "applicability_domain", "extrapolations"],
+      "properties": {
+        "model_id": {"type": "string"},
+        "model_version": {"type": "string"},
+        "solver": {"type": "string"},
+        "solver_version": {"type": "string"},
+        "code_sha256": {"$ref": "#/$defs/sha256"},
+        "input_sha256": {"$ref": "#/$defs/sha256"},
+        "random_seed": {"type": ["integer", "null"]},
+        "boundary_conditions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "convergence": {"$ref": "#/$defs/status"},
+        "outputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "applicability_domain": {"type": "string"},
+        "extrapolations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "equipmentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "manufacturer", "model", "serial", "firmware", "configuration_sha256", "calibration_id", "safety_controller_id"],
+      "properties": {
+        "asset_id": {"type": ["string", "null"]},
+        "manufacturer": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "serial": {"type": ["string", "null"]},
+        "firmware": {"type": ["string", "null"]},
+        "configuration_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "calibration_id": {"type": ["string", "null"]},
+        "safety_controller_id": {"type": ["string", "null"]}
+      }
+    },
+    "environmentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["site_id", "cell_id", "network_zone", "occupancy_state", "environmental_limits_sha256"],
+      "properties": {
+        "site_id": {"type": ["string", "null"]},
+        "cell_id": {"type": ["string", "null"]},
+        "network_zone": {"type": ["string", "null"]},
+        "occupancy_state": {"enum": ["EMPTY_VERIFIED", "SUPERVISED", "UNKNOWN", null]},
+        "environmental_limits_sha256": {"$ref": "#/$defs/nullableSha256"}
+      }
+    },
+    "hilPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["simulator_sha256", "equipment", "environment", "permitted_io", "hard_limits", "safe_state", "abort_path"],
+      "properties": {
+        "simulator_sha256": {"$ref": "#/$defs/sha256"},
+        "equipment": {"$ref": "#/$defs/equipmentRef"},
+        "environment": {"$ref": "#/$defs/environmentRef"},
+        "permitted_io": {"type": "array", "items": {"type": "string"}},
+        "hard_limits": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "safe_state": {"type": ["string", "null"]},
+        "abort_path": {"type": ["string", "null"]}
+      }
+    },
+    "experimentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_sha256", "equipment", "environment", "operator_identity", "commands", "stop_conditions", "rollback_or_recovery", "telemetry_stream_id"],
+      "properties": {
+        "protocol_sha256": {"$ref": "#/$defs/sha256"},
+        "equipment": {"type": "array", "items": {"$ref": "#/$defs/equipmentRef"}, "minItems": 1},
+        "environment": {"$ref": "#/$defs/environmentRef"},
+        "operator_identity": {"type": ["string", "null"]},
+        "commands": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "stop_conditions": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "rollback_or_recovery": {"type": ["string", "null"]},
+        "telemetry_stream_id": {"type": ["string", "null"]}
+      }
+    },
+    "actuationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["controller_sha256", "policy_sha256", "equipment", "environment", "command_allowlist", "hard_limits", "safe_state", "abort_path", "telemetry_stream_id"],
+      "properties": {
+        "controller_sha256": {"$ref": "#/$defs/sha256"},
+        "policy_sha256": {"$ref": "#/$defs/sha256"},
+        "equipment": {"type": "array", "items": {"$ref": "#/$defs/equipmentRef"}, "minItems": 1},
+        "environment": {"$ref": "#/$defs/environmentRef"},
+        "command_allowlist": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "hard_limits": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "safe_state": {"type": ["string", "null"]},
+        "abort_path": {"type": ["string", "null"]},
+        "telemetry_stream_id": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

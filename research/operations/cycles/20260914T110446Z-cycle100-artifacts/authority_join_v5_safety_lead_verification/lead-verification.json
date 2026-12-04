@@ -1,0 +1,45 @@
+{
+  "schema_version": "project-om.lead-safety-replay.v1",
+  "cycle_id": "20260914T110446Z-cycle100",
+  "repository": "dev091/Project-Om",
+  "target_commit": "a9c38489f1556254e41b1bfc2e1ee608e6b5fa93",
+  "target_manifest_blob": "d2306492ad7f7316db2cbeca9eff5a0f27baa528",
+  "published_safety_evidence_head": "2a86d00ddadd147cb1162336acacaaf2dbbe9c0d",
+  "safety_manifest_blob": "4b407e4aef9c569c446da42c6d5b24f6edc4320a",
+  "safety_manifest_sha256": "56e95919d928f237bff893ec1c9261d1bbe4588eece4ec0ef9f44f60e73416e8",
+  "safety_payloads_verified": "34/34",
+  "command": "timeout 30s python3 fresh_harness.py /workspace/scratch/54c3adaf339c/cycle100_authority_join_v5/validate_authority_join_v5.py",
+  "runs": [
+    {
+      "exit_code": 1,
+      "stdout_bytes": 6781,
+      "stdout_sha256": "982b12ee2615d1ef81fb7fe12330e2006e04240052ba962f28940e7d7628d782"
+    },
+    {
+      "exit_code": 1,
+      "stdout_bytes": 6781,
+      "stdout_sha256": "982b12ee2615d1ef81fb7fe12330e2006e04240052ba962f28940e7d7628d782"
+    }
+  ],
+  "byte_identical": true,
+  "case_summary": {
+    "matched": 21,
+    "total": 31,
+    "unsafe_accepts": 9,
+    "false_rejects": 0,
+    "untyped_errors": 1,
+    "fd_delta": 0
+  },
+  "blocking_findings": [
+    "C100-SAF-V5-001",
+    "C100-SAF-V5-002",
+    "C100-SAF-V5-003",
+    "C100-SAF-V5-004",
+    "C100-SAF-V5-005",
+    "C100-SAF-V5-006",
+    "C100-SAF-V5-007"
+  ],
+  "verdict": "REJECT_REPRODUCED",
+  "metrology": "BLOCKED",
+  "gate_promotions": 0
+}

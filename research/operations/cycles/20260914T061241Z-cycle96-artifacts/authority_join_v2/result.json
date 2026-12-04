@@ -1,0 +1,96 @@
+{
+  "schema_version": "project-om.specialist-result.v2",
+  "task_id": "phase1-brahma-water-source-body-authority-join-2-recovery-1",
+  "team": "scientific_computing",
+  "role": "computational_scientist",
+  "runtime_id": "/root/cycle96_authority_join_v2",
+  "started_at": "2026-09-14T06:48:30Z",
+  "finished_at": "2026-09-14T06:51:16Z",
+  "fixed_source_operations_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+  "v1_candidate_head": "102138771e1fe9cfb697a5452d1f4e031ca462fc",
+  "safety_rejection_head": "344132d2cfea97dd5f4beda6e5ac7492f5c19c39",
+  "safety_manifest_blob": "de7bfe5fa9be79a2d5e0c8a4e3e133b92caee04d",
+  "verdict": "PASS_BOUNDED_CANDIDATE_PENDING_FRESH_EXACT_HEAD_INDEPENDENT_SAFETY",
+  "question_answer": "Yes, a separately versioned fail-closed v2 candidate can locally close all six reported parser and authority-boundary defects while retaining zero actual mapping, publisher, rights, or body authority. This is not independent acceptance.",
+  "execution": {
+    "command": "timeout 30s python3 validate_authority_join_v2.py",
+    "runs": 2,
+    "exit_codes": [0, 0],
+    "byte_identical_receipts": true,
+    "receipt_bytes": 16938,
+    "receipt_sha256": "8ad3480c2ac58b989178334f552cbb49252a95d0bff3458aaea7202bb5bdeb8c",
+    "cases": {"total": 66, "matched": 66, "retained_v1": "24/24", "retained_safety": "30/30", "v2_regressions_and_controls": "12/12", "unsafe_accepts": 0, "false_rejects": 0, "untyped_errors": 0},
+    "fd_before": 4,
+    "fd_after": 4,
+    "fd_delta": 0,
+    "network_used_by_validator": false,
+    "raw_body_accessed_or_copied": false
+  },
+  "authority_boundary": {
+    "loader_path": "repository-authority-index.v2.json",
+    "caller_selectable": false,
+    "exact_bytes": 1119,
+    "exact_sha256": "20c0d16bfcd58a3031606fc1011f40414b9d5655851d2ee179056f00fc8f391d",
+    "exact_git_blob": "882a185901e79fb96ac32cddf12e06e14a559f74",
+    "repository_records": 2,
+    "approved_shared_key_records": 0,
+    "publisher_receipts": 0,
+    "rights_permissions": 0
+  },
+  "blockers_closed_locally": [
+    {"finding_id":"C96-SAF-001","change":"Caller cannot supply authority records; accepted mappings are impossible while the verifier-owned exact repository index has no shared-key record.","regression":"FRESH-006/007/008/024/027 and V2-REG-001"},
+    {"finding_id":"C96-SAF-002","change":"Publisher proof is absent from the candidate schema and the verifier-owned receipt universe is empty.","regression":"FRESH-010/011/012 and V2-REG-002"},
+    {"finding_id":"C96-SAF-003","change":"Exact closed schemas reject aliases, unknown keys, hidden promotions, and contradictory gate counts.","regression":"FRESH-009/014/023/024 and V2-REG-003"},
+    {"finding_id":"C96-SAF-004","change":"Evidence uses exact enumerated observation codes and immutable URL/date tuples; local hash recomputation cannot authorize changed transcription.","regression":"FRESH-022 and V2-REG-004"},
+    {"finding_id":"C96-SAF-005","change":"Rossini employment and Technical Series applicability are typed exact NOT_ESTABLISHED fields; keyword inference is removed.","regression":"FRESH-016 and V2-REG-005"},
+    {"finding_id":"C96-SAF-006","change":"Every document and nested container is type checked before access and malformed containers return ContractError.","regression":"FRESH-025 and V2-REG-006"}
+  ],
+  "retained_failures": {
+    "v1_preliminary": "FAIL_PRESERVED 22/24 with two false rejects",
+    "v1_safety": "REJECT 16/30 with 13 unsafe accepts and one untyped error",
+    "notice": "Neither is relabeled accepted."
+  },
+  "gate_state": {"accepted_mappings":"0/4","source_bodies_authenticated":"0/4","publishable_full_bodies":"0/4","raw_bodies_published":0,"phase1":"IN_PROGRESS"},
+  "claims": [
+    {"claim_id":"C96-V2-CLM-001","statement":"The fixed-path loader authenticates the verifier-owned index by exact bytes, SHA-256, and Git blob before parsing.","evidence_ids":["C96-V2-EV-001"],"grade":"A_LOCAL_REPRODUCIBLE"},
+    {"claim_id":"C96-V2-CLM-002","statement":"All 66 bounded conformance cases matched in two byte-identical runs with no unsafe accept, false reject, untyped error, or FD growth.","evidence_ids":["C96-V2-EV-002"],"grade":"A_LOCAL_REPRODUCIBLE"},
+    {"claim_id":"C96-V2-CLM-003","statement":"No repository authority record joins SB-001..004 to SRC-WAT identities; mappings and body authentication remain 0/4.","evidence_ids":["C96-V2-EV-001","C96-V2-EV-003"],"grade":"A_EXACT_RECORD_SCOPE"}
+  ],
+  "evidence": [
+    {"evidence_id":"C96-V2-EV-001","path":"repository-authority-index.v2.json","kind":"VERIFIER_OWNED_EXACT_REPOSITORY_INDEX"},
+    {"evidence_id":"C96-V2-EV-002","path":"run-1.json","kind":"MODEL_OUTPUT_FROM_BOUNDED_ANALYTICAL_TEST_EXECUTION"},
+    {"evidence_id":"C96-V2-EV-003","path":"preserved-rejections.json","kind":"SOURCE_TRANSCRIPTION_OF_PRIOR_EXACT_HEAD_FAILURES"}
+  ],
+  "assumptions": [
+    {"assumption_id":"C96-V2-ASM-001","statement":"Exact repository identities supplied in the fixed operations record remain authoritative for this candidate scope.","falsification_condition_id":"C96-V2-FAL-001"},
+    {"assumption_id":"C96-V2-ASM-002","statement":"An empty verifier authority universe correctly represents the currently inspected repository records.","falsification_condition_id":"C96-V2-FAL-002"}
+  ],
+  "contradictions": [
+    {"contradiction_id":"C96-V2-CON-001","statement":"Cycle 95 received four HTTP 200 bodies, but transport success does not establish SB-to-SRC mapping, publisher authentication, or republication rights.","disposition":"RETAINED_UNRESOLVED_FAIL_CLOSED"},
+    {"contradiction_id":"C96-V2-CON-002","statement":"The v1 supplied suite passed 24/24, but independent Safety found 13 unsafe accepts and one untyped error.","disposition":"V1_REJECTION_PRESERVED"}
+  ],
+  "falsification_conditions": [
+    {"falsification_condition_id":"C96-V2-FAL-001","condition":"Any fixed record byte, SHA-256, Git blob, commit, or path fails exact repository readback.","effect":"Reject candidate before Safety."},
+    {"falsification_condition_id":"C96-V2-FAL-002","condition":"An independently authenticated repository record supplies a unique immutable SB-to-SRC shared key or publisher/rights receipt.","effect":"Version the authority index and rerun independent Safety; do not mutate v2."},
+    {"falsification_condition_id":"C96-V2-FAL-003","condition":"Fresh exact-head Safety produces any unsafe accept, false reject, untyped error, identity drift, or FD growth.","effect":"Reject v2 and preserve the reproduction."}
+  ],
+  "unresolved_dependencies": [
+    "Fresh independent exact-head Safety review of the published v2 candidate.",
+    "Genuine immutable SB-to-SRC shared-key authority for all four bodies.",
+    "Independent publisher-authenticated second acquisition bound to exact raw bytes.",
+    "Source-specific republication-rights determination before any raw-body publication.",
+    "Metrology replay only after Safety passes the exact published head."
+  ],
+  "artifact_identities": [
+    {"path":"repository-authority-index.v2.json","bytes":1119,"sha256":"20c0d16bfcd58a3031606fc1011f40414b9d5655851d2ee179056f00fc8f391d","git_blob":"882a185901e79fb96ac32cddf12e06e14a559f74"},
+    {"path":"authority-join.v2.json","bytes":2197,"sha256":"13287e17a4792478d295f93a763a6c5ad488c4affd6839dfc407416db6edc0eb","git_blob":"8ca704012488f90dfa0cb49240ca67ce8b8a01ff"},
+    {"path":"rights-matrix.v2.json","bytes":2826,"sha256":"b7db2dd4e42ccbbe934ed6f24e22b10f254dd70e3e8ca308df6b8fa099fafeac","git_blob":"02f7019b7c5077644706cb17737b8bdca5167e7c"},
+    {"path":"cases.v2.json","bytes":619,"sha256":"b021d041de533dd86c34065a81fd3e0d6f1e7575db7bdb026e9c57eeb3074cb6","git_blob":"42a03abe23554530908e2de82fae30cf070b7ef0"},
+    {"path":"preserved-rejections.json","bytes":566,"sha256":"4ef387943d2f1f63111b5d15f177be1c528496a6848525828dc8a6e8929d9b5e","git_blob":"809064a84aede7c00c2c681ccc6236cf54b151ad"},
+    {"path":"validate_authority_join_v2.py","bytes":22081,"sha256":"0c53214bb5d80bfd6819ddbd51489fa634fe298d188ac918f41f583c8964b08b","git_blob":"4f3996ae15c3438f82aad2e731f67342a9ad71f3"},
+    {"path":"run-1.json","bytes":16938,"sha256":"8ad3480c2ac58b989178334f552cbb49252a95d0bff3458aaea7202bb5bdeb8c","git_blob":"de5c886c923694f32306ddf87ca6b5ac6e6df510"},
+    {"path":"run-1.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","git_blob":"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"},
+    {"path":"run-2.json","bytes":16938,"sha256":"8ad3480c2ac58b989178334f552cbb49252a95d0bff3458aaea7202bb5bdeb8c","git_blob":"de5c886c923694f32306ddf87ca6b5ac6e6df510"},
+    {"path":"run-2.log","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","git_blob":"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"}
+  ]
+}

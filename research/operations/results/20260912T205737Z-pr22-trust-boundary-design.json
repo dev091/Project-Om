@@ -1,0 +1,46 @@
+{
+  "schema_version": "project-om.operations-result.v1",
+  "cycle_id": "20260912T205737Z",
+  "task_id": "phase1-brahma-water-trust-boundary-1/ai_for_science::principal_investigator",
+  "runtime_id": "20260912T205737Z-pr22-trust-boundary-design",
+  "status": "completed",
+  "disposition": "ARCHITECTURE_DEFINED_B01_LOADER_BLOCKED",
+  "started_from_operations_commit": "e7248e4cf5a4aeaa669712513551379031c88173",
+  "finished_at": "2026-09-12T21:12:57Z",
+  "repository": "dev091/Project-Om",
+  "target": {
+    "pr": 22,
+    "revision": "7ed090e40f0c3afd0246f72adfc92556e2c6ba39",
+    "tree": "17705a04a057e6551ab8f560589b62e6320a89a6",
+    "parent": "c60e3c73caf693f6698973698999481d97a4a042",
+    "state": "open_draft_unmerged"
+  },
+  "finding": "No predicate over the loader's current local Git/config/byte observations can distinguish a remotely published authority from a locally minted sibling. A two-layer gate using the existing authenticated GitHub connector plus independent local consistency is feasible without new credentials, but only the trusted controller may aggregate PASS.",
+  "mechanisms": {
+    "live_authenticated_github": "AVAILABLE_ONLY_IN_TRUSTED_ORCHESTRATION_BOUNDARY",
+    "pinned_key_detached_attestation": "UNAVAILABLE_NO_PREPINNED_KEY_OR_LIFECYCLE",
+    "github_artifact_attestation_oidc": "UNAVAILABLE_NO_ATTESTATION_WORKFLOW_PERMISSION_OR_PLAN_EVIDENCE",
+    "two_layer_external_remote_plus_local_loader": "RECOMMENDED_AVAILABLE_FOR_COUNCIL_GATE"
+  },
+  "gate_state": {
+    "pr22_trust": "REJECTED",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "missing_source_bodies": "UNAVAILABLE_UNVERIFIED"
+  },
+  "published_candidate": null,
+  "tests_executed": "architecture-only read-only task; prior Cycle61 33/49 independent invalid rejected with 16 unsafe accepts remains authoritative",
+  "next_ready_task": "Separately versioned B02/B03 filesystem hardening: authenticated Git-mode comparison and descriptor-relative no-symlink traversal for every target and authority path; then fresh independent Safety. B01 requires the two-layer trusted controller per this interface or explicit new trust-root authority.",
+  "artifacts": [
+    "DECISION.md",
+    "trusted-pr-verifier.v1.schema.json",
+    "threat-matrix.json",
+    "TEST-PLAN.md",
+    "source-provenance.json",
+    "terminal.log",
+    "SHA256SUMS"
+  ],
+  "claims_not_made": ["CI success", "scientific certification", "physical execution", "Vishnu clearance", "Mahesh clearance", "Phase 1 exit"]
+}
+

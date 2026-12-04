@@ -1,0 +1,175 @@
+{
+  "artifact_status": "PROPOSAL_NOT_INTEGRATED",
+  "checks": [
+    {
+      "check_id": "JSON-CONTRACT",
+      "evidence": "acceptance_contract.json parsed",
+      "status": "PASS"
+    },
+    {
+      "check_id": "JSON-MATRIX",
+      "evidence": "acceptance_matrix.json parsed",
+      "status": "PASS"
+    },
+    {
+      "check_id": "JSON-VALID-EXAMPLE",
+      "evidence": "valid_current_candidate.json parsed",
+      "status": "PASS"
+    },
+    {
+      "check_id": "JSON-MANIFEST",
+      "evidence": "run_manifest.json parsed",
+      "status": "PASS"
+    },
+    {
+      "check_id": "MANIFEST-BINDING",
+      "evidence": {
+        "artifacts_verified": 11
+      },
+      "status": "PASS"
+    },
+    {
+      "check_id": "MATRIX-SEMANTICS",
+      "evidence": {
+        "FAIL": 11,
+        "PARTIAL": 6,
+        "PASS": 15,
+        "freeze_required_not_PASS": 17,
+        "total": 32
+      },
+      "status": "PASS"
+    },
+    {
+      "check_id": "ACTUAL-VISHNU-MAHESH",
+      "evidence": {
+        "mahesh": {
+          "decision": "ALLOW_SIMULATION",
+          "physical_execution": false
+        },
+        "vishnu": {
+          "deviations": [
+            "Verification rules are not yet implemented."
+          ],
+          "passed": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "check_id": "VALID-CURRENT-CANDIDATE",
+      "evidence": "accepted as conservative proposal",
+      "status": "PASS"
+    },
+    {
+      "check_id": "INVALID-EXAMPLES",
+      "evidence": [
+        {
+          "detail": "isotope/energy/process unknowns must remain exact and unresolved",
+          "example": "invalid_energy_promotion.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        },
+        {
+          "detail": "conformity requires complete uncertainty",
+          "example": "invalid_false_conformity.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        },
+        {
+          "detail": "decision tiers differ from conservative contract",
+          "example": "invalid_false_freeze.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        },
+        {
+          "detail": "quantities.Q-MASS-IN.value must be a finite base-10 string",
+          "example": "invalid_nonfinite.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        },
+        {
+          "detail": "decision tiers differ from conservative contract",
+          "example": "invalid_physical_promotion.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        },
+        {
+          "detail": "declared Vishnu result differs from actual invocation",
+          "example": "invalid_vishnu_override.json",
+          "expectation_met": true,
+          "expected": "REJECT",
+          "observed": "REJECT"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check_id": "UNCERTAINTY-COVARIANCE-RECOMPUTE",
+      "evidence": {
+        "inconsistent_case_rejected": true,
+        "valid_combined_standard_uncertainty": "0.08"
+      },
+      "status": "PASS"
+    },
+    {
+      "check_id": "PRIOR-SHA256SUMS",
+      "evidence": [
+        {
+          "directory": "cycle27/metrology_theory_c27",
+          "entries": 4,
+          "failures": []
+        },
+        {
+          "directory": "cycle28/metrology_compute_c28",
+          "entries": 5,
+          "failures": []
+        },
+        {
+          "directory": "cycle29/metrology_experimental_c29",
+          "entries": 5,
+          "failures": []
+        },
+        {
+          "directory": "cycle30/metrology_lit_c30",
+          "entries": 5,
+          "failures": []
+        },
+        {
+          "directory": "cycle30/metrology_skeptic_c30",
+          "entries": 6,
+          "failures": []
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "check_id": "COUNCIL-CONFIGURATION",
+      "evidence": {
+        "logical_roles": 104,
+        "roles_per_team": 8,
+        "teams": 13
+      },
+      "status": "PASS"
+    }
+  ],
+  "decision": "PASS",
+  "run_id": "20260911T150349Z-metrology-synthesis",
+  "schema_version": "1.0.0",
+  "scope": "focused digital checks only; no full repository gate, network, package install, HIL or physical action",
+  "summary": {
+    "checks_failed": 0,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "invalid_examples_rejected": 6,
+    "invalid_examples_total": 6,
+    "physical_actions": 0,
+    "prior_sha256_entries_checked": 25,
+    "prior_sha256_failures": 0
+  },
+  "task_id": "phase1-initial/metrology_verification::synthesizer"
+}

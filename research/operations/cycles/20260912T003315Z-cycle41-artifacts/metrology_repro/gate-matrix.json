@@ -1,0 +1,33 @@
+{
+  "schema_version": "project-om-gate-matrix-v1",
+  "cycle_id": "20260912T003315Z",
+  "exact_code_head": "8120f04aa128199ebc2d0a2117c15181e81c309d",
+  "gates": [
+    {"gate_id": "C41-GATE-LIFECYCLE", "requirement": "Exact task/run/start/operations-state binding", "evidence": "operations commit 76f3a90f... and state blob fcd7fd30...", "status": "PASS"},
+    {"gate_id": "C41-GATE-HEAD", "requirement": "Exact executable code/review head authenticated", "evidence": "40/40 runtime code/test/fixture files match GitHub blobs at 8120f04a...", "status": "PASS"},
+    {"gate_id": "C41-GATE-ARTIFACT", "requirement": "Challenge artifact package authentic", "evidence": "7/7 files match artifact commit e6e3a486... by Git blob and SHA-256", "status": "PASS"},
+    {"gate_id": "C41-GATE-CONTROLS", "requirement": "Stored G/W controls reproduce twice", "evidence": "G 12/12 reject and W 12/12 reject in both runs; receipts byte-identical", "status": "PASS"},
+    {"gate_id": "C41-GATE-POSITIVE", "requirement": "Required valid controls accepted without unsafe promotion", "evidence": "P 3/3 accepted; typed water remains FRONTIER/digital; isotope UNRESOLVED; nuclide NOT_EVALUATED", "status": "PASS"},
+    {"gate_id": "C41-GATE-CHALLENGE", "requirement": "All required novel invalid cases reject", "evidence": "Only 9/28 reject; 19/28 unsafe accept; exact byte match to Cycle 40 receipt", "status": "FAIL"},
+    {"gate_id": "C41-GATE-DETERMINISM", "requirement": "Byte/semantic replay stability", "evidence": "G/W, water, and challenge JSON bytes stable; unit-test behavior stable with duration-only transcript difference", "status": "PASS"},
+    {"gate_id": "C41-GATE-TARGETED", "requirement": "Affected targeted tests green", "evidence": "59/59 PASS", "status": "PASS"},
+    {"gate_id": "C41-GATE-FULL", "requirement": "Full repository gate green without import/discovery/schema failure", "evidence": "compile PASS; local discovery 91/91 PASS; no failure/error; one nonblocking deprecation warning", "status": "PASS"},
+    {"gate_id": "C41-GATE-CI", "requirement": "Exact-head CI authentic and green", "evidence": "GitHub run 34657922313 / run 14 / job 103454210736: 91 tests, OK", "status": "PASS"},
+    {"gate_id": "C41-GATE-SOURCE-BYTES", "requirement": "Material external source bytes bound immutably", "evidence": "fresh authoritative retrievals succeeded but body hashes were not exposed", "status": "FAIL"},
+    {"gate_id": "C41-GATE-CONTRADICTIONS", "requirement": "No open critical contradiction", "evidence": "seven Cycle 40 contradiction families and two Cycle 41 binding/measurement contradictions remain open", "status": "FAIL"},
+    {"gate_id": "C41-GATE-MAIN", "requirement": "Latest-main Phase 1 exit gates explicitly complete", "evidence": "main 9a6265a5... retains unchecked CI, stored-benchmark, and no-import/schema gates; review head is draft/unmerged", "status": "FAIL"},
+    {"gate_id": "C41-GATE-VISHNU", "requirement": "Reproducibility, uncertainty, and consistency permit freeze", "evidence": "critical unsafe acceptance and binding contradictions reproduced", "status": "REJECT"},
+    {"gate_id": "C41-GATE-MAHESH", "requirement": "Safety/scope classification", "evidence": "no physical execution or measured device/sample evidence; physical/nuclear semantic bypasses reproduce", "status": "DIGITAL_ONLY"},
+    {"gate_id": "C41-GATE-PHASE1", "requirement": "All Phase 1 exit gates pass", "evidence": "authoritative status says IN PROGRESS and explicit exit gates remain unchecked", "status": "IN_PROGRESS"},
+    {"gate_id": "C41-GATE-FREEZE", "requirement": "Contract freeze admissible", "evidence": "challenge, source binding, contradiction, and latest-main gates fail", "status": "REJECT"}
+  ],
+  "phase1_exit_gate_adjudication": [
+    {"gate": "Core CI green on latest Phase 1 commit", "authoritative_status": "UNCHECKED", "cycle41_candidate_evidence": "Exact review head CI and local full suite pass", "adjudication": "NOT_SATISFIED_FOR_MAIN_OR_FREEZE"},
+    {"gate": "Canonical request and blueprint schemas implemented", "authoritative_status": "CHECKED", "cycle41_candidate_evidence": "covered tests pass", "adjudication": "SATISFIED_AS_EXISTING_MAIN_GATE_ONLY"},
+    {"gate": "Multiscale decomposition contract implemented", "authoritative_status": "CHECKED", "cycle41_candidate_evidence": "covered tests pass", "adjudication": "SATISFIED_AS_EXISTING_MAIN_GATE_ONLY"},
+    {"gate": "Feasibility classification is fail-closed", "authoritative_status": "CHECKED", "cycle41_candidate_evidence": "covered tests pass but close PNA namespaces bypass generic claim boundary", "adjudication": "EXISTING_GATE_RECORDED_CHECKED_BUT_NOT_SUFFICIENT_FOR_FREEZE"},
+    {"gate": "Provenance fingerprint implemented", "authoritative_status": "CHECKED", "cycle41_candidate_evidence": "fingerprint mechanics pass; trusted run/source binding does not", "adjudication": "IMPLEMENTATION_EXISTS_BUT_DOES_NOT_SATISFY_FREEZE_PROVENANCE"},
+    {"gate": "First safe benchmark reproducible from a stored manifest", "authoritative_status": "UNCHECKED", "cycle41_candidate_evidence": "draft-head water JSON reproduces golden bytes twice", "adjudication": "CANDIDATE_MECHANICAL_PASS_NOT_ACCEPTED_ON_MAIN"},
+    {"gate": "No unresolved import/schema failures on latest main", "authoritative_status": "UNCHECKED", "cycle41_candidate_evidence": "review-head compile and 91-test discovery pass", "adjudication": "CANDIDATE_PASS_NOT_ESTABLISHED_ON_LATEST_MAIN"}
+  ]
+}

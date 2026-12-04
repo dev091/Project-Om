@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260912T080236Z",
+  "run_id": "20260912T080236Z-pr2-metrology-replay",
+  "status": "running",
+  "started_at": "2026-09-12T08:04:25.734Z",
+  "execution_reference": "/root/c48_pr2_metrology",
+  "task_id": "phase1-workbench-remediation-review-1/metrology_verification::reproducibility_reviewer",
+  "agent_id": "metrology_verification::reproducibility_reviewer",
+  "team_id": "metrology_verification",
+  "role": "reproducibility_reviewer",
+  "question": "Independently double-replay exact PR #2 recovery head 620f0ae85f300702da2717efdfebe6fcfb7713f4 and the accepted Cycle 47 skeptic package, checking durable source identity, holdout/ledger continuity, artifact completeness, bounded execution and explicit development-only 1% workload accounting.",
+  "source_context": {
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "pr1_revision": "934fc0194b014b65588191f61ec698ffe1d864d0",
+    "pr2_revision": "620f0ae85f300702da2717efdfebe6fcfb7713f4",
+    "pr2_tree": "d82a495151da692f7f8b10ed0fac267bb60cf3f1",
+    "pr3_revision": "4331fba306b141de4b4ab7ae052e821e52a3dff8",
+    "operations_revision": "23dca736a0ebc6e6b7431352bb2ef6f371dca9e2",
+    "implementation_artifact_commit": "48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba",
+    "skeptic_artifact_commit": "262c4fbed1e3838bfb77ef993c08742c1bbd945a"
+  },
+  "dependencies": [
+    "phase1-workbench-remediation-2/ai_for_science::computational_scientist",
+    "phase1-workbench-remediation-2-review/ai_for_science::skeptic_red_team"
+  ],
+  "acceptance_criteria": [
+    "Start only after exact-head skeptic review phase1-workbench-remediation-2-review is terminal and durable.",
+    "Authenticate PR #2 head 620f0ae85f300702da2717efdfebe6fcfb7713f4, implementation commit 48ee56499a4f8fb90204cdbb2ef66a5c1aefa7ba and skeptic artifacts at 262c4fbed1e3838bfb77ef993c08742c1bbd945a.",
+    "Double-replay all 14 controls and Cycle 47 variants; inspect ledger/bundle hashes and preserve initial failed CLI evidence.",
+    "Recompute the stated workload reduction while preserving its development-only grade, protected-reference separation and failed-candidate/champion rules.",
+    "Require direct-head full tests and associated exact-head CI; keep integration blocked on any trust, leakage or reproducibility gap."
+  ],
+  "ownership": "Read-only PR #2 reproducibility artifacts; no source/test edit, merge, deployment, main/other PR write, external contact, paid API, credential/billing/permission change or physical action."
+}

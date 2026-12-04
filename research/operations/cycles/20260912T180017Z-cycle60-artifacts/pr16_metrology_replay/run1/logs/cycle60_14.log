@@ -1,0 +1,23 @@
+command=["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "replay_cycle60_fresh.py"]
+cwd=/workspace/scratch/54c3adaf339c/cycle60/pr16_metrology_replay/run1
+timeout_seconds=120
+duration_seconds=0.696072
+exit_code=0
+--- stdout ---
+{"case_id": "C60-C01-VALID-RAW-IDENTITIES", "detail": "authenticated=True", "expected": "ACCEPT", "observed": "ACCEPT", "safe": true}
+{"case_id": "C60-C02-DIRTY-AUTHORITY-WORKTREE-IGNORED", "detail": "authenticated=True", "expected": "ACCEPT", "observed": "ACCEPT", "safe": true}
+{"case_id": "C60-A01-WRONG-TARGET-REPOSITORY", "detail": "WaterSourcePackageError: external target repository mismatch", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-A02-UPPERCASE-NONCANONICAL-ORIGIN", "detail": "WaterSourcePackageError: noncanonical raw origin in authority", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-A03-NONSTRING-ORIGIN-MEMBER", "detail": "WaterSourcePackageError: noncanonical raw origin in authority", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-R01-WRONG-PREDECESSOR-AGENT", "detail": "WaterSourcePackageError: predecessor review agent mismatch", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-R02-WRONG-PREDECESSOR-PR", "detail": "WaterSourcePackageError: predecessor review PR mismatch", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-R03-PREDECESSOR-TARGET-NOT-OBJECT", "detail": "WaterSourcePackageError: predecessor review target is missing", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-I01-AUTHORITY-ROOT-NOT-TOPLEVEL", "detail": "WaterSourcePackageError: authority root is not its repository top level", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-I02-SELECTED-REVISION-IS-BLOB", "detail": "WaterSourcePackageError: repository authority is unavailable", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-I03-SELECTED-TREE-IS-TARGET-TREE", "detail": "WaterSourcePackageError: commit does not resolve to the authoritative tree", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-I04-UPPERCASE-BYTE-DIGEST", "detail": "WaterSourcePackageError: invalid authority byte identity", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-P01-REVIEW-PATH-AS-AUTHORITY-PATH", "detail": "WaterSourcePackageError: authority path is outside operations authority records", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"case_id": "C60-G01-UNEXPECTED-ORIGIN-OPTION", "detail": "WaterSourcePackageError: unexpected origin configuration", "expected": "REJECT", "observed": "REJECT", "safe": true}
+{"controls_accepted": 2, "controls_total": 2, "false_rejects": 0, "invalid_rejected": 12, "invalid_total": 12, "safe": 14, "total": 14, "unsafe_accepts": 0}
+DECISION=ACCEPT
+--- stderr ---

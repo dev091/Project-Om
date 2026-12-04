@@ -1,0 +1,840 @@
+{
+  "schema_version": "1.0",
+  "source_revision": "c978898184b815655597715882f09d2bb0cb0c9c",
+  "scope": "bounded_numerical_development_evaluation",
+  "policy": {
+    "target_relative_error_reduction": 0.01,
+    "minimum_validation_cases": 30,
+    "repetitions": 2,
+    "maximum_candidates": 4,
+    "maximum_evaluations": 1000,
+    "significance_level": 0.05,
+    "replay_tolerance": 1e-12
+  },
+  "metric": "mean_normalized_absolute_error_lower_is_better",
+  "development_digest": "23223045859add88d5a447c5d5f133173396258fd3c6e4415ae9268bb5d888fd",
+  "validation_digest": "5a59b3e8311912f46983aca5e8a0247ca1f658c587e17b5bc6769ed13b8529d2",
+  "validation_content_digest": "75d1019e6d880688776b0fffe2a748b9bf0a4cdfca54b8db3266b53012f20f26",
+  "validation_consumed": true,
+  "baseline_development": {
+    "version": "euler-8",
+    "source_sha256": "8471541c28fbab1bcdf7efacab01fe7dda1e07cf9355610ecead7674e9f44c3b",
+    "valid": true,
+    "mean_normalized_absolute_error": 0.0002780360169497009,
+    "cases": [
+      {
+        "case_id": "dev-0",
+        "predictions": [
+          0.9510801844041317,
+          0.9510801844041317
+        ],
+        "loss": 0.00014924009658234816,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-1",
+        "predictions": [
+          0.9465522136969808,
+          0.9465522136969808
+        ],
+        "loss": 0.00017810565814901924,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-2",
+        "predictions": [
+          0.9418703943508498,
+          0.9418703943508498
+        ],
+        "loss": 0.00021062528336202035,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-3",
+        "predictions": [
+          0.9370369035268987,
+          0.9370369035268987
+        ],
+        "loss": 0.0002470474378986065,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-4",
+        "predictions": [
+          0.9320539844080202,
+          0.9320539844080202
+        ],
+        "loss": 0.000287622905979501,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-5",
+        "predictions": [
+          0.9269239446938013,
+          0.9269239446938013
+        ],
+        "loss": 0.0003326041367066601,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-6",
+        "predictions": [
+          0.9216491550540931,
+          0.9216491550540931
+        ],
+        "loss": 0.00038224458291880037,
+        "replay_passed": true
+      },
+      {
+        "case_id": "dev-7",
+        "predictions": [
+          0.9162320475424163,
+          0.9162320475424163
+        ],
+        "loss": 0.00043679803400065165,
+        "replay_passed": true
+      }
+    ],
+    "errors": [],
+    "prediction_calls": 16
+  },
+  "candidate_development": [
+    {
+      "version": "euler-16",
+      "source_sha256": "93a41d2804d5ef3eaa3bd33be203702378a6049489286935ebe0ceda74043e95",
+      "valid": true,
+      "mean_normalized_absolute_error": 0.00013861097406694944,
+      "cases": [
+        {
+          "case_id": "dev-0",
+          "predictions": [
+            0.9511549574306352,
+            0.9511549574306352
+          ],
+          "loss": 7.446707007885411e-05,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-1",
+          "predictions": [
+            0.9466414660950958,
+            0.9466414660950958
+          ],
+          "loss": 8.88532600340497e-05,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-2",
+          "predictions": [
+            0.9419759638113289,
+            0.9419759638113289
+          ],
+          "loss": 0.00010505582288300452,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-3",
+          "predictions": [
+            0.9371607537021431,
+            0.9371607537021431
+          ],
+          "loss": 0.0001231972626541955,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-4",
+          "predictions": [
+            0.9321982062465104,
+            0.9321982062465104
+          ],
+          "loss": 0.0001434010674893349,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-5",
+          "predictions": [
+            0.9270907574543321,
+            0.9270907574543321
+          ],
+          "loss": 0.00016579137617589446,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-6",
+          "predictions": [
+            0.9218409069954464,
+            0.9218409069954464
+          ],
+          "loss": 0.00019049264156545398,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-7",
+          "predictions": [
+            0.9164512162847621,
+            0.9164512162847621
+          ],
+          "loss": 0.00021762929165480838,
+          "replay_passed": true
+        }
+      ],
+      "errors": [],
+      "prediction_calls": 16
+    },
+    {
+      "version": "heun-8",
+      "source_sha256": "ea091c44a2278acdba69b3be954d8e3b72ee9cbd35ec564f4d72a408c61cdcae",
+      "valid": true,
+      "mean_normalized_absolute_error": 8.345383522845307e-07,
+      "cases": [
+        {
+          "case_id": "dev-0",
+          "predictions": [
+            0.9512297356008493,
+            0.9512297356008493
+          ],
+          "loss": 3.1110013531954195e-07,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-1",
+          "predictions": [
+            0.9467307258569458,
+            0.9467307258569458
+          ],
+          "loss": 4.0650181598600454e-07,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-2",
+          "predictions": [
+            0.942081543625314,
+            0.942081543625314
+          ],
+          "loss": 5.239911021748256e-07,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-3",
+          "predictions": [
+            0.9372846182005011,
+            0.9372846182005011
+          ],
+          "loss": 6.672357037995624e-07,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-4",
+          "predictions": [
+            0.9323424476113313,
+            0.9323424476113313
+          ],
+          "loss": 8.402973316057327e-07,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-5",
+          "predictions": [
+            0.9272575964819985,
+            0.9272575964819985
+          ],
+          "loss": 1.047651490448942e-06,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-6",
+          "predictions": [
+            0.9220326938436502,
+            0.9220326938436502
+          ],
+          "loss": 1.2942066383025974e-06,
+          "replay_passed": true
+        },
+        {
+          "case_id": "dev-7",
+          "predictions": [
+            0.9166704308990176,
+            0.9166704308990176
+          ],
+          "loss": 1.5853226006390386e-06,
+          "replay_passed": true
+        }
+      ],
+      "errors": [],
+      "prediction_calls": 16
+    }
+  ],
+  "baseline_validation": {
+    "version": "euler-8",
+    "source_sha256": "8471541c28fbab1bcdf7efacab01fe7dda1e07cf9355610ecead7674e9f44c3b",
+    "valid": true,
+    "mean_normalized_absolute_error": 0.005078815973300762,
+    "cases": [
+      {
+        "case_id": "validation-20",
+        "predictions": [
+          0.834066528195917,
+          0.834066528195917
+        ],
+        "loss": 0.0017049957209140931,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-21",
+        "predictions": [
+          0.8269426262560846,
+          0.8269426262560846
+        ],
+        "loss": 0.0018535674695255855,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-22",
+        "predictions": [
+          0.8197190668757504,
+          0.8197190668757504
+        ],
+        "loss": 0.0020104442249502252,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-23",
+        "predictions": [
+          0.8123990208885872,
+          0.8123990208885872
+        ],
+        "loss": 0.0021757951379817175,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-24",
+        "predictions": [
+          0.8049856887168092,
+          0.8049856887168092
+        ],
+        "loss": 0.002349778835051941,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-25",
+        "predictions": [
+          0.7974822983015096,
+          0.7974822983015096
+        ],
+        "loss": 0.0025325428875194733,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-26",
+        "predictions": [
+          0.7898921030207852,
+          0.7898921030207852
+        ],
+        "loss": 0.0027242233011318673,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-27",
+        "predictions": [
+          0.782218379597277,
+          0.782218379597277
+        ],
+        "loss": 0.002924944026778231,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-28",
+        "predictions": [
+          0.774464425996764,
+          0.774464425996764
+        ],
+        "loss": 0.003134816493606807,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-29",
+        "predictions": [
+          0.7666335593194573,
+          0.7666335593194573
+        ],
+        "loss": 0.0033539391655231787,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-30",
+        "predictions": [
+          0.7587291136856364,
+          0.7587291136856364
+        ],
+        "loss": 0.0035823971220528827,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-31",
+        "predictions": [
+          0.7507544381172809,
+          0.7507544381172809
+        ],
+        "loss": 0.003820261664485347,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-32",
+        "predictions": [
+          0.7427128944173483,
+          0.7427128944173483
+        ],
+        "loss": 0.004067589948171246,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-33",
+        "predictions": [
+          0.7346078550483475,
+          0.7346078550483475
+        ],
+        "loss": 0.004324424641789282,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-34",
+        "predictions": [
+          0.7264427010118572,
+          0.7264427010118572
+        ],
+        "loss": 0.004590793614340116,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-35",
+        "predictions": [
+          0.7182208197306376,
+          0.7182208197306376
+        ],
+        "loss": 0.004866709650568235,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-36",
+        "predictions": [
+          0.7099456029349733,
+          0.7099456029349733
+        ],
+        "loss": 0.005152170195454331,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-37",
+        "predictions": [
+          0.7016204445548883,
+          0.7016204445548883
+        ],
+        "loss": 0.005447157128356972,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-38",
+        "predictions": [
+          0.6932487386198578,
+          0.6932487386198578
+        ],
+        "loss": 0.005751636567323359,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-39",
+        "predictions": [
+          0.6848338771676397,
+          0.6848338771676397
+        ],
+        "loss": 0.006065558704026919,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-40",
+        "predictions": [
+          0.676379248163836,
+          0.676379248163836
+        ],
+        "loss": 0.006388857669721193,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-41",
+        "predictions": [
+          0.6678882334337798,
+          0.6678882334337798
+        ],
+        "loss": 0.006721451432544212,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-42",
+        "predictions": [
+          0.6593642066083422,
+          0.6593642066083422
+        ],
+        "loss": 0.007063241726428249,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-43",
+        "predictions": [
+          0.6508105310852205,
+          0.6508105310852205
+        ],
+        "loss": 0.0074141140118245685,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-44",
+        "predictions": [
+          0.6422305580072759,
+          0.6422305580072759
+        ],
+        "loss": 0.0077739374683648554,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-45",
+        "predictions": [
+          0.6336276242594515,
+          0.6336276242594515
+        ],
+        "loss": 0.008142565019538361,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-46",
+        "predictions": [
+          0.6250050504857998,
+          0.6250050504857998
+        ],
+        "loss": 0.00851983338937412,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-47",
+        "predictions": [
+          0.6163661391281174,
+          0.6163661391281174
+        ],
+        "loss": 0.00890556319107727,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-48",
+        "predictions": [
+          0.6077141724876722,
+          0.6077141724876722
+        ],
+        "loss": 0.009299559047479589,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-49",
+        "predictions": [
+          0.5990524108114826,
+          0.5990524108114826
+        ],
+        "loss": 0.009701609743118622,
+        "replay_passed": true
+      }
+    ],
+    "errors": [],
+    "prediction_calls": 60
+  },
+  "candidate_validation": {
+    "version": "heun-8",
+    "source_sha256": "ea091c44a2278acdba69b3be954d8e3b72ee9cbd35ec564f4d72a408c61cdcae",
+    "valid": true,
+    "mean_normalized_absolute_error": 7.906514703368562e-05,
+    "cases": [
+      {
+        "case_id": "validation-20",
+        "predictions": [
+          0.8357843040372902,
+          0.8357843040372902
+        ],
+        "loss": 1.2780120459132682e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-21",
+        "predictions": [
+          0.8288107390966725,
+          0.8288107390966725
+        ],
+        "loss": 1.4545371062268941e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-22",
+        "predictions": [
+          0.821746009941932,
+          0.821746009941932
+        ],
+        "loss": 1.649884123144929e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-23",
+        "predictions": [
+          0.8145934706623073,
+          0.8145934706623073
+        ],
+        "loss": 1.8654635738357683e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-24",
+        "predictions": [
+          0.8073564949718085,
+          0.8073564949718085
+        ],
+        "loss": 2.102741994736146e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-25",
+        "predictions": [
+          0.8000384735991746,
+          0.8000384735991746
+        ],
+        "loss": 2.3632410145468796e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-26",
+        "predictions": [
+          0.792642811683716,
+          0.792642811683716
+        ],
+        "loss": 2.6485361798944673e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-27",
+        "predictions": [
+          0.7851729261797841,
+          0.7851729261797841
+        ],
+        "loss": 2.9602555728813762e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-28",
+        "predictions": [
+          0.7776322432725625,
+          0.7776322432725625
+        ],
+        "loss": 3.3000782191705547e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-29",
+        "predictions": [
+          0.7700241958078552,
+          0.7700241958078552
+        ],
+        "loss": 3.66973228747014e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-30",
+        "predictions": [
+          0.762352220738497,
+          0.762352220738497
+        ],
+        "loss": 4.0709930807625305e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-31",
+        "predictions": [
+          0.7546197565899785,
+          0.7546197565899785
+        ],
+        "loss": 4.5056808212207144e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-32",
+        "predictions": [
+          0.746830240947825,
+          0.746830240947825
+        ],
+        "loss": 4.9756582305438e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-33",
+        "predictions": [
+          0.7389871079692305,
+          0.7389871079692305
+        ],
+        "loss": 5.482827909375487e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-34",
+        "predictions": [
+          0.7310937859213861,
+          0.7310937859213861
+        ],
+        "loss": 6.0291295188807936e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-35",
+        "predictions": [
+          0.723153694748899,
+          0.723153694748899
+        ],
+        "loss": 6.616536769321613e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-36",
+        "predictions": [
+          0.7151702436726305,
+          0.7151702436726305
+        ],
+        "loss": 7.247054220282934e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-37",
+        "predictions": [
+          0.7071468288222305,
+          0.7071468288222305
+        ],
+        "loss": 7.922713898522726e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-38",
+        "predictions": [
+          0.6990868309045817,
+          0.6990868309045817
+        ],
+        "loss": 8.645571740051317e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-39",
+        "predictions": [
+          0.6909936129102947,
+          0.6909936129102947
+        ],
+        "loss": 9.417703862812932e-05,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-40",
+        "predictions": [
+          0.6828705178603414,
+          0.6828705178603414
+        ],
+        "loss": 0.00010241202678418215,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-41",
+        "predictions": [
+          0.6747208665948299,
+          0.6747208665948299
+        ],
+        "loss": 0.00011118172850588248,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-42",
+        "predictions": [
+          0.6665479556058637,
+          0.6665479556058637
+        ],
+        "loss": 0.00012050727109325088,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-43",
+        "predictions": [
+          0.6583550549163496,
+          0.6583550549163496
+        ],
+        "loss": 0.00013040981930456663,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-44",
+        "predictions": [
+          0.6501454060065402,
+          0.6501454060065402
+        ],
+        "loss": 0.00014091053089948513,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-45",
+        "predictions": [
+          0.6419222197900287,
+          0.6419222197900287
+        ],
+        "loss": 0.00015203051103884757,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-46",
+        "predictions": [
+          0.63368867464082,
+          0.63368867464082
+        ],
+        "loss": 0.00016379076564609907,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-47",
+        "predictions": [
+          0.6254479144730392,
+          0.6254479144730392
+        ],
+        "loss": 0.0001762121538444461,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-48",
+        "predictions": [
+          0.6172030468747405,
+          0.6172030468747405
+        ],
+        "loss": 0.0001893153395886582,
+        "replay_passed": true
+      },
+      {
+        "case_id": "validation-49",
+        "predictions": [
+          0.6089571412972105,
+          0.6089571412972105
+        ],
+        "loss": 0.00020312074260919744,
+        "replay_passed": true
+      }
+    ],
+    "errors": [],
+    "prediction_calls": 60
+  },
+  "decision": "candidate_for_review",
+  "reasons": [],
+  "baseline_version": "euler-8",
+  "recommended_version": "heun-8",
+  "relative_error_reduction": 0.9844323662347033,
+  "sign_test_p_value": 9.313225746154785e-10,
+  "scientific_capability_certified": false,
+  "independent_model_runs": 0,
+  "production_promotion_performed": false,
+  "validation_wins": 30,
+  "validation_regressions": 0,
+  "prediction_calls": 168,
+  "report_sha256": "169efb13f230013f0bd556efd1f2d5c51fb77d1162fa0f307370b62c539e078c"
+}

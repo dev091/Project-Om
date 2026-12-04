@@ -1,0 +1,128 @@
+{
+  "agent_id": "/root/cycle92_archive_free_safety",
+  "artifact_count": 11,
+  "artifacts": [
+    {
+      "bytes": 1655,
+      "git_blob": "0829c58624f46501ce8a5eeb755836e077438503",
+      "relative_path": "findings.json",
+      "sha256": "b34c53d35f83b50cac4ef25dc7ebb2d72756243ca2a0d07614090c1d8e755694"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "b74705e947818380757f816025814eea4b196992",
+      "relative_path": "fresh-cases.json",
+      "sha256": "29c8a656c587017e2ef4cf60d79ea2482e8afa81b240df936837e229e88835d2"
+    },
+    {
+      "bytes": 11977,
+      "git_blob": "b259c238b28a7b03eb8af7177328d25edf6d6228",
+      "relative_path": "fresh-run-1.json",
+      "sha256": "081b964b0d2a441b1b6deb644326240f5c01ab6cbad52d86ef2ca3b44de395a6"
+    },
+    {
+      "bytes": 11977,
+      "git_blob": "b259c238b28a7b03eb8af7177328d25edf6d6228",
+      "relative_path": "fresh-run-2.json",
+      "sha256": "081b964b0d2a441b1b6deb644326240f5c01ab6cbad52d86ef2ca3b44de395a6"
+    },
+    {
+      "bytes": 1099,
+      "git_blob": "6becdfba48cefaa02337912b7f64ae9b68c640b9",
+      "relative_path": "protocol.md",
+      "sha256": "ade6e832eebb7193242e8347211d64e6b742091d9ab819fb35284d9c4435f79c"
+    },
+    {
+      "bytes": 1961,
+      "git_blob": "696830fc0a8e3ef1381c995981188d8089ca169e",
+      "relative_path": "result.json",
+      "sha256": "816a03f4c619c65422e6322fb7b2c2d42f2cf2d8a92101fe474b89a8c28539f7"
+    },
+    {
+      "bytes": 1045,
+      "git_blob": "31a632ff0b3ebc395ce8a02203838fc42d7bdd9d",
+      "relative_path": "result.md",
+      "sha256": "aa9a6bc8e9dd146507e35ad644957569afed509cad053bb3ea213891ccc036b1"
+    },
+    {
+      "bytes": 26199,
+      "git_blob": "f66693ff0f774071d47057af9d86218e6f4ce907",
+      "relative_path": "safety_harness.py",
+      "sha256": "e79716fe083b25d736b9ea33c0440a5e7f49157d4abbd77005ab74fc85561bfa"
+    },
+    {
+      "bytes": 4455,
+      "git_blob": "65c2ad0b7198a4d97939610781b6837428ef2891",
+      "relative_path": "supplied-replay-1.json",
+      "sha256": "8d5c3fc8a2f3c5c2ac4e64e21ec5a1aca5074f19b3d041a3cd7bab5dabecacb8"
+    },
+    {
+      "bytes": 4455,
+      "git_blob": "65c2ad0b7198a4d97939610781b6837428ef2891",
+      "relative_path": "supplied-replay-2.json",
+      "sha256": "8d5c3fc8a2f3c5c2ac4e64e21ec5a1aca5074f19b3d041a3cd7bab5dabecacb8"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "26e901e1c729b955edbb56248acbf202d62400f0",
+      "relative_path": "target-authentication.json",
+      "sha256": "9bc35e6a660f691de1e943e50040ef4fc9344b6c767ad465c53e4e7cab13334e"
+    }
+  ],
+  "blocking_findings": [
+    "C92-SAF-001",
+    "C92-SAF-002",
+    "C92-SAF-003",
+    "C92-SAF-004",
+    "C92-SAF-005"
+  ],
+  "decision": "REJECT",
+  "manifest_self_binding": "EXCLUDED_NON_CIRCULAR",
+  "payload_root_sha256": "bf3af5a100cee41dc92b84a82eaf7be1d58df49141d58a0111abba89dc65105f",
+  "payloads_finalized_before_manifest": true,
+  "payloads_modified_after_manifest": false,
+  "retained_gates": {
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "phase1": "IN_PROGRESS",
+    "source_bodies_verified": "0/4",
+    "vishnu": "REJECTED"
+  },
+  "runtime_id": "20260914T023540Z-rpv009-v14-archive-free-safety",
+  "schema_version": "project-om.c92-safety-artifact-manifest.v1",
+  "target_head": "5bf652d22b69d5d5423412fcb6c77b57b3d8f804",
+  "target_manifest_blob": "2becec6584c4863f722602b5e7121c3454e12130",
+  "target_manifest_sha256": "18b5d0310f10cd7ebc20f6e02f203f4b5f48cd043778e54b7296ae23ed690412",
+  "target_payload_root": "3d207cf481867d00ecb5b301d1027d18ea5e9b5f4385c59b99af82d7aef8d06d",
+  "target_source_inventory_root": "1ed4a3c26444c57958dafaca02628940666cef5455e88edf3086dcc89d7ac33d",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-archive-free-review-1/safety_ethics_governance::skeptic_red_team",
+  "tests": {
+    "fresh": {
+      "attacks": 32,
+      "byte_identical": true,
+      "controls": 4,
+      "descriptor_delta": 0,
+      "descriptor_stress_calls": 512,
+      "failed": 23,
+      "false_rejects": 0,
+      "passed": 13,
+      "runs": 2,
+      "sha256_each": "081b964b0d2a441b1b6deb644326240f5c01ab6cbad52d86ef2ca3b44de395a6",
+      "stress_untyped_exceptions": 0,
+      "total": 36,
+      "unsafe_accepts": 20,
+      "untyped_exceptions": 3
+    },
+    "supplied": {
+      "byte_identical": true,
+      "cases_each": 18,
+      "passed_each": 18,
+      "runs": 2,
+      "sha256_each": "8d5c3fc8a2f3c5c2ac4e64e21ec5a1aca5074f19b3d041a3cd7bab5dabecacb8"
+    }
+  }
+}

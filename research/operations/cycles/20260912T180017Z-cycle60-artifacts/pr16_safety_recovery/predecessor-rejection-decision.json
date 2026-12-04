@@ -1,0 +1,27 @@
+{
+  "schema_version": "project-om-c58-pr14-decision-v1",
+  "task_status": "failed",
+  "disposition": "REJECT",
+  "candidate_pr": 14,
+  "candidate_revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+  "candidate_tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+  "reason": "PR14-B04 permits caller-constructed authority records to bypass operations authority and predecessor-result byte authentication; 8/8 fresh authority-invalid examples were accepted as authenticated.",
+  "confirmed_repairs": [
+    "Duplicate JSON members reject before materialization",
+    "Valid linked worktree resolves common repository config",
+    "Repository-local include/includeIf, pushurl, url.* rewrite, and noncanonical raw origin reject",
+    "Closed package and mutable source identities reject"
+  ],
+  "required_remediation": [
+    "Make the public validation entry point load the authority internally from immutable repository revision/tree/path/blob/SHA-256 inputs.",
+    "Do not accept a caller-constructible TargetAuthority instance as proof of authentication.",
+    "Add permanent regressions for all eight fresh invalid authority-object cases and preserve valid HTTPS, SSH, and linked-worktree controls."
+  ],
+  "phase1": "IN_PROGRESS",
+  "vishnu_freeze": "REJECTED",
+  "mahesh": "DIGITAL_ONLY",
+  "metrology": "BLOCKED_PENDING_SAFETY_ACCEPTANCE",
+  "scientific_capability": "NOT_CERTIFIED",
+  "physical_capability": "NOT_CERTIFIED",
+  "ci_success_claimed": false
+}

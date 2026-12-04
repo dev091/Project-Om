@@ -1,0 +1,264 @@
+from __future__ import annotations
+
+import copy
+import json
+import pathlib
+import unittest
+
+from src.council.source_mapping import MappingAuthorityError, validate_mapping
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+HERE = ROOT / "research/operations/cycles/20260914T215606Z-cycle111-artifacts/source_mapping"
+V4 = ROOT / "research/operations/cycles/20260915T010331Z-cycle114-artifacts/source_mapping_v4"
+MAPPING = (V4 / "shared-key-mapping.v4.json").read_bytes()
+WATER = (HERE / "water-reference.snapshot.json").read_bytes()
+ENVELOPE = (ROOT / "research/operations/cycles/20260914T024049Z-cycle93-artifacts/archive_free_remediation/envelope.json").read_bytes()
+RIGHTS = (HERE / "source-rights-ledger.snapshot.json").read_bytes()
+
+
+def encoded(value: dict) -> bytes:
+    return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+class SourceMappingTests(unittest.TestCase):
+    def validate(self, mapping=MAPPING, water=WATER, envelope=ENVELOPE, rights=RIGHTS):
+        return validate_mapping(
+            mapping,
+            water_reference_raw=water,
+            envelope_raw=envelope,
+            rights_raw=rights,
+        )
+
+    def rejected(self, mapping=MAPPING, water=WATER, envelope=ENVELOPE, rights=RIGHTS):
+        with self.assertRaises(MappingAuthorityError):
+            self.validate(mapping, water, envelope, rights)
+
+    def test_positive_is_mapping_only(self):
+        decision = self.validate()
+        self.assertEqual(4, decision.accepted_mappings)
+        self.assertEqual(0, decision.publisher_authenticated_first_acquisitions)
+        self.assertEqual(0, decision.publisher_authenticated_second_acquisitions)
+        self.assertEqual(0, decision.source_bodies_authenticated)
+        self.assertEqual(0, decision.raw_bodies_published)
+        self.assertEqual("IN_PROGRESS", decision.phase1)
+
+    def test_mapping_order_is_not_authority(self):
+        value = json.loads(MAPPING)
+        value["mapping_records"].reverse()
+        self.assertEqual(4, self.validate(encoded(value)).accepted_mappings)
+
+    def test_missing_and_duplicate_mapping_records_rejected(self):
+        value = json.loads(MAPPING)
+        value["mapping_records"].pop()
+        self.rejected(encoded(value))
+        value = json.loads(MAPPING)
+        value["mapping_records"].append(copy.deepcopy(value["mapping_records"][0]))
+        self.rejected(encoded(value))
+
+    def test_non_bijective_and_unknown_ids_rejected(self):
+        for field, replacement in [
+            ("body_id", "SB-001"),
+            ("source_id", "SRC-WAT-001"),
+            ("shared_key", "WATER-SOURCE-BINDING-001"),
+            ("body_id", "SB-999"),
+            ("source_id", "SRC-WAT-999"),
+        ]:
+            value = json.loads(MAPPING)
+            value["mapping_records"][1][field] = replacement
+            self.rejected(encoded(value))
+
+    def test_swapped_urls_and_sources_rejected(self):
+        for a, b, field in [(0, 1, "canonical_url"), (0, 1, "source_id")]:
+            value = json.loads(MAPPING)
+            value["mapping_records"][a][field], value["mapping_records"][b][field] = (
+                value["mapping_records"][b][field], value["mapping_records"][a][field]
+            )
+            self.rejected(encoded(value))
+
+    def test_closed_schema_rejects_caller_flags_and_labels(self):
+        for field, payload in [
+            ("authenticated", True),
+            ("http_status", 200),
+            ("display_label", "water"),
+            ("local_positive_control", True),
+        ]:
+            value = json.loads(MAPPING)
+            value["mapping_records"][0][field] = payload
+            self.rejected(encoded(value))
+
+    def test_authority_identity_drift_rejected(self):
+        changes = [
+            ("commit", "main"),
+            ("path", "../water_reference.json"),
+            ("git_blob", "0" * 40),
+            ("bytes", 1),
+            ("sha256", "0" * 64),
+            ("mode", "120000"),
+            ("object_type", "tree"),
+        ]
+        for field, replacement in changes:
+            value = json.loads(MAPPING)
+            value["authority_records"][0][field] = replacement
+            self.rejected(encoded(value))
+
+    def test_upstream_source_bytes_and_url_drift_rejected(self):
+        water = json.loads(WATER)
+        water["sources"][0]["url"] = water["sources"][1]["url"]
+        self.rejected(water=encoded(water))
+        self.rejected(water=WATER + b" ")
+
+    def test_body_slot_must_remain_unavailable_unverified(self):
+        for field, replacement in [
+            ("body_evidence_present", True),
+            ("status", "AUTHENTICATED"),
+        ]:
+            envelope = json.loads(ENVELOPE)
+            envelope["source_bodies"][0][field] = replacement
+            self.rejected(envelope=encoded(envelope))
+
+    def test_rights_must_preserve_absent_body_and_authentication(self):
+        changes = [
+            ("body_id", "SB-001"),
+            ("immutable_binding_complete", True),
+            ("first_acquisition", "PUBLISHER_AUTHENTICATED"),
+            ("independent_second_acquisition", "PRESENT"),
+        ]
+        for field, replacement in changes:
+            rights = json.loads(RIGHTS)
+            rights["sources"][0][field] = replacement
+            self.rejected(rights=encoded(rights))
+
+    def test_missing_upstream_shared_key_records_rejected(self):
+        rights = json.loads(RIGHTS)
+        rights["sources"] = [
+            item for item in rights["sources"] if item["source_id"] != "SRC-WAT-001"
+        ]
+        self.rejected(rights=encoded(rights))
+
+        envelope = json.loads(ENVELOPE)
+        envelope["source_bodies"] = [
+            item for item in envelope["source_bodies"] if item["source_id"] != "SB-001"
+        ]
+        self.rejected(envelope=encoded(envelope))
+
+    def test_gate_promotion_and_cycle95_relabel_rejected(self):
+        for field, replacement in [
+            ("source_bodies_authenticated", "4/4"),
+            ("raw_bodies_published", 4),
+            ("gate_promotions", 1),
+            ("phase1", "COMPLETE"),
+        ]:
+            value = json.loads(MAPPING)
+            value["gate_state"][field] = replacement
+            self.rejected(encoded(value))
+        value = json.loads(MAPPING)
+        value["retained_failure"]["status"] = "ACCEPTED"
+        self.rejected(encoded(value))
+
+    def test_duplicate_json_keys_nonfinite_and_non_bytes_rejected(self):
+        duplicate = MAPPING[:-2] + b',"schema_version":"other"}\n'
+        self.rejected(duplicate)
+        nonfinite = MAPPING.replace(b'"gate_promotions":0', b'"gate_promotions":NaN')
+        self.rejected(nonfinite)
+        with self.assertRaises(MappingAuthorityError):
+            validate_mapping("not-bytes", water_reference_raw=WATER, envelope_raw=ENVELOPE, rights_raw=RIGHTS)  # type: ignore[arg-type]
+
+    def test_every_raw_argument_requires_exact_bytes_before_hashing(self):
+        import src.council.source_mapping as target
+
+        raw_arguments = {
+            "mapping_raw": MAPPING,
+            "water_reference_raw": WATER,
+            "envelope_raw": ENVELOPE,
+            "rights_raw": RIGHTS,
+        }
+        original = target.hashlib.sha256
+        observed = []
+
+        def spy(value=b""):
+            observed.append(type(value).__name__)
+            return original(value)
+
+        target.hashlib.sha256 = spy
+        try:
+            for parameter, raw in raw_arguments.items():
+                for wrong in (bytearray(raw), memoryview(raw), raw.decode("utf-8"), None, False, len(raw)):
+                    with self.subTest(parameter=parameter, wrong_type=type(wrong).__name__):
+                        observed.clear()
+                        kwargs = dict(raw_arguments)
+                        kwargs[parameter] = wrong
+                        with self.assertRaisesRegex(MappingAuthorityError, "^RAW_BYTES_REQUIRED"):
+                            target.validate_mapping(
+                                kwargs.pop("mapping_raw"),
+                                water_reference_raw=kwargs["water_reference_raw"],
+                                envelope_raw=kwargs["envelope_raw"],
+                                rights_raw=kwargs["rights_raw"],
+                            )
+                        self.assertEqual([], observed)
+        finally:
+            target.hashlib.sha256 = original
+
+    def test_document_identity_and_non_authority_notice_are_exact(self):
+        for field, replacement, code in [
+            ("candidate_id", "ATTACKER-CANDIDATE", "CANDIDATE_ID_DRIFT"),
+            ("candidate_id", None, "TYPED_STRING_REQUIRED"),
+            ("non_authority_notice", "ALL BODIES AUTHENTICATED", "NON_AUTHORITY_NOTICE_DRIFT"),
+            ("non_authority_notice", None, "TYPED_STRING_REQUIRED"),
+        ]:
+            value = json.loads(MAPPING)
+            value[field] = replacement
+            with self.assertRaisesRegex(MappingAuthorityError, f"^{code}"):
+                self.validate(encoded(value))
+
+    def test_all_mapping_identifiers_fail_closed_on_wrong_types(self):
+        attacks = [
+            ("body_id", 1), ("source_id", 1), ("shared_key", 1),
+            ("body_id", None), ("source_id", None), ("shared_key", None),
+            ("body_id", ["SB-001"]), ("source_id", {"id": "SRC-WAT-001"}),
+            ("shared_key", True),
+        ]
+        for field, replacement in attacks:
+            value = json.loads(MAPPING)
+            value["mapping_records"][0][field] = replacement
+            with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_STRING_REQUIRED"):
+                self.validate(encoded(value))
+
+    def test_huge_integer_is_typed_before_conversion(self):
+        attack = MAPPING.replace(
+            b'"gate_promotions":0',
+            b'"gate_promotions":' + b"9" * 5000,
+        )
+        with self.assertRaisesRegex(MappingAuthorityError, "^JSON_INTEGER_OUT_OF_RANGE"):
+            self.validate(attack)
+
+    def test_numeric_gate_and_retained_failure_fields_require_exact_json_integers(self):
+        structured_attacks = [
+            ("gate_state", "raw_bodies_published", False),
+            ("gate_state", "raw_bodies_published", True),
+            ("gate_state", "gate_promotions", False),
+            ("gate_state", "gate_promotions", True),
+            ("retained_failure", "cycle", False),
+            ("retained_failure", "cycle", True),
+            ("gate_state", "raw_bodies_published", "0"),
+            ("gate_state", "gate_promotions", "-0"),
+            ("retained_failure", "cycle", "95"),
+            ("retained_failure", "cycle", "9.5e1"),
+        ]
+        for parent, field, replacement in structured_attacks:
+            with self.subTest(parent=parent, field=field, replacement=replacement):
+                value = json.loads(MAPPING)
+                value[parent][field] = replacement
+                with self.assertRaisesRegex(MappingAuthorityError, "^TYPED_INTEGER_REQUIRED"):
+                    self.validate(encoded(value))
+
+        float_tokens = [b"0.0", b"-0.0", b"95.0", b"0e0", b"9.5e1"]
+        for token in float_tokens:
+            with self.subTest(token=token):
+                attack = MAPPING.replace(b'"cycle":95', b'"cycle":' + token)
+                with self.assertRaisesRegex(MappingAuthorityError, "^JSON_FLOAT_REJECTED"):
+                    self.validate(attack)
+
+
+if __name__ == "__main__":
+    unittest.main()

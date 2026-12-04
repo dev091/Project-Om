@@ -1,0 +1,215 @@
+{
+  "schema_version": "project-om.typed-gate-ledger.v1",
+  "runtime_id": "20260913T102800Z-envelope-gate-adjudication",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-adjudication-1/epistemology_frontier::principal_investigator",
+  "role": "epistemology_frontier::principal_investigator",
+  "repository": "dev091/Project-Om",
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "STATUS_RECONCILIATION_ONLY_NO_GATE_PROMOTION",
+  "source_operations": {
+    "commit": "fc736f4de2d3640bcf3c17acdf6ed254f0b97da6",
+    "tree": "66687d8e96661c4997ae6f742f83652bda6f3627",
+    "state_path": "research/operations/state.json",
+    "state_blob": "7296c404e37fdc300e308031e31bc961f168e99e"
+  },
+  "source_reviews": [
+    {
+      "review": "SAFETY",
+      "role": "safety_ethics_governance::skeptic_red_team",
+      "scope": "EXACT_POST_PUBLICATION_AUTHENTICATION_AND_DOCUMENT_PROVENANCE_RECOVERY_ONLY",
+      "result_blob": "300cf1cd967c52279abe51b2f012772c3424acf3",
+      "manifest_blob": "0e14d961af52e1058dde054df3db1ceedbacd38a",
+      "local_bundle_identity": "8_FIELDS_PER_PAYLOAD_MATCH_MANIFEST_AND_RESULT_MANIFEST_BLOBS_MATCH_ASSIGNMENT",
+      "decision": "PASS_BOUNDED",
+      "may_clear": [
+        "C72-SAF-001:DOCUMENT_PROVENANCE_DEFECT",
+        "EAV2-022:DOCUMENT_PROVENANCE_SLICE",
+        "B-11:DOCUMENT_PROVENANCE_SLICE"
+      ],
+      "may_not_clear": [
+        "RPV-009:REAL_AUTHORITY_OPERATIONAL_GATE",
+        "SYSTEM_SAFETY",
+        "DEPLOYMENT",
+        "PRODUCTION_TRUST",
+        "SOURCE_BODY_VERIFICATION",
+        "PHYSICAL_OR_CAPABILITY_CERTIFICATION"
+      ]
+    },
+    {
+      "review": "METROLOGY",
+      "role": "metrology_verification::reproducibility_reviewer",
+      "scope": "EXACT_IMMUTABLE_PUBLICATION_INTEGRITY_AND_REPRODUCIBILITY_ONLY",
+      "result_blob": "c475b7850fe7e29c18b30cc37fa3a498ecf56191",
+      "manifest_blob": "fa2a4ad9dca8a8dd5d56e6f52c36aaef6f0b7c49",
+      "local_bundle_identity": "8_FIELDS_PER_PAYLOAD_MATCH_MANIFEST_AND_RESULT_MANIFEST_BLOBS_MATCH_ASSIGNMENT",
+      "decision": "PASS_BOUNDED",
+      "may_clear": [
+        "PUBLICATION_INTEGRITY",
+        "DETERMINISTIC_REPRODUCIBILITY",
+        "RPV-009:PRESENCE_AND_FAIL_CLOSED_RETENTION_ONLY"
+      ],
+      "may_not_clear": [
+        "C72-SAF-001:SAFETY_DISPOSITION",
+        "RPV-009:REAL_AUTHORITY_OPERATIONAL_GATE",
+        "SYSTEM_SAFETY",
+        "DEPLOYMENT",
+        "PRODUCTION_TRUST",
+        "PHYSICAL_OR_CAPABILITY_CERTIFICATION"
+      ]
+    }
+  ],
+  "scope_rule": "A narrower authenticated defect may close without changing a broader gate that requires different evidence; out-of-scope retention language is preserved as a review assertion, not promoted to the canonical state of a gate another reviewer was authorized to adjudicate.",
+  "gates": [
+    {
+      "id": "C72-SAF-001",
+      "type": "DOCUMENT_PROVENANCE_DEFECT",
+      "canonical_status": "CLOSED_BOUNDED_DOCUMENT_PROVENANCE",
+      "authoritative_basis": "SAFETY_POST_PUBLICATION_AUTHENTICATION_AND_CLEAN_RERUN",
+      "evidence": {
+        "attacks_rejected": "20/20",
+        "positive_controls_accepted": "10/10",
+        "unsafe_accepts": 0,
+        "material_omissions": 0
+      },
+      "scope_limit": "Only the Cycle72 missing immutable post-publication tuple and associated document-provenance defect is closed.",
+      "effect_on_system_safety": "NONE",
+      "falsification_condition": "Reopen if any exact publication, ancestry, manifest, target identity, review identity, strict-parse, or non-self-reference check fails on the frozen objects."
+    },
+    {
+      "id": "EAV2-022",
+      "type": "READINESS_REQUIREMENT",
+      "canonical_status": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+      "authoritative_basis": "SAFETY_CLEAN_RERUN",
+      "scope_limit": "Document evidence only; not real-authority observation, deployment, or production verification.",
+      "effect_on_system_safety": "NONE",
+      "falsification_condition": "Fail if stable source or artifact identities cannot be resolved from immutable objects or if snapshot identities are conflated."
+    },
+    {
+      "id": "B-11",
+      "type": "READINESS_BLOCKER",
+      "canonical_status": "PASS_BOUNDED_DOCUMENT_PROVENANCE",
+      "authoritative_basis": "SAFETY_CLEAN_RERUN_OF_EAV2-022_AND_RETAINED_STATUS_CONDITION",
+      "scope_limit": "The provenance/status slice passes; no operational external-authority blocker is waived.",
+      "effect_on_system_safety": "NONE",
+      "falsification_condition": "Fail if EAV2-022 document provenance or retained fail-closed statuses no longer reproduce."
+    },
+    {
+      "id": "RPV-009",
+      "type": "REAL_AUTHORITY_OPERATIONAL_GATE",
+      "canonical_status": "OPEN_BLOCKING_OPERATIONAL",
+      "authoritative_basis": "METROLOGY_PRESERVED_0_OF_1_REAL_AUTHORITY_GATES_CLEARED_AND_SAFETY_DID_NOT_CLAIM_OPERATIONAL_CLOSURE",
+      "evidence": {
+        "real_authority_gates_cleared": "0/1",
+        "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+        "positive_path": "TEST_DOUBLE_ONLY"
+      },
+      "scope_limit": "Cannot be cleared by document provenance, repository bytes, a test double, a plan, or a waiver.",
+      "effect_on_system_safety": "BLOCKS_ACCEPTANCE",
+      "closure_condition": "A separately authorized and independently reviewed real external-authority execution must bind immutable authority identity, authenticated observation, monotonic rollback/replay state, revocation state, exact consumer evidence, and negative controls."
+    },
+    {
+      "id": "SYSTEM-SAFETY",
+      "type": "CONTROLLING_GATE",
+      "canonical_status": "REJECT",
+      "authoritative_basis": "BOTH_REVIEWS_RETAINED_REJECT_AND_RPV-009_IS_OPEN",
+      "effect": "No Phase1, Vishnu, freeze, deployment, production, scientific, physical, or capability acceptance.",
+      "closure_condition": "All required operational and independent-review gates must pass on exact immutable evidence; scoped document closure is insufficient."
+    }
+  ],
+  "retained_states": {
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "review_assertions_preserved": [
+    {
+      "review": "SAFETY",
+      "assertion": "C72-SAF-001=FALSIFIED_CLOSED_BY_INDEPENDENT_POST_PUBLICATION_AUTHENTICATION_AND_CLEAN_RERUN",
+      "adjudicated_interpretation": "CLOSED_BOUNDED_DOCUMENT_PROVENANCE"
+    },
+    {
+      "review": "METROLOGY",
+      "assertion": "C72-SAF-001=OPEN_REJECT",
+      "adjudicated_interpretation": "Preserved as metrology out-of-scope language; it cannot negate the authorized narrow Safety decision and correctly prevents broader Safety closure."
+    },
+    {
+      "review": "METROLOGY",
+      "assertion": "RPV-009=PRESERVED_NOT_EVALUATED; REAL_AUTHORITY_GATES_CLEARED=0/1",
+      "adjudicated_interpretation": "OPEN_BLOCKING_OPERATIONAL"
+    }
+  ],
+  "apparent_disagreements": [
+    {
+      "id": "ADJ-001",
+      "subject": "C72-SAF-001",
+      "safety_wording": "FALSIFIED_CLOSED_BY_INDEPENDENT_POST_PUBLICATION_AUTHENTICATION_AND_CLEAN_RERUN",
+      "metrology_wording": "OPEN_REJECT",
+      "classification": "SCOPE_QUALIFIED_NOT_SUBSTANTIVE",
+      "resolution": "Use CLOSED_BOUNDED_DOCUMENT_PROVENANCE for the exact defect; keep SYSTEM-SAFETY=REJECT and RPV-009=OPEN_BLOCKING_OPERATIONAL.",
+      "evidence_overridden": false
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "UNK-EXT-AUTH-001",
+      "state": "OPEN_BLOCKING",
+      "unknown": "No authorized deployed external monotonic authority or production execution evidence exists."
+    },
+    {
+      "id": "UNK-SOURCE-BODY-001",
+      "state": "OPEN",
+      "unknown": "Four named water source bodies are unavailable and unverified."
+    },
+    {
+      "id": "UNK-PR29-PRODUCTION-001",
+      "state": "OPEN",
+      "unknown": "PR29 positive production path is not externally exercised; existing positive evidence is test-double-only."
+    }
+  ],
+  "next_tasks": [
+    {
+      "priority": 1,
+      "task": "EXTERNAL_AUTHORITY_OPERATIONAL_EVIDENCE_PROTOCOL",
+      "readiness": "READY_DEPLOYMENT_FREE",
+      "scope": "Specify the exact immutable evidence packet, fail-closed verifier inputs, authorization boundary, monotonic rollback/replay and revocation observations, production-consumer binding, negative controls, and independent Safety-to-Metrology review order. Do not provision or deploy."
+    },
+    {
+      "priority": 2,
+      "task": "SOURCE_BODY_RECOVERY_PROTOCOL",
+      "readiness": "READY_DEPLOYMENT_FREE",
+      "scope": "Define a bounded acquisition and hashing protocol for SRC-WAT-001/002/003/007 that leaves each body UNAVAILABLE_UNVERIFIED until exact bytes are independently obtained and authenticated."
+    },
+    {
+      "priority": 3,
+      "task": "RPV-009_REAL_AUTHORITY_EXECUTION",
+      "readiness": "BLOCKED_EXTERNAL_AUTHORIZATION_AND_DEPLOYMENT",
+      "scope": "Execute only after explicit authorization and external authority provisioning; then require independent Safety followed by Metrology on one frozen exact target."
+    }
+  ],
+  "validation": {
+    "source_operations_commit_fetched_exact": "1/1",
+    "assigned_review_result_and_manifest_blobs_fetched_exact": "4/4",
+    "local_review_files_rehashed": "8/8",
+    "review_manifest_payloads_reproduced": "6/6",
+    "review_scopes_separated": "2/2",
+    "canonical_gate_records": "5/5",
+    "retained_system_states": "8/8",
+    "review_assertions_preserved": "3/3",
+    "apparent_disagreements_typed": "1/1",
+    "unresolved_unknowns_retained": "3/3",
+    "capability_or_gate_promotions": 0
+  }
+}

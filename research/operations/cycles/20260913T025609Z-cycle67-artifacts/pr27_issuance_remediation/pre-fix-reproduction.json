@@ -1,0 +1,180 @@
+{
+  "checks": {
+    "audit_state_delete_reprovision": {
+      "detail": "ValueError: external authority did not atomically advance exact state",
+      "rejected": true
+    },
+    "caller_selected_fixed_policy_inputs": [
+      {
+        "detail": "TypeError: use TrustedPrObservationVerifier.production()",
+        "rejected": true
+      },
+      {
+        "detail": "TypeError: TrustedPrObservationVerifier.production() got an unexpected keyword argument 'state_root'",
+        "rejected": true
+      },
+      {
+        "detail": "TypeError: load_authenticated_evidence_package() got an unexpected keyword argument 'controller_state_root'",
+        "rejected": true
+      }
+    ],
+    "coordinated_journal_seal_rollback": {
+      "detail": "ValueError: external authority did not atomically advance exact state",
+      "rejected": true
+    },
+    "fresh_wrapper_around_issued_components": {
+      "detail": "accepted",
+      "rejected": false
+    },
+    "issued_observation_authority_field_mutation": [
+      {
+        "detail": "accepted",
+        "field": "tree",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "base",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "pull_request",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "repository_id",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "content_sha256",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "anchor_sha256",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "operations_commit",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "replay_generation",
+        "rejected": false
+      },
+      {
+        "detail": "accepted",
+        "field": "observed_at",
+        "rejected": false
+      }
+    ],
+    "issued_positive_control": {
+      "accepted": true,
+      "authority": "in-process atomic test double only",
+      "detail": "accepted"
+    },
+    "missing_external_authority": {
+      "detail": "ValueError: external monotonic authority is unavailable",
+      "rejected": true
+    },
+    "revocation_persistence": {
+      "after_delete_detail": "ValueError: connector observation already revoked",
+      "after_marker_delete_rejected": true,
+      "first_detail": "ValueError: connector observation has been revoked",
+      "first_rejected": true
+    },
+    "same_semantic_observation_new_timestamp": {
+      "detail": "ValueError: connector observation already accepted",
+      "rejected": true
+    }
+  },
+  "classification": {
+    "false_rejects": 0,
+    "invalid_cases": 19,
+    "rejected": 9,
+    "unsafe_accepts": 10,
+    "valid_controls": 1,
+    "valid_controls_accepted": 1
+  },
+  "completed_at": "2026-09-13T03:17:16.971703Z",
+  "decision": "REJECT_RECEIPT_AUTHORITY_FIELDS_NOT_ISSUANCE_BOUND",
+  "external_service_instantiated": false,
+  "falsification_conditions": [
+    "all authenticated observation authority fields are re-derived from immutable controller evidence or covered by an unforgeable controller issuance digest",
+    "the composed package itself is issuance-bound rather than accepting a caller-recomputed checksum",
+    "the same fresh matrix reports zero unsafe accepts and zero false rejects on the exact remediation head"
+  ],
+  "runtime_id": "20260913T025609Z-pr27-safety-recovery",
+  "schema_version": "project-om.cycle67-independent-safety.v1",
+  "source_body_limit": {
+    "count": 4,
+    "state": "UNAVAILABLE_UNVERIFIED"
+  },
+  "started_at": "2026-09-13T03:17:13.140022Z",
+  "target": {
+    "changed_paths": [
+      {
+        "blob": "0080338aba7f932a06e0a111115134d804bc68e8",
+        "bytes": 31784,
+        "mode": "100644",
+        "path": "src/brahma/evidence_adapter.py",
+        "sha256": "7f322b65e7bc28244b9332e401e70f7334d2a2038eb185116a03a115d777352f"
+      },
+      {
+        "blob": "5ec1eabb2a5618460b219896dedb61f1f75d8ff3",
+        "bytes": 1423,
+        "mode": "100644",
+        "path": "src/brahma/evidence_package_manifest.v2.json",
+        "sha256": "0387ccecf829208ea9678d06f2645be18256875d6bdca7c75ca73812528feb20"
+      },
+      {
+        "blob": "f484a8ab74e670e90c6ab46a597cd48cd432323b",
+        "bytes": 28225,
+        "mode": "100644",
+        "path": "src/brahma/safe_water.py",
+        "sha256": "a57f758863d8c83d2033e97aead7dab37f5a972b90c1fcc426d56f4b22b764e1"
+      },
+      {
+        "blob": "6d499082610f5d8bdb9b92e4c40fafb80bf8dce8",
+        "bytes": 21033,
+        "mode": "100644",
+        "path": "src/council/trusted_pr_observation.py",
+        "sha256": "4757e3b859039b05c7a8c6488781b5f8643b5a9342017d520c61d5ed255b1cff"
+      },
+      {
+        "blob": "6afd919601e53334e7031a3c7c54e7e4a5f94578",
+        "bytes": 1577,
+        "mode": "100644",
+        "path": "tests/fixtures/controller/cycle65-pr26-source-provenance.json",
+        "sha256": "700c8a4348bb80235666d6a4ccb955f03d83b687756e995ee5a62ae02c8ed324"
+      },
+      {
+        "blob": "95bd948f4d3f8dcdb9a0571058baaeb2bdce5501",
+        "bytes": 12964,
+        "mode": "100644",
+        "path": "tests/test_brahma_remote_binding_controller.py",
+        "sha256": "1a527bc6f9b12bd49274407e4a39e58bf8fbe4ce376e40ddf62d4dc3c7a35752"
+      },
+      {
+        "blob": "dfc3795ea0c0c22cad71ca31639791e10db63894",
+        "bytes": 35646,
+        "mode": "100644",
+        "path": "tests/test_brahma_safe_water_contract.py",
+        "sha256": "cfc2cc761a96d894f7e8b9bbcab2bf5a01369fe4951ca2ae8fd17527dcff975d"
+      }
+    ],
+    "commits": 1,
+    "head": "d162807fc41e0f03d93275cf3555411589b9134e",
+    "origin": "https://github.com/dev091/Project-Om.git",
+    "parent": "c4e7964ff6f9f120e3d10a5eeb5e2b80122e3a6e",
+    "pull_request": 27,
+    "repository": "dev091/Project-Om",
+    "tracked_tree_clean_before_execution": true,
+    "tree": "f57eb56851d19b700ebcd97c8c4d8d2b5f042e74"
+  }
+}

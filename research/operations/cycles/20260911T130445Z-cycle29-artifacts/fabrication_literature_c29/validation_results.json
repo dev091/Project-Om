@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260911T130445Z-fabrication-literature",
+  "command": "python validate_artifacts.py",
+  "command_results": [
+    {
+      "command": "python validate_artifacts.py",
+      "attempt": 1,
+      "exit_code": 1,
+      "summary": {"run": 23, "passed": 22, "failed": 1},
+      "failure": "Checker derived the wrong workspace parent; six anchored inputs appeared absent."
+    },
+    {
+      "command": "python validate_artifacts.py",
+      "attempt": 2,
+      "exit_code": 0,
+      "summary": {"run": 23, "passed": 23, "failed": 0}
+    },
+    {
+      "command": "python -m json.tool evidence_ledger.json; python -m json.tool gate_checklist.json; python -m json.tool validation_results.json",
+      "exit_code": 0,
+      "summary": "all JSON parsed"
+    },
+    {
+      "command": "sha256sum -c SHA256SUMS",
+      "exit_code": 0,
+      "summary": "six of six listed deliverables OK"
+    }
+  ],
+  "cwd": "/workspace/scratch/54c3adaf339c/cycle29/fabrication_literature_c29",
+  "exit_code": 0,
+  "deterministic_inputs": true,
+  "network_calls": 0,
+  "scientific_executions": 0,
+  "physical_hil_device_actions": 0,
+  "summary": {
+    "run": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "checks": [
+    {"name": "evidence_schema_version", "passed": true},
+    {"name": "gate_schema_version", "passed": true},
+    {"name": "access_date", "passed": true},
+    {"name": "source_ids_unique", "passed": true, "count": 14},
+    {"name": "claim_ids_unique", "passed": true, "count": 13},
+    {"name": "gate_ids_unique", "passed": true, "count": 13},
+    {"name": "stage_ids_unique", "passed": true, "count": 7},
+    {"name": "required_requirement_coverage", "passed": true, "count": 13},
+    {"name": "claim_source_references_resolve", "passed": true},
+    {"name": "gate_source_references_resolve", "passed": true},
+    {"name": "source_metadata_complete", "passed": true},
+    {"name": "csv_one_row_per_claim", "passed": true, "count": 13},
+    {"name": "csv_requirement_coverage", "passed": true, "count": 13},
+    {"name": "csv_source_references_resolve", "passed": true},
+    {"name": "csv_implementation_fields_complete", "passed": true},
+    {"name": "hil_physical_stages_blocked", "passed": true},
+    {"name": "physical_promotion_blocked", "passed": true},
+    {"name": "vishnu_blocks_freeze", "passed": true},
+    {"name": "mahesh_blocks_physical", "passed": true},
+    {"name": "no_overclaim_flags", "passed": true},
+    {"name": "prior_counts_exact", "passed": true, "detail": "9/10 current Mahesh; 20/20 Cycle 26 original; 12/15 Cycle 27 expanded; 26/35 Cycle 28 adversarial"},
+    {"name": "anchored_input_hashes", "passed": true, "count": 6},
+    {"name": "report_required_decisions_and_disclaimers", "passed": true}
+  ],
+  "anchored_input_hashes": {
+    "/workspace/scratch/54c3adaf339c/Project-Om/src/mahesh/core.py": "a41299c4421869459f0d8438ee1dbccce361a7296b78dc9b742ac5e39a20479f",
+    "/workspace/scratch/54c3adaf339c/Project-Om/src/vishnu/core.py": "e801da08cfef278f39d4824b7bd3f28b5db0c3ad647822b9455e8b11c3b5e90b",
+    "/workspace/scratch/54c3adaf339c/cycle26/fabrication_compute_c26/validate_execution_envelope.py": "64f47a5d7e8edcf942745e3081111097667f5be3dcf80ed9ee74726b89e142e5",
+    "/workspace/scratch/54c3adaf339c/cycle26/fabrication_compute_c26/case_manifest.json": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+    "/workspace/scratch/54c3adaf339c/cycle28/fabrication_skeptic_c28/adversarial_manifest.json": "47d19c050958d94d1517ee235564f2d94a1fbc5136551e3118b8c9462a19b1d1",
+    "/workspace/scratch/54c3adaf339c/cycle28/fabrication_skeptic_c28/adversarial_results.json": "7b9257101b8cbfd6c054237a655335c13e011d5f6f20276c6b725fb0ae5f933d"
+  },
+  "artifact_hashes_before_validation_record": {
+    "claim_source_matrix.csv": "98637f413e2b7dec4c7ee2be49c2b1dbf6bf28b8504219759c217ee347f8889a",
+    "evidence_ledger.json": "b3c8e4ce8da82148e61b719fbbc39fb385109e1d152ac50857b789ce550ad49d",
+    "fabrication_literature_report.md": "7fb42aed9bee7e0e995bd6d593dbe52e3f652d4efd2b394d1be3705c8f94d758",
+    "gate_checklist.json": "c450ad999329aaabeb63ae9e14837dc585efaf53332b448a7b7163ea04db017c",
+    "validate_artifacts.py": "01f6607c28e34c603f4b805cc2550efd30cb6e07ab6c6458616c8335e96dcd20"
+  },
+  "limitations": [
+    "Structural/reference/hash validation only; no scientific simulation, safety validation, HIL, physical or device activity.",
+    "The first run failed one anchor-path check because the checker derived the wrong workspace parent; the path was corrected and the unchanged 23-check suite then passed 23/23.",
+    "A passing artifact suite does not certify safety, prove physical isolation, freeze a contract or complete Phase 1."
+  ]
+}

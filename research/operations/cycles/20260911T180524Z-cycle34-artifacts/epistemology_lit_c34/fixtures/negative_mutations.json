@@ -1,0 +1,21 @@
+{
+  "schema_id": "OM-EPISTEMIC-LITERATURE-NEGATIVE-MUTATIONS-v1",
+  "mutations": [
+    {"mutation_id": "NEG:EPI:LIT:DUPLICATE-SOURCE:v1", "target": "ledger", "operation": "duplicate_source_id", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MISSING-ACCESS-DATE:v1", "target": "ledger", "operation": "delete_source_access_date", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:INSECURE-URL:v1", "target": "ledger", "operation": "replace_url_with_http", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:UNLINKED-CLAIM:v1", "target": "ledger", "operation": "remove_claim_sources", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:UNKNOWN-SOURCE:v1", "target": "ledger", "operation": "inject_unknown_source_link", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MISSING-FALSIFIER:v1", "target": "ledger", "operation": "inject_unknown_falsifier", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MISSING-BOUNDARY:v1", "target": "ledger", "operation": "blank_claim_boundary", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MISSING-QUANTITY-SEMANTICS:v1", "target": "ledger", "operation": "blank_quantitative_statement", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:DISSENT-ERASURE:v1", "target": "ledger", "operation": "blank_preserved_dissent", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:ALTERNATIVE-LOSS:v1", "target": "ledger", "operation": "remove_selected_alternative", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:GRADE-LOSS:v1", "target": "contract", "operation": "remove_frontier_grade", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MODEL-LIMIT-LOSS:v1", "target": "contract", "operation": "remove_model_modality", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:PERMISSION-AXIS-LOSS:v1", "target": "contract", "operation": "remove_permission_axis", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:RETRACTION-LOSS:v1", "target": "contract", "operation": "remove_retraction_rule", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:VISHNU-FAIL-OPEN:v1", "target": "contract", "operation": "set_vishnu_pass", "expected": "REJECT"},
+    {"mutation_id": "NEG:EPI:LIT:MAHESH-PHYSICAL:v1", "target": "contract", "operation": "set_mahesh_physical", "expected": "REJECT"}
+  ]
+}

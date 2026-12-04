@@ -1,0 +1,34 @@
+{
+  "schema_version": "project-om-c55-tests-v1",
+  "candidate_revision": "01fb21bfde972f3a0537b3fa0c6724d22241f9cd",
+  "candidate_tree": "1b69aa87d7594c516bd58b3f9701d5fa573811ea",
+  "exact_tree_note": "Local test checkout has the exact remote tree; GitHub-created commit metadata gives it a different local commit object.",
+  "runs": [
+    {
+      "name": "focused",
+      "command": "python -m unittest tests.test_water_source_package -v",
+      "return_code": 0,
+      "result": "41/41 PASS",
+      "log": "logs/focused.log",
+      "log_sha256": "c0f9d73a01f553ebdd616399878b166774594f29c99e0f936a9bfdf9eb417c66"
+    },
+    {
+      "name": "affected",
+      "command": "python -m unittest -v tests.test_water_source_package tests.test_water_reference tests.test_evidence_contract tests.test_pna_contract",
+      "return_code": 0,
+      "result": "90/90 PASS",
+      "log": "logs/affected.log",
+      "log_sha256": "5de741a30b1d1fc609d060c797c7ec193b036a3882e2ada19b3e1618368774ac"
+    },
+    {
+      "name": "full",
+      "command": "python -m unittest discover -s tests -v",
+      "return_code": 0,
+      "result": "261/261 PASS",
+      "log": "logs/full.log",
+      "log_sha256": "7c17ef17bde4aea462bbd16b075b1982baa800bbbab7866ff4de770aa4fa3028"
+    }
+  ],
+  "workflow_runs": 0,
+  "ci_claim": "NONE"
+}

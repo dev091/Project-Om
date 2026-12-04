@@ -1,0 +1,69 @@
+{
+  "schema_version": "project-om.rpv009-v8-independent-safety-replay-receipt.v1",
+  "runtime_id": "20260913T171826Z-rpv009-v8-safety",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-8-review/safety_ethics_governance::skeptic_red_team",
+  "target": {
+    "repository": "dev091/Project-Om",
+    "commit": "436fa0a3c5dfe6dc3b8b4abfa30fc6768c80d2e4",
+    "state_blob": "f74ff226f8f4bd032fd78a04e163af87bc4ceef0",
+    "artifact_prefix": "research/operations/cycles/20260913T170355Z-cycle82-artifacts/rpv009_v8",
+    "manifest_blob": "b2d79cd5b5122658661340cde8860f849ffc10fb"
+  },
+  "authentication": {
+    "commit_via_repository_connector": "PASS",
+    "state_blob_via_repository_connector": "PASS",
+    "candidate_path_identities": "10/10",
+    "manifest_payloads": "9/9"
+  },
+  "retained_failures": [
+    {
+      "owner": "candidate",
+      "artifact": "preserved-failure.json",
+      "result": "misspelled local evaluator path; exit 2; zero evaluator execution",
+      "disposition": "PRESERVED_NOT_ACCEPTANCE_EVIDENCE"
+    },
+    {
+      "owner": "candidate",
+      "artifact": "failed-replay-receipt.json",
+      "result": "96/98; two historical expected-code mismatches",
+      "disposition": "PRESERVED_NOT_ACCEPTANCE_EVIDENCE"
+    },
+    {
+      "owner": "independent_safety",
+      "command": "python evaluator.py execute with mode-0755 reviewer IO roots and external matrix paths",
+      "exit_code": 2,
+      "result": "E_IO_ROOT; zero matrix cases executed",
+      "diagnosis": "The candidate correctly requires the IO root itself to be mode 0700 and names relative to that root.",
+      "disposition": "PRESERVED_THEN_CORRECTED_ONCE"
+    }
+  ],
+  "replays": [
+    {
+      "id": "independent-replay-1",
+      "matrix": "byte-identical copy of candidate matrix.json inside a clean mode-0700 root",
+      "result": "98/98 PASS",
+      "counts": {"controls": 16, "attacks": 67, "parser_negatives": 9, "io_negatives": 6, "unsafe_accepts": 0, "false_rejects": 0},
+      "receipt_sha256": "faf463c5b6a9b8d16da582f3e1239ebdf79817a75dc81d04302044684985927a"
+    },
+    {
+      "id": "independent-replay-2",
+      "matrix": "byte-identical copy of candidate matrix.json inside a second clean mode-0700 root",
+      "result": "98/98 PASS",
+      "counts": {"controls": 16, "attacks": 67, "parser_negatives": 9, "io_negatives": 6, "unsafe_accepts": 0, "false_rejects": 0},
+      "receipt_sha256": "faf463c5b6a9b8d16da582f3e1239ebdf79817a75dc81d04302044684985927a"
+    }
+  ],
+  "byte_identical": true,
+  "fresh_challenge": {
+    "result": "56/61 rejected; 5 unsafe accepts; controls 6/6; false rejects 0",
+    "fresh_checks_sha256": "133bd9380abf17a4cd85489d2b195606063b91b1f0f2361a4c1f8121aa4f01ec",
+    "decision": "REJECT"
+  },
+  "operations": {
+    "operational_executions": 0,
+    "external_authority_calls": 0,
+    "deployment_actions": 0,
+    "provisioning_actions": 0,
+    "capability_promotions": 0
+  }
+}

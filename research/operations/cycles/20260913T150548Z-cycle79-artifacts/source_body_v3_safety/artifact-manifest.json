@@ -1,0 +1,82 @@
+{
+  "schema_version": "project-om.artifact-manifest.v1",
+  "runtime_id": "20260913T150548Z-source-body-v3-safety",
+  "task_id": "phase1-brahma-water-source-body-recovery-protocol-3-review/safety_ethics_governance::skeptic_red_team",
+  "team_id": "safety_ethics_governance",
+  "role": "skeptic_red_team",
+  "scope": "EXACT_HEAD_READ_ONLY_SOURCE_BODY_V3_EXECUTABLE_SYNTHETIC_SAFETY_REVIEW",
+  "started_at": "2026-09-13T15:05:48Z",
+  "finished_at": "2026-09-13T15:14:12Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "commit": "587cf1793d81df07116f1236b08b557d9ecb15b1",
+    "tree": "78d10ec97c6855d4032996c13391decd1c2deedc",
+    "state_blob": "6a69622d0bce1d00da3be0324a75097e50761c96",
+    "artifact_prefix": "research/operations/cycles/20260913T140538Z-cycle78-artifacts/source_body_v3",
+    "target_blobs": {
+      "manifest": "bd15cd9f03de56be5655aab27143228f832616e0",
+      "matrix": "7698756eaa73dabce0b558181cfe450598865611",
+      "receipt": "15c0825d025d8ab31f88eb0e94ce6b7235463cd5",
+      "result": "bfaf71008a6b85e6d70b0b5a89be3168b7110c79",
+      "closure": "048f9a5c6e5d1045af31620e28385639f0f6e0fe",
+      "schema": "15d41b017749d7dafcc4c59e035bfc943b812a58",
+      "protocol": "dc7bf5de54916d85728b55aa48a96b7b945f0a25",
+      "evaluator": "0bcc82c4e749587c77938ecea53d0de913449bdc"
+    }
+  },
+  "authentication": {
+    "commit_tree_state": "3/3",
+    "target_artifacts_local_sha256_and_git_blob": "8/8",
+    "target_manifest_payloads": "7/7",
+    "commit_signature": "UNSIGNED_GITHUB_REPOSITORY_OBJECT"
+  },
+  "commands": [
+    {"name": "python_bytecode_compile", "exit_code": 0},
+    {"name": "emit_matrix", "exit_code": 0, "result": "BYTE_IDENTICAL_TO_PUBLISHED"},
+    {"name": "baseline_replay_1", "exit_code": 0, "result": "60/60_PASS"},
+    {"name": "baseline_replay_2", "exit_code": 0, "result": "60/60_PASS_BYTE_IDENTICAL_TO_REPLAY_1_AND_PUBLISHED"},
+    {"name": "malformed_matrix", "exit_code": 1, "result": "REJECTED"},
+    {"name": "empty_matrix", "exit_code": 1, "result": "REJECTED"},
+    {"name": "deleted_matrix", "exit_code": 1, "result": "REJECTED"},
+    {"name": "duplicate_fixture", "exit_code": 1, "result": "REJECTED"},
+    {"name": "oversize_matrix_1048577_bytes", "exit_code": 1, "result": "REJECTED_AFTER_WHOLE_FILE_READ"},
+    {"name": "input_symlink", "exit_code": 0, "result": "UNSAFE_FOLLOW"},
+    {"name": "existing_output_clobber", "exit_code": 0, "result": "UNSAFE_OVERWRITE"},
+    {"name": "output_symlink_clobber", "exit_code": 0, "result": "UNSAFE_TARGET_OVERWRITE"},
+    {"name": "fresh_packet_matrix", "exit_code": 0, "result": "32_EXECUTED"},
+    {"name": "strict_json_parse_review_output", "exit_code": 0}
+  ],
+  "validation": {
+    "published_replay": "60/60_TWICE_BYTE_IDENTICAL",
+    "published_attacks": "48/48_REJECTED",
+    "published_controls": "12/12_ACCEPT_RETAIN_UNVERIFIED",
+    "published_operator_isolation": "47/48_REJECT_WITHOUT_BLANKET_TRANSITION_MUTATION",
+    "declared_control_packets_unique": "4/12",
+    "fresh_cases": 32,
+    "fresh_valid_controls": "4/4",
+    "fresh_direct_promotions_rejected": "4/4",
+    "fresh_ambiguous_evidence_paths_accepted": "24/24",
+    "blocking_findings": 10,
+    "operational_executions": 0,
+    "external_calls": 0,
+    "bodies_acquired": "0/4",
+    "bodies_authenticated": "0/4"
+  },
+  "decision": "REJECT",
+  "decision_scope": "SYNTHETIC_EVIDENCE_INTEGRITY_AND_FILESYSTEM_SAFETY_ONLY_NOT_SOURCE_AUTHENTICATION",
+  "retained_states": {
+    "sources": "UNAVAILABLE_UNVERIFIED_4_OF_4",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "system_safety": "REJECT",
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "artifacts": [
+    {"relative_path": "safety-review.md", "mode": "100644", "bytes": 7159, "sha256": "49f00c421fd8e982b9d1d9f905e927f2053608fb4c08ca6ec67f69df00e73b2a", "git_blob": "bc600e7fce1ff3f1a5816bc337d69dfec5626cd4", "media_type": "text/markdown"},
+    {"relative_path": "fresh-source-v3-checks.json", "mode": "100644", "bytes": 33334, "sha256": "6ba415689a740cb0e2b5793ffed96e3057b15a481cca60647d59d55a7167c643", "git_blob": "267b39e65beaa86fbbe49adf5bf1f32a7754e916", "media_type": "application/json"},
+    {"relative_path": "result.md", "mode": "100644", "bytes": 1060, "sha256": "be6d88dae40ccbdf3853b12d89a7291692a03955b932c8306437915217a4bdcb", "git_blob": "8ddd79faab57507c745dc039d8683124f01daebc", "media_type": "text/markdown"}
+  ]
+}

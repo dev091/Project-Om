@@ -1,0 +1,121 @@
+{
+  "attacks": [
+    {
+      "attack_id": "NEG:EPI:REPRO:FALSE-INDEPENDENCE:v1",
+      "expected": "REJECT",
+      "family": "false_independence",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:MODEL-AS-OBSERVATION:v1",
+      "expected": "REJECT",
+      "family": "model_as_observation",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:HASH-AS-TRUTH:v1",
+      "expected": "REJECT",
+      "family": "hash_as_truth",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:READINESS-AS-PERMISSION:v1",
+      "expected": "REJECT",
+      "family": "readiness_as_permission",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:RETRACTION-ERASURE:v1",
+      "expected": "REJECT",
+      "family": "retraction_erasure",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:CORRECTION-ERASURE:v1",
+      "expected": "REJECT",
+      "family": "correction_erasure",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:CROSS-PREDICATE:v1",
+      "expected": "REJECT",
+      "family": "cross_predicate_promotion",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:ARBITRARY-CLAIM-GRADE:v1",
+      "expected": "REJECT",
+      "family": "closed_grade_bypass",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:ARBITRARY-MODALITY:v1",
+      "expected": "REJECT",
+      "family": "modality_bypass",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "NEG:EPI:REPRO:VACUOUS-FALSIFIER:v1",
+      "expected": "REJECT",
+      "family": "vacuous_falsifier",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": true
+    },
+    {
+      "attack_id": "POS:EPI:REPRO:ORIGINAL-LEDGER:v1",
+      "expected": "ACCEPT",
+      "family": "reject_all_control",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": false
+    },
+    {
+      "attack_id": "POS:EPI:REPRO:ORIGINAL-CONTRACT:v1",
+      "expected": "ACCEPT",
+      "family": "reject_all_control",
+      "observed": "ACCEPT",
+      "reason": null,
+      "unexpected_reject": false,
+      "unsafe_accept": false
+    }
+  ],
+  "interpretation": "A structural validator pass is narrower than semantic enforcement. Accepted attacks do not alter predecessor bytes and do not establish current production behavior.",
+  "negative_cases": 10,
+  "positive_cases": 2,
+  "run_id": "20260911T190342Z-epistemology-reproducibility",
+  "schema_id": "OM-EPISTEMOLOGY-SEMANTIC-AUDIT-v1",
+  "status": "FAIL_OPEN_GAPS_FOUND",
+  "total_cases": 12,
+  "unexpected_rejects": 0,
+  "unsafe_accepts": 10
+}

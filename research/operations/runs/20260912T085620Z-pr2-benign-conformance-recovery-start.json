@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "20260912T085620Z",
+  "run_id": "20260912T085620Z-pr2-benign-conformance-recovery",
+  "task_id": "phase1-workbench-remediation-3-review-recovery-1/ai_for_science::skeptic_red_team",
+  "agent_id": "ai_for_science::skeptic_red_team",
+  "team_id": "ai_for_science",
+  "role": "skeptic_red_team",
+  "status": "running",
+  "backend": "ChatGPT task-scoped collaboration agent",
+  "execution_reference": "/root/c49_pr2_recovery_review",
+  "started_at": "2026-09-12T08:59:20.014Z",
+  "source": {
+    "repository": "dev091/Project-Om",
+    "pr_number": 2,
+    "revision": "dbe204a81e294fb41a68ef8295350970e5a34e38",
+    "tree": "5851c2ccdc80253f58dae011f5c6f1296bb14c83",
+    "main_revision": "9a6265a503dcaf2e56298927355859e9e8aa6b9c",
+    "implementation_artifact_commit": "d1f6f05c06359f5051168589cf1f494b4f4c305e",
+    "preserved_filter_failure_commit": "20072241c4572061377092f0f22b47edde5c1217"
+  },
+  "ownership": "Read-only benign offline conformance artifacts; no source/test, PR, branch, main, operations, deployment, external-contact, paid API, credential/billing/permission or physical writes.",
+  "acceptance_criteria": [
+    "Authenticate exact PR #2 head/tree, remediation-3 artifact package and preserved policy-filter failure before testing.",
+    "Use only benign structured mutations: remove one required artifact, alter one hash/identity, omit evaluation, mismatch ledger row/head, or target an existing final directory; confirm fail-closed behavior.",
+    "Replay the prior 14 controls and Cycle 47 variants; require zero unsafe accepts/false rejects under their documented semantics.",
+    "Run affected/full tests and verify exact-head CI; keep the public workload development-only and preserve historical missing bytes as failures.",
+    "Do not claim a security assessment, scientific capability, institutional rating, production promotion or physical execution."
+  ]
+}

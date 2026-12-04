@@ -1,0 +1,580 @@
+diff --git a/research/evidence/water/v2/trust-authority.json b/research/evidence/water/v2/trust-authority.json
+new file mode 100644
+index 0000000..acad938
+--- /dev/null
++++ b/research/evidence/water/v2/trust-authority.json
+@@ -0,0 +1,128 @@
++{
++  "schema_version": "project-om-water-source-trust-authority-v1",
++  "authority_id": "AUTH:WATER:SAFE-SOURCE:v2.1",
++  "repository": "dev091/Project-Om",
++  "authority_scope": "Repository-backed identity and bounded transcription conformance only; not scientific truth or physical capability.",
++  "rejected_predecessor": {
++    "revision": "e1cdc6ff12996d5db64a52f2f2fe75e805e8cf69",
++    "tree": "6214e67b48d2185fcc73f37437b5b35a047f15df",
++    "disposition": "REJECT",
++    "review_commit": "67c77464a2e27dc01ae4ab8e9a28ca0d2bc2f3a5",
++    "review_terminal_blob": "57ca4b2e49c2ebfa4e1578e121d7c0ba26cbdc18"
++  },
++  "basis_revision": "d2800e79b6cea92058e587e860553d44f3442fcf",
++  "basis_tree": "38bf9c5d6219f703ba285abff26fedb2ff6de0fe",
++  "source_body_revision": "d6658da16b3c8dd38a15fbb4591fc5464f40170c",
++  "package_path": "research/evidence/water/v2/source-package.json",
++  "package_sha256": "0adbfe35893490cf6cbf2ca9eed7d7fb4ae5de55fea1eefb07aafe0035d3a5ee",
++  "package_blob_sha1": "1e6f19c7d77d204178e05d76e725ae7349edaf54",
++  "required_explicit_nonclaims": [
++    "No reaction process, conversion, yield, kinetics, equipment, solver result, energy budget, or physical execution is established.",
++    "No arbitrary matter creation or institutional or scientific capability is certified.",
++    "Retrieval authentication is not scientific validation or independent corroboration."
++  ],
++  "sources": {
++    "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912": {
++      "authority_family": "NIST",
++      "canonical_host": "webbook.nist.gov",
++      "canonical_path": "/cgi/cbook.cgi",
++      "canonical_query": "ID=C7732185&Mask=2",
++      "identity_key": "NIST-SRD69|CAS-7732-18-5|MASK-2|HTML",
++      "source_kind": "evaluated_reference_database",
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "media_type": "text/html; charset=UTF-8",
++      "body_magic": "<!DOCTYPE html>",
++      "repository_path": "research/evidence/water/v2/bodies/nist-water-condensed-20260912.html",
++      "repository_blob_sha1": "df4f84a479f4caa225c9c4c155563f7b48b9e3a3",
++      "response_sha256": "a66bd89c3e2984c466e18da882b50c09020b6d53c87c08179515fa9a00d8b0e3",
++      "response_bytes": 29449
++    },
++    "SRC:WATER:NIST-WEBBOOK:H2:20260912": {
++      "authority_family": "NIST",
++      "canonical_host": "webbook.nist.gov",
++      "canonical_path": "/cgi/cbook.cgi",
++      "canonical_query": "ID=C1333740",
++      "identity_key": "NIST-SRD69|CAS-1333-74-0|BASE-HTML",
++      "source_kind": "evaluated_reference_database",
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "media_type": "text/html; charset=UTF-8",
++      "body_magic": "<!DOCTYPE html>",
++      "repository_path": "research/evidence/water/v2/bodies/nist-hydrogen-20260912.html",
++      "repository_blob_sha1": "7e863f75e9885acd1375d04d4cd02b7d661b3ee0",
++      "response_sha256": "55b0e1814e3516869d87ee0cb8b2d6dd2052771d252325fe0631cf3360bd7d60",
++      "response_bytes": 19614
++    },
++    "SRC:WATER:NIST-WEBBOOK:O2:20260912": {
++      "authority_family": "NIST",
++      "canonical_host": "webbook.nist.gov",
++      "canonical_path": "/cgi/cbook.cgi",
++      "canonical_query": "ID=C7782447",
++      "identity_key": "NIST-SRD69|CAS-7782-44-7|BASE-HTML",
++      "source_kind": "evaluated_reference_database",
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "media_type": "text/html; charset=UTF-8",
++      "body_magic": "<!DOCTYPE html>",
++      "repository_path": "research/evidence/water/v2/bodies/nist-oxygen-20260912.html",
++      "repository_blob_sha1": "0671b9185c31be82c11f566498b9fe1ca6f79700",
++      "response_sha256": "e560d808cbdf9ae551ac159008f2c542791111bfa22ccad58b47b4523b7990cb",
++      "response_bytes": 18387
++    },
++    "SRC:WATER:NIST-JRES:ROSSINI-1931:20260912": {
++      "authority_family": "NIST",
++      "canonical_host": "nvlpubs.nist.gov",
++      "canonical_path": "/nistpubs/jres/6/jresv6n1p1_A2b.pdf",
++      "canonical_query": "",
++      "identity_key": "NIST-JRES|VOLUME-6|RP259|ROSSINI-1931|PDF",
++      "source_kind": "primary_experimental_report",
++      "evidence_grade": "A_PRIMARY_EXPERIMENTAL_REPORT_WITH_HISTORICAL_UNITS",
++      "media_type": "application/pdf",
++      "body_magic": "%PDF-",
++      "repository_path": "research/evidence/water/v2/bodies/rossini-1931-heat-of-formation-water.pdf",
++      "repository_blob_sha1": "cdd8d6247bed044e95c6d952e5f5bb833c2321ee",
++      "response_sha256": "ce0eeb90fd07f24ebbf9e0c0ceffb78408781e6f6c31bf8cd7849d68e1c6f864",
++      "response_bytes": 3168524
++    }
++  },
++  "claim_contract": {
++    "CLM:WATER:NIST-EVALUATED:H2O-LIQUID:v2": {
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "support_ids": ["SUP:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912"],
++      "assumption_ids": ["ASM:WATER:REFERENCE-STATE:v2", "ASM:WATER:ISOTOPE-STATE:v2"],
++      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
++      "quantities": [{"name": "standard_formation_enthalpy_liquid", "value": "-285.830", "standard_uncertainty": "0.040", "unit": "kJ/mol"}, {"name": "molecular_weight", "value": "18.0153", "unit": "g/mol"}]
++    },
++    "CLM:WATER:NIST-EVALUATED:H2:v2": {
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "support_ids": ["SUP:WATER:NIST-WEBBOOK:H2:20260912"],
++      "assumption_ids": ["ASM:WATER:ISOTOPE-STATE:v2"],
++      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
++      "quantities": [{"name": "hydrogen_molecular_weight", "value": "2.01588", "unit": "g/mol"}]
++    },
++    "CLM:WATER:NIST-EVALUATED:O2:v2": {
++      "evidence_grade": "A_AUTHORITATIVE_EVALUATED_RECORD",
++      "support_ids": ["SUP:WATER:NIST-WEBBOOK:O2:20260912"],
++      "assumption_ids": ["ASM:WATER:ISOTOPE-STATE:v2"],
++      "contradiction_ids": ["CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
++      "quantities": [{"name": "oxygen_molecular_weight", "value": "31.9988", "unit": "g/mol"}]
++    },
++    "CLM:WATER:ROSSINI-1931:SIGN-PHASE-SCALE:v2": {
++      "evidence_grade": "A_PRIMARY_EXPERIMENTAL_REPORT_WITH_HISTORICAL_UNITS",
++      "support_ids": ["SUP:WATER:NIST-JRES:ROSSINI-1931:20260912"],
++      "assumption_ids": ["ASM:WATER:PRIMARY-CALORIMETRY-SCOPE:v2"],
++      "contradiction_ids": ["CTR:WATER:PRIMARY-NOT-EXACT-MODERN:v2", "CTR:WATER:RETRIEVAL-NOT-TRUTH:v2"],
++      "quantities": [{"name": "reported_heat_liberated_scale", "value": "285.890", "unit": "kJ/mol"}, {"name": "reported_temperature", "value": "25", "unit": "degC"}, {"name": "reported_pressure", "value": "1", "unit": "atm"}, {"name": "experiment_count", "value": "18", "unit": "count"}]
++    }
++  },
++  "support_scopes": {
++    "SUP:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912": "evaluated value, formula, and conventional molecular weight only",
++    "SUP:WATER:NIST-WEBBOOK:H2:20260912": "formula and conventional molecular weight only",
++    "SUP:WATER:NIST-WEBBOOK:O2:20260912": "formula and conventional molecular weight only",
++    "SUP:WATER:NIST-JRES:ROSSINI-1931:20260912": "exothermic sign, liquid phase, and approximate historical scale only; never the exact modern evaluated value"
++  },
++  "historical_bindings": {
++    "SRC:WATER:HIST:NIST-WEBBOOK:H2O-LIQUID:20260910": "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID:20260912",
++    "SRC:WATER:HIST:NIST-WEBBOOK:H2:20260910": "SRC:WATER:NIST-WEBBOOK:H2:20260912",
++    "SRC:WATER:HIST:NIST-WEBBOOK:O2:20260910": "SRC:WATER:NIST-WEBBOOK:O2:20260912",
++    "SRC:WATER:HIST:NIST-JRES:ROSSINI-1931:20260910": "SRC:WATER:NIST-JRES:ROSSINI-1931:20260912"
++  }
++}
+diff --git a/research/evidence/water/v2/validate_package.py b/research/evidence/water/v2/validate_package.py
+index 64fdd96..4c6ae93 100644
+--- a/research/evidence/water/v2/validate_package.py
++++ b/research/evidence/water/v2/validate_package.py
+@@ -4,16 +4,20 @@ from __future__ import annotations
+ 
+ import copy
+ from datetime import datetime, timezone
++from decimal import Decimal, InvalidOperation
+ from hashlib import sha1, sha256
+ import json
+ from pathlib import Path, PurePosixPath
+ import re
++import subprocess
+ from typing import Any, Mapping
+ from urllib.parse import urlsplit
+ 
+ 
+ PACKAGE_DIR = Path(__file__).resolve().parent
+ DEFAULT_PACKAGE = PACKAGE_DIR / "source-package.json"
++AUTHORITY_PATH = "research/evidence/water/v2/trust-authority.json"
++AUTHORITY_BLOB_SHA1 = "acad9388e45eee4c540cb540f689321977fd74c2"
+ ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9_-]*:[A-Za-z0-9][A-Za-z0-9._-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$")
+ SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+ SHA1_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+@@ -60,6 +64,74 @@ def _git_blob_sha1(payload: bytes) -> str:
+     return sha1(f"blob {len(payload)}\0".encode("ascii") + payload).hexdigest()
+ 
+ 
++def _tracked_blob(root: Path, path: str) -> str:
++    """Resolve a path from the checked-out commit; caller data is never authority."""
++
++    try:
++        completed = subprocess.run(
++            ["git", "-C", str(root), "ls-tree", "HEAD", "--", path],
++            check=True,
++            capture_output=True,
++            text=True,
++            timeout=5,
++        )
++    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
++        raise WaterSourcePackageError("repository authority is unavailable") from exc
++    rows = [line for line in completed.stdout.splitlines() if line]
++    _require(len(rows) == 1, "repository path is not uniquely committed")
++    fields = rows[0].split()
++    _require(len(fields) >= 4 and fields[1] == "blob", "repository path is not a committed blob")
++    return fields[2]
++
++
++def _load_authority(root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
++    authority_path = root / AUTHORITY_PATH
++    _require(authority_path.is_file(), "missing repository trust authority")
++    authority_bytes = authority_path.read_bytes()
++    authority_blob = _git_blob_sha1(authority_bytes)
++    _require(authority_blob == AUTHORITY_BLOB_SHA1, "trust authority bytes changed")
++    _require(_tracked_blob(root, AUTHORITY_PATH) == AUTHORITY_BLOB_SHA1, "trust authority is not repository-backed")
++    try:
++        authority = json.loads(authority_bytes)
++    except json.JSONDecodeError as exc:
++        raise WaterSourcePackageError("trust authority is invalid JSON") from exc
++    _require(authority.get("schema_version") == "project-om-water-source-trust-authority-v1", "unknown trust authority")
++    _require(authority.get("repository") == "dev091/Project-Om", "trust authority repository mismatch")
++
++    package_path = authority.get("package_path")
++    _require(package_path == "research/evidence/water/v2/source-package.json", "unexpected authoritative package path")
++    stored_path = root / package_path
++    _require(stored_path.is_file(), "authoritative package is missing")
++    stored_bytes = stored_path.read_bytes()
++    _require(sha256(stored_bytes).hexdigest() == authority.get("package_sha256"), "authoritative package bytes changed")
++    _require(_git_blob_sha1(stored_bytes) == authority.get("package_blob_sha1"), "authoritative package blob changed")
++    _require(_tracked_blob(root, package_path) == authority.get("package_blob_sha1"), "package is not repository-backed")
++    try:
++        stored_package = json.loads(stored_bytes)
++    except json.JSONDecodeError as exc:
++        raise WaterSourcePackageError("authoritative package is invalid JSON") from exc
++    return authority, stored_package
++
++
++def _finite_decimal(value: Any, field: str) -> Decimal:
++    _require(isinstance(value, str) and value.strip() == value and value, f"{field} must be a decimal string")
++    try:
++        parsed = Decimal(value)
++    except InvalidOperation as exc:
++        raise WaterSourcePackageError(f"{field} must be decimal") from exc
++    _require(parsed.is_finite(), f"{field} must be finite")
++    return parsed
++
++
++def _parse_date(value: Any, field: str) -> datetime:
++    _require(isinstance(value, str), f"{field} must be an ISO date")
++    try:
++        parsed = datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
++    except ValueError as exc:
++        raise WaterSourcePackageError(f"{field} must be a calendar-valid ISO date") from exc
++    return parsed
++
++
+ def _safe_body_path(root: Path, value: str) -> Path:
+     _require(isinstance(value, str) and value.startswith("research/evidence/water/v2/bodies/"), "body path escapes versioned package")
+     pure = PurePosixPath(value)
+@@ -72,12 +144,14 @@ def _safe_body_path(root: Path, value: str) -> Path:
+ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now: datetime | None = None) -> dict[str, Any]:
+     """Authenticate bytes and validate the complete claim/source graph."""
+ 
++    authority, stored_package = _load_authority(repository_root)
++    _require(package == stored_package, "caller package differs from repository-backed authority")
+     _require(package.get("schema_version") == "project-om-water-source-package-v2.0.0", "unknown schema version")
+     _require(package.get("repository") == "dev091/Project-Om", "repository authority mismatch")
+-    _require(SHA1_PATTERN.fullmatch(str(package.get("basis_revision", ""))) is not None, "invalid basis revision")
+-    _require(SHA1_PATTERN.fullmatch(str(package.get("basis_tree", ""))) is not None, "invalid basis tree")
++    _require(package.get("basis_revision") == authority.get("basis_revision"), "basis revision is not authoritative")
++    _require(package.get("basis_tree") == authority.get("basis_tree"), "basis tree is not authoritative")
+     body_revision = str(package.get("source_body_revision", ""))
+-    _require(SHA1_PATTERN.fullmatch(body_revision) is not None, "invalid source body revision")
++    _require(body_revision == authority.get("source_body_revision"), "source body revision is not authoritative")
+     cutoff = _parse_utc(package.get("retrieval_cutoff"), "retrieval_cutoff")
+     observed_now = now or datetime.now(timezone.utc)
+     _require(cutoff <= observed_now, "retrieval cutoff is in the future")
+@@ -93,6 +167,10 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+     unavailable = 0
+     live_identity_keys: set[str] = set()
+     live_locators: set[str] = set()
++    live_body_blobs: set[str] = set()
++    source_authority = authority.get("sources")
++    _require(isinstance(source_authority, Mapping), "missing source authority records")
++    expected_live_ids = set(source_authority)
+     for source_id, source in sources.items():
+         locator = source.get("canonical_locator")
+         parsed_locator = urlsplit(locator) if isinstance(locator, str) else None
+@@ -102,11 +180,19 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+         status = retrieval.get("status")
+         if status == "RETRIEVED_IMMUTABLE":
+             retrieved += 1
++            expected = source_authority.get(source_id)
++            _require(isinstance(expected, Mapping), f"source is absent from repository authority: {source_id}")
++            _require(source.get("identity_key") == expected.get("identity_key"), "source identity does not match authority")
++            _require(source.get("source_kind") == expected.get("source_kind"), "source kind does not match authority")
++            _require(source.get("evidence_grade") == expected.get("evidence_grade"), "source grade does not match authority")
++            _require(parsed_locator.hostname == expected.get("canonical_host"), "canonical source host is not authoritative")
++            _require(parsed_locator.path == expected.get("canonical_path"), "canonical source path is not authoritative")
++            _require(parsed_locator.query == expected.get("canonical_query"), "canonical source query is not authoritative")
+             _require(retrieval.get("retrieval_authenticated") is True, "retrieved body must authenticate")
+             retrieved_at = _parse_utc(retrieval.get("retrieved_at"), "retrieved_at")
+             _require(retrieved_at <= cutoff and retrieved_at <= observed_now, "retrieval time is in the future")
+             _require(retrieval.get("http_method") == "GET" and retrieval.get("http_status") == 200, "retrieval response is not a successful GET")
+-            _require(isinstance(retrieval.get("media_type"), str) and "/" in retrieval["media_type"], "invalid media type")
++            _require(retrieval.get("media_type") == expected.get("media_type"), "media type is not authoritative")
+             identity_key = source.get("identity_key")
+             _require(isinstance(identity_key, str) and identity_key, "missing source identity key")
+             _require(identity_key not in live_identity_keys and locator not in live_locators, "source alias or duplicate live authority")
+@@ -114,9 +200,18 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+             live_locators.add(locator)
+             path = _safe_body_path(repository_root, retrieval.get("repository_path"))
+             payload = path.read_bytes()
++            magic = expected.get("body_magic")
++            _require(isinstance(magic, str) and payload.startswith(magic.encode("ascii")), "body signature does not match media type")
++            _require(retrieval.get("repository_path") == expected.get("repository_path"), "body path does not match authority")
+             _require(retrieval.get("response_bytes") == len(payload), "changed response byte count")
++            _require(retrieval.get("response_bytes") == expected.get("response_bytes"), "response byte count is not authoritative")
+             _require(SHA256_PATTERN.fullmatch(str(retrieval.get("response_sha256", ""))) is not None and retrieval["response_sha256"] == sha256(payload).hexdigest(), "changed response SHA-256")
++            _require(retrieval.get("response_sha256") == expected.get("response_sha256"), "response digest is not authoritative")
+             _require(SHA1_PATTERN.fullmatch(str(retrieval.get("repository_blob_sha1", ""))) is not None and retrieval["repository_blob_sha1"] == _git_blob_sha1(payload), "changed repository blob identity")
++            _require(retrieval.get("repository_blob_sha1") == expected.get("repository_blob_sha1"), "repository blob is not authoritative")
++            _require(_tracked_blob(repository_root, retrieval["repository_path"]) == expected.get("repository_blob_sha1"), "body path is not bound to the checked-out repository commit")
++            _require(retrieval["repository_blob_sha1"] not in live_body_blobs, "same body cannot become independent corroboration")
++            live_body_blobs.add(retrieval["repository_blob_sha1"])
+             _require(retrieval.get("repository_revision") == body_revision, "source revision is not the immutable body revision")
+             expected_locator = f"https://github.com/{package['repository']}/blob/{body_revision}/{retrieval['repository_path']}"
+             _require(retrieval.get("repository_locator") == expected_locator, "repository locator does not bind revision and path")
+@@ -125,13 +220,17 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+             _require(retrieval.get("retrieval_authenticated") is False, "unavailable body cannot authenticate")
+             _require(set(retrieval) == {"status", "accessed_date", "reason", "retrieval_authenticated"}, "unavailable body must not carry byte authority")
+             accessed = retrieval.get("accessed_date")
+-            _require(isinstance(accessed, str) and len(accessed) == 10, "unavailable body needs historical access date")
++            accessed_at = _parse_date(accessed, "accessed_date")
++            _require(accessed_at <= cutoff and accessed_at <= observed_now, "historical access date is in the future")
+             _require(isinstance(retrieval.get("reason"), str) and retrieval["reason"].strip(), "unavailable body needs a reason")
+             historical_of = source.get("historical_record_of")
++            expected_historical = authority.get("historical_bindings", {}).get(source_id)
++            _require(historical_of == expected_historical, "historical identity is misbound")
+             _require(historical_of in sources and sources[historical_of]["retrieval"]["status"] == "RETRIEVED_IMMUTABLE", "historical record must name its later retrieved identity")
+             _require(source.get("support_ids") == [], "unavailable body cannot support a claim")
+         else:
+             raise WaterSourcePackageError(f"unknown retrieval status for {source_id}")
++    _require({source_id for source_id, source in sources.items() if source["retrieval"]["status"] == "RETRIEVED_IMMUTABLE"} == expected_live_ids, "authoritative live-source inventory changed")
+ 
+     source_support_backlinks = {source_id: set(source.get("support_ids", [])) for source_id, source in sources.items()}
+     claim_support_backlinks = {claim_id: set(claim.get("support_ids", [])) for claim_id, claim in claims.items()}
+@@ -146,6 +245,22 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+     for claim_id, claim in claims.items():
+         _require(claim_support_backlinks[claim_id] and claim_support_backlinks[claim_id] == {item["support_id"] for item in supports_by_claim[claim_id]}, f"claim support graph incomplete: {claim_id}")
+         _require(len({item["source_id"] for item in supports_by_claim[claim_id]}) == len(supports_by_claim[claim_id]), "same source repeated for one claim")
++        claim_authority = authority.get("claim_contract", {}).get(claim_id)
++        _require(isinstance(claim_authority, Mapping), f"claim is absent from repository authority: {claim_id}")
++        _require(claim.get("evidence_grade") == claim_authority.get("evidence_grade"), "claim grade escalation")
++        _require(claim.get("support_ids") == claim_authority.get("support_ids"), "claim support authority changed")
++        _require(claim.get("assumption_ids") == claim_authority.get("assumption_ids"), "mandatory claim assumptions changed")
++        _require(claim.get("contradiction_ids") == claim_authority.get("contradiction_ids"), "mandatory claim contradictions changed")
++        _require(claim.get("quantities") == claim_authority.get("quantities"), "claim quantities differ from authenticated transcription")
++        quantities = claim.get("quantities")
++        _require(isinstance(quantities, list) and quantities, "claim requires typed quantities")
++        for quantity in quantities:
++            _require(isinstance(quantity, Mapping), "quantity must be an object")
++            _require(isinstance(quantity.get("name"), str) and quantity["name"], "quantity name missing")
++            _require(isinstance(quantity.get("unit"), str) and quantity["unit"], "quantity unit missing")
++            _finite_decimal(quantity.get("value"), "quantity value")
++            if "standard_uncertainty" in quantity:
++                _require(_finite_decimal(quantity["standard_uncertainty"], "standard uncertainty") >= 0, "standard uncertainty must be nonnegative")
+         statement = str(claim.get("statement", "")).lower()
+         _require(not any(pattern in statement for pattern in FORBIDDEN_CLAIM_PATTERNS), "forbidden capability/process claim")
+         _require(claim.get("falsification_conditions"), "claim lacks falsification conditions")
+@@ -154,6 +269,9 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+         for contradiction_id in claim.get("contradiction_ids", []):
+             _require(contradiction_id in contradictions and claim_id in contradictions[contradiction_id].get("claim_ids", []), "contradiction edge is not bidirectional")
+         for support in supports_by_claim[claim_id]:
++            expected_scope = authority.get("support_scopes", {}).get(support.get("support_id"))
++            _require(support.get("scope") == expected_scope, "support scope differs from authority")
++            _require(support.get("independently_corroborated") is False, "independent corroboration is not established")
+             if support.get("independently_corroborated") is True:
+                 identities = {sources[item["source_id"]]["identity_key"] for item in supports_by_claim[claim_id]}
+                 locators = {sources[item["source_id"]]["canonical_locator"] for item in supports_by_claim[claim_id]}
+@@ -176,6 +294,8 @@ def validate_package(package: Mapping[str, Any], *, repository_root: Path, now:
+         for source_id in contradiction.get("source_ids", []):
+             _require(source_id in sources, "contradiction references unknown source")
+ 
++    _require(package.get("explicit_nonclaims") == authority.get("required_explicit_nonclaims"), "mandatory explicit nonclaims changed")
++
+     return {
+         "package_id": package["package_id"],
+         "sources": len(sources),
+diff --git a/src/brahma/__pycache__/core.cpython-312.pyc b/src/brahma/__pycache__/core.cpython-312.pyc
+index a7131df..536823f 100644
+Binary files a/src/brahma/__pycache__/core.cpython-312.pyc and b/src/brahma/__pycache__/core.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/decomposition.cpython-312.pyc b/src/brahma/__pycache__/decomposition.cpython-312.pyc
+index 221790f..00f5893 100644
+Binary files a/src/brahma/__pycache__/decomposition.cpython-312.pyc and b/src/brahma/__pycache__/decomposition.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/feasibility.cpython-312.pyc b/src/brahma/__pycache__/feasibility.cpython-312.pyc
+index 32772db..438e671 100644
+Binary files a/src/brahma/__pycache__/feasibility.cpython-312.pyc and b/src/brahma/__pycache__/feasibility.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/pna.cpython-312.pyc b/src/brahma/__pycache__/pna.cpython-312.pyc
+index 46e7739..e6904b5 100644
+Binary files a/src/brahma/__pycache__/pna.cpython-312.pyc and b/src/brahma/__pycache__/pna.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/pna_trust.cpython-312.pyc b/src/brahma/__pycache__/pna_trust.cpython-312.pyc
+index 89bc111..080c221 100644
+Binary files a/src/brahma/__pycache__/pna_trust.cpython-312.pyc and b/src/brahma/__pycache__/pna_trust.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/provenance.cpython-312.pyc b/src/brahma/__pycache__/provenance.cpython-312.pyc
+index 8ff4a8c..36fedde 100644
+Binary files a/src/brahma/__pycache__/provenance.cpython-312.pyc and b/src/brahma/__pycache__/provenance.cpython-312.pyc differ
+diff --git a/src/brahma/__pycache__/schemas.cpython-312.pyc b/src/brahma/__pycache__/schemas.cpython-312.pyc
+index 870cf43..a454485 100644
+Binary files a/src/brahma/__pycache__/schemas.cpython-312.pyc and b/src/brahma/__pycache__/schemas.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/__init__.cpython-312.pyc b/src/council/__pycache__/__init__.cpython-312.pyc
+index 6bf944b..5cc4bd0 100644
+Binary files a/src/council/__pycache__/__init__.cpython-312.pyc and b/src/council/__pycache__/__init__.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/api.cpython-312.pyc b/src/council/__pycache__/api.cpython-312.pyc
+index 46b5a39..1e8ac34 100644
+Binary files a/src/council/__pycache__/api.cpython-312.pyc and b/src/council/__pycache__/api.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/benchmark.cpython-312.pyc b/src/council/__pycache__/benchmark.cpython-312.pyc
+index d52034e..577fae0 100644
+Binary files a/src/council/__pycache__/benchmark.cpython-312.pyc and b/src/council/__pycache__/benchmark.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/calibration.cpython-312.pyc b/src/council/__pycache__/calibration.cpython-312.pyc
+index 2947472..d7f2140 100644
+Binary files a/src/council/__pycache__/calibration.cpython-312.pyc and b/src/council/__pycache__/calibration.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/evidence.cpython-312.pyc b/src/council/__pycache__/evidence.cpython-312.pyc
+index 3c8947b..3e417e4 100644
+Binary files a/src/council/__pycache__/evidence.cpython-312.pyc and b/src/council/__pycache__/evidence.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/executor.cpython-312.pyc b/src/council/__pycache__/executor.cpython-312.pyc
+index d80b777..1bef29b 100644
+Binary files a/src/council/__pycache__/executor.cpython-312.pyc and b/src/council/__pycache__/executor.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/improvement_ledger.cpython-312.pyc b/src/council/__pycache__/improvement_ledger.cpython-312.pyc
+index 58a72ca..383af9d 100644
+Binary files a/src/council/__pycache__/improvement_ledger.cpython-312.pyc and b/src/council/__pycache__/improvement_ledger.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/operations.cpython-312.pyc b/src/council/__pycache__/operations.cpython-312.pyc
+index eb74ca8..b42b758 100644
+Binary files a/src/council/__pycache__/operations.cpython-312.pyc and b/src/council/__pycache__/operations.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/orchestrator.cpython-312.pyc b/src/council/__pycache__/orchestrator.cpython-312.pyc
+index e543356..0603336 100644
+Binary files a/src/council/__pycache__/orchestrator.cpython-312.pyc and b/src/council/__pycache__/orchestrator.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/parallel_executor.cpython-312.pyc b/src/council/__pycache__/parallel_executor.cpython-312.pyc
+index 0e8f7ab..25684cb 100644
+Binary files a/src/council/__pycache__/parallel_executor.cpython-312.pyc and b/src/council/__pycache__/parallel_executor.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/physics_verifier.cpython-312.pyc b/src/council/__pycache__/physics_verifier.cpython-312.pyc
+index fee7cd4..c6881d1 100644
+Binary files a/src/council/__pycache__/physics_verifier.cpython-312.pyc and b/src/council/__pycache__/physics_verifier.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/quality.cpython-312.pyc b/src/council/__pycache__/quality.cpython-312.pyc
+index b7557d0..518987f 100644
+Binary files a/src/council/__pycache__/quality.cpython-312.pyc and b/src/council/__pycache__/quality.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/quorum.cpython-312.pyc b/src/council/__pycache__/quorum.cpython-312.pyc
+index fe773a6..17ddc62 100644
+Binary files a/src/council/__pycache__/quorum.cpython-312.pyc and b/src/council/__pycache__/quorum.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/registry.cpython-312.pyc b/src/council/__pycache__/registry.cpython-312.pyc
+index e2f4a0f..d6e7f39 100644
+Binary files a/src/council/__pycache__/registry.cpython-312.pyc and b/src/council/__pycache__/registry.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/repository_trust.cpython-312.pyc b/src/council/__pycache__/repository_trust.cpython-312.pyc
+index 518ca08..284b180 100644
+Binary files a/src/council/__pycache__/repository_trust.cpython-312.pyc and b/src/council/__pycache__/repository_trust.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/reproducibility.cpython-312.pyc b/src/council/__pycache__/reproducibility.cpython-312.pyc
+index 8f696bc..8f6e6ad 100644
+Binary files a/src/council/__pycache__/reproducibility.cpython-312.pyc and b/src/council/__pycache__/reproducibility.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/router.cpython-312.pyc b/src/council/__pycache__/router.cpython-312.pyc
+index 6de1a34..a3f11b9 100644
+Binary files a/src/council/__pycache__/router.cpython-312.pyc and b/src/council/__pycache__/router.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/self_improvement.cpython-312.pyc b/src/council/__pycache__/self_improvement.cpython-312.pyc
+index a0abc77..dcca397 100644
+Binary files a/src/council/__pycache__/self_improvement.cpython-312.pyc and b/src/council/__pycache__/self_improvement.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/skills.cpython-312.pyc b/src/council/__pycache__/skills.cpython-312.pyc
+index 4e9fcbc..17ea683 100644
+Binary files a/src/council/__pycache__/skills.cpython-312.pyc and b/src/council/__pycache__/skills.cpython-312.pyc differ
+diff --git a/src/council/__pycache__/workbench.cpython-312.pyc b/src/council/__pycache__/workbench.cpython-312.pyc
+index 2f2139f..b43556c 100644
+Binary files a/src/council/__pycache__/workbench.cpython-312.pyc and b/src/council/__pycache__/workbench.cpython-312.pyc differ
+diff --git a/src/simulation/__pycache__/water_reference.cpython-312.pyc b/src/simulation/__pycache__/water_reference.cpython-312.pyc
+index 56c994e..f505fad 100644
+Binary files a/src/simulation/__pycache__/water_reference.cpython-312.pyc and b/src/simulation/__pycache__/water_reference.cpython-312.pyc differ
+diff --git a/tests/test_water_source_package.py b/tests/test_water_source_package.py
+index 7b534de..7431f9a 100644
+--- a/tests/test_water_source_package.py
++++ b/tests/test_water_source_package.py
+@@ -28,6 +28,18 @@ ATTACK_CASE_IDS = (
+     "WSP-A06-BROKEN-BIDIRECTIONAL-LINK",
+     "WSP-A07-PRIMARY-OVERCLAIM",
+     "WSP-A08-CAPABILITY-CLAIM",
++    "C52-SRC-A01-FAKE-BASIS",
++    "C52-SRC-A02-FAKE-BODY-REVISION",
++    "C52-SRC-A03-HOSTILE-CANONICAL-LOCATOR",
++    "C52-SRC-A04-SEMANTIC-ALIAS-CORROBORATION",
++    "C52-SRC-A05-UNSUPPORTED-NUMERIC-TRANSCRIPTION",
++    "C52-SRC-A06-PRIMARY-SCOPE-PARAPHRASE",
++    "C52-SRC-A07-NONFINITE-UNCERTAINTY",
++    "C52-SRC-A08-ERASE-ASSUMPTION-CONTRADICTION-EDGES",
++    "C52-SRC-A09-MEDIA-TYPE-REBIND",
++    "C52-SRC-A10-HISTORICAL-MISBIND-FUTURE-DATE",
++    "C52-SRC-A11-ERASE-EXPLICIT-NONCLAIMS",
++    "C52-SRC-A12-EVIDENCE-GRADE-ESCALATION",
+ )
+ CONTROL_CASE_IDS = (
+     "WSP-C01-EXACT-PACKAGE",
+@@ -134,8 +146,107 @@ class WaterSourcePackageTests(unittest.TestCase):
+         attacked["claims"][0]["statement"] = "A physical production capability is established."
+         self.assert_rejected(attacked)
+ 
++    def test_cycle52_attack_fake_basis_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["basis_revision"] = "0" * 40
++        attacked["basis_tree"] = "f" * 40
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_fake_body_revision_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["source_body_revision"] = "1" * 40
++        for source in attacked["sources"]:
++            retrieval = source["retrieval"]
++            if retrieval["status"] == "RETRIEVED_IMMUTABLE":
++                retrieval["repository_revision"] = attacked["source_body_revision"]
++                retrieval["repository_locator"] = (
++                    f"https://github.com/{attacked['repository']}/blob/"
++                    f"{attacked['source_body_revision']}/{retrieval['repository_path']}"
++                )
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_hostile_locator_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["sources"][0]["canonical_locator"] = "https://attacker.invalid/forged/nist-water"
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_semantic_alias_corroboration_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        duplicate = copy.deepcopy(attacked["sources"][0])
++        duplicate["source_id"] = "SRC:WATER:NIST-WEBBOOK:H2O-LIQUID-ALIAS:20260912"
++        duplicate["identity_key"] += "|ALIAS"
++        duplicate["canonical_locator"] += "&alias=1"
++        support_id = "SUP:WATER:NIST-WEBBOOK:H2O-LIQUID-ALIAS:20260912"
++        duplicate["support_ids"] = [support_id]
++        attacked["sources"].append(duplicate)
++        attacked["supports"][0]["independently_corroborated"] = True
++        second = copy.deepcopy(attacked["supports"][0])
++        second["support_id"] = support_id
++        second["source_id"] = duplicate["source_id"]
++        attacked["supports"].append(second)
++        attacked["claims"][0]["support_ids"].append(support_id)
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_unsupported_numeric_transcription_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["claims"][0]["statement"] = "Unsupported value -999.999 +/- 0.001 kJ/mol."
++        attacked["claims"][0]["quantities"][0]["value"] = "-999.999"
++        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "0.001"
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_primary_scope_paraphrase_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        primary = next(c for c in attacked["claims"] if c["claim_id"] == "CLM:WATER:ROSSINI-1931:SIGN-PHASE-SCALE:v2")
++        primary["statement"] += " This establishes reliable industrial-scale synthesis and universal control."
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_nonfinite_uncertainty_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["claims"][0]["quantities"][0]["standard_uncertainty"] = "NaN"
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_critical_edge_erasure_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        claim_id = attacked["claims"][0]["claim_id"]
++        attacked["claims"][0]["assumption_ids"] = []
++        attacked["claims"][0]["contradiction_ids"] = []
++        for item in attacked["assumptions"]:
++            item["claim_ids"] = [value for value in item.get("claim_ids", []) if value != claim_id]
++        for item in attacked["contradictions"]:
++            item["claim_ids"] = [value for value in item.get("claim_ids", []) if value != claim_id]
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_media_type_rebind_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        primary = next(s for s in attacked["sources"] if s["source_kind"] == "primary_experimental_report")
++        primary["retrieval"]["media_type"] = "image/png"
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_historical_misbinding_and_invalid_date_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        historical = next(s for s in attacked["sources"] if s["source_id"] == "SRC:WATER:HIST:NIST-WEBBOOK:H2:20260910")
++        historical["historical_record_of"] = "SRC:WATER:NIST-WEBBOOK:O2:20260912"
++        historical["retrieval"]["accessed_date"] = "9999-99-99"
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_nonclaim_erasure_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked.pop("explicit_nonclaims")
++        self.assert_rejected(attacked)
++
++    def test_cycle52_attack_grade_and_scope_escalation_rejected(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["claims"][0]["evidence_grade"] = "DEMONSTRATED_PHYSICAL_CAPABILITY"
++        attacked["supports"][0]["scope"] = "demonstrated physical synthesis at arbitrary scale"
++        self.assert_rejected(attacked)
++
++    def test_attack_authority_manifest_cannot_be_caller_supplied(self):
++        attacked = copy.deepcopy(self.package)
++        attacked["authority"] = {"authenticated": True}
++        self.assert_rejected(attacked)
++
+     def test_case_inventory_is_stable(self):
+-        self.assertEqual(len(ATTACK_CASE_IDS), 8)
++        self.assertEqual(len(ATTACK_CASE_IDS), 20)
+         self.assertEqual(len(CONTROL_CASE_IDS), 5)
+ 
+ 

@@ -1,0 +1,106 @@
+{
+  "schema_version": "project-om.rpv009-v15-source-authentication.v1",
+  "runtime_id": "20260914T012748Z-rpv009-v15-recovery",
+  "started_at": "2026-09-14T01:27:48Z",
+  "method": "compare immutable manifest blob declarations with GitHub contents metadata at exact publication commits; Git blob and byte count are repository-native identities",
+  "packages": [
+    {
+      "name": "v14_candidate",
+      "repository": "dev091/Project-Om",
+      "publication_commit": "d51691a536ea07a3949925ed4242dbb219d2ef0c",
+      "path": "research/operations/cycles/20260914T000707Z-cycle90-artifacts/rpv009_v14",
+      "manifest_git_blob_expected": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+      "manifest_git_blob_observed": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+      "manifest_sha256": "5ffd55b7ee9c23b90055c850621562f7697d21f14c189d12b9e3d8ef73f0fecf",
+      "declared_artifact_count": 16,
+      "directory_total_files_claimed": 19,
+      "checks": [
+        {
+          "path": "manifest.json",
+          "expected_bytes": 4848,
+          "observed_bytes": 4848,
+          "expected_git_blob": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+          "observed_git_blob": "97b33baa67fa1a025ee0d35578ed940016f25e2a",
+          "pass": true,
+          "reason": "exact manifest identity"
+        },
+        {
+          "path": "source-v13.tar.gz",
+          "expected_bytes": 188903,
+          "observed_bytes": 344935,
+          "expected_git_blob": "c799acb92c3a1ae171e1bff5c75e9f1391fedc96",
+          "observed_git_blob": "431cf346120ce25c05ce8f93f66dc5095849e2f4",
+          "pass": false,
+          "reason": "manifest-bound bytes and Git blob both mismatch exact publication tree"
+        },
+        {
+          "path": "source-safety.tar.gz",
+          "expected_bytes": 209929,
+          "observed_bytes": 382395,
+          "expected_git_blob": "68fc2d7c9ac64316b0f54ee10d95abee3f47d942",
+          "observed_git_blob": "2829ae506efe8d0bf4a53de8b1d1aaf27580db91",
+          "pass": false,
+          "reason": "manifest-bound bytes and Git blob both mismatch exact publication tree"
+        }
+      ],
+      "decision": "FAIL_CLOSED"
+    },
+    {
+      "name": "cycle91_v14_safety_rejection",
+      "repository": "dev091/Project-Om",
+      "publication_commit": "702e6cc9f0c41c4fb4141611a5dba4c05151d4ec",
+      "path": "research/operations/cycles/20260914T010658Z-cycle91-artifacts/rpv009_v14_safety_recovery",
+      "manifest_git_blob_expected": "833f9f5064292fd8aaff3c98ad39cab94b30019d",
+      "manifest_git_blob_observed": "833f9f5064292fd8aaff3c98ad39cab94b30019d",
+      "manifest_sha256": "82d05095891b71983c784cdc104ece224749859bb4601cb631f6203e1408c00b",
+      "declared_artifact_count": 15,
+      "checks": [
+        {
+          "path": "manifest.json",
+          "expected_bytes": 4717,
+          "observed_bytes": 4717,
+          "expected_git_blob": "833f9f5064292fd8aaff3c98ad39cab94b30019d",
+          "observed_git_blob": "833f9f5064292fd8aaff3c98ad39cab94b30019d",
+          "pass": true,
+          "reason": "exact manifest identity"
+        },
+        {
+          "path": "result.json",
+          "expected_bytes": 9849,
+          "observed_bytes": 9849,
+          "expected_git_blob": "bb98285d0ee1bfb3b239fa63ba4eccb8bd51eba3",
+          "observed_git_blob": "bb98285d0ee1bfb3b239fa63ba4eccb8bd51eba3",
+          "pass": true,
+          "reason": "exact rejection result identity; decision REJECT and C91-SAF-001..006 retained"
+        },
+        {
+          "path": "verification/replay-1.json",
+          "expected_bytes": 5767,
+          "observed_bytes": 5767,
+          "expected_git_blob": "bf58fdd281af510f443ddf56f80c9a358b717600",
+          "observed_git_blob": "bf58fdd281af510f443ddf56f80c9a358b717600",
+          "pass": true,
+          "reason": "directory metadata agrees with manifest"
+        },
+        {
+          "path": "verification/replay-2.json",
+          "expected_bytes": 5767,
+          "observed_bytes": 5767,
+          "expected_git_blob": "bf58fdd281af510f443ddf56f80c9a358b717600",
+          "observed_git_blob": "bf58fdd281af510f443ddf56f80c9a358b717600",
+          "pass": true,
+          "reason": "directory metadata agrees with manifest"
+        }
+      ],
+      "decision": "PASS_BOUNDED_METADATA_IDENTITY_CHECK"
+    }
+  ],
+  "overall_decision": "FAIL_CLOSED_SOURCE_AUTHENTICATION",
+  "candidate_authorized": false,
+  "contradiction": "Cycle90 v14 manifest and Cycle91 Safety review both claim exact 19/19 authentication, but the exact v14 publication tree contains two different archive blob/byte identities.",
+  "limitations": [
+    "No external source body or operational authority was accessed.",
+    "The check is repository metadata authentication; mismatching source archives were not executed or trusted.",
+    "The Safety package identity check cannot rehabilitate its upstream unauthenticated v14 target."
+  ]
+}

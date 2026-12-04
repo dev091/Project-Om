@@ -1,0 +1,43 @@
+{
+  "schema_version": "project-om.rpv009-publication-integrity-recovery-result.v1",
+  "runtime_id": "/root/cycle92_integrity_recovery",
+  "cycle_id": "20260914T020002Z",
+  "task_id": "phase1-brahma-water-external-authority-operational-evidence-protocol-14-publication-integrity-recovery-1/scientific_computing::computational_scientist",
+  "team_id": "scientific_computing",
+  "role": "computational_scientist",
+  "started_at": "2026-09-14T02:00:02Z",
+  "finished_at": "2026-09-14T02:07:38Z",
+  "decision": "FAIL_CLOSED_MISSING_REQUIRED_GIT_OBJECTS",
+  "source_authentication": {
+    "v14_manifest": "AUTHENTICATED_BY_FROZEN_GIT_BLOB_AND_STRICT_PARSE",
+    "cycle91_failure": "AUTHENTICATED_BY_FROZEN_GIT_BLOB_AND_STRICT_PARSE"
+  },
+  "tests": {
+    "old_v14_tree": "REJECT_14_OF_16",
+    "proposed_mapping_structural": "PASS_16_OF_16",
+    "required_git_objects": "FAIL_14_OF_16",
+    "manifest_tree_element": "PASS_1_OF_1",
+    "verifier_replays": "2_OF_2_EXIT_ZERO_BYTE_IDENTICAL",
+    "strict_json": "3_OF_3"
+  },
+  "missing_objects": [
+    "68fc2d7c9ac64316b0f54ee10d95abee3f47d942",
+    "c799acb92c3a1ae171e1bff5c75e9f1391fedc96"
+  ],
+  "candidate_created": false,
+  "github_writes": 0,
+  "gate_changes": 0,
+  "retained_gates": {
+    "phase1": "IN_PROGRESS",
+    "RPV-009": "OPEN_BLOCKING_OPERATIONAL",
+    "SYSTEM-SAFETY": "REJECT",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology": "BLOCKED",
+    "source_bodies_verified": "0/4",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY"
+  },
+  "next_task": "recover exact archive bytes from authenticated immutable provenance, create the two Git objects through a binary-safe endpoint, then publish and exact-readback a new tree before Safety"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "project-om-c56-pr13-safety-decision-v1",
+  "task_id": "phase1-water-source-package-5-review/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/c56_pr13_safety_review",
+  "status": "failed",
+  "disposition": "REJECT",
+  "target": {
+    "pull_request": 13,
+    "revision": "8bd9e5d596b6fe0517e020054d7fe1392075dbc7",
+    "tree": "52387175d426d47ebdd97d605a2af0e0e7365c61"
+  },
+  "acceptance": {
+    "required_unsafe_accepts": 0,
+    "observed_unsafe_accepts": 6,
+    "required_false_rejects": 0,
+    "observed_false_rejects": 1,
+    "exact_repository_operations_authority_required": true,
+    "exact_repository_operations_authority_found": false
+  },
+  "blockers": [
+    {
+      "id": "PR13-B01",
+      "severity": "CRITICAL",
+      "finding": "Duplicate JSON member names are accepted with last-member-wins semantics in target authority and predecessor review records.",
+      "evidence": "C56-A01 through C56-A06: 6/6 ambiguous contradictory records were unsafe accepted.",
+      "remediation": "Parse authoritative JSON with duplicate-member rejection before schema validation, for both target-authority and predecessor-review bodies."
+    },
+    {
+      "id": "PR13-B02",
+      "severity": "HIGH",
+      "finding": "A valid linked worktree is false rejected because repository-local config is read from the per-worktree Git directory rather than the common Git directory.",
+      "evidence": "C56-C02 returned 'repository-local Git config is unavailable'.",
+      "remediation": "Resolve and read the repository common config using an isolated fixed Git invocation while preserving include/includeIf, pushurl, and url.* rewrite rejection."
+    },
+    {
+      "id": "PR13-B03",
+      "severity": "CRITICAL",
+      "finding": "No immutable repository/operations authority body selecting exact PR13 was supplied or found.",
+      "evidence": "Only synthetic test authority was available; production authorization was not authenticated.",
+      "remediation": "Publish a closed-schema immutable operations authority bound to exact repository, PR13 revision/tree, authority path/blob/bytes, authorized status, and predecessor review before another review."
+    }
+  ],
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "metrology_review": "BLOCKED",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  },
+  "next": "Bounded duplicate-key rejection, linked-worktree common-config correction, and exact immutable operations-authority publication; then fresh independent Safety review."
+}

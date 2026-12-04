@@ -1,0 +1,13 @@
+{
+  "schema_version": "project-om.cycle58-pr15-failures.v1",
+  "failures": [
+    {
+      "attempt": 1,
+      "command": "PROJECT_OM_EXACT_TREE=<exact-checkout> python fresh_semantic_attacks.py",
+      "state": "FAILED",
+      "classification": "missing-harness-temp-directory",
+      "diagnosis": "The preserved implementation harness hard-coded an _tmp parent that did not exist in the downloaded artifact package.",
+      "disposition": "Created the expected local directory and used the single permitted corrected retry; replay then completed."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "project-om.operation-result.v1",
+  "cycle_id": "20260913T040426Z",
+  "task_id": "phase1-brahma-water-process-boundary-1/ai_for_science::computational_scientist",
+  "runtime_id": "20260913T041711Z-pr28-process-remediation",
+  "execution_reference": "/root/c68_pr28_process_remediation",
+  "started_at": "2026-09-13T04:17:11Z",
+  "finished_at": "2026-09-13T04:44:28Z",
+  "status": "completed",
+  "decision": "CANDIDATE_READY_FOR_INDEPENDENT_SAFETY_REVIEW",
+  "candidate": {
+    "pull_request": 29,
+    "url": "https://github.com/dev091/Project-Om/pull/29",
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "commits": 1,
+    "changed_paths": 6,
+    "draft": true,
+    "merged": false,
+    "workflow_runs": 0
+  },
+  "implementation": {
+    "process_binding": "PID_PLUS_MODULE_LOCAL_EPOCH",
+    "fork_handling": "AT_FORK_CHILD_REGISTRY_CLEAR_PLUS_PID_FAIL_CLOSED_FALLBACK",
+    "public_reset_or_issuance_bypass": false,
+    "same_process_valid": true,
+    "parent_receipt_in_child": "REJECTED",
+    "parent_package_in_child": "REJECTED",
+    "child_local_test_double_issuance": "ACCEPTED",
+    "repeated_forks": 3,
+    "process_restart_and_reuse_cases": "REJECTED_AS_REQUIRED"
+  },
+  "conformance": {
+    "pre_fix": {"invalid": 32, "rejected": 30, "unsafe_accepts": 2, "controls": 3, "controls_accepted": 3, "false_rejects": 0},
+    "post_fix": {"invalid": 32, "rejected": 32, "unsafe_accepts": 0, "controls": 3, "controls_accepted": 3, "false_rejects": 0, "exit": 0}
+  },
+  "test_counts": {
+    "focused": "18/18 PASS",
+    "affected": "35/35 PASS",
+    "full": "255/255 PASS",
+    "startup": "3/3 PASS",
+    "safe_water": "17/17 PASS",
+    "water_reference": "13/13 PASS",
+    "water_byte_equality": "2/2 IDENTICAL"
+  },
+  "gate_effect": {
+    "independent_safety": "PENDING",
+    "metrology": "BLOCKED_ON_SAFETY",
+    "phase1": "IN_PROGRESS",
+    "vishnu_freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_or_physical_capability": "NOT_CERTIFIED"
+  },
+  "limitations": [
+    "External monotonic authority is undeployed and unverified.",
+    "Positive authentication behavior was exercised only with an in-process atomic test double.",
+    "Four source bodies remain UNAVAILABLE_UNVERIFIED.",
+    "GitHub combined-status access returned 403; zero workflow runs were observed and no CI success is claimed."
+  ],
+  "next_ready_task": "exact-head PR29 independent Safety challenge; Metrology only after bounded Safety acceptance"
+}

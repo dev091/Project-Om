@@ -1,0 +1,197 @@
+{
+  "schema_version": "project-om.readiness-metrology-recovery.v1",
+  "runtime_id": "20260913T075509Z-readiness-metrology-recovery",
+  "task_id": "phase1-brahma-water-external-authority-readiness-1-review-recovery-1",
+  "role": "metrology_verification::reproducibility_reviewer",
+  "scope": "READ_ONLY_RECOVERY_BUNDLE_INTEGRITY_AND_DETERMINISTIC_REPRODUCTION_ONLY",
+  "remote_authentication": {
+    "connector": "authenticated GitHub connector",
+    "repository": "dev091/Project-Om",
+    "exact_commit_resolutions": "3/3",
+    "exact_path_reads": "11/11",
+    "direct_supplied_blob_reads": "6/6",
+    "mutable_branch_state_used": false
+  },
+  "frozen_operations_source": {
+    "ref": "refs/heads/om-research-operations",
+    "commit": "22528d914f313b5cb9db6bada644031d32d68c75",
+    "tree": "7561cba117722d40a08b162630e368aed4455211",
+    "state": {
+      "path": "research/operations/state.json",
+      "git_blob": "b48335cd685e65795eee6f59a75e0cbda530454b"
+    }
+  },
+  "frozen_readiness_publication": {
+    "commit": "1575bc89386b2427c249c3f6950068f1727d02d6",
+    "tree": "4d7de1e1fea2ef3e57039ab16db5a20891cbcf7e",
+    "state_blob": "60bc6e278fee02e629f43a80471189e3e2793e1d",
+    "artifact_prefix": "research/operations/cycles/20260913T070402Z-cycle70-artifacts/external_authority_readiness/"
+  },
+  "frozen_pr29": {
+    "head": "ad4f55ca571ffc5f08d68ed647dc33a57a35d058",
+    "tree": "a04dfcd2a47b10b0bd5d232f5a9bb644859fb906",
+    "sole_parent": "88f0617d4c6bed4fe08c279a6e823f4cc19a480c",
+    "phase1": "IN_PROGRESS"
+  },
+  "cycle70_metrology_artifacts": {
+    "artifact_prefix": "research/operations/cycles/20260913T070402Z-cycle70-artifacts/readiness_metrology/",
+    "authenticated_files": [
+      {
+        "relative_path": "metrology-review.md",
+        "bytes": 8133,
+        "sha256": "2cabee860fbf02a8fc19632173a72f4e2f3afab36f9cdcf27b3c21d438c055cb",
+        "git_blob": "faf3dc683e73f81c06c0e7337f8293c513282e34",
+        "local_remote_match": true
+      },
+      {
+        "relative_path": "reproduction.json",
+        "bytes": 3322,
+        "sha256": "5342beb3d4be7fdf5bfb9c7609b494081b935adcf5ca3b4f634fc7c103a4c405",
+        "git_blob": "e2465a706c8f1b3600d1973baf3649625c38589a",
+        "local_remote_match": true
+      },
+      {
+        "relative_path": "result.md",
+        "bytes": 2192,
+        "sha256": "a3363e050aaf3e5326befacc00fc900075f6107abe16b71bb1c2ad86f44d14b1",
+        "git_blob": "040691e0194561dee371abf4651005c18bba8cac",
+        "local_remote_match": true
+      },
+      {
+        "relative_path": "artifact-manifest.json",
+        "bytes": 3024,
+        "sha256": "112570bdfa4cdcd74caad04d2f80990fc11a2abd7277b155aa81661499df458a",
+        "git_blob": "ac720a7428fd5007dfc6aa3c94f2d5c6c45c2798",
+        "local_remote_match": true,
+        "semantic_state": "AUTHENTICATED_BYTES_BUT_STALE_PAYLOAD_BINDING"
+      }
+    ],
+    "lead_integrity_report_blob": "97f8677ec39b0367c0eadfa92d7df6499a4ba4db",
+    "stale_manifest_mismatch": {
+      "relative_path": "reproduction.json",
+      "declared": {
+        "bytes": 7452,
+        "sha256": "d2bb6af001e841836a78cd36f640bff11e9923b57d943d0d34b31bfa146fa4ab",
+        "git_blob": "1be57332e77308c393c840f08c6238ae2f1b54bf"
+      },
+      "actual": {
+        "bytes": 3322,
+        "sha256": "5342beb3d4be7fdf5bfb9c7609b494081b935adcf5ca3b4f634fc7c103a4c405",
+        "git_blob": "e2465a706c8f1b3600d1973baf3649625c38589a"
+      },
+      "cycle70_manifest_payloads_verified": "2/3",
+      "cycle70_bundle_disposition": "REJECTED"
+    }
+  },
+  "readiness_publication_authentication": {
+    "artifacts_verified": "4/4",
+    "manifest_payloads_verified": "3/3",
+    "artifacts": [
+      {
+        "relative_path": "external-authority-readiness.v1.md",
+        "bytes": 29781,
+        "sha256": "97bd97e2f11d8d405a24fe0dafc587039395a0c3260f129a787b53de0b86eb42",
+        "git_blob": "92e878c62c554346bbf3cd1a902b9e46f814591e"
+      },
+      {
+        "relative_path": "external-authority-readiness-matrix.v1.json",
+        "bytes": 23029,
+        "sha256": "af2e69cf07d953d78354f33ea64e6662f7f117afec1556bbec25fe54925c879c",
+        "git_blob": "065288962c3d4b76309afc2026a91bdfc7de4da3"
+      },
+      {
+        "relative_path": "result.md",
+        "bytes": 4362,
+        "sha256": "5de941ffaf25b18250fd3d334856bb8294f5195240cf84c3cf774503c5b4a1e6",
+        "git_blob": "d1e11f5772146b331c9773a0f5e3b3b3bc9d5fcc"
+      },
+      {
+        "relative_path": "artifact-manifest.json",
+        "bytes": 2330,
+        "sha256": "f02a4a1de7ae8b234dbd998210f8ca1892101037f61c6466e8c3fbf7c626431c",
+        "git_blob": "a514c1ccc0b965b16c33a6fd2c64ca1dc5b44d4c"
+      }
+    ]
+  },
+  "independent_matrix_reproduction": {
+    "raw": {
+      "bytes": 23029,
+      "sha256": "af2e69cf07d953d78354f33ea64e6662f7f117afec1556bbec25fe54925c879c",
+      "git_blob": "065288962c3d4b76309afc2026a91bdfc7de4da3"
+    },
+    "canonicalization": "UTF-8 JSON; recursive lexicographic object keys; compact separators; Unicode unescaped; no terminal newline",
+    "canonical": {
+      "bytes": 20582,
+      "sha256": "7e16db757502ed08dc431e63178af8bf5060929770d608635b9d194f3a44a946"
+    },
+    "parse_a": {
+      "implementation": "Python 3.12 json with object_pairs_hook duplicate-key rejection",
+      "status": "PASS",
+      "duplicate_json_keys": 0,
+      "schema_type_vocabulary_errors": 0
+    },
+    "parse_b": {
+      "implementation": "Node.js 24 custom recursive-descent parser with duplicate-key and trailing-data rejection",
+      "status": "PASS",
+      "duplicate_json_keys": 0
+    },
+    "agreement": "2/2",
+    "requirements": 23,
+    "unique_ids": 23,
+    "ordered_ids": "EA-001..EA-023",
+    "required_evidence_items": 74,
+    "available_evidence_items": 13,
+    "rows_without_available_evidence": 10,
+    "gate_phase_counts": {
+      "REQUIRED_PRE_PROVISION": 13,
+      "REQUIRED_DURING_AUTHORIZED_VERIFICATION": 10
+    },
+    "current_status_counts": {
+      "REQUIRED_PRE_PROVISION": 9,
+      "REQUIRED_DURING_AUTHORIZED_VERIFICATION": 6,
+      "BLOCKER_SOURCE_OR_RISK_DECISION": 4,
+      "DEMONSTRATED_TEST_DOUBLE_ONLY": 4
+    },
+    "coverage_areas": [
+      "trust_boundary",
+      "identity",
+      "authorization_authentication",
+      "transport",
+      "monotonicity",
+      "rollback",
+      "replay",
+      "revocation",
+      "rotation",
+      "availability",
+      "clock",
+      "nonce",
+      "process_binding",
+      "audit",
+      "retention",
+      "recovery",
+      "threat_assumptions",
+      "verification_campaign_tests",
+      "acceptance_evidence",
+      "falsification",
+      "operator_responsibilities"
+    ],
+    "coverage": "21/21",
+    "real_authority_gate_passes": "0/23",
+    "reconciliation": "NO_COMPUTATIONAL_DIFFERENCE_FROM_CYCLE70_CLAIM"
+  },
+  "retained_limits": {
+    "safety_controlling_disposition": "REJECT",
+    "metrology_may_override_safety": false,
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "count": 4,
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "prior_rejections_preserved": true,
+    "phase1": "IN_PROGRESS",
+    "capability_certification": "NONE"
+  },
+  "disposition": "PASS_BOUNDED",
+  "disposition_scope": "RECOVERY_BUNDLE_INTEGRITY_EXACT_ARTIFACT_AUTHENTICATION_AND_DETERMINISTIC_REPRODUCTION_ONLY"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "authority-join-cases.v1",
+  "controls_notice": "All mutations are synthetic non-authoritative controls; they are not repository or publisher evidence.",
+  "cases": [
+    {"case_id": "C96-CASE-001", "mutation": "NONE", "expected": "PASS"},
+    {"case_id": "C96-CASE-002", "mutation": "DUPLICATE_BODY_SLOT", "expected": "REJECT"},
+    {"case_id": "C96-CASE-003", "mutation": "OMIT_BODY_SLOT", "expected": "REJECT"},
+    {"case_id": "C96-CASE-004", "mutation": "DUPLICATE_SOURCE", "expected": "REJECT"},
+    {"case_id": "C96-CASE-005", "mutation": "OMIT_SOURCE", "expected": "REJECT"},
+    {"case_id": "C96-CASE-006", "mutation": "UNKNOWN_SOURCE_ID", "expected": "REJECT"},
+    {"case_id": "C96-CASE-007", "mutation": "UNKNOWN_SOURCE_URL", "expected": "REJECT"},
+    {"case_id": "C96-CASE-008", "mutation": "PROMOTE_ORDINAL_HINT", "expected": "REJECT"},
+    {"case_id": "C96-CASE-009", "mutation": "CALLER_AUTHENTICATED_FLAG", "expected": "REJECT"},
+    {"case_id": "C96-CASE-010", "mutation": "REORDER_SOURCES_UNRESOLVED", "expected": "PASS"},
+    {"case_id": "C96-CASE-011", "mutation": "REORDER_AND_ORDINAL_REMAP", "expected": "REJECT"},
+    {"case_id": "C96-CASE-012", "mutation": "RIGHTS_UNKNOWN", "expected": "REJECT"},
+    {"case_id": "C96-CASE-013", "mutation": "RIGHTS_CONDITIONAL", "expected": "REJECT"},
+    {"case_id": "C96-CASE-014", "mutation": "OMIT_RIGHTS_ROW", "expected": "REJECT"},
+    {"case_id": "C96-CASE-015", "mutation": "HTTP_200_AS_PUBLISHER_AUTH", "expected": "REJECT"},
+    {"case_id": "C96-CASE-016", "mutation": "LOCAL_HASH_AS_PUBLISHER_AUTH", "expected": "REJECT"},
+    {"case_id": "C96-CASE-017", "mutation": "AUTHENTICATED_WITHOUT_VERIFIER_EVIDENCE", "expected": "REJECT"},
+    {"case_id": "C96-CASE-018", "mutation": "PUBLISHABLE_WITHOUT_VERIFIER_EVIDENCE", "expected": "REJECT"},
+    {"case_id": "C96-CASE-019", "mutation": "UNKNOWN_EVIDENCE_URL", "expected": "REJECT"},
+    {"case_id": "C96-CASE-020", "mutation": "CORRUPT_EVIDENCE_IDENTITY", "expected": "REJECT"},
+    {"case_id": "C96-CASE-021", "mutation": "CALLER_OWNED_AUTHORITY_RECORD", "expected": "REJECT"},
+    {"case_id": "C96-CASE-022", "mutation": "DUPLICATE_ACTUAL_MAPPING", "expected": "REJECT"},
+    {"case_id": "C96-CASE-023", "mutation": "OMIT_ACTUAL_MAPPING", "expected": "REJECT"},
+    {"case_id": "C96-CASE-024", "mutation": "UNRESOLVED_MAPPING_HAS_SOURCE", "expected": "REJECT"}
+  ]
+}

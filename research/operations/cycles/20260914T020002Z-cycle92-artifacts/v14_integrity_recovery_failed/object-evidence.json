@@ -1,0 +1,16 @@
+{
+  "schema_version": "project-om.git-object-evidence.v1",
+  "repository": "dev091/Project-Om",
+  "observed_at": "2026-09-14T02:07:38Z",
+  "method": "GitHub Git Blobs API through authenticated connector; no binary decoding",
+  "manifest_declared_objects": 16,
+  "reachable_and_size_correlated_via_frozen_v14_tree": 14,
+  "missing_git_blob_api_404": 2,
+  "missing": [
+    {"path":"source-safety.tar.gz","sha":"68fc2d7c9ac64316b0f54ee10d95abee3f47d942","declared_bytes":209929,"git_blob_api":"404_NOT_FOUND"},
+    {"path":"source-v13.tar.gz","sha":"c799acb92c3a1ae171e1bff5c75e9f1391fedc96","declared_bytes":188903,"git_blob_api":"404_NOT_FOUND"}
+  ],
+  "present_identity_source": "For the other 14 entries, the frozen v14 tree at e0689c9226e57b873ec5dcd572e96310761841d3 exposes the exact declared blob SHA and byte size.",
+  "binary_sha256_limitation": "The two desired archive objects are unavailable through the Git Blobs API, so their raw bytes and declared SHA-256 values were not independently recomputed. A Git blob name alone would not prove SHA-256 content identity even if it existed.",
+  "decision": "FAIL_CLOSED_MISSING_REQUIRED_GIT_OBJECTS"
+}

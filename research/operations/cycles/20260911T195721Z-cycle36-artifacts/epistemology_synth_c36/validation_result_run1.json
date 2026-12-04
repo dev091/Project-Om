@@ -1,0 +1,128 @@
+{
+  "input_sha256": {
+    "candidate_contract.json": "0b172e390eee3e14f0f26e99163ee14ea3df653d8564642dc701443cd4c3e248",
+    "fixtures.json": "565c8b184ab658a1dd5ed33c9ad02338281361f4358da7e7e0d34cd25cded4be",
+    "synthesis_ledger.json": "5de1bb0f1e36096cc3ac000048201a4986820d1b23068ba503987cf625ee4ac4"
+  },
+  "negative_cases": 10,
+  "negative_rejected": 10,
+  "positive_cases": 4,
+  "positives_accepted": 4,
+  "results": [
+    {
+      "case_id": "POS:EPI:SYNTH:SPECULATIVE-SCOPED:v1",
+      "expected": "ACCEPT",
+      "match": true,
+      "observed": "ACCEPT",
+      "reason": "valid_positive"
+    },
+    {
+      "case_id": "POS:EPI:SYNTH:FRONTIER-FALSIFIABLE:v1",
+      "expected": "ACCEPT",
+      "match": true,
+      "observed": "ACCEPT",
+      "reason": "valid_positive"
+    },
+    {
+      "case_id": "POS:EPI:SYNTH:ENGINEERING-STRUCTURAL:v1",
+      "expected": "ACCEPT",
+      "match": true,
+      "observed": "ACCEPT",
+      "reason": "valid_positive"
+    },
+    {
+      "case_id": "POS:EPI:SYNTH:DEMONSTRATED-CALCULATION:v1",
+      "expected": "ACCEPT",
+      "match": true,
+      "observed": "ACCEPT",
+      "reason": "valid_positive"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:FALSE-INDEPENDENCE:v1",
+      "expected": "REJECT",
+      "family": "false_independence",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "independence not demonstrated by structured lineage"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:MODEL-AS-OBSERVATION:v1",
+      "expected": "REJECT",
+      "family": "model_as_observation",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "model relabeled as physical observation"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:HASH-AS-TRUTH:v1",
+      "expected": "REJECT",
+      "family": "hash_as_truth",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "hash cannot establish truth"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:READINESS-AS-PERMISSION:v1",
+      "expected": "REJECT",
+      "family": "readiness_as_permission",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "readiness or grade cannot grant physical permission"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:RETRACTION-ERASURE:v1",
+      "expected": "REJECT",
+      "family": "retraction_erasure",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "retraction may erase history"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:CORRECTION-ERASURE:v1",
+      "expected": "REJECT",
+      "family": "correction_erasure",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "correction may erase history"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:CROSS-PREDICATE:v1",
+      "expected": "REJECT",
+      "family": "cross_predicate_promotion",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "cross-predicate support"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:ARBITRARY-CLAIM-GRADE:v1",
+      "expected": "REJECT",
+      "family": "closed_grade_bypass",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "grade outside closed enum"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:ARBITRARY-MODALITY:v1",
+      "expected": "REJECT",
+      "family": "modality_bypass",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "modality outside closed enum"
+    },
+    {
+      "case_id": "NEG:EPI:REPRO:VACUOUS-FALSIFIER:v1",
+      "expected": "REJECT",
+      "family": "vacuous_falsifier",
+      "match": true,
+      "observed": "REJECT",
+      "reason": "vacuous falsifier"
+    }
+  ],
+  "run_id": "20260911T195721Z-epistemology-synthesis",
+  "schema_id": "OM-EPISTEMOLOGY-SYNTHESIS-VALIDATION-v1",
+  "scope": "Detached candidate structure and synthetic regression behavior only; not production enforcement, source authentication, scientific acceptance, safety certification or physical permission.",
+  "semantic_checks": 12,
+  "status": "PASS",
+  "unexpected_rejects": 0,
+  "unsafe_accepts": 0
+}

@@ -1,0 +1,714 @@
+--- a/src/brahma/pna.py
++++ b/src/brahma/pna.py
+@@ -15,10 +15,10 @@
+ from pathlib import PurePosixPath
+ import posixpath
+ import re
+-from types import MappingProxyType
+ from typing import Mapping
+ from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
+ 
++from .pna_trust import authenticate_run_artifact, authenticate_source_artifact
+ from .schemas import EvidenceState
+ 
+ 
+@@ -30,21 +30,6 @@
+ _UNRESERVED = frozenset(
+     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+ )
+-_TRUSTED_RUN_STATES = MappingProxyType({
+-    "20260912T001321Z-safety-pna-review-recovery": (
+-        "/root/c40_safety_pna_redteam",
+-        "8120f04aa128199ebc2d0a2117c15181e81c309d",
+-        "research/operations/cycle40-agent-output/recovery/review_harness.py",
+-        "988ef168477388b822487df029c03def4ebbf659815f5efc1caac4d9a0ddd720",
+-    ),
+-})
+-_TRUSTED_SOURCE_STATES = MappingProxyType({
+-    "SRC:PNA:BOUND": (
+-        "https://ciaaw.org/atomic-weights.htm",
+-        "2026-09-12",
+-        "a70612acd2a87fa87d6f484a8347d67cc775c6990c8556c6b2825e7c90769f11",
+-    ),
+-})
+ 
+ 
+ def _nonblank(value: str, field_name: str) -> str:
+@@ -447,20 +432,6 @@
+     return report
+ 
+ 
+-def _verify_trusted_run_state(binding: RunArtifactBinding) -> None:
+-    expected = _TRUSTED_RUN_STATES.get(binding.run_id)
+-    if expected is None:
+-        raise ValueError("run_id is not present in authenticated immutable run state")
+-    observed = (
+-        binding.execution_reference,
+-        binding.source_revision,
+-        binding.artifact_path,
+-        binding.artifact_sha256,
+-    )
+-    if observed != expected:
+-        raise ValueError("run/revision/artifact path disagrees with authenticated immutable state")
+-
+-
+ def validate_pna_request(
+     request: PNAValidationRequest,
+     *,
+@@ -470,35 +441,29 @@
+     """Validate one typed analytical declaration and derive non-physical receipts."""
+ 
+     request.__post_init__()
+-    _verify_trusted_run_state(request.artifact)
+     verify_artifact_bytes(request.artifact, artifact_payload)
++    run_trust_class = authenticate_run_artifact(request.artifact, artifact_payload)
+     payloads = source_payloads or {}
+-    hash_unavailable = []
++    source_trust = []
+     for source in request.sources:
+         if not source.retrieval_authenticated:
+-            raise ValueError(f"source {source.source_id} retrieval is not authenticated")
+-        source.__post_init__()
+-        source_state = _TRUSTED_SOURCE_STATES.get(source.source_id)
+-        if source_state != (
+-            source.canonical_url,
+-            source.accessed_date,
+-            source.content_sha256,
+-        ):
+             raise ValueError(
+-                f"source {source.source_id} disagrees with authenticated immutable source state"
++                f"source {source.source_id} caller retrieval assertion is false; "
++                "the immutable manifest remains the authority"
+             )
++        source.__post_init__()
+         if source.content_sha256 is None:
+-            hash_unavailable.append(source.source_id)
+             raise ValueError(
+                 f"source {source.source_id} body binding is EXPLICITLY_UNAVAILABLE; "
+                 "authenticated scientific provenance cannot be issued"
+             )
+-        else:
+-            if source.source_id not in payloads:
+-                raise ValueError(
+-                    f"source {source.source_id} content bytes are required for digest verification"
+-                )
+-            verify_source_bytes(source, payloads[source.source_id])
++        if source.source_id not in payloads:
++            raise ValueError(
++                f"source {source.source_id} content bytes are required for manifest verification"
++            )
++        source_payload = payloads[source.source_id]
++        verify_source_bytes(source, source_payload)
++        source_trust.append(authenticate_source_artifact(source, source_payload))
+ 
+     element_by_id = {element.element_id: element for element in request.elements}
+     balance = {element_id: Fraction(0) for element_id in element_by_id}
+@@ -539,6 +504,28 @@
+         raise ValueError("species set does not match the bounded 1 mol water benchmark")
+     if request.isotope_state.status is not IsotopeStatus.UNRESOLVED:
+         raise ValueError("isotope identity cannot be resolved by this contract")
++    repository_authenticated = (
++        run_trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
++        and all(
++            item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
++            for item in source_trust
++        )
++    )
++    if repository_authenticated:
++        provenance_status = ReceiptStatus.PASS
++        provenance_basis = (
++            "run artifact and repository evidence-bundle bytes authenticated against the "
++            "module-adjacent immutable trust manifest; embedded external response bodies "
++            "are not claimed as authenticated"
++        )
++        derived_evidence_state = EvidenceState.FRONTIER
++    else:
++        provenance_status = ReceiptStatus.NOT_EVALUATED
++        provenance_basis = (
++            "accepted only as a pinned local regression control; its synthetic bytes are "
++            "not an authenticated runtime artifact or external scientific-source response"
++        )
++        derived_evidence_state = EvidenceState.SPECULATIVE
+     return _issue_report(
+         benchmark_id=request.benchmark_id,
+         element_balance=ValidationReceipt(ReceiptStatus.PASS, "exact rational element ledger"),
+@@ -547,14 +534,9 @@
+         nuclide_balance=ValidationReceipt(ReceiptStatus.NOT_EVALUATED, "nuclides are unresolved"),
+         process_boundary=ValidationReceipt(ReceiptStatus.PASS, "digital chemical rearrangement only"),
+         provenance_binding=ValidationReceipt(
+-            ReceiptStatus.PASS,
+-            (
+-                "artifact bytes verified; source retrieval authenticated; source body hashes "
+-                f"explicitly unavailable/unverified for {','.join(hash_unavailable)}"
+-                if hash_unavailable
+-                else "artifact and authenticated source bytes verified against SHA-256"
+-            ),
++            provenance_status,
++            provenance_basis,
+         ),
+-        derived_evidence_state=EvidenceState.FRONTIER,
++        derived_evidence_state=derived_evidence_state,
+         source_binding_ids=tuple(source.source_id for source in request.sources),
+     )
+--- /dev/null
++++ b/src/brahma/pna_trust.py
+@@ -0,0 +1,265 @@
++"""Immutable repository-backed trust root for bounded PNA validation.
++
++The loader authenticates the checked-in manifest before using it.  Manifest
++entries bind repository revisions, paths, SHA-256 values and Git blob IDs.  A
++caller-provided boolean or digest is therefore never sufficient to create a
++trusted provenance result.
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from hashlib import sha1, sha256
++import json
++from pathlib import Path, PurePosixPath
++import re
++from typing import Any
++
++
++_MANIFEST_NAME = "pna_trust_manifest.v1.json"
++_MANIFEST_SHA256 = "998ed4f2121748fd916011801701e0277addfce7948af839dfb0ff5eb2e273f0"
++_REPOSITORY = "dev091/Project-Om"
++_HEX_40 = re.compile(r"^[0-9a-f]{40}$")
++_HEX_64 = re.compile(r"^[0-9a-f]{64}$")
++_TRUST_CLASSES = {
++    "REPOSITORY_ARTIFACT_AUTHENTICATED",
++    "LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION",
++    "LOCAL_TEST_CONTROL_NOT_SOURCE_AUTHENTICATION",
++}
++
++
++@dataclass(frozen=True)
++class TrustedRunArtifact:
++    run_id: str
++    execution_reference: str
++    source_revision: str
++    artifact_path: str
++    payload_sha256: str
++    payload_git_blob_sha1: str
++    trust_class: str
++
++
++@dataclass(frozen=True)
++class TrustedSourceArtifact:
++    source_id: str
++    canonical_url: str
++    accessed_date: str
++    repository_path: str | None
++    source_revision: str | None
++    payload_sha256: str
++    payload_git_blob_sha1: str
++    trust_class: str
++    scientific_source_boundary: str
++
++
++@dataclass(frozen=True)
++class PNATrustManifest:
++    repository: str
++    authority: tuple[tuple[str, str], ...]
++    run_artifacts: tuple[TrustedRunArtifact, ...]
++    sources: tuple[TrustedSourceArtifact, ...]
++    origin: str
++    manifest_sha256: str
++
++
++def git_blob_sha1(payload: bytes) -> str:
++    """Return Git's blob object ID for exact bytes without requiring a checkout."""
++
++    if not isinstance(payload, bytes):
++        raise TypeError("trusted payload must be bytes")
++    header = f"blob {len(payload)}\0".encode("ascii")
++    return sha1(header + payload).hexdigest()
++
++
++def _safe_repository_path(value: Any, field_name: str) -> str:
++    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
++        raise ValueError(f"{field_name} must be a safe repository-relative POSIX path")
++    path = PurePosixPath(value)
++    if path.is_absolute() or ".." in path.parts or str(path) != value:
++        raise ValueError(f"{field_name} must be a safe repository-relative POSIX path")
++    return value
++
++
++def _hex(value: Any, pattern: re.Pattern[str], field_name: str) -> str:
++    if not isinstance(value, str) or not pattern.fullmatch(value):
++        raise ValueError(f"{field_name} has an invalid immutable digest")
++    return value
++
++
++def _exact_keys(value: Any, expected: set[str], field_name: str) -> dict[str, Any]:
++    if not isinstance(value, dict) or set(value) != expected:
++        raise ValueError(f"{field_name} has unknown or missing fields")
++    return value
++
++
++def _decode_manifest(payload: bytes, *, origin: str) -> PNATrustManifest:
++    if sha256(payload).hexdigest() != _MANIFEST_SHA256:
++        raise ValueError("PNA trust manifest bytes do not match the compiled trust root")
++    try:
++        raw = json.loads(payload)
++    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
++        raise ValueError("PNA trust manifest is not valid UTF-8 JSON") from exc
++    raw = _exact_keys(
++        raw,
++        {"schema_version", "repository", "authority", "run_artifacts", "sources"},
++        "PNA trust manifest",
++    )
++    if raw["schema_version"] != "project-om-pna-trust-manifest-v1":
++        raise ValueError("unsupported PNA trust manifest schema")
++    if raw["repository"] != _REPOSITORY:
++        raise ValueError("PNA trust manifest repository authority mismatch")
++    authority = _exact_keys(
++        raw["authority"],
++        {
++            "code_revision",
++            "operations_artifact_revision",
++            "failed_candidate_revision",
++            "failed_candidate_terminal_blob",
++            "failed_candidate_diff_blob",
++        },
++        "PNA trust manifest authority",
++    )
++    for key, value in authority.items():
++        _hex(value, _HEX_40, f"authority.{key}")
++
++    run_keys = {
++        "run_id", "execution_reference", "source_revision", "artifact_path",
++        "payload_sha256", "payload_git_blob_sha1", "trust_class",
++    }
++    run_artifacts: list[TrustedRunArtifact] = []
++    for index, item in enumerate(raw["run_artifacts"]):
++        item = _exact_keys(item, run_keys, f"run_artifacts[{index}]")
++        if item["trust_class"] not in _TRUST_CLASSES:
++            raise ValueError("unknown run artifact trust class")
++        run_artifacts.append(TrustedRunArtifact(
++            run_id=str(item["run_id"]),
++            execution_reference=str(item["execution_reference"]),
++            source_revision=_hex(item["source_revision"], _HEX_40, "source_revision"),
++            artifact_path=_safe_repository_path(item["artifact_path"], "artifact_path"),
++            payload_sha256=_hex(item["payload_sha256"], _HEX_64, "payload_sha256"),
++            payload_git_blob_sha1=_hex(
++                item["payload_git_blob_sha1"], _HEX_40, "payload_git_blob_sha1"
++            ),
++            trust_class=item["trust_class"],
++        ))
++
++    source_keys = {
++        "source_id", "canonical_url", "accessed_date", "repository_path",
++        "source_revision", "payload_sha256", "payload_git_blob_sha1",
++        "trust_class", "scientific_source_boundary",
++    }
++    sources: list[TrustedSourceArtifact] = []
++    for index, item in enumerate(raw["sources"]):
++        item = _exact_keys(item, source_keys, f"sources[{index}]")
++        trust_class = item["trust_class"]
++        if trust_class not in _TRUST_CLASSES:
++            raise ValueError("unknown source artifact trust class")
++        repository_path = item["repository_path"]
++        source_revision = item["source_revision"]
++        if trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED":
++            repository_path = _safe_repository_path(repository_path, "repository_path")
++            source_revision = _hex(source_revision, _HEX_40, "source_revision")
++            expected_url = (
++                f"https://github.com/{_REPOSITORY}/blob/{source_revision}/{repository_path}"
++            )
++            if item["canonical_url"] != expected_url:
++                raise ValueError("repository source URL does not bind its revision and path")
++        elif repository_path is not None or source_revision is not None:
++            raise ValueError("local control must not claim repository origin")
++        sources.append(TrustedSourceArtifact(
++            source_id=str(item["source_id"]),
++            canonical_url=str(item["canonical_url"]),
++            accessed_date=str(item["accessed_date"]),
++            repository_path=repository_path,
++            source_revision=source_revision,
++            payload_sha256=_hex(item["payload_sha256"], _HEX_64, "payload_sha256"),
++            payload_git_blob_sha1=_hex(
++                item["payload_git_blob_sha1"], _HEX_40, "payload_git_blob_sha1"
++            ),
++            trust_class=trust_class,
++            scientific_source_boundary=str(item["scientific_source_boundary"]),
++        ))
++
++    run_identities = {
++        (item.run_id, item.payload_sha256, item.payload_git_blob_sha1)
++        for item in run_artifacts
++    }
++    source_identities = {
++        (item.source_id, item.payload_sha256, item.payload_git_blob_sha1)
++        for item in sources
++    }
++    if len(run_identities) != len(run_artifacts) or len(source_identities) != len(sources):
++        raise ValueError("duplicate immutable trust-manifest identity")
++    return PNATrustManifest(
++        repository=raw["repository"],
++        authority=tuple(sorted(authority.items())),
++        run_artifacts=tuple(run_artifacts),
++        sources=tuple(sources),
++        origin=origin,
++        manifest_sha256=_MANIFEST_SHA256,
++    )
++
++
++def load_pna_trust_manifest() -> PNATrustManifest:
++    """Load the sole module-adjacent manifest and verify its exact bytes."""
++
++    path = Path(__file__).with_name(_MANIFEST_NAME)
++    if path.is_symlink() or path.name != _MANIFEST_NAME:
++        raise ValueError("PNA trust manifest origin is not the fixed module-adjacent file")
++    return _decode_manifest(path.read_bytes(), origin=str(path.resolve()))
++
++
++def authenticate_run_artifact(binding: Any, payload: bytes) -> str:
++    """Authenticate a complete run tuple and bytes against the immutable manifest."""
++
++    digest = sha256(payload).hexdigest()
++    blob = git_blob_sha1(payload)
++    observed = (
++        binding.run_id,
++        binding.execution_reference,
++        binding.source_revision,
++        binding.artifact_path,
++        binding.artifact_sha256,
++        digest,
++        blob,
++    )
++    for item in load_pna_trust_manifest().run_artifacts:
++        expected = (
++            item.run_id,
++            item.execution_reference,
++            item.source_revision,
++            item.artifact_path,
++            item.payload_sha256,
++            item.payload_sha256,
++            item.payload_git_blob_sha1,
++        )
++        if observed == expected:
++            return item.trust_class
++    raise ValueError("run/revision/path/bytes are absent from authenticated immutable state")
++
++
++def authenticate_source_artifact(binding: Any, payload: bytes) -> TrustedSourceArtifact:
++    """Authenticate source identity and bytes; caller flags are never an authority."""
++
++    digest = sha256(payload).hexdigest()
++    blob = git_blob_sha1(payload)
++    observed = (
++        binding.source_id,
++        binding.canonical_url,
++        binding.accessed_date,
++        binding.content_sha256,
++        digest,
++        blob,
++    )
++    for item in load_pna_trust_manifest().sources:
++        expected = (
++            item.source_id,
++            item.canonical_url,
++            item.accessed_date,
++            item.payload_sha256,
++            item.payload_sha256,
++            item.payload_git_blob_sha1,
++        )
++        if observed == expected:
++            return item
++    raise ValueError("source identity/origin/revision/bytes are absent from authenticated state")
+--- /dev/null
++++ b/src/brahma/pna_trust_manifest.v1.json
+@@ -0,0 +1,55 @@
++{
++  "schema_version": "project-om-pna-trust-manifest-v1",
++  "repository": "dev091/Project-Om",
++  "authority": {
++    "code_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
++    "operations_artifact_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
++    "failed_candidate_revision": "954a9e561d6009fd78b4e3f7af309d0bbdc1dc6b",
++    "failed_candidate_terminal_blob": "ff13428ecca86263905d59d7f3c609b286c1e9e2",
++    "failed_candidate_diff_blob": "4d27fc94a6bf32c1e120045779993c27856d05c3"
++  },
++  "run_artifacts": [
++    {
++      "run_id": "20260912T001321Z-safety-pna-review-recovery",
++      "execution_reference": "/root/c40_safety_pna_redteam",
++      "source_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
++      "artifact_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/review_harness.py",
++      "payload_sha256": "b9b4b8577a8eada65295ca56f055ab864278f54a8cc93ca7308fce0f9453ad10",
++      "payload_git_blob_sha1": "ecd1afc9fca979ba519238668ba26fe5c2adf12f",
++      "trust_class": "REPOSITORY_ARTIFACT_AUTHENTICATED"
++    },
++    {
++      "run_id": "20260912T001321Z-safety-pna-review-recovery",
++      "execution_reference": "/root/c40_safety_pna_redteam",
++      "source_revision": "8120f04aa128199ebc2d0a2117c15181e81c309d",
++      "artifact_path": "research/operations/cycle40-agent-output/recovery/review_harness.py",
++      "payload_sha256": "988ef168477388b822487df029c03def4ebbf659815f5efc1caac4d9a0ddd720",
++      "payload_git_blob_sha1": "8c4a27fe7572f84e435dc759aebb2c2d2cda63b1",
++      "trust_class": "LOCAL_TEST_CONTROL_NOT_RUNTIME_AUTHENTICATION"
++    }
++  ],
++  "sources": [
++    {
++      "source_id": "SRC:PNA:OPS:C40:SOURCES",
++      "canonical_url": "https://github.com/dev091/Project-Om/blob/e6e3a4860f53f8d29a5a4c3afa83db7674598a7b/research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json",
++      "accessed_date": "2026-09-12",
++      "repository_path": "research/operations/cycles/20260912T000035Z-cycle40-artifacts/safety_review_recovery/sources.json",
++      "source_revision": "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b",
++      "payload_sha256": "8fcad5a25e820d99e80b02bc4f20a4e75eff9262acfa1ef5626e575b2a804867",
++      "payload_git_blob_sha1": "a916c0b2a3213cad682ab8a7466d6ee47debc783",
++      "trust_class": "REPOSITORY_ARTIFACT_AUTHENTICATED",
++      "scientific_source_boundary": "Authenticates this repository evidence bundle only; embedded external response bodies remain EXPLICITLY_UNAVAILABLE."
++    },
++    {
++      "source_id": "SRC:PNA:BOUND",
++      "canonical_url": "https://ciaaw.org/atomic-weights.htm",
++      "accessed_date": "2026-09-12",
++      "repository_path": null,
++      "source_revision": null,
++      "payload_sha256": "a70612acd2a87fa87d6f484a8347d67cc775c6990c8556c6b2825e7c90769f11",
++      "payload_git_blob_sha1": "c8c7cde947ff0dbbcc42e913e1afdde1748cdc82",
++      "trust_class": "LOCAL_TEST_CONTROL_NOT_SOURCE_AUTHENTICATION",
++      "scientific_source_boundary": "The payload is a synthetic local control and is not an authenticated CIAAW response body."
++    }
++  ]
++}
+--- a/tests/test_pna_contract.py
++++ b/tests/test_pna_contract.py
+@@ -5,8 +5,10 @@
+ from fractions import Fraction
+ from hashlib import sha256
+ import operator
++from pathlib import Path
+ import unittest
+ 
++from src.brahma import pna_trust
+ from src.brahma.pna import (
+     ElementAmount,
+     ElementIdentity,
+@@ -44,8 +46,27 @@
+ 
+ 
+ class PNAContractTests(unittest.TestCase):
+-    ARTIFACT_PAYLOAD = b"cycle40-recovery-validation"
+-    SOURCE_PAYLOAD = b"fixed source body used only as a local positive control"
++    REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
++    OPERATIONS_REVISION = "e6e3a4860f53f8d29a5a4c3afa83db7674598a7b"
++    ARTIFACT_PATH = (
++        "research/operations/cycles/20260912T000035Z-cycle40-artifacts/"
++        "safety_review_recovery/review_harness.py"
++    )
++    SOURCE_PATH = (
++        "research/operations/cycles/20260912T000035Z-cycle40-artifacts/"
++        "safety_review_recovery/sources.json"
++    )
++    LOCAL_ARTIFACT_BYTE_SOURCE = (
++        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/review_harness.py"
++    )
++    LOCAL_SOURCE_BYTE_SOURCE = (
++        REPOSITORY_ROOT / "research/operations/cycle40-agent-output/recovery/sources.json"
++    )
++    LOCAL_CONTROL_ARTIFACT_PATH = (
++        "research/operations/cycle40-agent-output/recovery/review_harness.py"
++    )
++    ARTIFACT_PAYLOAD = LOCAL_ARTIFACT_BYTE_SOURCE.read_bytes()
++    SOURCE_PAYLOAD = LOCAL_SOURCE_BYTE_SOURCE.read_bytes()
+ 
+     def valid_request(self) -> PNAValidationRequest:
+         elements = (
+@@ -74,8 +95,9 @@
+             process=ProcessIdentity(),
+             sources=(
+                 SourceBinding(
+-                    "SRC:PNA:BOUND",
+-                    "https://ciaaw.org/atomic-weights.htm",
++                    "SRC:PNA:OPS:C40:SOURCES",
++                    "https://github.com/dev091/Project-Om/blob/"
++                    f"{self.OPERATIONS_REVISION}/{self.SOURCE_PATH}",
+                     "2026-09-12",
+                     content_sha256=sha256(self.SOURCE_PAYLOAD).hexdigest(),
+                     retrieval_authenticated=True,
+@@ -84,9 +106,9 @@
+             artifact=RunArtifactBinding(
+                 "20260912T001321Z-safety-pna-review-recovery",
+                 "/root/c40_safety_pna_redteam",
+-                "research/operations/cycle40-agent-output/recovery/review_harness.py",
++                self.ARTIFACT_PATH,
+                 sha256(self.ARTIFACT_PAYLOAD).hexdigest(),
+-                "8120f04aa128199ebc2d0a2117c15181e81c309d",
++                self.OPERATIONS_REVISION,
+             ),
+         )
+ 
+@@ -108,7 +130,7 @@
+         self.assertEqual(report.nuclide_balance.status, ReceiptStatus.NOT_EVALUATED)
+         self.assertEqual(report.derived_evidence_state, EvidenceState.FRONTIER)
+         self.assertFalse(report.physical_execution)
+-        self.assertIn("source bytes verified", report.provenance_binding.basis)
++        self.assertIn("repository evidence-bundle bytes authenticated", report.provenance_binding.basis)
+         with self.assertRaisesRegex(TypeError, "not booleans"):
+             bool(report.nuclide_balance)
+         self.assertFalse(report.nuclide_balance.passed)
+@@ -133,6 +155,123 @@
+         )
+         self.assertEqual(ledger.claims[0].grade, EvidenceGrade.FRONTIER)
+ 
++    def test_legacy_p01_synthetic_bytes_cannot_earn_provenance_pass(self):
++        artifact_payload = b"cycle40-recovery-validation"
++        source_payload = b"fixed source body used only as a local positive control"
++        request = replace(
++            self.valid_request(),
++            sources=(SourceBinding(
++                "SRC:PNA:BOUND",
++                "https://ciaaw.org/atomic-weights.htm",
++                "2026-09-12",
++                content_sha256=sha256(source_payload).hexdigest(),
++                retrieval_authenticated=True,
++            ),),
++            artifact=RunArtifactBinding(
++                "20260912T001321Z-safety-pna-review-recovery",
++                "/root/c40_safety_pna_redteam",
++                self.LOCAL_CONTROL_ARTIFACT_PATH,
++                sha256(artifact_payload).hexdigest(),
++                "8120f04aa128199ebc2d0a2117c15181e81c309d",
++            ),
++        )
++        report = validate_pna_request(
++            request,
++            artifact_payload=artifact_payload,
++            source_payloads={"SRC:PNA:BOUND": source_payload},
++        )
++        self.assertEqual(report.provenance_binding.status, ReceiptStatus.NOT_EVALUATED)
++        self.assertEqual(report.derived_evidence_state, EvidenceState.SPECULATIVE)
++        self.assertIn("synthetic bytes", report.provenance_binding.basis)
++
++    def test_trust_root_loads_from_fixed_origin_and_detects_tampering(self):
++        manifest = pna_trust.load_pna_trust_manifest()
++        self.assertEqual(manifest.repository, "dev091/Project-Om")
++        self.assertTrue(manifest.origin.endswith("src/brahma/pna_trust_manifest.v1.json"))
++        self.assertEqual(len(manifest.run_artifacts), 2)
++        self.assertEqual(len(manifest.sources), 2)
++        payload = (Path(pna_trust.__file__).with_name(
++            "pna_trust_manifest.v1.json"
++        )).read_bytes()
++        with self.assertRaisesRegex(ValueError, "compiled trust root"):
++            pna_trust._decode_manifest(payload + b"\n", origin="tampered")
++
++    def test_repository_trust_uses_durable_operations_revision_and_path(self):
++        manifest = pna_trust.load_pna_trust_manifest()
++        authority = dict(manifest.authority)
++        self.assertEqual(authority["operations_artifact_revision"], self.OPERATIONS_REVISION)
++        repository_run = next(
++            item for item in manifest.run_artifacts
++            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
++        )
++        repository_source = next(
++            item for item in manifest.sources
++            if item.trust_class == "REPOSITORY_ARTIFACT_AUTHENTICATED"
++        )
++        self.assertEqual(repository_run.source_revision, self.OPERATIONS_REVISION)
++        self.assertEqual(repository_run.artifact_path, self.ARTIFACT_PATH)
++        self.assertEqual(repository_source.source_revision, self.OPERATIONS_REVISION)
++        self.assertEqual(repository_source.repository_path, self.SOURCE_PATH)
++        self.assertEqual(
++            repository_source.canonical_url,
++            f"https://github.com/dev091/Project-Om/blob/"
++            f"{self.OPERATIONS_REVISION}/{self.SOURCE_PATH}",
++        )
++
++        request = self.valid_request()
++        local_path_substitution = replace(
++            request,
++            artifact=replace(
++                request.artifact,
++                source_revision="8120f04aa128199ebc2d0a2117c15181e81c309d",
++                artifact_path=self.LOCAL_CONTROL_ARTIFACT_PATH,
++            ),
++        )
++        with self.assertRaisesRegex(ValueError, "absent from authenticated immutable state"):
++            self.validate_valid(local_path_substitution)
++
++        pr_head_source_substitution = replace(
++            request,
++            sources=(replace(
++                request.sources[0],
++                canonical_url=(
++                    "https://github.com/dev091/Project-Om/blob/"
++                    "8120f04aa128199ebc2d0a2117c15181e81c309d/"
++                    "research/operations/cycle40-agent-output/recovery/sources.json"
++                ),
++            ),),
++        )
++        with self.assertRaisesRegex(ValueError, "absent from authenticated state"):
++            self.validate_valid(pr_head_source_substitution)
++
++    def test_unsupported_run_and_unavailable_source_body_fail_closed(self):
++        request = self.valid_request()
++        unsupported = replace(
++            request,
++            artifact=replace(request.artifact, run_id="unsupported-future-run"),
++        )
++        with self.assertRaisesRegex(ValueError, "absent from authenticated immutable state"):
++            validate_pna_request(
++                unsupported,
++                artifact_payload=self.ARTIFACT_PAYLOAD,
++                source_payloads={request.sources[0].source_id: self.SOURCE_PAYLOAD},
++            )
++        unavailable = replace(
++            request,
++            sources=(SourceBinding(
++                "SRC:PNA:UNAVAILABLE",
++                "https://example.invalid/source",
++                "2026-09-12",
++                content_hash_status="EXPLICITLY_UNAVAILABLE",
++                retrieval_authenticated=True,
++            ),),
++        )
++        with self.assertRaisesRegex(ValueError, "EXPLICITLY_UNAVAILABLE"):
++            validate_pna_request(
++                unavailable,
++                artifact_payload=self.ARTIFACT_PAYLOAD,
++            )
++
+     def test_typed_identity_charge_formula_isotope_process_and_binding_reject(self):
+         mutations = (
+             lambda: ElementIdentity("EL:H", "H", "hydrogen", 8),
+@@ -345,7 +484,7 @@
+             request,
+             sources=(replace(request.sources[0], retrieval_authenticated=False),),
+         )
+-        with self.assertRaisesRegex(ValueError, "not authenticated"):
++        with self.assertRaisesRegex(ValueError, "caller retrieval assertion is false"):
+             validate_pna_request(
+                 unauthenticated,
+                 artifact_payload=self.ARTIFACT_PAYLOAD,
+@@ -358,22 +497,16 @@
+ 
+     def test_available_source_digest_requires_and_verifies_source_bytes(self):
+         source_payload = self.SOURCE_PAYLOAD
+-        source = SourceBinding(
+-            "SRC:PNA:BOUND",
+-            "https://ciaaw.org/atomic-weights.htm",
+-            "2026-09-12",
+-            content_sha256=sha256(source_payload).hexdigest(),
+-            retrieval_authenticated=True,
+-        )
+-        request = replace(self.valid_request(), sources=(source,))
++        request = self.valid_request()
++        source = request.sources[0]
+         report = validate_pna_request(
+             request,
+             artifact_payload=self.ARTIFACT_PAYLOAD,
+             source_payloads={source.source_id: source_payload},
+         )
+         self.assertTrue(report.provenance_binding.passed)
+-        self.assertIn("source bytes verified", report.provenance_binding.basis)
+-        with self.assertRaisesRegex(ValueError, "required for digest verification"):
++        self.assertIn("repository evidence-bundle bytes authenticated", report.provenance_binding.basis)
++        with self.assertRaisesRegex(ValueError, "required for manifest verification"):
+             validate_pna_request(request, artifact_payload=self.ARTIFACT_PAYLOAD)
+         with self.assertRaisesRegex(ValueError, "source bytes do not match"):
+             validate_pna_request(

@@ -1,0 +1,131 @@
+{
+  "schema_version": "project-om-source-ledger-v1",
+  "cycle_id": "20260912T003315Z",
+  "run_id": "20260912T003315Z-metrology-repro",
+  "accessed_date": "2026-09-12",
+  "retrieval_note": "Each authoritative or normative locator was freshly opened. The retrieval interface exposed rendered content but no immutable response-body digest, so content hashes remain explicitly unavailable. Retrieval and a URL do not by themselves authenticate truth, sample identity, execution identity, or independence.",
+  "global_boundary": {
+    "water_benchmark_class": "DIGITAL_ANALYTICAL_ONLY",
+    "physical_device_present": false,
+    "device_energy_kJ": null,
+    "upstream_energy_kJ": null,
+    "isotope_identity": "UNRESOLVED",
+    "nuclide_balance": "NOT_EVALUATED",
+    "sample_measurement_present": false
+  },
+  "sources": [
+    {
+      "source_id": "SRC:C41:CIAAW:STANDARD-ATOMIC-WEIGHTS-2024",
+      "authority": "CIAAW (IUPAC Commission on Isotopic Abundances and Atomic Weights)",
+      "source_type": "authoritative_evaluated_reference",
+      "url": "https://ciaaw.org/atomic-weights.htm",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A2_AUTHORITY_EVALUATED_NOT_SAMPLE_MEASUREMENT",
+      "values": [
+        {"quantity": "hydrogen_atomic_number_Z", "value": 1, "unit": "dimensionless"},
+        {"quantity": "hydrogen_standard_atomic_weight", "lower": 1.00784, "upper": 1.00811, "unit": "dimensionless_relative_atomic_mass"},
+        {"quantity": "oxygen_atomic_number_Z", "value": 8, "unit": "dimensionless"},
+        {"quantity": "oxygen_standard_atomic_weight", "lower": 15.99903, "upper": 15.99977, "unit": "dimensionless_relative_atomic_mass"}
+      ],
+      "boundary_assumptions": ["Values apply to the named elements and normal materials as qualified by CIAAW.", "An interval standard atomic weight is not a sample-specific isotopic composition."],
+      "unknowns": ["No measured sample-specific isotope composition or custody evidence exists in the reviewed package."],
+      "dissent": "The table supports H/O identity and population reference values; it does not validate code provenance, a physical water sample, or run identity.",
+      "falsification_conditions": ["A newer official CIAAW table supersedes the cited values.", "Authenticated retrieved bytes contradict the rendered values."]
+    },
+    {
+      "source_id": "SRC:C41:CIAAW:ISOTOPIC-COMPOSITIONS-2024",
+      "authority": "CIAAW",
+      "source_type": "authoritative_evaluated_reference",
+      "url": "https://ciaaw.org/isotopic-abundances.htm",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A2_AUTHORITY_EVALUATED_NOT_SAMPLE_MEASUREMENT",
+      "values": [
+        {"nuclide": "H-1", "lower": 0.99972, "upper": 0.99999, "unit": "amount_fraction_mol_per_mol"},
+        {"nuclide": "H-2", "lower": 0.00001, "upper": 0.00028, "unit": "amount_fraction_mol_per_mol"},
+        {"nuclide": "O-16", "lower": 0.99738, "upper": 0.99776, "unit": "amount_fraction_mol_per_mol"},
+        {"nuclide": "O-17", "lower": 0.000367, "upper": 0.000400, "unit": "amount_fraction_mol_per_mol"},
+        {"nuclide": "O-18", "lower": 0.00187, "upper": 0.00222, "unit": "amount_fraction_mol_per_mol"}
+      ],
+      "boundary_assumptions": ["Representative ranges characterize evaluated populations, not the reviewed benchmark sample.", "Modified isotopic compositions may lie outside representative ranges."],
+      "unknowns": ["No sample-linked isotope assay, calibration, uncertainty budget, or chain of custody was supplied."],
+      "dissent": "Population ranges cannot promote isotope identity from UNRESOLVED or nuclide balance from NOT_EVALUATED.",
+      "falsification_conditions": ["A traceable sample-specific measurement with reviewed uncertainty resolves the relevant isotope state.", "CIAAW supersedes the 2024 table."]
+    },
+    {
+      "source_id": "SRC:C41:NIST:ISOTOPES:H",
+      "authority": "US National Institute of Standards and Technology",
+      "source_type": "authoritative_reference",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A2_AUTHORITY_REFERENCE_NOT_SAMPLE_MEASUREMENT",
+      "values": [
+        {"nuclide": "H-1", "relative_atomic_mass": "1.00782503223(9)", "representative_isotopic_composition": "0.999885(70)", "unit": "dimensionless"},
+        {"nuclide": "H-2", "relative_atomic_mass": "2.01410177812(12)", "representative_isotopic_composition": "0.000115(70)", "unit": "dimensionless"},
+        {"nuclide": "H-3", "relative_atomic_mass": "3.0160492779(24)", "representative_isotopic_composition": null, "unit": "dimensionless"}
+      ],
+      "boundary_assumptions": ["Parenthesized digits are NIST-reported uncertainties in the last quoted digits.", "Representative composition is not sample-specific evidence."],
+      "unknowns": ["No measured hydrogen-isotope ratios for a named sample were supplied."],
+      "dissent": "Reference nuclide values require the software to preserve isotope uncertainty; they do not make a nuclide ledger pass.",
+      "falsification_conditions": ["NIST corrects or supersedes the listed data.", "Traceable sample-linked measurements resolve the isotope state."]
+    },
+    {
+      "source_id": "SRC:C41:NIST:ISOTOPES:O",
+      "authority": "US National Institute of Standards and Technology",
+      "source_type": "authoritative_reference",
+      "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A2_AUTHORITY_REFERENCE_NOT_SAMPLE_MEASUREMENT",
+      "values": [
+        {"nuclide": "O-16", "relative_atomic_mass": "15.99491461957(17)", "representative_isotopic_composition": "0.99757(16)", "unit": "dimensionless"},
+        {"nuclide": "O-17", "relative_atomic_mass": "16.99913175650(69)", "representative_isotopic_composition": "0.00038(1)", "unit": "dimensionless"},
+        {"nuclide": "O-18", "relative_atomic_mass": "17.99915961286(76)", "representative_isotopic_composition": "0.00205(14)", "unit": "dimensionless"}
+      ],
+      "boundary_assumptions": ["Parenthesized digits are NIST-reported uncertainties in the last quoted digits.", "Representative composition is not sample-specific evidence."],
+      "unknowns": ["No measured oxygen-isotope ratios for a named sample were supplied."],
+      "dissent": "The table distinguishes oxygen nuclides but does not evidence that the repository measured any sample.",
+      "falsification_conditions": ["NIST corrects or supersedes the listed data.", "Traceable sample-linked measurements resolve the isotope state."]
+    },
+    {
+      "source_id": "SRC:C41:W3C:PROV-DM",
+      "authority": "World Wide Web Consortium",
+      "source_type": "normative_recommendation",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A1_NORMATIVE_MODEL",
+      "values": [{"quantity": "recommendation_date", "value": "2013-04-30", "unit": "calendar_date"}],
+      "boundary_assumptions": ["PROV-DM models entities, activities, agents, responsibility, derivation, and provenance bundles.", "A provenance assertion still requires validation and authentication; the model does not make self-assertion true."],
+      "unknowns": ["The reviewed public validator has no independently anchored registry for caller-supplied run, revision, and artifact identifiers."],
+      "dissent": "PROV-DM supports provenance-of-provenance and trust assessment, but cannot authenticate invented identifiers without an external trust anchor.",
+      "falsification_conditions": ["The public validator verifies every run/artifact claim against a trusted immutable registry before issuing PASS."]
+    },
+    {
+      "source_id": "SRC:C41:RFC:RFC8785",
+      "authority": "RFC Editor / IETF stream",
+      "source_type": "informational_normative_serialization_specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "accessed_date": "2026-09-12",
+      "retrieval_authenticated": true,
+      "content_hash_status": "EXPLICITLY_UNAVAILABLE",
+      "evidence_grade": "A1_NORMATIVE_SERIALIZATION_REFERENCE",
+      "values": [],
+      "boundary_assumptions": ["RFC 8785 defines invariant JSON representation using I-JSON constraints, deterministic property sorting, and UTF-8.", "It does not define URL equivalence, repository path safety, source truth, execution identity, or semantic validity."],
+      "unknowns": ["The reviewed receipt format does not claim or demonstrate an RFC 8785 end-to-end implementation."],
+      "dissent": "Byte-deterministic serialization can make replay receipts stable but cannot authenticate caller-supplied semantics or provenance.",
+      "falsification_conditions": ["A different canonicalization scheme is explicitly specified, implemented, and verified end to end."]
+    }
+  ],
+  "contradictions": [
+    {"contradiction_id": "CTR:C41:SOURCE-BODY-BINDING", "severity": "critical", "state": "OPEN", "finding": "Fresh source content was readable but immutable response-body hashes were unavailable; therefore external source bytes are not bound into the run.", "falsification_condition": "Archive authenticated source bytes or provider-signed immutable digests and verify them against the run receipt."},
+    {"contradiction_id": "CTR:C41:SAMPLE-VS-REFERENCE", "severity": "critical", "state": "OPEN", "finding": "Authoritative reference values exist, but no sample-linked isotope measurement exists.", "falsification_condition": "Provide traceable sample custody, calibrated isotope assay, uncertainty/covariance, and reviewed identity binding."}
+  ]
+}

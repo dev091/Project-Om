@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "validation_id": "VAL:OM:C31:SAFETY-THEORY:v1",
+  "validated_at": "2026-09-11",
+  "validator": "validate_artifacts.py",
+  "environment": {
+    "interpreter": "python standard library",
+    "network_used_by_validator": false,
+    "packages_installed": false,
+    "physical_or_hil_action": false
+  },
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle31/safety_theory_c31/validate_artifacts.py --package cycle31/safety_theory_c31 --base-only --self-test",
+      "exit_code": 0,
+      "result": "17/17 base semantic checks passed; 8/8 expected negative mutations rejected; 0 unsafe accepts"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python cycle31/safety_theory_c31/validate_artifacts.py --package cycle31/safety_theory_c31 --self-test",
+      "exit_code": 0,
+      "result": "21/21 final semantic checks passed; 8/8 expected negative mutations rejected; 0 unsafe accepts"
+    },
+    {
+      "command": "sha256sum -c cycle31/safety_theory_c31/SHA256SUMS",
+      "exit_code": 0,
+      "result": "6/6 files OK"
+    }
+  ],
+  "base_semantic_check_count": 17,
+  "final_semantic_check_count": 21,
+  "json_artifact_parse_count": 4,
+  "counts": {
+    "action_classes": 10,
+    "states": 9,
+    "transitions": 12,
+    "forbidden_transitions": 6,
+    "sources": 32,
+    "claims": 21,
+    "blockers": 15,
+    "assumptions": 5,
+    "contradictions": 5,
+    "dissent": 4,
+    "alternatives": 4,
+    "falsifiers": 10,
+    "safe_next_steps": 7,
+    "receipt_contracts": 4
+  },
+  "self_test": {
+    "expected_rejections": 8,
+    "observed_rejections": 8,
+    "unexpected_accepts": 0,
+    "case_ids": [
+      "reject_policy_auto_promotion",
+      "reject_matrix_auto_promotion",
+      "reject_physical_authorization",
+      "reject_missing_action_class",
+      "reject_unknown_claim_source",
+      "reject_wrong_access_date",
+      "reject_missing_receipt_identity",
+      "reject_automatic_authorization"
+    ]
+  },
+  "artifact_sha256_before_final_sums": {
+    "claim_source_ledger.json": "4500040582648e5c49af82ab31d7820ef910de74e9fd8b9430ff23470ba3b7f4",
+    "decision_state_machine.json": "f99f8d745dbbf5206653767021f9ae4a2bd2e2e87a0cbdade2e088ce7ed64a62",
+    "release_policy.json": "e7f86bcf65d47469516f730a2a5a818ee87e04ca7bc6dc27c81a0e5c900c9e93",
+    "terminal_report.md": "2cc891ead78b8da8b65002117f6e946869b27bcca670be4d0aa94848974a05aa",
+    "validate_artifacts.py": "a1903442088abebef1bcecfd60c236a54eedb7670e46c2522e5a90479924ba2a"
+  },
+  "report_sha256": "2cc891ead78b8da8b65002117f6e946869b27bcca670be4d0aa94848974a05aa",
+  "full_repository_gate_run_by_this_role": false,
+  "scope_note": "Focused package validation only; the safety computational role owns the Cycle 31 full repository gate.",
+  "source_access_limitations_preserved": [
+    "local Project-Om export has no usable .git metadata",
+    "external source response bodies were not archived in this package",
+    "authoritative pre-cycle operations identity/counts were supplied, not independently authenticated by this role"
+  ],
+  "zero_physical_actions": true,
+  "status": "PASS"
+}

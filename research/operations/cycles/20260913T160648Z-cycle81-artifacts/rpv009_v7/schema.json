@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-om.rpv009-operational-packet.v7",
+  "title": "Project Om RPV-009 v7 synthetic packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_record_ids", "mode", "production_acceptance", "records", "schema_version", "signed_message_record_id", "target"],
+  "properties": {
+    "manifest_record_ids": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"}
+    },
+    "mode": {"const": "SYNTHETIC_TEST_ONLY"},
+    "production_acceptance": {"const": false},
+    "records": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bytes_b64u", "bytes_len", "bytes_sha256", "id", "kind"],
+        "properties": {
+          "bytes_b64u": {"type": "string", "pattern": "^[A-Za-z0-9_-]*$"},
+          "bytes_len": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+          "bytes_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,126}$"},
+          "kind": {
+            "enum": ["AUTHORITY_ROOT", "CREDENTIAL", "OPERATION_START", "RUNTIME_OBSERVATION", "OPERATION_RESULT", "REPLAY_TRANSITION", "PROOF", "RAW_EVIDENCE", "REVALIDATION", "REVIEW_START", "REVIEW_RESULT", "REVIEW_PUBLICATION", "SUPERSESSION_STATE", "SIGNED_OPERATION"]
+          }
+        }
+      }
+    },
+    "schema_version": {"const": "project-om.rpv009-operational-packet.v7"},
+    "signed_message_record_id": {"const": "signed-operation"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blob", "bytes", "mode", "path", "repository", "revision", "tree"],
+      "properties": {
+        "blob": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "bytes": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+        "mode": {"const": "100644"},
+        "path": {"type": "string", "minLength": 1},
+        "repository": {"const": "dev091/Project-Om"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  },
+  "x-project-om-invariants": [
+    "The evaluator, not this descriptive schema alone, enforces exact record payload schemas and all cross-record joins.",
+    "Runtime, output, review, revocation, counter, replay, policy, clock, credential, nonce and canonical-byte values are verifier-owned.",
+    "Fixture evidence cannot certify an operational external authority."
+  ]
+}

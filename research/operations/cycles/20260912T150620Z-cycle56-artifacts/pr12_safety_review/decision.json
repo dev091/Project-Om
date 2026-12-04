@@ -1,0 +1,34 @@
+{
+  "schema_version": "project-om.cycle56-pr12-independent-decision.v1",
+  "task_id": "phase1-brahma-water-contract-3-review/safety_ethics_governance::skeptic_red_team",
+  "runtime_id": "/root/c56_pr12_safety_review",
+  "target_pr": 12,
+  "target_commit": "64884c229a1bbe46a81e64120507140c36a79b4c",
+  "target_tree": "05061df77b58dacc7f08677d186207210b9c4b11",
+  "disposition": "REJECT",
+  "scientific_acceptance": "REJECTED",
+  "integration_acceptance": "BLOCKED",
+  "reason": "Fresh independent adversarial review found 12 unsafe acceptances out of 12 invalid cases. Passing regression and repository tests cannot clear a semantic fail-open.",
+  "blockers": [
+    {"id": "PR12-B01", "finding": "The loader names but does not load or authenticate the operations-authority commit/body; that Git object is absent in the execution repository and a receipt is still issued."},
+    {"id": "PR12-B02", "finding": "The loader accepts an unselected direct child of PR8 rather than requiring the exact externally authorized PR12 revision/tree."},
+    {"id": "PR12-B03", "finding": "Request, boundary, pathway and node prose are nonblank but not semantically closed; physical/certification claims pass after fingerprint recomputation."},
+    {"id": "PR12-B04", "finding": "Quantity uncertainty/falsifier prose and measurement-receipt consistency are not closed; epistemic promotion and a forged measurement receipt on MODEL_OUTPUT pass."},
+    {"id": "PR12-B05", "finding": "Closed identity/cardinality/immutability is incomplete: misleading quantity IDs, duplicate pathways, duplicate missing-knowledge entries and mutable node identity lists pass."}
+  ],
+  "required_remediation": [
+    "Authenticate an immutable operations authority record that selects the exact candidate revision/tree/path/blob/status; direct-parent policy alone is insufficient.",
+    "Bind the complete executable dependency closure, including imported schema modules.",
+    "Use closed canonical identifiers and semantics for request, nodes, pathways, boundary, ledger and quantities; reject duplicate cardinality and mutable collection types.",
+    "Enforce label-specific receipt fields and exact epistemic/falsifier semantics.",
+    "Replay all prior 30 and fresh C56-A01 through C56-A12 cases with zero unsafe accepts and zero false rejects before a new independent review."
+  ],
+  "gates": {
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "scientific_capability": "NOT_CERTIFIED",
+    "physical_capability": "NOT_CERTIFIED"
+  },
+  "metrology": "BLOCKED_PENDING_ACCEPTED_SAFETY_RECOVERY"
+}

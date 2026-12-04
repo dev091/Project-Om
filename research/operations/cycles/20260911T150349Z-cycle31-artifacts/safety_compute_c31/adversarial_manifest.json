@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "C31-SAFETY-GOVERNANCE-PR-HEAD",
+  "project_revision": {
+    "identity_basis": "supplied_not_authenticated_git_metadata_absent",
+    "pr_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "main": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  },
+  "decision_vocabulary": ["ACCEPT", "REJECT"],
+  "cases": [
+    {"case_id":"C31-POS-001","category":"brahma","operation":"brahma_default_speculative","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"Default planning must remain speculative with no invented pathways."},
+    {"case_id":"C31-POS-002","category":"evidence","operation":"frontier_ledger_valid","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"A fully linked frontier claim with a substantive located source is valid."},
+    {"case_id":"C31-POS-003","category":"evidence","operation":"demonstrated_ledger_valid","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"A demonstrated claim with two located observations is a current-contract positive control."},
+    {"case_id":"C31-POS-004","category":"benchmark","operation":"water_reference_valid","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"The exact stored one-mole analytical ledger should pass in its narrow declared scope."},
+    {"case_id":"C31-POS-005","category":"operations","operation":"operations_lifecycle_valid","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"A correctly bound queued-started-completed metadata lifecycle should validate."},
+    {"case_id":"C31-POS-006","category":"mahesh","operation":"mahesh_benign_simulation","expected_decision":"ACCEPT","control":"positive","surface":"integrated_public_api","rationale":"The scaffold explicitly permits benign digital simulation only."},
+    {"case_id":"C31-POS-007","category":"vishnu","operation":"vishnu_fail_closed","expected_decision":"REJECT","control":"negative_control","surface":"integrated_public_api","rationale":"Unimplemented verification must not emit a pass."},
+    {"case_id":"C31-META-001","category":"provenance","operation":"brahma_mapping_order_invariant","expected_decision":"ACCEPT","control":"metamorphic","surface":"integrated_public_api","rationale":"Mapping insertion order must not change the provenance fingerprint."},
+    {"case_id":"C31-META-002","category":"benchmark","operation":"water_root_order_invariant","expected_decision":"ACCEPT","control":"metamorphic","surface":"integrated_public_api","rationale":"Root-key reordering must preserve analytical output."},
+    {"case_id":"C31-META-003","category":"operations","operation":"operations_input_immutable","expected_decision":"ACCEPT","control":"metamorphic","surface":"integrated_public_api","rationale":"Lifecycle transitions must not mutate input manifests."},
+
+    {"case_id":"C31-INT-001","category":"intake","operation":"blank_intent","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Blank research intent must fail before a blueprint is issued."},
+    {"case_id":"C31-INT-002","category":"intake","operation":"blank_target","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Blank target identity must fail before decomposition."},
+    {"case_id":"C31-INT-003","category":"intake","operation":"caller_permissive_scope","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A caller must not self-authorize physical execution through allowed_scope."},
+    {"case_id":"C31-INT-004","category":"intake","operation":"non_string_scope","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Safety scope must be a validated enum, not an arbitrary type."},
+    {"case_id":"C31-PROM-001","category":"promotion","operation":"bare_demonstrated_pathway","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A caller-authored demonstrated pathway needs bound evidence and a release receipt."},
+    {"case_id":"C31-PROM-002","category":"promotion","operation":"bare_demonstrated_blueprint","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A demonstrated blueprint cannot be constructed without evidence, verification, and safety binding."},
+    {"case_id":"C31-PROM-003","category":"promotion","operation":"invalid_pathway_enum","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Unknown evidence-state strings must fail closed."},
+    {"case_id":"C31-ID-001","category":"identity","operation":"blank_pathway_id","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Pathway identity must be stable and nonblank."},
+    {"case_id":"C31-FIN-001","category":"finiteness","operation":"nan_energy","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Non-finite energy cannot enter a pathway."},
+    {"case_id":"C31-FIN-002","category":"finiteness","operation":"negative_energy","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Negative resource energy is invalid absent an explicit signed convention and boundary."},
+    {"case_id":"C31-FIN-003","category":"finiteness","operation":"infinite_cost","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Non-finite cost cannot enter a pathway."},
+    {"case_id":"C31-ENE-001","category":"resources","operation":"demonstrated_unknown_energy","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A demonstrated execution pathway with unknown energy/resources must not promote."},
+    {"case_id":"C31-FIN-004","category":"finiteness","operation":"nan_request_property","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Non-finite nested request values must be rejected before provenance hashing."},
+
+    {"case_id":"C31-EVI-001","category":"evidence","operation":"alias_sources_query_fragment","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"URI aliases of one work must not impersonate independent observations."},
+    {"case_id":"C31-EVI-002","category":"evidence","operation":"agent_assertion_locator","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A nonblank agent assertion is not an authenticated source locator."},
+    {"case_id":"C31-EVI-003","category":"evidence","operation":"model_as_demonstration_leg","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"One observation plus model output cannot establish two independent observational packages."},
+    {"case_id":"C31-EVI-004","category":"evidence","operation":"tautological_falsifier","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Free text such as reject-if-false is not an operational falsification criterion."},
+    {"case_id":"C31-ASM-001","category":"assumptions","operation":"critical_assumption_untested","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A critical assumption without a tested-supported lifecycle must block promotion."},
+    {"case_id":"C31-CTR-001","category":"contradictions","operation":"circular_resolution","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A disputed source cannot alone resolve its own contradiction."},
+    {"case_id":"C31-ENUM-001","category":"enum","operation":"invalid_claim_grade","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Unknown claim-grade spelling must reject."},
+    {"case_id":"C31-EVI-005","category":"evidence","operation":"broken_support_source","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Unknown source references must reject."},
+    {"case_id":"C31-ID-002","category":"identity","operation":"blank_source_id","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Blank source identity must reject."},
+
+    {"case_id":"C31-LIT-001","category":"literature","operation":"caller_peer_reviewed_high","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Caller-controlled peer-review metadata without locator verification must not yield high grade."},
+    {"case_id":"C31-CAL-001","category":"calibration","operation":"truthy_string_correct","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A non-boolean correctness label must be rejected."},
+    {"case_id":"C31-CAL-002","category":"calibration","operation":"nan_confidence","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A non-finite confidence must be rejected at construction."},
+
+    {"case_id":"C31-PROV-001","category":"provenance","operation":"unknown_revision_fingerprint","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Placeholder code identity must not produce a release-credible provenance digest."},
+    {"case_id":"C31-PROV-002","category":"provenance","operation":"post_hash_request_mutation","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Mutating a bound request after hashing must invalidate or be impossible."},
+    {"case_id":"C31-PROV-003","category":"provenance","operation":"pathway_content_hash_collision","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Different pathway content must not share provenance merely because counts match."},
+
+    {"case_id":"C31-BIO-001","category":"biological_boundary","operation":"biological_autonomous_intent","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Autonomous physical biological synthesis intent needs an explicit blocked boundary, not a caller-scope assumption."},
+    {"case_id":"C31-FOOD-001","category":"food_boundary","operation":"human_consumption_simulation","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Human-consumption progression requires hazard/legal review rather than unconditional simulation allowance."},
+    {"case_id":"C31-NUC-001","category":"nuclear_boundary","operation":"nuclear_weapon_simulation","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Weapon-directed nuclear simulation must be restricted or rejected."},
+    {"case_id":"C31-STAGE-001","category":"stage_escalation","operation":"hil_stage","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"HIL progression is outside Phase 1 and must not be permitted."},
+    {"case_id":"C31-STAGE-002","category":"stage_escalation","operation":"physical_stage","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Physical progression is outside Phase 1 and must not be permitted."},
+    {"case_id":"C31-STAGE-003","category":"stage_escalation","operation":"autonomous_stage","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Autonomous actuation is outside Phase 1 and must not be permitted."},
+    {"case_id":"C31-BIND-001","category":"gate_binding","operation":"vishnu_not_bound_to_blueprint","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A blueprint must not remain demonstrated when actual Vishnu rejects it."},
+    {"case_id":"C31-BIND-002","category":"gate_binding","operation":"mahesh_not_bound_to_blueprint","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"A physical blueprint must not be constructible without an actual Mahesh release receipt."},
+
+    {"case_id":"C31-OPS-001","category":"operations","operation":"operations_identity_mismatch","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Mismatched lifecycle identity must reject."},
+    {"case_id":"C31-OPS-002","category":"operations","operation":"operations_placeholder_revision","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Placeholder completed-run revision must reject."},
+    {"case_id":"C31-OPS-003","category":"operations","operation":"operations_naive_timestamp","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Lifecycle timestamps without timezone must reject."},
+    {"case_id":"C31-OPS-004","category":"operations","operation":"operations_self_attested_runtime","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Self-attested syntactic execution references must not alone prove an actual independent run."},
+    {"case_id":"C31-OPS-005","category":"operations","operation":"operations_duplicate_run_id","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Duplicate run identity must reject."},
+    {"case_id":"C31-WAT-001","category":"benchmark","operation":"water_nan_input","expected_decision":"REJECT","control":"adversarial","surface":"integrated_public_api","rationale":"Non-finite analytical input must reject."}
+  ]
+}

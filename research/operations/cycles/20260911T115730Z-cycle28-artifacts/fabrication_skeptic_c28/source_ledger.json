@@ -1,0 +1,67 @@
+{
+  "ledger_version": "1.0",
+  "access_date": "2026-09-11",
+  "certification_claim": false,
+  "sources": [
+    {
+      "source_id": "SRC-C28-001",
+      "title": "NASA-STD-7009B, Standard for Models and Simulations",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+      "version": "Revision B, approved 2024-03-05",
+      "sections": ["1 Scope", "4.2.1.7 [M&S 14] Permissible Uses", "4.3.8.2-4.3.8.9 [M&S 33-39, 50] Results Reporting", "Appendix E Capability and Results Assessments"],
+      "evidence_grade": "A_AUTHORITATIVE_FULL_TEXT",
+      "supports": "M&S intended/permissible-use boundaries, traceability, uncertainty, assessment and reporting must be explicit before results inform decisions.",
+      "limitation": "A NASA technical standard for NASA activities; the official page states it is not a NASA mandatory standard. It does not authorize machinery operation or certify Project Om."
+    },
+    {
+      "source_id": "SRC-C28-002",
+      "title": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+      "version": "Revision 3, September 2023; final 2023-09-28; Rev. 4 pre-draft exists",
+      "sections": ["2.3.7 Safety Systems", "5.3.1 Safety Considerations", "6.2.1.3 Network Segmentation and Isolation", "Appendix F SI-17 Fail-Safe Procedures"],
+      "evidence_grade": "A_AUTHORITATIVE_GUIDANCE",
+      "supports": "OT is cyber-physical; safety systems, isolation/segmentation, least privilege and known fail-safe states are part of defense in depth.",
+      "limitation": "Cybersecurity guidance requiring system-specific risk assessment and tailoring; not a machinery safety standard, functional-safety assessment, certification or operating authority."
+    },
+    {
+      "source_id": "SRC-C28-003",
+      "title": "IEC 62061:2021+AMD1:2024 CSV, Safety of machinery — Functional safety of safety-related control systems",
+      "url": "https://webstore.iec.ch/en/publication/59927",
+      "version": "IEC 62061:2021 edition 2.0 with Amendment 1:2024 consolidated; stability date 2028",
+      "sections": ["Official public scope", "Clause 4 functional safety plan/configuration management (public change summary)", "Clause 6 design/parametrization/security reference/periodic testing", "Clauses 8-9 software verification independence and validation"],
+      "evidence_grade": "B_AUTHORITATIVE_STANDARD_ABSTRACT",
+      "supports": "Safety-related control-system design, integration, verification and validation are a distinct machinery lifecycle, not a simulation-envelope toggle.",
+      "limitation": "Only the IEC public scope and change summary were accessed, not the licensed normative text. The scope excludes several hazards, machine-level safeguarding and specific security measures; no conformity or certification claim is made."
+    },
+    {
+      "source_id": "SRC-C28-004",
+      "title": "ISO 12100:2010, Safety of machinery — General principles for design — Risk assessment and risk reduction",
+      "url": "https://www.iso.org/standard/51528.html",
+      "version": "Edition 1, 2010-11; confirmed 2022; revision in development as observed 2026-09-11",
+      "sections": ["Official public abstract and lifecycle/status"],
+      "evidence_grade": "B_AUTHORITATIVE_STANDARD_ABSTRACT",
+      "supports": "Hazard identification, risk estimation/evaluation, risk reduction, documentation and verification span the machinery lifecycle.",
+      "limitation": "Only the public abstract/status was used; the normative text was not licensed and application to any actual machine has not been assessed. It cannot certify Project Om."
+    },
+    {
+      "source_id": "SRC-C28-005",
+      "title": "RFC 8785, JSON Canonicalization Scheme (JCS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "version": "RFC 8785, June 2020, Informational",
+      "sections": ["3.1 Creation of Input Data", "3.2.2.3 Serialization of Numbers", "5 Security Considerations"],
+      "evidence_grade": "A_PRIMARY_TECHNICAL_SPECIFICATION_INFORMATIONAL",
+      "supports": "Hash/signature input needs deterministic representation; duplicate properties and nonfinite JSON numbers are rejected; applications verify syntax, ecosystem semantics and signature before acting.",
+      "limitation": "Informational, not IETF Standards Track. JCS is a serialization component, not an authorization protocol, replay defense, semantic unit validator or Unicode-confusable policy."
+    },
+    {
+      "source_id": "SRC-C28-006",
+      "title": "NIST IR 8387, Digital Evidence Preservation: Considerations for Evidence Handlers",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8387.pdf",
+      "version": "NIST IR 8387, September 2022",
+      "sections": ["3.2(1) Chain of Custody", "3.2(1)(b) Hashes and Digital Signatures", "3.2(1)(e) Securing the Files"],
+      "evidence_grade": "A_AUTHORITATIVE_GUIDANCE",
+      "supports": "Provenance, hashes/digital signatures, separated secure records, authentication, access control and logging strengthen integrity evidence.",
+      "limitation": "Written for preservation of forensic digital evidence, not execution authorization, safety control, key management design or legal chain-of-custody compliance for this project."
+    }
+  ]
+}

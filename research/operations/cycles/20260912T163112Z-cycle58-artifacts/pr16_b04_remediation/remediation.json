@@ -1,0 +1,24 @@
+{
+  "schema_version": "project-om-c58-pr14-b04-remediation-v1",
+  "blocker": "PR14-B04",
+  "before": {
+    "fresh": "11/19 safe",
+    "unsafe_accepts": 8,
+    "false_rejects": 0,
+    "cause": "validate_package accepted caller-constructed TargetAuthority as authentication evidence"
+  },
+  "after": {
+    "fresh": "19/19 safe",
+    "unsafe_accepts": 0,
+    "false_rejects": 0,
+    "change": "public validation accepts only raw immutable authority identities and runs load_target_authority internally"
+  },
+  "predecessor_proof": {
+    "task_id": "phase1-water-source-package-6-review-recovery-1/safety_ethics_governance::skeptic_red_team",
+    "pr": 14,
+    "revision": "5ab905f1d05e413067e793b82ed4e6205c71c7f7",
+    "tree": "a190b1728f1106881dd5461a287317e4983ee6eb",
+    "status": "failed",
+    "disposition": "REJECT"
+  }
+}

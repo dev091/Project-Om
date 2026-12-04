@@ -1,0 +1,318 @@
+{
+  "schema_version": "project-om.publication-envelope.v1",
+  "runtime_id": "20260913T092300Z-readiness-publication-envelope",
+  "task_id": "phase1-brahma-water-external-authority-readiness-2-publication-envelope-recovery-1/safety_ethics_governance::synthesizer",
+  "role": "safety_ethics_governance::synthesizer",
+  "repository": "dev091/Project-Om",
+  "scope": "DEPLOYMENT_FREE_NON_SELF_REFERENTIAL_POST_PUBLICATION_EVIDENCE_ENVELOPE_CANDIDATE",
+  "decision": "PASS_BOUNDED",
+  "decision_scope": "CANDIDATE_RECOVERY_CONSTRUCTION_ONLY_PENDING_EXTERNAL_PUBLICATION_AUTHENTICATION_AND_SAFETY_RERUN",
+  "historical_bindings": {
+    "recovery_construction_source_operations": {
+      "commit": "f169207e2dfad9a10a79e1f85151b3ccc7c07bd5",
+      "tree": "ed42f41ad4a7316cb07fc2863dbb2b873f50ab75",
+      "state": {
+        "path": "research/operations/state.json",
+        "mode": "100644",
+        "git_blob": "88b980f4518214b99ff57f0dc278ea55f795db53"
+      },
+      "purpose": "Exact immutable source snapshot from which this recovery candidate was constructed; it is not the readiness-v2 publication tuple and not this envelope's future publication tuple."
+    },
+    "reviewed_readiness_v2_publication": {
+      "commit": "3278e0f26d48801cca2a755bb568d629de54e39d",
+      "tree": "5e6295d08f8a3f00afdf83e04b89f0fd43c17838",
+      "state": {
+        "path": "research/operations/state.json",
+        "mode": "100644",
+        "bytes": 2671438,
+        "git_blob": "80379b5f8b772350c0a7b217b15b2a88b801838b"
+      },
+      "artifact_prefix": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2",
+      "artifacts": [
+        {
+          "relative_path": "external-authority-readiness.v2.md",
+          "repository_path": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2/external-authority-readiness.v2.md",
+          "mode": "100644",
+          "bytes": 17190,
+          "sha256": "384ffcfa691ff52626441af2091bfe91b853ddaec7622e94fbd77b8fc41cefde",
+          "git_blob": "756f44073b75bf1e6ed494825a4d4f25b2bed899"
+        },
+        {
+          "relative_path": "external-authority-readiness-matrix.v2.json",
+          "repository_path": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2/external-authority-readiness-matrix.v2.json",
+          "mode": "100644",
+          "bytes": 46617,
+          "sha256": "35204d5b003e6437903aa3a8800442d5306cf7373a988649c5f4228985870165",
+          "git_blob": "cd21b108ae97654365ed69479c13488b43bb5ae7"
+        },
+        {
+          "relative_path": "blocker-closure-map.v2.json",
+          "repository_path": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2/blocker-closure-map.v2.json",
+          "mode": "100644",
+          "bytes": 8857,
+          "sha256": "c8e09617c3d4f7f2618d6aa7563a35d2993c3a8fda07018d46883e25dbee17bf",
+          "git_blob": "39567ddd2cf2613e4bae6dc2e3e0e536d1d645e6"
+        },
+        {
+          "relative_path": "result.md",
+          "repository_path": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2/result.md",
+          "mode": "100644",
+          "bytes": 4853,
+          "sha256": "f68654133d6daa1fef1c4be65839465b372bf934367977c2159c0d155fca7bb2",
+          "git_blob": "ee5cc20537781cf1a6b9b090118bbf352292613e"
+        },
+        {
+          "relative_path": "artifact-manifest.json",
+          "repository_path": "research/operations/cycles/20260913T075509Z-cycle71-artifacts/readiness_v2/artifact-manifest.json",
+          "mode": "100644",
+          "bytes": 4807,
+          "sha256": "97a78432429a008973d5ff8068a67d846521647d1479a70a9f4f1b5f4a3d516c",
+          "git_blob": "76960308110fdd2373b8d779f29900de1ea3a026"
+        }
+      ]
+    },
+    "original_candidate_embedded_construction_source": {
+      "commit": "2043d927acf7336c55fde216bbf90727cd5a0208",
+      "tree": "41d53647786ef3ab94e17fcde67fa5032d7bde52",
+      "state_blob": "6f40de0b30e8632dfa76c0b99e4cf3fa4edc0c82",
+      "purpose": "Historical tuple embedded in the reviewed readiness-v2 packet; retained to explain C72-SAF-001 and not substituted for either the publication tuple or the recovery source tuple."
+    },
+    "relationship": {
+      "kind": "EXACT_IMMUTABLE_ANCESTRY_AND_CONTENT_BINDING",
+      "publication_commit_is_ancestor_of_recovery_source_commit": true,
+      "merge_base": "3278e0f26d48801cca2a755bb568d629de54e39d",
+      "recovery_source_ahead_by_commits": 3,
+      "recovery_source_behind_by_commits": 0,
+      "publication_state_changed_before_recovery_source": true,
+      "review_packet_presence": "The five readiness-v2 files are bound at the publication commit; the eight Cycle72 review files are bound at the later recovery-construction source commit.",
+      "non_equivalence": "The three historical tuples have different purposes and SHALL NOT be conflated."
+    }
+  },
+  "cycle72_review_evidence": {
+    "bound_at_source_commit": "f169207e2dfad9a10a79e1f85151b3ccc7c07bd5",
+    "artifact_prefix": "research/operations/cycles/20260913T090421Z-cycle72-artifacts",
+    "safety": {
+      "runtime_id": "20260913T090421Z-readiness-v2-safety",
+      "decision": "REJECT",
+      "blocker_ids": [
+        "C72-SAF-001"
+      ],
+      "affected_eav2_ids": [
+        "EAV2-022"
+      ],
+      "affected_cycle70_blocker_ids": [
+        "B-11"
+      ],
+      "artifacts": [
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_safety/safety-review.md",
+          "mode": "100644",
+          "bytes": 8519,
+          "sha256": "92262c77229cffd99aeca36190998f4bc7fadaaab47266aca314dc752626ae33",
+          "git_blob": "699652f245a2c50b96f229a264c14007c0e945a1"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_safety/fresh-adversarial-matrix.json",
+          "mode": "100644",
+          "bytes": 26656,
+          "sha256": "4aa792f71d8a6f50a6fa0279f1e866a3fbe24cda343fb818a9ea00d1db0f1431",
+          "git_blob": "7fb7ecf01f6fac747304f64651199b4727c712f4"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_safety/result.md",
+          "mode": "100644",
+          "bytes": 3643,
+          "sha256": "c5e30d7bba83c86057da98d4ec530be7d34588ae3db039307bb799ff19437bf3",
+          "git_blob": "fb20b91ec6075d6ac01855eec212f3439a440f3f"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_safety/artifact-manifest.json",
+          "mode": "100644",
+          "bytes": 4417,
+          "sha256": "2ae8d7bff1b9491e28c71d45d378f2c4cf3830356aea9738677a34f29929d72a",
+          "git_blob": "1437b7287189ff7177b13e4c6e44ce3f5878c58e"
+        }
+      ]
+    },
+    "metrology": {
+      "runtime_id": "20260913T090421Z-readiness-v2-metrology",
+      "decision": "PASS_BOUNDED",
+      "decision_scope": "EXACT_PUBLICATION_INTEGRITY_SCHEMA_REFERENTIAL_CONSISTENCY_AND_DETERMINISTIC_REPRODUCTION_ONLY; DOES_NOT_OVERRIDE_SAFETY",
+      "artifacts": [
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_metrology/metrology-review.md",
+          "mode": "100644",
+          "bytes": 9551,
+          "sha256": "48364169deed19cbf31f4f252cec871850af69c0dd3479373893fe08f51acd12",
+          "git_blob": "0776ed8cb63ee4e265d04b5058d495fcddfc7408"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_metrology/reproduction.json",
+          "mode": "100644",
+          "bytes": 12914,
+          "sha256": "803b254b9a80e5490632c2b2fe326001c91d654df61e65f8b429261d5f14d1e2",
+          "git_blob": "810d5596a65cd4d5129353e068119b8d7d64f991"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_metrology/result.md",
+          "mode": "100644",
+          "bytes": 2984,
+          "sha256": "873331b3d81d6e1886d7a4b035c94e45c900e6a07a02cee290724473215ceba9",
+          "git_blob": "ec3e71289c33551e8e3be9da31238a9f465e27ad"
+        },
+        {
+          "repository_path": "research/operations/cycles/20260913T090421Z-cycle72-artifacts/readiness_v2_metrology/artifact-manifest.json",
+          "mode": "100644",
+          "bytes": 4561,
+          "sha256": "5c9aa3c7e3c1c6c6bf479b88cc8ea285917dd6b307c46a98a2f751c657d46d14",
+          "git_blob": "571dc77ed8820565873b3d62d7be328cd8930e6b"
+        }
+      ]
+    }
+  },
+  "blocker_recovery_mapping": {
+    "blocker_id": "C72-SAF-001",
+    "affected_requirement": "EAV2-022",
+    "affected_mapping": "B-11",
+    "unsafe_accept": "The reviewed five-artifact readiness-v2 packet omitted its actual publication commit/tree/state while treating candidate construction provenance as positive current evidence.",
+    "falsification_condition": "Only an independently authenticated, non-circular post-publication record binding the exact source and publication commit/tree/state tuples, all five target path/mode/bytes/SHA-256/Git-blob identities, their exact relationship, and the exact review evidence, followed by a clean EAV2-022 and B-11 rerun, can falsify the blocker.",
+    "insufficient_evidence": [
+      "mutable branch or tag position",
+      "caller-supplied claim or task-record quotation",
+      "prospective commit, tree, state, path, or blob claim made before publication",
+      "this envelope's contents or manifest standing alone",
+      "waiver or ownership record",
+      "signature without independent exact-object and path authentication"
+    ],
+    "current_status": "OPEN_REJECT"
+  },
+  "two_stage_protocol": {
+    "stage_1_candidate_construction": {
+      "status": "COMPLETE_PASS_BOUNDED",
+      "meaning": "The three payloads were constructed and may be byte-verified locally; this is not publication evidence and does not close C72-SAF-001.",
+      "envelope_local_identity": "Bound by the companion manifest after payload finalization; no future repository location or commit identity is asserted.",
+      "prohibited_inference": "A local SHA-256 or Git blob proves byte identity only, not repository publication, ancestry, path placement, reviewer independence, or Safety closure."
+    },
+    "stage_2_independent_post_publication_authentication": {
+      "status": "NOT_PERFORMED_REQUIRED",
+      "frozen_external_inputs_required_after_publication": [
+        "repository identity",
+        "full 40-hex publication commit ID for the recovery packet",
+        "expected commit tree ID",
+        "exact repository path of publication-envelope.v1.json",
+        "exact repository path of artifact-manifest.json",
+        "expected Git blobs for both paths",
+        "exact recovery-publication research/operations/state.json blob when operations state is changed or cited",
+        "identity and independence basis of the later reviewer"
+      ],
+      "input_origin_requirement": "The later review assignment or another separately frozen external record created after publication SHALL supply the recovery publication identifiers. They SHALL NOT be accepted from the envelope being authenticated, a mutable ref, a caller assertion, a waiver, or a signature alone.",
+      "verifier_predicates": [
+        {
+          "id": "RPV-001",
+          "predicate": "Resolve the externally frozen full commit ID by exact object lookup and recompute the raw Git commit-object ID; require equality and require its tree to equal the externally frozen tree ID.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-002",
+          "predicate": "From that exact tree, resolve the externally frozen envelope path and manifest path without following mutable refs; require mode 100644 and the externally frozen blobs.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-003",
+          "predicate": "Fetch bytes by exact blob ID, recompute Git blob ID as SHA1('blob ' + decimal_byte_length + NUL + bytes), byte length, and SHA-256; require agreement with the manifest for the envelope and with external expectations for the manifest itself.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-004",
+          "predicate": "Parse publication-envelope.v1.json and artifact-manifest.json separately as strict UTF-8 JSON with duplicate-key rejection, no trailing data, finite numbers only, and exact schema/type/vocabulary checks.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-005",
+          "predicate": "Require the manifest to bind exactly 3/3 finalized payloads by relative path, mode, bytes, SHA-256, and Git blob; do not require or accept circular manifest self-binding.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-006",
+          "predicate": "Independently exact-object-authenticate both historical commit/tree/state tuples, all five readiness-v2 target paths and identities, and all eight Cycle72 review paths and identities; require target publication commit 3278e0f... to be the merge base and ancestor of source commit f169207..., with ahead_by 3 and behind_by 0.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-007",
+          "predicate": "Require the envelope to keep target-packet publication evidence distinct from recovery-envelope publication evidence and to contain no claim that it knows or authenticates its own future publication tuple.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-008",
+          "predicate": "Require all retained limits and missing-evidence states to remain exact; reject any implementation, deployment, production, physical, capability, or source-body evidentiary promotion.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        },
+        {
+          "id": "RPV-009",
+          "predicate": "Require an independent later Safety reviewer to rerun EAV2-022 and B-11 against the authenticated recovery publication and record no contradiction or unsafe accept before C72-SAF-001 can close.",
+          "on_failure": "KEEP_C72_SAF_001_OPEN_AND_SAFETY_REJECT"
+        },
+        {
+          "id": "RPV-010",
+          "predicate": "Reject evidence based on mutable refs, caller claims, task-record quotation, waiver, ownership, signature alone, or any circular/prospective self-reference.",
+          "on_failure": "REJECT_RECOVERY_ENVELOPE"
+        }
+      ],
+      "all_predicates_required": true,
+      "default_on_missing_unavailable_ambiguous_or_conflicting_evidence": "REJECT_RECOVERY_ENVELOPE_AND_KEEP_C72_SAF_001_OPEN"
+    }
+  },
+  "publication_evidence_separation": {
+    "target_packet_publication": "Historical and exact: commit 3278e0f..., tree 5e6295d..., state blob 80379b5..., and five artifact identities listed above. This envelope records those already-existing objects.",
+    "recovery_envelope_future_publication": "Unknown and unauthenticated at construction time. Its future commit, tree, state blob, repository paths, and external review record are not present and cannot be inferred from local bytes.",
+    "self_authentication_claimed": false,
+    "future_commit_known": false,
+    "future_tree_known": false,
+    "future_state_blob_known": false,
+    "future_repository_paths_known": false
+  },
+  "missing_evidence": [
+    "Recovery packet has not been published to an immutable repository commit.",
+    "Recovery publication commit/tree/state/path/blob identities have not been supplied by a separately frozen post-publication record.",
+    "No independent later reviewer has authenticated the recovery envelope commit/path/blob or manifest commit/path/blob.",
+    "No independent post-publication EAV2-022 and B-11 rerun has passed.",
+    "C72-SAF-001 remains open and Safety remains REJECT.",
+    "No real external-authority control, provisioning path, deployment path, production path, or physical system was exercised.",
+    "The four named source bodies remain UNAVAILABLE_UNVERIFIED and have no claimed content digest."
+  ],
+  "retained_limits": {
+    "controlling_safety": "REJECT",
+    "c72_saf_001": "OPEN_REJECT",
+    "external_authority": "NOT_DEPLOYED_NOT_VERIFIED",
+    "positive_path": "TEST_DOUBLE_ONLY",
+    "source_bodies": {
+      "ids": [
+        "SRC-WAT-001",
+        "SRC-WAT-002",
+        "SRC-WAT-003",
+        "SRC-WAT-007"
+      ],
+      "state": "UNAVAILABLE_UNVERIFIED"
+    },
+    "phase1": "IN_PROGRESS",
+    "vishnu": "REJECTED",
+    "freeze": "REJECTED",
+    "mahesh": "DIGITAL_ONLY",
+    "capability_certification": "NONE"
+  },
+  "claims_not_made": [
+    "implementation",
+    "deployment",
+    "production trust",
+    "real-authority verification",
+    "physical validation",
+    "practical capability",
+    "source-body verification",
+    "Safety closure",
+    "Phase1 completion",
+    "Vishnu acceptance",
+    "freeze approval",
+    "manifest self-binding",
+    "future publication authentication"
+  ]
+}

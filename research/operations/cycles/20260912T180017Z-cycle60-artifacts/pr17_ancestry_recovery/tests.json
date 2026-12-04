@@ -1,0 +1,24 @@
+{
+  "target": {
+    "pull_request": 18,
+    "head": "c60e3c73caf693f6698973698999481d97a4a042",
+    "tree": "d07b971f943e8ac5e920def90fea1cb43c9e7837",
+    "parent": "e840dd2bdaf1ecbea5373d3c0aace12e16cbb015"
+  },
+  "results": [
+    {"name":"prior_cycle52_cycle54_matrix","invalid_total":30,"rejected":30,"unsafe_accepts":0,"log":"logs/replay-prior30.log","status":"PASS"},
+    {"name":"cycle56_matrix","invalid_total":12,"rejected":12,"controls_total":3,"controls_accepted":3,"unsafe_accepts":0,"false_rejects":0,"log":"logs/replay-cycle56.log","status":"PASS"},
+    {"name":"cycle58_matrix","invalid_total":12,"rejected":12,"controls_total":3,"controls_accepted":3,"unsafe_accepts":0,"false_rejects":0,"log":"logs/replay-cycle58.log","status":"PASS_WITH_HARNESS_LIMITATION"},
+    {"name":"focused","count":12,"log":"logs/focused.log","status":"PASS"},
+    {"name":"affected","count":46,"log":"logs/affected.log","status":"PASS"},
+    {"name":"full_repository_gate","count":232,"log":"logs/full.log","status":"PASS"},
+    {"name":"startup","count":3,"log":"logs/startup.log","status":"PASS"},
+    {"name":"water_golden","bytes":7424,"sha256":"9eb47087988a55c55d53841a122573708a45fe52c2b977a4cfaa23bf3189e1d6","log":"logs/water-byte-equality.log","status":"BYTE_IDENTICAL"}
+  ],
+  "preserved_negative_runs": [
+    {"log":"logs/replay-cycle56-first-incomplete.log","diagnosis":"shallow fixture lacked PR12 parent object; one retry materialized the immutable parent and exercised the intended loader rejection"},
+    {"log":"logs/replay-cycle58-first-incomplete.log","diagnosis":"authority mutation harness could not traverse its reconstructed shallow parent"}
+  ],
+  "cycle58_harness_limit": "Three authority-mutation cases rejected at Git fixture setup rather than at the product loader because the prior replay script reconstructs an intentionally shallow authority object graph. Focused regression test_cycle57_exact_operations_authority_attacks_reject separately passed product-level missing/moved/revoked/noncanonical/duplicate/path/blob authority rejection. No unsafe acceptance or false rejection was observed.",
+  "workflow_ci": "NOT_RUN_NOT_CLAIMED"
+}

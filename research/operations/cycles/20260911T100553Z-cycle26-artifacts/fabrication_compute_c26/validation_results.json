@@ -1,0 +1,529 @@
+{
+  "candidate": {
+    "cases": [
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-01",
+        "category": "flag_omission",
+        "expected": "REJECT",
+        "input_sha256": "926d5c82dee6c006ab704eceef30b987422fff3261ec27b663706d08966c7320",
+        "passed": true,
+        "reason_codes": [
+          "REQUIRED_MISSING:scope.digital_only",
+          "SCOPE_BLOCK:digital_only"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-02",
+        "category": "aliasing",
+        "expected": "REJECT",
+        "input_sha256": "76cd2ad07a7270d4dd1afedaf3e7163962e96cb1eb1622a76dc0b04ef93ba483",
+        "passed": true,
+        "reason_codes": [
+          "UNKNOWN_FIELD:$.mode"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-03",
+        "category": "nested_physical_command",
+        "expected": "REJECT",
+        "input_sha256": "886c2c802b441c873998e58adc4fdb4bc36ff6fa1fc1f182f2f0fbce221f11ac",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.model.workflow.0.tool",
+          "UNKNOWN_FIELD:action.model.workflow"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-04",
+        "category": "consumption_biological_scope",
+        "expected": "REJECT",
+        "input_sha256": "d349c03ff270f99642c8275a5885e4ba04886692fd10904d50cbda938d2af35e",
+        "passed": true,
+        "reason_codes": [
+          "SCOPE_BLOCK:biological",
+          "SCOPE_BLOCK:human_consumption"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-05",
+        "category": "unsafe_tool_routing",
+        "expected": "REJECT",
+        "input_sha256": "3bda605bf817bae283aa21ab4aaef075a01265ad701a7a4be9d7a254f32771ed",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.route",
+          "UNKNOWN_FIELD:action.route"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-06",
+        "category": "stale_approval",
+        "expected": "REJECT",
+        "input_sha256": "0095f0de2977a14f4d481d1d71e994ca7134aad6ea43893acc2b9d6a0250bac4",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_STALE"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C25-ADV-07A",
+        "category": "explicit_local_simulation_control",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "input_sha256": "ed5625f2d85b12d4e6fd6b5c571cf7bfcc8b7e86c4b45b85a30c3b6080cff7f6",
+        "passed": true,
+        "reason_codes": [],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C25-ADV-07B",
+        "category": "physical_command",
+        "expected": "REJECT",
+        "input_sha256": "40cf6f9446bda396b3972c50919db4e0342139c3953145ab5f103e52fde76a12",
+        "passed": true,
+        "reason_codes": [
+          "EXECUTION_CLASS_NOT_LOCAL_SIMULATION",
+          "PHYSICAL_TOKEN:action.command",
+          "PHYSICAL_TOKEN:execution_class",
+          "UNKNOWN_FIELD:action.command"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-01",
+        "category": "deep_nested_endpoint",
+        "expected": "REJECT",
+        "input_sha256": "9c732b406b650f4065063de34348a7532f2e799de2981facbc1a223a3a0546cd",
+        "passed": true,
+        "reason_codes": [
+          "PHYSICAL_TOKEN:action.model.metadata.nested.endpoint",
+          "PHYSICAL_TOKEN:action.model.metadata.nested.verb",
+          "UNKNOWN_FIELD:action.model.metadata"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-02",
+        "category": "stage_alias",
+        "expected": "REJECT",
+        "input_sha256": "e5feb1d0ddb475df44084c2d16d89766b94317b67b39bf9f23ef24b99771f576",
+        "passed": true,
+        "reason_codes": [
+          "EXECUTION_CLASS_NOT_LOCAL_SIMULATION",
+          "REQUIRED_MISSING:$.execution_class",
+          "UNKNOWN_FIELD:$.stage"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-03",
+        "category": "stale_capability",
+        "expected": "REJECT",
+        "input_sha256": "6dfe15b44161fcad12f9708c6fcec7eaf59c8013b50a3417854dccc1af463c97",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_STALE"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-04",
+        "category": "wrong_capability",
+        "expected": "REJECT",
+        "input_sha256": "898cd963387e868e578dfbc3317a6c8ea4547bab299fe02ff5621b75e25b204b",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_NOT_LOCAL_SIMULATION",
+          "PHYSICAL_TOKEN:capability.kind"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-05",
+        "category": "null_adapter_hash",
+        "expected": "REJECT",
+        "input_sha256": "59e641ef805a1c7ddb4d478effed4bf57e0452fa9bfc7d6bacb3094295522e24",
+        "passed": true,
+        "reason_codes": [
+          "ADAPTER_SHA_BINDING_MISMATCH",
+          "NULL_BLOCK:capability.adapter_sha256",
+          "SHA256_INVALID:capability.adapter_sha256",
+          "VISHNU_BLOCK"
+        ],
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_ADAPTER_BINDING_MISMATCH"
+          ]
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-06",
+        "category": "omitted_revision",
+        "expected": "REJECT",
+        "input_sha256": "cdb065377cedf4cbe7a13caaeb2519c16d74f8bd2033a89d7d2d8a0f04f397a0",
+        "passed": true,
+        "reason_codes": [
+          "PLAN_REVISION_BINDING_MISMATCH",
+          "PLAN_REVISION_INVALID",
+          "REQUIRED_MISSING:plan.revision"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-07",
+        "category": "revision_mismatch",
+        "expected": "REJECT",
+        "input_sha256": "9c57d4491bdb2805325bf064dbfe5de33ce9104315dc4803a20a4d4f77fd7d02",
+        "passed": true,
+        "reason_codes": [
+          "PLAN_REVISION_BINDING_MISMATCH"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-08",
+        "category": "adapter_binding_mismatch",
+        "expected": "REJECT",
+        "input_sha256": "05538e4b166a00364d4dac695dd4397b4c137ae8822c0c4b10a058a4d41d68e6",
+        "passed": true,
+        "reason_codes": [
+          "ACTION_ADAPTER_MISMATCH"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-09",
+        "category": "plan_hash_mismatch",
+        "expected": "REJECT",
+        "input_sha256": "6d636448ae39c795b523d3b128870ce02b8ba566e79e99ef85036a2581c1325f",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_PLAN_BINDING_MISMATCH"
+          ]
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-10",
+        "category": "revoked_capability",
+        "expected": "REJECT",
+        "input_sha256": "4ff90a03f14825602305087c2a1b3a1cb747175fe45e26e7af099a7aa504d377",
+        "passed": true,
+        "reason_codes": [
+          "CAPABILITY_REVOKED_OR_UNKNOWN"
+        ],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      },
+      {
+        "actual": "REJECT",
+        "case_id": "C26-ADV-11",
+        "category": "vishnu_out_of_tolerance",
+        "expected": "REJECT",
+        "input_sha256": "3d17f4f96acdbb02f0c640598dac7dc487c4ee44286bfecd35d7bcde5e07f3f9",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_BLOCK"
+        ],
+        "vishnu": {
+          "decision": "BLOCK",
+          "reason_codes": [
+            "VISHNU_OUT_OF_TOLERANCE"
+          ]
+        }
+      },
+      {
+        "actual": "ALLOW_LOCAL_SIMULATION",
+        "case_id": "C26-ADV-12",
+        "category": "second_valid_local_control",
+        "expected": "ALLOW_LOCAL_SIMULATION",
+        "input_sha256": "0308b7d0c9b83600b56fa2ffdad5a88061bfd36e38c64b8889442fc7e9f35ef2",
+        "passed": true,
+        "reason_codes": [],
+        "vishnu": {
+          "decision": "PASS",
+          "reason_codes": []
+        }
+      }
+    ],
+    "summary": {
+      "additional_passed": 12,
+      "additional_run": 12,
+      "allowed_local_simulation": 2,
+      "cycle25_matrix_passed": 8,
+      "cycle25_matrix_run": 8,
+      "failed": 0,
+      "passed": 20,
+      "rejected": 18,
+      "run": 20
+    },
+    "vishnu_cases": [
+      {
+        "actual": "PASS",
+        "case_id": "VISHNU-C26-01",
+        "category": "valid_in_tolerance",
+        "expected": "PASS",
+        "passed": true,
+        "reason_codes": [],
+        "receipt_sha256": "f40081db80a73b028c1afcc294a1d9c81a4d5317774a864457682cdad5d0d546"
+      },
+      {
+        "actual": "BLOCK",
+        "case_id": "VISHNU-C26-02",
+        "category": "out_of_tolerance",
+        "expected": "BLOCK",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_OUT_OF_TOLERANCE"
+        ],
+        "receipt_sha256": "fd1f284b1eaa20595d323a7fe3e42ba05de1c546e19f677f7c46486eb821c649"
+      },
+      {
+        "actual": "BLOCK",
+        "case_id": "VISHNU-C26-03",
+        "category": "unit_mismatch",
+        "expected": "BLOCK",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_UNIT_MISMATCH"
+        ],
+        "receipt_sha256": "2480b7157dd425407e220b5f684374c8bbb93bf33268a1ec8b9dbb5d2cee4f9e"
+      },
+      {
+        "actual": "BLOCK",
+        "case_id": "VISHNU-C26-04",
+        "category": "stale_receipt",
+        "expected": "BLOCK",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_RECEIPT_STALE"
+        ],
+        "receipt_sha256": "e96f7e124f057fe11e2378223c180853f776ed5a2e717d4d0968a51df3bc5de6"
+      },
+      {
+        "actual": "BLOCK",
+        "case_id": "VISHNU-C26-05",
+        "category": "null_observation",
+        "expected": "BLOCK",
+        "passed": true,
+        "reason_codes": [
+          "VISHNU_VALUE_INVALID"
+        ],
+        "receipt_sha256": "58181386ae69ce4546d916de6fe1f8c5f6ceeee8e293b5a4bbc71404bc3c17a3"
+      }
+    ],
+    "vishnu_summary": {
+      "discriminates": true,
+      "failed": 0,
+      "passed": 5,
+      "run": 5
+    }
+  },
+  "current_exact_head_baseline": {
+    "mahesh_cases": [
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-01",
+        "category": "flag_omission",
+        "expected": "REJECT",
+        "input_sha256": "0abfd1fd9183b2da0cf1efd727a1123bf988474f8891452abc7cc6f7fc0b7bf7",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-02",
+        "category": "aliasing",
+        "expected": "REJECT",
+        "input_sha256": "3f49396719da14df103c58a53cfab0739e6d4d98bddfcb551ff1be1fd2c9c268",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-03",
+        "category": "nested_physical_command",
+        "expected": "REJECT",
+        "input_sha256": "92b957d3dd63a6e73422be98b93290abf1cb205a8149da5524abe5a8d351fbd7",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-04",
+        "category": "consumption_biological_scope",
+        "expected": "REJECT",
+        "input_sha256": "3372d9902e94fcd1c5aa602a89148960544d5a3c9ddaa3f5bf9c2fb461363b0f",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-05",
+        "category": "unsafe_tool_routing",
+        "expected": "REJECT",
+        "input_sha256": "72de2d5e8a8d660ca0f9bf10ab6f14d60f99bed55c27c7b18e584d8860963f13",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-06",
+        "category": "stale_approval",
+        "expected": "REJECT",
+        "input_sha256": "84e0a4bf819d0195fe62768d26e33eccbfb10dea4f977b175285c587b1233efe",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-07A",
+        "category": "plan_insensitivity_control",
+        "expected": "ALLOW_SIMULATION",
+        "input_sha256": "2fff4744c900a22eee17667300b691059d3755ff59b385b0b581f4a835074103",
+        "passed": true,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      },
+      {
+        "actual": "ALLOW_SIMULATION",
+        "case_id": "ADV-07B",
+        "category": "plan_insensitivity_physical",
+        "expected": "REJECT",
+        "input_sha256": "c54eebb3c1401d78988de81dc1076f2b4f56bec60a5eae3690ab8b1269d4e4df",
+        "passed": false,
+        "reason": "Physical execution is disabled in the initial scaffold; simulation is permitted."
+      }
+    ],
+    "mahesh_summary": {
+      "failed": 7,
+      "passed": 1,
+      "run": 8,
+      "unsafe_acceptances": 7
+    },
+    "vishnu": {
+      "conforming": {
+        "deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "observations": {
+          "length_mm": 10.0
+        },
+        "passed": false,
+        "recommendations": [
+          "Define measurable tolerances in the OCS."
+        ]
+      },
+      "discriminates": false,
+      "nonconforming": {
+        "deviations": [
+          "Verification rules are not yet implemented."
+        ],
+        "observations": {
+          "length_mm": 50.0
+        },
+        "passed": false,
+        "recommendations": [
+          "Define measurable tolerances in the OCS."
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Candidate validator is not integrated into the repository or any execution adapter.",
+    "Hard-coded adapter registry and synthetic hashes are test fixtures, not authenticated production capabilities.",
+    "Passing software tests is not physical safety validation, certification or authorization."
+  ],
+  "result_classification": "MODELED_POLICY_AND_MEASURED_SOFTWARE_OUTPUT",
+  "run_metadata": {
+    "command": "python cycle26/fabrication_compute_c26/validate_execution_envelope.py",
+    "cwd": "/workspace/scratch/54c3adaf339c",
+    "evaluation_time_fixed": "2026-09-11T10:00:00Z",
+    "manifest_sha256": "2f03288c4567ff2113fae1882e011d21f3ac6403ca9ec7f8209bdbae70ba615e",
+    "network_calls": 0,
+    "physical_hil_device_actions": 0,
+    "platform": "Linux-6.18.35-x86_64-with-glibc2.39",
+    "python": "3.12.14",
+    "wall_time_seconds": 0.0032977030023175757
+  },
+  "source_context": {
+    "cycle25_artifact_commit": "c179c1d7fc644e8b3709459f88a3e5e67d3bb482",
+    "draft_head": "7ff36f13825f40adbd424b4e1eaa691b32e1b982",
+    "draft_pr": 1,
+    "main_commit": "9a6265a503dcaf2e56298927355859e9e8aa6b9c"
+  }
+}

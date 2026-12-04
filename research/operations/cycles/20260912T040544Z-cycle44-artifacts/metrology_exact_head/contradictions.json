@@ -1,0 +1,42 @@
+{
+  "schema_version": "project-om-cycle44-metrology-contradictions-v1",
+  "contradictions": [
+    {
+      "contradiction_id": "CON:C44:MANIFEST-CODE-REVISION:002",
+      "severity": "MEDIUM_CONTRACT_SEMANTIC",
+      "statement": "The immutable manifest field authority.code_revision names 8120f04..., while the reviewed executing head is 8d99f1d..., and the authenticators validate only the field shape rather than consume it in runtime trust decisions.",
+      "evidence": "The field is visible in pna_trust_manifest.v1.json and _decode_manifest; run/source authenticators bind entry tuples and bytes. All 78 behavior cases still passed because current code identity is externally bound by lifecycle and Git blobs.",
+      "disposition": "NO_PUBLIC_BYPASS_REPRODUCED_BUT_BLOCK_CONTRACT_FREEZE",
+      "remediation": "Rename the field to source_review_revision or explicitly document its historical meaning, then independently review the exact changed schema/head."
+    },
+    {
+      "contradiction_id": "CON:C44:SOURCE-TRUTH:003",
+      "severity": "HIGH_IF_SCIENTIFICALLY_PROMOTED",
+      "statement": "Repository evidence-bundle bytes are authenticated, but embedded CIAAW/NIST/W3C response bodies remain EXPLICITLY_UNAVAILABLE.",
+      "evidence": "The trust manifest states the boundary; unavailable-body Safety case rejects; water output says retrieved source bytes/content hashes are unavailable.",
+      "disposition": "PRESERVE_UNVERIFIED_SCIENTIFIC_BOUNDARY",
+      "remediation": "Acquire immutable external response bodies or authoritative dataset releases and bind hashes before treating bundle assertions as authenticated external evidence."
+    },
+    {
+      "contradiction_id": "CON:C44:CI-MERGE-REF:004",
+      "severity": "INFORMATIONAL",
+      "statement": "Workflow run 34668760208 is associated with head 8d99f1d, but its checkout log tests generated merge commit bd74fe4 rather than the direct head commit.",
+      "evidence": "Job log records HEAD at bd74fe4 with message merging 8d99f1d into 9a6265a; direct-head reconstruction separately passed 98/98 locally.",
+      "disposition": "RESOLVED_BY_DUAL_EVIDENCE"
+    },
+    {
+      "contradiction_id": "CON:C44:LOCAL-C43-GIT-BLOBS:005",
+      "severity": "INFORMATIONAL",
+      "statement": "The transient local Cycle 43 GIT-BLOBS mirror differs from the immutable artifact-commit blob.",
+      "evidence": "Remote blob cdfe4e5... versus local mirror 0fc0513...; other key local mirrors match and the remote object was used as authority.",
+      "disposition": "LOCAL_MIRROR_NOT_USED; REMOTE_CONTENT_ADDRESS_PRESERVED"
+    },
+    {
+      "contradiction_id": "CON:C44:PHASE1-STATUS:006",
+      "severity": "GATE_BLOCKING",
+      "statement": "The exact branch status file remains IN PROGRESS with unchecked CI/benchmark/latest-main gates and lists unfinished evidence, pathway, ledger, resource/energy and contract-freeze work.",
+      "evidence": "validation/phase1-status.md blob fbfc86a...; main remains 9a6265a and PR #1 remains unmerged.",
+      "disposition": "PHASE1_AND_FREEZE_REJECT"
+    }
+  ]
+}
